@@ -183,6 +183,10 @@ Besättningarna ror ut från lägret under slaget. Skador på fartygen och förl
 
 Datorspelare (`test/sjo/sim.js` i arbetsmappen): med Äntra de ankrade blir det lysande seger vid full överraskning och oftast seger eller taktiskt vid överraskning 0. Linje efter Tacuarí är farligast för de egna fartygen.
 
+## Pulsen
+
+En liten motor följer vad spelaren väljer och låter besökare knacka på från den väg till seger som verkar passa (Svärdet, Bordet eller Folket). Svärdets besökare ger doktriner i fälttågets slag (`G.dokt` i `ft_regler.js`), Folkets ger prestige. Se [PULSEN.md](PULSEN.md).
+
 ## Tal och röster
 
 Allt tal i fälttåget utom närstriden (Elite Melee har egna röster i `ljud/roster/`) finns samlat i ett manus: [docs/tal/MANUS.md](tal/MANUS.md). Rollfigurerna talar spanska och spelet visar svensk text. Berättaren (genomgångar, efterord, introt och sluten) och budbäraren (förstärkningar i slagen) talar svenska.

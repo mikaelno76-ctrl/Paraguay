@@ -99,6 +99,7 @@ FT.nytt = function (scen, opt) {
   (scen.enheter || []).forEach(function (s) { FT.nyEnhet(G, s); });
   if (opt.karna) G.enh.forEach(function (u) { if (u.karna && opt.karna[u.karna]) u.exp = Math.max(u.exp, opt.karna[u.karna]); });
   if (opt.bonus) G.prestige[G.spelare] += opt.bonus;
+  G.dokt = opt.dokt || {};   // doktriner från Pulsen (pulsen.js): knip, natt, spaning
   if (G.niva === 0) G.prestige[G.spelare] = Math.round(G.prestige[G.spelare] * 1.5);
   FT.synfalt(G);
   return G;
@@ -132,7 +133,7 @@ function narmastFri(G, u, q, r) {
 }
 
 // ── Sikt ──
-FT.sikt = function (G, u) { return u.T.spot + (FT.terr(G, u.q, u.r).high ? 1 : 0); };
+FT.sikt = function (G, u) { return u.T.spot + (FT.terr(G, u.q, u.r).high ? 1 : 0) + (G.dokt && G.dokt.spaning && u.sida === G.spelare ? 1 : 0); };
 FT.synfalt = function (G) {
   var W = G.W, n = W * G.H, lev = FT.levande(G);
   G.synHex = { py: new Uint8Array(n), al: new Uint8Array(n) };
@@ -171,7 +172,7 @@ FT.fiendeIntill = function (G, u) { return zon(G, u, u.q, u.r); };
 
 // Rutor förbandet kan nå: { index: {c: kostnad, f: från-index, stopp: får stanna} }
 FT.rackvidd = function (G, u) {
-  var W = G.W, start = u.r * W + u.q, MP = u.T.mov, best = {}, open = [start];
+  var W = G.W, start = u.r * W + u.q, MP = u.T.mov + (G.dokt && G.dokt.natt && G.tur === 1 && u.sida === G.spelare && u.T.kl === 'inf' && u.T.mov ? 1 : 0), best = {}, open = [start];
   best[start] = { c: 0, f: -1, stopp: true };
   if (u.moved || !MP) return best;
   while (open.length) {
@@ -255,6 +256,7 @@ function anfall(G, X, Y, k) {   // X skjuter på Y
     if (T.kl === 'cav') { if (k.tY.close || k.tY.works || k.tY.bog || Y.ent >= 3) v -= 3; else if (Y.ent <= 1 && Y.T.kl !== 'cav') v += 3; }
     if (T.blank) v += (k.tY.close || k.tY.works) ? 2 : 1;
     v += Math.min(2, k.omf || 0);
+    if (k.knip) v += 2;          // doktrinen Kniptången
   }
   if (k.d > 1) { v -= (k.tY.cover || 0); if (!land(X) && k.tY.works) v -= 2; }
   if (k.bakhall) v += 3;
@@ -275,6 +277,11 @@ function eld(n, diff, rnd, dod, tryck) {   // n skott; returnerar {f: stupade, s
   }
   return { f: f, s: s };
 }
+// Kniptång: ett eget förband står intill försvararen på andra sidan, sett från anfallaren
+function kniptang(G, A, D, aq, ar) {
+  return FT.nb(G, D.q, D.r).some(function (p) { var e = G.at[p[1] * G.W + p[0]]; return e && e !== A && e.alive && e.sida === A.sida && land(e) && FT.dist(p[0], p[1], aq, ar) === 2; });
+}
+FT.kniptang = function (G, A, D, aq, ar) { return kniptang(G, A, D, aq == null ? A.q : aq, ar == null ? A.r : ar); };
 function omfattning(G, A, D, aq, ar) {    // egna förband (utöver anfallaren) intill försvararen
   var n = 0;
   FT.nb(G, D.q, D.r).forEach(function (p) { var e = G.at[p[1] * G.W + p[0]]; if (e && e !== A && e.sida === A.sida && land(e) && !(p[0] === aq && p[1] === ar)) n++; });
@@ -304,7 +311,9 @@ FT.strid_sim = function (G, A, D, rnd, o) {
     }
   }
   var laddar = A.T.kl === 'cav' && d === 1 && !(tD.close || tD.works || tD.bog || D.ent >= 3) && D.ent <= 1 && D.T.kl !== 'cav';
-  var vA = anfall(G, A, D, { d: d, tX: tA, tY: tD, bakhall: o.bakhall, omf: fjarr ? 0 : omfattning(G, A, D, aq, ar) }), fD = forsvar(G, D, A, { d: d, tY: tD, tX: tA });
+  var knip = !fjarr && !o.bakhall && G.dokt && G.dokt.knip && A.sida === G.spelare && land(A) && kniptang(G, A, D, aq, ar);
+  res.knip = !!knip;
+  var vA = anfall(G, A, D, { d: d, tX: tA, tY: tD, bakhall: o.bakhall, omf: fjarr ? 0 : omfattning(G, A, D, aq, ar), knip: knip }), fD = forsvar(G, D, A, { d: d, tY: tD, tX: tA });
   var dodA = fjarr ? (A.T.raket ? 19 : 18) : 14, tryckA = fjarr ? (A.T.raket ? 8 : 9) : 11;
   if (fjarr) {
     var a0 = eld(Math.max(0, aStr - A.supp), vA - fD, rnd, dodA, tryckA);

@@ -224,5 +224,13 @@ window.onload = function() {
 };
 </script>
 <script src="js/uppdrag/elite_sniper.js"></script>
+<script src="js/pulsen.js"></script>
+<script src="js/pulsen_besok.js"></script>
+<script src="js/pulsen_ui.js"></script>
+<script>
+// Pulsen: att ge sig ut på ett elituppdrag är ett val för svärdet
+if (window.Pulsen && PulsenUI.pa) Pulsen.signal('elit');
+PulsenUI.tillampa();
+</script>
 </body>
 </html>

@@ -362,5 +362,16 @@ function upgradeBuilding(bKey, category) {
 
 window.onload = renderAll;
 </script>
+<script src="js/pulsen.js"></script>
+<script src="js/pulsen_besok.js"></script>
+<script src="js/pulsen_ui.js"></script>
+<script>
+// Pulsen: vad man forskar i och bygger säger mycket om vad man vill
+PulsenUI.koppla({
+  researchTech: function (tk) { var t = window.DataTeknologi && DataTeknologi.catalog[tk]; if (t) Pulsen.teknologi(t.category); },
+  upgradeBuilding: function (k, kategori) { Pulsen.byggnad(kategori); }
+}, { andring: true });
+PulsenUI.tillampa(renderAll);
+</script>
 </body>
 </html>

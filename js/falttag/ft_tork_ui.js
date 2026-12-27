@@ -116,6 +116,7 @@ function byggOm() { V = null; res = null; panel(); rita(); }
 function anvand() {
   if (!res || !res.holl) return;
   spara(res); var r = res, cb = tillbaka; V = null; res = null;
+  if (window.Pulsen && window.PulsenUI && PulsenUI.pa) Pulsen.signal('tork');
   if (cb) cb(r); else FT.UI.tillKampanj();
 }
 

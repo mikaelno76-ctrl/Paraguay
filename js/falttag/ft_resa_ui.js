@@ -678,6 +678,7 @@ function visaOver() {
 function slut() {
   var bt = R.betyg(resa), g = bt.grad;
   try { if (!TEST) localStorage.setItem('falttag_riachuelo_resa', JSON.stringify(bt)); } catch (e) {}
+  if (window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal('resa'); Pulsen.steg('resan nerför Paraná', 'under'); }
   var rader = resa.ordning.map(function (id) {
     var d = resa.skador[id], f = R.FL[id], ch2 = resa.chator[id];
     function bar(v, t) { return '<span class="rs-bar" title="' + t + '"><i style="width:' + Math.round((1 - v) * 100) + '%"></i></span>'; }

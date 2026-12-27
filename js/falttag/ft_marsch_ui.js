@@ -127,6 +127,7 @@ function natten(val, Lr) {
 function jakta() {
   FT.Jakt.starta(function (res) {
     var r = gor({ t: 'j', res: res }); dagRad = dagRad.concat(r);
+    if (window.Pulsen && window.PulsenUI && PulsenUI.pa) Pulsen.signal('jakt');
     FT.UI.visa('s-marsch'); storlek(); rendera();
   });
 }
