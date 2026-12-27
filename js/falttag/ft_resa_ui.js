@@ -119,8 +119,10 @@ function visaSamtal() {
     '<div class="rs-tval">Text: ' + knappTxt('sv', 'Svenska') + knappTxt('es', 'Español') + knappTxt('bada', 'Båda') +
     '<button class="rs-tbtn rs-lyssna" data-rs="lyssna" style="display:none">▶ Lyssna</button></div>' +
     '<div id="rs-samtal" class="rs-samtal t-' + lage + '">' + rader.map(rad).join('') + '</div>' +
-    '<details class="rs-ord"><summary>Ord från 1860-talet</summary>' + (T ? T.ordlista.map(function (o) { return '<p><b lang="es">' + o[0] + '</b> ' + o[1] + '</p>'; }).join('') : '') + '</details>' +
-    '<p class="m-liten">Samtalet på bryggan är skrivet av Gemini. Stopp och Back går inte att välja i natt. Ett fartyg som går på Sakta en längre stund blir beskjutet från stranden. Först ser du plask en bit bort, sedan allt närmare. När fartyget får upp farten igen tappar kanonerna det. Generalen och hans order är påhittade för spelet. Allierade förband rörde sig verkligen i Corrientes den här tiden.</p>' +
+    '<details class="rs-ord"><summary>Ord från 1860-talet</summary>' + (T ? T.ordlista.map(function (o) { return '<p><b lang="es">' + o[0] + '</b> ' + o[1] + '</p>'; }).join('') +
+      '<p class="rs-ordrubrik">Guaraní</p><p>Soldaterna och sjömännen talade guaraní, och de flesta paraguayaner blandade språken i vardagen. Blandningen kallas jopara.</p>' +
+      T.guarani.map(function (o) { return '<p><b lang="gn">' + o[0] + '</b> ' + o[1] + '</p>'; }).join('') : '') + '</details>' +
+    '<p class="m-liten">Samtalet på bryggan är skrivet av Gemini, med några guaraní-ord tillagda efteråt. Stopp och Back går inte att välja i natt. Ett fartyg som går på Sakta en längre stund blir beskjutet från stranden. Först ser du plask en bit bort, sedan allt närmare. När fartyget får upp farten igen tappar kanonerna det. Generalen och hans order är påhittade för spelet. Allierade förband rörde sig verkligen i Corrientes den här tiden.</p>' +
     '<button class="knapp gron" data-rs="krok">Till första kröken</button>');
   if (FT.Tal && rader.length) FT.Tal.finns(rader[0].id).then(function (f) { var b = document.querySelector('.rs-lyssna'); if (f && b) { b.style.display = ''; spelaSamtal(); } });
 }

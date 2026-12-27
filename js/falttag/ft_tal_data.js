@@ -10,12 +10,12 @@ FT.TAL = {
   roller: {
     berattare: { namn: 'Berättaren', rost: 'Gacrux', stil: 'in Swedish, as a calm, warm and serious documentary storyteller, unhurried' },
     meza: { namn: 'Jefe de la Escuadra (kommendör Meza)', rost: 'Iapetus', stil: 'in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent' },
-    general: { namn: 'Comandante en Jefe (generalen från López stab)', rost: 'Algenib', stil: 'in a dry, sardonic and blunt tone, unhurried and amused, Paraguayan Spanish accent' },
-    utkik: { namn: 'Utkiken', rost: 'Puck', stil: 'shouting urgently from a ship mast at night, Paraguayan Spanish accent' },
+    general: { namn: 'Comandante en Jefe (generalen från López stab)', rost: 'Algenib', stil: 'in a dry, sardonic and blunt tone, unhurried and amused, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way' },
+    utkik: { namn: 'Utkiken', rost: 'Puck', stil: 'shouting urgently from a ship mast at night, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way' },
     lots: { namn: 'Lotsen', rost: 'Achird', stil: 'calling out calmly but clearly, Paraguayan Spanish accent' },
-    kanonjar: { namn: 'Kanonjären', rost: 'Fenrir', stil: 'shouting a sharp command over cannon noise, Paraguayan Spanish accent' },
-    matros: { namn: 'Matrosen', rost: 'Zubenelgenubi', stil: 'shouting in alarm, out of breath, Paraguayan Spanish accent' },
-    eldare: { namn: 'Eldaren', rost: 'Umbriel', stil: 'defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent' },
+    kanonjar: { namn: 'Kanonjären', rost: 'Fenrir', stil: 'shouting a sharp command over cannon noise, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way' },
+    matros: { namn: 'Matrosen', rost: 'Zubenelgenubi', stil: 'shouting in alarm, out of breath, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way' },
+    eldare: { namn: 'Eldaren', rost: 'Umbriel', stil: 'defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way' },
     bud: { namn: 'Budbäraren', rost: 'Sadachbia', stil: 'in Swedish, out of breath and urgent, like a military messenger reporting to his commander' }
   },
   rader: [
@@ -29,7 +29,7 @@ FT.TAL = {
     { id: 'intro_07', scen: 'Introt', roll: 'berattare', sprak: 'sv', utkast: true, stil: 'in Swedish, like a tale told by the fireside: warm, slow and slightly melancholic', text: 'Det här är ingen berättelse om hjältar och skurkar. Det är en berättelse om vad det kostar när ingen backar.' },
 
     // ── Riachuelo del 1: maskinrummet ──
-    { id: 'maskin_eldare', scen: 'Maskinrummet', roll: 'eldare', sprak: 'es', text: '¡Si está apenas húmeda, maquinista!', sv: 'Den är bara lite fuktig, maquinista!' },
+    { id: 'maskin_eldare', scen: 'Maskinrummet', roll: 'eldare', sprak: 'es', text: '¡Si está apenas húmeda, karai maquinista!', sv: 'Den är bara lite fuktig, herr maskinist!' },
     { id: 'maskin_framme', scen: 'Maskinrummet', roll: 'meza', sprak: 'es', text: 'Buen trabajo ahí abajo, maquinista. Llegamos a tiempo.', sv: 'Bra jobbat där nere, maskinist. Vi är framme i tid.' },
 
     // ── Riachuelo del 2: samtalet på bryggan (skrivet av Gemini) ──
@@ -42,26 +42,26 @@ FT.TAL = {
     { id: 'resa_samtal_03', scen: 'Bryggan på Tacuarí', roll: 'meza', sprak: 'es', forfattare: 'Gemini', stil: 'hesitant and a little exasperated but still formal and polite, Paraguayan Spanish accent',
       text: '¿Y si tan solo avanzáramos a la marcha más lenta posible? Comprendo, ¡caramba!, la necesidad de no ser un blanco inmóvil, mas un avance cauteloso reduce el peligro de encallar o embestirnos entre nosotros. Sería harto lamentable que nos hundiéramos solos antes siquiera de avistar al enemigo.',
       sv: 'Och om vi bara gick fram i lägsta möjliga fart? Jag förstår, caramba, att vi inte får bli ett stillastående mål, men en försiktig framfart minskar risken att gå på grund eller ramma varandra. Det vore mycket beklagligt om vi sänkte oss själva innan vi ens fått syn på fienden.' },
-    { id: 'resa_samtal_04', scen: 'Bryggan på Tacuarí', roll: 'general', sprak: 'es', forfattare: 'Gemini', regi_es: 'Niega con la cabeza con una sonrisa amarga y serena', regi: 'Skakar på huvudet med ett bittert och stilla leende', stil: 'shaking his head with a bitter, calm smile; cutting, blunt and slow, rising to stern authority at the end, Paraguayan Spanish accent',
-      text: '¡Bah! Pues pruébelo usted si tanto se le antoja. Ordene a sus maquinistas que se arrastren a dos nudos y observe lo que ocurre. El primer cañonazo desde la costa fallará por cincuenta varas. El siguiente caerá un poco más cerca. Y antes de que alcance usted a murmurar la palabra "prudencia", ya habrán ajustado la puntería y reducido sus finos vapores a leña humeante. Esto no es un maldito ejercicio de salón, comandante. Olvídese de esperar su turno. Si quiere conservar sus barcos en una pieza, más le vale mantener el vapor a presión, se crucen los rumbos o no. De lo contrario, nos tocará volver nadando hasta Asunción.',
-      sv: 'Bah! Pröva det då, om ni så gärna vill. Beordra era maskinister att krypa fram i två knop och se vad som händer. Det första kanonskottet från stranden missar med femtio varas. Nästa landar lite närmare. Och innan ni hunnit mumla ordet försiktighet har de justerat siktet och gjort era fina ångare till rykande ved. Det här är ingen förbaskad salongsövning, kommendörn. Glöm att vänta på er tur. Vill ni behålla era fartyg hela gör ni bäst i att hålla ångtrycket uppe, vare sig kurserna korsas eller inte. Annars får vi simma hem till Asunción.' },
+    { id: 'resa_samtal_04', scen: 'Bryggan på Tacuarí', roll: 'general', sprak: 'es', forfattare: 'Gemini', regi_es: 'Niega con la cabeza con una sonrisa amarga y serena', regi: 'Skakar på huvudet med ett bittert och stilla leende', stil: 'shaking his head with a bitter, calm smile; cutting, blunt and slow, rising to stern authority at the end, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way',
+      text: '¡Bah! Pues pruébelo usted si tanto se le antoja, che ra\'a. Ordene a sus maquinistas que se arrastren a dos nudos y observe lo que ocurre. El primer cañonazo desde la costa fallará por cincuenta varas. El siguiente caerá un poco más cerca. Y antes de que alcance usted a murmurar la palabra "prudencia", ya habrán ajustado la puntería y reducido sus finos vapores a leña humeante. Esto no es un maldito ejercicio de salón, comandante. Olvídese de esperar su turno. ¡Pya\'e, pya\'e! Si quiere conservar sus barcos en una pieza, más le vale mantener el vapor a presión, se crucen los rumbos o no. De lo contrario, nos tocará volver nadando hasta Asunción.',
+      sv: 'Bah! Pröva det då, om ni så gärna vill, min vän. Beordra era maskinister att krypa fram i två knop och se vad som händer. Det första kanonskottet från stranden missar med femtio varas. Nästa landar lite närmare. Och innan ni hunnit mumla ordet försiktighet har de justerat siktet och gjort era fina ångare till rykande ved. Det här är ingen förbaskad salongsövning, kommendörn. Glöm att vänta på er tur. Fort, fort! Vill ni behålla era fartyg hela gör ni bäst i att hålla ångtrycket uppe, vare sig kurserna korsas eller inte. Annars får vi simma hem till Asunción.' },
 
     // ── Riachuelo del 2: rop under resan ──
-    { id: 'resa_kanon', scen: 'Resan nerför floden', roll: 'utkik', sprak: 'es', text: '¡Cañonazo desde la orilla! ¡Nos están apuntando!', sv: 'Kanonskott från stranden! De siktar på oss!' },
+    { id: 'resa_kanon', scen: 'Resan nerför floden', roll: 'utkik', sprak: 'es', text: '¡Cháke! ¡Cañonazo desde la orilla! ¡Nos están apuntando!', sv: 'Se upp! Kanonskott från stranden! De siktar på oss!' },
     { id: 'resa_tyst', scen: 'Resan nerför floden', roll: 'utkik', sprak: 'es', text: 'Se callaron. Ya no nos alcanzan.', sv: 'De har tystnat. De når oss inte längre.' },
     { id: 'resa_vand', scen: 'Resan nerför floden', roll: 'lots', sprak: 'es', text: 'Punto de viraje a la vista, comandante.', sv: 'Vändpunkten i sikte, kommendör.' },
-    { id: 'resa_grund', scen: 'Resan nerför floden', roll: 'matros', sprak: 'es', text: '¡Encallamos! ¡Estamos sobre el banco de arena!', sv: 'Vi har gått på grund! Vi sitter på sandbanken!' },
-    { id: 'resa_krock', scen: 'Resan nerför floden', roll: 'matros', sprak: 'es', text: '¡Nos embistieron! ¡Revisen el casco!', sv: 'De törnade mot oss! Se över skrovet!' },
+    { id: 'resa_grund', scen: 'Resan nerför floden', roll: 'matros', sprak: 'es', text: '¡Ñandejára! ¡Encallamos en el banco de arena!', sv: 'Herregud! Vi har gått på grund på sandbanken!' },
+    { id: 'resa_krock', scen: 'Resan nerför floden', roll: 'matros', sprak: 'es', text: '¡Nos embistieron! ¡Revisen el casco, pya\'e!', sv: 'De törnade mot oss! Se över skrovet, fort!' },
 
     // ── Riachuelo del 3: rop i sjöslaget ──
     { id: 'sjo_anfall', scen: 'Sjöslaget', roll: 'meza', sprak: 'es', text: '¡Adelante, muchachos! ¡Antes de que levanten presión!', sv: 'Framåt, pojkar! Innan de hinner få upp ångan!' },
     { id: 'sjo_eld', scen: 'Sjöslaget', roll: 'kanonjar', sprak: 'es', text: '¡Fuego!', sv: 'Eld!' },
-    { id: 'sjo_aentring', scen: 'Sjöslaget', roll: 'kanonjar', sprak: 'es', text: '¡Garfios! ¡Al abordaje!', sv: 'Änterhakar! Äntra!' },
+    { id: 'sjo_aentring', scen: 'Sjöslaget', roll: 'kanonjar', sprak: 'es', text: '¡Garfios! ¡Al abordaje! ¡Jaha!', sv: 'Änterhakar! Äntra! Nu går vi!' },
     { id: 'sjo_erovrad', scen: 'Sjöslaget', roll: 'matros', sprak: 'es', text: '¡El barco es nuestro! ¡Arríen su bandera!', sv: 'Skeppet är vårt! Hala deras flagga!' },
     { id: 'sjo_traff', scen: 'Sjöslaget', roll: 'matros', sprak: 'es', text: '¡Nos han dado, comandante!', sv: 'Vi är träffade, kommendör!' },
-    { id: 'sjo_barroso', scen: 'Sjöslaget', roll: 'utkik', sprak: 'es', text: '¡El Amazonas viene a toda máquina! ¡Quiere embestirnos!', sv: 'Amazonas kommer i full fart! Han vill ramma oss!' },
+    { id: 'sjo_barroso', scen: 'Sjöslaget', roll: 'utkik', sprak: 'es', text: '¡Cháke! ¡El Amazonas viene a toda máquina! ¡Quiere embestirnos!', sv: 'Se upp! Amazonas kommer i full fart! Han vill ramma oss!' },
     { id: 'sjo_loss', scen: 'Sjöslaget', roll: 'utkik', sprak: 'es', text: '¡El brasileño leva anclas!', sv: 'Brasilianaren lättar ankar!' },
-    { id: 'sjo_sjunker', scen: 'Sjöslaget', roll: 'matros', sprak: 'es', text: '¡Se hunde! ¡A los botes!', sv: 'Hon sjunker! Till båtarna!' },
+    { id: 'sjo_sjunker', scen: 'Sjöslaget', roll: 'matros', sprak: 'es', text: '¡Se hunde! ¡A los botes, pya\'e!', sv: 'Hon sjunker! Till båtarna, fort!' },
     { id: 'sjo_grund', scen: 'Sjöslaget', roll: 'matros', sprak: 'es', text: '¡Encallamos, comandante!', sv: 'Vi har gått på grund, kommendör!' },
     { id: 'sjo_slut', scen: 'Sjöslaget', roll: 'meza', sprak: 'es', text: 'Se acabó. Recojan a los heridos, de los dos lados.', sv: 'Det är över. Ta hand om de sårade, på båda sidor.' },
 
@@ -77,6 +77,7 @@ FT.TAL = {
   ]
 };
 // Geminis anteckningar om 1860-talets språk, visas under samtalet på bryggan
+// (Ordlistan nedan är Geminis anteckningar.)
 FT.TAL.ordlista = [
   ['¡Válgame Dios!', 'Milde himmel. Så uttryckte en högre officer chockad misstro utan att tappa värdigheten.'],
   ['Cálculo de escritorio', 'Skrivbordskalkyl. En elak pik på den tiden: du räknar på papper i stället för att förstå verkligheten i fält.'],
@@ -84,6 +85,15 @@ FT.TAL.ordlista = [
   ['Los porteños', 'Folket från Buenos Aires, och i förlängningen argentinarna.'],
   ['Cincuenta varas', 'Femtio varas. Det gamla spanska längdmåttet vara är ungefär 84 centimeter.'],
   ['Un maldito ejercicio de salón', 'En förbaskad salongsövning. Maldito var starkt ur munnen på en hög chef, och salongsövning var den värsta förolämpningen mot en militär.']
+];
+// Guaraní i replikerna. Soldaterna talade guaraní, och från 1867 kom krigstidningar helt på guaraní.
+FT.TAL.guarani = [
+  ['Karai', 'Herr, señor. På guaraní kallades López Karai Guasu, den store herren.'],
+  ['Che ra\'a', 'Min vän. Ur generalens mun blir det mest överlägset.'],
+  ['Pya\'e', 'Fort, snabbt. Pya\'e, pya\'e betyder raska på.'],
+  ['¡Cháke!', 'Se upp! Lever kvar i paraguayansk spanska än i dag.'],
+  ['Ñandejára', 'Vår Herre, Gud. Ett utrop när något går riktigt snett.'],
+  ['Jaha', 'Nu går vi. Ett vi som inkluderar den man talar till.']
 ];
 FT.TAL.rad = function (id) { for (var i = 0; i < FT.TAL.rader.length; i++) if (FT.TAL.rader[i].id === id) return FT.TAL.rader[i]; return null; };
 FT.TAL.scen = function (namn) { return FT.TAL.rader.filter(function (r) { return r.scen === namn; }); };

@@ -4,7 +4,7 @@ Det här manuset samlar varje replik och all berättarröst i fälttåget, utom 
 
 Rollfigurerna talar spanska, och spelet visar den svenska översättningen som text. Berättaren och budbäraren talar svenska.
 
-**Omfång:** 62 repliker, 10 848 tecken, ungefär 13 minuter tal. Repliker märkta *utkast* hör till delar som inte är byggda än (introt och sluten).
+**Omfång:** 62 repliker, 10 915 tecken, ungefär 13 minuter tal. Repliker märkta *utkast* hör till delar som inte är byggda än (introt och sluten).
 
 ## Röster
 
@@ -12,12 +12,12 @@ Rollfigurerna talar spanska, och spelet visar den svenska översättningen som t
 |---|---|---|
 | Berättaren | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried |
 | Jefe de la Escuadra (kommendör Meza) | Iapetus | in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent |
-| Comandante en Jefe (generalen från López stab) | Algenib | in a dry, sardonic and blunt tone, unhurried and amused, Paraguayan Spanish accent |
-| Utkiken | Puck | shouting urgently from a ship mast at night, Paraguayan Spanish accent |
+| Comandante en Jefe (generalen från López stab) | Algenib | in a dry, sardonic and blunt tone, unhurried and amused, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way |
+| Utkiken | Puck | shouting urgently from a ship mast at night, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way |
 | Lotsen | Achird | calling out calmly but clearly, Paraguayan Spanish accent |
-| Kanonjären | Fenrir | shouting a sharp command over cannon noise, Paraguayan Spanish accent |
-| Matrosen | Zubenelgenubi | shouting in alarm, out of breath, Paraguayan Spanish accent |
-| Eldaren | Umbriel | defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent |
+| Kanonjären | Fenrir | shouting a sharp command over cannon noise, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way |
+| Matrosen | Zubenelgenubi | shouting in alarm, out of breath, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way |
+| Eldaren | Umbriel | defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way |
 | Budbäraren | Sadachbia | in Swedish, out of breath and urgent, like a military messenger reporting to his commander |
 
 ## Så gör du rösterna
@@ -63,9 +63,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Eldaren** · `maskin_eldare`
 
-> ¡Si está apenas húmeda, maquinista!
+> ¡Si está apenas húmeda, karai maquinista!
 >
-> *Den är bara lite fuktig, maquinista!*
+> *Den är bara lite fuktig, herr maskinist!*
 
 **Jefe de la Escuadra (kommendör Meza)** · `maskin_framme`
 
@@ -99,17 +99,17 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 *(Niega con la cabeza con una sonrisa amarga y serena)*
 
-> ¡Bah! Pues pruébelo usted si tanto se le antoja. Ordene a sus maquinistas que se arrastren a dos nudos y observe lo que ocurre. El primer cañonazo desde la costa fallará por cincuenta varas. El siguiente caerá un poco más cerca. Y antes de que alcance usted a murmurar la palabra "prudencia", ya habrán ajustado la puntería y reducido sus finos vapores a leña humeante. Esto no es un maldito ejercicio de salón, comandante. Olvídese de esperar su turno. Si quiere conservar sus barcos en una pieza, más le vale mantener el vapor a presión, se crucen los rumbos o no. De lo contrario, nos tocará volver nadando hasta Asunción.
+> ¡Bah! Pues pruébelo usted si tanto se le antoja, che ra'a. Ordene a sus maquinistas que se arrastren a dos nudos y observe lo que ocurre. El primer cañonazo desde la costa fallará por cincuenta varas. El siguiente caerá un poco más cerca. Y antes de que alcance usted a murmurar la palabra "prudencia", ya habrán ajustado la puntería y reducido sus finos vapores a leña humeante. Esto no es un maldito ejercicio de salón, comandante. Olvídese de esperar su turno. ¡Pya'e, pya'e! Si quiere conservar sus barcos en una pieza, más le vale mantener el vapor a presión, se crucen los rumbos o no. De lo contrario, nos tocará volver nadando hasta Asunción.
 >
-> *Bah! Pröva det då, om ni så gärna vill. Beordra era maskinister att krypa fram i två knop och se vad som händer. Det första kanonskottet från stranden missar med femtio varas. Nästa landar lite närmare. Och innan ni hunnit mumla ordet försiktighet har de justerat siktet och gjort era fina ångare till rykande ved. Det här är ingen förbaskad salongsövning, kommendörn. Glöm att vänta på er tur. Vill ni behålla era fartyg hela gör ni bäst i att hålla ångtrycket uppe, vare sig kurserna korsas eller inte. Annars får vi simma hem till Asunción.*
+> *Bah! Pröva det då, om ni så gärna vill, min vän. Beordra era maskinister att krypa fram i två knop och se vad som händer. Det första kanonskottet från stranden missar med femtio varas. Nästa landar lite närmare. Och innan ni hunnit mumla ordet försiktighet har de justerat siktet och gjort era fina ångare till rykande ved. Det här är ingen förbaskad salongsövning, kommendörn. Glöm att vänta på er tur. Fort, fort! Vill ni behålla era fartyg hela gör ni bäst i att hålla ångtrycket uppe, vare sig kurserna korsas eller inte. Annars får vi simma hem till Asunción.*
 
 ## Resan nerför floden
 
 **Utkiken** · `resa_kanon`
 
-> ¡Cañonazo desde la orilla! ¡Nos están apuntando!
+> ¡Cháke! ¡Cañonazo desde la orilla! ¡Nos están apuntando!
 >
-> *Kanonskott från stranden! De siktar på oss!*
+> *Se upp! Kanonskott från stranden! De siktar på oss!*
 
 **Utkiken** · `resa_tyst`
 
@@ -125,15 +125,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Matrosen** · `resa_grund`
 
-> ¡Encallamos! ¡Estamos sobre el banco de arena!
+> ¡Ñandejára! ¡Encallamos en el banco de arena!
 >
-> *Vi har gått på grund! Vi sitter på sandbanken!*
+> *Herregud! Vi har gått på grund på sandbanken!*
 
 **Matrosen** · `resa_krock`
 
-> ¡Nos embistieron! ¡Revisen el casco!
+> ¡Nos embistieron! ¡Revisen el casco, pya'e!
 >
-> *De törnade mot oss! Se över skrovet!*
+> *De törnade mot oss! Se över skrovet, fort!*
 
 ## Sjöslaget
 
@@ -151,9 +151,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Kanonjären** · `sjo_aentring`
 
-> ¡Garfios! ¡Al abordaje!
+> ¡Garfios! ¡Al abordaje! ¡Jaha!
 >
-> *Änterhakar! Äntra!*
+> *Änterhakar! Äntra! Nu går vi!*
 
 **Matrosen** · `sjo_erovrad`
 
@@ -169,9 +169,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Utkiken** · `sjo_barroso`
 
-> ¡El Amazonas viene a toda máquina! ¡Quiere embestirnos!
+> ¡Cháke! ¡El Amazonas viene a toda máquina! ¡Quiere embestirnos!
 >
-> *Amazonas kommer i full fart! Han vill ramma oss!*
+> *Se upp! Amazonas kommer i full fart! Han vill ramma oss!*
 
 **Utkiken** · `sjo_loss`
 
@@ -181,9 +181,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Matrosen** · `sjo_sjunker`
 
-> ¡Se hunde! ¡A los botes!
+> ¡Se hunde! ¡A los botes, pya'e!
 >
-> *Hon sjunker! Till båtarna!*
+> *Hon sjunker! Till båtarna, fort!*
 
 **Matrosen** · `sjo_grund`
 
@@ -363,3 +363,14 @@ Geminis anteckningar om uttrycken i samtalet på bryggan:
 - **Los porteños**: Folket från Buenos Aires, och i förlängningen argentinarna.
 - **Cincuenta varas**: Femtio varas. Det gamla spanska längdmåttet vara är ungefär 84 centimeter.
 - **Un maldito ejercicio de salón**: En förbaskad salongsövning. Maldito var starkt ur munnen på en hög chef, och salongsövning var den värsta förolämpningen mot en militär.
+
+## Guaraní
+
+Generalen och besättningen blandar in guaraní, som paraguayanska soldater och sjömän talade. Kommendör Meza håller sig till korrekt kastiljanska. Guaraní-orden i Geminis samtal är tillagda efteråt.
+
+- **Karai**: Herr, señor. På guaraní kallades López Karai Guasu, den store herren.
+- **Che ra'a**: Min vän. Ur generalens mun blir det mest överlägset.
+- **Pya'e**: Fort, snabbt. Pya'e, pya'e betyder raska på.
+- **¡Cháke!**: Se upp! Lever kvar i paraguayansk spanska än i dag.
+- **Ñandejára**: Vår Herre, Gud. Ett utrop när något går riktigt snett.
+- **Jaha**: Nu går vi. Ett vi som inkluderar den man talar till.
