@@ -204,12 +204,12 @@ Förlagan är tavlan Krigets träd. Hela trädet, uppdragen, sluten och alla öp
 
 | Spelare | Svärdet | Bordet | Folket | Mildare slut | Historiskt slut |
 |---|---|---|---|---|---|
-| Generalen, skicklig | 52 % | 11 % | 0 % | 8 % | 29 % |
-| Generalen, vanlig | 13 % | 10 % | 0 % | 17 % | 61 % |
-| Diplomaten, skicklig | 27 % | 58 % | 0 % | 12 % | 3 % |
-| Diplomaten, vanlig | 9 % | 53 % | 0 % | 23 % | 16 % |
-| Folkets vän, skicklig | 28 % | 24 % | 34 % | 4 % | 11 % |
-| Folkets vän, vanlig | 7 % | 14 % | 38 % | 8 % | 35 % |
+| Generalen, skicklig | 50 % | 10 % | 0 % | 10 % | 30 % |
+| Generalen, vanlig | 13 % | 8 % | 0 % | 15 % | 65 % |
+| Diplomaten, skicklig | 27 % | 63 % | 0 % | 8 % | 3 % |
+| Diplomaten, vanlig | 9 % | 57 % | 0 % | 20 % | 14 % |
+| Folkets vän, skicklig | 29 % | 25 % | 32 % | 3 % | 11 % |
+| Folkets vän, vanlig | 6 % | 17 % | 41 % | 7 % | 30 % |
 
 Skicklig betyder seger eller bättre i 70 procent av slagen, vanlig i 45 procent. Att diplomaten och folkets vän så ofta slutar i Svärdet beror på dörren 1865: den kräver fyra segrar i rad men inga sparade poäng. Trösklarna är en första gissning och behöver provspelas av människor.
 

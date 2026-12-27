@@ -287,7 +287,7 @@ Alla uppdrag är skisser: kortet med uppdragsgivaren finns, och utfallet påverk
 
 ### Ner till pampan
 
-- **Akt II**, väg: Bordet. Knackar på inför: Curupayty, Förfölja eller förhandla?
+- **Akt II**, väg: Bordet. Knackar på inför: Förfölja eller förhandla?, Koleran, Medlarna.
 - **Uppdragsgivare:** En montonero från Cuyo. Dammig efter veckor över pampan, med en proklamation i bältet.
 - **Vad det gäller:** Felipe Varela reser provinserna mot Mitre och vill ha fred med Paraguay. Hjälp honom, så blir freden lättare att vinna.
 - **Om det lyckas:** Diplomati +2: provinserna reser sig mot kriget.
@@ -352,7 +352,7 @@ Alla uppdrag är skisser: kortet med uppdragsgivaren finns, och utfallet påverk
 
 ## Det som är oklart
 
-Här är alla 34 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart?
+Här är alla 34 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### I trädet
 

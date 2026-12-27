@@ -358,6 +358,7 @@ function minnesstund(n, klar) {
   if (FT.Tal) FT.Tal.tyst();
   var rader = K.text(n), lugn = TEST || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var d = document.createElement('div'); d.id = 'kr-minne'; if (lugn) d.className = 'lugn';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Minnesstund vid Acosta Ñu');
   d.innerHTML = '<div class="kr-minne-inne">' + rader.map(function (t, i) { return '<p style="animation-delay:' + (i * 3) + 's">' + esc(t) + '</p>'; }).join('') +
     '<button class="lank" data-kr="minne-klar" style="animation-delay:' + (rader.length * 3 + 1.5) + 's">Gå vidare</button></div>';
   document.body.appendChild(d);

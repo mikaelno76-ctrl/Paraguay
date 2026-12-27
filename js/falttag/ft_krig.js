@@ -341,7 +341,8 @@ K.UPPDRAG = [
       ja: 'Låt Rojas gå in', nej: 'Inte nu' },
     lyckat: { text: 'Rojas hittar patrullen i gryningen, oskadd och mycket tyst. Vad som hände i skogen berättar han aldrig, men sedan den natten ligger det alltid lite tobak på en stubbe utanför lägret.', fn: function (S, not) { poang(S, 'folk', 1, not, 'soldaterna sover lugnare'); } },
     misslyckat: { text: 'Rojas kommer ut ur skogen ensam, utan hatt och med brutna revben. Patrullen hittar hem själv två dagar senare. Ingen av dem vill tala om saken.' } },
-  { id: 'pampan', akt: 1, axel: 'bordet', namn: 'Ner till pampan', vid: ['curupayty', 'val_curupayty'], status: 'skiss',
+  // Upproren i de argentinska provinserna kom efter Curupayty (Varelas proklamation är från december 1866)
+  { id: 'pampan', akt: 1, axel: 'bordet', namn: 'Ner till pampan', vid: ['val_curupayty', 'koleran', 'medlarna'], status: 'skiss',
     kort: 'Felipe Varela reser provinserna mot Mitre och vill ha fred med Paraguay. Hjälp honom, så blir freden lättare att vinna.',
     oklart: 'Inte byggt. Pampasmiljön finns i närstriden. Ska uppdraget vara ritt, strid, förhandling eller en blandning?',
     besok: { titel: 'En montonero från Cuyo', plats: 'Dammig efter veckor över pampan, med en proklamation i bältet', figur: 'hatt', halsning: '¡Viva la Unión Americana!', halsningSv: 'Leve den amerikanska unionen!',
