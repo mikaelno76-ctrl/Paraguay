@@ -1,0 +1,585 @@
+/* Fälttåget – KRIGET (ft_krig.js): trädet som knyter ihop hela spelet.
+   Förlagan är tavlan "Krigets träd". Här står vad som följer på vad:
+
+   - Fem akter med historiska slag och moment i tur och ordning. Ingen öppen karta.
+   - Betyget avgör grenen: en lysande seger (ibland seger) öppnar en "vad om"-gren,
+     annars följer kriget historien. Går det bättre eller sämre än i historien flyttas
+     LÄGET ett steg, och läget ger fler eller färre prestige i nästa slag.
+   - Vägval: några få ställen där spelaren väljer mellan två vägar.
+   - Uppdrag knackar på mellan slagen. Spelaren väljer om elitstyrkan ger sig ut.
+   - Dörrar: ställen där kriget kan ta slut. De sena dörrarna kräver sparade poäng:
+     TEKNIK (Svärdet), DIPLOMATI (Bordet) och FOLKETS STÖD (Folket).
+     Poängen kommer från Pulsens besökare, uppdragen, vissa segrar och (i hela spelet)
+     från forskning och fördrag.
+
+   Märkning av det som inte är färdigt:
+     status 'klar'   går att spela nu
+     status 'skiss'  inte byggt: avgörs tills vidare genom att spelaren väljer utfall
+     status 'utkast' texten finns, men bild, ljud eller form saknas
+     oklart: '...'   en fråga som behöver bestämmas (visas i spelet och i docs/KRIGETS_TRAD.md)
+
+   Ren logik utan DOM, så den kan provköras i Node (test/krig_test.js).
+   Tillståndet S sparas av ft_krig_ui.js under nyckeln falttag_krig_v1. */
+(function (root) {
+'use strict';
+var FT = root.FT = root.FT || {};
+var K = FT.Krig = {};
+var RANG = { nederlag: 0, taktisk: 1, seger: 2, lysande: 3 };
+K.RANG = RANG;
+K.GRAD = { lysande: 'Lysande seger', seger: 'Seger', taktisk: 'Taktisk seger', nederlag: 'Nederlag' };
+function minst(g, krav) { return g != null && RANG[g] >= RANG[krav]; }
+function sg(g) { return minst(g, 'seger'); }
+function klam(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+K.AKTER = [
+  { nr: 'I', namn: 'Offensiven', ar: '1864–1865' },
+  { nr: 'II', namn: 'Invasionen', ar: '1866' },
+  { nr: 'III', namn: 'Humaitá', ar: '1867–1868' },
+  { nr: 'IV', namn: 'Dezembrada', ar: 'december 1868' },
+  { nr: 'V', namn: 'Cordilleran', ar: '1869–1870' }
+];
+// Så mycket sparat som dörrarna kräver. Siffrorna är en första gissning (se K.FRAGOR).
+K.TROSKEL = { svard1867: 3, svard1868: 5, bord1866: 3, bord1867: 6, folket: 5 };
+var T = K.TROSKEL;
+var LAGE = { '3': 'stort övertag', '2': 'övertag', '1': 'litet övertag', '0': 'jämnt', '-1': 'pressat', '-2': 'hårt pressat', '-3': 'desperat' };
+K.lageText = function (l) { return LAGE[String(klam(l || 0, -3, 3))]; };
+K.PRESTIGE_PER_LAGE = 8;
+
+function flyttaLage(S, d, not, varfor) {
+  var fore = S.lage; S.lage = klam(S.lage + d, -3, 3);
+  if (S.lage !== fore) not.push(varfor + ' Läget: ' + K.lageText(S.lage) + '.');
+}
+function poang(S, slag, v, not, varfor) {
+  S.bonus[slag] += v;
+  var namn = { teknik: 'Teknik', dipl: 'Diplomati', folk: 'Folkets stöd' }[slag];
+  not.push(namn + ' +' + v + (varfor ? ': ' + varfor : '') + '.');
+}
+// Den kolonn spelaren inte leder vid Uruguayfloden 1865
+function andraKolonnen(S, annan, not) {
+  var namn = annan === 'yatay' ? 'Duartes kolonn vid Yatay' : 'Estigarribias kolonn vid Uruguaiana';
+  if (S.flag.urquiza || S.flag.blancos) {
+    S.res[annan] = 'seger';
+    not.push(namn + ' slåss utan dig och vinner: ' + (S.flag.urquiza ? 'Urquizas ryttare har ridit hem' : 'Blancos håller Paysandú och binder Flores armé') + '.');
+  } else {
+    S.res[annan] = 'nederlag';
+    not.push(namn + ' slåss utan dig och går under, som i historien.');
+  }
+}
+
+var PROLOG_SLUT = 'November 1864. Den brasilianska ångaren Marquês de Olinda går uppför Paraguayfloden med Mato Grossos nye guvernör ombord. López skickar kanonbåten Tacuarí efter den. När ångaren förs tillbaka till Asunción finns det ingen väg tillbaka.';
+
+// ═════════ Noderna ═════════
+var N = [
+  // ── Akt I: Offensiven ──
+  { id: 'prolog', akt: 0, typ: 'scen', status: 'utkast', namn: 'Prolog: klassrummet', datum: 'november 1864', ym: [1864, 11],
+    kort: 'En saga om en klass vid de stora floderna, och om en ångare som förs tillbaka till Asunción.',
+    text: function () { var t = FT.TAL && FT.TAL.scen ? FT.TAL.scen('Introt').map(function (r) { return r.text; }) : []; t.push(PROLOG_SLUT); return t; },
+    tal: function () { var t = FT.TAL && FT.TAL.scen ? FT.TAL.scen('Introt').map(function (r) { return r.id; }) : []; t.push('krig_prolog_1'); return t; },
+    egenText: [PROLOG_SLUT],
+    oklart: 'Introt är bara text än så länge. Ska klassrummet ritas och animeras, och i vilken stil?',
+    till: function () { return 'val_ns'; } },
+  { id: 'val_ns', akt: 0, typ: 'val', namn: 'Norr eller söder?', datum: 'december 1864', ym: [1864, 12],
+    kort: 'Armén står redo. Mato Grosso i norr, eller Paraguays vänner i Uruguay i söder?',
+    text: ['Armén står redo. Norrut ligger Mato Grosso, nästan oförsvarat och fullt av vapen och krut. Söderut, 620 kilometer bort genom Corrientes träsk, håller Paraguays vänner i Uruguay på att förlora Paysandú.', 'Du hinner bara med det ena.'],
+    val: [
+      { id: 'norr', text: 'Norrut, mot Mato Grosso', hjalp: 'Som i historien: Fort Coimbra och krutförråden.', till: 'coimbra', puls: ['svard', 0.6] },
+      { id: 'soder', text: 'Söderut, mot Paysandú', hjalp: 'Vad om: en ilmarsch för att rädda Blancos innan staden faller.', till: 'h_paysandu', puls: ['bordet', 0.5] }] },
+  { id: 'coimbra', akt: 0, typ: 'slag', hist: 'seger', namn: 'Fort Coimbra', datum: '27–28 december 1864', ym: [1864, 12],
+    efter: function (S, g, x, not) { if (g === 'lysande') not.push('Lysande seger: vägen uppför floden mot Cuiabá ligger öppen.'); },
+    till: function (S, g) { return g === 'lysande' ? 'h_cuiaba' : 'corrientes'; } },
+  { id: 'h_cuiaba', akt: 0, typ: 'slag', hyp: true, namn: 'Marschen mot Cuiabá', datum: 'januari 1865', ym: [1865, 1],
+    efter: function (S, g, x, not) { if (sg(g)) poang(S, 'teknik', 1, not, 'krutförråden i Cuiabá'); },
+    till: function () { return 'corrientes'; } },
+  { id: 'h_paysandu', akt: 0, typ: 'moment', hyp: true, spel: 'marsch', namn: 'Ilmarschen mot Paysandú', datum: 'december 1864', ym: [1864, 12],
+    efter: function (S, g, x, not) { if (sg(g)) { S.flag.blancos = true; poang(S, 'dipl', 1, not, 'Blancos håller Paysandú'); } },
+    till: function () { return 'corrientes'; } },
+  { id: 'corrientes', akt: 0, typ: 'slag', hist: 'seger', namn: 'Corrientes', datum: '13–14 april 1865', ym: [1865, 4],
+    till: function () { return 'riachuelo'; } },
+  { id: 'riachuelo', akt: 0, typ: 'moment', hist: 'nederlag', spel: 'riachuelo', namn: 'Riachuelo', datum: '11 juni 1865', ym: [1865, 6],
+    kort: 'Krigets avgörande flodslag i tre delar: maskinrummet på Yberá, resan nerför Paraná i mörkret och sjöslaget där du styr Tacuarí.',
+    efter: function (S, g, x, not) { if (sg(g)) { poang(S, 'teknik', 1, not, 'erövrade brasilianska skepp'); not.push('Seger vid Riachuelo: Paraná ligger öppen, och flottan går mot Goya.'); } },
+    till: function (S, g) { return sg(g) ? 'h_goya' : 'val_kolonn'; } },
+  { id: 'h_goya', akt: 0, typ: 'slag', hyp: true, namn: 'Flodslaget vid Goya', datum: 'juli 1865', ym: [1865, 7],
+    till: function () { return 'val_kolonn'; } },
+  { id: 'val_kolonn', akt: 0, typ: 'val', namn: 'Vilken kolonn?', datum: 'augusti 1865', ym: [1865, 8], fore: ['cuevas'],
+    kort: 'Två kolonner går söderut längs Uruguayfloden, en på var strand. Du kan bara leda den ena.',
+    text: ['Två kolonner går söderut längs Uruguayfloden, en på var strand: Estigarribia med huvudstyrkan mot Uruguaiana på den östra, major Duarte med omkring 3 000 man mot Yatay på den västra.', 'Du kan bara vara på ett ställe. Den andra kolonnen får klara sig själv.'],
+    oklart: 'Den kolonn du inte leder avgörs just nu av en enkel regel: den går under som i historien, om inte Urquiza-uppdraget har lyckats eller Paysandú har hållit. Är det rätt regel, eller ska båda slagen spelas?',
+    val: [
+      { id: 'uruguaiana', text: 'Led Estigarribia mot Uruguaiana', hjalp: 'Den östra stranden, in i Rio Grande do Sul.', till: 'uruguaiana' },
+      { id: 'yatay', text: 'Led Duarte vid Yatay', hjalp: 'Den västra stranden, mot Flores mångdubbelt starkare armé.', till: 'yatay' }] },
+  { id: 'uruguaiana', akt: 0, typ: 'slag', hist: 'nederlag', namn: 'Uruguaiana', datum: 'augusti–18 september 1865', ym: [1865, 9],
+    efter: function (S, g, x, not) { andraKolonnen(S, 'yatay', not); if (sg(g)) not.push('Estigarribia bryter belägringen: vägen mot Porto Alegre ligger öppen.'); },
+    till: function (S, g) { return sg(g) ? 'h_alegrete' : 'patria'; } },
+  { id: 'yatay', akt: 0, typ: 'slag', hist: 'nederlag', namn: 'Yatay', datum: '17 augusti 1865', ym: [1865, 8],
+    efter: function (S, g, x, not) { andraKolonnen(S, 'uruguaiana', not); if (sg(g)) not.push('Duarte slår Flores: vägen mot Concordia ligger öppen.'); },
+    till: function (S, g) { return sg(g) ? 'h_concordia' : 'patria'; } },
+  { id: 'h_alegrete', akt: 0, typ: 'slag', hyp: true, namn: 'Vägen mot Porto Alegre', datum: 'oktober 1865', ym: [1865, 10],
+    till: function (S, g, x, not) { if (sg(g) && sg(S.res.yatay)) { not.push('Båda kolonnerna har segrat. De möts vid Uruguayfloden och går mot Montevideo.'); return 'h_montevideo'; } return 'patria'; } },
+  { id: 'h_concordia', akt: 0, typ: 'slag', hyp: true, namn: 'Concordia', datum: 'september 1865', ym: [1865, 9],
+    till: function (S, g, x, not) { if (sg(g) && sg(S.res.uruguaiana)) { not.push('Båda kolonnerna har segrat. De möts vid Uruguayfloden och går mot Montevideo.'); return 'h_montevideo'; } return 'patria'; } },
+  { id: 'h_montevideo', akt: 0, typ: 'slag', hyp: true, namn: 'Montevideo', datum: 'november 1865', ym: [1865, 11],
+    till: function (S, g) { return sg(g) ? 'd_svard_1865' : 'patria'; } },
+  { id: 'd_svard_1865', akt: 0, typ: 'dorr', slut: 'svard', ar: 1865, namn: 'Dörr: Svärdet 1865', kort: 'Montevideo faller. De allierade ger upp innan kriget hunnit bli långt.' },
+
+  // ── Akt II: Invasionen ──
+  { id: 'patria', akt: 1, typ: 'slag', hist: 'nederlag', namn: 'Paso de la Patria', datum: '16–23 april 1866', ym: [1866, 4], fore: ['corrales'],
+    till: function () { return 'bellaco'; } },
+  { id: 'bellaco', akt: 1, typ: 'slag', hist: 'taktisk', spel: 'slag', namn: 'Estero Bellaco', datum: '2 maj 1866', ym: [1866, 5],
+    till: function () { return 'tuyuti'; } },
+  { id: 'tuyuti', akt: 1, typ: 'slag', hist: 'nederlag', spel: 'slag', namn: 'Första Tuyutí', datum: '24 maj 1866', ym: [1866, 5],
+    efter: function (S, g, x, not) { if (g === 'lysande') not.push('Lysande seger: den allierade armén vacklar. Driv dem i floden!'); },
+    till: function (S, g) { return g === 'lysande' ? 'h_patria' : 'samtal_mitre'; } },
+  { id: 'h_patria', akt: 1, typ: 'slag', hyp: true, spel: 'slag', namn: 'Driv dem i floden', datum: 'slutet av maj 1866', ym: [1866, 5],
+    till: function () { return 'samtal_mitre'; } },
+  { id: 'samtal_mitre', akt: 1, typ: 'samtal', hist: 'taktisk', lageFri: true, status: 'skiss', namn: 'Yataytí Corá: samtalet med Mitre', datum: '12 september 1866', ym: [1866, 9], fore: ['yatayti', 'boqueron', 'curuzu'],
+    kort: 'López bjuder in den allierade befälhavaren till fredssamtal mellan linjerna. Ett bra samtal kan öppna vägen till fred med Argentina.',
+    oklart: 'Samtalet är en enkel flervalsversion. Ska det bli ett riktigt AI-samtal i flera rundor, som i den nya diplomatin?',
+    samtal: {
+      intro: ['12 september 1866, i en palmlund mellan linjerna. Mitre kommer ridande i enkel rock och gammal hatt. López bär paraduniform.', 'De ska tala i fem timmar. Du bestämmer hur marskalken lägger fram saken.'],
+      rundor: [
+        { lage: 'De två männen sitter av. Hur öppnar López?',
+          val: [{ t: 'Med blodet: det har flutit nog av det, på båda sidor.', p: 2, svar: 'Mitre nickar långsamt. Han har också skrivit brev till mödrar.' },
+            { t: 'Med räkningen: påminn om vad kriget har kostat de allierade.', p: 1, svar: 'Mitre känner siffrorna bättre än någon. Han säger ingenting.' },
+            { t: 'Med skulden: det var Brasilien som började, i Uruguay.', p: 0, svar: 'Mitre ser bort mot sina egna linjer. Det här har han hört förut.' }] },
+        { lage: 'Mitre svarar att han är bunden av fördraget: de allierade slutar inte så länge López sitter kvar vid makten.',
+          val: [{ t: 'Fråga vad Argentina själv vinner på att kriget fortsätter.', p: 2, svar: 'Det blir tyst länge. Provinserna där hemma gör uppror, och det vet båda.' },
+            { t: 'Öppna för gränserna: Misiones och Chaco går att tala om.', p: 2, svar: 'Mitre lutar sig fram. Det här är första gången någon nämner något konkret.' },
+            { t: 'Svara att en marskalk aldrig lämnar sitt land.', p: 0, svar: 'Mitre slår ut med händerna. Då finns det inte mycket mer att säga.' }] },
+        { lage: 'Solen står lågt. Någon tar fram konjak.',
+          val: [{ t: 'Byt ridspön som minne, och be honom lägga fram förslaget för sina allierade.', p: 2, svar: 'De byter ridspön. Mitre lovar att föra saken vidare.' },
+            { t: 'Bjud på cigarrer och tala om böcker en stund.', p: 1, svar: 'I en halvtimme är de två bildade herrar i en palmlund, och inget annat.' },
+            { t: 'Kräv ett svar före solnedgången.', p: 0, svar: 'Mitre reser sig. Han tar inte emot ultimatum i sitt eget krig.' }] }],
+      bra: 4,
+      slutBra: 'Mitre lovar ingenting, men han har lyssnat. I breven hem till Buenos Aires skriver han mer än han sa i palmlunden.',
+      slutKyligt: 'Samtalet är vänligt och leder ingenstans, som i historien. Tio dagar senare stormar de allierade Curupayty.' },
+    utfall: [{ g: 'seger', t: 'Ett bra samtal' }, { g: 'taktisk', t: 'Vänligt men resultatlöst', hist: true }],
+    efter: function (S, g, x, not) { if (sg(g)) { S.flag.samtal_bra = true; poang(S, 'dipl', 2, not, 'Mitre lyssnade i Yataytí Corá'); } },
+    till: function () { return 'curupayty'; } },
+  { id: 'curupayty', akt: 1, typ: 'slag', hist: 'seger', spel: 'slag', namn: 'Curupayty', datum: '22 september 1866', ym: [1866, 9],
+    till: function (S, g, x, not) {
+      if (g === 'lysande' || (S.flag.samtal_bra && sg(g))) return 'val_curupayty';
+      not.push('López låter segern rinna ut i sanden, som i historien. Armén gräver ner sig.');
+      return 'koleran';
+    } },
+  { id: 'val_curupayty', akt: 1, typ: 'val', namn: 'Förfölja eller förhandla?', datum: 'september 1866', ym: [1866, 9],
+    kort: 'Den allierade armén är skakad efter Curupayty. Vad gör du med segern?',
+    text: ['Den allierade armén är skakad efter Curupayty, och i Buenos Aires ropar tidningarna på fred. I historien gjorde López ingenting med segern.', 'Vad gör du?'],
+    val: [
+      { id: 'forfolj', text: 'Förfölj: motanfall mot Curuzú', hjalp: 'Díaz går till anfall innan Porto Alegres kår hunnit hämta sig.', till: 'h_curuzu', puls: ['svard', 1.0],
+        krav: function (S) { return S.res.curupayty === 'lysande'; }, kravText: 'Kräver lysande seger vid Curupayty.' },
+      { id: 'forhandla', text: 'Förhandla: en andra konferens med Mitre', hjalp: 'Försök ta Argentina ur kriget.', till: 'h_fred', puls: ['bordet', 1.0],
+        krav: function (S) { return !!S.flag.samtal_bra && sg(S.res.curupayty); }, kravText: 'Kräver ett bra samtal i Yataytí Corá och seger vid Curupayty.' },
+      { id: 'vanta', text: 'Gräv ner dig och vänta', hjalp: 'Som i historien.', till: 'koleran' }] },
+  { id: 'h_curuzu', akt: 1, typ: 'slag', hyp: true, namn: 'Motanfallet mot Curuzú', datum: 'oktober 1866', ym: [1866, 10],
+    krav: { slag: 'teknik', n: T.svard1867, text: 'En seger här avslutar kriget om du har sparat Teknik' },
+    till: function (S, g, x, not) {
+      if (!sg(g)) return 'koleran';
+      if (x.sp.teknik >= T.svard1867) return 'd_svard_1867';
+      not.push('Porto Alegres kår är slagen, men utan fler kanoner kan armén inte följa upp ända ner till floden (Teknik ' + x.sp.teknik + ' av ' + T.svard1867 + '). Kriget går vidare.');
+      return 'koleran';
+    } },
+  { id: 'd_svard_1867', akt: 1, typ: 'dorr', slut: 'svard', ar: 1867, namn: 'Dörr: Svärdet 1867', kort: 'Den allierade armén bryts vid Paraná.' },
+  { id: 'h_fred', akt: 1, typ: 'scen', hyp: true, status: 'utkast', namn: 'Fred med Argentina', datum: 'slutet av 1866', ym: [1866, 12],
+    kort: 'En andra konferens i Yataytí Corá. Mitre har uppror i provinserna och en slagen armé.',
+    text: ['Vad om. Mitre har uppror i provinserna och en slagen armé, och den här gången kommer han till palmlunden med fullmakt att förhandla för Argentina ensamt.', 'Allt du har byggt upp vid bordet sedan kriget började ligger nu i vågskålen.'],
+    krav: { slag: 'dipl', n: T.bord1866, text: 'Freden kräver Diplomati' },
+    oklart: 'Fredsförhandlingen är bara en text som avgörs av sparade poäng. Ska den bli ett samtal att spela, och vad får Argentina?',
+    till: function (S, g, x, not) {
+      if (x.sp.dipl >= T.bord1866) return 'd_bord_1866';
+      not.push('Mitre vill, men han vågar inte bryta med Brasilien för så lite (Diplomati ' + x.sp.dipl + ' av ' + T.bord1866 + '). Argentina för ändå kriget med halva hjärtat efter det här.');
+      flyttaLage(S, 1, not, 'Argentina tvekar.');
+      return 'koleran';
+    } },
+  { id: 'd_bord_1866', akt: 1, typ: 'dorr', slut: 'bordet', ar: 1866, namn: 'Dörr: Bordet 1866', kort: 'Argentina sluter fred, och Brasilien står ensamt.' },
+
+  // ── Akt III: Humaitá ──
+  { id: 'koleran', akt: 2, typ: 'moment', hist: 'taktisk', namn: 'Koleran', datum: 'våren 1867', ym: [1867, 4],
+    kort: 'Koleran kommer till lägren på båda sidor om linjerna. Nu avgörs kriget av kokt vatten, rena latriner och var sjukhuset står.',
+    oklart: 'Momentet är inte byggt. Tanken är att återanvända lägerplaneringen från marschen (sjukhus, kök, latriner) och låta fältmedicinen i forskningsträdet väga in. Vad ska avgöra betyget?',
+    efter: function (S, g, x, not) { if (sg(g)) poang(S, 'folk', 1, not, 'lägren höll sig friska'); },
+    till: function (S, g, x, not) { if (x.bolivia) { not.push('Alliansen med Bolivia bär frukt: en boliviansk kår kommer ner genom Chaco.'); return 'h_bolivia'; } return 'medlarna'; } },
+  { id: 'h_bolivia', akt: 2, typ: 'slag', hyp: true, namn: 'Bolivias armé', datum: 'sommaren 1867', ym: [1867, 6],
+    efter: function (S, g, x, not) { if (sg(g)) poang(S, 'dipl', 1, not, 'Bolivia slåss vid er sida'); },
+    till: function () { return 'medlarna'; } },
+  { id: 'medlarna', akt: 2, typ: 'val', status: 'utkast', namn: 'Medlarna', datum: '1867', ym: [1867, 8], fore: ['laguna'],
+    kort: 'Två främlingar kommer genom linjerna med fredsförslag: Washburn från Förenta staterna och Gould från den brittiska legationen.',
+    text: ['1867 kommer två främlingar genom linjerna. Washburn, Förenta staternas minister i Asunción, försöker medla på våren. På sensommaren kommer Gould, sekreterare vid den brittiska legationen i Buenos Aires, med ett färdigt förslag: fred, och López reser till Europa.', 'De allierade kan tänka sig villkoren. Allt hänger på den sista punkten.'],
+    oklart: 'Medlarna är bara ett val. Ska Goulds besök bli ett samtal att spela, och hur ser en fred ut där López får stanna?',
+    val: [
+      { id: 'spela', text: 'Lägg allt du har sparat på bordet', hjalp: 'Med Lima, La Paz och Santiago bakom dig kan du kräva en annan sista punkt.', till: 'd_bord_1867', puls: ['bordet', 1.2],
+        krav: function (S, x) { return x.sp.dipl >= T.bord1867; }, kravText: function (S, x) { return 'Kräver Diplomati ' + T.bord1867 + ' (du har ' + x.sp.dipl + ').'; } },
+      { id: 'avsta', text: 'Tacka nej', hjalp: 'Som i historien.', till: 'tuyuti2' }] },
+  { id: 'd_bord_1867', akt: 2, typ: 'dorr', slut: 'bordet', ar: 1867, namn: 'Dörr: Bordet 1867', kort: 'Med vänner i Anderna kan Paraguay sluta fred på egna villkor.' },
+  { id: 'tuyuti2', akt: 2, typ: 'slag', hist: 'taktisk', namn: 'Andra Tuyutí', datum: '3 november 1867', ym: [1867, 11], fore: ['tatayiba'],
+    till: function () { return 'humaita'; } },
+  { id: 'humaita', akt: 2, typ: 'slag', hist: 'nederlag', namn: 'Passagen vid Humaitá', datum: '19 februari 1868', ym: [1868, 2],
+    oklart: 'Strandbatterier och en kedja mot pansarskepp. Ska det bli ett eget moment (som strandkanonerna i resan nerför floden, fast från andra hållet) i stället för ett vanligt slag?',
+    efter: function (S, g, x, not) { if (sg(g)) not.push('Kedjan håller. Pansarskeppen kommer inte förbi.'); },
+    till: function (S, g) { return sg(g) ? 'h_kedjan' : 'kanoterna'; } },
+  { id: 'h_kedjan', akt: 2, typ: 'slag', hyp: true, namn: 'Kedjan håller', datum: 'februari 1868', ym: [1868, 2],
+    efter: function (S, g, x, not) { if (sg(g)) poang(S, 'teknik', 1, not, 'Humaitás batterier står kvar'); },
+    till: function () { return 'kanoterna'; } },
+  { id: 'kanoterna', akt: 2, typ: 'slag', hist: 'nederlag', namn: 'Kanoterna mot pansarskeppen', datum: '2 mars 1868', ym: [1868, 3],
+    oklart: 'Nattlig äntring med kanoter. Vanligt slag, eller ett eget moment där man smyger fram och äntrar?',
+    efter: function (S, g, x, not) { if (sg(g)) not.push('Äntringen lyckas. Paraguay har plötsligt egna pansarskepp.'); },
+    till: function (S, g) { return sg(g) ? 'h_pansar' : 'humaitas_fall'; } },
+  { id: 'h_pansar', akt: 2, typ: 'slag', hyp: true, namn: 'Andra Riachuelo', datum: 'mars 1868', ym: [1868, 3],
+    efter: function (S, g, x, not) { if (sg(g)) poang(S, 'teknik', 1, not, 'egna pansarskepp'); },
+    till: function () { return 'humaitas_fall'; } },
+  { id: 'humaitas_fall', akt: 2, typ: 'slag', hist: 'nederlag', namn: 'Humaitás fall', datum: 'juli–augusti 1868', ym: [1868, 8], fore: ['acayuaza'],
+    oklart: 'Utrymningen över floden och kapitulationen på Isla Poí. Slag, reträttmoment eller en scen?',
+    till: function () { return 'ytororo'; } },
+
+  // ── Akt IV: Dezembrada ──
+  { id: 'ytororo', akt: 3, typ: 'slag', hist: 'nederlag', namn: 'Ytororó', datum: '6 december 1868', ym: [1868, 12],
+    efter: function (S, g, x, not) { if (sg(g)) not.push('Bron håller. Caxias armé står med ryggen mot floden.'); },
+    till: function (S, g) { return sg(g) ? 'h_villeta' : 'avay'; } },
+  { id: 'h_villeta', akt: 3, typ: 'slag', hyp: true, namn: 'Fällan vid Villeta', datum: 'december 1868', ym: [1868, 12],
+    krav: { slag: 'teknik', n: T.svard1868, text: 'En seger här avslutar kriget om du har sparat Teknik' },
+    till: function (S, g, x, not) {
+      if (!sg(g)) return 'avay';
+      if (x.sp.teknik >= T.svard1868) return 'd_svard_1868';
+      not.push('Caxias kår är instängd, men utan artilleri nog att tvinga fram en kapitulation slår den sig ut genom Chaco (Teknik ' + x.sp.teknik + ' av ' + T.svard1868 + '). Kriget går vidare.');
+      return 'avay';
+    } },
+  { id: 'd_svard_1868', akt: 3, typ: 'dorr', slut: 'svard', ar: 1868, namn: 'Dörr: Svärdet 1868', kort: 'Caxias kår fångas vid Villeta.' },
+  { id: 'avay', akt: 3, typ: 'slag', hist: 'nederlag', namn: 'Avay', datum: '11 december 1868', ym: [1868, 12],
+    till: function () { return 'lomas'; } },
+  { id: 'lomas', akt: 3, typ: 'slag', hist: 'nederlag', namn: 'Lomas Valentinas', datum: '21–27 december 1868', ym: [1868, 12],
+    efter: function (S, g, x, not) { if (sg(g)) not.push('Högkvarteret håller. De allierade får ta Asunción gata för gata.'); },
+    till: function (S, g) { return sg(g) ? 'h_asuncion' : 'val_lopez'; } },
+  { id: 'h_asuncion', akt: 3, typ: 'slag', hyp: true, namn: 'Försvaret av Asunción', datum: 'januari 1869', ym: [1869, 1],
+    till: function () { return 'val_lopez'; } },
+  { id: 'val_lopez', akt: 3, typ: 'val', namn: 'Följa López eller stanna?', datum: 'årsskiftet 1868–1869', ym: [1869, 1],
+    kort: 'López rider mot bergen för att bygga en ny armé av dem som finns kvar. Följer du honom?',
+    text: ['Vid årsskiftet rider López österut mot bergen med en handfull ryttare, för att bygga en ny armé av dem som finns kvar.', 'Du måste bestämma dig i natt.'],
+    val: [
+      { id: 'folj', text: 'Följ honom upp i bergen', hjalp: 'Som i historien. Kriget fortsätter i Cordilleran.', till: 'caxias', puls: ['svard', 0.4] },
+      { id: 'stanna', text: 'Stanna hos folket i Asunción', hjalp: 'Vad om: nätverket försöker avsluta kriget inifrån.', till: 'h_stanna', puls: ['folket', 1.2],
+        krav: function (S, x) { return x.sp.folk >= T.folket; }, kravText: function (S, x) { return 'Kräver Folkets stöd ' + T.folket + ' (du har ' + x.sp.folk + ').'; } }] },
+  { id: 'h_stanna', akt: 3, typ: 'scen', hyp: true, status: 'utkast', namn: 'Stanna hos folket', datum: 'januari 1869', ym: [1869, 1],
+    kort: 'Du rider inte efter López. I Asunción finns alla som har läst lapparna.',
+    text: ['Vad om. Du rider inte efter López. I Asunción finns tryckaren, löjtnanten som tvivlar och alla som har läst lapparna under dörrarna. De har väntat på att någon ska stanna.', 'Innan López lämnar slätten rider han en sista natt till det tomma palatset för att hämta det han inte vill lämna kvar. Det är där du väntar på honom, med en värja och allt du har lärt dig.'],
+    till: function () { return 'duellen'; } },
+  { id: 'duellen', akt: 3, typ: 'samtal', hyp: true, lageFri: true, status: 'skiss', namn: 'Duellen i palatset', datum: 'januari 1869', ym: [1869, 1],
+    kort: 'En duell med värjor och ord mot López: varför är folkstyre den enda vägen framåt?',
+    oklart: 'Duellen är inte byggd. Tanken är Monkey Island-stil: argument som spelaren har samlat i uppdragen möter López motargument, och segern kommer när vakterna sänker vapnen. Var och när utspelar den sig, och hur samlas argumenten?',
+    utfall: [{ g: 'seger', t: 'Argumenten håller' }, { g: 'nederlag', t: 'López vinner ordduellen' }],
+    till: function (S, g, x, not) { if (sg(g)) return 'd_folket'; not.push('López har ett svar på allt. Du förs i bojor efter honom upp i bergen.'); return 'caxias'; } },
+  { id: 'd_folket', akt: 3, typ: 'dorr', slut: 'folket', ar: 1869, namn: 'Dörr: Folket', kort: 'Vakterna sänker vapnen, och folket avslutar kriget.' },
+
+  // ── Akt V: Cordilleran ──
+  { id: 'caxias', akt: 4, typ: 'scen', status: 'utkast', namn: 'Caxias går', datum: 'januari 1869', ym: [1869, 1],
+    kort: 'De allierade går in i Asunción. Marskalk Caxias anser att kriget är vunnet och reser hem. Kejsaren ser det annorlunda.',
+    text: ['Januari 1869. De allierade går in i ett nästan tomt Asunción. Marskalk Caxias, sjuk och trött på kriget, anser att det är vunnet: armén är slagen och huvudstaden tagen. Han ber att få lämna befälet och reser hem.', 'I Rio de Janeiro ser kejsaren det annorlunda. Fördraget säger att López ska bort, och López lever. I april tar kejsarens svärson, greven av Eu, över armén.', 'Någonstans mellan de två männen avgörs hur kriget ska sluta.'],
+    till: function (S, g, x, not) { if (S.flag.brevet) return 'h_brevet'; return 'piribebuy'; } },
+  { id: 'h_brevet', akt: 4, typ: 'scen', hyp: true, status: 'utkast', namn: 'Kejsaren lyssnar', datum: 'våren 1869', ym: [1869, 3],
+    kort: 'Vad om brevet nådde fram: listorna hamnar på kejsarens bord.',
+    text: ['Vad om. Brevet nådde fram. I det låg listorna: stupade, sjuka, pojkar i för stora uniformer, nedtecknade av paraguayanska officerare som inte längre trodde på kriget. Caxias lade dem på kejsarens bord innan han drog sig tillbaka.', 'Kejsaren ger efter på en punkt. När López är fångad ska armén gå hem. Det blir ingen jakt genom bergen på det som finns kvar av ett folk.'],
+    oklart: 'Hur mycket ska spelaren få se av det som händer i Rio? Nu är det två stycken text.',
+    till: function () { return 'piribebuy'; } },
+  { id: 'piribebuy', akt: 4, typ: 'slag', hist: 'nederlag', namn: 'Piribebuy', datum: '12 augusti 1869', ym: [1869, 8],
+    till: function (S, g, x, not) { if (S.flag.brevet) { not.push('Piribebuy har fallit, och López grips på vägen österut. Armén går inte vidare upp i bergen.'); return 'd_mildare'; } return 'acosta'; } },
+  { id: 'd_mildare', akt: 4, typ: 'dorr', slut: 'mildare', ar: 1869, namn: 'Dörr: ett mildare slut', kort: 'Kriget förloras, men det slutar 1869. Slaget vid Acosta Ñu äger aldrig rum.' },
+  { id: 'acosta', akt: 4, typ: 'scen', minne: true, namn: 'Acosta Ñu', datum: '16 augusti 1869', ym: [1869, 8],
+    kort: 'En minnesstund för barnsoldaterna och de gamla som tvingades slåss och dog.',
+    text: ['16 augusti 1869. Slätten vid Acosta Ñu.', 'För att ge López tid att komma undan ställer general Caballero upp eftertruppen mot hela den allierade armén. Det som finns kvar att ställa upp är mest pojkar och gamla män. De håller emot en hel dag.', 'I Paraguay är den 16 augusti barnens dag.', 'Det här slaget spelas inte. Det finns ingenting att vinna här.'],
+    oklart: 'Minnesstunden är text och tystnad. Ska den ha en bild (slätten, ett kors, namn), och ska Rojas och Bloom synas?',
+    till: function () { return 'cerro'; } },
+  { id: 'cerro', akt: 4, typ: 'slag', hist: 'nederlag', namn: 'Cerro Corá', datum: '1 mars 1870', ym: [1870, 3],
+    efter: function (S, g, x, not) { if (sg(g)) not.push('Resterna av armén bryter sig ut norrut.'); },
+    till: function (S, g) { return sg(g) ? 'h_cerro' : 'd_historia'; } },
+  { id: 'h_cerro', akt: 4, typ: 'slag', hyp: true, namn: 'Genombrottet', datum: 'mars 1870', ym: [1870, 3],
+    oklart: 'Genombrottet mot Bolivia leder nu till en variant av det historiska slutet (exilen). Ska det vara ett eget slut?',
+    efter: function (S, g) { if (sg(g)) S.flag.exil = true; },
+    till: function () { return 'd_historia'; } },
+  { id: 'd_historia', akt: 4, typ: 'dorr', slut: 'historia', ar: 1870, namn: 'Dörr: historiskt slut', kort: 'Cerro Corá, 1 mars 1870. Som det verkligen gick.' }
+];
+var NOD = {};
+N.forEach(function (n, i) { n.ord = i; NOD[n.id] = n; });
+K.NODER = N;
+K.nod = function (id) { return NOD[id] || null; };
+
+// ═════════ Sluten ═════════
+K.SLUT = {
+  svard: { namn: 'Svärdet', rubrik: 'Den militära segern', tal: 'slut_militar', status: 'utkast' },
+  bordet: { namn: 'Bordet', rubrik: 'Den diplomatiska segern', tal: 'slut_diplomati', status: 'utkast' },
+  folket: { namn: 'Folket', rubrik: 'Demokratin', tal: 'slut_demokrati', status: 'utkast' },
+  mildare: { namn: 'Ett mildare slut', rubrik: 'Ett mildare slut', tal: 'slut_mildare', status: 'utkast' },
+  historia: { namn: 'Historiskt slut', rubrik: 'Som det verkligen gick', tal: 'slut_historia', talExil: 'slut_exil', status: 'utkast' },
+  dolt: { namn: 'Dolt slut', rubrik: 'Det dolda slutet', tal: 'slut_dolt', status: 'utkast', oklart: 'Det dolda slutet har bara ett utkast till text. Vad ska det egentligen vara: en epilog, en sista scen i klassrummet, något att spela?' }
+};
+K.SLUTORDNING = ['svard', 'bordet', 'folket', 'mildare', 'historia', 'dolt'];
+K.doltOppet = function (sett) { return !!(sett && sett.svard && sett.bordet && sett.folket); };
+
+// ═════════ Uppdragen som knackar på ═════════
+// vid = de noder där uppdraget kan knacka på (när noden står på tur). axel = Pulsens väg.
+K.UPPDRAG = [
+  { id: 'templet', akt: 0, axel: 'svard', namn: 'Shamanen och templet', vid: ['corrientes', 'riachuelo'], status: 'skiss',
+    kort: 'En gammal payé berättar om ett tempel i Mato Grossos djungel och en åsksten som ger armén styrka.',
+    oklart: '3D-djungeln med templet och åskstenen finns (elituppdrag.html), men den saknar pekstyrning, tydligt mål och slut. Ska uppdraget byggas om för mobilen, eller göras i en annan form?',
+    sida: 'elituppdrag.html?krig=templet', sidaText: 'Ge dig ut i 3D-djungeln (dator med tangentbord)',
+    besok: { titel: 'Tamói, en gammal payé', plats: 'Payé Arandús gamle läromästare, från skogarna norr om Río Apa', figur: 'halmhatt', halsning: "Mba'éichapa, che ra'y.", halsningSv: 'Hur står det till, min son? (guaraní)',
+      text: 'Långt norrut, där floden kommer ner ur bergen, står ett hus av sten som är äldre än spanjorerna. Där ligger Tupãs åsksten. De som kom för att ta den ligger kvar där, och de sover inte. Men den som bär stenen hem bär åskan med sig.',
+      ja: 'Skicka elitstyrkan', nej: 'Inte nu' },
+    lyckat: { text: 'Rojas kommer tillbaka med en sten inlindad i en poncho och en blick som inte bjuder in till frågor. Artilleristerna i Humaitá påstår efteråt att kanonerna låter annorlunda.', fn: function (S, not) { S.flag.templet = true; poang(S, 'teknik', 1, not, 'Tupãs åsksten följer artilleriet'); } },
+    misslyckat: { text: 'Patrullen kommer tillbaka utan stenen och vill inte tala om vad de såg. Tamói nickar bara, som om han hade väntat sig det.' } },
+  { id: 'urquiza', akt: 0, axel: 'bordet', namn: 'Urquiza i Entre Ríos', vid: ['riachuelo', 'val_kolonn'], status: 'skiss',
+    kort: 'Bakom linjerna: få Urquizas ryttare att vägra marschera mot Paraguay.',
+    oklart: 'Inte byggt. Smyguppdrag bland lägereldarna, ett samtal att spela, eller båda?',
+    besok: { titel: 'En ryttare från Entre Ríos', plats: 'Poncho, sporrar och ett brev insytt i sadeln', figur: 'hatt', halsning: 'Buenas noches, señor.', halsningSv: 'God kväll, señor.',
+      text: 'General Urquiza har lovat Mitre sitt rytteri, men ryttarna har inte lovat någonting. De har slagits mot Buenos Aires i hela sitt liv, och nu ska de dö för Buenos Aires i ett krig mot er. Skicka några som kan tala med dem runt eldarna, så rider de hem i stället.',
+      ja: 'Skicka elitstyrkan', nej: 'Inte nu' },
+    lyckat: { text: 'Tre nätter senare är lägret halvtomt. Ryttarna har ridit hem i grupper om tio och tjugo, och ingen officer vågar stoppa dem.', fn: function (S, not) { S.flag.urquiza = true; poang(S, 'dipl', 1, not, 'Entre Ríos vägrar marschera'); not.push('Den kolonn du inte själv leder vid Uruguayfloden får det lättare.'); } },
+    misslyckat: { text: 'Elitstyrkan blir igenkänd och får rida för livet. Urquizas ryttare marscherar, missnöjda men i ordning.' } },
+  { id: 'pombero', akt: 1, axel: 'folket', namn: 'Natten i Chacoskogen', vid: ['bellaco', 'tuyuti', 'samtal_mitre'], status: 'skiss',
+    kort: 'En patrull går vilse och något i mörkret visslar. El Pombero har sina egna regler.',
+    oklart: 'Närstriden med Pombero och den odöda conquistadoren finns i arkadläget, men den rapporterar inget resultat tillbaka till kriget. Ska natten spelas som närstrid, som smygande eller som en berättelse med val?',
+    besok: { titel: 'Korpral Ayala', plats: 'Blek, och han ser sig om över axeln', figur: 'kepi', halsning: 'Con permiso, señor.', halsningSv: 'Med er tillåtelse, señor.',
+      text: 'Patrullen kom inte tillbaka från Chacoskogen. Vi som stod vakt hörde bara en vissling, lång och låg, och sedan ingenting. De gamla säger att man ska lägga ut tobak och caña och aldrig vissla tillbaka. Löjtnant Rojas säger att han tänker gå in och hämta dem.',
+      ja: 'Låt Rojas gå in', nej: 'Inte nu' },
+    lyckat: { text: 'Rojas hittar patrullen i gryningen, oskadd och mycket tyst. Vad som hände i skogen berättar han aldrig, men sedan den natten ligger det alltid lite tobak på en stubbe utanför lägret.', fn: function (S, not) { poang(S, 'folk', 1, not, 'soldaterna sover lugnare'); } },
+    misslyckat: { text: 'Rojas kommer ut ur skogen ensam, utan hatt och med brutna revben. Patrullen hittar hem själv två dagar senare. Ingen av dem vill tala om saken.' } },
+  { id: 'pampan', akt: 1, axel: 'bordet', namn: 'Ner till pampan', vid: ['curupayty', 'val_curupayty'], status: 'skiss',
+    kort: 'Felipe Varela reser provinserna mot Mitre och vill ha fred med Paraguay. Hjälp honom, så blir freden lättare att vinna.',
+    oklart: 'Inte byggt. Pampasmiljön finns i närstriden. Ska uppdraget vara ritt, strid, förhandling eller en blandning?',
+    besok: { titel: 'En montonero från Cuyo', plats: 'Dammig efter veckor över pampan, med en proklamation i bältet', figur: 'hatt', halsning: '¡Viva la Unión Americana!', halsningSv: 'Leve den amerikanska unionen!',
+      text: 'Överste Felipe Varela reser provinserna mot Mitre. I hans proklamation står det fred och vänskap med Paraguay. Men lansar räcker inte mot gevär. Hjälp oss med folk som kan strid, så får Mitre annat att tänka på än er.',
+      ja: 'Skicka elitstyrkan söderut', nej: 'Inte nu' },
+    lyckat: { text: 'Elitstyrkan rider med montoneros i sex veckor. När de kommer tillbaka har Mitre fått dra regementen från fronten, och i Buenos Aires talar tidningarna om fred.', fn: function (S, not) { S.flag.varela = true; poang(S, 'dipl', 2, not, 'provinserna reser sig mot kriget'); } },
+    misslyckat: { text: 'Upproret slås ner innan elitstyrkan hinner fram. De vänder vid floden och rider hem med oförrättat ärende.' } },
+  { id: 'lappar', akt: 2, axel: 'folket', namn: 'Papperslapparna', vid: ['koleran', 'medlarna', 'tuyuti2', 'humaita'], status: 'skiss',
+    kort: 'Lappar under dörrar och en tryckpress i en källare: rörelsen i Asunción tar form.',
+    oklart: 'Inte byggt. Tanken är ett peka-och-klicka-äventyr i Monkey Island-stil där man samlar argument och människor. Hur långt ska det vara, och är det här argumenten till duellen samlas?',
+    besok: { titel: 'En lapp under dörren', plats: 'Billigt papper, och bläck som har runnit', figur: 'kuvert', halsning: 'I natt. Bakom tryckeriet. Kom ensam.',
+      text: 'Någon har börjat lämna lappar i Asunción: under dörrar, i psalmböcker, i fickan på en uniform som hänger på tork. De ställer frågor som ingen vågar ställa högt. Den här är den första som är adresserad till dig.',
+      ja: 'Gå dit', nej: 'Bränn lappen' },
+    lyckat: { text: 'Bakom tryckeriet väntar sju personer och en lykta. Ingen säger sitt namn. När du går därifrån har du fått tre argument, två adresser och en känsla av att det här är större än du trodde.', fn: function (S, not) { S.flag.lappar = true; poang(S, 'folk', 2, not, 'nätverket i Asunción tar form'); } },
+    misslyckat: { text: 'Någon har varnat polisen. Du ser lyktorna i tid och går förbi som om du vore på väg någon annanstans. Lapparna slutar komma en tid.' } },
+  { id: 'krut', akt: 2, axel: 'svard', namn: 'Krutförrådet i Tuyutí', vid: ['medlarna', 'tuyuti2'], status: 'skiss',
+    kort: 'Smyg in i det allierade lägret och spräng förrådet natten före anfallet.',
+    oklart: 'Inte byggt. Krypskyttet med Villalba finns som prototyp i 3D-uppdraget. Ska det här bli smygande, krypskytte eller ett tidspussel?',
+    besok: { titel: 'Cabo Elena Villalba', plats: 'Skarpskytten har legat tre dygn i gräset framför de allierade linjerna', figur: 'hatt', halsning: 'Mi señor.', halsningSv: 'Min herre.',
+      text: 'Jag har räknat vagnarna. Allt deras krut ligger i ett och samma förråd mitt i lägret vid Tuyutí, och vakterna byts vid midnatt. Ge mig fyra man och en mörk natt, så får general Barrios anfalla ett läger utan krut.',
+      ja: 'Ge henne natten', nej: 'Inte nu' },
+    lyckat: { text: 'Smällen hörs ända till Humaitá. När Barrios anfaller i gryningen står halva det allierade artilleriet utan krut.', fn: function (S, not) { S.flag.krut = true; poang(S, 'teknik', 1, not, 'det allierade krutet är borta'); flyttaLage(S, 1, not, 'Lägret vid Tuyutí står utan krut.'); } },
+    misslyckat: { text: 'En vakt hostar vid fel tillfälle. Villalba får med sig alla hem, men förrådet står kvar.' } },
+  { id: 'bron', akt: 3, axel: 'svard', namn: 'Bron vid Ytororó', vid: ['ytororo'], status: 'skiss',
+    kort: 'Minera bron innan Caxias kår kommer över.',
+    oklart: 'Inte byggt. På tavlan står också alternativet att hålla bron öppen för reträtten. Ska det vara ett val i uppdraget?',
+    besok: { titel: 'Kapten Medina, ingenjörstrupperna', plats: 'Med lera upp till knäna och en krutkagge under armen', figur: 'kepi', halsning: 'Señor.', halsningSv: 'Señor.',
+      text: 'Caxias har gått runt oss genom Chaco och kommer söderifrån. Det finns en enda bro över bäcken Ytororó. Ge mig en natt, så minerar jag den. Spränger vi i rätt ögonblick står hans kår delad på var sin sida.',
+      ja: 'Minera bron', nej: 'Inte nu' },
+    lyckat: { text: 'Laddningarna ligger på plats före gryningen, torra och väl gömda.', fn: function (S, not) { S.flag.bron = true; flyttaLage(S, 1, not, 'Bron vid Ytororó är minerad.'); } },
+    misslyckat: { text: 'Regnet kommer före stubintråden. Krutet är blött när brasilianarna når bron.' } },
+  { id: 'typen', akt: 3, axel: 'folket', namn: 'Den skumma typen i hamnen', vid: ['avay', 'lomas', 'val_lopez'], status: 'skiss',
+    kort: 'Han vet var López sover och vilka vakter som tvivlar. Han vill ha betalt i yerba och ljuger om det mesta.',
+    oklart: 'Inte byggt. Ett samtal där man måste skilja lögn från sanning? Och ska priset tas från yerban i förrådet?',
+    besok: { titel: 'En man som kallar sig Don Nadie', plats: 'Hamnen i Asunción. Han luktar caña och dyrt rakvatten', figur: 'cylinder', halsning: 'Psst. Amigo.', halsningSv: 'Psst. Min vän.',
+      text: 'Jag vet saker. Jag vet var marskalken sover, vilka vakter som har slutat tro och vem som bär nycklarna till palatset. Jag ljuger om det mesta, men inte om det här. Mitt pris är yerba. Mycket yerba.',
+      ja: 'Betala honom', nej: 'Låt honom stå' },
+    lyckat: { text: 'Hälften av det han säger är påhitt. Den andra hälften är tre namn i palatsvakten, och alla tre stämmer.', fn: function (S, not) { S.flag.typen = true; poang(S, 'folk', 2, not, 'tre namn i palatsvakten'); } },
+    misslyckat: { text: 'Han tar yerban och försvinner med morgonbåten. Namnen han gav dig tillhör två döda och en häst.' } },
+  { id: 'brevet', akt: 4, axel: 'bordet', namn: 'Brevet till Caxias', vid: ['caxias'], status: 'skiss',
+    kort: 'Smuggla in bevis på att armén är slagen, så att Caxias står starkare mot kejsaren som vill fortsätta.',
+    oklart: 'Inte byggt. En kedja av händer genom linjerna: smyguppdrag, eller ett pussel om vem man kan lita på?',
+    besok: { titel: 'Löjtnant Ocampos', plats: 'Han har ridit hela natten', figur: 'kepi', halsning: '¿Puedo hablar con franqueza?', halsningSv: 'Får jag tala fritt?',
+      text: 'Det sägs att marskalk Caxias vill hem, och att kejsaren vill fortsätta tills ingen står upp. Jag har listor: stupade, sjuka, pojkar i för stora uniformer. Om de listorna når Caxias innan han reser kan han lägga dem på kejsarens bord. Någon måste bära dem genom linjerna.',
+      ja: 'Skicka elitstyrkan med brevet', nej: 'Inte nu' },
+    lyckat: { text: 'Brevet byter händer fyra gånger: en tvätterska, en fältpräst, en adjutant som låtsas att han inte ser. Den femte handen är marskalkens.', fn: function (S, not) { S.flag.brevet = true; not.push('Brevet har nått Caxias.'); } },
+    misslyckat: { text: 'Kuriren grips vid den tredje posteringen. Listorna hamnar i en låda hos en officer som aldrig läser dem.' } },
+  { id: 'sjukhuset', akt: 4, axel: 'folket', namn: 'Sjukhuset i Piribebuy', vid: ['piribebuy'], status: 'skiss',
+    kort: 'Rojas och Bloom för ut de sårade innan staden stormas. Bloom bär ett litet barn, sammanbiten, med en tår i ögonvrån.',
+    oklart: 'Inte byggt. Tanken: ingen strid och ingen musik, bara tid och omsorg längs en bakväg i regnet. Hur styr man, och vad är det man kan göra fel?',
+    besok: { titel: 'Doña Isabel', plats: 'Sjukhuset i Piribebuy. Kanonerna hörs redan från väster', figur: 'sjal', halsning: 'Con todo respeto, señor.', halsningSv: 'Med all respekt, señor.',
+      text: 'Här ligger hundratals sårade och sjuka, och staden håller inte en dag till. Jag har bårar men inga bärare, och en bakväg som blir lera när det regnar. Jag ber inte om soldater som kan slåss. Jag ber om några som kan bära.',
+      ja: 'Skicka Rojas och Bloom', nej: 'Det finns ingen tid' },
+    lyckat: { text: 'Ingen strid, ingen musik. Bara regnet, stegen i leran och kanonerna som kommer närmare. Rojas går först och visar vägen. Bloom bär ett litet barn i de händer som har knäckt ryggrader, sammanbiten, med en tår i ögonvrån som ingen låtsas se. När den sista båren är över åsen står han kvar en stund med tomma händer.', fn: function (S, not) { S.flag.sjukhus = true; poang(S, 'folk', 1, not, 'ingen blev kvar på sjukhuset'); } },
+    misslyckat: { text: 'De hinner bära ut de flesta. Inte alla. Bloom säger ingenting på vägen tillbaka, och ingen frågar.' } }
+];
+var UPP = {};
+K.UPPDRAG.forEach(function (u) { UPP[u.id] = u; });
+K.uppdrag = function (id) { return UPP[id] || null; };
+
+// Frågor som gäller hela spelet och inte en enskild nod
+K.FRAGOR = [
+  'Trösklarna för dörrarna är gissade: Teknik ' + T.svard1867 + ' (1867) och ' + T.svard1868 + ' (1868), Diplomati ' + T.bord1866 + ' (1866) och ' + T.bord1867 + ' (1867), Folkets stöd ' + T.folket + '. Svärdet 1865 kräver inga sparade poäng alls, bara fyra segrar i rad. Allt det här behöver provspelas.',
+  'Ska sparade poäng också kunna användas i slagen, till exempel teknik mot extra prestige? Då blir det ett verkligt val mellan att använda nu och spara till en dörr.',
+  'Storkartan: den öppna kartan med provinser och invasioner hör inte längre till krigets gång. Ska den bli en ren översiktskarta som visar var fronten står, eller tas bort?',
+  'Den nya diplomatin (AI-samtal i flera rundor, Peru-provet) finns inte i spelet än. Var i trädet ska den in: i besöken från Bordet, i Medlarna, i Yataytí Corá?',
+  'Elituppdragen saknar start, mål och slut som kriget kan läsa av. 3D-djungeln och närstriden är fristående sidor.',
+  'Knappen "Hoppa över" på spelbara moment: ska den finnas kvar för spelarna, eller bara medan vi bygger?',
+  'Det äldre slagläget (slag.html) och den äldre diplomatisidan: ska de tas bort när fälttåget och den nya diplomatin har ersatt dem?',
+  'Ett nederlag följer nu alltid historien (och försämrar läget om historien gick bättre). Ska något nederlag öppna en egen gren?',
+  'Besökarna och uppdragsgivarna har ingen röst än och står inte i röstmanuset. Ska de tala spanska med svensk text som resten av rollfigurerna?',
+  'Omspel: ett slag som står på tur kan spelas om hur många gånger som helst innan kriget går vidare, och det bästa försöket räknas. Ska det vara så, eller ska första försöket gälla?'
+];
+
+// ═════════ Tillståndet ═════════
+K.nytt = function () {
+  return { v: 1, pos: 'prolog', steg: 0, logg: [], res: {}, val: {}, flag: {}, upp: {}, bonus: { teknik: 0, dipl: 0, folk: 0 }, lage: 0, slut: null, senast: [], rapp: {} };
+};
+// ext = det som kommer utifrån: Pulsens steg, forskning och fördrag.
+// { svard, bordet, folket, ordning: [axlar], tekKrig, tekFolk, fordrag, bolivia }
+K.sparat = function (S, ext) {
+  ext = ext || {};
+  return {
+    teknik: (ext.svard || 0) + S.bonus.teknik + Math.min(4, ext.tekKrig || 0),
+    dipl: (ext.bordet || 0) + S.bonus.dipl + 2 * Math.min(3, ext.fordrag || 0),
+    folk: (ext.folket || 0) + S.bonus.folk + Math.min(2, Math.floor((ext.tekFolk || 0) / 2))
+  };
+};
+function xav(S, ext) { ext = ext || {}; return { sp: K.sparat(S, ext), bolivia: !!ext.bolivia, ordning: ext.ordning || [] }; }
+K.nu = function (S) { return NOD[S.pos]; };
+K.status = function (n) {
+  if (n.status) return n.status;
+  if (n.typ === 'slag' || n.typ === 'moment') return n.spel ? 'klar' : 'skiss';
+  return 'klar';
+};
+K.spelbar = function (n) { return !!n.spel; };
+// De utfall spelaren kan välja mellan när en nod avgörs utan att spelas
+K.utfall = function (n) {
+  if (n.utfall) return n.utfall;
+  return ['lysande', 'seger', 'taktisk', 'nederlag'].map(function (g) { return { g: g, t: K.GRAD[g], hist: n.hist === g }; });
+};
+K.alternativ = function (S, ext) {
+  var n = K.nu(S), x = xav(S, ext);
+  if (!n || n.typ !== 'val') return [];
+  return n.val.map(function (v) {
+    var oppen = !v.krav || !!v.krav(S, x);
+    return { id: v.id, text: v.text, hjalp: v.hjalp, oppen: oppen, krav: oppen || !v.kravText ? '' : (typeof v.kravText === 'function' ? v.kravText(S, x) : v.kravText) };
+  });
+};
+// Vad noden kräver av sparade poäng för att en seger ska öppna dörren (visas i förväg)
+K.kravNu = function (S, ext) {
+  var n = K.nu(S); if (!n || !n.krav) return null;
+  var sp = K.sparat(S, ext);
+  return { text: n.krav.text + ' ' + n.krav.n + ' (du har ' + sp[n.krav.slag] + ').', ok: sp[n.krav.slag] >= n.krav.n };
+};
+function ga(S, id) {
+  var m = NOD[id]; if (!m) throw new Error('Okänd nod: ' + id);
+  S.pos = id;
+  if (m.typ === 'dorr') S.slut = { typ: m.slut, ar: m.ar, dorr: id, exil: m.slut === 'historia' && !!S.flag.exil, sjukhus: !!S.flag.sjukhus };
+}
+// Avgör noden som står på tur. grad = betyget (slag, moment, samtal) eller null (scen).
+K.avgor = function (S, grad, ext) {
+  var n = K.nu(S), not = [];
+  if (!n || S.slut) return not;
+  if (n.typ === 'val' || n.typ === 'dorr') throw new Error('Noden ' + n.id + ' avgörs inte med betyg');
+  if (n.typ === 'scen') grad = null;
+  else if (!(grad in RANG)) throw new Error('Okänt betyg: ' + grad);
+  if (grad) {
+    S.res[n.id] = grad;
+    if (!n.lageFri) {
+      if (n.hyp) { if (sg(grad)) flyttaLage(S, 1, not, 'Ett slag som aldrig ägde rum, och du vann det.'); }
+      else if (n.hist) {
+        var d = RANG[grad] - RANG[n.hist];
+        if (d > 0) flyttaLage(S, 1, not, 'Det gick bättre än i historien.');
+        else if (d < 0) flyttaLage(S, -1, not, 'Det gick sämre än i historien.');
+      }
+    }
+  }
+  if (n.efter) n.efter(S, grad, xav(S, ext), not);
+  var till = n.till(S, grad, xav(S, ext), not);
+  S.logg.push({ id: n.id, grad: grad, not: not.slice() });
+  S.steg++; delete S.rapp[n.id];
+  ga(S, till);
+  S.senast = not;
+  return not;
+};
+K.valj = function (S, valId, ext) {
+  var n = K.nu(S), x = xav(S, ext), not = [];
+  if (!n || n.typ !== 'val') throw new Error('Inget vägval här');
+  var v = n.val.filter(function (a) { return a.id === valId; })[0];
+  if (!v) throw new Error('Okänt val: ' + valId);
+  if (v.krav && !v.krav(S, x)) throw new Error('Valet är inte öppet: ' + valId);
+  S.val[n.id] = valId;
+  S.logg.push({ id: n.id, val: valId, valText: v.text, not: [] });
+  S.steg++;
+  ga(S, v.till);
+  S.senast = not;
+  return v;
+};
+// Ett spelat moment rapporterar sitt betyg. Det bästa försöket räknas när spelaren går vidare.
+K.rapport = function (S, id, grad) {
+  if (S.slut || S.pos !== id || !(grad in RANG)) return false;
+  if (!S.rapp[id] || RANG[grad] > RANG[S.rapp[id]]) S.rapp[id] = grad;
+  return true;
+};
+K.vantar = function (S) { return S.rapp[S.pos] || null; };
+// Vart leder ett visst betyg? (ändrar inget, används för att visa följden i förväg)
+K.titta = function (S, grad, ext) {
+  var C = JSON.parse(JSON.stringify(S)); K.avgor(C, grad, ext);
+  var n = NOD[C.pos]; return { id: C.pos, namn: K.info(C.pos).namn, hyp: !!n.hyp, dorr: n.typ === 'dorr' };
+};
+
+// Uppdragen
+function us(S, id) { return S.upp[id] || (S.upp[id] = { erbjuden: 0, svar: null, utfall: null, steg: -1 }); }
+K.uppdragNu = function (S, ext) {
+  if (S.slut) return null;
+  var ordning = (ext && ext.ordning) || [];
+  var kand = K.UPPDRAG.filter(function (u) {
+    if (u.vid.indexOf(S.pos) < 0) return false;
+    var t = S.upp[u.id];
+    return !t || (t.svar !== 'ja' && t.erbjuden < 2 && t.steg !== S.steg);
+  });
+  if (!kand.length) return null;
+  kand.sort(function (a, b) { var ia = ordning.indexOf(a.axel), ib = ordning.indexOf(b.axel); return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib); });
+  return kand[0];
+};
+K.uppdragVisat = function (S, id) { var t = us(S, id); t.erbjuden++; t.steg = S.steg; };
+K.uppdragSvar = function (S, id, ja) { us(S, id).svar = ja ? 'ja' : 'nej'; };
+K.uppdragUtfall = function (S, id, lyckat) {
+  var u = UPP[id], t = us(S, id), not = [];
+  t.svar = 'ja'; t.utfall = lyckat ? 'lyckat' : 'misslyckat'; delete t.aktiv;
+  if (lyckat && u.lyckat.fn) u.lyckat.fn(S, not);
+  S.logg.push({ upp: id, lyckat: !!lyckat, not: not.slice() });
+  return not;
+};
+K.uppdragLage = function (S, id) { return S.upp[id] || null; };
+// Ett uppdrag som har visats eller antagits men inte fått något utfall, till exempel om sidan
+// laddades om mitt i. lage: 'fraga' (visa kortet igen) eller 'genomfor' (antaget, utfall saknas).
+K.uppdragPagar = function (S) {
+  if (S.slut) return null;
+  for (var i = 0; i < K.UPPDRAG.length; i++) {
+    var u = K.UPPDRAG[i], t = S.upp[u.id];
+    if (!t) continue;
+    if (t.svar === 'ja' && !t.utfall) return { u: u, lage: 'genomfor' };
+    if (!t.svar && t.erbjuden > 0 && t.steg === S.steg && u.vid.indexOf(S.pos) >= 0) return { u: u, lage: 'fraga' };
+  }
+  return null;
+};
+// Månad och år för en nod, till exempel "december 1864"
+var MANAD = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
+K.manad = function (n) { return n && n.ym ? MANAD[n.ym[1] - 1] + ' ' + n.ym[0] : ''; };
+
+// Krönikan: mindre händelser som inte spelas men nämns på vägen
+K.fore = function (n) { return n.fore || []; };
+
+// Uppgifter om en nod för skärmen: namn, datum och en kort text. Äldre texter hämtas ur FT.KAMPANJ.
+var gamla = null;
+function gammal(id) {
+  if (!gamla) { gamla = {}; (FT.KAMPANJ || []).forEach(function (d) { d.noder.forEach(function (n) { gamla[n.id] = n; }); }); }
+  return gamla[id] || null;
+}
+K.info = function (id) {
+  var n = NOD[id], g = gammal(id), sc = (FT.SCEN && FT.SCEN[id]) || null;
+  if (!n) return g ? { namn: g.namn, datum: g.datum || '', kort: g.text || '' } : { namn: id, datum: '', kort: '' };
+  return { namn: n.namn || (sc && sc.namn) || (g && g.namn) || id, datum: n.datum || (sc && sc.datum) || (g && g.datum) || '', kort: n.kort || (g && g.text) || (sc && (sc.kort || sc.hist)) || '' };
+};
+K.text = function (n) { return typeof n.text === 'function' ? n.text() : (n.text || []); };
+K.tal = function (n) { if (typeof n.tal === 'function') return n.tal(); return K.text(n).map(function (t, i) { return 'krig_' + n.id + '_' + (i + 1); }); };
+
+// Allt som är oklart, samlat (för spelet och för docs/KRIGETS_TRAD.md)
+K.oklart = function () {
+  var ut = [];
+  N.forEach(function (n) { if (n.oklart) ut.push({ var: 'Akt ' + K.AKTER[n.akt].nr + ': ' + K.info(n.id).namn, fraga: n.oklart, id: n.id }); });
+  K.UPPDRAG.forEach(function (u) { if (u.oklart) ut.push({ var: 'Uppdrag: ' + u.namn, fraga: u.oklart, id: u.id }); });
+  K.SLUTORDNING.forEach(function (k) { if (K.SLUT[k].oklart) ut.push({ var: 'Slut: ' + K.SLUT[k].namn, fraga: K.SLUT[k].oklart, id: k }); });
+  K.FRAGOR.forEach(function (f, i) { ut.push({ var: 'Hela spelet', fraga: f, id: 'fraga' + (i + 1) }); });
+  return ut;
+};
+
+if (typeof module !== 'undefined' && module.exports) module.exports = FT;
+})(typeof window !== 'undefined' ? window : globalThis);

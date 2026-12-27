@@ -1,0 +1,401 @@
+# Krigets träd
+
+Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/falttag/ft_krig.js`. Ändra i trädet och kör skriptet igen, så stämmer dokumentet med spelet. Samma träd finns som tavla (Krigets träd) och inne i spelet under rubriken Krigets träd.
+
+## Så hänger spelet ihop
+
+- **Ingen öppen karta.** Kriget går i fem akter, slag för slag och moment för moment. Krigsskärmen (`falttag.html`) visar alltid en enda sak som ska göras härnäst.
+- **Betyget avgör grenen.** Varje slag slutar i lysande seger, seger, taktisk seger eller nederlag. Går det som i historien följer kriget historien. En seger där historien förlorade öppnar oftast ett slag som aldrig ägde rum (vad om).
+- **Läget** flyttas ett steg när det går bättre eller sämre än i historien, mellan desperat (−3) och stort övertag (+3). Varje steg ger 8 prestige mer eller mindre i nästa slag.
+- **Vägval.** På 5 ställen väljer spelaren mellan två eller tre vägar.
+- **Uppdrag knackar på.** Mellan slagen kommer någon med ett uppdrag åt elitstyrkan. Spelaren tackar ja eller nej. Den som tackar nej får frågan en gång till.
+- **Sparat.** Teknik, Diplomati och Folkets stöd samlas under kriget: av Pulsens besökare, av uppdragen, av vissa segrar och (i hela spelet) av forskning och fördrag. De sena dörrarna kräver sparade poäng.
+- **Dörrar.** Kriget kan ta slut på 8 ställen, i 5 olika slut och ett dolt.
+
+| Dörr | Krav |
+|---|---|
+| Svärdet 1865 | Båda kolonnerna segrar vid Uruguayfloden, sedan seger på vägen mot Porto Alegre eller vid Concordia och vid Montevideo. Inga sparade poäng. |
+| Svärdet 1867 | Lysande seger vid Curupayty, välj att förfölja, seger vid Curuzú och Teknik 3. |
+| Bordet 1866 | Ett bra samtal i Yataytí Corá, seger vid Curupayty, välj att förhandla och Diplomati 3. |
+| Bordet 1867 | Diplomati 6 när medlarna kommer. |
+| Svärdet 1868 | Seger vid Ytororó, seger i fällan vid Villeta och Teknik 5. |
+| Folket 1869 | Folkets stöd 5 i december 1868, välj att stanna i Asunción och vinn duellen i palatset. |
+| Ett mildare slut 1869 | Uppdraget Brevet till Caxias lyckas. Kriget förloras, men Acosta Ñu äger aldrig rum. |
+| Historiskt slut 1870 | Allt annat. Ett genombrott vid Cerro Corá ger varianten Exilen. |
+| Dolt slut | Öppnas när Svärdet, Bordet och Folket har setts. |
+
+## Vad som är byggt
+
+- **Spelbart nu (6):** Ilmarschen mot Paysandú, Riachuelo, Estero Bellaco, Första Tuyutí, Driv dem i floden, Curupayty.
+- **Skisser (29 slag, moment och samtal, och alla 10 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
+- **Utkast (6 scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.
+- Märkningen syns i spelet som SKISS, UTKAST och VAD OM, och varje oklar punkt står under sin nod.
+
+## Trädet akt för akt
+
+### Akt I: Offensiven (1864–1865)
+
+- **Prolog: klassrummet** (november 1864) · scen · UTKAST  
+  En saga om en klass vid de stora floderna, och om en ångare som förs tillbaka till Asunción.
+    - → Norr eller söder?
+    - **Oklart:** Introt är bara text än så länge. Ska klassrummet ritas och animeras, och i vilken stil?
+- **Norr eller söder?** (december 1864) · vägval  
+  Armén står redo. Mato Grosso i norr, eller Paraguays vänner i Uruguay i söder?
+    - *Norrut, mot Mato Grosso* → Fort Coimbra. Som i historien: Fort Coimbra och krutförråden.
+    - *Söderut, mot Paysandú* → Ilmarschen mot Paysandú. Vad om: en ilmarsch för att rädda Blancos innan staden faller.
+- **Fort Coimbra** (27–28 december 1864) · slag · SKISS  
+  Barrios flottilj går uppför Paraguayfloden och anfaller det brasilianska fortet i Mato Grosso. Garnisonen överger det efter två dagar.
+    - lysande seger → Marschen mot Cuiabá
+    - seger (som i historien), taktisk seger, nederlag → Corrientes
+- **Marschen mot Cuiabá** (januari 1865) · slag · SKISS · vad om  
+  I verkligheten stannade paraguayanerna vid Corumbá. Här fortsätter de uppför floden mot Mato Grossos huvudstad.
+    - alla utfall → Corrientes
+- **Ilmarschen mot Paysandú** (december 1864) · moment · **SPELBART** · vad om  
+  Om López hade gått söderut direkt i stället för mot Mato Grosso: en marsch på 620 km genom Corrientes träsk för att rädda Uruguays belägrade Blancos innan staden faller den 2 januari 1865. Logistik, läger och sjukdomar.
+    - alla utfall → Corrientes
+- **Corrientes** (13–14 april 1865) · slag · SKISS  
+  Paraguayanska ångare tar två argentinska örlogsfartyg i hamnen, och dagen därpå går general Robles in i staden. Argentina går med i kriget.
+    - alla utfall → Riachuelo
+- **Riachuelo** (11 juni 1865) · moment · **SPELBART**  
+  Krigets avgörande flodslag i tre delar: maskinrummet på Yberá, resan nerför Paraná i mörkret och sjöslaget där du styr Tacuarí.
+    - lysande seger, seger → Flodslaget vid Goya
+    - taktisk seger, nederlag (som i historien) → Vilken kolonn?
+- **Flodslaget vid Goya** (juli 1865) · slag · SKISS · vad om  
+  Med den brasilianska eskadern slagen ligger Paraná öppen. Robles armé och flottan går söderut tillsammans.
+    - alla utfall → Vilken kolonn?
+- *Under tiden: Paso de Cuevas (12 aug 1865). Bruguez strandbatterier beskjuter den brasilianska flottan när den går nedför Paraná.*
+- **Vilken kolonn?** (augusti 1865) · vägval  
+  Två kolonner går söderut längs Uruguayfloden, en på var strand. Du kan bara leda den ena.
+    - *Led Estigarribia mot Uruguaiana* → Uruguaiana. Den östra stranden, in i Rio Grande do Sul.
+    - *Led Duarte vid Yatay* → Yatay. Den västra stranden, mot Flores mångdubbelt starkare armé.
+    - **Oklart:** Den kolonn du inte leder avgörs just nu av en enkel regel: den går under som i historien, om inte Urquiza-uppdraget har lyckats eller Paysandú har hållit. Är det rätt regel, eller ska båda slagen spelas?
+- **Uruguaiana** (augusti–18 september 1865) · slag · SKISS  
+  Estigarribias kolonn stängs in i den brasilianska staden och kapitulerar inför kejsar Pedro II, Mitre och Flores.
+    - lysande seger, seger → Vägen mot Porto Alegre
+    - taktisk seger, nederlag (som i historien) → Paso de la Patria
+- **Yatay** (17 augusti 1865) · slag · SKISS  
+  Major Duartes kolonn, omkring 3 000 man, möter Flores mångdubbelt starkare armé vid Uruguayfloden och krossas.
+    - lysande seger, seger → Concordia
+    - taktisk seger, nederlag (som i historien) → Paso de la Patria
+- **Vägen mot Porto Alegre** (oktober 1865) · slag · SKISS · vad om  
+  Estigarribia bryter belägringen och går djupare in i Rio Grande do Sul.
+    - lysande seger, seger → Paso de la Patria (eller Montevideo när villkoret är uppfyllt)
+    - taktisk seger, nederlag → Paso de la Patria
+- **Concordia** (september 1865) · slag · SKISS · vad om  
+  Anfallet mot Mitres uppsamlingsläger i Entre Ríos. Urquizas ryttare har redan en gång vägrat marschera mot Paraguay. Frågan är vilken sida de väljer nu.
+    - lysande seger, seger → Paso de la Patria (eller Montevideo när villkoret är uppfyllt)
+    - taktisk seger, nederlag → Paso de la Patria
+- **Montevideo** (november 1865) · slag · SKISS · vad om  
+  Kolonnerna möts vid Uruguayfloden och går mot Montevideo för att återinsätta Blancos. Det var krigets ursprungliga mål.
+    - lysande seger, seger → Dörr: Svärdet 1865
+    - taktisk seger, nederlag → Paso de la Patria
+- **Dörr: Svärdet 1865** · dörr  
+  Montevideo faller. De allierade ger upp innan kriget hunnit bli långt.
+
+Uppdrag som kan knacka på i akten: Shamanen och templet, Urquiza i Entre Ríos.
+
+### Akt II: Invasionen (1866)
+
+- *Under tiden: Corrales (Pehuajó) (31 jan 1866). Paraguayansk räd över Paraná mot Buenos Aires nationalgarde.*
+- **Paso de la Patria** (16–23 april 1866) · slag · SKISS  
+  De allierade går över Paraná vid Itapirú. López drar tillbaka armén bakom Estero Bellaco.
+    - alla utfall → Estero Bellaco
+- **Estero Bellaco** (2 maj 1866) · slag · **SPELBART**  
+  Díaz överrumplar Flores förtrupp genom passen i träsket, tar fyra kanoner och måste sedan hem igen.
+    - alla utfall → Första Tuyutí
+- **Första Tuyutí** (24 maj 1866) · slag · **SPELBART**  
+  López kastar nästan hela armén mot det allierade lägret. Sydamerikas största fältslag, och Paraguays värsta nederlag.
+    - lysande seger → Driv dem i floden
+    - seger, taktisk seger, nederlag (som i historien) → Yataytí Corá: samtalet med Mitre
+- **Driv dem i floden** (slutet av maj 1866) · slag · **SPELBART** · vad om  
+  Den slagna allierade armén trängs ihop mot Paraná vid landstigningsplatsen, med flottans kanoner som enda skydd.
+    - alla utfall → Yataytí Corá: samtalet med Mitre
+- *Under tiden: Yataytí Corá (10–11 jul 1866). Två dagars strid om en palmlund på den allierade högerflygeln.*
+- *Under tiden: Boquerón del Sauce (16–18 jul 1866). De allierade stormar skyttegravarna i Sauceskogen och slås tillbaka med stora förluster.*
+- *Under tiden: Curuzú (1–3 sep 1866). Porto Alegres kår tar batteriet vid floden med flottans hjälp. Pansarskeppet Rio de Janeiro går på minor och sjunker.*
+- **Yataytí Corá: samtalet med Mitre** (12 september 1866) · samtal · SKISS  
+  López bjuder in den allierade befälhavaren till fredssamtal mellan linjerna. Ett bra samtal kan öppna vägen till fred med Argentina.
+    - alla utfall → Curupayty
+    - **Oklart:** Samtalet är en enkel flervalsversion. Ska det bli ett riktigt AI-samtal i flera rundor, som i den nya diplomatin?
+- **Curupayty** (22 september 1866) · slag · **SPELBART**  
+  Díaz skyttegravar mot 20 000 anfallare och flottans pansarskepp. Paraguays största seger.
+    - lysande seger → Förfölja eller förhandla?
+    - seger (som i historien) → Koleran (eller Förfölja eller förhandla? när villkoret är uppfyllt)
+    - taktisk seger, nederlag → Koleran
+- **Förfölja eller förhandla?** (september 1866) · vägval  
+  Den allierade armén är skakad efter Curupayty. Vad gör du med segern?
+    - *Förfölj: motanfall mot Curuzú* → Motanfallet mot Curuzú. Díaz går till anfall innan Porto Alegres kår hunnit hämta sig. Kräver lysande seger vid Curupayty.
+    - *Förhandla: en andra konferens med Mitre* → Fred med Argentina. Försök ta Argentina ur kriget. Kräver ett bra samtal i Yataytí Corá och seger vid Curupayty.
+    - *Gräv ner dig och vänta* → Koleran. Som i historien.
+- **Motanfallet mot Curuzú** (oktober 1866) · slag · SKISS · vad om  
+  I verkligheten lät López segern rinna ut i sanden. Här går Díaz till motanfall mot Porto Alegres skakade kår innan den hinner hämta sig. Kräver Teknik 3 för att dörren ska öppnas.
+    - lysande seger, seger → Koleran (eller Dörr: Svärdet 1867 när villkoret är uppfyllt)
+    - taktisk seger, nederlag → Koleran
+- **Dörr: Svärdet 1867** · dörr  
+  Den allierade armén bryts vid Paraná.
+- **Fred med Argentina** (slutet av 1866) · scen · UTKAST · vad om  
+  En andra konferens i Yataytí Corá. Mitre har uppror i provinserna och en slagen armé. Kräver Diplomati 3 för att dörren ska öppnas.
+    - → Koleran (eller Dörr: Bordet 1866 när villkoret är uppfyllt)
+    - **Oklart:** Fredsförhandlingen är bara en text som avgörs av sparade poäng. Ska den bli ett samtal att spela, och vad får Argentina?
+- **Dörr: Bordet 1866** · dörr  
+  Argentina sluter fred, och Brasilien står ensamt.
+
+Uppdrag som kan knacka på i akten: Natten i Chacoskogen, Ner till pampan.
+
+### Akt III: Humaitá (1867–1868)
+
+- **Koleran** (våren 1867) · moment · SKISS  
+  Koleran kommer till lägren på båda sidor om linjerna. Nu avgörs kriget av kokt vatten, rena latriner och var sjukhuset står.
+    - alla utfall → Medlarna (eller Bolivias armé när villkoret är uppfyllt)
+    - **Oklart:** Momentet är inte byggt. Tanken är att återanvända lägerplaneringen från marschen (sjukhus, kök, latriner) och låta fältmedicinen i forskningsträdet väga in. Vad ska avgöra betyget?
+- **Bolivias armé** (sommaren 1867) · slag · SKISS · vad om  
+  Om alliansen går i lås kommer en boliviansk kår ner genom Chaco och öppnar en ny front i Mato Grosso.
+    - alla utfall → Medlarna
+- *Under tiden: Reträtten från Laguna (maj–jun 1867). En brasiliansk kolonn från Mato Grosso går in i norra Paraguay och jagas tillbaka av paraguayanskt rytteri, hunger och kolera.*
+- **Medlarna** (1867) · vägval · UTKAST  
+  Två främlingar kommer genom linjerna med fredsförslag: Washburn från Förenta staterna och Gould från den brittiska legationen.
+    - *Lägg allt du har sparat på bordet* → Dörr: Bordet 1867. Med Lima, La Paz och Santiago bakom dig kan du kräva en annan sista punkt. Kräver Diplomati 6.
+    - *Tacka nej* → Andra Tuyutí. Som i historien.
+    - **Oklart:** Medlarna är bara ett val. Ska Goulds besök bli ett samtal att spela, och hur ser en fred ut där López får stanna?
+- **Dörr: Bordet 1867** · dörr  
+  Med vänner i Anderna kan Paraguay sluta fred på egna villkor.
+- *Under tiden: Tatayibá (21 okt 1867). Caballeros rytteri lockas i bakhåll av brasilianskt kavalleri utanför Humaitá.*
+- **Andra Tuyutí** (3 november 1867) · slag · SKISS  
+  Barrios överfaller det allierade lägret i gryningen. Lägret plundras och bränns, men motanfallet driver ut honom med svåra förluster.
+    - alla utfall → Passagen vid Humaitá
+- **Passagen vid Humaitá** (19 februari 1868) · slag · SKISS  
+  Brasilianska pansarskepp tvingar sig förbi fästningens kedja och kanoner.
+    - lysande seger, seger → Kedjan håller
+    - taktisk seger, nederlag (som i historien) → Kanoterna mot pansarskeppen
+    - **Oklart:** Strandbatterier och en kedja mot pansarskepp. Ska det bli ett eget moment (som strandkanonerna i resan nerför floden, fast från andra hållet) i stället för ett vanligt slag?
+- **Kedjan håller** (februari 1868) · slag · SKISS · vad om  
+  Pansarskeppen kommer inte förbi. Caxias måste ta Humaitá från landsidan.
+    - alla utfall → Kanoterna mot pansarskeppen
+- **Kanoterna mot pansarskeppen** (2 mars 1868) · slag · SKISS  
+  Paraguayaner i kanoter äntrar pansarskeppen Lima Barros och Cabral i mörkret och slås tillbaka.
+    - lysande seger, seger → Andra Riachuelo
+    - taktisk seger, nederlag (som i historien) → Humaitás fall
+    - **Oklart:** Nattlig äntring med kanoter. Vanligt slag, eller ett eget moment där man smyger fram och äntrar?
+- **Andra Riachuelo** (mars 1868) · slag · SKISS · vad om  
+  Äntringen lyckas, och Paraguay har plötsligt egna pansarskepp.
+    - alla utfall → Humaitás fall
+- *Under tiden: Acayuazá (18 jul 1868). Paraguayansk seger i Chaco mittemot Humaitá, medan garnisonen förbereder utbrytningen.*
+- **Humaitás fall** (juli–augusti 1868) · slag · SKISS  
+  Osórios stormning den 16 juli slås tillbaka, men fästningen utryms och resterna av garnisonen ger sig på Isla Poí den 5 augusti.
+    - alla utfall → Ytororó
+    - **Oklart:** Utrymningen över floden och kapitulationen på Isla Poí. Slag, reträttmoment eller en scen?
+
+Uppdrag som kan knacka på i akten: Papperslapparna, Krutförrådet i Tuyutí.
+
+### Akt IV: Dezembrada (december 1868)
+
+- **Ytororó** (6 december 1868) · slag · SKISS  
+  Caxias har gått runt Pikysyry-linjen genom Chaco. Caballero försöker stoppa honom vid bron över bäcken Ytororó.
+    - lysande seger, seger → Fällan vid Villeta
+    - taktisk seger, nederlag (som i historien) → Avay
+- **Fällan vid Villeta** (december 1868) · slag · SKISS · vad om  
+  Bron håller. Caxias armé står med ryggen mot floden, och bakom den ligger bara Chacos träskvägar. Kräver Teknik 5 för att dörren ska öppnas.
+    - lysande seger, seger → Avay (eller Dörr: Svärdet 1868 när villkoret är uppfyllt)
+    - taktisk seger, nederlag → Avay
+- **Dörr: Svärdet 1868** · dörr  
+  Caxias kår fångas vid Villeta.
+- **Avay** (11 december 1868) · slag · SKISS  
+  Caballeros kår omringas på öppet fält i hällregn och förintas.
+    - alla utfall → Lomas Valentinas
+- **Lomas Valentinas** (21–27 december 1868) · slag · SKISS  
+  Sju dagars strid om López högkvarter. Armén krossas, och López undkommer med en handfull ryttare.
+    - lysande seger, seger → Försvaret av Asunción
+    - taktisk seger, nederlag (som i historien) → Följa López eller stanna?
+- **Försvaret av Asunción** (januari 1869) · slag · SKISS · vad om  
+  I verkligheten föll huvudstaden utan strid. Här får den allierade armén ta den gata för gata.
+    - alla utfall → Följa López eller stanna?
+- **Följa López eller stanna?** (årsskiftet 1868–1869) · vägval  
+  López rider mot bergen för att bygga en ny armé av dem som finns kvar. Följer du honom?
+    - *Följ honom upp i bergen* → Caxias går. Som i historien. Kriget fortsätter i Cordilleran.
+    - *Stanna hos folket i Asunción* → Stanna hos folket. Vad om: nätverket försöker avsluta kriget inifrån. Kräver Folkets stöd 5.
+- **Stanna hos folket** (januari 1869) · scen · UTKAST · vad om  
+  Du rider inte efter López. I Asunción finns alla som har läst lapparna.
+    - → Duellen i palatset
+- **Duellen i palatset** (januari 1869) · samtal · SKISS · vad om  
+  En duell med värjor och ord mot López: varför är folkstyre den enda vägen framåt?
+    - Argumenten håller → Dörr: Folket
+    - López vinner ordduellen → Caxias går
+    - **Oklart:** Duellen är inte byggd. Tanken är Monkey Island-stil: argument som spelaren har samlat i uppdragen möter López motargument, och segern kommer när vakterna sänker vapnen. Var och när utspelar den sig, och hur samlas argumenten?
+- **Dörr: Folket** · dörr  
+  Vakterna sänker vapnen, och folket avslutar kriget.
+
+Uppdrag som kan knacka på i akten: Bron vid Ytororó, Den skumma typen i hamnen.
+
+### Akt V: Cordilleran (1869–1870)
+
+- **Caxias går** (januari 1869) · scen · UTKAST  
+  De allierade går in i Asunción. Marskalk Caxias anser att kriget är vunnet och reser hem. Kejsaren ser det annorlunda.
+    - → Piribebuy (eller Kejsaren lyssnar när villkoret är uppfyllt)
+- **Kejsaren lyssnar** (våren 1869) · scen · UTKAST · vad om  
+  Vad om brevet nådde fram: listorna hamnar på kejsarens bord.
+    - → Piribebuy
+    - **Oklart:** Hur mycket ska spelaren få se av det som händer i Rio? Nu är det två stycken text.
+- **Piribebuy** (12 augusti 1869) · slag · SKISS  
+  Den provisoriska huvudstaden stormas av greven av Eu.
+    - alla utfall → Acosta Ñu (eller Dörr: ett mildare slut när villkoret är uppfyllt)
+- **Dörr: ett mildare slut** · dörr  
+  Kriget förloras, men det slutar 1869. Slaget vid Acosta Ñu äger aldrig rum.
+- **Acosta Ñu** (16 augusti 1869) · scen  
+  En minnesstund för barnsoldaterna och de gamla som tvingades slåss och dog.
+    - → Cerro Corá
+    - **Oklart:** Minnesstunden är text och tystnad. Ska den ha en bild (slätten, ett kors, namn), och ska Rojas och Bloom synas?
+- **Cerro Corá** (1 mars 1870) · slag · SKISS  
+  Krigets sista strid. López stupar vid bäcken Aquidabán-Nigüí.
+    - lysande seger, seger → Genombrottet
+    - taktisk seger, nederlag (som i historien) → Dörr: historiskt slut
+- **Genombrottet** (mars 1870) · slag · SKISS · vad om  
+  Resterna av armén bryter sig ut norrut, mot Bolivia och en exilregering.
+    - alla utfall → Dörr: historiskt slut
+    - **Oklart:** Genombrottet mot Bolivia leder nu till en variant av det historiska slutet (exilen). Ska det vara ett eget slut?
+- **Dörr: historiskt slut** · dörr  
+  Cerro Corá, 1 mars 1870. Som det verkligen gick.
+
+Uppdrag som kan knacka på i akten: Brevet till Caxias, Sjukhuset i Piribebuy.
+
+## Uppdragen
+
+Alla uppdrag är skisser: kortet med uppdragsgivaren finns, och utfallet påverkar kriget, men själva uppdraget är inte byggt. Tills vidare väljer spelaren om det lyckades.
+
+### Shamanen och templet
+
+- **Akt I**, väg: Svärdet. Knackar på inför: Corrientes, Riachuelo.
+- **Uppdragsgivare:** Tamói, en gammal payé. Payé Arandús gamle läromästare, från skogarna norr om Río Apa.
+- **Vad det gäller:** En gammal payé berättar om ett tempel i Mato Grossos djungel och en åsksten som ger armén styrka.
+- **Om det lyckas:** Teknik +1: Tupãs åsksten följer artilleriet.
+- **Oklart:** 3D-djungeln med templet och åskstenen finns (elituppdrag.html), men den saknar pekstyrning, tydligt mål och slut. Ska uppdraget byggas om för mobilen, eller göras i en annan form?
+
+### Urquiza i Entre Ríos
+
+- **Akt I**, väg: Bordet. Knackar på inför: Riachuelo, Vilken kolonn?
+- **Uppdragsgivare:** En ryttare från Entre Ríos. Poncho, sporrar och ett brev insytt i sadeln.
+- **Vad det gäller:** Bakom linjerna: få Urquizas ryttare att vägra marschera mot Paraguay.
+- **Om det lyckas:** Diplomati +1: Entre Ríos vägrar marschera. Den kolonn du inte själv leder vid Uruguayfloden får det lättare.
+- **Oklart:** Inte byggt. Smyguppdrag bland lägereldarna, ett samtal att spela, eller båda?
+
+### Natten i Chacoskogen
+
+- **Akt II**, väg: Folket. Knackar på inför: Estero Bellaco, Första Tuyutí, Yataytí Corá: samtalet med Mitre.
+- **Uppdragsgivare:** Korpral Ayala. Blek, och han ser sig om över axeln.
+- **Vad det gäller:** En patrull går vilse och något i mörkret visslar. El Pombero har sina egna regler.
+- **Om det lyckas:** Folkets stöd +1: soldaterna sover lugnare.
+- **Oklart:** Närstriden med Pombero och den odöda conquistadoren finns i arkadläget, men den rapporterar inget resultat tillbaka till kriget. Ska natten spelas som närstrid, som smygande eller som en berättelse med val?
+
+### Ner till pampan
+
+- **Akt II**, väg: Bordet. Knackar på inför: Curupayty, Förfölja eller förhandla?
+- **Uppdragsgivare:** En montonero från Cuyo. Dammig efter veckor över pampan, med en proklamation i bältet.
+- **Vad det gäller:** Felipe Varela reser provinserna mot Mitre och vill ha fred med Paraguay. Hjälp honom, så blir freden lättare att vinna.
+- **Om det lyckas:** Diplomati +2: provinserna reser sig mot kriget.
+- **Oklart:** Inte byggt. Pampasmiljön finns i närstriden. Ska uppdraget vara ritt, strid, förhandling eller en blandning?
+
+### Papperslapparna
+
+- **Akt III**, väg: Folket. Knackar på inför: Koleran, Medlarna, Andra Tuyutí, Passagen vid Humaitá.
+- **Uppdragsgivare:** En lapp under dörren. Billigt papper, och bläck som har runnit.
+- **Vad det gäller:** Lappar under dörrar och en tryckpress i en källare: rörelsen i Asunción tar form.
+- **Om det lyckas:** Folkets stöd +2: nätverket i Asunción tar form.
+- **Oklart:** Inte byggt. Tanken är ett peka-och-klicka-äventyr i Monkey Island-stil där man samlar argument och människor. Hur långt ska det vara, och är det här argumenten till duellen samlas?
+
+### Krutförrådet i Tuyutí
+
+- **Akt III**, väg: Svärdet. Knackar på inför: Medlarna, Andra Tuyutí.
+- **Uppdragsgivare:** Cabo Elena Villalba. Skarpskytten har legat tre dygn i gräset framför de allierade linjerna.
+- **Vad det gäller:** Smyg in i det allierade lägret och spräng förrådet natten före anfallet.
+- **Om det lyckas:** Teknik +1: det allierade krutet är borta. Lägret vid Tuyutí står utan krut. Läget: litet övertag.
+- **Oklart:** Inte byggt. Krypskyttet med Villalba finns som prototyp i 3D-uppdraget. Ska det här bli smygande, krypskytte eller ett tidspussel?
+
+### Bron vid Ytororó
+
+- **Akt IV**, väg: Svärdet. Knackar på inför: Ytororó.
+- **Uppdragsgivare:** Kapten Medina, ingenjörstrupperna. Med lera upp till knäna och en krutkagge under armen.
+- **Vad det gäller:** Minera bron innan Caxias kår kommer över.
+- **Om det lyckas:** Bron vid Ytororó är minerad. Läget: litet övertag.
+- **Oklart:** Inte byggt. På tavlan står också alternativet att hålla bron öppen för reträtten. Ska det vara ett val i uppdraget?
+
+### Den skumma typen i hamnen
+
+- **Akt IV**, väg: Folket. Knackar på inför: Avay, Lomas Valentinas, Följa López eller stanna?
+- **Uppdragsgivare:** En man som kallar sig Don Nadie. Hamnen i Asunción. Han luktar caña och dyrt rakvatten.
+- **Vad det gäller:** Han vet var López sover och vilka vakter som tvivlar. Han vill ha betalt i yerba och ljuger om det mesta.
+- **Om det lyckas:** Folkets stöd +2: tre namn i palatsvakten.
+- **Oklart:** Inte byggt. Ett samtal där man måste skilja lögn från sanning? Och ska priset tas från yerban i förrådet?
+
+### Brevet till Caxias
+
+- **Akt V**, väg: Bordet. Knackar på inför: Caxias går.
+- **Uppdragsgivare:** Löjtnant Ocampos. Han har ridit hela natten.
+- **Vad det gäller:** Smuggla in bevis på att armén är slagen, så att Caxias står starkare mot kejsaren som vill fortsätta.
+- **Om det lyckas:** Brevet har nått Caxias. Öppnar scenen Kejsaren lyssnar och dörren till ett mildare slut.
+- **Oklart:** Inte byggt. En kedja av händer genom linjerna: smyguppdrag, eller ett pussel om vem man kan lita på?
+
+### Sjukhuset i Piribebuy
+
+- **Akt V**, väg: Folket. Knackar på inför: Piribebuy.
+- **Uppdragsgivare:** Doña Isabel. Sjukhuset i Piribebuy. Kanonerna hörs redan från väster.
+- **Vad det gäller:** Rojas och Bloom för ut de sårade innan staden stormas. Bloom bär ett litet barn, sammanbiten, med en tår i ögonvrån.
+- **Om det lyckas:** Folkets stöd +1: ingen blev kvar på sjukhuset. Slutet får ett eget stycke om sjukhuset.
+- **Oklart:** Inte byggt. Tanken: ingen strid och ingen musik, bara tid och omsorg längs en bakväg i regnet. Hur styr man, och vad är det man kan göra fel?
+
+## Sluten
+
+- **Svärdet** (Den militära segern) · UTKAST. Berättarröst: `slut_militar`. Texten börjar: "De hissade den vita flaggan en grå morgon. Kanonerna tystnade en efter en, som om de skämdes."
+- **Bordet** (Den diplomatiska segern) · UTKAST. Berättarröst: `slut_diplomati`. Texten börjar: "Det började med ett brev som kom för sent till Lima. Det slutade med att en hel kontinent lyssnade."
+- **Folket** (Demokratin) · UTKAST. Berättarröst: `slut_demokrati`. Texten börjar: "Det svåraste slaget utkämpades inte på någon flod. Det utkämpades i ett palats, med ord, mot en man som trodde att landet var han själv."
+- **Ett mildare slut** (Ett mildare slut) · UTKAST. Berättarröst: `slut_mildare`, med tillägget `slut_sjukhus` om sjukhuset i Piribebuy tömdes. Texten börjar: "Kriget tog slut i augusti 1869. Paraguay förlorade det."
+- **Historiskt slut** (Som det verkligen gick) · UTKAST. Berättarröst: `slut_historia` och `slut_exil` (Exilen), med tillägget `slut_sjukhus` om sjukhuset i Piribebuy tömdes. Texten börjar: "Det tog fem år. Det slutade vid Cerro Corá i norr, den första mars artonhundrasjuttio."
+- **Dolt slut** (Det dolda slutet) · UTKAST. Berättarröst: `slut_dolt`. Texten börjar: "Du har slagit tillbaka hårdare. Du har hittat vänner." **Oklart:** Det dolda slutet har bara ett utkast till text. Vad ska det egentligen vara: en epilog, en sista scen i klassrummet, något att spela?
+
+## Det som är oklart
+
+Här är alla 34 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart?
+
+### I trädet
+
+1. **Akt I: Prolog: klassrummet.** Introt är bara text än så länge. Ska klassrummet ritas och animeras, och i vilken stil?
+2. **Akt I: Vilken kolonn?** Den kolonn du inte leder avgörs just nu av en enkel regel: den går under som i historien, om inte Urquiza-uppdraget har lyckats eller Paysandú har hållit. Är det rätt regel, eller ska båda slagen spelas?
+3. **Akt II: Yataytí Corá: samtalet med Mitre.** Samtalet är en enkel flervalsversion. Ska det bli ett riktigt AI-samtal i flera rundor, som i den nya diplomatin?
+4. **Akt II: Fred med Argentina.** Fredsförhandlingen är bara en text som avgörs av sparade poäng. Ska den bli ett samtal att spela, och vad får Argentina?
+5. **Akt III: Koleran.** Momentet är inte byggt. Tanken är att återanvända lägerplaneringen från marschen (sjukhus, kök, latriner) och låta fältmedicinen i forskningsträdet väga in. Vad ska avgöra betyget?
+6. **Akt III: Medlarna.** Medlarna är bara ett val. Ska Goulds besök bli ett samtal att spela, och hur ser en fred ut där López får stanna?
+7. **Akt III: Passagen vid Humaitá.** Strandbatterier och en kedja mot pansarskepp. Ska det bli ett eget moment (som strandkanonerna i resan nerför floden, fast från andra hållet) i stället för ett vanligt slag?
+8. **Akt III: Kanoterna mot pansarskeppen.** Nattlig äntring med kanoter. Vanligt slag, eller ett eget moment där man smyger fram och äntrar?
+9. **Akt III: Humaitás fall.** Utrymningen över floden och kapitulationen på Isla Poí. Slag, reträttmoment eller en scen?
+10. **Akt IV: Duellen i palatset.** Duellen är inte byggd. Tanken är Monkey Island-stil: argument som spelaren har samlat i uppdragen möter López motargument, och segern kommer när vakterna sänker vapnen. Var och när utspelar den sig, och hur samlas argumenten?
+11. **Akt V: Kejsaren lyssnar.** Hur mycket ska spelaren få se av det som händer i Rio? Nu är det två stycken text.
+12. **Akt V: Acosta Ñu.** Minnesstunden är text och tystnad. Ska den ha en bild (slätten, ett kors, namn), och ska Rojas och Bloom synas?
+13. **Akt V: Genombrottet.** Genombrottet mot Bolivia leder nu till en variant av det historiska slutet (exilen). Ska det vara ett eget slut?
+
+### Uppdragen
+
+14. **Uppdrag: Shamanen och templet.** 3D-djungeln med templet och åskstenen finns (elituppdrag.html), men den saknar pekstyrning, tydligt mål och slut. Ska uppdraget byggas om för mobilen, eller göras i en annan form?
+15. **Uppdrag: Urquiza i Entre Ríos.** Inte byggt. Smyguppdrag bland lägereldarna, ett samtal att spela, eller båda?
+16. **Uppdrag: Natten i Chacoskogen.** Närstriden med Pombero och den odöda conquistadoren finns i arkadläget, men den rapporterar inget resultat tillbaka till kriget. Ska natten spelas som närstrid, som smygande eller som en berättelse med val?
+17. **Uppdrag: Ner till pampan.** Inte byggt. Pampasmiljön finns i närstriden. Ska uppdraget vara ritt, strid, förhandling eller en blandning?
+18. **Uppdrag: Papperslapparna.** Inte byggt. Tanken är ett peka-och-klicka-äventyr i Monkey Island-stil där man samlar argument och människor. Hur långt ska det vara, och är det här argumenten till duellen samlas?
+19. **Uppdrag: Krutförrådet i Tuyutí.** Inte byggt. Krypskyttet med Villalba finns som prototyp i 3D-uppdraget. Ska det här bli smygande, krypskytte eller ett tidspussel?
+20. **Uppdrag: Bron vid Ytororó.** Inte byggt. På tavlan står också alternativet att hålla bron öppen för reträtten. Ska det vara ett val i uppdraget?
+21. **Uppdrag: Den skumma typen i hamnen.** Inte byggt. Ett samtal där man måste skilja lögn från sanning? Och ska priset tas från yerban i förrådet?
+22. **Uppdrag: Brevet till Caxias.** Inte byggt. En kedja av händer genom linjerna: smyguppdrag, eller ett pussel om vem man kan lita på?
+23. **Uppdrag: Sjukhuset i Piribebuy.** Inte byggt. Tanken: ingen strid och ingen musik, bara tid och omsorg längs en bakväg i regnet. Hur styr man, och vad är det man kan göra fel?
+
+### Sluten
+
+24. **Slut: Dolt slut.** Det dolda slutet har bara ett utkast till text. Vad ska det egentligen vara: en epilog, en sista scen i klassrummet, något att spela?
+
+### Hela spelet
+
+25. **Hela spelet.** Trösklarna för dörrarna är gissade: Teknik 3 (1867) och 5 (1868), Diplomati 3 (1866) och 6 (1867), Folkets stöd 5. Svärdet 1865 kräver inga sparade poäng alls, bara fyra segrar i rad. Allt det här behöver provspelas.
+26. **Hela spelet.** Ska sparade poäng också kunna användas i slagen, till exempel teknik mot extra prestige? Då blir det ett verkligt val mellan att använda nu och spara till en dörr.
+27. **Hela spelet.** Storkartan: den öppna kartan med provinser och invasioner hör inte längre till krigets gång. Ska den bli en ren översiktskarta som visar var fronten står, eller tas bort?
+28. **Hela spelet.** Den nya diplomatin (AI-samtal i flera rundor, Peru-provet) finns inte i spelet än. Var i trädet ska den in: i besöken från Bordet, i Medlarna, i Yataytí Corá?
+29. **Hela spelet.** Elituppdragen saknar start, mål och slut som kriget kan läsa av. 3D-djungeln och närstriden är fristående sidor.
+30. **Hela spelet.** Knappen "Hoppa över" på spelbara moment: ska den finnas kvar för spelarna, eller bara medan vi bygger?
+31. **Hela spelet.** Det äldre slagläget (slag.html) och den äldre diplomatisidan: ska de tas bort när fälttåget och den nya diplomatin har ersatt dem?
+32. **Hela spelet.** Ett nederlag följer nu alltid historien (och försämrar läget om historien gick bättre). Ska något nederlag öppna en egen gren?
+33. **Hela spelet.** Besökarna och uppdragsgivarna har ingen röst än och står inte i röstmanuset. Ska de tala spanska med svensk text som resten av rollfigurerna?
+34. **Hela spelet.** Omspel: ett slag som står på tur kan spelas om hur många gånger som helst innan kriget går vidare, och det bästa försöket räknas. Ska det vara så, eller ska första försöket gälla?

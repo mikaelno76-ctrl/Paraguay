@@ -402,6 +402,50 @@
    "utkast": true
   },
   {
+   "id": "slut_mildare",
+   "scen": "Slutet: ett mildare slut",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, sober and quiet, with a faint relief underneath the sorrow",
+   "text": "Kriget tog slut i augusti 1869. Paraguay förlorade det. Men när Piribebuy hade fallit gick armén inte vidare upp i bergen. López fördes nedför floden i bojor på en brasiliansk ångare, förbi stranden där han en gång lät Marquês de Olinda föras in. Den 16 augusti hände ingenting på slätten vid Acosta Ñu. Gräset stod orört. Det är det enda monument det här slutet har: en dag då ingenting hände. Landet var slaget, fattigt och ockuperat, och det skulle ta generationer att bygga upp det igen. Men det fanns fler kvar som kunde bygga.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "slut_sjukhus",
+   "scen": "Slutet: sjukhuset i Piribebuy",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, very quietly, almost a whisper",
+   "text": "I Piribebuy stod sjukhuset tomt när staden föll. De som hade legat där var redan över åsen, burna längs en bakväg i regnet. Det ändrade inte krigets gång. Det ändrade allt för dem som bars.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "slut_exil",
+   "scen": "Slutet: exilen",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, sober and slow, ending on an open question",
+   "text": "Vid Cerro Corá bröt resterna av armén igenom och försvann norrut genom skogarna, mot Bolivia. Det ändrade ingenting och allt. Paraguay var slaget och ockuperat, precis som i historien. Men någonstans bortom Chaco fanns en fana, en regering i exil och några hundra man som aldrig hade kapitulerat. I klassrummet står en bänk tom. Ingen vet om han kommer tillbaka, och ingen vet om de vill det.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "slut_dolt",
+   "scen": "Slutet: det dolda slutet",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, warm and direct, like a teacher speaking to one pupil after class",
+   "text": "Du har slagit tillbaka hårdare. Du har hittat vänner. Du har förändrat dig själv. Tre gånger har du suttit längst in i klassrummet, och tre gånger har du valt olika. Det låg aldrig något rätt svar och väntade i lärarens bok. Det fanns bara det här: den som blir slagen får välja vem han blir efteråt. De två vid fönstret fick också välja. Nästa gång du ser ett bråk, på en skolgård eller mellan två länder, vet du något som de flesta inte vet. Du vet hur många sätt det kunde ha slutat på.",
+   "sv": null,
+   "utkast": true
+  },
+  {
    "id": "brief_bellaco",
    "scen": "Slaget: Estero Bellaco",
    "roll": "berattare",
@@ -730,6 +774,270 @@
    "text": "Den brasilianska flottan ligger för ankar vid Riachuelo nedanför Corrientes, och besättningarna sover i land. López plan är att Meza ska gå nedför floden i mörkret med nio ångare och sju chatas på släp och äntra fartygen före gryningen. I verkligheten gick Yberás maskin sönder vid Nuatá-pytá, två legua från Humaitá. Timmar gick förlorade, och flottan kom fram i fullt dagsljus. Elden öppnades 9.25, överraskningen var borta och slaget förlorat.",
    "sv": null,
    "utkast": false
+  },
+  {
+   "id": "krig_prolog_1",
+   "scen": "Kriget: Prolog: klassrummet",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "November 1864. Den brasilianska ångaren Marquês de Olinda går uppför Paraguayfloden med Mato Grossos nye guvernör ombord. López skickar kanonbåten Tacuarí efter den. När ångaren förs tillbaka till Asunción finns det ingen väg tillbaka.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_val_ns_1",
+   "scen": "Kriget: Norr eller söder?",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Armén står redo. Norrut ligger Mato Grosso, nästan oförsvarat och fullt av vapen och krut. Söderut, 620 kilometer bort genom Corrientes träsk, håller Paraguays vänner i Uruguay på att förlora Paysandú.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_val_ns_2",
+   "scen": "Kriget: Norr eller söder?",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Du hinner bara med det ena.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_val_kolonn_1",
+   "scen": "Kriget: Vilken kolonn?",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Två kolonner går söderut längs Uruguayfloden, en på var strand: Estigarribia med huvudstyrkan mot Uruguaiana på den östra, major Duarte med omkring 3 000 man mot Yatay på den västra.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_val_kolonn_2",
+   "scen": "Kriget: Vilken kolonn?",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Du kan bara vara på ett ställe. Den andra kolonnen får klara sig själv.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_val_curupayty_1",
+   "scen": "Kriget: Förfölja eller förhandla?",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Den allierade armén är skakad efter Curupayty, och i Buenos Aires ropar tidningarna på fred. I historien gjorde López ingenting med segern.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_val_curupayty_2",
+   "scen": "Kriget: Förfölja eller förhandla?",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Vad gör du?",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_h_fred_1",
+   "scen": "Kriget: Fred med Argentina",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Vad om. Mitre har uppror i provinserna och en slagen armé, och den här gången kommer han till palmlunden med fullmakt att förhandla för Argentina ensamt.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_h_fred_2",
+   "scen": "Kriget: Fred med Argentina",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Allt du har byggt upp vid bordet sedan kriget började ligger nu i vågskålen.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_medlarna_1",
+   "scen": "Kriget: Medlarna",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "1867 kommer två främlingar genom linjerna. Washburn, Förenta staternas minister i Asunción, försöker medla på våren. På sensommaren kommer Gould, sekreterare vid den brittiska legationen i Buenos Aires, med ett färdigt förslag: fred, och López reser till Europa.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_medlarna_2",
+   "scen": "Kriget: Medlarna",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "De allierade kan tänka sig villkoren. Allt hänger på den sista punkten.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_val_lopez_1",
+   "scen": "Kriget: Följa López eller stanna?",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Vid årsskiftet rider López österut mot bergen med en handfull ryttare, för att bygga en ny armé av dem som finns kvar.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_val_lopez_2",
+   "scen": "Kriget: Följa López eller stanna?",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Du måste bestämma dig i natt.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_h_stanna_1",
+   "scen": "Kriget: Stanna hos folket",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Vad om. Du rider inte efter López. I Asunción finns tryckaren, löjtnanten som tvivlar och alla som har läst lapparna under dörrarna. De har väntat på att någon ska stanna.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_h_stanna_2",
+   "scen": "Kriget: Stanna hos folket",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Innan López lämnar slätten rider han en sista natt till det tomma palatset för att hämta det han inte vill lämna kvar. Det är där du väntar på honom, med en värja och allt du har lärt dig.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_caxias_1",
+   "scen": "Kriget: Caxias går",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Januari 1869. De allierade går in i ett nästan tomt Asunción. Marskalk Caxias, sjuk och trött på kriget, anser att det är vunnet: armén är slagen och huvudstaden tagen. Han ber att få lämna befälet och reser hem.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_caxias_2",
+   "scen": "Kriget: Caxias går",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "I Rio de Janeiro ser kejsaren det annorlunda. Fördraget säger att López ska bort, och López lever. I april tar kejsarens svärson, greven av Eu, över armén.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_caxias_3",
+   "scen": "Kriget: Caxias går",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Någonstans mellan de två männen avgörs hur kriget ska sluta.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_h_brevet_1",
+   "scen": "Kriget: Kejsaren lyssnar",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Vad om. Brevet nådde fram. I det låg listorna: stupade, sjuka, pojkar i för stora uniformer, nedtecknade av paraguayanska officerare som inte längre trodde på kriget. Caxias lade dem på kejsarens bord innan han drog sig tillbaka.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_h_brevet_2",
+   "scen": "Kriget: Kejsaren lyssnar",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Kejsaren ger efter på en punkt. När López är fångad ska armén gå hem. Det blir ingen jakt genom bergen på det som finns kvar av ett folk.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_acosta_1",
+   "scen": "Kriget: Acosta Ñu",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, very slowly and quietly, with long pauses, as at a memorial",
+   "text": "16 augusti 1869. Slätten vid Acosta Ñu.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_acosta_2",
+   "scen": "Kriget: Acosta Ñu",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, very slowly and quietly, with long pauses, as at a memorial",
+   "text": "För att ge López tid att komma undan ställer general Caballero upp eftertruppen mot hela den allierade armén. Det som finns kvar att ställa upp är mest pojkar och gamla män. De håller emot en hel dag.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_acosta_3",
+   "scen": "Kriget: Acosta Ñu",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, very slowly and quietly, with long pauses, as at a memorial",
+   "text": "I Paraguay är den 16 augusti barnens dag.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "krig_acosta_4",
+   "scen": "Kriget: Acosta Ñu",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, very slowly and quietly, with long pauses, as at a memorial",
+   "text": "Det här slaget spelas inte. Det finns ingenting att vinna här.",
+   "sv": null,
+   "utkast": true
   }
  ]
 }

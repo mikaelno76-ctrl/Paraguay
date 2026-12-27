@@ -179,7 +179,7 @@ function slut() {
   $('mk-res').innerHTML = '<div class="mh-dag">Riachuelo, del 1: Maskinrummet</div><h2 class="m-' + g + '" style="border:0;font-size:28px">' + FT.GRAD[g] + '</h2><p class="mh-text">' + text + '</p>' +
     '<p class="m-liten">Fel som uppstod: ' + s.fel + ' · rätt åtgärdade: ' + s.ratt + (s.ratt ? ' · i snitt efter ' + snitt + ' minuter' : '') + ' · onödiga åtgärder: ' + s.fel_atgard + '.</p>' +
     '<p class="m-liten">Ankomst senast 05.00 ger full överraskning, senast 06.00 god, senast 07.15 liten. I verkligheten gick Yberás maskin sönder och elden öppnades först 9.25. I del 2 styr du flottan genom flodkrökarna, och tiden ni tappar där läggs till.</p>' +
-    (FT.ResaUI ? '<button class="knapp gron" data-mk="del2">Vidare till del 2: Resan nerför floden ›</button>' : '') + '<button class="knapp' + (FT.ResaUI ? '' : ' gron') + '" data-mk="igen">Försök igen</button><button class="knapp" data-mk="ut">Till fälttåget</button>';
+    (FT.ResaUI ? '<button class="knapp gron" data-mk="del2">Vidare till del 2: Resan nerför floden ›</button>' : '') + '<button class="knapp' + (FT.ResaUI ? '' : ' gron') + '" data-mk="igen">Försök igen</button><button class="knapp" data-mk="ut">Till kriget</button>';
   $('mk-res').style.display = ''; ljudTyst();
   if (FT.Ljud) FT.Ljud[g === 'nederlag' ? 'sorg' : 'fanfar']();
   if (FT.Tal && b.typ !== 'explosion' && b.typ !== 'lamnad' && (g === 'lysande' || g === 'seger')) setTimeout(function () { FT.Tal.spela('maskin_framme'); }, 1800);

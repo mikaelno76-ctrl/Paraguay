@@ -1,6 +1,6 @@
 # Fälttåget – slagen i Panzer General-stil
 
-`falttag.html` är den nya slagmodulen. Den gamla (`slag.html`, `js/slag/`) ligger kvar orörd tills den här ersätter den.
+`falttag.html` är krigsskärmen och slagmodulen. Den gamla slagmodulen (`slag.html`, `js/slag/`) ligger kvar orörd tills den här ersätter den.
 
 Förebilden är Panzer General: man väljer inte fritt var man slåss, utan spelar verkliga slag i tur och ordning. Vinner man stort där historien förlorade öppnas hypotetiska följdslag som aldrig ägde rum.
 
@@ -8,7 +8,9 @@ Förebilden är Panzer General: man väljer inte fritt var man slåss, utan spel
 
 Spelbart: **Estero Bellaco** (2 maj 1866), **Första Tuyutí** (24 maj 1866), **Curupayty** (22 september 1866) och det hypotetiska **Driv dem i floden** (Paso de la Patria, öppnas av lysande seger vid Tuyutí).
 
-Fälttågsskärmen visar hela trädet: 27 historiska slag från Fort Coimbra 1864 till Cerro Corá 1870 och 16 hypotetiska grenar. De som inte är byggda är märkta "byggs senare".
+Dessutom spelbart: **Ilmarschen mot Paysandú** (logistikmarschen) och **Riachuelo** i tre delar.
+
+Sedan slutet av december 2026 är allt hopknutet till ett krig, se avsnittet Kriget nedan och [KRIGETS_TRAD.md](KRIGETS_TRAD.md). Krigsskärmen visar var spelaren står och vad som ska göras härnäst. Det som inte är byggt är märkt SKISS och avgörs tills vidare genom att spelaren väljer utfall.
 
 ## Marschen (logistik)
 
@@ -183,6 +185,34 @@ Besättningarna ror ut från lägret under slaget. Skador på fartygen och förl
 
 Datorspelare (`test/sjo/sim.js` i arbetsmappen): med Äntra de ankrade blir det lysande seger vid full överraskning och oftast seger eller taktiskt vid överraskning 0. Linje efter Tacuarí är farligast för de egna fartygen.
 
+## Kriget: trädet som knyter ihop allt
+
+Förlagan är tavlan Krigets träd. Hela trädet, uppdragen, sluten och alla öppna frågor står i [KRIGETS_TRAD.md](KRIGETS_TRAD.md), som skrivs ur koden med `node verktyg/krigets_trad.js`.
+
+- **`ft_krig.js`** är trädet och reglerna, utan skärm. Varje nod har en typ (scen, vägval, slag, moment, samtal, dörr), ett historiskt utfall (`hist`), en funktion `till` som säger vart betyget leder och ibland `efter` (poäng, flaggor). `spel: 'slag' | 'marsch' | 'riachuelo'` betyder att noden går att spela. Allt annat är skiss.
+- **`ft_krig_ui.js`** är krigsskärmen: Nu-kortet, uppdragen som knackar på, räknarna, vägen hit, trädet, minnesstunden vid Acosta Ñu och slutskärmen. Tillståndet sparas i `falttag_krig_v1` och sedda slut i `falttag_krig_slut`.
+- **Betyget rapporteras** av slagen (`resultat()` i `ft_ui.js`), marschen (`FT.UI.sparaRes`) och sjöslaget (`FT.UI.sattRes`) till `FT.KrigUI.rapport(id, betyg)`. Kriget går vidare när spelaren är tillbaka på krigsskärmen, med det bästa betyget hittills.
+- **Läget** (−3 till +3) flyttas när det går bättre eller sämre än i historien och ger 8 prestige per steg i slaget som står på tur.
+- **Sparat:** Teknik = Svärdets steg i Pulsen + bonusar + forskning i krigsteknik (högst 4). Diplomati = Bordets steg + bonusar + 2 per fördrag (högst 3 fördrag). Folkets stöd = Folkets steg + bonusar + fältmedicin och jordbruk (högst 2). Forskning och fördrag finns bara i hela spelet, inte i artefakten.
+- **Tiden** i `GameState` (forskning, inkomster) följer krigets datum i hela spelet: när kriget går från april till juni går två månader på storkartan.
+- **Uppdragen** (`K.UPPDRAG`) knackar på inför vissa noder, högst ett per steg. Ett nej ger en knackning till. Alla tio är skisser. Shamanen och templet kan i hela spelet spelas i 3D-djungeln (`elituppdrag.html?krig=templet`), och kriget läser av om åskstenen är bärgad.
+- **Inga lönnmord.** Elitstyrkan kan göra fallet mildare med brev och bevis (Brevet till Caxias) och genom att tömma sjukhuset i Piribebuy. Acosta Ñu är en minnesstund och spelas inte.
+
+**Lägg till eller bygg en nod:** skriv noden i `ft_krig.js`. När momentet är byggt: ge noden `spel`, låt momentet anropa `FT.KrigUI.rapport(nodens id, betyg)` och ta bort `oklart`. Kör sedan `node test/krig_test.js`, `node test/krig_puls_test.js` och `node verktyg/krigets_trad.js`.
+
+**Provspelare:** `test/krig_test.js` går alla vägar (nio sorters spelare och 20 000 slumpvandrare). `test/krig_puls_test.js` spelar kriget tillsammans med Pulsen och visar hur ofta varje dörr nås utan forskning och fördrag. Senaste körningen, 400 krig per sort:
+
+| Spelare | Svärdet | Bordet | Folket | Mildare slut | Historiskt slut |
+|---|---|---|---|---|---|
+| Generalen, skicklig | 52 % | 11 % | 0 % | 8 % | 29 % |
+| Generalen, vanlig | 13 % | 10 % | 0 % | 17 % | 61 % |
+| Diplomaten, skicklig | 27 % | 58 % | 0 % | 12 % | 3 % |
+| Diplomaten, vanlig | 9 % | 53 % | 0 % | 23 % | 16 % |
+| Folkets vän, skicklig | 28 % | 24 % | 34 % | 4 % | 11 % |
+| Folkets vän, vanlig | 7 % | 14 % | 38 % | 8 % | 35 % |
+
+Skicklig betyder seger eller bättre i 70 procent av slagen, vanlig i 45 procent. Att diplomaten och folkets vän så ofta slutar i Svärdet beror på dörren 1865: den kräver fyra segrar i rad men inga sparade poäng. Trösklarna är en första gissning och behöver provspelas av människor.
+
 ## Pulsen
 
 En liten motor följer vad spelaren väljer och låter besökare knacka på från den väg till seger som verkar passa (Svärdet, Bordet eller Folket). Svärdets besökare ger doktriner i fälttågets slag (`G.dokt` i `ft_regler.js`), Folkets ger prestige. Se [PULSEN.md](PULSEN.md).
@@ -215,6 +245,7 @@ Allt tal i fälttåget utom närstriden (Elite Melee har egna röster i `ljud/ro
 | `ft_resa.js`, `ft_resa_ui.js` | Riachuelo del 2: resan nerför floden |
 | `ft_sjoslag.js`, `ft_sjoslag_ai.js`, `ft_sjoslag_ui.js` | Riachuelo del 3: sjöslaget och AI-amiralen |
 | `ft_tal_data.js`, `ft_tal.js` | Allt tal: manuset och uppspelningen av ljudfilerna i `ljud/tal/` |
+| `ft_krig.js`, `ft_krig_ui.js` | Kriget: trädet som knyter ihop allt, och krigsskärmen |
 
 ## Reglerna
 
@@ -259,8 +290,7 @@ Datorn spelar Paraguay sämre än en människa, så siffrorna är en nedre grän
 
 ## Inte gjort än
 
-- Resten av slagen i trädet.
-- Koppling till storkartan (resurser, teknik, diplomati) och till elituppdragen (deras belöning ska bli en bonus här).
+- Resten av slagen, momenten och uppdragen i trädet. De är skisser, och frågorna om hur de ska se ut står numrerade i [KRIGETS_TRAD.md](KRIGETS_TRAD.md).
 - Köp av nya förband mellan slagen.
 - Sparat pågående slag (stänger man sidan börjar slaget om).
-- Flodslag med ramning och äntring (behövs för Riachuelo).
+- Storkartans resurser (guld, manskap, vapen) påverkar inte slagen. Bara forskning och fördrag räknas, som sparade poäng.

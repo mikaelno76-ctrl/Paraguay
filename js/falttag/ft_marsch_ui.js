@@ -165,7 +165,7 @@ function slut() {
     '<p class="mh-text">' + orsak + ' ' + sc.efter[g] + '</p>' +
     '<p class="m-liten">Stridsvärde ' + tal(o.stridsvarde) + ' (' + tal(S.friska) + ' friska, trötthet ' + Math.round(S.trott) + ', moral ' + Math.round(S.moral) + '). Av ' + tal(S.start) + ' man dog ' + tal(S.doda) + ', ' + tal(S.lamnade) + ' lämnades sjuka på vägen och ' + tal(S.desert) + ' föll ifrån eller deserterade.</p>' +
     '<p class="m-liten">Gränser: lysande ' + tal(sc.grans.lysande) + ', seger ' + tal(sc.grans.seger) + ', taktisk ' + tal(sc.grans.taktisk) + '. Kommer kolonnen för sent blir det som bäst taktisk seger.</p>' +
-    '<button class="knapp gron" id="mh-igen">Marschera igen</button><button class="knapp" id="mh-kampanj">Till fälttåget</button>';
+    '<button class="knapp gron" id="mh-igen">Marschera igen</button><button class="knapp" id="mh-kampanj">Till kriget</button>';
   ruta(html); ljud(g === 'nederlag' ? 'sorg' : 'fanfar');
   if (FT.Tal) setTimeout(function () { FT.Tal.spela('efter_' + sc.nod + '_' + g, { avbryt: true }); }, 1400);
 }
@@ -476,7 +476,7 @@ MU.init = function () {
   $('l-tillbaka').onclick = function () { FT.UI.visa('s-marsch'); storlek(); rendera(); };
   $('l-rensa').onclick = function () { lagerL = []; hint = ''; lagerRendera(); };
   $('l-igar').onclick = igar;
-  $('m-meny-b').onclick = function () { ruta('<h2>Marschen</h2><p class="mh-text">Marschen sparas efter varje beslut. Du kan lämna och fortsätta senare från fälttåget.</p><button class="knapp gron" id="mh-stang">Fortsätt</button><button class="knapp" id="mh-hjalp">Hur det fungerar</button><button class="knapp" id="mh-kampanj">Till fälttåget</button>'); };
+  $('m-meny-b').onclick = function () { ruta('<h2>Marschen</h2><p class="mh-text">Marschen sparas efter varje beslut. Du kan lämna och fortsätta senare från krigsskärmen.</p><button class="knapp gron" id="mh-stang">Fortsätt</button><button class="knapp" id="mh-hjalp">Hur det fungerar</button><button class="knapp" id="mh-kampanj">Till kriget</button>'); };
   $('s-mhand').addEventListener('click', function (e) {
     if (e.target.id === 'mh-stang') stang();
     if (e.target.id === 'mh-hjalp') ruta(HJALP + '<button class="knapp gron" id="mh-stang">Stäng</button>');

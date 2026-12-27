@@ -67,7 +67,7 @@ function visaGenomgang() {
     '<li><b>Du styr Tacuarí</b> med roder och telegraf och avfyrar bredsidorna själv när fienden är inom den gröna bågen. Kommer du nära ett brasilianskt fartyg i lagom fart dyker knappen Äntra upp, och dina soldater kastar änterhakar.</li>' +
     '<li><b>Resten av flottan</b> får en doktrin och en kaptenstyp per fartyg, eller order på fri svenska till AI-amiralen.</li></ul>' +
     '<p class="m-liten">' + kalla + ' I verkligheten kom flottan fram i dagsljus. Amazonas rammade Paraguarí, Marqués de Olinda, Salto Oriental och en pråm, och Paraguay förlorade fyra ångare. Brasilien förlorade Jequitinhonha, som gick på grund.</p>' +
-    '<button class="knapp gron" data-sj="strategi">Lägg strategin ›</button><button class="knapp" data-sj="ut">Till fälttåget</button>');
+    '<button class="knapp gron" data-sj="strategi">Lägg strategin ›</button><button class="knapp" data-sj="ut">Till kriget</button>');
 }
 function ruta(h) { $('sj-ruta').innerHTML = h; $('sj-ruta').style.display = ''; }
 function stangRuta() { $('sj-ruta').style.display = 'none'; }
@@ -405,6 +405,7 @@ function visaResultat() {
   if (!B || !B.slut || resultatVisat) return; resultatVisat = true;
   var r = B.slut, g = r.grad;
   try { if (!TEST) localStorage.setItem('falttag_riachuelo_slag', JSON.stringify(r)); } catch (e) {}
+  if (FT.KrigUI) FT.KrigUI.rapport('riachuelo', g);
   if (FT.UI && FT.UI.sattRes && !TEST) FT.UI.sattRes('riachuelo', g);
   if (FT.Tal && r.orsak !== 'tacuari') FT.Tal.spela('sjo_slut', { avbryt: true });
   function lista(l, tom) { return l.length ? l.join(', ') : tom; }
@@ -415,7 +416,7 @@ function visaResultat() {
     '<ul><li><b>Brasilien:</b> sänkta: ' + lista(r.br.sankta, 'inga') + '. Erövrade: ' + lista(r.br.erovrade, 'inga') + '. På grund: ' + lista(r.br.grund, 'inga') + (r.br.flydda.length ? '. Flydde: ' + r.br.flydda.join(', ') : '') + '.</li>' +
     '<li><b>Paraguay:</b> förlorade: ' + lista(r.py.sankta, 'inga') + '. Kanonpråmar förlorade i slaget: ' + r.pramarForlorade + '.</li></ul>' +
     '<p class="m-liten">Skott: Paraguay ' + r.stat.skottPy + ' (' + r.stat.traffPy + ' träffar), Brasilien ' + r.stat.skottBr + ' (' + r.stat.traffBr + ' träffar). I verkligheten förlorade Paraguay fyra ångare och alla pråmar, och Brasilien förlorade Jequitinhonha. Kommendör Meza sårades och dog några dagar senare.</p>' +
-    '<button class="knapp gron" data-sj="igen">Spela om slaget</button><button class="knapp" data-sj="ut">Till fälttåget</button>');
+    '<button class="knapp gron" data-sj="igen">Spela om slaget</button><button class="knapp" data-sj="ut">Till kriget</button>');
   if (FT.Ljud && !TEST) try { FT.Ljud[g === 'nederlag' || g === 'taktisk' ? 'sorg' : 'fanfar'](); } catch (e) {}
 }
 function klick(akt) {

@@ -4,7 +4,7 @@ Det här manuset samlar varje replik och all berättarröst i fälttåget, utom 
 
 Rollfigurerna talar spanska, och spelet visar den svenska översättningen som text. Berättaren och budbäraren talar svenska.
 
-**Omfång:** 62 repliker, 10 915 tecken, ungefär 13 minuter tal. Repliker märkta *utkast* hör till delar som inte är byggda än (introt och sluten).
+**Omfång:** 90 repliker, 15 586 tecken, ungefär 19 minuter tal. Repliker märkta *utkast* hör till delar som inte är byggda än (introt och sluten).
 
 ## Röster
 
@@ -221,6 +221,30 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 > Det tog fem år. Det slutade vid Cerro Corá i norr, den första mars artonhundrasjuttio. Paraguay förlorade en stor del av sitt folk. Hur stor del grälar historikerna fortfarande om, men ingen grälar om att det var för många. Länder byggs upp igen, men det tog generationer. Pojken längst in i klassrummet blev en berättelse. Vissa berättar den som en hjältesaga, andra som en varning. Kanske är den båda. Det här var hur det faktiskt gick. Du har sett att det kunde ha gått annorlunda.
 
+## Slutet: ett mildare slut
+
+**Berättaren** *(utkast)* · `slut_mildare`
+
+> Kriget tog slut i augusti 1869. Paraguay förlorade det. Men när Piribebuy hade fallit gick armén inte vidare upp i bergen. López fördes nedför floden i bojor på en brasiliansk ångare, förbi stranden där han en gång lät Marquês de Olinda föras in. Den 16 augusti hände ingenting på slätten vid Acosta Ñu. Gräset stod orört. Det är det enda monument det här slutet har: en dag då ingenting hände. Landet var slaget, fattigt och ockuperat, och det skulle ta generationer att bygga upp det igen. Men det fanns fler kvar som kunde bygga.
+
+## Slutet: sjukhuset i Piribebuy
+
+**Berättaren** *(utkast)* · `slut_sjukhus`
+
+> I Piribebuy stod sjukhuset tomt när staden föll. De som hade legat där var redan över åsen, burna längs en bakväg i regnet. Det ändrade inte krigets gång. Det ändrade allt för dem som bars.
+
+## Slutet: exilen
+
+**Berättaren** *(utkast)* · `slut_exil`
+
+> Vid Cerro Corá bröt resterna av armén igenom och försvann norrut genom skogarna, mot Bolivia. Det ändrade ingenting och allt. Paraguay var slaget och ockuperat, precis som i historien. Men någonstans bortom Chaco fanns en fana, en regering i exil och några hundra man som aldrig hade kapitulerat. I klassrummet står en bänk tom. Ingen vet om han kommer tillbaka, och ingen vet om de vill det.
+
+## Slutet: det dolda slutet
+
+**Berättaren** *(utkast)* · `slut_dolt`
+
+> Du har slagit tillbaka hårdare. Du har hittat vänner. Du har förändrat dig själv. Tre gånger har du suttit längst in i klassrummet, och tre gånger har du valt olika. Det låg aldrig något rätt svar och väntade i lärarens bok. Det fanns bara det här: den som blir slagen får välja vem han blir efteråt. De två vid fönstret fick också välja. Nästa gång du ser ett bråk, på en skolgård eller mellan två länder, vet du något som de flesta inte vet. Du vet hur många sätt det kunde ha slutat på.
+
 ## Slaget: Estero Bellaco
 
 **Berättaren** · `brief_bellaco` · genomgången
@@ -352,6 +376,124 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 **Berättaren** · `brief_riachuelo` · genomgången
 
 > Den brasilianska flottan ligger för ankar vid Riachuelo nedanför Corrientes, och besättningarna sover i land. López plan är att Meza ska gå nedför floden i mörkret med nio ångare och sju chatas på släp och äntra fartygen före gryningen. I verkligheten gick Yberás maskin sönder vid Nuatá-pytá, två legua från Humaitá. Timmar gick förlorade, och flottan kom fram i fullt dagsljus. Elden öppnades 9.25, överraskningen var borta och slaget förlorat.
+
+## Kriget: Prolog: klassrummet
+
+**Berättaren** *(utkast)* · `krig_prolog_1` · scen
+
+> November 1864. Den brasilianska ångaren Marquês de Olinda går uppför Paraguayfloden med Mato Grossos nye guvernör ombord. López skickar kanonbåten Tacuarí efter den. När ångaren förs tillbaka till Asunción finns det ingen väg tillbaka.
+
+## Kriget: Norr eller söder?
+
+**Berättaren** *(utkast)* · `krig_val_ns_1` · vägval
+
+> Armén står redo. Norrut ligger Mato Grosso, nästan oförsvarat och fullt av vapen och krut. Söderut, 620 kilometer bort genom Corrientes träsk, håller Paraguays vänner i Uruguay på att förlora Paysandú.
+
+**Berättaren** *(utkast)* · `krig_val_ns_2` · vägval
+
+> Du hinner bara med det ena.
+
+## Kriget: Vilken kolonn?
+
+**Berättaren** *(utkast)* · `krig_val_kolonn_1` · vägval
+
+> Två kolonner går söderut längs Uruguayfloden, en på var strand: Estigarribia med huvudstyrkan mot Uruguaiana på den östra, major Duarte med omkring 3 000 man mot Yatay på den västra.
+
+**Berättaren** *(utkast)* · `krig_val_kolonn_2` · vägval
+
+> Du kan bara vara på ett ställe. Den andra kolonnen får klara sig själv.
+
+## Kriget: Förfölja eller förhandla?
+
+**Berättaren** *(utkast)* · `krig_val_curupayty_1` · vägval
+
+> Den allierade armén är skakad efter Curupayty, och i Buenos Aires ropar tidningarna på fred. I historien gjorde López ingenting med segern.
+
+**Berättaren** *(utkast)* · `krig_val_curupayty_2` · vägval
+
+> Vad gör du?
+
+## Kriget: Fred med Argentina
+
+**Berättaren** *(utkast)* · `krig_h_fred_1` · vad om
+
+> Vad om. Mitre har uppror i provinserna och en slagen armé, och den här gången kommer han till palmlunden med fullmakt att förhandla för Argentina ensamt.
+
+**Berättaren** *(utkast)* · `krig_h_fred_2` · vad om
+
+> Allt du har byggt upp vid bordet sedan kriget började ligger nu i vågskålen.
+
+## Kriget: Medlarna
+
+**Berättaren** *(utkast)* · `krig_medlarna_1` · vägval
+
+> 1867 kommer två främlingar genom linjerna. Washburn, Förenta staternas minister i Asunción, försöker medla på våren. På sensommaren kommer Gould, sekreterare vid den brittiska legationen i Buenos Aires, med ett färdigt förslag: fred, och López reser till Europa.
+
+**Berättaren** *(utkast)* · `krig_medlarna_2` · vägval
+
+> De allierade kan tänka sig villkoren. Allt hänger på den sista punkten.
+
+## Kriget: Följa López eller stanna?
+
+**Berättaren** *(utkast)* · `krig_val_lopez_1` · vägval
+
+> Vid årsskiftet rider López österut mot bergen med en handfull ryttare, för att bygga en ny armé av dem som finns kvar.
+
+**Berättaren** *(utkast)* · `krig_val_lopez_2` · vägval
+
+> Du måste bestämma dig i natt.
+
+## Kriget: Stanna hos folket
+
+**Berättaren** *(utkast)* · `krig_h_stanna_1` · vad om
+
+> Vad om. Du rider inte efter López. I Asunción finns tryckaren, löjtnanten som tvivlar och alla som har läst lapparna under dörrarna. De har väntat på att någon ska stanna.
+
+**Berättaren** *(utkast)* · `krig_h_stanna_2` · vad om
+
+> Innan López lämnar slätten rider han en sista natt till det tomma palatset för att hämta det han inte vill lämna kvar. Det är där du väntar på honom, med en värja och allt du har lärt dig.
+
+## Kriget: Caxias går
+
+**Berättaren** *(utkast)* · `krig_caxias_1` · scen
+
+> Januari 1869. De allierade går in i ett nästan tomt Asunción. Marskalk Caxias, sjuk och trött på kriget, anser att det är vunnet: armén är slagen och huvudstaden tagen. Han ber att få lämna befälet och reser hem.
+
+**Berättaren** *(utkast)* · `krig_caxias_2` · scen
+
+> I Rio de Janeiro ser kejsaren det annorlunda. Fördraget säger att López ska bort, och López lever. I april tar kejsarens svärson, greven av Eu, över armén.
+
+**Berättaren** *(utkast)* · `krig_caxias_3` · scen
+
+> Någonstans mellan de två männen avgörs hur kriget ska sluta.
+
+## Kriget: Kejsaren lyssnar
+
+**Berättaren** *(utkast)* · `krig_h_brevet_1` · vad om
+
+> Vad om. Brevet nådde fram. I det låg listorna: stupade, sjuka, pojkar i för stora uniformer, nedtecknade av paraguayanska officerare som inte längre trodde på kriget. Caxias lade dem på kejsarens bord innan han drog sig tillbaka.
+
+**Berättaren** *(utkast)* · `krig_h_brevet_2` · vad om
+
+> Kejsaren ger efter på en punkt. När López är fångad ska armén gå hem. Det blir ingen jakt genom bergen på det som finns kvar av ett folk.
+
+## Kriget: Acosta Ñu
+
+**Berättaren** *(utkast)* · `krig_acosta_1` · scen
+
+> 16 augusti 1869. Slätten vid Acosta Ñu.
+
+**Berättaren** *(utkast)* · `krig_acosta_2` · scen
+
+> För att ge López tid att komma undan ställer general Caballero upp eftertruppen mot hela den allierade armén. Det som finns kvar att ställa upp är mest pojkar och gamla män. De håller emot en hel dag.
+
+**Berättaren** *(utkast)* · `krig_acosta_3` · scen
+
+> I Paraguay är den 16 augusti barnens dag.
+
+**Berättaren** *(utkast)* · `krig_acosta_4` · scen
+
+> Det här slaget spelas inte. Det finns ingenting att vinna här.
 
 ## Ord från 1860-talet
 

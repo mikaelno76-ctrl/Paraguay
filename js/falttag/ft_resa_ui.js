@@ -101,7 +101,7 @@ function visaForord(del1) {
     '<li><b>Vändpunkter.</b> I slingorna lägger du bara första halvan av linjen. Resten lägger du när fartyget kommer fram till vändpunkten.</li>' +
     '<li><b>Undvik krockar.</b> En klockren krock stoppar anfallet. Lättare smällar skadar skovelhjul, roder eller kanoner, och de skadorna följer med in i slaget.</li></ul>' +
     '<p class="m-liten">' + a1 + ' Svårighet: ' + ['Lätt', 'Normal', 'Svår'][resa.niva] + ', ' + resa.krokar.length + ' krökar. Lätt har 3 krökar, Normal 5 och Svår 6. Svårare nivåer släpper också ut fler fartyg samtidigt och visar mindre av framtiden.</p>' +
-    '<button class="knapp gron" data-rs="samtal">Ombord på Tacuarí ›</button><button class="knapp" data-rs="ut">Till fälttåget</button>');
+    '<button class="knapp gron" data-rs="samtal">Ombord på Tacuarí ›</button><button class="knapp" data-rs="ut">Till kriget</button>');
 }
 // Samtalet på bryggan. Repliker och översättning finns i ft_tal_data.js (skrivet av Gemini).
 var samtalSpel = null;
@@ -672,7 +672,7 @@ function visaOver() {
   ruta('<div class="mh-dag">' + K.def.namn + '</div><h2 class="m-nederlag" style="border:0;font-size:26px;margin:6px 0">Klockren krock</h2>' +
     '<p class="mh-text">' + slag[0].namn + ' går med bogen rakt in i ' + slag[1].namn + ' ' + vad + '. ' + slag[1].namn + ' tar in vatten och måste sättas på grund vid stranden. Kommendör Meza stoppar flottan för att rädda besättningen. Timmarna går, och anfallet är förlorat.</p>' +
     '<p class="m-liten">Stängningsfarten var ' + o.kraft.toFixed(1).replace('.', ',') + ' m/s. Bogen rakt in i sidan räcker med under 1 m/s. Prova att låta det ena fartyget sakta in tidigare, eller lägg linjerna så att de korsar på ett annat ställe.</p>' +
-    '<button class="knapp gron" data-rs="igen">Försök kröken igen</button><button class="knapp" data-rs="omresa">Börja om hela resan</button><button class="knapp" data-rs="ut">Till fälttåget</button>');
+    '<button class="knapp gron" data-rs="igen">Försök kröken igen</button><button class="knapp" data-rs="omresa">Börja om hela resan</button><button class="knapp" data-rs="ut">Till kriget</button>');
   if (FT.Ljud && FT.Ljud.sorg && !TEST) try { FT.Ljud.sorg(); } catch (e) {}
 }
 function slut() {
@@ -690,7 +690,7 @@ function slut() {
     '<p class="mh-text">' + text + ' Ankomst till Riachuelo ' + bt.ankomst + '. ' + ov + '</p>' +
     '<table class="rs-tab"><tr><th></th><th>Fart</th><th>Manöver</th><th>Eldkraft</th><th>Pråm</th></tr>' + rader + '</table>' +
     '<p class="m-liten">Försening i krökarna: ' + (bt.forsening >= 0 ? '+' : '−') + fmtMin(bt.forsening) + '. Krockar: ' + bt.krockar + '. Klockrena krockar som fick köras om: ' + resa.forsok + '. Skadorna och överraskningen följer med till del 3, själva slaget. I verkligheten kom flottan fram efter soluppgången, i tät dimma, och elden öppnades 9.25.</p>' +
-    (FT.SjoUI ? '<button class="knapp gron" data-rs="del3">Vidare till del 3: Sjöslaget ›</button>' : '') + '<button class="knapp" data-rs="omresa">Spela om resan</button><button class="knapp" data-rs="ut">Till fälttåget</button>');
+    (FT.SjoUI ? '<button class="knapp gron" data-rs="del3">Vidare till del 3: Sjöslaget ›</button>' : '') + '<button class="knapp" data-rs="omresa">Spela om resan</button><button class="knapp" data-rs="ut">Till kriget</button>');
   if (FT.Ljud && !TEST) try { FT.Ljud[g === 'taktisk' ? 'sorg' : 'fanfar'](); } catch (e) {}
 }
 function klick(akt) {

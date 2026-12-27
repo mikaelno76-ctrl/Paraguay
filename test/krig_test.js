@@ -1,0 +1,133 @@
+/* Provspelare för krigets träd. Kör: node test/krig_test.js
+   Låtsasspelare går igenom hela kriget utan skärm. Kontrollerar att
+   - varje väg slutar i en dörr och ingen fastnar,
+   - varje nod, varje uppdrag och varje dörr går att nå,
+   - de olika spelartyperna hamnar i det slut som trädet lovar,
+   - det som dörrarna kräver stämmer med trösklarna. */
+'use strict';
+var path = require('path');
+var R = path.join(__dirname, '..', 'js', 'falttag');
+['ft_regler.js', 'ft_ai.js', 'ft_scen.js', 'ft_tal_data.js', 'ft_krig.js'].forEach(function (f) { require(path.join(R, f)); });
+var K = globalThis.FT.Krig;
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var fel = 0;
+function koll(namn, ok, info) { console.log((ok ? '  ok   ' : '  FEL  ') + namn + (info ? '  (' + info + ')' : '')); if (!ok) fel++; }
+
+function spela(pol, seed) {
+  var r = rng(seed || 1), S = K.nytt(), n = 0, vag = [], upp = [];
+  while (!S.slut && n++ < 200) {
+    var ext = pol.ext ? pol.ext(S, r) : {};
+    var u, vakt = 0;
+    while ((u = K.uppdragNu(S, ext)) && vakt++ < 6) {
+      K.uppdragVisat(S, u.id);
+      var ja = pol.uppdrag ? pol.uppdrag(u, S, r) : false;
+      K.uppdragSvar(S, u.id, ja);
+      if (!ja) break;
+      K.uppdragUtfall(S, u.id, pol.lyckas ? pol.lyckas(u, S, r) : true); upp.push(u.id);
+    }
+    var nod = K.nu(S); vag.push(nod.id);
+    if (nod.typ === 'val') {
+      var alt = K.alternativ(S, ext).filter(function (a) { return a.oppen; });
+      K.valj(S, pol.val(nod, alt, S, r), ext);
+    } else if (nod.typ === 'scen') K.avgor(S, null, ext);
+    else K.avgor(S, pol.grad(nod, S, r), ext);
+  }
+  return { S: S, vag: vag, upp: upp, n: n };
+}
+function hist(nod) { if (nod.hist) return nod.hist; var u = K.utfall(nod).filter(function (x) { return x.hist; })[0]; return u ? u.g : 'nederlag'; }
+function forst(alt, onskade) { for (var i = 0; i < onskade.length; i++) for (var j = 0; j < alt.length; j++) if (alt[j].id === onskade[i]) return alt[j].id; return alt[alt.length - 1].id; }
+function steg(S, per, max) { return Math.min(max, Math.floor(S.steg / per)); }
+
+var POL = {
+  historikern: { grad: hist, val: function (n, alt) { return forst(alt, ['norr', 'uruguaiana', 'vanta', 'avsta', 'folj']); } },
+  generalen: { grad: function () { return 'lysande'; }, val: function (n, alt) { return forst(alt, ['norr', 'uruguaiana', 'forfolj', 'avsta', 'folj']); },
+    uppdrag: function (u) { return u.axel === 'svard'; }, ext: function (S) { return { svard: steg(S, 4, 5), ordning: ['svard', 'bordet', 'folket'] }; } },
+  generalenSomIngetSparat: { grad: function () { return 'lysande'; }, val: function (n, alt) { return forst(alt, ['norr', 'uruguaiana', 'forfolj', 'avsta', 'folj']); } },
+  generalenMedVanner: { grad: function () { return 'seger'; }, val: function (n, alt) { return forst(alt, ['norr', 'yatay', 'vanta', 'avsta', 'folj']); }, uppdrag: function (u) { return u.id === 'urquiza'; } },
+  diplomaten: { grad: function (n) { return n.id === 'curupayty' || n.typ === 'samtal' ? 'seger' : 'taktisk'; }, val: function (n, alt) { return forst(alt, ['soder', 'yatay', 'forhandla', 'spela', 'folj']); },
+    uppdrag: function (u) { return u.axel === 'bordet'; }, ext: function (S) { return { bordet: steg(S, 4, 5), ordning: ['bordet', 'folket', 'svard'] }; } },
+  denTalmodigeDiplomaten: { grad: function (n) { return n.typ === 'samtal' ? 'taktisk' : hist(n); }, val: function (n, alt) { return forst(alt, ['norr', 'uruguaiana', 'vanta', 'spela', 'folj']); },
+    uppdrag: function (u) { return u.axel === 'bordet'; }, ext: function (S) { return { bordet: steg(S, 3, 5), ordning: ['bordet', 'folket', 'svard'] }; } },
+  folketsVan: { grad: function (n) { return n.id === 'duellen' ? 'seger' : hist(n); }, val: function (n, alt) { return forst(alt, ['norr', 'uruguaiana', 'vanta', 'avsta', 'stanna', 'folj']); },
+    uppdrag: function (u) { return u.axel === 'folket'; }, ext: function (S) { return { folket: steg(S, 5, 5), ordning: ['folket', 'bordet', 'svard'] }; } },
+  brevbararen: { grad: hist, val: function (n, alt) { return forst(alt, ['norr', 'uruguaiana', 'vanta', 'avsta', 'folj']); }, uppdrag: function (u) { return u.id === 'brevet' || u.id === 'sjukhuset'; } },
+  denSeneGeneralen: { grad: function (n) { return n.akt >= 2 ? 'seger' : hist(n); }, val: function (n, alt) { return forst(alt, ['norr', 'uruguaiana', 'vanta', 'avsta', 'folj']); },
+    uppdrag: function (u) { return u.axel === 'svard'; }, ext: function (S) { return { svard: steg(S, 4, 5), ordning: ['svard', 'bordet', 'folket'] }; } }
+};
+function kor(namn) { var x = spela(POL[namn]); x.namn = namn; return x; }
+function slutText(x) { return x.S.slut ? x.S.slut.typ + ' ' + x.S.slut.ar + (x.S.slut.exil ? ' (exil)' : '') : 'INGET SLUT'; }
+
+console.log('== Spelartyperna');
+var h = kor('historikern');
+koll('historikern: slutar som i historien', h.S.slut && h.S.slut.typ === 'historia' && !h.S.slut.exil, slutText(h) + ', ' + h.vag.length + ' steg');
+koll('historikern: läget rubbas inte', h.S.lage === 0, 'läget ' + h.S.lage);
+koll('historikern: går igenom alla fem akter utan vad om-grenar', h.vag.every(function (id) { return !K.nod(id).hyp; }) && [0, 1, 2, 3, 4].every(function (a) { return h.vag.some(function (id) { return K.nod(id).akt === a; }); }), h.vag.join(' › '));
+koll('historikern: minnesstunden vid Acosta Ñu finns med', h.vag.indexOf('acosta') >= 0);
+var g = kor('generalen');
+koll('generalen: militär seger 1867 med sparad teknik', g.S.slut && g.S.slut.typ === 'svard' && g.S.slut.ar === 1867, slutText(g) + ', teknik ' + K.sparat(g.S, POL.generalen.ext(g.S)).teknik);
+var g0 = kor('generalenSomIngetSparat');
+koll('generalen som inget sparat: ingen dörr för Svärdet trots bara lysande segrar', g0.S.slut && g0.S.slut.typ !== 'svard', slutText(g0) + ', teknik ' + K.sparat(g0.S, {}).teknik);
+var gv = kor('generalenMedVanner');
+koll('generalen med vänner i Entre Ríos: Montevideo 1865', gv.S.slut && gv.S.slut.typ === 'svard' && gv.S.slut.ar === 1865, slutText(gv));
+var gs = kor('denSeneGeneralen');
+koll('den sene generalen: militär seger 1868', gs.S.slut && gs.S.slut.typ === 'svard' && gs.S.slut.ar === 1868, slutText(gs) + ', teknik ' + K.sparat(gs.S, POL.denSeneGeneralen.ext(gs.S)).teknik);
+var d = kor('diplomaten');
+koll('diplomaten: fred 1866', d.S.slut && d.S.slut.typ === 'bordet' && d.S.slut.ar === 1866, slutText(d) + ', diplomati ' + K.sparat(d.S, POL.diplomaten.ext(d.S)).dipl);
+var dt = kor('denTalmodigeDiplomaten');
+koll('den tålmodige diplomaten: fred 1867 hos medlarna', dt.S.slut && dt.S.slut.typ === 'bordet' && dt.S.slut.ar === 1867, slutText(dt) + ', diplomati ' + K.sparat(dt.S, POL.denTalmodigeDiplomaten.ext(dt.S)).dipl);
+var f = kor('folketsVan');
+koll('folkets vän: duellen och demokratin', f.S.slut && f.S.slut.typ === 'folket', slutText(f) + ', folkets stöd ' + K.sparat(f.S, POL.folketsVan.ext(f.S)).folk);
+var b = kor('brevbararen');
+koll('brevbäraren: ett mildare slut 1869, utan Acosta Ñu', b.S.slut && b.S.slut.typ === 'mildare' && b.vag.indexOf('acosta') < 0 && b.vag.indexOf('piribebuy') >= 0, slutText(b));
+koll('brevbäraren: sjukhuset är med i slutet', b.S.slut && b.S.slut.sjukhus === true);
+
+console.log('\n== Slumpvandrare (20 000 krig)');
+var slumpPol = {
+  grad: function (n, S, r) { var u = K.utfall(n); return u[Math.floor(r() * u.length)].g; },
+  val: function (n, alt, S, r) { return alt[Math.floor(r() * alt.length)].id; },
+  uppdrag: function (u, S, r) { return r() < 0.6; }, lyckas: function (u, S, r) { return r() < 0.6; },
+  ext: function (S, r) { return { svard: Math.floor(r() * 6), bordet: Math.floor(r() * 6), folket: Math.floor(r() * 6), bolivia: r() < 0.3, ordning: r() < 0.5 ? ['svard', 'bordet', 'folket'] : ['folket', 'bordet', 'svard'] }; }
+};
+var sett = {}, dorrar = {}, uppSett = {}, maxSteg = 0, utan = 0, summaSteg = 0, N = 20000, kast = 0;
+for (var i = 1; i <= N; i++) {
+  var x;
+  try { x = spela(slumpPol, i * 7919); } catch (e) { kast++; if (kast < 4) console.log('    kastade: ' + e.message); continue; }
+  if (!x.S.slut) { utan++; continue; }
+  x.vag.forEach(function (id) { sett[id] = (sett[id] || 0) + 1; }); sett[x.S.slut.dorr] = (sett[x.S.slut.dorr] || 0) + 1;
+  x.upp.forEach(function (id) { uppSett[id] = (uppSett[id] || 0) + 1; });
+  var nyckel = x.S.slut.typ + ' ' + x.S.slut.ar + (x.S.slut.exil ? ' exil' : ''); dorrar[nyckel] = (dorrar[nyckel] || 0) + 1;
+  maxSteg = Math.max(maxSteg, x.vag.length); summaSteg += x.vag.length;
+}
+koll('inget krig kastar fel', kast === 0, kast + ' fel');
+koll('varje krig slutar i en dörr', utan === 0, utan + ' utan slut');
+var onadda = K.NODER.filter(function (n) { return !sett[n.id]; }).map(function (n) { return n.id; });
+koll('varje nod går att nå', onadda.length === 0, onadda.length ? 'onådda: ' + onadda.join(', ') : K.NODER.length + ' noder');
+var uppOnadda = K.UPPDRAG.filter(function (u) { return !uppSett[u.id]; }).map(function (u) { return u.id; });
+koll('varje uppdrag knackar på', uppOnadda.length === 0, uppOnadda.length ? 'saknas: ' + uppOnadda.join(', ') : K.UPPDRAG.length + ' uppdrag');
+var allaDorrar = K.NODER.filter(function (n) { return n.typ === 'dorr'; });
+koll('alla ' + allaDorrar.length + ' dörrar öppnas någon gång', allaDorrar.every(function (n) { return sett[n.id]; }));
+koll('kriget blir lagom långt', maxSteg <= 45 && summaSteg / N >= 8, 'i snitt ' + (summaSteg / N).toFixed(1) + ' steg, längst ' + maxSteg);
+console.log('    slut bland slumpvandrarna: ' + Object.keys(dorrar).sort().map(function (k) { return k + ' ' + Math.round(100 * dorrar[k] / N) + ' %'; }).join(', '));
+
+console.log('\n== Uppdragens fönster');
+K.UPPDRAG.forEach(function (u) { u.vid.forEach(function (id) { if (!K.nod(id)) koll('uppdraget ' + u.id + ' pekar på en nod som finns', false, id); }); });
+koll('alla uppdragsfönster pekar på noder som finns', true);
+var S2 = K.nytt(); S2.pos = 'corrientes';
+var u1 = K.uppdragNu(S2, {}); K.uppdragVisat(S2, u1.id); K.uppdragSvar(S2, u1.id, false);
+koll('ett nej: uppdraget knackar inte igen på samma ställe', K.uppdragNu(S2, {}) === null, u1.id);
+S2.steg++; S2.pos = 'riachuelo';
+var u2 = K.uppdragNu(S2, { ordning: ['svard', 'bordet', 'folket'] });
+koll('men det kommer tillbaka en gång vid nästa nod', u2 && u2.id === 'templet', u2 && u2.id);
+K.uppdragVisat(S2, 'templet'); K.uppdragSvar(S2, 'templet', false); S2.steg++;
+var u3 = K.uppdragNu(S2, {});
+koll('efter två nej kommer det inte mer', !u3 || u3.id !== 'templet', u3 ? u3.id : 'inget');
+
+console.log('\n== Oklart');
+var ok = K.oklart();
+console.log('    ' + ok.length + ' frågor, varav ' + ok.filter(function (o) { return o.var !== 'Hela spelet'; }).length + ' hör till en nod, ett uppdrag eller ett slut');
+var spelbara = K.NODER.filter(function (n) { return K.spelbar(n); }).map(function (n) { return n.id; });
+console.log('    spelbara nu: ' + spelbara.join(', '));
+console.log('    skisser: ' + K.NODER.filter(function (n) { return K.status(n) === 'skiss'; }).length + ', utkast: ' + K.NODER.filter(function (n) { return K.status(n) === 'utkast'; }).length);
+
+console.log(fel ? '\n' + fel + ' FEL' : '\nAllt gick igenom.');
+process.exit(fel ? 1 : 0);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Fälttåget 1864–1870 – Paraguay 1864</title>
+<title>Paraguay 1864–1870</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; background: #17130d; color: #eadfc4; font-family: Georgia, 'Times New Roman', serif; overflow: hidden; overscroll-behavior: none; }
@@ -72,6 +72,58 @@
   #r-grad { font-size: 34px; margin: 4px 0 10px; border: 0; }
   #r-text { font-size: 16px; line-height: 1.5; }
   #r-stat, #r-kommer { color: #c9b98e; font-size: 14px; font-style: italic; line-height: 1.4; }
+  /* kriget: krigsskärmen */
+  #kr-akter { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; }
+  .kr-akt { border: 1px solid #54421f; border-radius: 14px; padding: 2px 10px; font-size: 12.5px; color: #9a8c6c; white-space: nowrap; }
+  .kr-akt.nu { background: #6b5330; color: #fff2cf; border-color: #d9b45a; }
+  .kr-akt.klar { color: #cfe8b8; border-color: #5d7a4c; }
+  #kr-senast { border-left: 3px solid #d9b45a; background: rgba(92,68,30,.35); padding: 8px 12px; margin: 8px 0; font-size: 14px; line-height: 1.45; border-radius: 0 8px 8px 0; color: #e3d6b4; }
+  #kr-senast b { color: #f6e7bf; }
+  #kr-nu { background: rgba(92,68,30,.72); border: 1px solid #d9b45a; border-radius: 10px; padding: 14px 16px 16px; margin: 10px 0; }
+  .kr-etik { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #d8b56a; }
+  #kr-nu h2 { border: 0; margin: 4px 0 2px; font-size: 22px; padding: 0; }
+  #kr-nu p { font-size: 15.5px; line-height: 1.52; margin: 8px 0; }
+  .kr-marke { display: inline-block; font-size: 11px; font-weight: normal; letter-spacing: .08em; text-transform: uppercase; border: 1px solid; border-radius: 4px; padding: 0 6px; margin-left: 8px; vertical-align: middle; line-height: 1.6; white-space: nowrap; }
+  .kr-skiss { color: #f0a47c; border-color: #c9744a; } .kr-utkast { color: #c9b98e; border-color: #8a7a56; } .kr-hyp { color: #b9a8ee; border-color: #7d6cc0; }
+  .kr-oklart { font-size: 13px; line-height: 1.4; color: #f0b89a; margin: 8px 0 2px; border-left: 2px solid #c9744a; padding-left: 8px; }
+  .kr-ej { color: #e8c08a; font-style: italic; }
+  .kr-krav { font-size: 14px; color: #e9cf8e; margin: 6px 0; } .kr-krav.ok { color: #cfe8b8; }
+  .kr-svar { color: #e9cf8e; font-style: italic; }
+  .kr-utfall { display: grid; gap: 6px; margin-top: 8px; }
+  .kr-utfall .knapp { margin: 0; text-align: left; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .kr-utfall em { font-size: 12.5px; color: #cfe8b8; margin-left: 6px; }
+  .kr-utfall small { color: #c9b98e; font-size: 12.5px; font-style: italic; }
+  .kr-val .knapp { display: block; width: 100%; text-align: left; margin: 8px 0 0; }
+  .kr-val .knapp b { font-weight: normal; }
+  .kr-val .knapp small { display: block; color: #c9b98e; font-size: 13px; font-style: italic; margin-top: 3px; }
+  .kr-val .knapp.last { opacity: .6; border-style: dashed; cursor: default; }
+  .kr-hoppa { display: inline-block; margin: 10px 0 0 8px; font-size: 13px; color: #b9a87e; }
+  .kr-sp { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; color: #e3d6b4; margin: 8px 0 2px; }
+  .kr-sp b { color: #f0d48a; }
+  .kr-forkl { font-size: 13px; color: #c9b98e; } .kr-forkl summary { cursor: pointer; color: #b9a87e; } .kr-forkl p { margin: 6px 0; line-height: 1.45; } .kr-forkl b { color: #f0d48a; }
+  .kr-mellan { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; color: #c9b98e; margin: 8px 0; }
+  .kr-mellan a.knapp, #kr-merinne a.knapp { text-decoration: none; display: inline-block; margin: 0; }
+  details.kr-d { border-top: 1px solid #54421f; padding: 6px 0; margin-top: 6px; }
+  details.kr-d > summary { color: #f0d48a; font-size: 16px; cursor: pointer; padding: 6px 0; }
+  .kr-lrad { font-size: 14px; padding: 5px 0 5px 10px; border-left: 2px solid #6b5330; margin: 2px 0; color: #e3d6b4; }
+  .kr-lrad.hyp { border-left-color: #7d6cc0; } .kr-lrad.upp { border-left-color: #c9744a; }
+  .kr-lrad small { display: block; color: #b9a87e; font-size: 12.5px; line-height: 1.4; margin-top: 2px; }
+  .kr-notis { font-size: 12.5px; color: #9a8c6c; font-style: italic; margin: 4px 0 4px 14px; line-height: 1.4; }
+  .kr-uppr { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #c9744a; margin: 12px 0 2px; }
+  .nod.nu { box-shadow: 0 0 0 2px #f3cf8a; } .nod.gjord .n-huvud b, .nod.gjord .n-text, .nod.nu .n-huvud b, .nod.nu .n-text { opacity: 1; }
+  .nod.dorr { border-left-color: #e3c04a; background: rgba(120,96,30,.3); } .nod.vagval { border-style: dotted; border-left-style: solid; border-left-color: #9a8c6c; }
+  .nod.upp { border-left-color: #c9744a; margin-left: 12px; }
+  .kr-omruta { background: rgba(96,22,16,.35); border: 1px solid #c98a6a; border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: 14px; line-height: 1.45; }
+  .kr-slutp { font-size: 17px; line-height: 1.6; margin: 12px 0; }
+  .kr-facit { color: #c9b98e; font-size: 14px; font-style: italic; line-height: 1.45; }
+  .kr-sett { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: #c9b98e; margin: 12px 0; }
+  #kr-minne { position: fixed; inset: 0; z-index: 99990; background: #0b0906; display: flex; align-items: center; justify-content: center; padding: 24px; overflow-y: auto; }
+  .kr-minne-inne { max-width: 520px; text-align: center; }
+  #kr-minne p { font-size: 18px; line-height: 1.6; color: #d9cfb4; margin: 18px 0; opacity: 0; animation: krMinne 2.6s ease forwards; }
+  #kr-minne button { opacity: 0; animation: krMinne 2s ease forwards; color: #8a7d60; margin-top: 26px; font-size: 15px; }
+  #kr-minne.lugn p, #kr-minne.lugn button { animation: none; opacity: 1; }
+  @keyframes krMinne { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { #kr-minne p, #kr-minne button { animation: none; opacity: 1; } }
   /* marschen */
   #s-marsch, #s-lager { position: fixed; inset: 0; display: flex; flex-direction: column; background: radial-gradient(ellipse at top, #3a2c18, #17130d 70%); }
   #m-topp, #l-topp { display: flex; align-items: center; gap: 12px; padding: 6px 10px; padding-top: max(6px, env(safe-area-inset-top)); background: rgba(28,20,10,.95); border-bottom: 1px solid #6b5330; font-size: 14px; white-space: nowrap; overflow: hidden; flex: none; }
@@ -234,19 +286,31 @@
 <body>
 
 <div id="s-kampanj" class="skarm"><div class="inne">
-  <a class="lank" href="storkarta.html">‹ Storkartan</a>
-  <h1>Fälttåget 1864–1870</h1>
-  <div class="under">Trippelallianskrigets slag i tur och ordning. Vinner du stort där historien förlorade öppnas slag som aldrig ägde rum.</div>
-  <div class="under" id="k-lage"></div>
-  <div id="k-snabb"></div>
+  <h1>Paraguay 1864–1870</h1>
+  <div class="under" id="kr-akt"></div>
+  <div id="kr-akter"></div>
+  <div id="kr-senast" style="display:none"></div>
+  <div id="kr-nu"></div>
+  <div id="kr-sparat"></div>
   <div id="k-pulsen"></div>
-  <button id="k-hjalp" class="knapp liten">Regler i korthet</button>
-  <button id="k-verkstad" class="knapp liten">Verkstaden: torkställning</button>
-  <div id="k-lista"></div>
+  <details class="kr-d" id="kr-vagen"><summary>Vägen hit</summary><div id="kr-logg"></div></details>
+  <details class="kr-d" id="kr-fritt"><summary>Spela fritt</summary>
+    <div class="under" id="k-lage"></div>
+    <div id="k-snabb"></div></details>
+  <details class="kr-d" id="kr-trad"><summary>Krigets träd</summary>
+    <div class="under">Fem akter. Betyget avgör grenen, och de gula dörrarna visar var kriget kan ta slut. <span class="kr-marke kr-skiss">skiss</span> är inte byggt än, <span class="kr-marke kr-utkast">utkast</span> har text men saknar bild och ljud, och <span class="kr-marke kr-hyp">vad om</span> hände aldrig i verkligheten.</div>
+    <div id="k-lista"></div></details>
+  <details class="kr-d" id="kr-mer"><summary>Mer</summary>
+    <button id="k-hjalp" class="knapp liten">Regler i korthet</button>
+    <button id="k-verkstad" class="knapp liten">Verkstaden: torkställning</button>
+    <span id="kr-merinne"></span>
+    <div id="kr-omfraga"></div></details>
 </div></div>
 
+<div id="s-slut" class="skarm" style="display:none"><div class="inne" id="sl-inne"></div></div>
+
 <div id="s-brief" class="skarm" style="display:none"><div class="inne">
-  <button class="lank" id="br-tillbaka">‹ Fälttåget</button>
+  <button class="lank" id="br-tillbaka">‹ Kriget</button>
   <h1 id="br-namn"></h1>
   <div class="under" id="br-datum"></div>
   <div class="brief">
@@ -366,7 +430,7 @@
   <p id="r-kommer"></p>
   <button id="r-nasta" class="knapp gron"></button>
   <button id="r-om" class="knapp">Spela om slaget</button>
-  <button id="r-kampanj" class="knapp">Till fälttåget</button>
+  <button id="r-kampanj" class="knapp">Till kriget</button>
 </div></div>
 
 <div id="s-meny" class="skarm lager" style="display:none"><div class="ruta">
@@ -398,6 +462,7 @@
   <button id="h-stang" class="knapp gron">Stäng</button>
 </div></div>
 
+<script src="js/state.js"></script>
 <script src="js/data/data_teknologi.js"></script>
 <script src="js/falttag/ft_regler.js"></script>
 <script src="js/falttag/ft_ai.js"></script>
@@ -411,7 +476,9 @@
 <script src="js/pulsen_ui.js"></script>
 <script src="js/falttag/ft_tal_data.js"></script>
 <script src="js/falttag/ft_tal.js"></script>
+<script src="js/falttag/ft_krig.js"></script>
 <script src="js/falttag/ft_ui.js"></script>
+<script src="js/falttag/ft_krig_ui.js"></script>
 <script src="js/falttag/ft_tork.js"></script>
 <script src="js/falttag/ft_tork_ui.js"></script>
 <script src="js/falttag/ft_jakt.js"></script>

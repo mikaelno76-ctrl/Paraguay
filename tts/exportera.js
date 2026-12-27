@@ -1,12 +1,13 @@
 /* Samlar allt tal i Fälttåget till ett manus.
-   Källor: js/falttag/ft_tal_data.js (repliker och berättarröst) samt slagens texter
-   i ft_scen.js, ft_marsch.js och ft_maskin.js (genomgångar, efterord, budbärare).
+   Källor: js/falttag/ft_tal_data.js (repliker och berättarröst), slagens texter
+   i ft_scen.js, ft_marsch.js och ft_maskin.js (genomgångar, efterord, budbärare)
+   samt krigets scener och vägval i ft_krig.js.
    Skriver tts/manus.json (för tts/gor_tal.py) och docs/tal/MANUS.md (för att läsa).
    Kör: node tts/exportera.js */
 'use strict';
 var fs = require('fs'), path = require('path');
 var ROT = path.join(__dirname, '..'), JS = path.join(ROT, 'js', 'falttag');
-['ft_regler.js', 'ft_ai.js', 'ft_scen.js', 'ft_marsch.js', 'ft_maskin.js', 'ft_tal_data.js'].forEach(function (f) { require(path.join(JS, f)); });
+['ft_regler.js', 'ft_ai.js', 'ft_scen.js', 'ft_marsch.js', 'ft_maskin.js', 'ft_tal_data.js', 'ft_krig.js'].forEach(function (f) { require(path.join(JS, f)); });
 var FT = globalThis.FT, TAL = FT.TAL;
 var GRAD = { lysande: 'lysande seger', seger: 'seger', taktisk: 'taktisk seger', nederlag: 'nederlag' };
 
@@ -25,6 +26,19 @@ function slag(nod, sc, kalla) {
 Object.keys(FT.SCEN).forEach(function (id) { slag(id, FT.SCEN[id], 'ft_scen.js'); });
 if (FT.M) Object.keys(FT.M.SCEN).forEach(function (k) { var sc = FT.M.SCEN[k]; slag(sc.nod || k, sc, 'ft_marsch.js'); });
 if (FT.Maskin) { var mo = FT.Maskin.MOMENT; slag(mo.nod, mo, 'ft_maskin.js'); }
+// Krigets scener och vägval (ft_krig.js): berättarröst. Introts rader finns redan i ft_tal_data.js.
+if (FT.Krig) {
+  var finns = {}; rader.forEach(function (r) { finns[r.id] = 1; });
+  FT.Krig.NODER.forEach(function (n) {
+    if (n.typ !== 'scen' && n.typ !== 'val') return;
+    var texter = FT.Krig.text(n), ids = FT.Krig.tal(n), namn = FT.Krig.info(n.id).namn;
+    texter.forEach(function (t, i) {
+      if (finns[ids[i]]) return;
+      lagg({ id: ids[i], scen: 'Kriget: ' + namn, roll: 'berattare', sprak: 'sv', utkast: true, text: t, kalla: 'ft_krig.js', nar: n.typ === 'val' ? 'vägval' : n.hyp ? 'vad om' : 'scen',
+        stil: n.minne ? 'in Swedish, very slowly and quietly, with long pauses, as at a memorial' : undefined });
+    });
+  });
+}
 
 // kontroller
 var sett = {};

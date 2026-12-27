@@ -1,17 +1,20 @@
 # Paraguay 1864 – Tredubbelalliansens krig (chaco-commander)
 
-Strategispel där du leder Paraguay: storkarta, diplomati, slag, teknik/industri,
-elitsoldater och elituppdrag med närstrid (Sangre, Barro y Caña).
+Strategispel där du leder Paraguay genom kriget 1864–1870: slag och moment i tur och ordning,
+uppdrag åt elitstyrkan, diplomati, teknik/industri och närstrid (Sangre, Barro y Caña).
 
 ## Starta spelet
-Öppna `storkarta.html` (eller `index.html`, som skickar dig dit).
+Öppna `falttag.html` (eller `index.html`, som skickar dig dit). Det är krigsskärmen: den visar var
+i kriget du står och den enda sak som ska göras härnäst. Det finns ingen öppen karta. Kriget följer
+trädet i [docs/KRIGETS_TRAD.md](docs/KRIGETS_TRAD.md), där det också står vad som är byggt, vad som
+är skiss och vilka frågor som är öppna.
 
 ## Sidorna (ligger i rotmappen)
 | Fil | Vad |
 |---|---|
-| `storkarta.html` | Storkartan – navet som länkar till allt annat |
+| `falttag.html` | **Kriget** – navet. Fem akter, vägval, uppdrag som knackar på och sex slut. Härifrån startas slagen, marschen och Riachuelo. Se `docs/KRIGETS_TRAD.md` och `docs/FALTTAGET.md` |
+| `storkarta.html` | Storkartan (äldre läge): öppen karta med provinser och månadsdrag. Hör inte längre till krigets gång |
 | `diplomati.html` | Diplomati |
-| `falttag.html` | **Fälttåget** – de nya slagen i Panzer General-stil: historiska slag i tur och ordning, hypotetiska följdslag. Se `docs/FALTTAGET.md` |
 | `slag.html` | Slagscener (den äldre versionen, finns kvar tills Fälttåget ersätter den) |
 | `teknologi_industri.html` | Teknik, industri och jordbruk |
 | `elitsoldater_trupper.html` | Armérulla och specialsoldater |
@@ -24,7 +27,11 @@ elitsoldater och elituppdrag med närstrid (Sangre, Barro y Caña).
 |---|---|
 | `js/state.js` | Kampanjens gemensamma speltillstånd |
 | `js/data/` | Trupper, teknologi, industri/jordbruk |
-| `js/falttag/` | Fälttåget: regler, AI, slagen, kartmålare, förband, ljud och gränssnitt |
+| `js/falttag/` | Kriget och fälttåget: krigets träd (`ft_krig.js`), krigsskärmen, regler, AI, slagen, marschen, Riachuelo, ljud och tal |
+| `js/pulsen*.js` | Pulsen: motorn som gissar vilken väg spelaren går och skickar besökare |
+| `test/` | Provspelare som körs i Node: `node test/krig_test.js`, `node test/krig_puls_test.js`, `node test/pulsen_test.js` |
+| `verktyg/` | `node verktyg/krigets_trad.js` skriver `docs/KRIGETS_TRAD.md` ur trädet i spelet |
+| `tts/` | Röstmanuset och skriptet som gör tal med Gemini TTS |
 | `js/slag/` | Slagscenernas data, geografi och grafik (äldre versionen) |
 | `js/texturer/` | Berg-, djungel- och stadstexturer |
 | `js/uppdrag/` | Elituppdragens världsmotor, fiender, artefakter, vapen och soldatgrupp |

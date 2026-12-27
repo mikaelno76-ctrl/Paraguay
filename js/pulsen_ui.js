@@ -73,6 +73,8 @@ function toast(text) {
   setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 6500);
 }
 U.oppen = function () { return oppen; };
+// Samma ruta och siluetter används av uppdragen i kriget (ft_krig_ui.js)
+U.ruta = ruta; U.stang = stang; U.figur = figur; U.toast = toast;
 U.manad = function () { var d = window.GameState && GameState.data && GameState.data.date; return d ? MANAD[d.month - 1] + ' ' + d.year : ''; };
 
 // Visa en besökare om det är dags. opt.efter(besokare, ja) körs när rutan stängs.

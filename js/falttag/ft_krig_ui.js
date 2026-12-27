@@ -1,0 +1,478 @@
+/* Fälttåget – krigsskärmen (ft_krig_ui.js). Visar var i kriget spelaren står och det enda
+   som ska göras härnäst, enligt trädet i ft_krig.js:
+
+   - Nu-kortet: en scen, ett vägval, ett slag eller moment att spela, eller en skiss som
+     avgörs genom att välja utfall.
+   - Uppdrag knackar på (samma ruta som Pulsens besökare).
+   - Sparat (teknik, diplomati, folkets stöd) och läget.
+   - Vägen hit, hela trädet, fritt spel och det som är oklart.
+   - Slutskärmen när en dörr öppnas.
+
+   Slagen, marschen och Riachuelo rapporterar sitt betyg hit (FT.KrigUI.rapport), och när
+   spelaren är tillbaka på krigsskärmen går kriget vidare åt det håll betyget pekar.
+   Tillståndet sparas i localStorage under falttag_krig_v1 (inte i testläge). */
+(function () {
+'use strict';
+var FT = window.FT, K = FT.Krig, U = FT.KrigUI = {};
+function $(id) { return document.getElementById(id); }
+var q = location.search, TEST = /[?&]test=1/.test(q);
+// Hela spelet (GitHub) har fler sidor: teknologi, diplomati, 3D-uppdrag. Artefakten är bara den här sidan.
+var HELA = /falttag\.html$/.test(location.pathname) && !/[?&]ensam=1/.test(q);
+var NYCKEL = 'falttag_krig_v1', SETTNYCKEL = 'falttag_krig_slut', GSNYCKEL = 'PARAGUAY_CAMPAIGN_1864';
+var S = null, sett = {}, extTest = null, samtal = null, hoppar = false, visarSlut = false;
+
+function las(nyckel) { if (TEST) return null; try { return JSON.parse(localStorage.getItem(nyckel)); } catch (e) { return null; } }
+function skriv(nyckel, v) { if (TEST) return; try { localStorage.setItem(nyckel, JSON.stringify(v)); } catch (e) {} }
+function spara() { skriv(NYCKEL, S); }
+(function () {
+  var s = las(NYCKEL);
+  S = s && s.v === 1 && K.nod(s.pos) ? s : K.nytt();
+  if (!S.rapp) S.rapp = {};
+  sett = las(SETTNYCKEL) || {};
+})();
+
+// Det som kommer utifrån: Pulsens steg, forskning och fördrag
+var KRIGSTEK = { infantry: 1, artillery: 1, naval: 1, command: 1, training: 1 }, FOLKTEK = { field_medicine: 1, agriculture: 1 };
+var BASTEK = { flintlock_muskets: 1, smoothbore_foundry: 1, optical_telegraph: 1, river_steamers: 1, state_estancias: 1 };
+function gs() { return window.GameState && GameState.data ? GameState.data : null; }
+function ext() {
+  var e = { svard: 0, bordet: 0, folket: 0, ordning: [], tekKrig: 0, tekFolk: 0, fordrag: 0, bolivia: false };
+  if (window.Pulsen) {
+    e.svard = Pulsen.antalSteg('svard'); e.bordet = Pulsen.antalSteg('bordet'); e.folket = Pulsen.antalSteg('folket');
+    e.ordning = Pulsen.lage().ordning;
+    if (Pulsen.harSteg('bordet', 'santacruz') && Pulsen.harSteg('bordet', 'kongressen')) e.bolivia = true;
+  }
+  var d = gs(), kat = window.DataTeknologi && DataTeknologi.catalog;
+  if (d) {
+    (d.unlockedTechs || []).forEach(function (id) { if (BASTEK[id] || !kat || !kat[id]) return; var c = kat[id].category; if (KRIGSTEK[c]) e.tekKrig++; else if (FOLKTEK[c]) e.tekFolk++; });
+    ['bolivia', 'chile', 'peru', 'ecuador'].forEach(function (l) { if (d.diplomacy && d.diplomacy[l] && d.diplomacy[l].treaty) e.fordrag++; });
+    if (d.diplomacy && d.diplomacy.bolivia && d.diplomacy.bolivia.treaty) e.bolivia = true;
+  }
+  if (extTest) for (var k in extTest) e[k] = extTest[k];
+  return e;
+}
+function pulsPa() { return window.Pulsen && window.PulsenUI && PulsenUI.pa; }
+function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function marken(n) {
+  var st = K.status(n), h = '';
+  if (n.hyp) h += '<span class="kr-marke kr-hyp">vad om</span>';
+  if (st === 'skiss') h += '<span class="kr-marke kr-skiss">skiss</span>';
+  if (st === 'utkast') h += '<span class="kr-marke kr-utkast">utkast</span>';
+  return h;
+}
+function oklartRad(t) { return t ? '<div class="kr-oklart"><b>Oklart:</b> ' + esc(t) + '</div>' : ''; }
+
+// ═════════ Tiden går (bara i hela spelet): forskning och inkomster följer krigets datum ═════════
+function tid(n) {
+  var G = window.GameState; if (!HELA || TEST || !G || !G.data || !n || !n.ym) return;
+  var d = G.data.date, vakt = 0;
+  try { while ((d.year < n.ym[0] || (d.year === n.ym[0] && d.month < n.ym[1])) && vakt++ < 14) G.nextTurn(); } catch (e) {}
+}
+
+// ═════════ Kriget går vidare ═════════
+function efterSteg(nod, spelad) {
+  if (pulsPa() && !spelad) {
+    Pulsen.steg(K.manad(nod) || K.info(nod.id).namn, 'i');
+  }
+  if (S.slut) slutNatt(); else tid(K.nu(S));
+  samtal = null; hoppar = false;
+  spara();
+}
+function slutNatt() {
+  if (S.slut.raknad) return;
+  S.slut.raknad = true;
+  sett[S.slut.typ] = (sett[S.slut.typ] || 0) + 1; skriv(SETTNYCKEL, sett);
+  if (window.Pulsen && !TEST) Pulsen.slut(S.slut.typ);
+}
+function upp() { var e = $('s-kampanj'); if (e) e.scrollTop = 0; try { window.scrollTo(0, 0); } catch (x) {} }
+function avgor(grad, spelad) {
+  var nod = K.nu(S);
+  K.avgor(S, grad, ext());
+  efterSteg(nod, spelad);
+  rita(); upp();
+  if (S.slut) setTimeout(function () { U.visaSlut(); }, TEST ? 0 : 500);
+  else setTimeout(knacka, TEST ? 0 : 500, true);
+}
+// Ett spelat moment rapporterar sitt betyg (anropas från ft_ui.js, marschen och sjöslaget)
+U.rapport = function (id, grad) { var ok = K.rapport(S, id, grad); if (ok) spara(); return ok; };
+U.arNu = function (id) { return !S.slut && S.pos === id; };
+U.vantar = function () { return K.vantar(S); };
+// Läget ger fler eller färre prestige i slaget som står på tur
+U.bonus = function (id) { return U.arNu(id) ? K.PRESTIGE_PER_LAGE * S.lage : 0; };
+U.lageRad = function (id) {
+  if (!U.arNu(id) || !S.lage) return '';
+  var b = K.PRESTIGE_PER_LAGE * S.lage;
+  return 'Läget är ' + K.lageText(S.lage) + ': du börjar slaget med ' + Math.abs(b) + (b > 0 ? ' extra' : ' färre') + ' prestige.';
+};
+
+// ═════════ Krigsskärmen ═════════
+U.visa = function (besok) {
+  if (!$('kr-nu')) return;
+  var g = K.vantar(S);
+  if (g && !S.slut) {            // ett spelat moment är klart: gå vidare åt det håll betyget pekar
+    var nod = K.nu(S);
+    K.avgor(S, g, ext());
+    efterSteg(nod, true);
+  }
+  rita();
+  if (S.slut && !S.slut.visad) setTimeout(function () { U.visaSlut(); }, TEST ? 0 : 500);
+  else if (!S.slut) setTimeout(knacka, TEST ? 0 : 500, besok);
+};
+function rita() {
+  ritaHuvud(); ritaSenast(); ritaNu(); ritaSparat(); ritaVagen(); ritaTrad(); ritaMer();
+  if (window.PulsenUI && $('k-pulsen')) PulsenUI.brev($('k-pulsen'));
+}
+function ritaHuvud() {
+  var n = K.nu(S), a = K.AKTER[n.akt];
+  $('kr-akt').textContent = S.slut ? 'Kriget är slut.' : 'Akt ' + a.nr + ' · ' + a.namn + ' · ' + (K.info(n.id).datum || a.ar);
+  $('kr-akter').innerHTML = K.AKTER.map(function (x, i) { return '<span class="kr-akt' + (i === n.akt ? ' nu' : i < n.akt ? ' klar' : '') + '">' + x.nr + ' ' + x.namn + '</span>'; }).join('');
+}
+function ritaSenast() {
+  var e = $('kr-senast'), sist = null, i;
+  for (i = S.logg.length - 1; i >= 0; i--) if (S.logg[i].id) { sist = S.logg[i]; break; }
+  var rader = (S.senast || []).slice();
+  var n = K.nu(S), fore = S.slut ? [] : K.fore(n);
+  if (!sist && !rader.length) { e.style.display = 'none'; return; }
+  var h = '';
+  if (sist) {
+    var inf = K.info(sist.id);
+    h += '<b>' + esc(inf.namn) + '</b>' + (sist.grad ? ' <span class="medalj m-' + sist.grad + '">' + K.GRAD[sist.grad] + '</span>' : sist.valText ? ': ' + esc(sist.valText) : '');
+  }
+  rader.forEach(function (r) { h += '<div>' + esc(r) + '</div>'; });
+  fore.forEach(function (id) { var f = K.info(id); h += '<div class="kr-notis">Under tiden: ' + esc(f.namn) + (f.datum ? ' (' + esc(f.datum) + ')' : '') + '. ' + esc(f.kort) + '</div>'; });
+  e.innerHTML = h; e.style.display = '';
+}
+function huvud(n, etikett) {
+  var inf = K.info(n.id);
+  return '<div class="kr-etik">' + (etikett || 'Nu') + (inf.datum ? ' · ' + esc(inf.datum) : '') + '</div><h2>' + esc(inf.namn) + marken(n) + '</h2>';
+}
+function stycken(lista) { return lista.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''); }
+function utfallKnappar(n) {
+  var e = ext(), h = '<div class="kr-utfall">';
+  K.utfall(n).forEach(function (u) {
+    var f = K.titta(S, u.g, e);
+    h += '<button class="knapp" data-kr="utfall" data-g="' + u.g + '"><span>' + esc(u.t) + (u.hist ? ' <em>som i historien</em>' : '') + '</span><small>→ ' + esc(f.namn) + (f.hyp ? ' (vad om)' : '') + '</small></button>';
+  });
+  return h + '</div>';
+}
+function kravRad() {
+  var k = K.kravNu(S, ext());
+  return k ? '<div class="kr-krav' + (k.ok ? ' ok' : '') + '">' + esc(k.text) + '</div>' : '';
+}
+function ritaNu() {
+  var e = $('kr-nu'), n = K.nu(S), inf = K.info(n.id), st = K.status(n), h;
+  if (S.slut) {
+    var sl = K.SLUT[S.slut.typ];
+    e.innerHTML = '<div class="kr-etik">Kriget är slut · ' + S.slut.ar + '</div><h2>' + esc(sl.rubrik) + '</h2><p>' + esc(inf.kort || '') + '</p>' +
+      '<button class="knapp gron" data-kr="slut">Se slutet</button><button class="knapp" data-kr="om">Börja om kriget</button>';
+    return;
+  }
+  if (n.typ === 'scen') {
+    h = huvud(n) + stycken(K.text(n)) + kravRad() + oklartRad(n.oklart) +
+      '<button class="tal-knapp" data-kr="las" style="display:none">🔊 Läs upp</button>' +
+      '<button class="knapp gron" data-kr="fortsatt">' + (n.minne ? 'Stanna en stund' : 'Fortsätt ›') + '</button>';
+    e.innerHTML = h;
+    var ids = K.tal(n);
+    if (FT.Tal && ids.length) FT.Tal.finns(ids[0]).then(function (f) { var b = e.querySelector('[data-kr=las]'); if (f && b) b.style.display = ''; });
+    return;
+  }
+  if (n.typ === 'val') {
+    h = huvud(n, 'Vägval') + stycken(K.text(n)) + '<div class="kr-val">';
+    K.alternativ(S, ext()).forEach(function (a) {
+      h += '<button class="knapp' + (a.oppen ? '' : ' last') + '" data-kr="val" data-v="' + a.id + '"' + (a.oppen ? '' : ' disabled') + '><b>' + esc(a.text) + '</b><small>' + esc(a.oppen ? a.hjalp : a.krav) + '</small></button>';
+    });
+    e.innerHTML = h + '</div>' + oklartRad(n.oklart);
+    return;
+  }
+  if (n.typ === 'samtal' && n.samtal && !hoppar) { ritaSamtal(n); return; }
+  // slag, moment och samtal utan manus
+  h = huvud(n) + '<p>' + esc(inf.kort) + '</p>' + kravRad();
+  if (K.spelbar(n) && !hoppar) {
+    var l = U.lageRad(n.id);
+    h += (l ? '<div class="kr-krav">' + esc(l) + '</div>' : '') +
+      '<button class="knapp gron" data-kr="spela">' + (n.spel === 'marsch' ? 'Till marschen ›' : n.spel === 'riachuelo' ? 'Till Riachuelo ›' : 'Till genomgången ›') + '</button>' +
+      '<button class="lank kr-hoppa" data-kr="hoppa">Hoppa över: välj utfall</button>';
+  } else {
+    h += '<p class="kr-ej">' + (K.spelbar(n) || n.samtal ? 'Du hoppar över det här momentet. Välj hur det gick, så går kriget vidare.' : 'Det här momentet är inte byggt än. Välj hur det gick, så går kriget vidare.') + '</p>' +
+      utfallKnappar(n) + (hoppar ? '<button class="lank kr-hoppa" data-kr="ohoppa">‹ Spela i stället</button>' : '') + oklartRad(n.oklart);
+  }
+  e.innerHTML = h;
+}
+// Samtalet i Yataytí Corá: tre rundor med tre sätt att lägga fram saken
+function ritaSamtal(n) {
+  var d = n.samtal, e = $('kr-nu'), h = huvud(n);
+  if (!samtal) samtal = { i: -1, p: 0, svar: '' };
+  if (samtal.i < 0) h += stycken(d.intro) + '<button class="knapp gron" data-kr="samtal-start">Rid ut till palmlunden ›</button><button class="lank kr-hoppa" data-kr="hoppa">Hoppa över: välj utfall</button>' + oklartRad(n.oklart);
+  else if (samtal.i < d.rundor.length) {
+    var r = d.rundor[samtal.i];
+    h += (samtal.svar ? '<p class="kr-svar">' + esc(samtal.svar) + '</p>' : '') + '<p>' + esc(r.lage) + '</p><div class="kr-val">' +
+      r.val.map(function (v, k) { return '<button class="knapp" data-kr="samtal-val" data-k="' + k + '"><b>' + esc(v.t) + '</b></button>'; }).join('') + '</div>';
+  } else {
+    var bra = samtal.p >= d.bra;
+    h += '<p class="kr-svar">' + esc(samtal.svar) + '</p><p>' + esc(bra ? d.slutBra : d.slutKyligt) + '</p><button class="knapp gron" data-kr="samtal-klar" data-g="' + (bra ? 'seger' : 'taktisk') + '">Rid tillbaka ›</button>';
+  }
+  e.innerHTML = h;
+}
+function ritaSparat() {
+  var sp = K.sparat(S, ext()), T = K.TROSKEL, d = gs(), h;
+  h = '<div class="kr-sp"><span>Sparat:</span><span>Teknik <b>' + sp.teknik + '</b></span><span>Diplomati <b>' + sp.dipl + '</b></span><span>Folkets stöd <b>' + sp.folk + '</b></span><span>Läget: <b>' + K.lageText(S.lage) + '</b></span></div>' +
+    '<details class="kr-forkl"><summary>Vad är det här?</summary>' +
+    '<p><b>Teknik</b> får du av officerare och gjutare som du tar emot, av vissa segrar och uppdrag' + (HELA ? ' och av forskning i krigsteknik' : '') + '. Den öppnar Svärdets sena dörrar: ' + T.svard1867 + ' krävs 1867 och ' + T.svard1868 + ' krävs 1868.</p>' +
+    '<p><b>Diplomati</b> får du av sändebud som du tar emot, av samtalet med Mitre, av uppdrag bakom linjerna' + (HELA ? ' och av fördrag' : '') + '. Den öppnar Bordets dörrar: ' + T.bord1866 + ' krävs 1866 och ' + T.bord1867 + ' krävs 1867.</p>' +
+    '<p><b>Folkets stöd</b> får du av studenter, bönder och tryckare som du lyssnar på, och av uppdrag bland folket' + (HELA ? ' och av fältmedicin' : '') + '. ' + T.folket + ' krävs för att stanna i Asunción 1868.</p>' +
+    '<p><b>Läget</b> flyttas när det går bättre eller sämre än i historien. Varje steg ger ' + K.PRESTIGE_PER_LAGE + ' prestige mer eller mindre i nästa slag.</p></details>';
+  if (HELA && !S.slut) {
+    h += '<div class="kr-mellan"><span>Mellan slagen:</span><a class="knapp liten" href="teknologi_industri.html">Teknologi och industri' + (d ? ' (' + Math.round(d.resources.researchPoints || 0) + ' forskningspoäng)' : '') + '</a>' +
+      '<a class="knapp liten" href="diplomati.html">Diplomati</a><a class="knapp liten" href="elitsoldater_trupper.html">Elitstyrkan</a></div>';
+  }
+  $('kr-sparat').innerHTML = h;
+}
+function ritaVagen() {
+  var h = '';
+  S.logg.forEach(function (l) {
+    if (l.upp) { var u = K.uppdrag(l.upp); h += '<div class="kr-lrad upp">Uppdrag: ' + esc(u.namn) + ' <span class="medalj m-' + (l.lyckat ? 'seger' : 'nederlag') + '">' + (l.lyckat ? 'lyckades' : 'misslyckades') + '</span></div>'; return; }
+    var n = K.nod(l.id), inf = K.info(l.id);
+    h += '<div class="kr-lrad' + (n.hyp ? ' hyp' : '') + '"><b>' + esc(inf.namn) + '</b>' + (l.grad ? ' <span class="medalj m-' + l.grad + '">' + K.GRAD[l.grad] + '</span>' : l.valText ? ': ' + esc(l.valText) : '') +
+      (l.not && l.not.length ? '<small>' + l.not.map(esc).join(' ') + '</small>' : '') + '</div>';
+  });
+  $('kr-logg').innerHTML = h || '<div class="kr-notis">Kriget har inte börjat än.</div>';
+  $('kr-vagen').style.display = S.logg.length ? '' : 'none';
+}
+// Hela trädet, akt för akt (ersätter den gamla listan)
+U.trad = function () {
+  var h = '', gjord = {}, valda = {};
+  S.logg.forEach(function (l) { if (l.id) { gjord[l.id] = l; if (l.val) valda[l.id] = l.valText; } });
+  K.AKTER.forEach(function (a, ai) {
+    h += '<h2><span>Akt ' + a.nr + ' · ' + a.ar + '</span>' + a.namn + '</h2>';
+    K.NODER.forEach(function (n) {
+      if (n.akt !== ai) return;
+      K.fore(n).forEach(function (id) { var f = K.info(id); h += '<div class="kr-notis">' + esc(f.datum) + ' · ' + esc(f.namn) + '. ' + esc(f.kort) + '</div>'; });
+      var inf = K.info(n.id), st = K.status(n), sp = K.spelbar(n), g = gjord[n.id], nu = !S.slut && S.pos === n.id;
+      h += '<div class="nod' + (n.hyp ? ' hyp' : '') + (sp ? ' spelbar' : '') + (nu ? ' nu' : '') + (g ? ' gjord' : '') + (n.typ === 'dorr' ? ' dorr' : '') + (n.typ === 'val' ? ' vagval' : '') + '"' + (sp ? ' data-id="' + n.id + '"' : '') + '>' +
+        '<div class="n-huvud"><b>' + esc(inf.namn) + '</b><span class="n-datum">' + esc(n.typ === 'dorr' ? '' : n.typ === 'val' ? 'vägval' : inf.datum) + '</span>' + marken(n) +
+        (g && g.grad ? '<span class="medalj m-' + g.grad + '">' + K.GRAD[g.grad] + '</span>' : '') + (nu ? '<span class="medalj m-lysande">här står du</span>' : '') +
+        (sp ? '<span class="spela">Spela ›</span>' : '') + '</div>' +
+        '<div class="n-text">' + esc(inf.kort) + (valda[n.id] ? ' <i>Du valde: ' + esc(valda[n.id]) + '.</i>' : '') + '</div>' + oklartRad(n.oklart) + '</div>';
+    });
+    var upp = K.UPPDRAG.filter(function (u) { return u.akt === ai; });
+    if (upp.length) h += '<div class="kr-uppr">Uppdrag som kan knacka på i den här akten</div>';
+    upp.forEach(function (u) {
+      var t = K.uppdragLage(S, u.id), lage = !t ? '' : t.utfall ? (t.utfall === 'lyckat' ? 'lyckades' : 'misslyckades') : t.svar === 'nej' ? 'avböjt' : '';
+      h += '<div class="nod upp"><div class="n-huvud"><b>' + esc(u.namn) + '</b><span class="kr-marke kr-skiss">skiss</span>' + (lage ? '<span class="medalj m-' + (t.utfall === 'lyckat' ? 'seger' : t.utfall ? 'nederlag' : 'taktisk') + '">' + lage + '</span>' : '') + '</div>' +
+        '<div class="n-text">' + esc(u.kort) + '</div>' + oklartRad(u.oklart) + '</div>';
+    });
+  });
+  h += '<h2><span>Slut</span>Så kan kriget sluta</h2>';
+  K.SLUTORDNING.forEach(function (k) {
+    var sl = K.SLUT[k], dolt = k === 'dolt';
+    h += '<div class="nod dorr' + (sett[k] ? ' gjord' : '') + '"><div class="n-huvud"><b>' + esc(sl.namn) + '</b><span class="kr-marke kr-utkast">utkast</span>' + (sett[k] ? '<span class="medalj m-lysande">sett</span>' : '') + '</div>' +
+      '<div class="n-text">' + (dolt ? 'Öppnas när du har sett Svärdet, Bordet och Folket.' : esc(sl.rubrik) + '.') + '</div>' + oklartRad(sl.oklart) + '</div>';
+  });
+  return h;
+};
+function ritaTrad() { if ($('k-lista')) $('k-lista').innerHTML = U.trad(); }
+function ritaMer() {
+  var e = $('kr-merinne'); if (!e) return;
+  var ok = K.oklart();
+  e.innerHTML = '<button class="knapp liten" data-kr="oklart">Vad är oklart? (' + ok.length + ' frågor)</button>' +
+    (K.doltOppet(sett) ? '<button class="knapp liten" data-kr="dolt">Det dolda slutet</button>' : '') +
+    (HELA ? '<a class="knapp liten" href="storkarta.html">Storkartan (äldre läge)</a>' : '') +
+    '<button class="knapp liten" data-kr="om">Börja om kriget</button>';
+}
+
+// ═════════ Uppdragen knackar på ═════════
+function modalOppen() { return (window.PulsenUI && PulsenUI.oppen()) || !!document.querySelector('.pls-bak, #kr-minne'); }
+function pakampanj() { var s = $('s-kampanj'); return s && s.style.display !== 'none'; }
+function knacka(besok) {
+  if (S.slut || modalOppen() || !pakampanj() || !window.PulsenUI) return;
+  var p = K.uppdragPagar(S);      // ett uppdrag som blev avbrutet, till exempel av att sidan laddades om
+  if (p) {
+    if (p.lage === 'fraga') visaUppdrag(p.u, true);
+    else if (S.upp[p.u.id].aktiv) aterkomst(p.u);
+    else { var bak = PulsenUI.ruta('', ''); genomfor(bak, p.u); kopplaUppdrag(bak, p.u); }
+    return;
+  }
+  var u = K.uppdragNu(S, ext());
+  if (u) { visaUppdrag(u); return; }
+  if (!besok) return;
+  var fore = K.sparat(S, ext());
+  PulsenUI.kanske({ uppdatera: rita, efter: function () {
+    rita();
+    var nu = K.sparat(S, ext()), namn = { teknik: 'Teknik', dipl: 'Diplomati', folk: 'Folkets stöd' }, delar = [];
+    for (var k in namn) if (nu[k] > fore[k]) delar.push(namn[k] + ' +' + (nu[k] - fore[k]));
+    if (!delar.length) return;
+    var t = 'Sparat: ' + delar.join(', ') + '.', gammal = document.querySelector('.pls-toast');
+    if (gammal) gammal.textContent += ' ' + t; else PulsenUI.toast(t);
+  } });
+}
+function visaUppdrag(u, igen) {
+  var b = u.besok;
+  if (!igen) { K.uppdragVisat(S, u.id); spara(); }
+  var bak = PulsenUI.ruta('<div class="pls-topp">' + PulsenUI.figur(b.figur) + '<div><div class="pls-namn">' + esc(b.titel) + '</div><div class="pls-plats">' + esc(b.plats) + '</div></div></div>' +
+    '<div class="pls-halsning">' + esc(b.halsning) + (b.halsningSv && b.halsningSv !== b.halsning ? '<small>' + esc(b.halsningSv) + '</small>' : '') + '</div>' +
+    '<p class="pls-text">' + esc(b.text) + '</p>' +
+    '<div class="pls-knappar"><button class="pls-knapp ja" data-ku="ja">' + esc(b.ja) + '</button><button class="pls-knapp" data-ku="nej">' + esc(b.nej) + '</button></div>',
+    'Ett uppdrag: ' + u.namn);
+  kopplaUppdrag(bak, u);
+}
+function genomfor(bak, u) {
+  bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + esc(u.namn) + ' <span class="kr-marke kr-skiss">skiss</span></div>' +
+    '<p class="pls-stycke">' + esc(u.kort) + '</p>' +
+    '<div class="pls-effekt">Uppdraget är inte byggt än. Välj hur det gick, så går kriget vidare.</div>' +
+    '<div class="pls-knappar">' + (u.sida && HELA ? '<button class="pls-knapp" data-ku="sida">' + esc(u.sidaText) + '</button>' : '') +
+    '<button class="pls-knapp ja" data-ku="lyckat">Uppdraget lyckades</button><button class="pls-knapp" data-ku="misslyckat">Uppdraget misslyckades</button></div>';
+}
+function utfall(bak, u, lyckat) {
+  var not = K.uppdragUtfall(S, u.id, lyckat); spara();
+  bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + esc(u.namn) + '</div><p class="pls-stycke">' + esc(lyckat ? u.lyckat.text : u.misslyckat.text) + '</p>' +
+    (not.length ? '<div class="pls-effekt">' + not.map(esc).join(' ') + '</div>' : '') +
+    '<div class="pls-knappar"><button class="pls-knapp" data-ku="klar">Tillbaka till kriget</button></div>';
+}
+function kopplaUppdrag(bak, u) {
+  bak.addEventListener('click', function (ev) {
+    var k = ev.target.closest && ev.target.closest('[data-ku]'); if (!k) return;
+    var v = k.getAttribute('data-ku');
+    if (v === 'nej') { K.uppdragSvar(S, u.id, false); if (pulsPa()) Pulsen.axel(u.axel, -0.6, 'uppdrag_nej:' + u.id); spara(); PulsenUI.stang(bak); rita(); }
+    else if (v === 'ja') { K.uppdragSvar(S, u.id, true); if (pulsPa()) Pulsen.axel(u.axel, 1.6, 'uppdrag_ja:' + u.id); spara(); genomfor(bak, u); }
+    else if (v === 'sida') {
+      S.upp[u.id].aktiv = true; spara();
+      try { var d = gs(); if (d && Array.isArray(d.relics)) { d.relics = d.relics.filter(function (r) { return r.id !== 'tupas_thunder'; }); GameState.save(); } } catch (e) {}
+      location.href = u.sida;
+    }
+    else if (v === 'lyckat' || v === 'misslyckat') utfall(bak, u, v === 'lyckat');
+    else if (v === 'igen') { location.href = u.sida; }
+    else if (v === 'klar') { PulsenUI.stang(bak); rita(); }   // högst en knackning per steg
+  });
+}
+// Tillbaka från 3D-uppdraget: har elitstyrkan åskstenen med sig?
+function aterkomst(u) {
+  var d = gs(), har = !!(d && Array.isArray(d.relics) && d.relics.some(function (r) { return r.id === 'tupas_thunder'; }));
+  var bak = PulsenUI.ruta('<p class="pls-stycke">' + (har ? 'Elitstyrkan är tillbaka från djungeln, och de har åskstenen med sig.' : 'Elitstyrkan är tillbaka från djungeln utan åskstenen.') + '</p>' +
+    '<div class="pls-knappar">' + (har ? '<button class="pls-knapp ja" data-ku="lyckat">Ta emot dem</button>' :
+      '<button class="pls-knapp" data-ku="igen">Försök igen i 3D-djungeln</button><button class="pls-knapp" data-ku="misslyckat">Ge upp uppdraget</button><button class="pls-knapp" data-ku="lyckat">Avgör utan att spela: det lyckades</button>') + '</div>', u.namn);
+  kopplaUppdrag(bak, u);
+}
+
+// ═════════ Minnesstunden ═════════
+function minnesstund(n, klar) {
+  if (FT.Tal) FT.Tal.tyst();
+  var rader = K.text(n), lugn = TEST || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var d = document.createElement('div'); d.id = 'kr-minne'; if (lugn) d.className = 'lugn';
+  d.innerHTML = '<div class="kr-minne-inne">' + rader.map(function (t, i) { return '<p style="animation-delay:' + (i * 3) + 's">' + esc(t) + '</p>'; }).join('') +
+    '<button class="lank" data-kr="minne-klar" style="animation-delay:' + (rader.length * 3 + 1.5) + 's">Gå vidare</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click', function (ev) { if (ev.target.closest('[data-kr=minne-klar]')) { d.parentNode.removeChild(d); klar(); } });
+}
+
+// ═════════ Slutet ═════════
+function styckaUpp(text) {
+  var m = text.match(/[^.!?]+[.!?]+(\s|$)/g) || [text], ut = [], nu = '';
+  m.forEach(function (s) { if ((nu + s).length > 230 && nu) { ut.push(nu.trim()); nu = ''; } nu += s; });
+  if (nu.trim()) ut.push(nu.trim());
+  return ut;
+}
+function ant(n, en, flera) { return n + ' ' + (n === 1 ? en : flera); }
+function talText(id) { var r = FT.TAL && FT.TAL.rad ? FT.TAL.rad(id) : null; return r ? r.text : ''; }
+function slutSkarm(typ, s) {
+  var sl = K.SLUT[typ], ids = [], h, exil = s && s.exil;
+  ids.push(exil ? sl.talExil : sl.tal);
+  if (s && s.sjukhus && (typ === 'mildare' || typ === 'historia')) ids.push('slut_sjukhus');
+  h = '<div class="under">' + (typ === 'dolt' ? 'Efter tre krig' : 'Krigets slut · ' + (s ? s.ar : '')) + '</div><h1>' + esc(exil ? 'Exilen' : sl.rubrik) + '<span class="kr-marke kr-utkast">utkast</span></h1>';
+  ids.forEach(function (id) { h += styckaUpp(talText(id)).map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join(''); });
+  h += '<button class="tal-knapp" data-kr="slutlas" data-ids="' + ids.join(',') + '" style="display:none">🔊 Läs upp</button>';
+  if (typ !== 'dolt' && s) {
+    var slag = S.logg.filter(function (l) { return l.grad && K.nod(l.id).typ !== 'samtal'; }), rak = { lysande: 0, seger: 0, taktisk: 0, nederlag: 0 };
+    slag.forEach(function (l) { rak[l.grad]++; });
+    var delar = [], lyckade = S.logg.filter(function (l) { return l.upp && l.lyckat; }).length;
+    if (rak.lysande) delar.push(ant(rak.lysande, 'lysande seger', 'lysande segrar'));
+    if (rak.seger) delar.push(ant(rak.seger, 'seger', 'segrar'));
+    if (rak.taktisk) delar.push(ant(rak.taktisk, 'taktisk seger', 'taktiska segrar'));
+    if (rak.nederlag) delar.push(rak.nederlag + ' nederlag');
+    h += '<p class="kr-facit">Ditt krig: ' + S.logg.filter(function (l) { return l.id; }).length + ' steg, ' + slag.length + ' slag och moment' + (delar.length ? ' (' + delar.join(', ') + ')' : '') +
+      ' och ' + ant(lyckade, 'lyckat uppdrag', 'lyckade uppdrag') + '.</p>';
+    h += '<div id="sl-brev"></div>';
+  }
+  h += '<div class="kr-sett"><span>Slut du har sett:</span>' + K.SLUTORDNING.map(function (k) { return '<span class="kr-akt' + (sett[k] ? ' nu' : '') + '">' + (k === 'dolt' && !sett[k] ? '?' : esc(K.SLUT[k].namn)) + '</span>'; }).join('') + '</div>';
+  h += oklartRad(sl.oklart);
+  if (typ !== 'dolt' && K.doltOppet(sett)) h += '<button class="knapp gron" data-kr="dolt">Det dolda slutet ›</button>';
+  h += '<button class="knapp" data-kr="slut-tillbaka">Se vägen du gick</button><button class="knapp" data-kr="om">Börja om kriget</button><div id="sl-omfraga"></div>';
+  $('sl-inne').innerHTML = h;
+  FT.UI.visa('s-slut'); visarSlut = true;
+  $('s-slut').scrollTop = 0;
+  if (window.PulsenUI && $('sl-brev')) PulsenUI.brev($('sl-brev'));
+  if (FT.Tal) FT.Tal.finns(ids[0]).then(function (f) { var b = $('sl-inne').querySelector('[data-kr=slutlas]'); if (f && b) { b.style.display = ''; FT.Tal.foljd(ids); } });
+}
+U.visaSlut = function () {
+  if (!S.slut) return;
+  S.slut.visad = true; spara();
+  if (FT.Ljud && !TEST) try { FT.Ljud[S.slut.typ === 'historia' || S.slut.typ === 'mildare' ? 'sorg' : 'fanfar'](); } catch (e) {}
+  slutSkarm(S.slut.typ, S.slut);
+};
+function visaDolt() { if (!K.doltOppet(sett)) return; sett.dolt = (sett.dolt || 0) + 1; skriv(SETTNYCKEL, sett); slutSkarm('dolt', null); }
+
+// ═════════ Börja om, oklart-listan ═════════
+function omFraga(el) {
+  el.innerHTML = '<div class="kr-omruta">Börja om kriget från prologen? Vägen du har gått, besökarna och det du har sparat nollställs' + (HELA ? ', och likaså forskning, fördrag och storkartan' : '') + '. Slut du har sett och dina bästa slag finns kvar.' +
+    '<div><button class="knapp liten" data-kr="om-ja">Ja, börja om</button><button class="knapp liten" data-kr="om-nej">Nej</button></div></div>';
+}
+function borjaOm() {
+  S = K.nytt(); samtal = null; hoppar = false; visarSlut = false; spara();
+  if (window.Pulsen && !TEST) Pulsen.nollstall();
+  if (!TEST) try { localStorage.removeItem(GSNYCKEL); if (window.GameState) GameState.init(); } catch (e) {}
+  FT.UI.tillKampanj();
+  $('s-kampanj').scrollTop = 0;
+}
+function visaOklart() {
+  if (!window.PulsenUI) return;
+  var ok = K.oklart(), h = '<p class="pls-stycke">Det här är inte bestämt än. Samma lista finns i docs/KRIGETS_TRAD.md, och de punkter som hör till en plats i trädet står också på tavlan Krigets träd.</p>' +
+    '<div class="pls-knappar" style="margin-bottom:12px"><button class="pls-knapp" data-ku="stang">Stäng</button></div>';
+  ok.forEach(function (o, i) { h += '<div class="pls-effekt"><b>' + (i + 1) + '. ' + esc(o.var) + '</b><br>' + esc(o.fraga) + '</div>'; });
+  h += '<div class="pls-knappar"><button class="pls-knapp" data-ku="stang">Stäng</button></div>';
+  var bak = PulsenUI.ruta(h, 'Oklart: ' + ok.length + ' frågor');
+  bak.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-ku=stang]')) PulsenUI.stang(bak); });
+}
+
+// ═════════ Tryck ═════════
+function tryck(ev) {
+  var b = ev.target.closest && ev.target.closest('[data-kr]'); if (!b) return;
+  var a = b.getAttribute('data-kr'), n = K.nu(S);
+  if (FT.Ljud) { try { FT.Ljud.vack(); FT.Ljud.klick(); } catch (e) {} }
+  if (a === 'fortsatt') { if (n.minne) minnesstund(n, function () { avgor(null); }); else avgor(null); }
+  else if (a === 'las') { if (FT.Tal) FT.Tal.foljd(K.tal(n)); }
+  else if (a === 'slutlas') { if (FT.Tal) FT.Tal.foljd(b.getAttribute('data-ids').split(',')); }
+  else if (a === 'val') {
+    var v = K.valj(S, b.getAttribute('data-v'), ext());
+    var def = n.val.filter(function (x) { return x.id === v.id; })[0];
+    if (pulsPa() && def && def.puls) Pulsen.axel(def.puls[0], def.puls[1], 'val:' + v.id);
+    efterSteg(n, false); rita(); upp();
+    if (S.slut) setTimeout(function () { U.visaSlut(); }, TEST ? 0 : 500); else setTimeout(knacka, TEST ? 0 : 500, false);
+  }
+  else if (a === 'utfall') avgor(b.getAttribute('data-g'), false);
+  else if (a === 'spela') FT.UI.brief(n.id);
+  else if (a === 'hoppa') { hoppar = true; ritaNu(); }
+  else if (a === 'ohoppa') { hoppar = false; ritaNu(); }
+  else if (a === 'samtal-start') { samtal.i = 0; ritaSamtal(n); }
+  else if (a === 'samtal-val') { var val = n.samtal.rundor[samtal.i].val[+b.getAttribute('data-k')]; samtal.p += val.p; samtal.svar = val.svar; samtal.i++; ritaSamtal(n); }
+  else if (a === 'samtal-klar') { if (pulsPa()) Pulsen.signal('samtal'); avgor(b.getAttribute('data-g'), false); }
+  else if (a === 'slut') U.visaSlut();
+  else if (a === 'slut-tillbaka') { visarSlut = false; FT.UI.tillKampanj(); if ($('kr-vagen')) $('kr-vagen').open = true; }
+  else if (a === 'dolt') visaDolt();
+  else if (a === 'oklart') visaOklart();
+  else if (a === 'om') {
+    var of = visarSlut ? $('sl-omfraga') : $('kr-omfraga');
+    if (!visarSlut && $('kr-mer')) $('kr-mer').open = true;
+    omFraga(of);
+    try { of.scrollIntoView({ block: 'center' }); } catch (x) {}
+  }
+  else if (a === 'om-nej') { if ($('kr-omfraga')) $('kr-omfraga').innerHTML = ''; if ($('sl-omfraga')) $('sl-omfraga').innerHTML = ''; }
+  else if (a === 'om-ja') borjaOm();
+}
+document.addEventListener('click', tryck);
+
+U.hela = HELA;
+U._test = {
+  S: function () { return S; }, K: K, ext: function (o) { extTest = o; }, sparat: function () { return K.sparat(S, ext()); },
+  rita: rita, knacka: function (besok) { knacka(!!besok); }, avgor: function (g) { avgor(g, false); }, nytt: function () { S = K.nytt(); samtal = null; hoppar = false; rita(); },
+  sett: function () { return sett; }
+};
+})();
