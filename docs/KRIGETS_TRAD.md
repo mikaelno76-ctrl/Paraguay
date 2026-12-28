@@ -266,7 +266,7 @@ Uppdrag som kan knacka på i akten: Bron vid Ytororó, Den skumma typen i hamnen
 - **Genombrottet** (mars 1870) · slag · SKISS · vad om  
   Resterna av armén bryter sig ut norrut, mot Bolivia och en exilregering.
     - alla utfall → Dörr: historiskt slut
-    - **Oklart:** Genombrottet mot Bolivia leder nu till en variant av det historiska slutet (exilen). Ska det vara ett eget slut?
+    - **Bestämt:** Inget eget slut. Det förblir en variant av det historiska slutet, men får en egen kritbild: klassrummet med en tom bänk och dörren på glänt. Ingen fanfar. Bilden är inte byggd.
 - **Dörr: historiskt slut** · dörr  
   Cerro Corá, 1 mars 1870. Som det verkligen gick.
 
@@ -381,16 +381,13 @@ Frågor som har fått sitt svar. Numren ligger fast.
 10. **Akt IV: Duellen i palatset.** Duell i Monkey Island-stil. Bra argument gör ingen till en bättre fäktare, men den som håller ut så länge att alla argument blir sagda vinner över de tre som står runt omkring. Inte byggt.
 11. **Akt V: Kejsaren lyssnar.** Ett skrivbord, inte ett hov: bordet uppifrån i lampljus och av kejsaren bara händerna. Spelaren bläddrar i listorna, som handlar om det egna kriget, och sist kommer en pojkes namn, ålder och en för stor mössa. Pennan stryker en rad i ordern: jakten genom bergen. Omkring en minut, inga val. Inte byggt.
 12. **Akt V: Acosta Ñu.** En enda stilla bild: slätten i gryningen, högt gräs, inga lik och inga kors. I gräset ligger en för stor mössa. Rojas och Bloom står långt borta med ryggen till och mössorna i handen, utan att säga något. Sist en rad om att barnens dag i Paraguay firas den 16 augusti till minne av dagen. Inga namn. Inte byggt.
+13. **Akt V: Genombrottet.** Inget eget slut. Det förblir en variant av det historiska slutet, men får en egen kritbild: klassrummet med en tom bänk och dörren på glänt. Ingen fanfar. Bilden är inte byggd.
 14. **Uppdrag: Shamanen och templet.** Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.
 23. **Uppdrag: Sjukhuset i Piribebuy.** Gómez plåstrar om barnen i ett minispel med bandage, där den som är tyst behöver hjälp först. Bloom och Takeda bär. Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hon bär också ut en sårad brasiliansk fånge. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. I det mildare slutet står flickan på perrongen. Styrningen på bakvägen, att spelaren håller kvar under omfamningen och fångens replik vid dörren är Claudes val och kan ändras. Se docs/SJUKHUSET.md. Byggt.
 
 ## Det som är oklart
 
-Här är alla 20 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
-
-### I trädet
-
-13. **Akt V: Genombrottet.** Genombrottet mot Bolivia leder nu till en variant av det historiska slutet (exilen). Ska det vara ett eget slut?
+Här är alla 19 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### Uppdragen
 

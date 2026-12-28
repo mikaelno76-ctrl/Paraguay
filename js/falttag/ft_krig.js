@@ -343,7 +343,7 @@ var N = [
     efter: function (S, g, x, not) { if (sg(g)) not.push('Resterna av armén bryter sig ut norrut.'); },
     till: function (S, g) { return sg(g) ? 'h_cerro' : 'd_historia'; } },
   { id: 'h_cerro', akt: 4, typ: 'slag', hyp: true, namn: 'Genombrottet', datum: 'mars 1870', ym: [1870, 3],
-    oklart: 'Genombrottet mot Bolivia leder nu till en variant av det historiska slutet (exilen). Ska det vara ett eget slut?',
+    svar: 'Inget eget slut. Det förblir en variant av det historiska slutet, men får en egen kritbild: klassrummet med en tom bänk och dörren på glänt. Ingen fanfar. Bilden är inte byggd.',
     efter: function (S, g) { if (sg(g)) S.flag.exil = true; },
     till: function () { return 'd_historia'; } },
   { id: 'd_historia', akt: 4, typ: 'dorr', slut: 'historia', ar: 1870, namn: 'Dörr: historiskt slut', kort: 'Cerro Corá, 1 mars 1870. Som det verkligen gick.' }
