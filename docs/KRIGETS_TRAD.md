@@ -397,14 +397,14 @@ Frågor som har fått sitt svar. Numren ligger fast.
 26. **Hela spelet.** Sparade poäng i slagen: ja. De poäng som annars räknas mot en dörr får läggas på ett slag för att göra det lättare, och räknas sedan inte längre mot dörren. Forskade tekniker i teknikträdet förbrukas inte, de finns kvar. Inte byggt.
 27. **Hela spelet.** Storkartan finns kvar som överblick. Chile, Bolivia, Peru och Ecuador skiftar färg efter hur de står gentemot Paraguay och gentemot alliansen, så att man snabbt ser var diplomatin behöver resurser. Varje land som allierad kan ge olika fördelar, för något kanske trupper. Inte byggt.
 28. **Hela spelet.** Den nya diplomatin (AI-samtal i flera rundor) kommer in när Bordet får besök: man förhandlar själv med ett land och skickar sändebud till de andra, och resultatet syns som färger på storkartan. Samtalet med Mitre och Medlarna förblir egna stunder. Inte byggt.
+29. **Hela spelet.** Elituppdragen får början, mål och ett av tre slut: lyckat, lyckat men dyrt (någon är skadad och svagare nästa gång) eller misslyckat (kriget går vidare). Ett moment får göras om men drar ner resultatet till dyrt. Alla i styrkan är alltid med, eftersom brevet till Caxias och sjukhuset behöver dem. Omvägar, extra tält och utforskande kan ge fler strider med erfarenhetspoäng som höjer färdigheterna, och personliga föremål som hjälper i senare uppdrag. Inte byggt.
 
 ## Det som är oklart
 
-Här är alla 6 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 5 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### Hela spelet
 
-29. **Hela spelet.** Elituppdragen saknar start, mål och slut som kriget kan läsa av. 3D-djungeln och närstriden är fristående sidor.
 30. **Hela spelet.** Knappen "Hoppa över" på spelbara moment: ska den finnas kvar för spelarna, eller bara medan vi bygger?
 31. **Hela spelet.** Det äldre slagläget (slag.html) och den äldre diplomatisidan: ska de tas bort när fälttåget och den nya diplomatin har ersatt dem?
 32. **Hela spelet.** Ett nederlag följer nu alltid historien (och försämrar läget om historien gick bättre). Ska något nederlag öppna en egen gren?
