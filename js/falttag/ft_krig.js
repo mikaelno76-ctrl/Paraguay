@@ -391,7 +391,7 @@ K.UPPDRAG = [
     misslyckat: { text: 'Kuriren grips vid den tredje posteringen. Listorna hamnar i en låda hos en officer som aldrig läser dem.' } },
   { id: 'sjukhuset', akt: 4, axel: 'folket', namn: 'Sjukhuset i Piribebuy', vid: ['piribebuy'], status: 'skiss',
     kort: 'Rojas och Bloom för ut de sårade innan staden stormas. Bloom bär ett litet barn, sammanbiten, med en tår i ögonvrån.',
-    oklart: 'Inte byggt, men scenerna är bestämda: Gómez plåstrar om barnen i ett minispel med bandage, Bloom och Takeda bär, Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hela idén står i docs/SJUKHUSET.md. Kvar att bestämma: hur styr man när de sjuka ska bäras ut längs bakvägen, och vad kan man göra fel där?',
+    oklart: 'Inte byggt, men scenerna är bestämda: Gómez plåstrar om barnen i ett minispel med bandage, Bloom och Takeda bär, Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. Hela idén står i docs/SJUKHUSET.md. Kvar att bestämma: hur styr man när de sjuka ska bäras ut längs bakvägen, och vad kan man göra fel där?',
     besok: { titel: 'Doña Isabel', plats: 'Sjukhuset i Piribebuy. Kanonerna hörs redan från väster', figur: 'sjal', halsning: 'Con todo respeto, señor.', halsningSv: 'Med all respekt, señor.',
       text: 'Här ligger hundratals sårade och sjuka, och staden håller inte en dag till. Jag har bårar men inga bärare, och en bakväg som blir lera när det regnar. Jag ber inte om soldater som kan slåss. Jag ber om några som kan bära.',
       ja: 'Skicka Rojas och Bloom', nej: 'Det finns ingen tid' },

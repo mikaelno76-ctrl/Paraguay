@@ -339,7 +339,7 @@ Shamanen och templet går att spela. De andra uppdragen är skisser: kortet med 
 - **Uppdragsgivare:** Doña Isabel. Sjukhuset i Piribebuy. Kanonerna hörs redan från väster.
 - **Vad det gäller:** Rojas och Bloom för ut de sårade innan staden stormas. Bloom bär ett litet barn, sammanbiten, med en tår i ögonvrån.
 - **Om det lyckas:** Folkets stöd +1: ingen blev kvar på sjukhuset. Slutet får ett eget stycke om sjukhuset.
-- **Oklart:** Inte byggt, men scenerna är bestämda: Gómez plåstrar om barnen i ett minispel med bandage, Bloom och Takeda bär, Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hela idén står i docs/SJUKHUSET.md. Kvar att bestämma: hur styr man när de sjuka ska bäras ut längs bakvägen, och vad kan man göra fel där?
+- **Oklart:** Inte byggt, men scenerna är bestämda: Gómez plåstrar om barnen i ett minispel med bandage, Bloom och Takeda bär, Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. Hela idén står i docs/SJUKHUSET.md. Kvar att bestämma: hur styr man när de sjuka ska bäras ut längs bakvägen, och vad kan man göra fel där?
 
 ## Sluten
 
@@ -386,7 +386,7 @@ Här är alla 31 frågor samlade och numrerade, så att det går att svara med b
 20. **Uppdrag: Bron vid Ytororó.** Inte byggt. På tavlan står också alternativet att hålla bron öppen för reträtten. Ska det vara ett val i uppdraget?
 21. **Uppdrag: Den skumma typen i hamnen.** Inte byggt. Ett samtal där man måste skilja lögn från sanning? Och ska priset tas från yerban i förrådet?
 22. **Uppdrag: Brevet till Caxias.** Inte byggt. En kedja av händer genom linjerna: smyguppdrag, eller ett pussel om vem man kan lita på?
-23. **Uppdrag: Sjukhuset i Piribebuy.** Inte byggt, men scenerna är bestämda: Gómez plåstrar om barnen i ett minispel med bandage, Bloom och Takeda bär, Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hela idén står i docs/SJUKHUSET.md. Kvar att bestämma: hur styr man när de sjuka ska bäras ut längs bakvägen, och vad kan man göra fel där?
+23. **Uppdrag: Sjukhuset i Piribebuy.** Inte byggt, men scenerna är bestämda: Gómez plåstrar om barnen i ett minispel med bandage, Bloom och Takeda bär, Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. Hela idén står i docs/SJUKHUSET.md. Kvar att bestämma: hur styr man när de sjuka ska bäras ut längs bakvägen, och vad kan man göra fel där?
 
 ### Sluten
 

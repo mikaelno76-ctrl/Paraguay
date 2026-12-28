@@ -30,12 +30,26 @@ I ett hörn sitter en liten flicka som har sett alltihop med stora ögon. Bilden
 
 Sedan går hon vidare med flickan på armen.
 
+### Rojas vid dörren
+Scenen svarar på frågan vart de ska ta vägen när de väl är ute.
+
+1. När de kommer fram till dörren, eller precis utanför, står några brasilianska soldater ur en förtrupp där. De säger stopp, beredda att skjuta.
+2. Rojas, som inte har något emot fulspel, ser på dem med en beslutsamhet som inte är av den här världen. Han säger bara: ur vägen.
+3. Innebörden, som inte ska sägas ordagrant: det som är fel och orättvist har vunnit tillräckligt många segrar i det här kriget. Den som från och med nu står i vägen för det som är rätt får med honom att göra, med allt vad det innebär. Hit men inte längre. Nu är det slut på vidrigheterna.
+
+Här får Rojas utlopp för allt han har burit på.
+
+### Lögnen i lägret
+Efteråt kommer soldaterna inspringande i det brasilianska lägret och drar en rövare för sitt befäl: sjukhuset var tomt, dit behöver ingen gå. De föreslår en annan väg och en befästning på en öde kulle i stället, där de knappast lär stöta på något motstånd.
+
 ## Claudes förslag
 
 - **Den som är tyst.** Barnet med det skrapade knät skriker högst. Den som är värst däran säger ingenting. Då handlar bandagen inte bara om precision, utan om att se vem som behöver hjälp först.
 - **Bandaget** läggs med fingret eller musen, varv för varv. För löst glider det, för hårt gnyr barnet. Inga poäng på skärmen.
 - **Takeda saktar in.** Ett av barnen somnar på hans axel. Han som aldrig ändrar takt går långsammare.
-- **Fienden på britsen.** Bland de sårade ligger en brasiliansk fånge. Villalba, som nyss förbannade alla brasilianare, bär ut honom också.
+- **Fienden på britsen.** Bland de sårade ligger en brasiliansk fånge. Villalba, som nyss förbannade alla brasilianare, bär ut honom också. Soldaterna vid dörren får syn på honom, och det är minst lika mycket det som Rojas ord som får dem att sänka gevären.
+- **Rojas replik (utkast).** "Ur vägen." Tystnad. "Det orättvisa har vunnit nog många segrar i det här kriget. Det får inte den här." Tystnad. "Ni kan skjuta. Men då ska ni veta att jag aldrig har slagits rent en enda dag, och jag tänker inte börja i kväll."
+- **Lögnen blir sann.** Slutets berättarröst (`slut_sjukhus`) säger redan att sjukhuset stod tomt när staden föll. När armén till sist kommer dit stämmer alltså det soldaterna ljög om.
 - **Stillhet i köket.** Kameran ligger still under omfamningen. Man hör bara gråten, regnet och kanonerna långt borta.
 - **Flickan igen.** I det mildare slutet kan hon stå på perrongen när stationen ritas med krita.
 
@@ -43,4 +57,5 @@ Sedan går hon vidare med flickan på armen.
 
 - Hur man styr när de sjuka ska bäras ut längs bakvägen.
 - Vad man kan göra fel där, och hur det märks.
-- Om omfamningen bara ska ses, eller om spelaren gör något.
+- Om omfamningen och scenen vid dörren bara ska ses, eller om spelaren gör något.
+- Vad källorna säger om sjukhuset i Piribebuy. Det kontrolleras innan scenen byggs.
