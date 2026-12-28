@@ -19,14 +19,14 @@ När gåtan är löst dör de fortfarande på andra sidan. Spelaren väljer om e
 **Skickar man budet:**
 
 - Mitre blir mer välvilligt inställd, vilket hjälper den som vill vinna vid bordet.
-- De egna trupperna förlorar **1** i motivation. En del undrar varför i hela friden man hjälper fienden.
+- De egna trupperna får **högre** motivation (förslag: +1). Vi hjälper till och med fienden, alltså är vi de goda, och därför måste vi vinna. Det stämmer förstås inte helt, och den ironin får gärna höras i hur soldaterna resonerar.
 - Brasiliens och Argentinas soldater förlorar **5** i motivation. "De räddade min bästa väns liv. Varför ska vi skjuta på dem?" En del måste tvingas att skjuta, och de träffar sämre. Det hjälper den som vill vinna med svärdet.
 
-Tanken är att man alltid får något för det, vilken väg man än går.
+Tanken är att man alltid får något för det, vilken väg man än går. Den som hjälper ska inte bestraffas för det. Spelet ska inte göra spelaren cynisk.
 
 ## Claudes förslag (inte godkänt än)
 
-- **Den som låter bli får också något.** Sjukdomen fortsätter hos fienden, som blir färre i nästa slag men slåss med full motivation. Valet står då mellan många fiender som inte vill och färre som vill. Utan det finns det aldrig något skäl att låta bli.
+- **En frestelse för den som låter bli.** Sjukdomen fortsätter hos fienden, som blir färre i nästa slag men slåss med full motivation. Det är en kortsiktig vinst. I längden lönar det sig alltid mer att skicka budet.
 
 ## Att lösa när det byggs
 
