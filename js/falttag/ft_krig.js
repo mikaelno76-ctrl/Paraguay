@@ -360,7 +360,7 @@ K.SLUT = {
   folket: { namn: 'Folket', rubrik: 'Demokratin', tal: 'slut_demokrati', status: 'utkast' },
   mildare: { namn: 'Ett mildare slut', rubrik: 'Ett mildare slut', tal: 'slut_mildare', status: 'utkast' },
   historia: { namn: 'Historiskt slut', rubrik: 'Som det verkligen gick', tal: 'slut_historia', talExil: 'slut_exil', status: 'utkast' },
-  dolt: { namn: 'Dolt slut', rubrik: 'Det dolda slutet', tal: 'slut_dolt', status: 'utkast', oklart: 'Det dolda slutet har bara ett utkast till text. Vad ska det egentligen vara: en epilog, en sista scen i klassrummet, något att spela?' }
+  dolt: { namn: 'Dolt slut', rubrik: 'Det dolda slutet', tal: 'slut_dolt', status: 'utkast', svar: 'En kort spelbar scen i det tomma klassrummet: man får svampen och kritan, suddar och ritar vad man vill, och sedan läser lärarens röst talet. Nästa gång spelet startas står teckningen kvar på tavlan. Inte byggt.' }
 };
 K.SLUTORDNING = ['svard', 'bordet', 'folket', 'mildare', 'historia', 'dolt'];
 K.doltOppet = function (sett) { return !!(sett && sett.svard && sett.bordet && sett.folket); };

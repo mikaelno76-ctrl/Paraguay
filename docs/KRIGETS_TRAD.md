@@ -363,7 +363,7 @@ Shamanen och templet, Sjukhuset i Piribebuy går att spela. De andra uppdragen �
 - **Folket** (Demokratin) · UTKAST. Berättarröst: `slut_demokrati`. Texten börjar: "Det svåraste slaget utkämpades inte på någon flod. Det utkämpades i ett palats, med ord, mot en man som trodde att landet var han själv."
 - **Ett mildare slut** (Ett mildare slut) · UTKAST. Berättarröst: `slut_mildare`, med tillägget `slut_sjukhus` om sjukhuset i Piribebuy tömdes. Texten börjar: "Kriget tog slut i augusti 1869. Paraguay förlorade det."
 - **Historiskt slut** (Som det verkligen gick) · UTKAST. Berättarröst: `slut_historia` och `slut_exil` (Exilen), med tillägget `slut_sjukhus` om sjukhuset i Piribebuy tömdes. Texten börjar: "Det tog fem år. Det slutade vid Cerro Corá i norr, den första mars artonhundrasjuttio."
-- **Dolt slut** (Det dolda slutet) · UTKAST. Berättarröst: `slut_dolt`. Texten börjar: "Du har slagit tillbaka hårdare. Du har hittat vänner." **Oklart:** Det dolda slutet har bara ett utkast till text. Vad ska det egentligen vara: en epilog, en sista scen i klassrummet, något att spela?
+- **Dolt slut** (Det dolda slutet) · UTKAST. Berättarröst: `slut_dolt`. Texten börjar: "Du har slagit tillbaka hårdare. Du har hittat vänner." **Bestämt:** En kort spelbar scen i det tomma klassrummet: man får svampen och kritan, suddar och ritar vad man vill, och sedan läser lärarens röst talet. Nästa gång spelet startas står teckningen kvar på tavlan. Inte byggt.
 
 ## Det som är bestämt
 
@@ -392,14 +392,11 @@ Frågor som har fått sitt svar. Numren ligger fast.
 21. **Uppdrag: Den skumma typen i hamnen.** Ja på båda. Ett samtal där man måste skilja lögn från sanning, med påståenden som går att pröva mot vad man själv har varit med om i kriget. Varje fråga kostar en säck yerba som annars hade gått till soldaterna. Rojas sköter snacket. Inte byggt.
 22. **Uppdrag: Brevet till Caxias.** Ett pussel om tillit: vid varje led två möjliga bärare att iaktta en stund innan man väljer, och ett fel val märks först längre fram. Kapten Gómez bär det första ledet; hennes ärlighet är en styrka. Det får vara svårt, men ledtrådarna ska räcka för den som tittar noga. Inte byggt.
 23. **Uppdrag: Sjukhuset i Piribebuy.** Gómez plåstrar om barnen i ett minispel med bandage, där den som är tyst behöver hjälp först. Bloom och Takeda bär. Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hon bär också ut en sårad brasiliansk fånge. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. I det mildare slutet står flickan på perrongen. Styrningen på bakvägen, att spelaren håller kvar under omfamningen och fångens replik vid dörren är Claudes val och kan ändras. Se docs/SJUKHUSET.md. Byggt.
+24. **Slut: Dolt slut.** En kort spelbar scen i det tomma klassrummet: man får svampen och kritan, suddar och ritar vad man vill, och sedan läser lärarens röst talet. Nästa gång spelet startas står teckningen kvar på tavlan. Inte byggt.
 
 ## Det som är oklart
 
-Här är alla 11 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
-
-### Sluten
-
-24. **Slut: Dolt slut.** Det dolda slutet har bara ett utkast till text. Vad ska det egentligen vara: en epilog, en sista scen i klassrummet, något att spela?
+Här är alla 10 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### Hela spelet
 
