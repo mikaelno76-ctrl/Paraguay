@@ -136,7 +136,7 @@ Uppdrag som kan knacka på i akten: Shamanen och templet, Urquiza i Entre Ríos.
 - **Fred med Argentina** (slutet av 1866) · scen · UTKAST · vad om  
   En andra konferens i Yataytí Corá. Mitre har uppror i provinserna och en slagen armé. Kräver Diplomati 3 för att dörren ska öppnas.
     - → Koleran (eller Dörr: Bordet 1866 när villkoret är uppfyllt)
-    - **Oklart:** Fredsförhandlingen är bara en text som avgörs av sparade poäng. Ska den bli ett samtal att spela, och vad får Argentina?
+    - **Bestämt:** En förhandling att spela, med tre saker att lägga på bordet: omstritt land som Misiones, fri sjöfart på floden, och att López själv avgår. Det tredje är det enda som säkert övertygar Mitre. Den som vill behålla López måste betala med land och flod, ha sparat mycket diplomati och förhandla nästan felfritt. Gratis blir freden aldrig. Det ska vara extremt svårt, en fjäder i hatten för den som vill vinna på alla sätt. Se docs/MITRE.md. Inte byggt än.
 - **Dörr: Bordet 1866** · dörr  
   Argentina sluter fred, och Brasilien står ensamt.
 
@@ -357,15 +357,15 @@ Frågor som har fått sitt svar. Numren ligger fast.
 1. **Akt I: Prolog: klassrummet.** Krita på svarta tavlan, animerat. Spelaren ska förstå vad Paraguay var före kriget och vad som gick förlorat: skuldfriheten, järnvägen, industrin och en stor del av landet. Järnvägsstationen i Asunción ska vara med, där vagnarna står kvar men spåren är borta. Det ska märkas att landet gjorde något rätt, utan att López glorifieras. Byggt.
 2. **Akt I: Vilken kolonn?** Spelaren leder alltid den ena kolonnen själv. Den andra leds av en AI-officer som får sin order i fritext, som kaptenerna vid Riachuelo. Med ordern följer en gammal karta över området, truppens styrkor och svagheter och en kort lathund om tidens vapen (räckvidd, och vad de klarar och inte klarar). Den som inte vill skriva väljer en färdig order. Förslag från Claude: officerarna tolkar ordern efter sitt temperament.
 3. **Akt II: Yataytí Corá: samtalet med Mitre.** Spelaren väljer mellan färdiga repliker och ett riktigt AI-samtal. Mitre har lovat sina allierade att inte sluta fred på egen hand. Målet är därför att få honom att vilja ha fred, inte att lova den. Vill han inte är samtalet misslyckat. Lovar han fred bryter han sitt ord, och då störtas han i en kupp som Brasilien och Coloradopartiet i Uruguay ligger bakom. Den nya regeringen viker aldrig, och diplomatin är förlorad om inte Bolivia, Peru, Chile och Ecuador alla går med. Hela idén står i docs/MITRE.md. Inte byggt än.
+4. **Akt II: Fred med Argentina.** En förhandling att spela, med tre saker att lägga på bordet: omstritt land som Misiones, fri sjöfart på floden, och att López själv avgår. Det tredje är det enda som säkert övertygar Mitre. Den som vill behålla López måste betala med land och flod, ha sparat mycket diplomati och förhandla nästan felfritt. Gratis blir freden aldrig. Det ska vara extremt svårt, en fjäder i hatten för den som vill vinna på alla sätt. Se docs/MITRE.md. Inte byggt än.
 14. **Uppdrag: Shamanen och templet.** Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.
 
 ## Det som är oklart
 
-Här är alla 30 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 29 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### I trädet
 
-4. **Akt II: Fred med Argentina.** Fredsförhandlingen är bara en text som avgörs av sparade poäng. Ska den bli ett samtal att spela, och vad får Argentina?
 5. **Akt III: Koleran.** Momentet är inte byggt. Tanken är att återanvända lägerplaneringen från marschen (sjukhus, kök, latriner) och låta fältmedicinen i forskningsträdet väga in. Vad ska avgöra betyget?
 6. **Akt III: Medlarna.** Medlarna är bara ett val. Ska Goulds besök bli ett samtal att spela, och hur ser en fred ut där López får stanna?
 7. **Akt III: Passagen vid Humaitá.** Strandbatterier och en kedja mot pansarskepp. Ska det bli ett eget moment (som strandkanonerna i resan nerför floden, fast från andra hållet) i stället för ett vanligt slag?

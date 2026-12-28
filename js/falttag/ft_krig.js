@@ -185,7 +185,7 @@ var N = [
     kort: 'En andra konferens i Yataytí Corá. Mitre har uppror i provinserna och en slagen armé.',
     text: ['Vad om. Mitre har uppror i provinserna och en slagen armé, och den här gången kommer han till palmlunden med fullmakt att förhandla för Argentina ensamt.', 'Allt du har byggt upp vid bordet sedan kriget började ligger nu i vågskålen.'],
     krav: { slag: 'dipl', n: T.bord1866, text: 'Freden kräver Diplomati' },
-    oklart: 'Fredsförhandlingen är bara en text som avgörs av sparade poäng. Ska den bli ett samtal att spela, och vad får Argentina?',
+    svar: 'En förhandling att spela, med tre saker att lägga på bordet: omstritt land som Misiones, fri sjöfart på floden, och att López själv avgår. Det tredje är det enda som säkert övertygar Mitre. Den som vill behålla López måste betala med land och flod, ha sparat mycket diplomati och förhandla nästan felfritt. Gratis blir freden aldrig. Det ska vara extremt svårt, en fjäder i hatten för den som vill vinna på alla sätt. Se docs/MITRE.md. Inte byggt än.',
     till: function (S, g, x, not) {
       if (x.sp.dipl >= T.bord1866) return 'd_bord_1866';
       not.push('Mitre vill, men han vågar inte bryta med Brasilien för så lite (Diplomati ' + x.sp.dipl + ' av ' + T.bord1866 + '). Argentina för ändå kriget med halva hjärtat efter det här.');

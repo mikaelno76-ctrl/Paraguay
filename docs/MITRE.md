@@ -48,3 +48,20 @@ Mitre får inte vara för snäll.
 ## Att lösa när det byggs
 
 - Fördragen med de fyra länderna finns i dag bara i hela spelet, inte i artefakten. Det hänger ihop med fråga 28.
+
+# Freden med Argentina (fråga 4)
+
+Slutet av 1866. Nås bara om Mitre vill ha fred efter Yataytí Corá och spelaren sedan vinner vid Curupayty. Beslutat den 28 december 2026, inte byggt.
+
+Mitre kommer tillbaka med fullmakt att förhandla för Argentina ensamt. Spelaren har tre saker att lägga på bordet:
+
+1. Omstritt land, som Misiones.
+2. Fri sjöfart på floden.
+3. Att López själv avgår, alltså den spelaren spelar åt.
+
+- Det tredje är det enda som säkert övertygar Mitre.
+- Den som vill behålla López måste betala med land och flod, ha sparat mycket diplomati och förhandla nästan felfritt.
+- Gratis blir freden aldrig.
+- Ger spelaren bort land blir kartan mindre i slutet, och folket minns det.
+
+**Varför så svårt?** En seger så tidigt blir som skolmatt i schack: man vill hinna spela också. Den här vägen är en fjäder i hatten för den som har fastnat för spelet och vill vinna på alla sätt som går.
