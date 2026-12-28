@@ -135,7 +135,7 @@ var N = [
     till: function () { return 'samtal_mitre'; } },
   { id: 'samtal_mitre', akt: 1, typ: 'samtal', hist: 'taktisk', lageFri: true, status: 'skiss', namn: 'Yataytí Corá: samtalet med Mitre', datum: '12 september 1866', ym: [1866, 9], fore: ['yatayti', 'boqueron', 'curuzu'],
     kort: 'López bjuder in den allierade befälhavaren till fredssamtal mellan linjerna. Ett bra samtal kan öppna vägen till fred med Argentina.',
-    oklart: 'Samtalet är en enkel flervalsversion. Ska det bli ett riktigt AI-samtal i flera rundor, som i den nya diplomatin?',
+    svar: 'Spelaren väljer mellan färdiga repliker och ett riktigt AI-samtal. Mitre har lovat sina allierade att inte sluta fred på egen hand. Målet är därför att få honom att vilja ha fred, inte att lova den. Vill han inte är samtalet misslyckat. Lovar han fred bryter han sitt ord, och då störtas han i en kupp som Brasilien och Coloradopartiet i Uruguay ligger bakom. Den nya regeringen viker aldrig, och diplomatin är förlorad om inte Bolivia, Peru, Chile och Ecuador alla går med. Hela idén står i docs/MITRE.md. Inte byggt än.',
     samtal: {
       intro: ['12 september 1866, i en palmlund mellan linjerna. Mitre kommer ridande i enkel rock och gammal hatt. López bär paraduniform.', 'De ska tala i fem timmar. Du bestämmer hur marskalken lägger fram saken.'],
       rundor: [

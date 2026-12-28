@@ -2,7 +2,7 @@
 
 Elituppdrag i akt V, augusti 1869, strax innan staden stormas. Inte byggt än. Målet är att inte ett öga ska vara torrt. Ingen strid och ingen musik, bara tid och omsorg.
 
-Första delen är skaparens idé, inläst i bilen den 28 december 2026. Andra delen är Claudes förslag, som inte är godkända.
+Första delen är skaparens idé, inläst i bilen den 28 december 2026. Andra delen är Claudes förslag, som skaparen godkände samma dag.
 
 ## Idén
 
@@ -42,7 +42,7 @@ Här får Rojas utlopp för allt han har burit på.
 ### Lögnen i lägret
 Efteråt kommer soldaterna inspringande i det brasilianska lägret och drar en rövare för sitt befäl: sjukhuset var tomt, dit behöver ingen gå. De föreslår en annan väg och en befästning på en öde kulle i stället, där de knappast lär stöta på något motstånd.
 
-## Claudes förslag
+## Claudes förslag (godkända)
 
 - **Den som är tyst.** Barnet med det skrapade knät skriker högst. Den som är värst däran säger ingenting. Då handlar bandagen inte bara om precision, utan om att se vem som behöver hjälp först.
 - **Bandaget** läggs med fingret eller musen, varv för varv. För löst glider det, för hårt gnyr barnet. Inga poäng på skärmen.
