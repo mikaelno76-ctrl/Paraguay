@@ -1,6 +1,6 @@
 # Koleran (fråga 5)
 
-Akt III, våren 1867. Beslutat den 28 december 2026, inte byggt.
+Akt III, våren 1867. Beslutat och **byggt den 28 december 2026**.
 
 ## En deckare i stället för ett slag
 
@@ -28,7 +28,23 @@ Tanken är att man alltid får något för det, vilken väg man än går. Den so
 
 - **En frestelse för den som låter bli.** Sjukdomen fortsätter hos fienden, som blir färre i nästa slag men slåss med full motivation. Det är en kortsiktig vinst. I längden lönar det sig mer att skicka budet, men det ska finnas något att vinna och förlora på båda sätten. Balansen går före moralkakorna.
 
-## Att lösa när det byggs
+## Så blev det byggt
 
-- Slagen har ingen motivation i dag, bara marschen (`moral` i `ft_marsch.js`). Slagen behöver ett värde som påverkar hur väl trupperna träffar.
-- Hur länge effekten sitter i. Nya soldater som inte var med minns inte budet.
+- **Lägret:** tolv kompanier om hundra man, fyra vattenställen (vadet uppströms, tvättstenarna, brunnen vid köket och lagunen), två latriner, sjukhuset, köket och kyrkogården. Vadet uppströms är alltid rent. Ett av de tre andra är smittat, av en latrin eller av sjukhusets slaskgrop, och vilket det är slumpas.
+- **Tio dagar, två arbetslag.** Gómez hinner fråga ut två kompanier om dagen (tre med lägerhygien i forskningsträdet). Arbetslagen kan sätta vakt vid ett vattenställe, koka vatten, gräva en ny latrin, flytta sjukhuset, bränna tjära eller flytta hela lägret.
+- **Villospår:** ett kompani dricker maté och kokar därför sitt vatten, så de håller sig friska fast de hämtar på fel ställe. Ett annat bor långt bort men går ändå till det smittade vattnet. Tjäran hjälper inte alls, den är tidens förklaring. Stigarna i lägret visar inte vem som hämtar var.
+- **Fältmedicin:** med kokt vatten i trädet säger Gómez rakt ut vad hon tror på dag fem i stället för dag sju.
+- **Betyget är de döda:** högst 45 ger lysande seger, högst 70 seger, högst 110 taktisk seger.
+- **Budet** är ett vägval efteråt. Skickas det får de egna motivation +1 och fienden −5, och Mitre blir mer välvilligt inställd. Skickas det inte är fienden uttunnad i nästa slag.
+
+**Provspelare** (`node test/kolera_test.js`, 600 utbrott per sätt att spela, utan fältmedicin): den som inte gör något förlorar i snitt 154 man. Vakt vid rätt vatten dag två ger 34 döda, dag fyra 62, dag fem 73 och dag sju 97. Den som vaktar fel ställe först och rätt dag fem landar på 89. Med all fältmedicin är allt en till två dagar mer förlåtande.
+
+## Motivationen i slagen
+
+Löst. Krigets tillstånd har ett värde för de egna och ett för fienden. I slagen ger de egnas motivation extra prestige (fyra per steg), och fiendens motivation −5 drar två från deras eldkraft. I passagen vid Humaitá träffar de brasilianska kanonjärerna sämre. Uttunningen gäller bara nästa slag.
+
+## Kvar att bestämma
+
+- Hur länge motivationen ska sitta i. I dag gäller den resten av kriget, fast nya soldater inte var med när budet kom.
+
+Filer: `ft_kolera.js` (reglerna) och `ft_kolera_ui.js` (lägret och Gómez bok).

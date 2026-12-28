@@ -7,7 +7,7 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
 - **Ingen öppen karta.** Kriget går i fem akter, slag för slag och moment för moment. Krigsskärmen (`falttag.html`) visar alltid en enda sak som ska göras härnäst.
 - **Betyget avgör grenen.** Varje slag slutar i lysande seger, seger, taktisk seger eller nederlag. Går det som i historien följer kriget historien. En seger där historien förlorade öppnar oftast ett slag som aldrig ägde rum (vad om).
 - **Läget** flyttas ett steg när det går bättre eller sämre än i historien, mellan desperat (−3) och stort övertag (+3). Varje steg ger 8 prestige mer eller mindre i nästa slag.
-- **Vägval.** På 5 ställen väljer spelaren mellan två eller tre vägar.
+- **Vägval.** På 6 ställen väljer spelaren mellan två eller tre vägar.
 - **Uppdrag knackar på.** Mellan slagen kommer någon med ett uppdrag åt elitstyrkan. Spelaren tackar ja eller nej. Den som tackar nej får frågan en gång till.
 - **Sparat.** Teknik, Diplomati och Folkets stöd samlas under kriget: av Pulsens besökare, av uppdragen, av vissa segrar och (i hela spelet) av forskning och fördrag. De sena dörrarna kräver sparade poäng.
 - **Dörrar.** Kriget kan ta slut på 8 ställen, i 5 olika slut och ett dolt.
@@ -26,9 +26,9 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
 
 ## Vad som är byggt
 
-- **Spelbart nu (6 slag och moment, 1 uppdrag):** Ilmarschen mot Paysandú, Riachuelo, Estero Bellaco, Första Tuyutí, Driv dem i floden, Curupayty, Shamanen och templet.
-- **Skisser (29 slag, moment och samtal, och 9 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
-- **Utkast (5 scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.
+- **Spelbart nu (15 slag och moment, 2 uppdrag):** Ilmarschen mot Paysandú, Riachuelo, Order till major Duarte, Order till överstelöjtnant Estigarribia, Estero Bellaco, Första Tuyutí, Driv dem i floden, Yataytí Corá: samtalet med Mitre, Curupayty, Fred med Argentina, Koleran, Natten i tältet, Passagen vid Humaitá, Kanoterna mot pansarskeppen, Humaitás fall, Shamanen och templet, Sjukhuset i Piribebuy.
+- **Skisser (24 slag, moment och samtal, och 8 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
+- **Utkast (3 scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.
 - Märkningen syns i spelet som SKISS, UTKAST och VAD OM, och varje oklar punkt står under sin nod.
 
 ## Trädet akt för akt
@@ -66,9 +66,15 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
 - *Under tiden: Paso de Cuevas (12 aug 1865). Bruguez strandbatterier beskjuter den brasilianska flottan när den går nedför Paraná.*
 - **Vilken kolonn?** (augusti 1865) · vägval  
   Två kolonner går söderut längs Uruguayfloden, en på var strand. Du kan bara leda den ena.
-    - *Led Estigarribia mot Uruguaiana* → Uruguaiana. Den östra stranden, in i Rio Grande do Sul.
-    - *Led Duarte vid Yatay* → Yatay. Den västra stranden, mot Flores mångdubbelt starkare armé.
+    - *Led Estigarribia mot Uruguaiana* → Order till major Duarte. Den östra stranden, in i Rio Grande do Sul.
+    - *Led Duarte vid Yatay* → Order till överstelöjtnant Estigarribia. Den västra stranden, mot Flores mångdubbelt starkare armé.
     - **Bestämt:** Spelaren leder alltid den ena kolonnen själv. Den andra leds av en AI-officer som får sin order i fritext, som kaptenerna vid Riachuelo. Med ordern följer en gammal karta över området, truppens styrkor och svagheter och en kort lathund om tidens vapen (räckvidd, och vad de klarar och inte klarar). Den som inte vill skriva väljer en färdig order. Förslag från Claude: officerarna tolkar ordern efter sitt temperament.
+- **Order till major Duarte** (augusti 1865) · scen  
+  Du rider med Estigarribia på den östra stranden. Major Duarte leder kolonnen på den västra, och han gör det du skriver. Det du inte skriver avgör han själv.
+    - → Uruguaiana
+- **Order till överstelöjtnant Estigarribia** (augusti 1865) · scen  
+  Du rider med Duarte på den västra stranden. Estigarribia leder huvudstyrkan på den östra, och han gör det du skriver. Det du inte skriver avgör han själv.
+    - → Yatay
 - **Uruguaiana** (augusti–18 september 1865) · slag · SKISS  
   Estigarribias kolonn stängs in i den brasilianska staden och kapitulerar inför kejsar Pedro II, Mitre och Flores.
     - lysande seger, seger → Vägen mot Porto Alegre
@@ -113,10 +119,10 @@ Uppdrag som kan knacka på i akten: Shamanen och templet, Urquiza i Entre Ríos.
 - *Under tiden: Yataytí Corá (10–11 jul 1866). Två dagars strid om en palmlund på den allierade högerflygeln.*
 - *Under tiden: Boquerón del Sauce (16–18 jul 1866). De allierade stormar skyttegravarna i Sauceskogen och slås tillbaka med stora förluster.*
 - *Under tiden: Curuzú (1–3 sep 1866). Porto Alegres kår tar batteriet vid floden med flottans hjälp. Pansarskeppet Rio de Janeiro går på minor och sjunker.*
-- **Yataytí Corá: samtalet med Mitre** (12 september 1866) · samtal · SKISS  
+- **Yataytí Corá: samtalet med Mitre** (12 september 1866) · samtal · **SPELBART**  
   López bjuder in den allierade befälhavaren till fredssamtal mellan linjerna. Ett bra samtal kan öppna vägen till fred med Argentina.
     - alla utfall → Curupayty
-    - **Bestämt:** Spelaren väljer mellan färdiga repliker och ett riktigt AI-samtal. Mitre har lovat sina allierade att inte sluta fred på egen hand. Målet är därför att få honom att vilja ha fred, inte att lova den. Vill han inte är samtalet misslyckat. Lovar han fred bryter han sitt ord, och då störtas han i en kupp som Brasilien och Coloradopartiet i Uruguay ligger bakom. Den nya regeringen viker aldrig, och diplomatin är förlorad om inte Bolivia, Peru, Chile och Ecuador alla går med. Hela idén står i docs/MITRE.md. Inte byggt än.
+    - **Bestämt:** Spelaren väljer mellan färdiga repliker och ett riktigt AI-samtal. Mitre har lovat sina allierade att inte sluta fred på egen hand. Målet är därför att få honom att vilja ha fred, inte att lova den. Vill han inte är samtalet misslyckat. Lovar han fred bryter han sitt ord, och då störtas han i en kupp som Brasilien och Coloradopartiet i Uruguay ligger bakom. Den nya regeringen viker aldrig, och diplomatin är förlorad om inte Bolivia, Peru, Chile och Ecuador alla går med. Hela idén står i docs/MITRE.md. Byggt.
 - **Curupayty** (22 september 1866) · slag · **SPELBART**  
   Díaz skyttegravar mot 20 000 anfallare och flottans pansarskepp. Paraguays största seger.
     - lysande seger → Förfölja eller förhandla?
@@ -133,10 +139,11 @@ Uppdrag som kan knacka på i akten: Shamanen och templet, Urquiza i Entre Ríos.
     - taktisk seger, nederlag → Koleran
 - **Dörr: Svärdet 1867** · dörr  
   Den allierade armén bryts vid Paraná.
-- **Fred med Argentina** (slutet av 1866) · scen · UTKAST · vad om  
-  En andra konferens i Yataytí Corá. Mitre har uppror i provinserna och en slagen armé. Kräver Diplomati 3 för att dörren ska öppnas.
-    - → Koleran (eller Dörr: Bordet 1866 när villkoret är uppfyllt)
-    - **Bestämt:** En förhandling att spela, med tre saker att lägga på bordet: omstritt land som Misiones, fri sjöfart på floden, och att López själv avgår. Det tredje är det enda som säkert övertygar Mitre. Den som vill behålla López måste betala med land och flod, ha sparat mycket diplomati och förhandla nästan felfritt. Gratis blir freden aldrig. Det ska vara extremt svårt, en fjäder i hatten för den som vill vinna på alla sätt. Se docs/MITRE.md. Inte byggt än.
+- **Fred med Argentina** (slutet av 1866) · samtal · **SPELBART** · vad om  
+  En andra konferens i Yataytí Corá. Mitre har uppror i provinserna och en slagen armé, och den här gången har han fullmakt att förhandla för Argentina ensamt. Frågan är vad freden får kosta.
+    - Fred, och López stannar, Fred: López avgår → Dörr: Bordet 1866
+    - Ingen fred → Koleran
+    - **Bestämt:** En förhandling att spela, med tre saker att lägga på bordet: omstritt land som Misiones, fri sjöfart på floden, och att López själv avgår. Det tredje är det enda som säkert övertygar Mitre. Den som vill behålla López måste betala med land och flod, ha sparat mycket diplomati och förhandla nästan felfritt. Gratis blir freden aldrig. Det ska vara extremt svårt, en fjäder i hatten för den som vill vinna på alla sätt. Se docs/MITRE.md. Byggt.
 - **Dörr: Bordet 1866** · dörr  
   Argentina sluter fred, och Brasilien står ensamt.
 
@@ -144,46 +151,54 @@ Uppdrag som kan knacka på i akten: Natten i Chacoskogen, Ner till pampan.
 
 ### Akt III: Humaitá (1867–1868)
 
-- **Koleran** (våren 1867) · moment · SKISS  
-  Koleran kommer till lägren på båda sidor om linjerna. Nu avgörs kriget av kokt vatten, rena latriner och var sjukhuset står.
-    - alla utfall → Medlarna (eller Bolivias armé när villkoret är uppfyllt)
-    - **Bestämt:** En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna får högre motivation, eftersom de känner att de är de goda, och fiendens soldater förlorar 5, så att de träffar sämre. Se docs/KOLERAN.md. Inte byggt än.
+- **Koleran** (våren 1867) · moment · **SPELBART**  
+  Koleran kommer till lägren på båda sidor om linjerna. Ingen vet varför folk dör. Hitta mönstret innan lägret töms.
+    - lysande seger, seger → Budet över linjerna
+    - taktisk seger (som i historien), nederlag → Natten i tältet (eller Bolivias armé när villkoret är uppfyllt)
+    - **Bestämt:** En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna får högre motivation, eftersom de känner att de är de goda, och fiendens soldater förlorar 5, så att de träffar sämre. Den som tiger möter en uttunnad fiende i nästa slag. Se docs/KOLERAN.md. Byggt.
+- **Budet över linjerna** (våren 1867) · vägval  
+  Ni vet nu att det är vattnet. På andra sidan linjerna dör de fortfarande.
+    - *Skicka budet om vattnet* → function (S, x, not) { return efterKoleran(S, x, not); }. Det räddar fiendens soldater. Fundera på vad det gör med dem, och med era egna.
+    - *Säg ingenting* → function (S, x, not) { return efterKoleran(S, x, not); }. Koleran gör arbetet åt er. Fienden blir färre i nästa slag.
 - **Bolivias armé** (sommaren 1867) · slag · SKISS · vad om  
   Om alliansen går i lås kommer en boliviansk kår ner genom Chaco och öppnar en ny front i Mato Grosso.
-    - alla utfall → Medlarna
+    - alla utfall → Natten i tältet
+- **Natten i tältet** (september 1867) · scen  
+  Engelsmannen Gould har lagt fram ett fredsförslag, och i morgon ska López svara. I natt brinner ett ljus i hans tält.
+    - → Medlarna
+    - **Bestämt:** Natten innan López ska svara Gould får spelaren tala med honom i hans tält. Han går inte med på att lämna landet, och samtalet leder inte till något där och då. Vinsten är argument för demokratin till duellen i palatset, fler ju längre samtalet hålls vid liv. Ett stearinljus mäter tiden, och man lär sig hans motargument. Vägen till Bordet 1867 finns kvar vid sidan av. Se docs/MEDLARNA.md. Byggt.
 - *Under tiden: Reträtten från Laguna (maj–jun 1867). En brasiliansk kolonn från Mato Grosso går in i norra Paraguay och jagas tillbaka av paraguayanskt rytteri, hunger och kolera.*
-- **Medlarna** (1867) · vägval · UTKAST  
-  Två främlingar kommer genom linjerna med fredsförslag: Washburn från Förenta staterna och Gould från den brittiska legationen.
+- **Medlarna** (1867) · vägval  
+  Morgonen efter ger López sitt svar till Gould. Allt hänger på den sista punkten.
     - *Lägg allt du har sparat på bordet* → Dörr: Bordet 1867. Med Lima, La Paz och Santiago bakom dig kan du kräva en annan sista punkt. Kräver Diplomati 6.
     - *Tacka nej* → Andra Tuyutí. Som i historien.
-    - **Bestämt:** Natten innan López ska svara Gould får spelaren tala med honom i hans tält. Han går inte med på att lämna landet, och samtalet leder inte till något där och då. Vinsten är argument för demokratin till duellen i palatset, fler ju längre samtalet hålls vid liv. Vägen till Bordet 1867 finns kvar vid sidan av. Se docs/MEDLARNA.md. Inte byggt än.
 - **Dörr: Bordet 1867** · dörr  
   Med vänner i Anderna kan Paraguay sluta fred på egna villkor.
 - *Under tiden: Tatayibá (21 okt 1867). Caballeros rytteri lockas i bakhåll av brasilianskt kavalleri utanför Humaitá.*
 - **Andra Tuyutí** (3 november 1867) · slag · SKISS  
   Barrios överfaller det allierade lägret i gryningen. Lägret plundras och bränns, men motanfallet driver ut honom med svåra förluster.
     - alla utfall → Passagen vid Humaitá
-- **Passagen vid Humaitá** (19 februari 1868) · slag · SKISS  
-  Brasilianska pansarskepp tvingar sig förbi fästningens kedja och kanoner.
+- **Passagen vid Humaitá** (19 februari 1868) · slag · **SPELBART**  
+  Natten till den 19 februari går sex brasilianska pansarskepp mot kedjan vid Humaitá. Du står vid strandbatterierna.
     - lysande seger, seger → Kedjan håller
     - taktisk seger, nederlag (som i historien) → Kanoterna mot pansarskeppen
-    - **Bestämt:** Ett eget moment, som strandkanonerna i resan nerför floden fast från andra hållet. Det är natt, kulorna studsar mot pansaret, och man försöker skjuta loss skeppen från varandra och hålla dem kvar framför kedjan. Betyget är hur många som kommer förbi. Se docs/HUMAITA.md. Inte byggt än.
+    - **Bestämt:** Ett eget moment, som strandkanonerna i resan nerför floden fast från andra hållet. Det är natt, kulorna studsar mot pansaret, och man försöker skjuta loss skeppen från varandra och hålla dem kvar framför kedjan. Betyget är hur många som kommer förbi. Se docs/HUMAITA.md. Byggt.
 - **Kedjan håller** (februari 1868) · slag · SKISS · vad om  
   Pansarskeppen kommer inte förbi. Caxias måste ta Humaitá från landsidan.
     - alla utfall → Kanoterna mot pansarskeppen
-- **Kanoterna mot pansarskeppen** (2 mars 1868) · slag · SKISS  
-  Paraguayaner i kanoter äntrar pansarskeppen Lima Barros och Cabral i mörkret och slås tillbaka.
+- **Kanoterna mot pansarskeppen** (2 mars 1868) · slag · **SPELBART**  
+  Natten till den 2 mars glider kanoter nerför floden, förklädda till flytande öar. Vid paddlarna sitter flodens eget folk.
     - lysande seger, seger → Andra Riachuelo
     - taktisk seger, nederlag (som i historien) → Humaitás fall
-    - **Bestämt:** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Den som har forskat fram blockbågen får ett ljudlöst skjutmoment före äntringen. Se docs/HUMAITA.md. Inte byggt än.
+    - **Bestämt:** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Den som har forskat fram blockbågen får ett ljudlöst skjutmoment före äntringen. Se docs/HUMAITA.md. Byggt.
 - **Andra Riachuelo** (mars 1868) · slag · SKISS · vad om  
   Äntringen lyckas, och Paraguay har plötsligt egna pansarskepp.
     - alla utfall → Humaitás fall
 - *Under tiden: Acayuazá (18 jul 1868). Paraguayansk seger i Chaco mittemot Humaitá, medan garnisonen förbereder utbrytningen.*
-- **Humaitás fall** (juli–augusti 1868) · slag · SKISS  
-  Osórios stormning den 16 juli slås tillbaka, men fästningen utryms och resterna av garnisonen ger sig på Isla Poí den 5 augusti.
+- **Humaitás fall** (juli–augusti 1868) · slag · **SPELBART**  
+  Fästningen svälter och ska utrymmas i hemlighet. På marskalkens födelsedag ska en nästan tom fästning låta som en fest.
     - alla utfall → Ytororó
-    - **Bestämt:** Ett reträttmoment: festen som inte finns. Spelaren får en nästan tom fästning att verka full, med eldar, musik och en och annan kanon, medan folket smyger ut över floden. Var och en som räddas är en mindre som håller elden vid liv. Det slutar stilla, när en brasiliansk fältpräst vädjar till de sista att ge sig. Se docs/HUMAITA.md. Inte byggt än.
+    - **Bestämt:** Ett reträttmoment: festen som inte finns. Spelaren får en nästan tom fästning att verka full, med eldar, musik och en och annan kanon, medan folket smyger ut över floden. Var och en som räddas är en mindre som håller elden vid liv. Det slutar stilla, när en brasiliansk fältpräst vädjar till de sista att ge sig. Se docs/HUMAITA.md. Byggt.
 
 Uppdrag som kan knacka på i akten: Papperslapparna, Krutförrådet i Tuyutí.
 
@@ -259,7 +274,7 @@ Uppdrag som kan knacka på i akten: Brevet till Caxias, Sjukhuset i Piribebuy.
 
 ## Uppdragen
 
-Shamanen och templet går att spela. De andra uppdragen är skisser: kortet med uppdragsgivaren finns, och utfallet påverkar kriget, men själva uppdraget är inte byggt. Där väljer spelaren tills vidare om det lyckades.
+Shamanen och templet, Sjukhuset i Piribebuy går att spela. De andra uppdragen är skisser: kortet med uppdragsgivaren finns, och utfallet påverkar kriget, men själva uppdraget är inte byggt. Där väljer spelaren tills vidare om det lyckades.
 
 ### Shamanen och templet
 
@@ -339,7 +354,7 @@ Shamanen och templet går att spela. De andra uppdragen är skisser: kortet med 
 - **Uppdragsgivare:** Doña Isabel. Sjukhuset i Piribebuy. Kanonerna hörs redan från väster.
 - **Vad det gäller:** Rojas och Bloom för ut de sårade innan staden stormas. Bloom bär ett litet barn, sammanbiten, med en tår i ögonvrån.
 - **Om det lyckas:** Folkets stöd +1: ingen blev kvar på sjukhuset. Slutet får ett eget stycke om sjukhuset.
-- **Oklart:** Inte byggt, men scenerna är bestämda: Gómez plåstrar om barnen i ett minispel med bandage, Bloom och Takeda bär, Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. Hela idén står i docs/SJUKHUSET.md. Kvar att bestämma: hur styr man när de sjuka ska bäras ut längs bakvägen, och vad kan man göra fel där?
+- **Byggt:** se `docs/ASKSTENEN.md`.
 
 ## Sluten
 
@@ -356,18 +371,19 @@ Frågor som har fått sitt svar. Numren ligger fast.
 
 1. **Akt I: Prolog: klassrummet.** Krita på svarta tavlan, animerat. Spelaren ska förstå vad Paraguay var före kriget och vad som gick förlorat: skuldfriheten, järnvägen, industrin och en stor del av landet. Järnvägsstationen i Asunción ska vara med, där vagnarna står kvar men spåren är borta. Det ska märkas att landet gjorde något rätt, utan att López glorifieras. Byggt.
 2. **Akt I: Vilken kolonn?** Spelaren leder alltid den ena kolonnen själv. Den andra leds av en AI-officer som får sin order i fritext, som kaptenerna vid Riachuelo. Med ordern följer en gammal karta över området, truppens styrkor och svagheter och en kort lathund om tidens vapen (räckvidd, och vad de klarar och inte klarar). Den som inte vill skriva väljer en färdig order. Förslag från Claude: officerarna tolkar ordern efter sitt temperament.
-3. **Akt II: Yataytí Corá: samtalet med Mitre.** Spelaren väljer mellan färdiga repliker och ett riktigt AI-samtal. Mitre har lovat sina allierade att inte sluta fred på egen hand. Målet är därför att få honom att vilja ha fred, inte att lova den. Vill han inte är samtalet misslyckat. Lovar han fred bryter han sitt ord, och då störtas han i en kupp som Brasilien och Coloradopartiet i Uruguay ligger bakom. Den nya regeringen viker aldrig, och diplomatin är förlorad om inte Bolivia, Peru, Chile och Ecuador alla går med. Hela idén står i docs/MITRE.md. Inte byggt än.
-4. **Akt II: Fred med Argentina.** En förhandling att spela, med tre saker att lägga på bordet: omstritt land som Misiones, fri sjöfart på floden, och att López själv avgår. Det tredje är det enda som säkert övertygar Mitre. Den som vill behålla López måste betala med land och flod, ha sparat mycket diplomati och förhandla nästan felfritt. Gratis blir freden aldrig. Det ska vara extremt svårt, en fjäder i hatten för den som vill vinna på alla sätt. Se docs/MITRE.md. Inte byggt än.
-5. **Akt III: Koleran.** En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna får högre motivation, eftersom de känner att de är de goda, och fiendens soldater förlorar 5, så att de träffar sämre. Se docs/KOLERAN.md. Inte byggt än.
-6. **Akt III: Medlarna.** Natten innan López ska svara Gould får spelaren tala med honom i hans tält. Han går inte med på att lämna landet, och samtalet leder inte till något där och då. Vinsten är argument för demokratin till duellen i palatset, fler ju längre samtalet hålls vid liv. Vägen till Bordet 1867 finns kvar vid sidan av. Se docs/MEDLARNA.md. Inte byggt än.
-7. **Akt III: Passagen vid Humaitá.** Ett eget moment, som strandkanonerna i resan nerför floden fast från andra hållet. Det är natt, kulorna studsar mot pansaret, och man försöker skjuta loss skeppen från varandra och hålla dem kvar framför kedjan. Betyget är hur många som kommer förbi. Se docs/HUMAITA.md. Inte byggt än.
-8. **Akt III: Kanoterna mot pansarskeppen.** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Den som har forskat fram blockbågen får ett ljudlöst skjutmoment före äntringen. Se docs/HUMAITA.md. Inte byggt än.
-9. **Akt III: Humaitás fall.** Ett reträttmoment: festen som inte finns. Spelaren får en nästan tom fästning att verka full, med eldar, musik och en och annan kanon, medan folket smyger ut över floden. Var och en som räddas är en mindre som håller elden vid liv. Det slutar stilla, när en brasiliansk fältpräst vädjar till de sista att ge sig. Se docs/HUMAITA.md. Inte byggt än.
+3. **Akt II: Yataytí Corá: samtalet med Mitre.** Spelaren väljer mellan färdiga repliker och ett riktigt AI-samtal. Mitre har lovat sina allierade att inte sluta fred på egen hand. Målet är därför att få honom att vilja ha fred, inte att lova den. Vill han inte är samtalet misslyckat. Lovar han fred bryter han sitt ord, och då störtas han i en kupp som Brasilien och Coloradopartiet i Uruguay ligger bakom. Den nya regeringen viker aldrig, och diplomatin är förlorad om inte Bolivia, Peru, Chile och Ecuador alla går med. Hela idén står i docs/MITRE.md. Byggt.
+4. **Akt II: Fred med Argentina.** En förhandling att spela, med tre saker att lägga på bordet: omstritt land som Misiones, fri sjöfart på floden, och att López själv avgår. Det tredje är det enda som säkert övertygar Mitre. Den som vill behålla López måste betala med land och flod, ha sparat mycket diplomati och förhandla nästan felfritt. Gratis blir freden aldrig. Det ska vara extremt svårt, en fjäder i hatten för den som vill vinna på alla sätt. Se docs/MITRE.md. Byggt.
+5. **Akt III: Koleran.** En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna får högre motivation, eftersom de känner att de är de goda, och fiendens soldater förlorar 5, så att de träffar sämre. Den som tiger möter en uttunnad fiende i nästa slag. Se docs/KOLERAN.md. Byggt.
+6. **Akt III: Natten i tältet.** Natten innan López ska svara Gould får spelaren tala med honom i hans tält. Han går inte med på att lämna landet, och samtalet leder inte till något där och då. Vinsten är argument för demokratin till duellen i palatset, fler ju längre samtalet hålls vid liv. Ett stearinljus mäter tiden, och man lär sig hans motargument. Vägen till Bordet 1867 finns kvar vid sidan av. Se docs/MEDLARNA.md. Byggt.
+7. **Akt III: Passagen vid Humaitá.** Ett eget moment, som strandkanonerna i resan nerför floden fast från andra hållet. Det är natt, kulorna studsar mot pansaret, och man försöker skjuta loss skeppen från varandra och hålla dem kvar framför kedjan. Betyget är hur många som kommer förbi. Se docs/HUMAITA.md. Byggt.
+8. **Akt III: Kanoterna mot pansarskeppen.** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Den som har forskat fram blockbågen får ett ljudlöst skjutmoment före äntringen. Se docs/HUMAITA.md. Byggt.
+9. **Akt III: Humaitás fall.** Ett reträttmoment: festen som inte finns. Spelaren får en nästan tom fästning att verka full, med eldar, musik och en och annan kanon, medan folket smyger ut över floden. Var och en som räddas är en mindre som håller elden vid liv. Det slutar stilla, när en brasiliansk fältpräst vädjar till de sista att ge sig. Se docs/HUMAITA.md. Byggt.
 14. **Uppdrag: Shamanen och templet.** Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.
+23. **Uppdrag: Sjukhuset i Piribebuy.** Gómez plåstrar om barnen i ett minispel med bandage, där den som är tyst behöver hjälp först. Bloom och Takeda bär. Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hon bär också ut en sårad brasiliansk fånge. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. I det mildare slutet står flickan på perrongen. Styrningen på bakvägen, att spelaren håller kvar under omfamningen och fångens replik vid dörren är Claudes val och kan ändras. Se docs/SJUKHUSET.md. Byggt.
 
 ## Det som är oklart
 
-Här är alla 24 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 23 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### I trädet
 
@@ -386,7 +402,6 @@ Här är alla 24 frågor samlade och numrerade, så att det går att svara med b
 20. **Uppdrag: Bron vid Ytororó.** Inte byggt. På tavlan står också alternativet att hålla bron öppen för reträtten. Ska det vara ett val i uppdraget?
 21. **Uppdrag: Den skumma typen i hamnen.** Inte byggt. Ett samtal där man måste skilja lögn från sanning? Och ska priset tas från yerban i förrådet?
 22. **Uppdrag: Brevet till Caxias.** Inte byggt. En kedja av händer genom linjerna: smyguppdrag, eller ett pussel om vem man kan lita på?
-23. **Uppdrag: Sjukhuset i Piribebuy.** Inte byggt, men scenerna är bestämda: Gómez plåstrar om barnen i ett minispel med bandage, Bloom och Takeda bär, Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. Hela idén står i docs/SJUKHUSET.md. Kvar att bestämma: hur styr man när de sjuka ska bäras ut längs bakvägen, och vad kan man göra fel där?
 
 ### Sluten
 

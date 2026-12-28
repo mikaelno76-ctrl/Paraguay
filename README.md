@@ -31,7 +31,7 @@ trädet i [docs/KRIGETS_TRAD.md](docs/KRIGETS_TRAD.md), där det också står va
 | `js/falttag/` | Kriget och fälttåget: krigets träd (`ft_krig.js`), krigsskärmen, regler, AI, slagen, marschen, Riachuelo, ljud och tal |
 | `js/aventyr/` | Elituppdraget Åskstenen (texterna ligger i `av_manus.js`) |
 | `js/pulsen*.js` | Pulsen: motorn som gissar vilken väg spelaren går och skickar besökare |
-| `test/` | Provspelare som körs i Node: `node test/krig_test.js`, `node test/krig_puls_test.js`, `node test/pulsen_test.js`, `node test/askstenen_test.js` |
+| `test/` | Provspelare som körs i Node: `node test/krig_test.js`, `node test/krig_puls_test.js`, `node test/pulsen_test.js`, `node test/askstenen_test.js`, `node test/kolera_test.js`, `node test/kanot_test.js`, `node test/fest_test.js`, `node test/sjukhus_test.js`. I `test/webb/` ligger datorspelare som körs i webbläsaren (passagen och kanoterna). |
 | `verktyg/` | `node verktyg/krigets_trad.js` skriver `docs/KRIGETS_TRAD.md` ur trädet i spelet |
 | `tts/` | Röstmanuset och skriptet som gör tal med Gemini TTS |
 | `js/slag/` | Slagscenernas data, geografi och grafik (äldre versionen) |
