@@ -16,6 +16,14 @@ FT.TAL = {
     kanonjar: { namn: 'Kanonjären', rost: 'Fenrir', stil: 'shouting a sharp command over cannon noise, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way' },
     matros: { namn: 'Matrosen', rost: 'Zubenelgenubi', stil: 'shouting in alarm, out of breath, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way' },
     eldare: { namn: 'Eldaren', rost: 'Umbriel', stil: 'defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way' },
+    ask_rojas: { namn: 'Teniente Rojas (Åskstenen)', rost: 'Orus', stil: 'in Swedish, dry and laconic officer, deadpan, a slight Spanish accent' },
+    ask_bloom: { namn: 'Sargento Bloom (Åskstenen)', rost: 'Charon', stil: 'in Swedish, a huge calm blacksmith, very deep voice, few words, deadpan, a slight Spanish accent' },
+    ask_gomez: { namn: 'Capitana Gómez (Åskstenen)', rost: 'Kore', stil: 'in Swedish, a brisk and sarcastic army doctor, impatient, a slight Spanish accent' },
+    ask_villalba: { namn: 'Cabo Villalba (Åskstenen)', rost: 'Leda', stil: 'in Swedish, a quick, alert and slightly unsettling sharpshooter, a slight Spanish accent' },
+    ask_arandu: { namn: 'Payé Arandú (Åskstenen)', rost: 'Enceladus', stil: 'in Swedish, an old healer, slow, breathy and mysterious, with dry humour, a slight Spanish accent' },
+    ask_takeda: { namn: 'Sensei Takeda (Åskstenen)', rost: 'Schedar', stil: 'in Swedish, a composed old samurai, precise and unhurried, a slight Japanese accent' },
+    ask_capitao: { namn: 'Capitão Duarte (Åskstenen)', rost: 'Alnilam', stil: 'in Swedish, a wounded and tired Brazilian officer, dignified, a slight Portuguese accent' },
+    ask_soldat: { namn: 'Brasiliansk jägare (Åskstenen)', rost: 'Puck', stil: 'in Brazilian Portuguese, whispering in disbelief' },
     bud: { namn: 'Budbäraren', rost: 'Sadachbia', stil: 'in Swedish, out of breath and urgent, like a military messenger reporting to his commander' }
   },
   rader: [

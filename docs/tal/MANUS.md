@@ -4,7 +4,7 @@ Det här manuset samlar varje replik och all berättarröst i fälttåget, utom 
 
 Rollfigurerna talar spanska, och spelet visar den svenska översättningen som text. Berättaren och budbäraren talar svenska.
 
-**Omfång:** 90 repliker, 15 586 tecken, ungefär 19 minuter tal. Repliker märkta *utkast* hör till delar som inte är byggda än (introt och sluten).
+**Omfång:** 174 repliker, 19 136 tecken, ungefär 23 minuter tal. Repliker märkta *utkast* hör till delar som inte är byggda än (introt och sluten).
 
 ## Röster
 
@@ -18,6 +18,14 @@ Rollfigurerna talar spanska, och spelet visar den svenska översättningen som t
 | Kanonjären | Fenrir | shouting a sharp command over cannon noise, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way |
 | Matrosen | Zubenelgenubi | shouting in alarm, out of breath, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way |
 | Eldaren | Umbriel | defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way |
+| Teniente Rojas (Åskstenen) | Orus | in Swedish, dry and laconic officer, deadpan, a slight Spanish accent |
+| Sargento Bloom (Åskstenen) | Charon | in Swedish, a huge calm blacksmith, very deep voice, few words, deadpan, a slight Spanish accent |
+| Capitana Gómez (Åskstenen) | Kore | in Swedish, a brisk and sarcastic army doctor, impatient, a slight Spanish accent |
+| Cabo Villalba (Åskstenen) | Leda | in Swedish, a quick, alert and slightly unsettling sharpshooter, a slight Spanish accent |
+| Payé Arandú (Åskstenen) | Enceladus | in Swedish, an old healer, slow, breathy and mysterious, with dry humour, a slight Spanish accent |
+| Sensei Takeda (Åskstenen) | Schedar | in Swedish, a composed old samurai, precise and unhurried, a slight Japanese accent |
+| Capitão Duarte (Åskstenen) | Alnilam | in Swedish, a wounded and tired Brazilian officer, dignified, a slight Portuguese accent |
+| Brasiliansk jägare (Åskstenen) | Puck | in Brazilian Portuguese, whispering in disbelief |
 | Budbäraren | Sadachbia | in Swedish, out of breath and urgent, like a military messenger reporting to his commander |
 
 ## Så gör du rösterna
@@ -494,6 +502,360 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 **Berättaren** *(utkast)* · `krig_acosta_4` · scen
 
 > Det här slaget spelas inte. Det finns ingenting att vinna här.
+
+## Åskstenen: Floden
+
+**Teniente Rojas (Åskstenen)** · `ask_flod_01` · samtal
+
+> Río Apa. På andra sidan ligger Mato Grosso, och någonstans i det ligger Tamóis tempel.
+
+**Cabo Villalba (Åskstenen)** · `ask_flod_02` · samtal
+
+> Och mellan oss och det ligger ett tjugotal kajmaner. Jag räknade ögonen och delade med två.
+
+**Teniente Rojas (Åskstenen)** · `ask_flod_03` · samtal
+
+> Någon får simma över med repet och knyta fast det, så går vi andra armgång. Jag hade gärna gått själv, men jag kan inte simma.
+
+**Sargento Bloom (Åskstenen)** · `ask_flod_04` · samtal
+
+> Jag kan. Rakt ner.
+
+**Payé Arandú (Åskstenen)** · `ask_flod_05` · samtal
+
+> Floden är släkt med min hustru. Vi talar inte med varandra.
+
+**Sensei Takeda (Åskstenen)** · `ask_flod_06` · samtal
+
+> Jag bär saken.
+
+**Teniente Rojas (Åskstenen)** · `ask_flod_07` · samtal
+
+> Vilken sak?
+
+**Sensei Takeda (Åskstenen)** · `ask_flod_08` · samtal
+
+> Saken. Från Japan. Den får inte bli blöt.
+
+**Capitana Gómez (Åskstenen)** · `ask_flod_09` · samtal
+
+> Jag är er läkare. Blir jag biten finns det ingen här som kan sy ihop mig.
+
+**Teniente Rojas (Åskstenen)** · `ask_flod_10` · samtal
+
+> Då rekommenderar jag att ni inte blir biten, min kapten.
+
+**Capitana Gómez (Åskstenen)** · `ask_flod_11` · samtal
+
+> Ge mig repet. Och min kniv.
+
+**Cabo Villalba (Åskstenen)** · `ask_flod_12` · samtal
+
+> Det där är ingen kniv. Det är ett svärd med dåligt självförtroende.
+
+**Capitana Gómez (Åskstenen)** · `ask_over_01` · samtal
+
+> Repet sitter! Kom, en i taget!
+
+**Cabo Villalba (Åskstenen)** · `ask_over_02` · samtal
+
+> Titta inte ner, Bloom.
+
+**Sargento Bloom (Åskstenen)** · `ask_over_03` · samtal
+
+> Jag tittar inte ner. Något där nere tittar upp.
+
+**Sensei Takeda (Åskstenen)** · `ask_over_04` · samtal
+
+> Saken är torr.
+
+## Åskstenen: Djungeln
+
+**Payé Arandú (Åskstenen)** · `ask_djungel_01` · samtal
+
+> Härifrån går vi dit skogen låter oss gå. Tamóis märken sitter i träden. Tre jack, alltid på högra sidan.
+
+**Sargento Bloom (Åskstenen)** · `ask_djungel_02` · samtal
+
+> Det är väldigt tyst.
+
+**Payé Arandú (Åskstenen)** · `ask_djungel_03` · samtal
+
+> Skogen är bara tyst när någon annan jagar.
+
+**Teniente Rojas (Åskstenen)** · `ask_djungel_04` · samtal
+
+> Jag går först. Håll ihop, och ingen skjuter på något som är sött.
+
+## Åskstenen: Lägret
+
+**Brasiliansk jägare (Åskstenen)** · `ask_lager_01` · samtal
+
+> Meu Deus.
+
+**Teniente Rojas (Åskstenen)** · `ask_lager_02` · samtal
+
+> Buenas noches. Vi söker ett tempel.
+
+**Capitão Duarte (Åskstenen)** · `ask_lagerefter_01` · samtal
+
+> Nog. Mina pojkar har fått nog.
+
+**Teniente Rojas (Åskstenen)** · `ask_lagerefter_02` · samtal
+
+> Då har vi samma åsikt, kapten.
+
+**Capitana Gómez (Åskstenen)** · `ask_lagerefter_03` · samtal
+
+> Lägg er ner, den där axeln måste sys. Ni också. Och ni där borta, sluta blöda på mina förband.
+
+**Capitão Duarte (Åskstenen)** · `ask_lagerefter_04` · samtal
+
+> Ni skjuter oss först och lagar oss sedan?
+
+**Capitana Gómez (Åskstenen)** · `ask_lagerefter_05` · samtal
+
+> Jag hade gärna börjat i andra änden.
+
+**Capitão Duarte (Åskstenen)** · `ask_lagerefter_06` · samtal
+
+> Templet ligger där uppe. Vi skickade in tolv man i förrgår. Vi har slutat vänta.
+
+## Åskstenen: Templet
+
+**Payé Arandú (Åskstenen)** · `ask_tempel_01` · samtal
+
+> Huset är äldre än spanjorerna. De som kom för att ta stenen ligger kvar där inne.
+
+**Teniente Rojas (Åskstenen)** · `ask_tempel_02` · samtal
+
+> Ligger är bra.
+
+**Payé Arandú (Åskstenen)** · `ask_tempel_03` · samtal
+
+> Jag sa inte att de låg stilla.
+
+## Åskstenen: Vid altaret
+
+**Teniente Rojas (Åskstenen)** · `ask_final_01` · samtal
+
+> Altaret är tomt. Någon har tagit åskstenen och lämnat en fimp.
+
+**Payé Arandú (Åskstenen)** · `ask_final_02` · samtal
+
+> Rök. Tobak. Och fotspår som går baklänges. Jag vet vem som har varit här.
+
+**Cabo Villalba (Åskstenen)** · `ask_final_03` · samtal
+
+> Vi har sällskap först. De sista jägarna har följt våra spår hela vägen.
+
+**Sargento Bloom (Åskstenen)** · `ask_final_04` · samtal
+
+> Och golvet rör på sig.
+
+**Sensei Takeda (Åskstenen)** · `ask_final_05` · samtal
+
+> Jag håller i saken.
+
+**Teniente Rojas (Åskstenen)** · `ask_final_06` · samtal
+
+> Rummet är för trångt för sex. En av oss går fram. De andra håller dörren.
+
+## Åskstenen: Floden, rop
+
+**Cabo Villalba (Åskstenen)** · `ask_rop_kajv_1` · ropas under spelet
+
+> Ögon till vänster! Dyk under den!
+
+**Cabo Villalba (Åskstenen)** · `ask_rop_kajv_2` · ropas under spelet
+
+> Kajman till vänster! Ner med er!
+
+**Cabo Villalba (Åskstenen)** · `ask_rop_kajh_1` · ropas under spelet
+
+> Ögon till höger! Dyk under den!
+
+**Cabo Villalba (Åskstenen)** · `ask_rop_kajh_2` · ropas under spelet
+
+> Kajman till höger! Ner med er!
+
+**Cabo Villalba (Åskstenen)** · `ask_rop_kajf_1` · ropas under spelet
+
+> Kajman rakt fram! Dyk!
+
+**Cabo Villalba (Åskstenen)** · `ask_rop_kajf_2` · ropas under spelet
+
+> Rakt fram! Den ligger vid ytan, så gå under!
+
+**Payé Arandú (Åskstenen)** · `ask_rop_pirv_1` · ropas under spelet
+
+> Vattnet kokar till vänster. Pirajer! Håll höger!
+
+**Payé Arandú (Åskstenen)** · `ask_rop_pirh_1` · ropas under spelet
+
+> Vattnet kokar till höger. Pirajer! Håll vänster!
+
+**Payé Arandú (Åskstenen)** · `ask_rop_pirf_1` · ropas under spelet
+
+> Fåglarna cirklar rakt fram! Pirajer! Simma runt!
+
+**Cabo Villalba (Åskstenen)** · `ask_rop_stockv_1` · ropas under spelet
+
+> Stock från vänster! Dyk!
+
+**Teniente Rojas (Åskstenen)** · `ask_rop_sten_1` · ropas under spelet
+
+> Bakom stenen är det lugnt. Hämta andan där!
+
+**Cabo Villalba (Åskstenen)** · `ask_rop_grepp_1` · ropas under spelet
+
+> HUGG! HUGG DEN PÅ NOSEN!
+
+**Sargento Bloom (Åskstenen)** · `ask_rop_fri_1` · ropas under spelet
+
+> Den simmar hem och klagar!
+
+**Sargento Bloom (Åskstenen)** · `ask_rop_fri_2` · ropas under spelet
+
+> Bra! Den kommer att tänka på er länge!
+
+**Sargento Bloom (Åskstenen)** · `ask_rop_luft_1` · ropas under spelet
+
+> Hon behöver luft!
+
+**Payé Arandú (Åskstenen)** · `ask_rop_blod_1` · ropas under spelet
+
+> Ni blöder! Pirajerna känner det!
+
+**Sensei Takeda (Åskstenen)** · `ask_rop_halv_1` · ropas under spelet
+
+> Halvvägs! Det är här floden är som argast!
+
+**Teniente Rojas (Åskstenen)** · `ask_rop_nara_1` · ropas under spelet
+
+> Nästan framme! Trädet lutar åt er!
+
+## Åskstenen: Djungeln, rop
+
+**Payé Arandú (Åskstenen)** · `ask_djungel_rop_lian` · ropas under spelet
+
+> Lianer. Macheten, löjtnant. Hugg er igenom.
+
+**Payé Arandú (Åskstenen)** · `ask_djungel_rop_marke` · ropas under spelet
+
+> Tre jack. Vi går rätt.
+
+**Cabo Villalba (Åskstenen)** · `ask_djungel_rop_tyst` · ropas under spelet
+
+> Det rörde sig något. Stort. Det går på två ben.
+
+**Payé Arandú (Åskstenen)** · `ask_djungel_rop_ava` · ropas under spelet
+
+> Jaguareté-avá! Människojaguaren! Sikta på bröstet!
+
+**Sargento Bloom (Åskstenen)** · `ask_djungel_rop_avadod` · ropas under spelet
+
+> Den var inte söt.
+
+**Teniente Rojas (Åskstenen)** · `ask_djungel_rop_ras` · ropas under spelet
+
+> Marken ger vika! Håll i er!
+
+**Cabo Villalba (Åskstenen)** · `ask_djungel_rop_ras2` · ropas under spelet
+
+> Det finns ingenting att hålla i!
+
+## Åskstenen: Lägret, rop
+
+**Cabo Villalba (Åskstenen)** · `ask_lager_rop_strid` · ropas under spelet
+
+> Jägarbataljonen! De är riktigt bra! Ta skydd!
+
+**Cabo Villalba (Åskstenen)** · `ask_lager_rop_tunna` · ropas under spelet
+
+> Kruttunnorna! Skjut på kruttunnorna!
+
+**Sargento Bloom (Åskstenen)** · `ask_lager_rop_kapten` · ropas under spelet
+
+> Officeren vid stora tältet! Den med sabeln!
+
+**Sargento Bloom (Åskstenen)** · `ask_lager_rop_vagn` · ropas under spelet
+
+> Grinden är låst. Jag tar deras krutvagn och knuffar dit den. Täck mig!
+
+**Capitana Gómez (Åskstenen)** · `ask_lager_rop_vagn2` · ropas under spelet
+
+> De kommer från båda sidorna! Skydda Bloom!
+
+**Sargento Bloom (Åskstenen)** · `ask_lager_rop_framme` · ropas under spelet
+
+> Den står vid grinden! Alla bakåt! SKJUT PÅ VAGNEN!
+
+**Capitana Gómez (Åskstenen)** · `ask_lager_rop_nara` · ropas under spelet
+
+> Längre bort! Gå längre bort från vagnen!
+
+**Sensei Takeda (Åskstenen)** · `ask_lager_rop_bom` · ropas under spelet
+
+> Grinden är öppen.
+
+**Capitana Gómez (Åskstenen)** · `ask_lager_rop_lagtliv` · ropas under spelet
+
+> Rojas! Skydda er en stund, så stoppar ni blödningen!
+
+## Åskstenen: Templet, rop
+
+**Sargento Bloom (Åskstenen)** · `ask_tempel_rop_port` · ropas under spelet
+
+> Porten! Rojas! Den går inte att rubba!
+
+**Payé Arandú (Åskstenen)** · `ask_tempel_rop_port2` · ropas under spelet
+
+> Vi hittar en annan väg in! Sök upp solen och månen, de öppnar den stora dörren!
+
+**Teniente Rojas (Åskstenen)** · `ask_tempel_rop_forsta` · ropas under spelet
+
+> Buenas noches. Nej. Nej, ligg kvar.
+
+**Teniente Rojas (Åskstenen)** · `ask_tempel_rop_spjut` · ropas under spelet
+
+> Hål i golvet. Hål brukar betyda något.
+
+**Teniente Rojas (Åskstenen)** · `ask_tempel_rop_bossa` · ropas under spelet
+
+> Blooms elefantbössa har en släkting. Tack så mycket.
+
+**Teniente Rojas (Åskstenen)** · `ask_tempel_rop_fyllt` · ropas under spelet
+
+> Självklart. Allihop samtidigt.
+
+**Teniente Rojas (Åskstenen)** · `ask_tempel_rop_sol` · ropas under spelet
+
+> Solen. En kvar.
+
+**Teniente Rojas (Åskstenen)** · `ask_tempel_rop_mane` · ropas under spelet
+
+> Månen. En kvar.
+
+**Teniente Rojas (Åskstenen)** · `ask_tempel_rop_bada` · ropas under spelet
+
+> Sol och måne. Nu till den stora dörren.
+
+**Teniente Rojas (Åskstenen)** · `ask_tempel_rop_last` · ropas under spelet
+
+> Två fördjupningar i dörren. En rund, en som en skära.
+
+**Teniente Rojas (Åskstenen)** · `ask_tempel_rop_hopp` · ropas under spelet
+
+> Det där lät som ett helt kompani som reser sig.
+
+**Teniente Rojas (Åskstenen)** · `ask_tempel_rop_kapten` · ropas under spelet
+
+> Den där var någon viktig. Förut.
+
+**Teniente Rojas (Åskstenen)** · `ask_tempel_rop_dorr` · ropas under spelet
+
+> Den öppnar sig.
 
 ## Ord från 1860-talet
 

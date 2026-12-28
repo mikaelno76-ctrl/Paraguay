@@ -42,7 +42,7 @@ function byggKampanj() {
   });
   $('k-lista').innerHTML = FT.KrigUI ? FT.KrigUI.trad() : h;
   var snabb = Object.keys(FT.SCEN); if (FT.M) for (var mk in FT.M.SCEN) snabb.push(FT.M.SCEN[mk].nod); if (FT.Maskin) snabb.push(FT.Maskin.MOMENT.nod);
-  $('k-snabb').innerHTML = snabb.map(function (id) { return '<button class="knapp liten nod spelbar" data-id="' + id + '" style="opacity:1">' + scenFor(id).namn + ' ›</button>'; }).join('');
+  $('k-snabb').innerHTML = snabb.map(function (id) { return '<button class="knapp liten nod spelbar" data-id="' + id + '" style="opacity:1">' + scenFor(id).namn + ' ›</button>'; }).join('') + (window.AV ? '<button class="knapp liten" data-aventyr="1">Elituppdraget Åskstenen ›</button>' : '');
   $('k-lage').textContent = 'De ' + snabb.length + ' slag och moment som är byggda. Här räknas resultatet inte i kriget, utom för det som står på tur.';
   if (TEST && $('kr-fritt')) $('kr-fritt').open = true;
 }
@@ -444,7 +444,7 @@ function bindPekare() {
 UI.init = function () {
   duk = $('duk'); c = duk.getContext('2d'); L.pa = spar.ljud;
   bindPekare();
-  $('k-snabb').addEventListener('click', function (e) { var n = e.target.closest('[data-id]'); if (n) { L.vack(); L.klick(); brief(n.dataset.id); } });
+  $('k-snabb').addEventListener('click', function (e) { if (e.target.closest('[data-aventyr]')) { if (FT.Tal) FT.Tal.tyst(); AV.starta({ fritt: true }); return; } var n = e.target.closest('[data-id]'); if (n) { L.vack(); L.klick(); brief(n.dataset.id); } });
   $('k-lista').addEventListener('click', function (e) { var n = e.target.closest('.nod.spelbar'); if (n) { L.vack(); L.klick(); brief(n.dataset.id); } });
   $('br-niva').addEventListener('click', function (e) { var b = e.target.closest('.niva'); if (b) { spar.niva = +b.dataset.n; spara(); nivaKnappar(); } });
   if ($('br-del2')) $('br-del2').onclick = function () { L.vack(); FT.ResaUI.starta(); };

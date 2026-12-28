@@ -24,6 +24,9 @@
         'elite_melee_3d_miljo.js',     // ny 3D-miljö, ljus, blod och bildkänsla
         'elite_melee_expertportratt.js', 'elite_melee_villalba.js', 'elite_melee_pombero_paus.js', 'elite_melee_epilog.js', 'elite_melee_rorelse.js', 'elite_melee_personligheter.js', 'elite_melee_arkad_forbattring.js', 'elite_melee_arkad_fortsattning.js', 'elite_melee_arkad_final.js' // målade porträtt av Dr. Claude och Prof. Gemini
     ];
+    // Åskstenen (js/aventyr/) laddar närstriden först när den behövs och läser bara listan.
+    window.NARSTRID_FILER = filer.map(function (f) { return base + f; });
+    if (window.NARSTRID_LAT) return;
     filer.forEach(function (f) {
         document.write('<script src="' + base + f + '"><\/script>');
     });

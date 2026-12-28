@@ -217,7 +217,7 @@ window.EliteMelee = window.EliteMelee || {};
     const origUpdate = EM.updatePomberoCanaSearch;
     EM.updatePomberoCanaSearch = function (rawDt) {
         const R = window.ArkadRoster;
-        if (arkad() && R && R.aktiv && this._pomb && !this._rpKlar) {
+        if (arkad() && !(window.Arkad && window.Arkad.uppdrag) && R && R.aktiv && this._pomb && !this._rpKlar) {   // reklamen hör bara till arkadspelet, inte till kriget
             const rp = this._rp;
             if (!rp) {
                 if (this.pomberoSearchTimer + rawDt >= PITCH_T && this.pomberoSearchTimer < PITCH_T + 1) {

@@ -8,7 +8,7 @@
 //  • El Pombero och El Lobizón med päls (tusentals hårtofsar via InstancedMesh, ett ritanrop per kroppsdel).
 //  • Conquistadoren som riktigt skelett: dödskalle med ögonhålor och tänder, käke, revbenskorg,
 //    ryggrad, rostig morionhjälm, pösbyxor, kavallerstövlar och värja.
-//  • Ny gore-rekvisita: ryggrad med kotor, anatomiskt hjärta, tarmar, avhuggen arm, sakeflaska, guldidol.
+//  • Ny gore-rekvisita: ryggrad med kotor, anatomiskt hjärta, tarmar, avhuggen arm, sakeflaska, Tupãs åsksten.
 // Samma userData-namn som de gamla riggarna, så alla scener och animationer fungerar som förut.
 // Varje kroppsdel slås ihop per material (få ritanrop = snabbt på mobilen).
 
@@ -1197,7 +1197,7 @@ window.EliteMelee = window.EliteMelee || {};
         pa.add(G(box(0.12, 0.08, 0.1)).tr(1.0, 0.13, 0), M.rust());
         pa.build(severedArm3D);
         root.add(severedArm3D);
-        // 5. Sakeflaska (tokkuri) och guldidol
+        // 5. Sakeflaska (tokkuri) och åskstenen
         const sakeBottle3D = new T.Group(); sakeBottle3D.visible = false;
         const pbt = new PB();
         pbt.add(lathe([[0, -0.3], [0.17, -0.29], [0.24, -0.15], [0.23, 0.05], [0.14, 0.2], [0.07, 0.3], [0.065, 0.4], [0.09, 0.45], [0, 0.46]], 20), M.ceramic());
@@ -1206,11 +1206,10 @@ window.EliteMelee = window.EliteMelee || {};
         pbt.build(sakeBottle3D);
         root.add(sakeBottle3D);
         const idol3D = new T.Group(); idol3D.visible = false;
-        const pid = new PB(), gold = M.idolGold();
-        pid.add(lathe([[0, -0.22], [0.15, -0.21], [0.16, -0.12], [0.12, 0.0], [0.14, 0.12], [0.1, 0.2], [0, 0.22]], 16), gold);
-        pid.add(G(sph(0.14, 14, 10)).sc(1, 1.1, 0.9).tr(0, 0.34, 0), gold);
-        [-1, 1].forEach(s => { pid.add(G(sph(0.03, 8, 6)).tr(0.12, 0.36, s * 0.05), M.glaze()); pid.add(G(box(0.05, 0.08, 0.03)).tr(0.0, 0.48, s * 0.07), gold); pid.add(G(cyl(0.035, 0.03, 0.2, 8)).rx(s * 0.5).tr(0.04, 0.02, s * 0.15), gold); });
-        pid.add(G(box(0.03, 0.02, 0.1)).tr(0.13, 0.27, 0), M.darkIron());
+        // Tupãs åsksten: en slät, mörk stenyxa med glödande sprickor (idol3D heter den fortfarande i scenkoden)
+        const pid = new PB(), sten = M.iris('#23272e'), glod = M.glow('#8fe0ff');
+        pid.add(G(lathe([[0, -0.3], [0.1, -0.28], [0.17, -0.18], [0.19, -0.02], [0.16, 0.16], [0.11, 0.32], [0.05, 0.42], [0, 0.44]], 26)).sc(1, 1, 0.62), sten);
+        [[[0.02, 0.4], [0.06, 0.24], [0.0, 0.12], [0.07, -0.02], [0.02, -0.16], [0.06, -0.27]], [[0.0, 0.12], [-0.08, 0.04], [-0.06, -0.08], [-0.12, -0.16]], [[0.07, -0.02], [0.13, -0.06], [0.12, -0.15]]].forEach(l => [-1, 1].forEach(sd => pid.add(tube(l.map(p => { const R = 0.19 * Math.sqrt(Math.max(0.02, 1 - Math.pow((p[1] - 0.02) / 0.46, 2))); return [p[0] * sd, p[1], sd * 0.62 * Math.sqrt(Math.max(0.001, R * R - p[0] * p[0])) * 1.02]; }), 0.0085, 26, 6), glod)));
         pid.build(idol3D);
         root.add(idol3D);
         root.userData = { spineTrophy, vertebrae, heartTrophy, hMesh, visceraRopeGroup, gutSegments, severedArm3D, sakeBottle3D, idol3D };

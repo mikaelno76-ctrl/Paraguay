@@ -340,8 +340,8 @@ Object.assign(window.EliteMelee, {
             this.sakeDiplomacyStep = 2;
             this.gauntlet.artifactClaimed = true;
             this.cinemaBanner = '🏆🍶 ¡TRUEQUE LEGENDARIO COMPLETADO!';
-            this.cinemaSubBanner = 'De byter Sake-flaskan mot Guaraní-artefakten!';
-            this.addLog('🏆🤝 [ARTEFAKTEN ERÖVRAD GENOM BYTESHANDEL]: El Pombero behåller Sake-flaskan och räcker över Guaraní-artefakten ("El Ídolo de Sangre")! (+250 XP!)', '#ffd54f');
+            this.cinemaSubBanner = 'De byter sakeflaskan mot Tupãs åsksten!';
+            this.addLog('🏆🤝 [ÅSKSTENEN ERÖVRAD GENOM BYTESHANDEL]: El Pombero behåller sakeflaskan och räcker över Tupãs åsksten ("Itá Arasunu")! (+250 XP!)', '#ffd54f');
             if (this.enemy && this.enemy.ref) { this.enemy.ref.dead = true; this.enemy.ref.hp = 0; }
             if (window.GameState && window.GameState.data) window.GameState.data.pomberoArtifactClaimed = true;
             if (window.EliteSquad) window.EliteSquad.awardKillXP('back', 250, 'EL POMBERO (SAKE-DEAL)');
@@ -405,12 +405,12 @@ Object.assign(window.EliteMelee, {
             ctx.font = 'bold 18px serif'; ctx.fillStyle = '#ffd54f';
             ctx.fillText('🏮 SENSEI TAKEDA: 「待て、精霊よ… 日本の銘酒『酒』(Sake)がある。これをやろう。」', w * 0.5, h - 76);
             ctx.font = 'italic 16px Georgia'; ctx.fillStyle = '#ffffff';
-            ctx.fillText('"Hörru, jag har faktiskt en flaska med Sake från Japan. Du kan få den i utbyte mot artefakten."', w * 0.5, h - 46);
+            ctx.fillText('"Hörru, jag har faktiskt en flaska med Sake från Japan. Du kan få den i utbyte mot åskstenen."', w * 0.5, h - 46);
         } else {
             ctx.font = 'bold 18px Georgia'; ctx.fillStyle = '#69f0ae';
             ctx.fillText('👹 EL POMBERO [GUARANÍ]: "¡Iporãiterei! ¡Kóva iporãve káñagui, che irũ hapone!" (*KLUNK*)', w * 0.5, h - 76);
             ctx.font = 'italic 16px Georgia'; ctx.fillStyle = '#ffd54f';
-            ctx.fillText('"Risbrännvin?! Taget! Här, ta den gamla guld-artefakten!"', w * 0.5, h - 46);
+            ctx.fillText('"Risbrännvin?! Taget! Här, ta åskstenen. Den mullrar ändå bara och väcker mig!"', w * 0.5, h - 46);
         }
         ctx.restore(); ctx.restore();
     },

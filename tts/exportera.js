@@ -40,6 +40,12 @@ if (FT.Krig) {
   });
 }
 
+// Elituppdraget Åskstenen (js/aventyr/av_manus.js): replikerna sägs på svenska, eftersom
+// ordleken med sake ("Jag bär saken") bara går på svenska.
+globalThis.window = globalThis; globalThis.AV = globalThis.AV || {};
+require(path.join(ROT, 'js', 'aventyr', 'av_manus.js'));
+globalThis.AV.MANUS.allaRepliker().forEach(function (r) { lagg({ id: r.id, scen: r.scen, roll: 'ask_' + r.vem, sprak: 'sv', text: r.text, kalla: 'js/aventyr/av_manus.js', nar: / rop$/.test(r.scen) ? 'ropas under spelet' : 'samtal' }); });
+
 // kontroller
 var sett = {};
 rader.forEach(function (r) {

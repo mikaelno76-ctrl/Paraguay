@@ -316,12 +316,10 @@ K.doltOppet = function (sett) { return !!(sett && sett.svard && sett.bordet && s
 // ═════════ Uppdragen som knackar på ═════════
 // vid = de noder där uppdraget kan knacka på (när noden står på tur). axel = Pulsens väg.
 K.UPPDRAG = [
-  { id: 'templet', akt: 0, axel: 'svard', namn: 'Shamanen och templet', vid: ['corrientes', 'riachuelo'], status: 'skiss',
-    kort: 'En gammal payé berättar om ett tempel i Mato Grossos djungel och en åsksten som ger armén styrka.',
-    oklart: '3D-djungeln med templet och åskstenen finns (elituppdrag.html), men den saknar pekstyrning, tydligt mål och slut. Ska uppdraget byggas om för mobilen, eller göras i en annan form?',
-    sida: 'elituppdrag.html?krig=templet', sidaText: 'Ge dig ut i 3D-djungeln (dator med tangentbord)',
+  { id: 'templet', akt: 0, axel: 'svard', namn: 'Shamanen och templet', vid: ['corrientes', 'riachuelo'], status: 'klar', moment: 'askstenen', langd: 'ungefär en kvart', besvarad: true,
+    kort: 'Över Río Apa med kajmaner och pirajer, genom djungeln, rakt in i ett jägarläger, ner i templet och till sist en närstrid. El Pombero har åskstenen, och han är törstig.',
     besok: { titel: 'Tamói, en gammal payé', plats: 'Payé Arandús gamle läromästare, från skogarna norr om Río Apa', figur: 'halmhatt', halsning: "Mba'éichapa, che ra'y.", halsningSv: 'Hur står det till, min son? (guaraní)',
-      text: 'Långt norrut, där floden kommer ner ur bergen, står ett hus av sten som är äldre än spanjorerna. Där ligger Tupãs åsksten. De som kom för att ta den ligger kvar där, och de sover inte. Men den som bär stenen hem bär åskan med sig.',
+      text: 'Långt norrut, där floden kommer ner ur bergen, står ett hus av sten som är äldre än spanjorerna. Där ligger Tupãs åsksten. De som kom för att ta den ligger kvar där, och de sover inte. Men den som bär stenen hem bär åskan med sig. Och ta med något starkt att dricka. Det säger jag inte för min egen skull.',
       ja: 'Skicka elitstyrkan', nej: 'Inte nu' },
     lyckat: { text: 'Rojas kommer tillbaka med en sten inlindad i en poncho och en blick som inte bjuder in till frågor. Artilleristerna i Humaitá påstår efteråt att kanonerna låter annorlunda.', fn: function (S, not) { S.flag.templet = true; poang(S, 'teknik', 1, not, 'Tupãs åsksten följer artilleriet'); } },
     misslyckat: { text: 'Patrullen kommer tillbaka utan stenen och vill inte tala om vad de såg. Tamói nickar bara, som om han hade väntat sig det.' } },
@@ -576,10 +574,12 @@ K.tal = function (n) { if (typeof n.tal === 'function') return n.tal(); return K
 K.oklart = function () {
   var ut = [];
   N.forEach(function (n) { if (n.oklart) ut.push({ var: 'Akt ' + K.AKTER[n.akt].nr + ': ' + K.info(n.id).namn, fraga: n.oklart, id: n.id }); });
-  K.UPPDRAG.forEach(function (u) { if (u.oklart) ut.push({ var: 'Uppdrag: ' + u.namn, fraga: u.oklart, id: u.id }); });
+  K.UPPDRAG.forEach(function (u) { if (u.oklart || u.besvarad) ut.push({ var: 'Uppdrag: ' + u.namn, fraga: u.oklart, id: u.id, klar: !u.oklart }); });
   K.SLUTORDNING.forEach(function (k) { if (K.SLUT[k].oklart) ut.push({ var: 'Slut: ' + K.SLUT[k].namn, fraga: K.SLUT[k].oklart, id: k }); });
   K.FRAGOR.forEach(function (f, i) { ut.push({ var: 'Hela spelet', fraga: f, id: 'fraga' + (i + 1) }); });
-  return ut;
+  // Numren ligger fast även när en fråga har fått sitt svar, så att de stämmer med tavlan
+  ut.forEach(function (o, i) { o.nr = i + 1; });
+  return ut.filter(function (o) { return !o.klar; });
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = FT;

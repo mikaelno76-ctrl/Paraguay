@@ -258,7 +258,7 @@ U.trad = function () {
     if (upp.length) h += '<div class="kr-uppr">Uppdrag som kan knacka på i den här akten</div>';
     upp.forEach(function (u) {
       var t = K.uppdragLage(S, u.id), lage = !t ? '' : t.utfall ? (t.utfall === 'lyckat' ? 'lyckades' : 'misslyckades') : t.svar === 'nej' ? 'avböjt' : '';
-      h += '<div class="nod upp"><div class="n-huvud"><b>' + esc(u.namn) + '</b><span class="kr-marke kr-skiss">skiss</span>' + (lage ? '<span class="medalj m-' + (t.utfall === 'lyckat' ? 'seger' : t.utfall ? 'nederlag' : 'taktisk') + '">' + lage + '</span>' : '') + '</div>' +
+      h += '<div class="nod upp"><div class="n-huvud"><b>' + esc(u.namn) + '</b><span class="kr-marke ' + (u.status === 'klar' ? 'kr-klar">spelbart' : 'kr-skiss">skiss') + '</span>' + (lage ? '<span class="medalj m-' + (t.utfall === 'lyckat' ? 'seger' : t.utfall ? 'nederlag' : 'taktisk') + '">' + lage + '</span>' : '') + '</div>' +
         '<div class="n-text">' + esc(u.kort) + '</div>' + oklartRad(u.oklart) + '</div>';
     });
   });
@@ -288,7 +288,6 @@ function knacka(besok) {
   var p = K.uppdragPagar(S);      // ett uppdrag som blev avbrutet, till exempel av att sidan laddades om
   if (p) {
     if (p.lage === 'fraga') visaUppdrag(p.u, true);
-    else if (S.upp[p.u.id].aktiv) aterkomst(p.u);
     else { var bak = PulsenUI.ruta('', ''); genomfor(bak, p.u); kopplaUppdrag(bak, p.u); }
     return;
   }
@@ -316,11 +315,23 @@ function visaUppdrag(u, igen) {
   kopplaUppdrag(bak, u);
 }
 function genomfor(bak, u) {
-  bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + esc(u.namn) + ' <span class="kr-marke kr-skiss">skiss</span></div>' +
+  var spel = !!(u.moment && window.AV), sen = spel && AV.harSparat();
+  bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + esc(u.namn) + (spel ? '' : ' <span class="kr-marke kr-skiss">skiss</span>') + '</div>' +
     '<p class="pls-stycke">' + esc(u.kort) + '</p>' +
-    '<div class="pls-effekt">Uppdraget är inte byggt än. Välj hur det gick, så går kriget vidare.</div>' +
-    '<div class="pls-knappar">' + (u.sida && HELA ? '<button class="pls-knapp" data-ku="sida">' + esc(u.sidaText) + '</button>' : '') +
-    '<button class="pls-knapp ja" data-ku="lyckat">Uppdraget lyckades</button><button class="pls-knapp" data-ku="misslyckat">Uppdraget misslyckades</button></div>';
+    '<div class="pls-effekt">' + (spel ? (sen ? 'Elitstyrkan är på väg. Senast kom de till: ' + esc(sen) + '.' : 'Tar ' + esc(u.langd) + '. Spelet sparar mellan momenten, och det syns bäst på en stor skärm.') : 'Uppdraget är inte byggt än. Välj hur det gick, så går kriget vidare.') + '</div>' +
+    '<div class="pls-knappar">' + (spel ? '<button class="pls-knapp ja" style="flex-basis:100%" data-ku="spela">' + (sen ? 'Fortsätt uppdraget' : 'Spela uppdraget') + '</button><button class="pls-knapp" data-ku="lyckat">Avgör utan att spela: det lyckades</button><button class="pls-knapp" data-ku="misslyckat">Det misslyckades</button>' :
+    '<button class="pls-knapp ja" data-ku="lyckat">Uppdraget lyckades</button><button class="pls-knapp" data-ku="misslyckat">Uppdraget misslyckades</button>') + '</div>';
+}
+// Spelbart uppdrag (js/aventyr/): körs ovanpå sidan och rapporterar tillbaka hit
+function spela(bak, u) {
+  if (FT.Tal) FT.Tal.tyst();
+  bak.style.display = 'none';
+  AV.starta({ klar: function (res) {
+    bak.style.display = '';
+    if (!res) { genomfor(bak, u); return; }          // pausat: samma kort igen, med Fortsätt
+    try { if (res.lyckat && window.GameState && GameState.addRelic) GameState.addRelic({ id: 'tupas_thunder', name: 'Tupãs Åsksten', bonus: '+30% Artillerichock & Åskväder i slag.html' }); } catch (e) {}
+    utfall(bak, u, !!res.lyckat);
+  } });
 }
 function utfall(bak, u, lyckat) {
   var not = K.uppdragUtfall(S, u.id, lyckat); spara();
@@ -334,25 +345,11 @@ function kopplaUppdrag(bak, u) {
     var v = k.getAttribute('data-ku');
     if (v === 'nej') { K.uppdragSvar(S, u.id, false); if (pulsPa()) Pulsen.axel(u.axel, -0.6, 'uppdrag_nej:' + u.id); spara(); PulsenUI.stang(bak); rita(); }
     else if (v === 'ja') { K.uppdragSvar(S, u.id, true); if (pulsPa()) Pulsen.axel(u.axel, 1.6, 'uppdrag_ja:' + u.id); spara(); genomfor(bak, u); }
-    else if (v === 'sida') {
-      S.upp[u.id].aktiv = true; spara();
-      try { var d = gs(); if (d && Array.isArray(d.relics)) { d.relics = d.relics.filter(function (r) { return r.id !== 'tupas_thunder'; }); GameState.save(); } } catch (e) {}
-      location.href = u.sida;
-    }
+    else if (v === 'spela') spela(bak, u);
     else if (v === 'lyckat' || v === 'misslyckat') utfall(bak, u, v === 'lyckat');
-    else if (v === 'igen') { location.href = u.sida; }
     else if (v === 'klar') { PulsenUI.stang(bak); rita(); }   // högst en knackning per steg
   });
 }
-// Tillbaka från 3D-uppdraget: har elitstyrkan åskstenen med sig?
-function aterkomst(u) {
-  var d = gs(), har = !!(d && Array.isArray(d.relics) && d.relics.some(function (r) { return r.id === 'tupas_thunder'; }));
-  var bak = PulsenUI.ruta('<p class="pls-stycke">' + (har ? 'Elitstyrkan är tillbaka från djungeln, och de har åskstenen med sig.' : 'Elitstyrkan är tillbaka från djungeln utan åskstenen.') + '</p>' +
-    '<div class="pls-knappar">' + (har ? '<button class="pls-knapp ja" data-ku="lyckat">Ta emot dem</button>' :
-      '<button class="pls-knapp" data-ku="igen">Försök igen i 3D-djungeln</button><button class="pls-knapp" data-ku="misslyckat">Ge upp uppdraget</button><button class="pls-knapp" data-ku="lyckat">Avgör utan att spela: det lyckades</button>') + '</div>', u.namn);
-  kopplaUppdrag(bak, u);
-}
-
 // ═════════ Minnesstunden ═════════
 function minnesstund(n, klar) {
   if (FT.Tal) FT.Tal.tyst();
@@ -417,7 +414,7 @@ function omFraga(el) {
     '<div><button class="knapp liten" data-kr="om-ja">Ja, börja om</button><button class="knapp liten" data-kr="om-nej">Nej</button></div></div>';
 }
 function borjaOm() {
-  S = K.nytt(); samtal = null; hoppar = false; visarSlut = false; spara();
+  S = K.nytt(); samtal = null; hoppar = false; visarSlut = false; spara(); if (window.AV) AV.glom();
   if (window.Pulsen && !TEST) Pulsen.nollstall();
   if (!TEST) try { localStorage.removeItem(GSNYCKEL); if (window.GameState) GameState.init(); } catch (e) {}
   FT.UI.tillKampanj();
@@ -427,7 +424,7 @@ function visaOklart() {
   if (!window.PulsenUI) return;
   var ok = K.oklart(), h = '<p class="pls-stycke">Det här är inte bestämt än. Samma lista finns i docs/KRIGETS_TRAD.md, och de punkter som hör till en plats i trädet står också på tavlan Krigets träd.</p>' +
     '<div class="pls-knappar" style="margin-bottom:12px"><button class="pls-knapp" data-ku="stang">Stäng</button></div>';
-  ok.forEach(function (o, i) { h += '<div class="pls-effekt"><b>' + (i + 1) + '. ' + esc(o.var) + '</b><br>' + esc(o.fraga) + '</div>'; });
+  ok.forEach(function (o, i) { h += '<div class="pls-effekt"><b>' + o.nr + '. ' + esc(o.var) + '</b><br>' + esc(o.fraga) + '</div>'; });
   h += '<div class="pls-knappar"><button class="pls-knapp" data-ku="stang">Stäng</button></div>';
   var bak = PulsenUI.ruta(h, 'Oklart: ' + ok.length + ' frågor');
   bak.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-ku=stang]')) PulsenUI.stang(bak); });

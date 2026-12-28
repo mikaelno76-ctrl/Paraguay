@@ -26,8 +26,8 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
 
 ## Vad som är byggt
 
-- **Spelbart nu (6):** Ilmarschen mot Paysandú, Riachuelo, Estero Bellaco, Första Tuyutí, Driv dem i floden, Curupayty.
-- **Skisser (29 slag, moment och samtal, och alla 10 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
+- **Spelbart nu (6 slag och moment, 1 uppdrag):** Ilmarschen mot Paysandú, Riachuelo, Estero Bellaco, Första Tuyutí, Driv dem i floden, Curupayty, Shamanen och templet.
+- **Skisser (29 slag, moment och samtal, och 9 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
 - **Utkast (6 scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.
 - Märkningen syns i spelet som SKISS, UTKAST och VAD OM, och varje oklar punkt står under sin nod.
 
@@ -259,15 +259,15 @@ Uppdrag som kan knacka på i akten: Brevet till Caxias, Sjukhuset i Piribebuy.
 
 ## Uppdragen
 
-Alla uppdrag är skisser: kortet med uppdragsgivaren finns, och utfallet påverkar kriget, men själva uppdraget är inte byggt. Tills vidare väljer spelaren om det lyckades.
+Shamanen och templet går att spela. De andra uppdragen är skisser: kortet med uppdragsgivaren finns, och utfallet påverkar kriget, men själva uppdraget är inte byggt. Där väljer spelaren tills vidare om det lyckades.
 
 ### Shamanen och templet
 
 - **Akt I**, väg: Svärdet. Knackar på inför: Corrientes, Riachuelo.
 - **Uppdragsgivare:** Tamói, en gammal payé. Payé Arandús gamle läromästare, från skogarna norr om Río Apa.
-- **Vad det gäller:** En gammal payé berättar om ett tempel i Mato Grossos djungel och en åsksten som ger armén styrka.
+- **Vad det gäller:** Över Río Apa med kajmaner och pirajer, genom djungeln, rakt in i ett jägarläger, ner i templet och till sist en närstrid. El Pombero har åskstenen, och han är törstig.
 - **Om det lyckas:** Teknik +1: Tupãs åsksten följer artilleriet.
-- **Oklart:** 3D-djungeln med templet och åskstenen finns (elituppdrag.html), men den saknar pekstyrning, tydligt mål och slut. Ska uppdraget byggas om för mobilen, eller göras i en annan form?
+- **Byggt:** se `docs/ASKSTENEN.md`.
 
 ### Urquiza i Entre Ríos
 
@@ -352,7 +352,7 @@ Alla uppdrag är skisser: kortet med uppdragsgivaren finns, och utfallet påverk
 
 ## Det som är oklart
 
-Här är alla 34 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 33 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### I trädet
 
@@ -372,7 +372,6 @@ Här är alla 34 frågor samlade och numrerade, så att det går att svara med b
 
 ### Uppdragen
 
-14. **Uppdrag: Shamanen och templet.** 3D-djungeln med templet och åskstenen finns (elituppdrag.html), men den saknar pekstyrning, tydligt mål och slut. Ska uppdraget byggas om för mobilen, eller göras i en annan form?
 15. **Uppdrag: Urquiza i Entre Ríos.** Inte byggt. Smyguppdrag bland lägereldarna, ett samtal att spela, eller båda?
 16. **Uppdrag: Natten i Chacoskogen.** Närstriden med Pombero och den odöda conquistadoren finns i arkadläget, men den rapporterar inget resultat tillbaka till kriget. Ska natten spelas som närstrid, som smygande eller som en berättelse med val?
 17. **Uppdrag: Ner till pampan.** Inte byggt. Pampasmiljön finns i närstriden. Ska uppdraget vara ritt, strid, förhandling eller en blandning?

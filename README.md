@@ -18,7 +18,8 @@ trädet i [docs/KRIGETS_TRAD.md](docs/KRIGETS_TRAD.md), där det också står va
 | `slag.html` | Slagscener (den äldre versionen, finns kvar tills Fälttåget ersätter den) |
 | `teknologi_industri.html` | Teknik, industri och jordbruk |
 | `elitsoldater_trupper.html` | Armérulla och specialsoldater |
-| `elituppdrag.html` | Elituppdrag i 3D – bakhåll startar närstriden |
+| `askstenen.html` | **Elituppdraget Åskstenen** fristående: floden, djungeln, lägret, templet och närstriden. Samma uppdrag spelas inne i kriget. Se `docs/ASKSTENEN.md` |
+| `elituppdrag.html` | Det äldre 3D-uppdraget. Ersatt av Åskstenen |
 | `test_arena.html` | Testar närstriden fristående, utan resten av spelet (dator, med debugknappar) |
 | `arkad.html` | **Arkadläget** – närstriden som eget mobilspel: 18+-varning, välj kämpe och bana, helskärm och pekknappar. Tänkt för taxikunder via QR-kod. Pissscenen spelas alltid (på sista soldaten), och allt prat är på svenska |
 
@@ -28,8 +29,9 @@ trädet i [docs/KRIGETS_TRAD.md](docs/KRIGETS_TRAD.md), där det också står va
 | `js/state.js` | Kampanjens gemensamma speltillstånd |
 | `js/data/` | Trupper, teknologi, industri/jordbruk |
 | `js/falttag/` | Kriget och fälttåget: krigets träd (`ft_krig.js`), krigsskärmen, regler, AI, slagen, marschen, Riachuelo, ljud och tal |
+| `js/aventyr/` | Elituppdraget Åskstenen (texterna ligger i `av_manus.js`) |
 | `js/pulsen*.js` | Pulsen: motorn som gissar vilken väg spelaren går och skickar besökare |
-| `test/` | Provspelare som körs i Node: `node test/krig_test.js`, `node test/krig_puls_test.js`, `node test/pulsen_test.js` |
+| `test/` | Provspelare som körs i Node: `node test/krig_test.js`, `node test/krig_puls_test.js`, `node test/pulsen_test.js`, `node test/askstenen_test.js` |
 | `verktyg/` | `node verktyg/krigets_trad.js` skriver `docs/KRIGETS_TRAD.md` ur trädet i spelet |
 | `tts/` | Röstmanuset och skriptet som gör tal med Gemini TTS |
 | `js/slag/` | Slagscenernas data, geografi och grafik (äldre versionen) |

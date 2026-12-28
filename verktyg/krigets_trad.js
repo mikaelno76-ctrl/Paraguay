@@ -71,8 +71,9 @@ u.push('| Dolt slut | Öppnas när Svärdet, Bordet och Folket har setts. |');
 u.push('');
 u.push('## Vad som är byggt');
 u.push('');
-u.push('- **Spelbart nu (' + spel.length + '):** ' + spel.map(function (n) { return namn(n.id); }).join(', ') + '.');
-u.push('- **Skisser (' + skiss.length + ' slag, moment och samtal, och alla ' + K.UPPDRAG.length + ' uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.');
+var byggda = K.UPPDRAG.filter(function (x) { return x.status === 'klar'; });
+u.push('- **Spelbart nu (' + spel.length + ' slag och moment, ' + byggda.length + ' uppdrag):** ' + spel.map(function (n) { return namn(n.id); }).concat(byggda.map(function (x) { return x.namn; })).join(', ') + '.');
+u.push('- **Skisser (' + skiss.length + ' slag, moment och samtal, och ' + (K.UPPDRAG.length - byggda.length) + ' uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.');
 u.push('- **Utkast (' + utkast.length + ' scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.');
 u.push('- Märkningen syns i spelet som SKISS, UTKAST och VAD OM, och varje oklar punkt står under sin nod.');
 u.push('');
@@ -96,7 +97,7 @@ K.AKTER.forEach(function (a, ai) {
 u.push('');
 u.push('## Uppdragen');
 u.push('');
-u.push('Alla uppdrag är skisser: kortet med uppdragsgivaren finns, och utfallet påverkar kriget, men själva uppdraget är inte byggt. Tills vidare väljer spelaren om det lyckades.');
+u.push(byggda.map(function (x) { return x.namn; }).join(', ') + ' går att spela. De andra uppdragen är skisser: kortet med uppdragsgivaren finns, och utfallet påverkar kriget, men själva uppdraget är inte byggt. Där väljer spelaren tills vidare om det lyckades.');
 K.UPPDRAG.forEach(function (x) {
   var S = K.nytt(), not = []; x.lyckat.fn(S, not);
   u.push('');
@@ -106,7 +107,7 @@ K.UPPDRAG.forEach(function (x) {
   u.push('- **Uppdragsgivare:** ' + x.besok.titel + '. ' + x.besok.plats + '.');
   u.push('- **Vad det gäller:** ' + x.kort);
   u.push('- **Om det lyckas:** ' + (not.join(' ') || 'ingen direkt följd') + (x.id === 'brevet' ? ' Öppnar scenen Kejsaren lyssnar och dörren till ett mildare slut.' : '') + (x.id === 'sjukhuset' ? ' Slutet får ett eget stycke om sjukhuset.' : ''));
-  u.push('- **Oklart:** ' + x.oklart);
+  u.push(x.status === 'klar' ? '- **Byggt:** se `docs/ASKSTENEN.md`.' : '- **Oklart:** ' + x.oklart);
 });
 u.push('');
 u.push('## Sluten');
@@ -125,7 +126,7 @@ u.push('Här är alla ' + ok.length + ' frågor samlade och numrerade, så att d
   u.push('');
   u.push('### ' + { Akt: 'I trädet', Uppdrag: 'Uppdragen', Slut: 'Sluten', 'Hela spelet': 'Hela spelet' }[grupp]);
   u.push('');
-  del.forEach(function (o) { u.push((ok.indexOf(o) + 1) + '. **' + o.var.replace(/^Hela spelet$/, 'Hela spelet') + '.** ' + o.fraga); });
+  del.forEach(function (o) { u.push(o.nr + '. **' + o.var.replace(/^Hela spelet$/, 'Hela spelet') + '.** ' + o.fraga); });
 });
 u.push('');
 fs.writeFileSync(path.join(ROT, 'docs', 'KRIGETS_TRAD.md'), u.join('\n').replace(/\?\./g, '?'));
