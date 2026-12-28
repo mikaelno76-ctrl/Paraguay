@@ -457,7 +457,7 @@ K.uppdrag = function (id) { return UPP[id] || null; };
 K.FRAGOR = [
   { svar: 'Dörrarnas svårighet: lagom svårt tills vidare. En uppmärksam spelare bör lyckas första gången ungefär: det mildare slutet 1869 en av tre, folket eller svärdet de sena åren en av tio, bordet 1866 en av tjugo, svärdet 1865 en av tjugo. Trösklarna är inte omräknade än och behöver speltestas av människor.' },
   { svar: 'Sparade poäng i slagen: ja. De poäng som annars räknas mot en dörr får läggas på ett slag för att göra det lättare, och räknas sedan inte längre mot dörren. Forskade tekniker i teknikträdet förbrukas inte, de finns kvar. Inte byggt.' },
-  'Storkartan: den öppna kartan med provinser och invasioner hör inte längre till krigets gång. Ska den bli en ren översiktskarta som visar var fronten står, eller tas bort?',
+  { svar: 'Storkartan finns kvar som överblick. Chile, Bolivia, Peru och Ecuador skiftar färg efter hur de står gentemot Paraguay och gentemot alliansen, så att man snabbt ser var diplomatin behöver resurser. Varje land som allierad kan ge olika fördelar, för något kanske trupper. Inte byggt.' },
   'Den nya diplomatin (AI-samtal i flera rundor, Peru-provet) finns inte i spelet än. Var i trädet ska den in: i besöken från Bordet, i Medlarna, i Yataytí Corá?',
   'Elituppdragen saknar start, mål och slut som kriget kan läsa av. 3D-djungeln och närstriden är fristående sidor.',
   'Knappen "Hoppa över" på spelbara moment: ska den finnas kvar för spelarna, eller bara medan vi bygger?',
