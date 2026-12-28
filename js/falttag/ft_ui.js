@@ -77,7 +77,7 @@ UI.starta = function (id) {
   var sc = FT.SCEN[id]; aktuell = id;
   var dk = puls();
   var kb = FT.KrigUI ? FT.KrigUI.bonus(id) : 0;   // läget i kriget ger fler eller färre prestige
-  G = FT.nytt(sc, { niva: spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb) });
+  G = FT.nytt(sc, { niva: spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null });
   if (window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal(spar.res[id] ? 'slag_omspel' : 'slag_start'); if (spar.niva === 2) Pulsen.signal('niva_svar'); }
   sel = null; rv = null; mal = []; sikte = null; info = null; fx = []; las = false; slutTryck = 0;
   G.enh.forEach(synka);

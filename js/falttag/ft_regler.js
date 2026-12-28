@@ -100,6 +100,8 @@ FT.nytt = function (scen, opt) {
   if (opt.karna) G.enh.forEach(function (u) { if (u.karna && opt.karna[u.karna]) u.exp = Math.max(u.exp, opt.karna[u.karna]); });
   if (opt.bonus) G.prestige[G.spelare] += opt.bonus;
   G.dokt = opt.dokt || {};   // doktriner från Pulsen (pulsen.js): knip, natt, spaning
+  G.mot = opt.mot || null;   // motivation ur kriget: { egen, fiende, tunn }
+  if (G.mot && G.mot.tunn) G.enh.forEach(function (u) { if (u.sida !== G.spelare && u.str > 4) u.str -= 2; });   // koleran har tunnat ut fienden
   if (G.niva === 0) G.prestige[G.spelare] = Math.round(G.prestige[G.spelare] * 1.5);
   FT.synfalt(G);
   return G;
@@ -260,6 +262,7 @@ function anfall(G, X, Y, k) {   // X skjuter på Y
   }
   if (k.d > 1) { v -= (k.tY.cover || 0); if (!land(X) && k.tY.works) v -= 2; }
   if (k.bakhall) v += 3;
+  if (G.mot && X.sida !== G.spelare && G.mot.fiende) v += Math.round(G.mot.fiende * 0.4);   // fiendens motivation (budet om vattnet): −5 ger −2
   return v;
 }
 function forsvar(G, Y, X, k) {  // Y blir beskjuten av X
