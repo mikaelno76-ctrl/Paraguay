@@ -402,7 +402,7 @@ K.UPPDRAG = [
     misslyckat: { text: 'Upproret slås ner innan elitstyrkan hinner fram. De vänder vid floden och rider hem med oförrättat ärende.' } },
   { id: 'lappar', akt: 2, axel: 'folket', namn: 'Papperslapparna', vid: ['koleran', 'medlarna', 'tuyuti2', 'humaita'], status: 'skiss',
     kort: 'Lappar under dörrar och en tryckpress i en källare: rörelsen i Asunción tar form.',
-    oklart: 'Inte byggt. Tanken är ett peka-och-klicka-äventyr i Monkey Island-stil där man samlar argument och människor. Hur långt ska det vara, och är det här argumenten till duellen samlas?',
+    svar: 'Peka-och-klicka i tre korta kapitel (tryckpressen i källaren, torget och porten vid palatset), fem till tio minuter var. I varje kapitel lär man känna och hjälper en människa; de tre står sedan runt omkring i duellen. Argumenten hittas här, och fler kan fås vid andra tillfällen, framför allt natten i tältet. Inte byggt.',
     besok: { titel: 'En lapp under dörren', plats: 'Billigt papper, och bläck som har runnit', figur: 'kuvert', halsning: 'I natt. Bakom tryckeriet. Kom ensam.',
       text: 'Någon har börjat lämna lappar i Asunción: under dörrar, i psalmböcker, i fickan på en uniform som hänger på tork. De ställer frågor som ingen vågar ställa högt. Den här är den första som är adresserad till dig.',
       ja: 'Gå dit', nej: 'Bränn lappen' },
