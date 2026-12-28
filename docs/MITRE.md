@@ -6,6 +6,8 @@ Akt II, 12 september 1866. I dag en enkel flervalsversion. Det här är beslutat
 
 Spelaren väljer själv: **färdiga repliker** eller ett **riktigt AI-samtal** i flera rundor. Båda sätten har samma tre utgångar.
 
+**Svårighet:** extremt svårt. Att övertyga Mitre om att fred är det enda rätta ska vara en högoddsare, som det hade varit på riktigt.
+
 Den som tänker efter förstår att Mitre redan har lovat sina allierade att inte sluta fred på egen hand. Målet är därför inte att få fred. Målet är att få honom att vilja ha den.
 
 | Utgång | Vad som händer |
@@ -22,7 +24,7 @@ Freden med Argentina är då stängd. Den diplomatiska vägen är förlorad om s
 ### Rättvist AI-samtal
 Mitre får inte vara för snäll.
 
-## Claudes förslag
+## Claudes förslag (godkända)
 
 - **Reglerna avgör, inte humöret.** AI:n spelar Mitre, men en separat bedömning med fasta kriterier avgör utgången efteråt och talar om varför. Hövlighet räcker inte. Det som väger är argument som gäller Mitres egna problem: förlusterna, provinserna, pengarna och eftermälet.
 - **Ledtråden.** Tidigt nämner Mitre ett papper han har skrivit under. Mer än så får spelaren inte.
@@ -36,6 +38,10 @@ Mitre får inte vara för snäll.
 - Artikel 6 i trippelalliansens fördrag förbjöd separata fredsförhandlingar och krävde att Paraguays regering först störtades.
 - Flores var med i början av mötet och drog sig undan sedan López pekat ut honom som krigets orsak.
 - López och Mitre skålade i konjak och bytte ridspön.
+- Mitre gick till mötet fast den brasilianske kejsaren hade gett order om att inte förhandla. Under samtalet höll han ändå fast vid fördraget, som krävde att López lämnade Paraguay. López vägrade.
+- López erbjöd Argentina land på goda villkor, i en uppgörelse utan Brasilien. Det räckte inte.
+- Efter Curupayty krävde argentinska liberaler en förhandlad fred. Amerikanska diplomater skrev 1867 att folket var trött på kriget, men att Mitre och Brasilien stod orubbliga.
+- Historikern María Victoria Baratta (Estudios Paraguayos, 2022) menar att Mitre var nästan bakbunden mellan kejsarens och marskalkens ytterlighet. Han kunde ha erbjudit mer, men López hade knappast gått och Pedro II hade knappast slutat kriga.
 - Kuppen är påhittad och ska märkas *vad om*.
 - Förväxlingsrisk: även de argentinska upprorsmännen 1866–1867 kallades colorados, men de var emot kriget. Skriv alltid ut "Coloradopartiet i Uruguay".
 
