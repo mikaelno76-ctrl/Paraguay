@@ -175,7 +175,7 @@ Uppdrag som kan knacka på i akten: Natten i Chacoskogen, Ner till pampan.
   Paraguayaner i kanoter äntrar pansarskeppen Lima Barros och Cabral i mörkret och slås tillbaka.
     - lysande seger, seger → Andra Riachuelo
     - taktisk seger, nederlag (som i historien) → Humaitás fall
-    - **Bestämt:** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Se docs/HUMAITA.md. Inte byggt än.
+    - **Bestämt:** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Den som har forskat fram blockbågen får ett ljudlöst skjutmoment före äntringen. Se docs/HUMAITA.md. Inte byggt än.
 - **Andra Riachuelo** (mars 1868) · slag · SKISS · vad om  
   Äntringen lyckas, och Paraguay har plötsligt egna pansarskepp.
     - alla utfall → Humaitás fall
@@ -183,7 +183,7 @@ Uppdrag som kan knacka på i akten: Natten i Chacoskogen, Ner till pampan.
 - **Humaitás fall** (juli–augusti 1868) · slag · SKISS  
   Osórios stormning den 16 juli slås tillbaka, men fästningen utryms och resterna av garnisonen ger sig på Isla Poí den 5 augusti.
     - alla utfall → Ytororó
-    - **Oklart:** Utrymningen över floden och kapitulationen på Isla Poí. Slag, reträttmoment eller en scen?
+    - **Bestämt:** Ett reträttmoment: festen som inte finns. Spelaren får en nästan tom fästning att verka full, med eldar, musik och en och annan kanon, medan folket smyger ut över floden. Var och en som räddas är en mindre som håller elden vid liv. Det slutar stilla, när en brasiliansk fältpräst vädjar till de sista att ge sig. Se docs/HUMAITA.md. Inte byggt än.
 
 Uppdrag som kan knacka på i akten: Papperslapparna, Krutförrådet i Tuyutí.
 
@@ -361,16 +361,16 @@ Frågor som har fått sitt svar. Numren ligger fast.
 5. **Akt III: Koleran.** En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna får högre motivation, eftersom de känner att de är de goda, och fiendens soldater förlorar 5, så att de träffar sämre. Se docs/KOLERAN.md. Inte byggt än.
 6. **Akt III: Medlarna.** Natten innan López ska svara Gould får spelaren tala med honom i hans tält. Han går inte med på att lämna landet, och samtalet leder inte till något där och då. Vinsten är argument för demokratin till duellen i palatset, fler ju längre samtalet hålls vid liv. Vägen till Bordet 1867 finns kvar vid sidan av. Se docs/MEDLARNA.md. Inte byggt än.
 7. **Akt III: Passagen vid Humaitá.** Ett eget moment, som strandkanonerna i resan nerför floden fast från andra hållet. Det är natt, kulorna studsar mot pansaret, och man försöker skjuta loss skeppen från varandra och hålla dem kvar framför kedjan. Betyget är hur många som kommer förbi. Se docs/HUMAITA.md. Inte byggt än.
-8. **Akt III: Kanoterna mot pansarskeppen.** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Se docs/HUMAITA.md. Inte byggt än.
+8. **Akt III: Kanoterna mot pansarskeppen.** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Den som har forskat fram blockbågen får ett ljudlöst skjutmoment före äntringen. Se docs/HUMAITA.md. Inte byggt än.
+9. **Akt III: Humaitás fall.** Ett reträttmoment: festen som inte finns. Spelaren får en nästan tom fästning att verka full, med eldar, musik och en och annan kanon, medan folket smyger ut över floden. Var och en som räddas är en mindre som håller elden vid liv. Det slutar stilla, när en brasiliansk fältpräst vädjar till de sista att ge sig. Se docs/HUMAITA.md. Inte byggt än.
 14. **Uppdrag: Shamanen och templet.** Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.
 
 ## Det som är oklart
 
-Här är alla 25 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 24 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### I trädet
 
-9. **Akt III: Humaitás fall.** Utrymningen över floden och kapitulationen på Isla Poí. Slag, reträttmoment eller en scen?
 10. **Akt IV: Duellen i palatset.** Duellen är inte byggd. Tanken är Monkey Island-stil: argument som spelaren har samlat i uppdragen möter López motargument, och segern kommer när vakterna sänker vapnen. Var och när utspelar den sig, och hur samlas argumenten?
 11. **Akt V: Kejsaren lyssnar.** Hur mycket ska spelaren få se av det som händer i Rio? Nu är det två stycken text.
 12. **Akt V: Acosta Ñu.** Minnesstunden är text och tystnad. Ska den ha en bild (slätten, ett kors, namn), och ska Rojas och Bloom synas?

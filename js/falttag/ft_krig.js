@@ -222,14 +222,14 @@ var N = [
     efter: function (S, g, x, not) { if (sg(g)) poang(S, 'teknik', 1, not, 'Humaitás batterier står kvar'); },
     till: function () { return 'kanoterna'; } },
   { id: 'kanoterna', akt: 2, typ: 'slag', hist: 'nederlag', namn: 'Kanoterna mot pansarskeppen', datum: '2 mars 1868', ym: [1868, 3],
-    svar: 'Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Se docs/HUMAITA.md. Inte byggt än.',
+    svar: 'Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Den som har forskat fram blockbågen får ett ljudlöst skjutmoment före äntringen. Se docs/HUMAITA.md. Inte byggt än.',
     efter: function (S, g, x, not) { if (sg(g)) not.push('Äntringen lyckas. Paraguay har plötsligt egna pansarskepp.'); },
     till: function (S, g) { return sg(g) ? 'h_pansar' : 'humaitas_fall'; } },
   { id: 'h_pansar', akt: 2, typ: 'slag', hyp: true, namn: 'Andra Riachuelo', datum: 'mars 1868', ym: [1868, 3],
     efter: function (S, g, x, not) { if (sg(g)) poang(S, 'teknik', 1, not, 'egna pansarskepp'); },
     till: function () { return 'humaitas_fall'; } },
   { id: 'humaitas_fall', akt: 2, typ: 'slag', hist: 'nederlag', namn: 'Humaitás fall', datum: 'juli–augusti 1868', ym: [1868, 8], fore: ['acayuaza'],
-    oklart: 'Utrymningen över floden och kapitulationen på Isla Poí. Slag, reträttmoment eller en scen?',
+    svar: 'Ett reträttmoment: festen som inte finns. Spelaren får en nästan tom fästning att verka full, med eldar, musik och en och annan kanon, medan folket smyger ut över floden. Var och en som räddas är en mindre som håller elden vid liv. Det slutar stilla, när en brasiliansk fältpräst vädjar till de sista att ge sig. Se docs/HUMAITA.md. Inte byggt än.',
     till: function () { return 'ytororo'; } },
 
   // ── Akt IV: Dezembrada ──

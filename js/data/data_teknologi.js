@@ -367,7 +367,7 @@ window.DataTeknologi = {
         },
         ybycui_compound_bows: {
             id: 'ybycui_compound_bows',
-            name: 'Ybycuí-Guaraní Komposit- & Blockbåge (Guyraпа-Пятã)',
+            name: 'Ybycuí-Guaraní Komposit- & Blockbåge (Guyrapa-Pyatã)',
             era: 1866,
             category: 'hybrid',
             origin: 'PAR (Guaraní + Ybycuí)',
