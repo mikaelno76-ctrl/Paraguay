@@ -147,7 +147,7 @@ Uppdrag som kan knacka på i akten: Natten i Chacoskogen, Ner till pampan.
 - **Koleran** (våren 1867) · moment · SKISS  
   Koleran kommer till lägren på båda sidor om linjerna. Nu avgörs kriget av kokt vatten, rena latriner och var sjukhuset står.
     - alla utfall → Medlarna (eller Bolivias armé när villkoret är uppfyllt)
-    - **Oklart:** Momentet är inte byggt. Tanken är att återanvända lägerplaneringen från marschen (sjukhus, kök, latriner) och låta fältmedicinen i forskningsträdet väga in. Vad ska avgöra betyget?
+    - **Bestämt:** En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna förlorar 1 i motivation och fiendens soldater 5, så att de träffar sämre. Se docs/KOLERAN.md. Inte byggt än.
 - **Bolivias armé** (sommaren 1867) · slag · SKISS · vad om  
   Om alliansen går i lås kommer en boliviansk kår ner genom Chaco och öppnar en ny front i Mato Grosso.
     - alla utfall → Medlarna
@@ -358,15 +358,15 @@ Frågor som har fått sitt svar. Numren ligger fast.
 2. **Akt I: Vilken kolonn?** Spelaren leder alltid den ena kolonnen själv. Den andra leds av en AI-officer som får sin order i fritext, som kaptenerna vid Riachuelo. Med ordern följer en gammal karta över området, truppens styrkor och svagheter och en kort lathund om tidens vapen (räckvidd, och vad de klarar och inte klarar). Den som inte vill skriva väljer en färdig order. Förslag från Claude: officerarna tolkar ordern efter sitt temperament.
 3. **Akt II: Yataytí Corá: samtalet med Mitre.** Spelaren väljer mellan färdiga repliker och ett riktigt AI-samtal. Mitre har lovat sina allierade att inte sluta fred på egen hand. Målet är därför att få honom att vilja ha fred, inte att lova den. Vill han inte är samtalet misslyckat. Lovar han fred bryter han sitt ord, och då störtas han i en kupp som Brasilien och Coloradopartiet i Uruguay ligger bakom. Den nya regeringen viker aldrig, och diplomatin är förlorad om inte Bolivia, Peru, Chile och Ecuador alla går med. Hela idén står i docs/MITRE.md. Inte byggt än.
 4. **Akt II: Fred med Argentina.** En förhandling att spela, med tre saker att lägga på bordet: omstritt land som Misiones, fri sjöfart på floden, och att López själv avgår. Det tredje är det enda som säkert övertygar Mitre. Den som vill behålla López måste betala med land och flod, ha sparat mycket diplomati och förhandla nästan felfritt. Gratis blir freden aldrig. Det ska vara extremt svårt, en fjäder i hatten för den som vill vinna på alla sätt. Se docs/MITRE.md. Inte byggt än.
+5. **Akt III: Koleran.** En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna förlorar 1 i motivation och fiendens soldater 5, så att de träffar sämre. Se docs/KOLERAN.md. Inte byggt än.
 14. **Uppdrag: Shamanen och templet.** Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.
 
 ## Det som är oklart
 
-Här är alla 29 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 28 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### I trädet
 
-5. **Akt III: Koleran.** Momentet är inte byggt. Tanken är att återanvända lägerplaneringen från marschen (sjukhus, kök, latriner) och låta fältmedicinen i forskningsträdet väga in. Vad ska avgöra betyget?
 6. **Akt III: Medlarna.** Medlarna är bara ett val. Ska Goulds besök bli ett samtal att spela, och hur ser en fred ut där López får stanna?
 7. **Akt III: Passagen vid Humaitá.** Strandbatterier och en kedja mot pansarskepp. Ska det bli ett eget moment (som strandkanonerna i resan nerför floden, fast från andra hållet) i stället för ett vanligt slag?
 8. **Akt III: Kanoterna mot pansarskeppen.** Nattlig äntring med kanoter. Vanligt slag, eller ett eget moment där man smyger fram och äntrar?

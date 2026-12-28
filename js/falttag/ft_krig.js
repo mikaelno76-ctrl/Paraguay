@@ -197,7 +197,7 @@ var N = [
   // ── Akt III: Humaitá ──
   { id: 'koleran', akt: 2, typ: 'moment', hist: 'taktisk', namn: 'Koleran', datum: 'våren 1867', ym: [1867, 4],
     kort: 'Koleran kommer till lägren på båda sidor om linjerna. Nu avgörs kriget av kokt vatten, rena latriner och var sjukhuset står.',
-    oklart: 'Momentet är inte byggt. Tanken är att återanvända lägerplaneringen från marschen (sjukhus, kök, latriner) och låta fältmedicinen i forskningsträdet väga in. Vad ska avgöra betyget?',
+    svar: 'En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna förlorar 1 i motivation och fiendens soldater 5, så att de träffar sämre. Se docs/KOLERAN.md. Inte byggt än.',
     efter: function (S, g, x, not) { if (sg(g)) poang(S, 'folk', 1, not, 'lägren höll sig friska'); },
     till: function (S, g, x, not) { if (x.bolivia) { not.push('Alliansen med Bolivia bär frukt: en boliviansk kår kommer ner genom Chaco.'); return 'h_bolivia'; } return 'medlarna'; } },
   { id: 'h_bolivia', akt: 2, typ: 'slag', hyp: true, namn: 'Bolivias armé', datum: 'sommaren 1867', ym: [1867, 6],
