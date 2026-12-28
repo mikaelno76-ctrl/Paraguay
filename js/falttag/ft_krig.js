@@ -337,7 +337,7 @@ var N = [
   { id: 'acosta', akt: 4, typ: 'scen', minne: true, namn: 'Acosta Ñu', datum: '16 augusti 1869', ym: [1869, 8],
     kort: 'En minnesstund för barnsoldaterna och de gamla som tvingades slåss och dog.',
     text: ['16 augusti 1869. Slätten vid Acosta Ñu.', 'För att ge López tid att komma undan ställer general Caballero upp eftertruppen mot hela den allierade armén. Det som finns kvar att ställa upp är mest pojkar och gamla män. De håller emot en hel dag.', 'I Paraguay är den 16 augusti barnens dag.', 'Det här slaget spelas inte. Det finns ingenting att vinna här.'],
-    oklart: 'Minnesstunden är text och tystnad. Ska den ha en bild (slätten, ett kors, namn), och ska Rojas och Bloom synas?',
+    svar: 'En enda stilla bild: slätten i gryningen, högt gräs, inga lik och inga kors. I gräset ligger en för stor mössa. Rojas och Bloom står långt borta med ryggen till och mössorna i handen, utan att säga något. Sist en rad om att barnens dag i Paraguay firas den 16 augusti till minne av dagen. Inga namn. Inte byggt.',
     till: function () { return 'cerro'; } },
   { id: 'cerro', akt: 4, typ: 'slag', hist: 'nederlag', namn: 'Cerro Corá', datum: '1 mars 1870', ym: [1870, 3],
     efter: function (S, g, x, not) { if (sg(g)) not.push('Resterna av armén bryter sig ut norrut.'); },
