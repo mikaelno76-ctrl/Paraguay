@@ -8,7 +8,7 @@ Gould kommer med ett fredsförslag, och de allierade kräver att López lämnar 
 - **Vinsten är argument.** Samtalet är främst till för den som vill vinna den demokratiska segern. Det är ett smörgåsbord: ju längre man håller samtalet vid liv och diskuterar demokrati, desto fler argument får man med sig till duellen i palatset (fråga 10).
 - Vägen till Bordet 1867 finns kvar vid sidan av samtalet, för den som har sparat tillräckligt med diplomati.
 
-## Claudes förslag (inte godkända än)
+## Claudes förslag (godkända)
 
 - **Man lär sig hans svar också.** López har motargument till allt. Den som har hört dem i tältet vet vad som kommer i palatset, som när man lär sig förolämpningarna i Monkey Island.
 - **Stearinljuset.** På bordet brinner ett ljus, och när det slocknar är samtalet slut. Bra frågor får López att prata vidare och tänder ett nytt ljus. Går man för hårt fram blåser han ut det själv.

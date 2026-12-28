@@ -167,7 +167,7 @@ Uppdrag som kan knacka på i akten: Natten i Chacoskogen, Ner till pampan.
   Brasilianska pansarskepp tvingar sig förbi fästningens kedja och kanoner.
     - lysande seger, seger → Kedjan håller
     - taktisk seger, nederlag (som i historien) → Kanoterna mot pansarskeppen
-    - **Oklart:** Strandbatterier och en kedja mot pansarskepp. Ska det bli ett eget moment (som strandkanonerna i resan nerför floden, fast från andra hållet) i stället för ett vanligt slag?
+    - **Bestämt:** Ett eget moment, som strandkanonerna i resan nerför floden fast från andra hållet. Det är natt, kulorna studsar mot pansaret, och man försöker skjuta loss skeppen från varandra och hålla dem kvar framför kedjan. Betyget är hur många som kommer förbi. Se docs/HUMAITA.md. Inte byggt än.
 - **Kedjan håller** (februari 1868) · slag · SKISS · vad om  
   Pansarskeppen kommer inte förbi. Caxias måste ta Humaitá från landsidan.
     - alla utfall → Kanoterna mot pansarskeppen
@@ -175,7 +175,7 @@ Uppdrag som kan knacka på i akten: Natten i Chacoskogen, Ner till pampan.
   Paraguayaner i kanoter äntrar pansarskeppen Lima Barros och Cabral i mörkret och slås tillbaka.
     - lysande seger, seger → Andra Riachuelo
     - taktisk seger, nederlag (som i historien) → Humaitás fall
-    - **Oklart:** Nattlig äntring med kanoter. Vanligt slag, eller ett eget moment där man smyger fram och äntrar?
+    - **Bestämt:** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Se docs/HUMAITA.md. Inte byggt än.
 - **Andra Riachuelo** (mars 1868) · slag · SKISS · vad om  
   Äntringen lyckas, och Paraguay har plötsligt egna pansarskepp.
     - alla utfall → Humaitás fall
@@ -360,16 +360,16 @@ Frågor som har fått sitt svar. Numren ligger fast.
 4. **Akt II: Fred med Argentina.** En förhandling att spela, med tre saker att lägga på bordet: omstritt land som Misiones, fri sjöfart på floden, och att López själv avgår. Det tredje är det enda som säkert övertygar Mitre. Den som vill behålla López måste betala med land och flod, ha sparat mycket diplomati och förhandla nästan felfritt. Gratis blir freden aldrig. Det ska vara extremt svårt, en fjäder i hatten för den som vill vinna på alla sätt. Se docs/MITRE.md. Inte byggt än.
 5. **Akt III: Koleran.** En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna får högre motivation, eftersom de känner att de är de goda, och fiendens soldater förlorar 5, så att de träffar sämre. Se docs/KOLERAN.md. Inte byggt än.
 6. **Akt III: Medlarna.** Natten innan López ska svara Gould får spelaren tala med honom i hans tält. Han går inte med på att lämna landet, och samtalet leder inte till något där och då. Vinsten är argument för demokratin till duellen i palatset, fler ju längre samtalet hålls vid liv. Vägen till Bordet 1867 finns kvar vid sidan av. Se docs/MEDLARNA.md. Inte byggt än.
+7. **Akt III: Passagen vid Humaitá.** Ett eget moment, som strandkanonerna i resan nerför floden fast från andra hållet. Det är natt, kulorna studsar mot pansaret, och man försöker skjuta loss skeppen från varandra och hålla dem kvar framför kedjan. Betyget är hur många som kommer förbi. Se docs/HUMAITA.md. Inte byggt än.
+8. **Akt III: Kanoterna mot pansarskeppen.** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Se docs/HUMAITA.md. Inte byggt än.
 14. **Uppdrag: Shamanen och templet.** Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.
 
 ## Det som är oklart
 
-Här är alla 27 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 25 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### I trädet
 
-7. **Akt III: Passagen vid Humaitá.** Strandbatterier och en kedja mot pansarskepp. Ska det bli ett eget moment (som strandkanonerna i resan nerför floden, fast från andra hållet) i stället för ett vanligt slag?
-8. **Akt III: Kanoterna mot pansarskeppen.** Nattlig äntring med kanoter. Vanligt slag, eller ett eget moment där man smyger fram och äntrar?
 9. **Akt III: Humaitás fall.** Utrymningen över floden och kapitulationen på Isla Poí. Slag, reträttmoment eller en scen?
 10. **Akt IV: Duellen i palatset.** Duellen är inte byggd. Tanken är Monkey Island-stil: argument som spelaren har samlat i uppdragen möter López motargument, och segern kommer när vakterna sänker vapnen. Var och när utspelar den sig, och hur samlas argumenten?
 11. **Akt V: Kejsaren lyssnar.** Hur mycket ska spelaren få se av det som händer i Rio? Nu är det två stycken text.
