@@ -346,7 +346,7 @@ Shamanen och templet, Sjukhuset i Piribebuy går att spela. De andra uppdragen �
 - **Uppdragsgivare:** Löjtnant Ocampos. Han har ridit hela natten.
 - **Vad det gäller:** Smuggla in bevis på att armén är slagen, så att Caxias står starkare mot kejsaren som vill fortsätta.
 - **Om det lyckas:** Brevet har nått Caxias. Öppnar scenen Kejsaren lyssnar och dörren till ett mildare slut.
-- **Oklart:** Inte byggt. En kedja av händer genom linjerna: smyguppdrag, eller ett pussel om vem man kan lita på?
+- **Bestämt:** Ett pussel om tillit: vid varje led två möjliga bärare att iaktta en stund innan man väljer, och ett fel val märks först längre fram. Kapten Gómez bär det första ledet; hennes ärlighet är en styrka. Det får vara svårt, men ledtrådarna ska räcka för den som tittar noga. Inte byggt.
 
 ### Sjukhuset i Piribebuy
 
@@ -390,15 +390,12 @@ Frågor som har fått sitt svar. Numren ligger fast.
 19. **Uppdrag: Krutförrådet i Tuyutí.** Tidspussel med ett enda skott: spana på vakternas ronder i kikaren, ge var och en av de fyra en väg och ett klockslag, se planen rulla, och Villalba har en kula om något går snett. Det ska förklaras väl, så att ingen undrar vad man ska göra: man får tid att titta och läsa innan något sätter igång. Inte byggt.
 20. **Uppdrag: Bron vid Ytororó.** Ja, ett val i sista stund. Laddningarna läggs på natten; på morgonen ser man Caxias soldater komma med stubintråden i handen. Spräng i rätt ögonblick och kåren delas, eller låt bron stå så hinner fler av de egna hem (folkets stöd). Inget val är fel, och man får inte veta vad det andra hade gett. Inte byggt.
 21. **Uppdrag: Den skumma typen i hamnen.** Ja på båda. Ett samtal där man måste skilja lögn från sanning, med påståenden som går att pröva mot vad man själv har varit med om i kriget. Varje fråga kostar en säck yerba som annars hade gått till soldaterna. Rojas sköter snacket. Inte byggt.
+22. **Uppdrag: Brevet till Caxias.** Ett pussel om tillit: vid varje led två möjliga bärare att iaktta en stund innan man väljer, och ett fel val märks först längre fram. Kapten Gómez bär det första ledet; hennes ärlighet är en styrka. Det får vara svårt, men ledtrådarna ska räcka för den som tittar noga. Inte byggt.
 23. **Uppdrag: Sjukhuset i Piribebuy.** Gómez plåstrar om barnen i ett minispel med bandage, där den som är tyst behöver hjälp först. Bloom och Takeda bär. Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hon bär också ut en sårad brasiliansk fånge. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. I det mildare slutet står flickan på perrongen. Styrningen på bakvägen, att spelaren håller kvar under omfamningen och fångens replik vid dörren är Claudes val och kan ändras. Se docs/SJUKHUSET.md. Byggt.
 
 ## Det som är oklart
 
-Här är alla 12 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
-
-### Uppdragen
-
-22. **Uppdrag: Brevet till Caxias.** Inte byggt. En kedja av händer genom linjerna: smyguppdrag, eller ett pussel om vem man kan lita på?
+Här är alla 11 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### Sluten
 

@@ -434,7 +434,7 @@ K.UPPDRAG = [
     misslyckat: { text: 'Han tar yerban och försvinner med morgonbåten. Namnen han gav dig tillhör två döda och en häst.' } },
   { id: 'brevet', akt: 4, axel: 'bordet', namn: 'Brevet till Caxias', vid: ['caxias'], status: 'skiss',
     kort: 'Smuggla in bevis på att armén är slagen, så att Caxias står starkare mot kejsaren som vill fortsätta.',
-    oklart: 'Inte byggt. En kedja av händer genom linjerna: smyguppdrag, eller ett pussel om vem man kan lita på?',
+    svar: 'Ett pussel om tillit: vid varje led två möjliga bärare att iaktta en stund innan man väljer, och ett fel val märks först längre fram. Kapten Gómez bär det första ledet; hennes ärlighet är en styrka. Det får vara svårt, men ledtrådarna ska räcka för den som tittar noga. Inte byggt.',
     besok: { titel: 'Löjtnant Ocampos', plats: 'Han har ridit hela natten', figur: 'kepi', halsning: '¿Puedo hablar con franqueza?', halsningSv: 'Får jag tala fritt?',
       text: 'Det sägs att marskalk Caxias vill hem, och att kejsaren vill fortsätta tills ingen står upp. Jag har listor: stupade, sjuka, pojkar i för stora uniformer. Om de listorna når Caxias innan han reser kan han lägga dem på kejsarens bord. Någon måste bära dem genom linjerna.',
       ja: 'Skicka elitstyrkan med brevet', nej: 'Inte nu' },
