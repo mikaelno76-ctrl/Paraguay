@@ -67,17 +67,17 @@ function andraKolonnen(S, annan, not) {
   }
 }
 
-var PROLOG_SLUT = 'November 1864. Den brasilianska ångaren Marquês de Olinda går uppför Paraguayfloden med Mato Grossos nye guvernör ombord. López skickar kanonbåten Tacuarí efter den. När ångaren förs tillbaka till Asunción finns det ingen väg tillbaka.';
+var PROLOG_SLUT = K.PROLOG_SLUT = 'November 1864. Den brasilianska ångaren Marquês de Olinda går uppför Paraguayfloden med Mato Grossos nye guvernör ombord. López skickar kanonbåten Tacuarí efter den. När ångaren förs tillbaka till Asunción finns det ingen väg tillbaka.';
 
 // ═════════ Noderna ═════════
 var N = [
   // ── Akt I: Offensiven ──
-  { id: 'prolog', akt: 0, typ: 'scen', status: 'utkast', namn: 'Prolog: klassrummet', datum: 'november 1864', ym: [1864, 11],
+  { id: 'prolog', akt: 0, typ: 'scen', krita: true, namn: 'Prolog: klassrummet', datum: 'november 1864', ym: [1864, 11],
     kort: 'En saga om en klass vid de stora floderna, och om en ångare som förs tillbaka till Asunción.',
     text: function () { var t = FT.TAL && FT.TAL.scen ? FT.TAL.scen('Introt').map(function (r) { return r.text; }) : []; t.push(PROLOG_SLUT); return t; },
     tal: function () { var t = FT.TAL && FT.TAL.scen ? FT.TAL.scen('Introt').map(function (r) { return r.id; }) : []; t.push('krig_prolog_1'); return t; },
     egenText: [PROLOG_SLUT],
-    svar: 'Krita på svarta tavlan, animerat. Spelaren ska förstå vad Paraguay var före kriget och vad som gick förlorat: skuldfriheten, järnvägen, industrin och en stor del av landet. Järnvägsstationen i Asunción ska vara med, där vagnarna står kvar men spåren är borta. Det ska märkas att landet gjorde något rätt, utan att López glorifieras.',
+    svar: 'Krita på svarta tavlan, animerat. Spelaren ska förstå vad Paraguay var före kriget och vad som gick förlorat: skuldfriheten, järnvägen, industrin och en stor del av landet. Järnvägsstationen i Asunción ska vara med, där vagnarna står kvar men spåren är borta. Det ska märkas att landet gjorde något rätt, utan att López glorifieras. Byggt.',
     till: function () { return 'val_ns'; } },
   { id: 'val_ns', akt: 0, typ: 'val', namn: 'Norr eller söder?', datum: 'december 1864', ym: [1864, 12],
     kort: 'Armén står redo. Mato Grosso i norr, eller Paraguays vänner i Uruguay i söder?',
@@ -105,7 +105,7 @@ var N = [
   { id: 'val_kolonn', akt: 0, typ: 'val', namn: 'Vilken kolonn?', datum: 'augusti 1865', ym: [1865, 8], fore: ['cuevas'],
     kort: 'Två kolonner går söderut längs Uruguayfloden, en på var strand. Du kan bara leda den ena.',
     text: ['Två kolonner går söderut längs Uruguayfloden, en på var strand: Estigarribia med huvudstyrkan mot Uruguaiana på den östra, major Duarte med omkring 3 000 man mot Yatay på den västra.', 'Du kan bara vara på ett ställe. Den andra kolonnen får klara sig själv.'],
-    oklart: 'Den kolonn du inte leder avgörs just nu av en enkel regel: den går under som i historien, om inte Urquiza-uppdraget har lyckats eller Paysandú har hållit. Är det rätt regel, eller ska båda slagen spelas?',
+    svar: 'Spelaren leder alltid den ena kolonnen själv. Den andra leds av en AI-officer som får sin order i fritext, som kaptenerna vid Riachuelo. Med ordern följer en gammal karta över området, truppens styrkor och svagheter och en kort lathund om tidens vapen (räckvidd, och vad de klarar och inte klarar). Den som inte vill skriva väljer en färdig order. Förslag från Claude: officerarna tolkar ordern efter sitt temperament.',
     val: [
       { id: 'uruguaiana', text: 'Led Estigarribia mot Uruguaiana', hjalp: 'Den östra stranden, in i Rio Grande do Sul.', till: 'uruguaiana' },
       { id: 'yatay', text: 'Led Duarte vid Yatay', hjalp: 'Den västra stranden, mot Flores mångdubbelt starkare armé.', till: 'yatay' }] },

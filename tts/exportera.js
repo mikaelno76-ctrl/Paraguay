@@ -70,7 +70,7 @@ md.push('Det här manuset samlar varje replik och all berättarröst i fälttåg
 md.push('');
 md.push('Rollfigurerna talar spanska, och spelet visar den svenska översättningen som text. Berättaren och budbäraren talar svenska.');
 md.push('');
-md.push('**Omfång:** ' + rader.length + ' repliker, ' + tecken.toLocaleString('sv-SE') + ' tecken, ungefär ' + Math.round(sek / 60) + ' minuter tal. Repliker märkta *utkast* hör till delar som inte är byggda än (introt och sluten).');
+md.push('**Omfång:** ' + rader.length + ' repliker, ' + tecken.toLocaleString('sv-SE') + ' tecken, ungefär ' + Math.round(sek / 60) + ' minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).');
 md.push('');
 md.push('## Röster');
 md.push('');

@@ -167,6 +167,11 @@ function ritaNu() {
       '<button class="knapp gron" data-kr="slut">Se slutet</button><button class="knapp" data-kr="om">Börja om kriget</button>';
     return;
   }
+  if (n.typ === 'scen' && n.krita && FT.Krita && !TEST) {
+    e.innerHTML = huvud(n) + '<p>' + esc(inf.kort) + '</p><button class="knapp gron" data-kr="prolog">Se prologen ›</button>' +
+      '<details class="kr-forkl" style="margin-top:12px"><summary>Läs texten i stället</summary>' + stycken(K.text(n)) + '<button class="knapp" data-kr="fortsatt">Fortsätt ›</button></details>';
+    return;
+  }
   if (n.typ === 'scen') {
     h = huvud(n) + stycken(K.text(n)) + kravRad() + oklartRad(n.oklart) +
       '<button class="tal-knapp" data-kr="las" style="display:none">🔊 Läs upp</button>' +
@@ -277,11 +282,12 @@ function ritaMer() {
   e.innerHTML = '<button class="knapp liten" data-kr="oklart">Vad är oklart? (' + ok.length + ' frågor)</button>' +
     (K.doltOppet(sett) ? '<button class="knapp liten" data-kr="dolt">Det dolda slutet</button>' : '') +
     (HELA ? '<a class="knapp liten" href="storkarta.html">Storkartan (äldre läge)</a>' : '') +
+    (FT.Krita ? '<button class="knapp liten" data-kr="prolog-igen">Se prologen igen</button>' : '') +
     '<button class="knapp liten" data-kr="om">Börja om kriget</button>';
 }
 
 // ═════════ Uppdragen knackar på ═════════
-function modalOppen() { return (window.PulsenUI && PulsenUI.oppen()) || !!document.querySelector('.pls-bak, #kr-minne'); }
+function modalOppen() { return (window.PulsenUI && PulsenUI.oppen()) || !!document.querySelector('.pls-bak, #kr-minne, #krita:not(.ut)'); }
 function pakampanj() { var s = $('s-kampanj'); return s && s.style.display !== 'none'; }
 function knacka(besok) {
   if (S.slut || modalOppen() || !pakampanj() || !window.PulsenUI) return;
@@ -377,6 +383,7 @@ function slutSkarm(typ, s) {
   if (s && s.sjukhus && (typ === 'mildare' || typ === 'historia')) ids.push('slut_sjukhus');
   h = '<div class="under">' + (typ === 'dolt' ? 'Efter tre krig' : 'Krigets slut · ' + (s ? s.ar : '')) + '</div><h1>' + esc(exil ? 'Exilen' : sl.rubrik) + '<span class="kr-marke kr-utkast">utkast</span></h1>';
   ids.forEach(function (id) { h += styckaUpp(talText(id)).map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join(''); });
+  var stn = typ === 'dolt' ? null : typ; if (stn && FT.Krita) { ids.push('slut_station_' + stn); h += '<div class="kt-slutbild" id="sl-station"></div>'; }
   h += '<button class="tal-knapp" data-kr="slutlas" data-ids="' + ids.join(',') + '" style="display:none">🔊 Läs upp</button>';
   if (typ !== 'dolt' && s) {
     var slag = S.logg.filter(function (l) { return l.grad && K.nod(l.id).typ !== 'samtal'; }), rak = { lysande: 0, seger: 0, taktisk: 0, nederlag: 0 };
@@ -397,8 +404,16 @@ function slutSkarm(typ, s) {
   $('sl-inne').innerHTML = h;
   FT.UI.visa('s-slut'); visarSlut = true;
   $('s-slut').scrollTop = 0;
+  if ($('sl-station')) stationNar($('sl-station'), stn);
   if (window.PulsenUI && $('sl-brev')) PulsenUI.brev($('sl-brev'));
   if (FT.Tal) FT.Tal.finns(ids[0]).then(function (f) { var b = $('sl-inne').querySelector('[data-kr=slutlas]'); if (f && b) { b.style.display = ''; FT.Tal.foljd(ids); } });
+}
+// Stationen börjar ritas först när spelaren har läst sig ner till den
+function stationNar(el, typ) {
+  el.style.minHeight = Math.round((el.clientWidth || 600) * 0.64) + 'px';
+  function nu() { el.style.minHeight = ''; FT.Krita.slutbild(el, typ); }
+  if (!window.IntersectionObserver) return nu();
+  var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { o.disconnect(); nu(); } }, { threshold: 0.3 }); o.observe(el);
 }
 U.visaSlut = function () {
   if (!S.slut) return;
@@ -436,6 +451,8 @@ function tryck(ev) {
   var a = b.getAttribute('data-kr'), n = K.nu(S);
   if (FT.Ljud) { try { FT.Ljud.vack(); FT.Ljud.klick(); } catch (e) {} }
   if (a === 'fortsatt') { if (n.minne) minnesstund(n, function () { avgor(null); }); else avgor(null); }
+  else if (a === 'prolog') FT.Krita.prolog({ klar: function () { if (!S.slut && K.nu(S).krita) avgor(null); } });
+  else if (a === 'prolog-igen') FT.Krita.prolog({ knapp: 'Tillbaka ›' });
   else if (a === 'las') { if (FT.Tal) FT.Tal.foljd(K.tal(n)); }
   else if (a === 'slutlas') { if (FT.Tal) FT.Tal.foljd(b.getAttribute('data-ids').split(',')); }
   else if (a === 'val') {
@@ -463,7 +480,7 @@ function tryck(ev) {
     try { of.scrollIntoView({ block: 'center' }); } catch (x) {}
   }
   else if (a === 'om-nej') { if ($('kr-omfraga')) $('kr-omfraga').innerHTML = ''; if ($('sl-omfraga')) $('sl-omfraga').innerHTML = ''; }
-  else if (a === 'om-ja') borjaOm();
+  else if (a === 'om-ja') { borjaOm(); if (FT.Krita && !TEST) FT.Krita.prolog({ klar: function () { if (!S.slut && K.nu(S).krita) avgor(null); } }); }
 }
 document.addEventListener('click', tryck);
 

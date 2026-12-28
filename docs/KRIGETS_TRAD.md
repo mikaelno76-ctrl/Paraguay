@@ -28,17 +28,17 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
 
 - **Spelbart nu (6 slag och moment, 1 uppdrag):** Ilmarschen mot Paysandú, Riachuelo, Estero Bellaco, Första Tuyutí, Driv dem i floden, Curupayty, Shamanen och templet.
 - **Skisser (29 slag, moment och samtal, och 9 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
-- **Utkast (6 scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.
+- **Utkast (5 scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.
 - Märkningen syns i spelet som SKISS, UTKAST och VAD OM, och varje oklar punkt står under sin nod.
 
 ## Trädet akt för akt
 
 ### Akt I: Offensiven (1864–1865)
 
-- **Prolog: klassrummet** (november 1864) · scen · UTKAST  
+- **Prolog: klassrummet** (november 1864) · scen  
   En saga om en klass vid de stora floderna, och om en ångare som förs tillbaka till Asunción.
     - → Norr eller söder?
-    - **Bestämt:** Krita på svarta tavlan, animerat. Spelaren ska förstå vad Paraguay var före kriget och vad som gick förlorat: skuldfriheten, järnvägen, industrin och en stor del av landet. Järnvägsstationen i Asunción ska vara med, där vagnarna står kvar men spåren är borta. Det ska märkas att landet gjorde något rätt, utan att López glorifieras.
+    - **Bestämt:** Krita på svarta tavlan, animerat. Spelaren ska förstå vad Paraguay var före kriget och vad som gick förlorat: skuldfriheten, järnvägen, industrin och en stor del av landet. Järnvägsstationen i Asunción ska vara med, där vagnarna står kvar men spåren är borta. Det ska märkas att landet gjorde något rätt, utan att López glorifieras. Byggt.
 - **Norr eller söder?** (december 1864) · vägval  
   Armén står redo. Mato Grosso i norr, eller Paraguays vänner i Uruguay i söder?
     - *Norrut, mot Mato Grosso* → Fort Coimbra. Som i historien: Fort Coimbra och krutförråden.
@@ -68,7 +68,7 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
   Två kolonner går söderut längs Uruguayfloden, en på var strand. Du kan bara leda den ena.
     - *Led Estigarribia mot Uruguaiana* → Uruguaiana. Den östra stranden, in i Rio Grande do Sul.
     - *Led Duarte vid Yatay* → Yatay. Den västra stranden, mot Flores mångdubbelt starkare armé.
-    - **Oklart:** Den kolonn du inte leder avgörs just nu av en enkel regel: den går under som i historien, om inte Urquiza-uppdraget har lyckats eller Paysandú har hållit. Är det rätt regel, eller ska båda slagen spelas?
+    - **Bestämt:** Spelaren leder alltid den ena kolonnen själv. Den andra leds av en AI-officer som får sin order i fritext, som kaptenerna vid Riachuelo. Med ordern följer en gammal karta över området, truppens styrkor och svagheter och en kort lathund om tidens vapen (räckvidd, och vad de klarar och inte klarar). Den som inte vill skriva väljer en färdig order. Förslag från Claude: officerarna tolkar ordern efter sitt temperament.
 - **Uruguaiana** (augusti–18 september 1865) · slag · SKISS  
   Estigarribias kolonn stängs in i den brasilianska staden och kapitulerar inför kejsar Pedro II, Mitre och Flores.
     - lysande seger, seger → Vägen mot Porto Alegre
@@ -354,16 +354,16 @@ Shamanen och templet går att spela. De andra uppdragen är skisser: kortet med 
 
 Frågor som har fått sitt svar. Numren ligger fast.
 
-1. **Akt I: Prolog: klassrummet.** Krita på svarta tavlan, animerat. Spelaren ska förstå vad Paraguay var före kriget och vad som gick förlorat: skuldfriheten, järnvägen, industrin och en stor del av landet. Järnvägsstationen i Asunción ska vara med, där vagnarna står kvar men spåren är borta. Det ska märkas att landet gjorde något rätt, utan att López glorifieras.
+1. **Akt I: Prolog: klassrummet.** Krita på svarta tavlan, animerat. Spelaren ska förstå vad Paraguay var före kriget och vad som gick förlorat: skuldfriheten, järnvägen, industrin och en stor del av landet. Järnvägsstationen i Asunción ska vara med, där vagnarna står kvar men spåren är borta. Det ska märkas att landet gjorde något rätt, utan att López glorifieras. Byggt.
+2. **Akt I: Vilken kolonn?** Spelaren leder alltid den ena kolonnen själv. Den andra leds av en AI-officer som får sin order i fritext, som kaptenerna vid Riachuelo. Med ordern följer en gammal karta över området, truppens styrkor och svagheter och en kort lathund om tidens vapen (räckvidd, och vad de klarar och inte klarar). Den som inte vill skriva väljer en färdig order. Förslag från Claude: officerarna tolkar ordern efter sitt temperament.
 14. **Uppdrag: Shamanen och templet.** Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.
 
 ## Det som är oklart
 
-Här är alla 32 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 31 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### I trädet
 
-2. **Akt I: Vilken kolonn?** Den kolonn du inte leder avgörs just nu av en enkel regel: den går under som i historien, om inte Urquiza-uppdraget har lyckats eller Paysandú har hållit. Är det rätt regel, eller ska båda slagen spelas?
 3. **Akt II: Yataytí Corá: samtalet med Mitre.** Samtalet är en enkel flervalsversion. Ska det bli ett riktigt AI-samtal i flera rundor, som i den nya diplomatin?
 4. **Akt II: Fred med Argentina.** Fredsförhandlingen är bara en text som avgörs av sparade poäng. Ska den bli ett samtal att spela, och vad får Argentina?
 5. **Akt III: Koleran.** Momentet är inte byggt. Tanken är att återanvända lägerplaneringen från marschen (sjukhus, kök, latriner) och låta fältmedicinen i forskningsträdet väga in. Vad ska avgöra betyget?

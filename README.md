@@ -12,7 +12,7 @@ trädet i [docs/KRIGETS_TRAD.md](docs/KRIGETS_TRAD.md), där det också står va
 ## Sidorna (ligger i rotmappen)
 | Fil | Vad |
 |---|---|
-| `falttag.html` | **Kriget** – navet. Fem akter, vägval, uppdrag som knackar på och sex slut. Härifrån startas slagen, marschen och Riachuelo. Se `docs/KRIGETS_TRAD.md` och `docs/FALTTAGET.md` |
+| `falttag.html` | **Kriget** – navet. Fem akter, vägval, uppdrag som knackar på och sex slut. Härifrån startas slagen, marschen och Riachuelo. Börjar med kritprologen. Se `docs/KRIGETS_TRAD.md`, `docs/FALTTAGET.md` och `docs/KRITAN.md` |
 | `storkarta.html` | Storkartan (äldre läge): öppen karta med provinser och månadsdrag. Hör inte längre till krigets gång |
 | `diplomati.html` | Diplomati |
 | `slag.html` | Slagscener (den äldre versionen, finns kvar tills Fälttåget ersätter den) |

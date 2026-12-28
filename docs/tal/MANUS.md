@@ -4,7 +4,7 @@ Det här manuset samlar varje replik och all berättarröst i fälttåget, utom 
 
 Rollfigurerna talar spanska, och spelet visar den svenska översättningen som text. Berättaren och budbäraren talar svenska.
 
-**Omfång:** 174 repliker, 19 136 tecken, ungefär 23 minuter tal. Repliker märkta *utkast* hör till delar som inte är byggda än (introt och sluten).
+**Omfång:** 183 repliker, 20 517 tecken, ungefär 24 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
 
 ## Röster
 
@@ -39,33 +39,49 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 ## Introt
 
-**Berättaren** *(utkast)* · `intro_01`
+**Berättaren** · `intro_01`
 
-> Det fanns en gång en klass vid de stora floderna. Där fanns två som alltid hade bestämt. De slogs om platsen längst bak, och de andra fick välja sida.
+> I Asunción finns en järnvägsstation. Den är vacker, och den är tyst. Där inne står vagnarna kvar, putsade och klara, som om någon strax skulle kliva på.
 
-**Berättaren** *(utkast)* · `intro_02`
+**Berättaren** · `intro_02`
 
-> Längst in, där floden smalnar, satt en tredje. Han pratade inte mycket. Han byggde i stället: ett eget litet tåg, en egen tråd att skicka bud längs, en egen smedja där järnet glödde. Han lånade aldrig en krona av någon.
+> Men utanför tar spåren slut. Man kan stå där en bra stund och undra. Vart ledde de? Och vem tog resten?
 
-**Berättaren** *(utkast)* · `intro_03`
+**Berättaren** · `intro_03`
 
-> Han blev stark. Han blev beundrad. Och någonstans på vägen började han tro att också han borde få bestämma.
+> För att förstå det får man gå långt tillbaka, till en klass vid de stora floderna. Där fanns två som alltid hade bestämt. De var störst, de satt vid fönstret mot havet, och de tålde inte varandra.
 
-**Berättaren** *(utkast)* · `intro_04`
+**Berättaren** · `intro_04`
 
-> En dag tog han det han ansåg var hans. De två vid fönstret skulle aldrig kunna enas, tänkte han. De hade ju hatat varandra i alla år.
+> Längst in, där floden smalnar, satt en tredje. Han hade ärvt platsen efter sin far, och fadern hade inte bråkat om fönstret. Han hade byggt. En järnväg. En tråd att skicka bud längs. En smedja där järnet glödde. Ett varv för egna ångare.
 
-**Berättaren** *(utkast)* · `intro_05`
+**Berättaren** · `intro_05`
 
-> Men det finns ett lim som är starkare än vänskap. Det är rädslan för den som blir för stark.
+> Han lånade ingenjörer från England, men aldrig pengar. Det var ingen fri klass, för fadern bestämde allt. Men det som stod där hade folket byggt själva, och det var betalt.
 
-**Berättaren** *(utkast)* · `intro_06`
+**Berättaren** · `intro_06`
 
-> Det som började som ett bråk i en klass blev fem år av krig. Ingen var helt utan skuld. Och ingen kom därifrån som de gick in, han längst in minst av alla.
+> Så dog fadern, och sonen ärvde kritan. Han var stolt över allt som stod där, och det hade han rätt att vara. Men han ville mer än så. Han ville att de stora skulle räkna med honom.
 
-**Berättaren** *(utkast)* · `intro_07`
+**Berättaren** · `intro_07`
 
-> Det här är ingen berättelse om hjältar och skurkar. Det är en berättelse om vad det kostar när ingen backar.
+> En dag gav sig den ene av de stora på den minsta i klassen. Då reste sig pojken längst in och slog till, först åt det ena hållet och sedan åt det andra. De två vid fönstret skulle aldrig hålla ihop, tänkte han. De hade ju hatat varandra i alla år.
+
+**Berättaren** · `intro_08`
+
+> Men det finns ett lim som är starkare än vänskap. Det är rädslan för den som blir för stark. De två gick ihop, och den minsta fick följa med.
+
+**Berättaren** · `intro_09`
+
+> Sedan kom svampen. Den tog smedjan. Den tog varvet. Den tog en stor bit av golvet han stod på. Och den tog människor, så många att ingen riktigt har kunnat räkna dem.
+
+**Berättaren** · `intro_10`
+
+> Järnvägen blev kvar, men den såldes för att betala kriget. Tågen gick i många år till, långsammare och långsammare, tills de stannade för gott.
+
+**Berättaren** · `intro_11`
+
+> Det här är ingen berättelse om hjältar och skurkar. Det är en berättelse om vad ett land hann bygga, och vad det kostar när ingen backar.
 
 ## Maskinrummet
 
@@ -246,6 +262,28 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 **Berättaren** *(utkast)* · `slut_exil`
 
 > Vid Cerro Corá bröt resterna av armén igenom och försvann norrut genom skogarna, mot Bolivia. Det ändrade ingenting och allt. Paraguay var slaget och ockuperat, precis som i historien. Men någonstans bortom Chaco fanns en fana, en regering i exil och några hundra man som aldrig hade kapitulerat. I klassrummet står en bänk tom. Ingen vet om han kommer tillbaka, och ingen vet om de vill det.
+
+## Slutet: stationen
+
+**Berättaren** · `slut_station_svard`
+
+> Spåren ligger kvar utanför stationen i Asunción, och tåget går i tid. Det är gott om plats i vagnarna.
+
+**Berättaren** · `slut_station_bordet`
+
+> Utanför stationen i Asunción delar sig spåren. På skyltarna står namn på städer i andra länder.
+
+**Berättaren** · `slut_station_folket`
+
+> På perrongen i Asunción trängs folk med korgar och höns. Tåget är försenat, och ingen av dem gör honnör.
+
+**Berättaren** · `slut_station_mildare`
+
+> Utanför stationen i Asunción är spåren trasiga. Men någon har lagt dit en ny sliper.
+
+**Berättaren** · `slut_station_historia`
+
+> Vagnarna står kvar på stationen i Asunción. Utanför finns inga spår. Nu vet du varför.
 
 ## Slutet: det dolda slutet
 
