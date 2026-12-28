@@ -418,7 +418,7 @@ K.UPPDRAG = [
     misslyckat: { text: 'En vakt hostar vid fel tillfälle. Villalba får med sig alla hem, men förrådet står kvar.' } },
   { id: 'bron', akt: 3, axel: 'svard', namn: 'Bron vid Ytororó', vid: ['ytororo'], status: 'skiss',
     kort: 'Minera bron innan Caxias kår kommer över.',
-    oklart: 'Inte byggt. På tavlan står också alternativet att hålla bron öppen för reträtten. Ska det vara ett val i uppdraget?',
+    svar: 'Ja, ett val i sista stund. Laddningarna läggs på natten; på morgonen ser man Caxias soldater komma med stubintråden i handen. Spräng i rätt ögonblick och kåren delas, eller låt bron stå så hinner fler av de egna hem (folkets stöd). Inget val är fel, och man får inte veta vad det andra hade gett. Inte byggt.',
     besok: { titel: 'Kapten Medina, ingenjörstrupperna', plats: 'Med lera upp till knäna och en krutkagge under armen', figur: 'kepi', halsning: 'Señor.', halsningSv: 'Señor.',
       text: 'Caxias har gått runt oss genom Chaco och kommer söderifrån. Det finns en enda bro över bäcken Ytororó. Ge mig en natt, så minerar jag den. Spränger vi i rätt ögonblick står hans kår delad på var sin sida.',
       ja: 'Minera bron', nej: 'Inte nu' },
