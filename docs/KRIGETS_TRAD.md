@@ -156,7 +156,7 @@ Uppdrag som kan knacka på i akten: Natten i Chacoskogen, Ner till pampan.
   Två främlingar kommer genom linjerna med fredsförslag: Washburn från Förenta staterna och Gould från den brittiska legationen.
     - *Lägg allt du har sparat på bordet* → Dörr: Bordet 1867. Med Lima, La Paz och Santiago bakom dig kan du kräva en annan sista punkt. Kräver Diplomati 6.
     - *Tacka nej* → Andra Tuyutí. Som i historien.
-    - **Oklart:** Medlarna är bara ett val. Ska Goulds besök bli ett samtal att spela, och hur ser en fred ut där López får stanna?
+    - **Bestämt:** Natten innan López ska svara Gould får spelaren tala med honom i hans tält. Han går inte med på att lämna landet, och samtalet leder inte till något där och då. Vinsten är argument för demokratin till duellen i palatset, fler ju längre samtalet hålls vid liv. Vägen till Bordet 1867 finns kvar vid sidan av. Se docs/MEDLARNA.md. Inte byggt än.
 - **Dörr: Bordet 1867** · dörr  
   Med vänner i Anderna kan Paraguay sluta fred på egna villkor.
 - *Under tiden: Tatayibá (21 okt 1867). Caballeros rytteri lockas i bakhåll av brasilianskt kavalleri utanför Humaitá.*
@@ -359,15 +359,15 @@ Frågor som har fått sitt svar. Numren ligger fast.
 3. **Akt II: Yataytí Corá: samtalet med Mitre.** Spelaren väljer mellan färdiga repliker och ett riktigt AI-samtal. Mitre har lovat sina allierade att inte sluta fred på egen hand. Målet är därför att få honom att vilja ha fred, inte att lova den. Vill han inte är samtalet misslyckat. Lovar han fred bryter han sitt ord, och då störtas han i en kupp som Brasilien och Coloradopartiet i Uruguay ligger bakom. Den nya regeringen viker aldrig, och diplomatin är förlorad om inte Bolivia, Peru, Chile och Ecuador alla går med. Hela idén står i docs/MITRE.md. Inte byggt än.
 4. **Akt II: Fred med Argentina.** En förhandling att spela, med tre saker att lägga på bordet: omstritt land som Misiones, fri sjöfart på floden, och att López själv avgår. Det tredje är det enda som säkert övertygar Mitre. Den som vill behålla López måste betala med land och flod, ha sparat mycket diplomati och förhandla nästan felfritt. Gratis blir freden aldrig. Det ska vara extremt svårt, en fjäder i hatten för den som vill vinna på alla sätt. Se docs/MITRE.md. Inte byggt än.
 5. **Akt III: Koleran.** En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna får högre motivation, eftersom de känner att de är de goda, och fiendens soldater förlorar 5, så att de träffar sämre. Se docs/KOLERAN.md. Inte byggt än.
+6. **Akt III: Medlarna.** Natten innan López ska svara Gould får spelaren tala med honom i hans tält. Han går inte med på att lämna landet, och samtalet leder inte till något där och då. Vinsten är argument för demokratin till duellen i palatset, fler ju längre samtalet hålls vid liv. Vägen till Bordet 1867 finns kvar vid sidan av. Se docs/MEDLARNA.md. Inte byggt än.
 14. **Uppdrag: Shamanen och templet.** Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.
 
 ## Det som är oklart
 
-Här är alla 28 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 27 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### I trädet
 
-6. **Akt III: Medlarna.** Medlarna är bara ett val. Ska Goulds besök bli ett samtal att spela, och hur ser en fred ut där López får stanna?
 7. **Akt III: Passagen vid Humaitá.** Strandbatterier och en kedja mot pansarskepp. Ska det bli ett eget moment (som strandkanonerna i resan nerför floden, fast från andra hållet) i stället för ett vanligt slag?
 8. **Akt III: Kanoterna mot pansarskeppen.** Nattlig äntring med kanoter. Vanligt slag, eller ett eget moment där man smyger fram och äntrar?
 9. **Akt III: Humaitás fall.** Utrymningen över floden och kapitulationen på Isla Poí. Slag, reträttmoment eller en scen?

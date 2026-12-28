@@ -24,9 +24,9 @@ När gåtan är löst dör de fortfarande på andra sidan. Spelaren väljer om e
 
 Tanken är att man alltid får något för det, vilken väg man än går. Den som hjälper ska inte bestraffas för det. Spelet ska inte göra spelaren cynisk.
 
-## Claudes förslag (inte godkänt än)
+## Claudes förslag (godkänt)
 
-- **En frestelse för den som låter bli.** Sjukdomen fortsätter hos fienden, som blir färre i nästa slag men slåss med full motivation. Det är en kortsiktig vinst. I längden lönar det sig alltid mer att skicka budet.
+- **En frestelse för den som låter bli.** Sjukdomen fortsätter hos fienden, som blir färre i nästa slag men slåss med full motivation. Det är en kortsiktig vinst. I längden lönar det sig mer att skicka budet, men det ska finnas något att vinna och förlora på båda sätten. Balansen går före moralkakorna.
 
 ## Att lösa när det byggs
 

@@ -206,7 +206,7 @@ var N = [
   { id: 'medlarna', akt: 2, typ: 'val', status: 'utkast', namn: 'Medlarna', datum: '1867', ym: [1867, 8], fore: ['laguna'],
     kort: 'Två främlingar kommer genom linjerna med fredsförslag: Washburn från Förenta staterna och Gould från den brittiska legationen.',
     text: ['1867 kommer två främlingar genom linjerna. Washburn, Förenta staternas minister i Asunción, försöker medla på våren. På sensommaren kommer Gould, sekreterare vid den brittiska legationen i Buenos Aires, med ett färdigt förslag: fred, och López reser till Europa.', 'De allierade kan tänka sig villkoren. Allt hänger på den sista punkten.'],
-    oklart: 'Medlarna är bara ett val. Ska Goulds besök bli ett samtal att spela, och hur ser en fred ut där López får stanna?',
+    svar: 'Natten innan López ska svara Gould får spelaren tala med honom i hans tält. Han går inte med på att lämna landet, och samtalet leder inte till något där och då. Vinsten är argument för demokratin till duellen i palatset, fler ju längre samtalet hålls vid liv. Vägen till Bordet 1867 finns kvar vid sidan av. Se docs/MEDLARNA.md. Inte byggt än.',
     val: [
       { id: 'spela', text: 'Lägg allt du har sparat på bordet', hjalp: 'Med Lima, La Paz och Santiago bakom dig kan du kräva en annan sista punkt.', till: 'd_bord_1867', puls: ['bordet', 1.2],
         krav: function (S, x) { return x.sp.dipl >= T.bord1867; }, kravText: function (S, x) { return 'Kräver Diplomati ' + T.bord1867 + ' (du har ' + x.sp.dipl + ').'; } },
