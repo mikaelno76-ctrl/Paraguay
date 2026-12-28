@@ -329,7 +329,7 @@ var N = [
   { id: 'h_brevet', akt: 4, typ: 'scen', hyp: true, status: 'utkast', namn: 'Kejsaren lyssnar', datum: 'våren 1869', ym: [1869, 3],
     kort: 'Vad om brevet nådde fram: listorna hamnar på kejsarens bord.',
     text: ['Vad om. Brevet nådde fram. I det låg listorna: stupade, sjuka, pojkar i för stora uniformer, nedtecknade av paraguayanska officerare som inte längre trodde på kriget. Caxias lade dem på kejsarens bord innan han drog sig tillbaka.', 'Kejsaren ger efter på en punkt. När López är fångad ska armén gå hem. Det blir ingen jakt genom bergen på det som finns kvar av ett folk.'],
-    oklart: 'Hur mycket ska spelaren få se av det som händer i Rio? Nu är det två stycken text.',
+    svar: 'Ett skrivbord, inte ett hov: bordet uppifrån i lampljus och av kejsaren bara händerna. Spelaren bläddrar i listorna, som handlar om det egna kriget, och sist kommer en pojkes namn, ålder och en för stor mössa. Pennan stryker en rad i ordern: jakten genom bergen. Omkring en minut, inga val. Inte byggt.',
     till: function () { return 'piribebuy'; } },
   { id: 'piribebuy', akt: 4, typ: 'slag', hist: 'nederlag', namn: 'Piribebuy', datum: '12 augusti 1869', ym: [1869, 8],
     till: function (S, g, x, not) { if (S.flag.brevet) { not.push('Piribebuy har fallit, och López grips på vägen österut. Armén går inte vidare upp i bergen.'); return 'd_mildare'; } return 'acosta'; } },

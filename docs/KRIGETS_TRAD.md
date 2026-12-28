@@ -249,7 +249,7 @@ Uppdrag som kan knacka på i akten: Bron vid Ytororó, Den skumma typen i hamnen
 - **Kejsaren lyssnar** (våren 1869) · scen · UTKAST · vad om  
   Vad om brevet nådde fram: listorna hamnar på kejsarens bord.
     - → Piribebuy
-    - **Oklart:** Hur mycket ska spelaren få se av det som händer i Rio? Nu är det två stycken text.
+    - **Bestämt:** Ett skrivbord, inte ett hov: bordet uppifrån i lampljus och av kejsaren bara händerna. Spelaren bläddrar i listorna, som handlar om det egna kriget, och sist kommer en pojkes namn, ålder och en för stor mössa. Pennan stryker en rad i ordern: jakten genom bergen. Omkring en minut, inga val. Inte byggt.
 - **Piribebuy** (12 augusti 1869) · slag · SKISS  
   Den provisoriska huvudstaden stormas av greven av Eu.
     - alla utfall → Acosta Ñu (eller Dörr: ett mildare slut när villkoret är uppfyllt)
@@ -379,16 +379,16 @@ Frågor som har fått sitt svar. Numren ligger fast.
 8. **Akt III: Kanoterna mot pansarskeppen.** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Den som har forskat fram blockbågen får ett ljudlöst skjutmoment före äntringen. Se docs/HUMAITA.md. Byggt.
 9. **Akt III: Humaitás fall.** Ett reträttmoment: festen som inte finns. Spelaren får en nästan tom fästning att verka full, med eldar, musik och en och annan kanon, medan folket smyger ut över floden. Var och en som räddas är en mindre som håller elden vid liv. Det slutar stilla, när en brasiliansk fältpräst vädjar till de sista att ge sig. Se docs/HUMAITA.md. Byggt.
 10. **Akt IV: Duellen i palatset.** Duell i Monkey Island-stil. Bra argument gör ingen till en bättre fäktare, men den som håller ut så länge att alla argument blir sagda vinner över de tre som står runt omkring. Inte byggt.
+11. **Akt V: Kejsaren lyssnar.** Ett skrivbord, inte ett hov: bordet uppifrån i lampljus och av kejsaren bara händerna. Spelaren bläddrar i listorna, som handlar om det egna kriget, och sist kommer en pojkes namn, ålder och en för stor mössa. Pennan stryker en rad i ordern: jakten genom bergen. Omkring en minut, inga val. Inte byggt.
 14. **Uppdrag: Shamanen och templet.** Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.
 23. **Uppdrag: Sjukhuset i Piribebuy.** Gómez plåstrar om barnen i ett minispel med bandage, där den som är tyst behöver hjälp först. Bloom och Takeda bär. Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hon bär också ut en sårad brasiliansk fånge. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. I det mildare slutet står flickan på perrongen. Styrningen på bakvägen, att spelaren håller kvar under omfamningen och fångens replik vid dörren är Claudes val och kan ändras. Se docs/SJUKHUSET.md. Byggt.
 
 ## Det som är oklart
 
-Här är alla 22 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 21 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### I trädet
 
-11. **Akt V: Kejsaren lyssnar.** Hur mycket ska spelaren få se av det som händer i Rio? Nu är det två stycken text.
 12. **Akt V: Acosta Ñu.** Minnesstunden är text och tystnad. Ska den ha en bild (slätten, ett kors, namn), och ska Rojas och Bloom synas?
 13. **Akt V: Genombrottet.** Genombrottet mot Bolivia leder nu till en variant av det historiska slutet (exilen). Ska det vara ett eget slut?
 
