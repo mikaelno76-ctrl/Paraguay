@@ -410,7 +410,7 @@ K.UPPDRAG = [
     misslyckat: { text: 'Någon har varnat polisen. Du ser lyktorna i tid och går förbi som om du vore på väg någon annanstans. Lapparna slutar komma en tid.' } },
   { id: 'krut', akt: 2, axel: 'svard', namn: 'Krutförrådet i Tuyutí', vid: ['medlarna', 'tuyuti2'], status: 'skiss',
     kort: 'Smyg in i det allierade lägret och spräng förrådet natten före anfallet.',
-    oklart: 'Inte byggt. Krypskyttet med Villalba finns som prototyp i 3D-uppdraget. Ska det här bli smygande, krypskytte eller ett tidspussel?',
+    svar: 'Tidspussel med ett enda skott: spana på vakternas ronder i kikaren, ge var och en av de fyra en väg och ett klockslag, se planen rulla, och Villalba har en kula om något går snett. Det ska förklaras väl, så att ingen undrar vad man ska göra: man får tid att titta och läsa innan något sätter igång. Inte byggt.',
     besok: { titel: 'Cabo Elena Villalba', plats: 'Skarpskytten har legat tre dygn i gräset framför de allierade linjerna', figur: 'hatt', halsning: 'Mi señor.', halsningSv: 'Min herre.',
       text: 'Jag har räknat vagnarna. Allt deras krut ligger i ett och samma förråd mitt i lägret vid Tuyutí, och vakterna byts vid midnatt. Ge mig fyra man och en mörk natt, så får general Barrios anfalla ett läger utan krut.',
       ja: 'Ge henne natten', nej: 'Inte nu' },

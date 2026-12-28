@@ -322,7 +322,7 @@ Shamanen och templet, Sjukhuset i Piribebuy går att spela. De andra uppdragen �
 - **Uppdragsgivare:** Cabo Elena Villalba. Skarpskytten har legat tre dygn i gräset framför de allierade linjerna.
 - **Vad det gäller:** Smyg in i det allierade lägret och spräng förrådet natten före anfallet.
 - **Om det lyckas:** Teknik +1: det allierade krutet är borta. Lägret vid Tuyutí står utan krut. Läget: litet övertag.
-- **Oklart:** Inte byggt. Krypskyttet med Villalba finns som prototyp i 3D-uppdraget. Ska det här bli smygande, krypskytte eller ett tidspussel?
+- **Bestämt:** Tidspussel med ett enda skott: spana på vakternas ronder i kikaren, ge var och en av de fyra en väg och ett klockslag, se planen rulla, och Villalba har en kula om något går snett. Det ska förklaras väl, så att ingen undrar vad man ska göra: man får tid att titta och läsa innan något sätter igång. Inte byggt.
 
 ### Bron vid Ytororó
 
@@ -387,15 +387,15 @@ Frågor som har fått sitt svar. Numren ligger fast.
 16. **Uppdrag: Natten i Chacoskogen.** En kort berättelse med val och krypande skräck: visslingar, mörker, vilsenhet, så att man nästan ser sig om i rummet. Vissla tillbaka, håna eller lämna tobak, honung och caña. Offergåvan gör inte natten ofarlig, men den behöver inte bli splatter; närstriden får den som har brutit reglerna. Utgången räknas i kriget (folkets stöd). Inte byggt.
 17. **Uppdrag: Ner till pampan.** Ritt och sedan strid, ingen förhandling. I ritten får man tänka efter: hästarna kan inte jagas hur som helst, de behöver vatten och har en begränsad ork. Striden är lansar mot gevär, i skydd av dammet och medan fienden laddar om. Inte byggt.
 18. **Uppdrag: Papperslapparna.** Peka-och-klicka i tre korta kapitel (tryckpressen i källaren, torget och porten vid palatset), fem till tio minuter var. I varje kapitel lär man känna och hjälper en människa; de tre står sedan runt omkring i duellen. Argumenten hittas här, och fler kan fås vid andra tillfällen, framför allt natten i tältet. Inte byggt.
+19. **Uppdrag: Krutförrådet i Tuyutí.** Tidspussel med ett enda skott: spana på vakternas ronder i kikaren, ge var och en av de fyra en väg och ett klockslag, se planen rulla, och Villalba har en kula om något går snett. Det ska förklaras väl, så att ingen undrar vad man ska göra: man får tid att titta och läsa innan något sätter igång. Inte byggt.
 23. **Uppdrag: Sjukhuset i Piribebuy.** Gómez plåstrar om barnen i ett minispel med bandage, där den som är tyst behöver hjälp först. Bloom och Takeda bär. Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hon bär också ut en sårad brasiliansk fånge. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. I det mildare slutet står flickan på perrongen. Styrningen på bakvägen, att spelaren håller kvar under omfamningen och fångens replik vid dörren är Claudes val och kan ändras. Se docs/SJUKHUSET.md. Byggt.
 
 ## Det som är oklart
 
-Här är alla 15 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 14 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### Uppdragen
 
-19. **Uppdrag: Krutförrådet i Tuyutí.** Inte byggt. Krypskyttet med Villalba finns som prototyp i 3D-uppdraget. Ska det här bli smygande, krypskytte eller ett tidspussel?
 20. **Uppdrag: Bron vid Ytororó.** Inte byggt. På tavlan står också alternativet att hålla bron öppen för reträtten. Ska det vara ett val i uppdraget?
 21. **Uppdrag: Den skumma typen i hamnen.** Inte byggt. Ett samtal där man måste skilja lögn från sanning? Och ska priset tas från yerban i förrådet?
 22. **Uppdrag: Brevet till Caxias.** Inte byggt. En kedja av händer genom linjerna: smyguppdrag, eller ett pussel om vem man kan lita på?
