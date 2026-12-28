@@ -38,7 +38,7 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
 - **Prolog: klassrummet** (november 1864) · scen · UTKAST  
   En saga om en klass vid de stora floderna, och om en ångare som förs tillbaka till Asunción.
     - → Norr eller söder?
-    - **Oklart:** Introt är bara text än så länge. Ska klassrummet ritas och animeras, och i vilken stil?
+    - **Bestämt:** Krita på svarta tavlan, animerat. Spelaren ska förstå vad Paraguay var före kriget och vad som gick förlorat: skuldfriheten, järnvägen, industrin och en stor del av landet. Järnvägsstationen i Asunción ska vara med, där vagnarna står kvar men spåren är borta. Det ska märkas att landet gjorde något rätt, utan att López glorifieras.
 - **Norr eller söder?** (december 1864) · vägval  
   Armén står redo. Mato Grosso i norr, eller Paraguays vänner i Uruguay i söder?
     - *Norrut, mot Mato Grosso* → Fort Coimbra. Som i historien: Fort Coimbra och krutförråden.
@@ -350,13 +350,19 @@ Shamanen och templet går att spela. De andra uppdragen är skisser: kortet med 
 - **Historiskt slut** (Som det verkligen gick) · UTKAST. Berättarröst: `slut_historia` och `slut_exil` (Exilen), med tillägget `slut_sjukhus` om sjukhuset i Piribebuy tömdes. Texten börjar: "Det tog fem år. Det slutade vid Cerro Corá i norr, den första mars artonhundrasjuttio."
 - **Dolt slut** (Det dolda slutet) · UTKAST. Berättarröst: `slut_dolt`. Texten börjar: "Du har slagit tillbaka hårdare. Du har hittat vänner." **Oklart:** Det dolda slutet har bara ett utkast till text. Vad ska det egentligen vara: en epilog, en sista scen i klassrummet, något att spela?
 
+## Det som är bestämt
+
+Frågor som har fått sitt svar. Numren ligger fast.
+
+1. **Akt I: Prolog: klassrummet.** Krita på svarta tavlan, animerat. Spelaren ska förstå vad Paraguay var före kriget och vad som gick förlorat: skuldfriheten, järnvägen, industrin och en stor del av landet. Järnvägsstationen i Asunción ska vara med, där vagnarna står kvar men spåren är borta. Det ska märkas att landet gjorde något rätt, utan att López glorifieras.
+14. **Uppdrag: Shamanen och templet.** Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.
+
 ## Det som är oklart
 
-Här är alla 33 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 32 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### I trädet
 
-1. **Akt I: Prolog: klassrummet.** Introt är bara text än så länge. Ska klassrummet ritas och animeras, och i vilken stil?
 2. **Akt I: Vilken kolonn?** Den kolonn du inte leder avgörs just nu av en enkel regel: den går under som i historien, om inte Urquiza-uppdraget har lyckats eller Paysandú har hållit. Är det rätt regel, eller ska båda slagen spelas?
 3. **Akt II: Yataytí Corá: samtalet med Mitre.** Samtalet är en enkel flervalsversion. Ska det bli ett riktigt AI-samtal i flera rundor, som i den nya diplomatin?
 4. **Akt II: Fred med Argentina.** Fredsförhandlingen är bara en text som avgörs av sparade poäng. Ska den bli ett samtal att spela, och vad får Argentina?

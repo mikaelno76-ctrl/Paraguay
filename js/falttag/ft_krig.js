@@ -17,6 +17,7 @@
      status 'skiss'  inte byggt: avgörs tills vidare genom att spelaren väljer utfall
      status 'utkast' texten finns, men bild, ljud eller form saknas
      oklart: '...'   en fråga som behöver bestämmas (visas i spelet och i docs/KRIGETS_TRAD.md)
+     svar: '...'     det som har bestämts, i stället för oklart (samlas i docs/KRIGETS_TRAD.md)
 
    Ren logik utan DOM, så den kan provköras i Node (test/krig_test.js).
    Tillståndet S sparas av ft_krig_ui.js under nyckeln falttag_krig_v1. */
@@ -76,7 +77,7 @@ var N = [
     text: function () { var t = FT.TAL && FT.TAL.scen ? FT.TAL.scen('Introt').map(function (r) { return r.text; }) : []; t.push(PROLOG_SLUT); return t; },
     tal: function () { var t = FT.TAL && FT.TAL.scen ? FT.TAL.scen('Introt').map(function (r) { return r.id; }) : []; t.push('krig_prolog_1'); return t; },
     egenText: [PROLOG_SLUT],
-    oklart: 'Introt är bara text än så länge. Ska klassrummet ritas och animeras, och i vilken stil?',
+    svar: 'Krita på svarta tavlan, animerat. Spelaren ska förstå vad Paraguay var före kriget och vad som gick förlorat: skuldfriheten, järnvägen, industrin och en stor del av landet. Järnvägsstationen i Asunción ska vara med, där vagnarna står kvar men spåren är borta. Det ska märkas att landet gjorde något rätt, utan att López glorifieras.',
     till: function () { return 'val_ns'; } },
   { id: 'val_ns', akt: 0, typ: 'val', namn: 'Norr eller söder?', datum: 'december 1864', ym: [1864, 12],
     kort: 'Armén står redo. Mato Grosso i norr, eller Paraguays vänner i Uruguay i söder?',
@@ -316,7 +317,7 @@ K.doltOppet = function (sett) { return !!(sett && sett.svard && sett.bordet && s
 // ═════════ Uppdragen som knackar på ═════════
 // vid = de noder där uppdraget kan knacka på (när noden står på tur). axel = Pulsens väg.
 K.UPPDRAG = [
-  { id: 'templet', akt: 0, axel: 'svard', namn: 'Shamanen och templet', vid: ['corrientes', 'riachuelo'], status: 'klar', moment: 'askstenen', langd: 'ungefär en kvart', besvarad: true,
+  { id: 'templet', akt: 0, axel: 'svard', namn: 'Shamanen och templet', vid: ['corrientes', 'riachuelo'], status: 'klar', moment: 'askstenen', langd: 'ungefär en kvart', svar: 'Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.',
     kort: 'Över Río Apa med kajmaner och pirajer, genom djungeln, rakt in i ett jägarläger, ner i templet och till sist en närstrid. El Pombero har åskstenen, och han är törstig.',
     besok: { titel: 'Tamói, en gammal payé', plats: 'Payé Arandús gamle läromästare, från skogarna norr om Río Apa', figur: 'halmhatt', halsning: "Mba'éichapa, che ra'y.", halsningSv: 'Hur står det till, min son? (guaraní)',
       text: 'Långt norrut, där floden kommer ner ur bergen, står ett hus av sten som är äldre än spanjorerna. Där ligger Tupãs åsksten. De som kom för att ta den ligger kvar där, och de sover inte. Men den som bär stenen hem bär åskan med sig. Och ta med något starkt att dricka. Det säger jag inte för min egen skull.',
@@ -571,16 +572,18 @@ K.text = function (n) { return typeof n.text === 'function' ? n.text() : (n.text
 K.tal = function (n) { if (typeof n.tal === 'function') return n.tal(); return K.text(n).map(function (t, i) { return 'krig_' + n.id + '_' + (i + 1); }); };
 
 // Allt som är oklart, samlat (för spelet och för docs/KRIGETS_TRAD.md)
-K.oklart = function () {
+function fragor() {
   var ut = [];
-  N.forEach(function (n) { if (n.oklart) ut.push({ var: 'Akt ' + K.AKTER[n.akt].nr + ': ' + K.info(n.id).namn, fraga: n.oklart, id: n.id }); });
-  K.UPPDRAG.forEach(function (u) { if (u.oklart || u.besvarad) ut.push({ var: 'Uppdrag: ' + u.namn, fraga: u.oklart, id: u.id, klar: !u.oklart }); });
-  K.SLUTORDNING.forEach(function (k) { if (K.SLUT[k].oklart) ut.push({ var: 'Slut: ' + K.SLUT[k].namn, fraga: K.SLUT[k].oklart, id: k }); });
-  K.FRAGOR.forEach(function (f, i) { ut.push({ var: 'Hela spelet', fraga: f, id: 'fraga' + (i + 1) }); });
+  N.forEach(function (n) { if (n.oklart || n.svar) ut.push({ var: 'Akt ' + K.AKTER[n.akt].nr + ': ' + K.info(n.id).namn, fraga: n.oklart, id: n.id, klar: !n.oklart, svar: n.svar }); });
+  K.UPPDRAG.forEach(function (u) { if (u.oklart || u.svar) ut.push({ var: 'Uppdrag: ' + u.namn, fraga: u.oklart, id: u.id, klar: !u.oklart, svar: u.svar }); });
+  K.SLUTORDNING.forEach(function (k) { var sl = K.SLUT[k]; if (sl.oklart || sl.svar) ut.push({ var: 'Slut: ' + sl.namn, fraga: sl.oklart, id: k, klar: !sl.oklart, svar: sl.svar }); });
+  K.FRAGOR.forEach(function (f, i) { ut.push({ var: 'Hela spelet', fraga: f.svar ? null : f, id: 'fraga' + (i + 1), klar: !!f.svar, svar: f.svar }); });
   // Numren ligger fast även när en fråga har fått sitt svar, så att de stämmer med tavlan
   ut.forEach(function (o, i) { o.nr = i + 1; });
-  return ut.filter(function (o) { return !o.klar; });
-};
+  return ut;
+}
+K.oklart = function () { return fragor().filter(function (o) { return !o.klar; }); };
+K.bestamt = function () { return fragor().filter(function (o) { return o.klar; }); };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = FT;
 })(typeof window !== 'undefined' ? window : globalThis);

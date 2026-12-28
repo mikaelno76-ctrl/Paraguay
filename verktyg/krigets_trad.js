@@ -90,6 +90,7 @@ K.AKTER.forEach(function (a, ai) {
     u.push('  ' + inf.kort + krav(n));
     var g = grenar(n); if (g) u.push(g);
     if (n.oklart) u.push('    - **Oklart:** ' + n.oklart);
+    if (n.svar) u.push('    - **Bestämt:** ' + n.svar);
   });
   var upp = K.UPPDRAG.filter(function (x) { return x.akt === ai; });
   if (upp.length) { u.push(''); u.push('Uppdrag som kan knacka på i akten: ' + upp.map(function (x) { return x.namn; }).join(', ') + '.'); }
@@ -107,15 +108,21 @@ K.UPPDRAG.forEach(function (x) {
   u.push('- **Uppdragsgivare:** ' + x.besok.titel + '. ' + x.besok.plats + '.');
   u.push('- **Vad det gäller:** ' + x.kort);
   u.push('- **Om det lyckas:** ' + (not.join(' ') || 'ingen direkt följd') + (x.id === 'brevet' ? ' Öppnar scenen Kejsaren lyssnar och dörren till ett mildare slut.' : '') + (x.id === 'sjukhuset' ? ' Slutet får ett eget stycke om sjukhuset.' : ''));
-  u.push(x.status === 'klar' ? '- **Byggt:** se `docs/ASKSTENEN.md`.' : '- **Oklart:** ' + x.oklart);
+  u.push(x.status === 'klar' ? '- **Byggt:** se `docs/ASKSTENEN.md`.' : x.svar ? '- **Bestämt:** ' + x.svar : '- **Oklart:** ' + x.oklart);
 });
 u.push('');
 u.push('## Sluten');
 u.push('');
 K.SLUTORDNING.forEach(function (k) {
   var sl = K.SLUT[k], r = FT.TAL.rad(sl.tal);
-  u.push('- **' + sl.namn + '** (' + sl.rubrik + ') · UTKAST. Berättarröst: `' + sl.tal + '`' + (sl.talExil ? ' och `' + sl.talExil + '` (Exilen)' : '') + (k === 'mildare' || k === 'historia' ? ', med tillägget `slut_sjukhus` om sjukhuset i Piribebuy tömdes' : '') + '.' + (r ? ' Texten börjar: "' + r.text.split('. ').slice(0, 2).join('. ') + '."' : '') + (sl.oklart ? ' **Oklart:** ' + sl.oklart : ''));
+  u.push('- **' + sl.namn + '** (' + sl.rubrik + ') · UTKAST. Berättarröst: `' + sl.tal + '`' + (sl.talExil ? ' och `' + sl.talExil + '` (Exilen)' : '') + (k === 'mildare' || k === 'historia' ? ', med tillägget `slut_sjukhus` om sjukhuset i Piribebuy tömdes' : '') + '.' + (r ? ' Texten börjar: "' + r.text.split('. ').slice(0, 2).join('. ') + '."' : '') + (sl.oklart ? ' **Oklart:** ' + sl.oklart : sl.svar ? ' **Bestämt:** ' + sl.svar : ''));
 });
+u.push('');
+u.push('## Det som är bestämt');
+u.push('');
+u.push('Frågor som har fått sitt svar. Numren ligger fast.');
+u.push('');
+K.bestamt().forEach(function (o) { u.push(o.nr + '. **' + o.var + '.** ' + o.svar); });
 u.push('');
 u.push('## Det som är oklart');
 u.push('');
