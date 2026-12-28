@@ -316,7 +316,7 @@ var N = [
     till: function () { return 'duellen'; } },
   { id: 'duellen', akt: 3, typ: 'samtal', hyp: true, lageFri: true, status: 'skiss', namn: 'Duellen i palatset', datum: 'januari 1869', ym: [1869, 1],
     kort: 'En duell med värjor och ord mot López: varför är folkstyre den enda vägen framåt?',
-    oklart: 'Duellen är inte byggd. Tanken är Monkey Island-stil: argument som spelaren har samlat i uppdragen möter López motargument, och segern kommer när vakterna sänker vapnen. Var och när utspelar den sig, och hur samlas argumenten?',
+    svar: 'Duell i Monkey Island-stil. Bra argument gör ingen till en bättre fäktare, men den som håller ut så länge att alla argument blir sagda vinner över de tre som står runt omkring. Inte byggt.',
     utfall: [{ g: 'seger', t: 'Argumenten håller' }, { g: 'nederlag', t: 'López vinner ordduellen' }],
     till: function (S, g, x, not) { if (sg(g)) return 'd_folket'; not.push('López har ett svar på allt. Du förs i bojor efter honom upp i bergen.'); return 'caxias'; } },
   { id: 'd_folket', akt: 3, typ: 'dorr', slut: 'folket', ar: 1869, namn: 'Dörr: Folket', kort: 'Vakterna sänker vapnen, och folket avslutar kriget.' },
