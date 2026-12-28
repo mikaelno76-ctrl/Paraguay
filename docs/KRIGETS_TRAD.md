@@ -393,14 +393,14 @@ Frågor som har fått sitt svar. Numren ligger fast.
 22. **Uppdrag: Brevet till Caxias.** Ett pussel om tillit: vid varje led två möjliga bärare att iaktta en stund innan man väljer, och ett fel val märks först längre fram. Kapten Gómez bär det första ledet; hennes ärlighet är en styrka. Det får vara svårt, men ledtrådarna ska räcka för den som tittar noga. Inte byggt.
 23. **Uppdrag: Sjukhuset i Piribebuy.** Gómez plåstrar om barnen i ett minispel med bandage, där den som är tyst behöver hjälp först. Bloom och Takeda bär. Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hon bär också ut en sårad brasiliansk fånge. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. I det mildare slutet står flickan på perrongen. Styrningen på bakvägen, att spelaren håller kvar under omfamningen och fångens replik vid dörren är Claudes val och kan ändras. Se docs/SJUKHUSET.md. Byggt.
 24. **Slut: Dolt slut.** En kort spelbar scen i det tomma klassrummet: man får svampen och kritan, suddar och ritar vad man vill, och sedan läser lärarens röst talet. Nästa gång spelet startas står teckningen kvar på tavlan. Inte byggt.
+25. **Hela spelet.** Dörrarnas svårighet: lagom svårt tills vidare. En uppmärksam spelare bör lyckas första gången ungefär: det mildare slutet 1869 en av tre, folket eller svärdet de sena åren en av tio, bordet 1866 en av tjugo, svärdet 1865 en av tjugo. Trösklarna är inte omräknade än och behöver speltestas av människor.
 
 ## Det som är oklart
 
-Här är alla 10 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 9 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### Hela spelet
 
-25. **Hela spelet.** Trösklarna för dörrarna är gissade: Teknik 3 (1867) och 5 (1868), Diplomati 3 (1866) och 6 (1867), Folkets stöd 5. Svärdet 1865 kräver inga sparade poäng alls, bara fyra segrar i rad. Allt det här behöver provspelas.
 26. **Hela spelet.** Ska sparade poäng också kunna användas i slagen, till exempel teknik mot extra prestige? Då blir det ett verkligt val mellan att använda nu och spara till en dörr.
 27. **Hela spelet.** Storkartan: den öppna kartan med provinser och invasioner hör inte längre till krigets gång. Ska den bli en ren översiktskarta som visar var fronten står, eller tas bort?
 28. **Hela spelet.** Den nya diplomatin (AI-samtal i flera rundor, Peru-provet) finns inte i spelet än. Var i trädet ska den in: i besöken från Bordet, i Medlarna, i Yataytí Corá?

@@ -455,7 +455,7 @@ K.uppdrag = function (id) { return UPP[id] || null; };
 
 // Frågor som gäller hela spelet och inte en enskild nod
 K.FRAGOR = [
-  'Trösklarna för dörrarna är gissade: Teknik ' + T.svard1867 + ' (1867) och ' + T.svard1868 + ' (1868), Diplomati ' + T.bord1866 + ' (1866) och ' + T.bord1867 + ' (1867), Folkets stöd ' + T.folket + '. Svärdet 1865 kräver inga sparade poäng alls, bara fyra segrar i rad. Allt det här behöver provspelas.',
+  { svar: 'Dörrarnas svårighet: lagom svårt tills vidare. En uppmärksam spelare bör lyckas första gången ungefär: det mildare slutet 1869 en av tre, folket eller svärdet de sena åren en av tio, bordet 1866 en av tjugo, svärdet 1865 en av tjugo. Trösklarna är inte omräknade än och behöver speltestas av människor.' },
   'Ska sparade poäng också kunna användas i slagen, till exempel teknik mot extra prestige? Då blir det ett verkligt val mellan att använda nu och spara till en dörr.',
   'Storkartan: den öppna kartan med provinser och invasioner hör inte längre till krigets gång. Ska den bli en ren översiktskarta som visar var fronten står, eller tas bort?',
   'Den nya diplomatin (AI-samtal i flera rundor, Peru-provet) finns inte i spelet än. Var i trädet ska den in: i besöken från Bordet, i Medlarna, i Yataytí Corá?',
