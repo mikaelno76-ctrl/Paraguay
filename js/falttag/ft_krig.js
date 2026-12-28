@@ -385,7 +385,7 @@ K.UPPDRAG = [
     misslyckat: { text: 'Elitstyrkan blir igenkänd och får rida för livet. Urquizas ryttare marscherar, missnöjda men i ordning.' } },
   { id: 'pombero', akt: 1, axel: 'folket', namn: 'Natten i Chacoskogen', vid: ['bellaco', 'tuyuti', 'samtal_mitre'], status: 'skiss',
     kort: 'En patrull går vilse och något i mörkret visslar. El Pombero har sina egna regler.',
-    oklart: 'Närstriden med Pombero och den odöda conquistadoren finns i arkadläget, men den rapporterar inget resultat tillbaka till kriget. Ska natten spelas som närstrid, som smygande eller som en berättelse med val?',
+    svar: 'En kort berättelse med val och krypande skräck: visslingar, mörker, vilsenhet, så att man nästan ser sig om i rummet. Vissla tillbaka, håna eller lämna tobak, honung och caña. Offergåvan gör inte natten ofarlig, men den behöver inte bli splatter; närstriden får den som har brutit reglerna. Utgången räknas i kriget (folkets stöd). Inte byggt.',
     besok: { titel: 'Korpral Ayala', plats: 'Blek, och han ser sig om över axeln', figur: 'kepi', halsning: 'Con permiso, señor.', halsningSv: 'Med er tillåtelse, señor.',
       text: 'Patrullen kom inte tillbaka från Chacoskogen. Vi som stod vakt hörde bara en vissling, lång och låg, och sedan ingenting. De gamla säger att man ska lägga ut tobak och caña och aldrig vissla tillbaka. Löjtnant Rojas säger att han tänker gå in och hämta dem.',
       ja: 'Låt Rojas gå in', nej: 'Inte nu' },
