@@ -290,7 +290,7 @@ Shamanen och templet, Sjukhuset i Piribebuy går att spela. De andra uppdragen �
 - **Uppdragsgivare:** En ryttare från Entre Ríos. Poncho, sporrar och ett brev insytt i sadeln.
 - **Vad det gäller:** Bakom linjerna: få Urquizas ryttare att vägra marschera mot Paraguay.
 - **Om det lyckas:** Diplomati +1: Entre Ríos vägrar marschera. Den kolonn du inte själv leder vid Uruguayfloden får det lättare.
-- **Oklart:** Inte byggt. Smyguppdrag bland lägereldarna, ett samtal att spela, eller båda?
+- **Bestämt:** Båda i en kedja: smyg mellan lägereldarna och tjuvlyssna vid tre av dem, sedan ett samtal med en gammal förman vid den sista, med det man har hört som argument. Upptäckt ger flykt till häst, utan strid. Färdiga svar. Det är Rojas som både lyssnar och sköter snacket: han är ful nog att sprida rykten, dra nödlögner och spela på alla psykologiska strängar. Inte byggt.
 
 ### Natten i Chacoskogen
 
@@ -383,15 +383,15 @@ Frågor som har fått sitt svar. Numren ligger fast.
 12. **Akt V: Acosta Ñu.** En enda stilla bild: slätten i gryningen, högt gräs, inga lik och inga kors. I gräset ligger en för stor mössa. Rojas och Bloom står långt borta med ryggen till och mössorna i handen, utan att säga något. Sist en rad om att barnens dag i Paraguay firas den 16 augusti till minne av dagen. Inga namn. Inte byggt.
 13. **Akt V: Genombrottet.** Inget eget slut. Det förblir en variant av det historiska slutet, men får en egen kritbild: klassrummet med en tom bänk och dörren på glänt. Ingen fanfar. Bilden är inte byggd.
 14. **Uppdrag: Shamanen och templet.** Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.
+15. **Uppdrag: Urquiza i Entre Ríos.** Båda i en kedja: smyg mellan lägereldarna och tjuvlyssna vid tre av dem, sedan ett samtal med en gammal förman vid den sista, med det man har hört som argument. Upptäckt ger flykt till häst, utan strid. Färdiga svar. Det är Rojas som både lyssnar och sköter snacket: han är ful nog att sprida rykten, dra nödlögner och spela på alla psykologiska strängar. Inte byggt.
 23. **Uppdrag: Sjukhuset i Piribebuy.** Gómez plåstrar om barnen i ett minispel med bandage, där den som är tyst behöver hjälp först. Bloom och Takeda bär. Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hon bär också ut en sårad brasiliansk fånge. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. I det mildare slutet står flickan på perrongen. Styrningen på bakvägen, att spelaren håller kvar under omfamningen och fångens replik vid dörren är Claudes val och kan ändras. Se docs/SJUKHUSET.md. Byggt.
 
 ## Det som är oklart
 
-Här är alla 19 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 18 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### Uppdragen
 
-15. **Uppdrag: Urquiza i Entre Ríos.** Inte byggt. Smyguppdrag bland lägereldarna, ett samtal att spela, eller båda?
 16. **Uppdrag: Natten i Chacoskogen.** Närstriden med Pombero och den odöda conquistadoren finns i arkadläget, men den rapporterar inget resultat tillbaka till kriget. Ska natten spelas som närstrid, som smygande eller som en berättelse med val?
 17. **Uppdrag: Ner till pampan.** Inte byggt. Pampasmiljön finns i närstriden. Ska uppdraget vara ritt, strid, förhandling eller en blandning?
 18. **Uppdrag: Papperslapparna.** Inte byggt. Tanken är ett peka-och-klicka-äventyr i Monkey Island-stil där man samlar argument och människor. Hur långt ska det vara, och är det här argumenten till duellen samlas?

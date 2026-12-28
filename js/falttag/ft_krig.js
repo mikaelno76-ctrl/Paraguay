@@ -377,7 +377,7 @@ K.UPPDRAG = [
     misslyckat: { text: 'Patrullen kommer tillbaka utan stenen och vill inte tala om vad de såg. Tamói nickar bara, som om han hade väntat sig det.' } },
   { id: 'urquiza', akt: 0, axel: 'bordet', namn: 'Urquiza i Entre Ríos', vid: ['riachuelo', 'val_kolonn'], status: 'skiss',
     kort: 'Bakom linjerna: få Urquizas ryttare att vägra marschera mot Paraguay.',
-    oklart: 'Inte byggt. Smyguppdrag bland lägereldarna, ett samtal att spela, eller båda?',
+    svar: 'Båda i en kedja: smyg mellan lägereldarna och tjuvlyssna vid tre av dem, sedan ett samtal med en gammal förman vid den sista, med det man har hört som argument. Upptäckt ger flykt till häst, utan strid. Färdiga svar. Det är Rojas som både lyssnar och sköter snacket: han är ful nog att sprida rykten, dra nödlögner och spela på alla psykologiska strängar. Inte byggt.',
     besok: { titel: 'En ryttare från Entre Ríos', plats: 'Poncho, sporrar och ett brev insytt i sadeln', figur: 'hatt', halsning: 'Buenas noches, señor.', halsningSv: 'God kväll, señor.',
       text: 'General Urquiza har lovat Mitre sitt rytteri, men ryttarna har inte lovat någonting. De har slagits mot Buenos Aires i hela sitt liv, och nu ska de dö för Buenos Aires i ett krig mot er. Skicka några som kan tala med dem runt eldarna, så rider de hem i stället.',
       ja: 'Skicka elitstyrkan', nej: 'Inte nu' },
