@@ -394,7 +394,7 @@ K.UPPDRAG = [
   // Upproren i de argentinska provinserna kom efter Curupayty (Varelas proklamation är från december 1866)
   { id: 'pampan', akt: 1, axel: 'bordet', namn: 'Ner till pampan', vid: ['val_curupayty', 'koleran', 'medlarna'], status: 'skiss',
     kort: 'Felipe Varela reser provinserna mot Mitre och vill ha fred med Paraguay. Hjälp honom, så blir freden lättare att vinna.',
-    oklart: 'Inte byggt. Pampasmiljön finns i närstriden. Ska uppdraget vara ritt, strid, förhandling eller en blandning?',
+    svar: 'Ritt och sedan strid, ingen förhandling. I ritten får man tänka efter: hästarna kan inte jagas hur som helst, de behöver vatten och har en begränsad ork. Striden är lansar mot gevär, i skydd av dammet och medan fienden laddar om. Inte byggt.',
     besok: { titel: 'En montonero från Cuyo', plats: 'Dammig efter veckor över pampan, med en proklamation i bältet', figur: 'hatt', halsning: '¡Viva la Unión Americana!', halsningSv: 'Leve den amerikanska unionen!',
       text: 'Överste Felipe Varela reser provinserna mot Mitre. I hans proklamation står det fred och vänskap med Paraguay. Men lansar räcker inte mot gevär. Hjälp oss med folk som kan strid, så får Mitre annat att tänka på än er.',
       ja: 'Skicka elitstyrkan söderut', nej: 'Inte nu' },
