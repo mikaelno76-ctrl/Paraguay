@@ -426,7 +426,7 @@ K.UPPDRAG = [
     misslyckat: { text: 'Regnet kommer före stubintråden. Krutet är blött när brasilianarna når bron.' } },
   { id: 'typen', akt: 3, axel: 'folket', namn: 'Den skumma typen i hamnen', vid: ['avay', 'lomas', 'val_lopez'], status: 'skiss',
     kort: 'Han vet var López sover och vilka vakter som tvivlar. Han vill ha betalt i yerba och ljuger om det mesta.',
-    oklart: 'Inte byggt. Ett samtal där man måste skilja lögn från sanning? Och ska priset tas från yerban i förrådet?',
+    svar: 'Ja på båda. Ett samtal där man måste skilja lögn från sanning, med påståenden som går att pröva mot vad man själv har varit med om i kriget. Varje fråga kostar en säck yerba som annars hade gått till soldaterna. Rojas sköter snacket. Inte byggt.',
     besok: { titel: 'En man som kallar sig Don Nadie', plats: 'Hamnen i Asunción. Han luktar caña och dyrt rakvatten', figur: 'cylinder', halsning: 'Psst. Amigo.', halsningSv: 'Psst. Min vän.',
       text: 'Jag vet saker. Jag vet var marskalken sover, vilka vakter som har slutat tro och vem som bär nycklarna till palatset. Jag ljuger om det mesta, men inte om det här. Mitt pris är yerba. Mycket yerba.',
       ja: 'Betala honom', nej: 'Låt honom stå' },
