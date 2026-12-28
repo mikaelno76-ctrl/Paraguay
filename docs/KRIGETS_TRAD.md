@@ -401,12 +401,12 @@ Frågor som har fått sitt svar. Numren ligger fast.
 30. **Hela spelet.** Knappen Hoppa över finns kvar för spelarna men måste förtjänas: den visas efter tre misslyckanden och ger det sämsta resultatet utan belöning. Ett moment man redan klarat får hoppas över fritt. Medan vi bygger finns den alltid. Inte byggt.
 31. **Hela spelet.** Det äldre slagläget (slag.html) och den äldre diplomatisidan städas bort när ersättarna fungerar och har provats. Först ska hela spelet bli ett. Om någon del senare är värd att bryta ut till något eget är en senare fråga. Inte gjort.
 32. **Hela spelet.** Ett förlorat slag vid Curupayty öppnar en egen gren med två vägar. Antingen rycker fienden fram mycket snabbt och kriget är förlorat redan 1867. Eller, om man har brytt sig om folket och samlat Folkets stöd, reser sig folket, och tillsammans med demokratirörelsen får man chansen att övertyga López att lämna ifrån sig makten. Inte byggt.
+33. **Hela spelet.** Besökarna och uppdragsgivarna får röster: spanska med svensk text, och de skrivs in i röstmanuset. Shamanen talar guaraní, med svensk text och spansk text under. Inte byggt.
 
 ## Det som är oklart
 
-Här är alla 2 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Här är alla 1 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
 
 ### Hela spelet
 
-33. **Hela spelet.** Besökarna och uppdragsgivarna har ingen röst än och står inte i röstmanuset. Ska de tala spanska med svensk text som resten av rollfigurerna?
 34. **Hela spelet.** Omspel: ett slag som står på tur kan spelas om hur många gånger som helst innan kriget går vidare, och det bästa försöket räknas. Ska det vara så, eller ska första försöket gälla?
