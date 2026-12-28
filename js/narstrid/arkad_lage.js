@@ -136,8 +136,8 @@
         tap('ark-x', attack('fatality'));
         tap('ark-skip', function () { EM.skipAcademicFreeze && EM.skipAcademicFreeze(); });
         tap('ark-again', function () { A.start(A.heroKey, A.biome); });
-        tap('ark-back', A.toMenu);
-        document.getElementById('ark-menu').addEventListener('click', A.toMenu);
+        tap('ark-back', function () { A.toMenu(); });
+        document.getElementById('ark-menu').addEventListener('click', function () { A.toMenu(); });
     }
 
     // ---------- HUD-uppdatering ----------
