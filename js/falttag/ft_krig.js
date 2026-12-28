@@ -280,7 +280,7 @@ var N = [
     svar: 'Ett reträttmoment: festen som inte finns. Spelaren får en nästan tom fästning att verka full, med eldar, musik och en och annan kanon, medan folket smyger ut över floden. Var och en som räddas är en mindre som håller elden vid liv. Det slutar stilla, när en brasiliansk fältpräst vädjar till de sista att ge sig. Se docs/HUMAITA.md. Byggt.',
     efter: function (S, g, x, not) {
       var d = S.mom.humaitas_fall;
-      if (d && d.over != null) not.push(d.over + ' av ' + d.alla + ' kom över floden innan bluffen sprack. ' + (d.fram ? d.fram + ' av dem tog sig genom träsken till armén. ' : '') + 'De andra gav sig på Isla Poí och blev väl omhändertagna.');
+      if (d && d.over != null) not.push(d.over + ' av ' + d.alla + ' kom över floden innan bluffen sprack. ' + (d.fram >= d.over && d.over > 0 ? 'Alla som kom över hann genom träsken till armén.' : (d.fram ? d.fram + ' av dem tog sig genom träsken till armén. ' : '') + 'De andra gav sig på Isla Poí och blev väl omhändertagna.'));
     },
     till: function () { return 'ytororo'; } },
   // ── Akt IV: Dezembrada ──
