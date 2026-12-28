@@ -458,6 +458,12 @@ function hammare(T, m, L) { T.vid(1.15, function h() { if (!m.hammare) return; L
 function perrongFolk(P) { [[960, 'man'], [1024, 'kvinna'], [1078, 'barn'], [1138, 'kanna'], [1204, 'gammal'], [1270, 'man'], [1340, 'kvinna'], [622, 'kvinna'], [562, 'barn'], [498, 'man'], [430, 'kanna'], [366, 'barn'], [306, 'smed'], [238, 'kvinna']].forEach(function (f, i) { var x = f[0], y = 662 + (i % 3) * 7, h = f[1] === 'barn' ? 92 : 158; P.rensa([x - 17, y - h, x + 17, y - h, x + 27, y - 2, x - 27, y - 2]); manniska(P, x, y, f[1], 1.58); }); }
 function skylt(P, x, y, t, h, vanster) { var b = Kr.textbredd(t, h) / 2, k = vanster ? -1 : 1, u = y - 96 - h - 22, n = y - 96, q = [x - k * (b + 14), u, x + k * (b + 12), u - 1, x + k * (b + 38), (u + n) / 2, x + k * (b + 12), n - 1, x - k * (b + 14), n]; P.rensa(q).farg('vit').bredd(4.6).tryck(0.84).linje(x, y, x, n).poly(q, true); P.farg('gul').bredd(4.4).tryck(0.92).text(t, x - b, u + 11, h).farg('vit'); }
 function sparBojt(P, q, w0, w1) { var k = Kr.mjuk(q), n = k.length / 2, a = [], b = [], i; P.farg('vit'); for (i = 0; i < n; i++) { var j = Math.min(n - 1, i + 1), v = i < n - 1 ? Math.atan2(k[2 * j + 1] - k[2 * i + 1], k[2 * j] - k[2 * i]) : v0, w = w0 + (w1 - w0) * i / n, v0 = v; a.push(k[2 * i] - Math.sin(v) * w, k[2 * i + 1] + Math.cos(v) * w * 0.75); b.push(k[2 * i] + Math.sin(v) * w, k[2 * i + 1] - Math.cos(v) * w * 0.75); if (i % 3 === 1) { P.bredd(4.6).tryck(0.55).linje(k[2 * i] - Math.sin(v) * w * 1.4, k[2 * i + 1] + Math.cos(v) * w * 1.05, k[2 * i] + Math.sin(v) * w * 1.4, k[2 * i + 1] - Math.cos(v) * w * 1.05); } } P.bredd(5).tryck(0.88).poly(a).poly(b); }
+// Flickan från sjukhuset i Piribebuy, på perrongen i det mildare slutet (om sjukhuset tömdes)
+function flickan(P) {
+  var x = 566, y = 662; P.rensa([x - 25, y - 120, x + 25, y - 120, x + 34, y - 2, x - 34, y - 2]); P.vid(x, y, 1.95).farg('vit').bredd(3.8).tryck(0.93);
+  P.ring(0, -52, 8, 8.5).poly([-6, -43, -13, -13, 13, -13, 6, -43]).linje(-4, -13, -5, 0).linje(4, -13, 5, 0).linje(-7, -38, -14, -25).linje(7, -38, 14, -25);
+  P.bredd(3).kurva([-7, -51, -13, -41, -11, -30]).kurva([7, -51, 13, -41, 11, -30]); P.vid(0, 0, 1);
+}
 Kr.STATION = {
   svard: function (T) { T.rita(0, G(20, function (P) { spar(P, 640, 990); }), 3, 2.6); T.vid(5.4, function () { rok(T, 0, function () { return [800, 400]; }, { takt: 0.42, vind: 12, stor: 60, upp: 60, liv: 3.4 }); }); T.vid(5.6, function () { lampa(T); }); T.rita(0, G(23, function (P) { gras(P, [[420, 790, 24], [1190, 800, 26]]); }), 5, 0.6, 0, { tyst: true }); },
   bordet: function (T) {
@@ -465,7 +471,8 @@ Kr.STATION = {
     T.rita(0, G(24, function (P) { skylt(P, 214, 990, 'LA PAZ', 28, true); skylt(P, 728, 994, 'LIMA', 26, true); skylt(P, 872, 994, 'RIO', 26); skylt(P, 1366, 990, 'BUENOS AIRES', 28); }), 5.6, 2.2); T.vid(5.4, function () { rok(T, 0, function () { return [800, 400]; }, { takt: 0.5, vind: 14, stor: 56, upp: 56 }); lampa(T); });
   },
   folket: function (T) { T.rita(0, G(20, function (P) { spar(P, 640, 990); }), 3, 2.4); T.rita(0, G(25, perrongFolk), 4.6, 2.6); T.rita(0, G(26, function (P) { hona(P, 1120, 762, 1.5); hona(P, 1216, 812, 1.75); hona(P, 460, 780, 1.6); hona(P, 556, 836, 1.8); hona(P, 366, 822, 1.5); }), 6.6, 1.4); T.rita(0, G(27, function (P) { gras(P, [[330, 850, 28], [1290, 850, 30], [1000, 900, 26]]); }), 7, 0.6, 0, { tyst: true }); T.vid(6, function () { rok(T, 0, function () { return [800, 400]; }, { takt: 0.8, vind: 10, stor: 50, upp: 44 }); }); },
-  mildare: function (T) {
+  mildare: function (T, opt) {
+    if (opt && opt.flicka) T.rita(0, G(29, flickan), 8.2, 1.5);
     T.rita(0, G(20, function (P) { spar(P, 640, 790, { trasig: true }); }), 3, 1.6); T.rita(0, G(21, trasigt), 4.4, 1.4); T.rita(0, G(22, function (P) { gras(P, [[560, 850, 34], [990, 890, 34], [470, 790, 26], [1100, 800, 28]]); }), 5, 0.9, 0, { tyst: true });
     T.rita(0, G(28, function (P) { P.farg('gul').bredd(7).tryck(0.95).poly([640, 812, 960, 816, 966, 842, 634, 838], true); P.skugga([640, 814, 960, 818, 964, 840, 636, 836], 0.02, 6, 0.7, 4.4); P.farg('vit').bredd(5.5).tryck(0.9).linje(1010, 846, 1090, 792).poly([1078, 772, 1108, 812, 1086, 828, 1056, 788], true); }), 6.4, 1.8);
   },

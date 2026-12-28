@@ -4,7 +4,7 @@ Det här manuset samlar varje replik och all berättarröst i fälttåget, utom 
 
 Rollfigurerna talar spanska, och spelet visar den svenska översättningen som text. Berättaren och budbäraren talar svenska.
 
-**Omfång:** 183 repliker, 20 517 tecken, ungefär 24 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
+**Omfång:** 254 repliker, 26 164 tecken, ungefär 31 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
 
 ## Röster
 
@@ -27,6 +27,10 @@ Rollfigurerna talar spanska, och spelet visar den svenska översättningen som t
 | Capitão Duarte (Åskstenen) | Alnilam | in Swedish, a wounded and tired Brazilian officer, dignified, a slight Portuguese accent |
 | Brasiliansk jägare (Åskstenen) | Puck | in Brazilian Portuguese, whispering in disbelief |
 | Budbäraren | Sadachbia | in Swedish, out of breath and urgent, like a military messenger reporting to his commander |
+| Doña Isabel (sjukhuset) | Vindemiatrix | in Swedish, an old, tired and dignified hospital matron, soft and steady, a slight Spanish accent |
+| Pojken som är tyst (sjukhuset) | Achernar | in Swedish, a small, weak, very quiet boy of about seven, almost whispering, curious rather than afraid |
+| Den brasilianske sergeanten (sjukhuset) | Rasalgethi | in Swedish, a tired Brazilian sergeant reporting to his captain, matter-of-fact, a man hiding something, a slight Portuguese accent |
+| Den brasilianske fången (sjukhuset) | Algieba | in Brazilian Portuguese, a wounded soldier, weak but clear, speaking up to his sergeant |
 
 ## Så gör du rösterna
 
@@ -263,6 +267,24 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 > Vid Cerro Corá bröt resterna av armén igenom och försvann norrut genom skogarna, mot Bolivia. Det ändrade ingenting och allt. Paraguay var slaget och ockuperat, precis som i historien. Men någonstans bortom Chaco fanns en fana, en regering i exil och några hundra man som aldrig hade kapitulerat. I klassrummet står en bänk tom. Ingen vet om han kommer tillbaka, och ingen vet om de vill det.
 
+## Slutet: freden med Argentina 1866
+
+**Berättaren** *(utkast)* · `slut_fred_1866`
+
+> Det slutade inte på något slagfält. Det slutade i en palmlund i regnet, med två trötta män och ett papper. Argentina gick hem. Brasilien stod kvar vid floden en vinter till, utan argentinskt bröd och argentinska hamnar, och sedan gick också kejsarens armé. Ingen i Buenos Aires kallade det en seger, och ingen i Asunción kallade det ett nederlag. De två vid fönstret hade slutat vara två. Mer än så behövdes inte.
+
+## Slutet: freden 1866, López avgår
+
+**Berättaren** *(utkast)* · `slut_fred_lopez`
+
+> Freden kostade en man. Francisco Solano López lämnade över till vicepresidenten och gick ombord på en ångare till Europa. Han såg aldrig palatset som byggdes åt honom färdigt. Men han gick som segraren från Curupayty, och de som stod på kajen levde.
+
+## Slutet: freden 1866, priset
+
+**Berättaren** *(utkast)* · `slut_fred_land`
+
+> Freden hade ett pris, och det stod på pappret i palmlunden. Kartan i klassrummet ritades om. Marskalken satt kvar. Folket glömde inte vad det kostade, men de levde för att minnas det.
+
 ## Slutet: stationen
 
 **Berättaren** · `slut_station_svard`
@@ -280,6 +302,10 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 **Berättaren** · `slut_station_mildare`
 
 > Utanför stationen i Asunción är spåren trasiga. Men någon har lagt dit en ny sliper.
+
+**Berättaren** · `slut_station_flickan`
+
+> På perrongen står en flicka med två flätor. Hon väntar på ett tåg som inte går än.
 
 **Berättaren** · `slut_station_historia`
 
@@ -449,6 +475,26 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 > Du kan bara vara på ett ställe. Den andra kolonnen får klara sig själv.
 
+## Kriget: Order till major Duarte
+
+**Berättaren** *(utkast)* · `krig_order_yatay_1` · scen
+
+> Du rider med Estigarribia på den östra stranden. På den västra står major Pedro Duarte med omkring 3 000 man och inga kanoner, och söderifrån kommer Flores med tre gånger så många.
+
+**Berättaren** *(utkast)* · `krig_order_yatay_2` · scen
+
+> Duarte gör det du skriver. Det du inte skriver avgör han själv, och han går hellre fram än tillbaka.
+
+## Kriget: Order till överstelöjtnant Estigarribia
+
+**Berättaren** *(utkast)* · `krig_order_uruguaiana_1` · scen
+
+> Du rider med Duarte på den västra stranden. På den östra går överstelöjtnant Antonio Estigarribia med huvudstyrkan mot staden Uruguaiana, och brasilianerna samlar sig runt honom.
+
+**Berättaren** *(utkast)* · `krig_order_uruguaiana_2` · scen
+
+> Estigarribia gör det du skriver. Det du inte skriver avgör han själv, och han tvekar gärna tills det är för sent.
+
 ## Kriget: Förfölja eller förhandla?
 
 **Berättaren** *(utkast)* · `krig_val_curupayty_1` · vägval
@@ -459,25 +505,35 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 > Vad gör du?
 
-## Kriget: Fred med Argentina
+## Kriget: Budet över linjerna
 
-**Berättaren** *(utkast)* · `krig_h_fred_1` · vad om
+**Berättaren** *(utkast)* · `krig_val_budet_1` · vägval
 
-> Vad om. Mitre har uppror i provinserna och en slagen armé, och den här gången kommer han till palmlunden med fullmakt att förhandla för Argentina ensamt.
+> Ni vet nu att det är vattnet. På andra sidan linjerna, en halv mil bort, bär de ut sina döda varje morgon, och deras läkare eldar tjärtunnor mot den dåliga luften.
 
-**Berättaren** *(utkast)* · `krig_h_fred_2` · vad om
+**Berättaren** *(utkast)* · `krig_val_budet_2` · vägval
 
-> Allt du har byggt upp vid bordet sedan kriget började ligger nu i vågskålen.
+> En ryttare med vit flagga och ett brev från Capitana Gómez skulle räcka. Skickar du honom?
+
+## Kriget: Natten i tältet
+
+**Berättaren** *(utkast)* · `krig_taltet_1` · scen
+
+> 1867 kommer två främlingar genom linjerna. Washburn, Förenta staternas minister i Asunción, försöker medla på våren. På sensommaren kommer Gould, sekreterare vid den brittiska legationen i Buenos Aires, med ett färdigt förslag: fred, och López reser till Europa.
+
+**Berättaren** *(utkast)* · `krig_taltet_2` · scen
+
+> I morgon ska marskalken svara. I natt brinner ett ensamt ljus i hans tält, och vakten släpper in dig.
 
 ## Kriget: Medlarna
 
 **Berättaren** *(utkast)* · `krig_medlarna_1` · vägval
 
-> 1867 kommer två främlingar genom linjerna. Washburn, Förenta staternas minister i Asunción, försöker medla på våren. På sensommaren kommer Gould, sekreterare vid den brittiska legationen i Buenos Aires, med ett färdigt förslag: fred, och López reser till Europa.
+> Morgonen efter ger López sitt svar till Gould. De allierade kan tänka sig villkoren. Allt hänger på den sista punkten: att marskalken lämnar landet.
 
 **Berättaren** *(utkast)* · `krig_medlarna_2` · vägval
 
-> De allierade kan tänka sig villkoren. Allt hänger på den sista punkten.
+> Han tänker säga nej. Det enda som kan ändra saken är att du har så många vänner bakom dig att du kan kräva en annan sista punkt.
 
 ## Kriget: Följa López eller stanna?
 
@@ -894,6 +950,256 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 **Teniente Rojas (Åskstenen)** · `ask_tempel_rop_dorr` · ropas under spelet
 
 > Den öppnar sig.
+
+## Uppdraget: sjukhuset i Piribebuy
+
+**Berättaren** · `sjh_in1`
+
+> Piribebuy, kvällen den 11 augusti 1869. Sjukhuset är en lång lada med halmtak. I väster hörs kanonerna, än så länge som åska.
+
+**Doña Isabel (sjukhuset)** · `sjh_in2`
+
+> De som kan gå har gått. Här ligger de som inte kan. Och så barnen.
+
+**Berättaren** · `sjh_in3`
+
+> Capitana Gómez är fruktad längs hela Paraná för sina knivar. I kväll har hon en rulle linne i händerna.
+
+**Capitana Gómez (Åskstenen)** · `sjh_liten`
+
+> Du är inte skadad, lilla vän. Du är bara rädd. Det är jag också.
+
+**Capitana Gómez (Åskstenen)** · `sjh_tystforst`
+
+> Den som skriker har luft i lungorna. Jag börjar med den som är tyst.
+
+**Berättaren** · `sjh_blek1`
+
+> Medan hon lindar har pojken bredvid blivit allt blekare. Han har inte sagt ett ord på hela tiden.
+
+**Capitana Gómez (Åskstenen)** · `sjh_blek2`
+
+> Förlåt mig. Dig skulle jag ha sett först.
+
+**Pojken som är tyst (sjukhuset)** · `sjh_ont1`
+
+> Gör det ont på dig också?
+
+**Capitana Gómez (Åskstenen)** · `sjh_ont2`
+
+> Ibland.
+
+**Berättaren** · `sjh_ont3`
+
+> Han nickar, som om det var det svar han hade väntat sig.
+
+**Berättaren** · `sjh_ut1`
+
+> Pojken med knät slutar skrika när han får hålla i rullen själv.
+
+**Berättaren** · `sjh_ut2`
+
+> Den minsta får en remsa runt handen, för rättvisans skull, och somnar mot Gómez axel innan knuten är knuten.
+
+**Berättaren** · `sjh_ut3`
+
+> En kanon, närmare nu. Halmen i taket rör sig.
+
+**Capitana Gómez (Åskstenen)** · `sjh_ut4`
+
+> Bär ut dem. Bakvägen. Nu.
+
+**Berättaren** · `sjh_vag1` · medan man spelar
+
+> Bakvägen är lera. Rojas går först, med lyktan skyddad under kappan.
+
+**Berättaren** · `sjh_vag2` · medan man spelar
+
+> Bloom bär ett litet barn i de händer som har knäckt ryggrader.
+
+**Berättaren** · `sjh_vag3` · medan man spelar
+
+> Sammanbiten. Med en tår i ögonvrån som ingen låtsas se.
+
+**Berättaren** · `sjh_vag4` · medan man spelar
+
+> Takeda går efter, tyst som en vålnad. Ett barn över var axel i stället för ett i famnen.
+
+**Berättaren** · `sjh_vag5` · medan man spelar
+
+> Ett av barnen har somnat mot hans hals. Han som aldrig ändrar takt går långsammare.
+
+**Berättaren** · `sjh_vag6` · medan man spelar
+
+> Bakom dem har fler börjat bära: kvinnor från staden, gamla män, sårade som stöder sårade.
+
+**Berättaren** · `sjh_vag7` · medan man spelar
+
+> Kanonerna i väster har börjat skjuta in sig.
+
+**Berättaren** · `sjh_as1`
+
+> Uppe på åsen väntar oxkärrorna. Bloom lägger barnet i en kvinnas famn och blir stående med tomma händer.
+
+**Berättaren** · `sjh_as2`
+
+> Sedan går han ner igen. Det är många kvar.
+
+**Berättaren** · `sjh_kok1`
+
+> Sent på kvällen är salen nästan tom. Från köket hörs porslin.
+
+**Berättaren** · `sjh_kok2`
+
+> Cabo Villalba har hittat lasarettets kaffekoppar. Hon tar dem en i taget.
+
+**Cabo Villalba (Åskstenen)** · `sjh_kok3`
+
+> Argentinare! Brasilianare!
+
+**Cabo Villalba (Åskstenen)** · `sjh_kok4`
+
+> Kejsare, presidenter, generaler! Åt helvete med er, allihop!
+
+**Berättaren** · `sjh_kok5`
+
+> Hon förbannar dem alla, en kopp för var och en.
+
+**Berättaren** · `sjh_vagg`
+
+> När kopparna är slut slår hon i väggen. Om och om igen.
+
+**Berättaren** · `sjh_hand`
+
+> Han säger ingenting. Hans ansikte säger det: det räcker nu. Vi går vidare.
+
+**Berättaren** · `sjh_kast`
+
+> Ilskan släpper. Hon kastar sig om honom.
+
+**Berättaren** · `sjh_famn1` · medan man spelar
+
+> Fingrarna kröks in i hans rygg. Hon vill inte släppa.
+
+**Berättaren** · `sjh_famn2` · medan man spelar
+
+> Att han står där är just nu hennes enda anledning att finnas till.
+
+**Berättaren** · `sjh_famn3` · medan man spelar
+
+> Mer sorg än en vanlig människa får ur sig på tio livstider.
+
+**Berättaren** · `sjh_efter`
+
+> Hon släpper taget och torkar ansiktet med ärmen. Det finns ingenting kvar i henne.
+
+**Berättaren** · `sjh_ogon`
+
+> I hörnet sitter en liten flicka. Hon har sett alltihop, med stora ögon.
+
+**Berättaren** · `sjh_reser`
+
+> Villalba ser henne. Något kommer tillbaka. Hon rätar på ryggen.
+
+**Berättaren** · `sjh_lyft1`
+
+> Hon går fram och lyfter upp flickan.
+
+**Cabo Villalba (Åskstenen)** · `sjh_lofte1`
+
+> Du kommer aldrig mer att drabbas av orättvisor i hela ditt liv.
+
+**Cabo Villalba (Åskstenen)** · `sjh_lofte2`
+
+> Det får ske över min döda kropp.
+
+**Cabo Villalba (Åskstenen)** · `sjh_lofte3`
+
+> Jag tar hand om dig, vad som än händer.
+
+**Berättaren** · `sjh_lyft2`
+
+> Sedan går hon vidare, med flickan på armen.
+
+**Berättaren** · `sjh_fange1`
+
+> På den sista britsen ligger en brasiliansk fånge med benet i spjälor. Han ser på henne och väntar på att bli lämnad.
+
+**Berättaren** · `sjh_fange2`
+
+> Villalba, som nyss förbannade alla brasilianare, står länge och ser på honom.
+
+**Cabo Villalba (Åskstenen)** · `sjh_fange3`
+
+> Du också.
+
+**Berättaren** · `sjh_fange4`
+
+> Hon sveper sin rock om flickan, sätter henne på höften, lägger hans arm över sina axlar och reser honom.
+
+**Berättaren** · `sjh_port1`
+
+> Det är sista vändan. Utanför bakdörren står en brasiliansk förtrupp: fyra man, genomblöta, med gevären höjda.
+
+**Den brasilianske sergeanten (sjukhuset)** · `sjh_alto`
+
+> Alto! Ninguém passa!
+>
+> *Halt! Ingen kommer förbi!*
+
+**Teniente Rojas (Åskstenen)** · `sjh_rojas1`
+
+> Ur vägen.
+
+**Teniente Rojas (Åskstenen)** · `sjh_rojas2`
+
+> Det orättvisa har vunnit tillräckligt många segrar i det här kriget. Det får inte den här.
+
+**Teniente Rojas (Åskstenen)** · `sjh_rojas3`
+
+> Ni kan skjuta. Men då ska ni veta att jag aldrig har slagits rent en enda dag, och jag tänker inte börja i kväll.
+
+**Berättaren** · `sjh_port2`
+
+> Ingen rör sig. Regnet rinner längs pipan på sergeantens gevär.
+
+**Berättaren** · `sjh_port3`
+
+> Då ser de henne: den lilla korpralen i skjortärmarna, med ett barn på höften, och över hennes axlar en man i deras egen blå rock.
+
+**Den brasilianske fången (sjukhuset)** · `sjh_fangen`
+
+> Deixe-os passar, sargento. Ela me carregou.
+>
+> *Låt dem gå, sergeant. Hon bar mig.*
+
+**Berättaren** · `sjh_port4`
+
+> Sergeanten sänker geväret. En av de andra tar av sig mössan.
+
+**Berättaren** · `sjh_port5`
+
+> De går åt sidan, och ingen säger något.
+
+**Berättaren** · `sjh_lager1`
+
+> En timme senare, i det brasilianska lägret.
+
+**Den brasilianske sergeanten (sjukhuset)** · `sjh_lager2`
+
+> Sjukhuset var tomt, senhor capitão. Dit behöver ingen gå.
+
+**Den brasilianske sergeanten (sjukhuset)** · `sjh_lager3`
+
+> Söder om staden finns en öde kulle. Där borde vi gräva ner oss. Där stöter vi knappast på något motstånd.
+
+**Berättaren** · `sjh_lager4`
+
+> De ljög för sitt befäl.
+
+**Berättaren** · `sjh_tom`
+
+> Nästa dag, när staden föll, var det sant.
 
 ## Ord från 1860-talet
 

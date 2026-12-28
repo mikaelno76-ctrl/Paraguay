@@ -46,6 +46,17 @@ globalThis.window = globalThis; globalThis.AV = globalThis.AV || {};
 require(path.join(ROT, 'js', 'aventyr', 'av_manus.js'));
 globalThis.AV.MANUS.allaRepliker().forEach(function (r) { lagg({ id: r.id, scen: r.scen, roll: 'ask_' + r.vem, sprak: 'sv', text: r.text, kalla: 'js/aventyr/av_manus.js', nar: / rop$/.test(r.scen) ? 'ropas under spelet' : 'samtal' }); });
 
+// Elituppdraget Sjukhuset i Piribebuy (ft_sjukhus_manus.js): berättarröst och repliker på svenska,
+// förtruppens rop och fångens replik på portugisiska.
+require(path.join(JS, 'ft_sjukhus_manus.js'));
+(function () {
+  var SJ = FT.SJUKHUS;
+  Object.keys(SJ.rader).forEach(function (k) {
+    var r = SJ.rader[k];
+    lagg({ id: 'sjh_' + k, scen: SJ.scen, roll: r[0] ? SJ.roller[r[0]] : 'berattare', sprak: r[2] ? 'pt' : 'sv', text: r[1], sv: r[2] || undefined, stil: r[3] || (r[0] ? undefined : SJ.berattare), kalla: 'ft_sjukhus_manus.js', nar: /^(vag|famn)\d/.test(k) ? 'medan man spelar' : undefined });
+  });
+})();
+
 // kontroller
 var sett = {};
 rader.forEach(function (r) {

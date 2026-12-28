@@ -384,7 +384,7 @@ function spela(bak, u) {
   if (FT.Tal) FT.Tal.tyst();
   bak.style.display = 'none';
   if (u.moment !== 'askstenen') {
-    FT.Mo.starta(u.moment, { nod: u.id, krig: krigInfo(null, false), klar: function (res) { bak.style.display = ''; if (!res || !res.grad) { genomfor(bak, u); return; } utfall(bak, u, res.grad !== 'nederlag'); } });
+    FT.Mo.starta(u.moment, { nod: u.id, krig: krigInfo(null, false), klar: function (res) { bak.style.display = ''; if (!res || !res.grad) { genomfor(bak, u); return; } utfall(bak, u, res.grad !== 'nederlag', true); } });
     return;
   }
   AV.starta({ klar: function (res) {
@@ -394,9 +394,9 @@ function spela(bak, u) {
     utfall(bak, u, !!res.lyckat);
   } });
 }
-function utfall(bak, u, lyckat) {
+function utfall(bak, u, lyckat, spelat) {
   var not = K.uppdragUtfall(S, u.id, lyckat); spara();
-  bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + esc(u.namn) + '</div><p class="pls-stycke">' + esc(lyckat ? u.lyckat.text : u.misslyckat.text) + '</p>' +
+  bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + esc(u.namn) + '</div><p class="pls-stycke">' + esc(lyckat ? (spelat && u.lyckat.spelat) || u.lyckat.text : u.misslyckat.text) + '</p>' +
     (not.length ? '<div class="pls-effekt">' + not.map(esc).join(' ') + '</div>' : '') +
     '<div class="pls-knappar"><button class="pls-knapp" data-ku="klar">Tillbaka till kriget</button></div>';
 }
@@ -445,7 +445,8 @@ function slutSkarm(typ, s) {
   h = '<div class="under">' + (typ === 'dolt' ? 'Efter tre krig' : 'Krigets slut · ' + (s ? s.ar : '')) + '</div><h1>' + esc(exil ? 'Exilen' : sl.rubrik) + '<span class="kr-marke kr-utkast">utkast</span></h1>';
   ids.forEach(function (id) { h += styckaUpp(talText(id)).map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join(''); });
   h += pris;
-  var stn = typ === 'dolt' ? null : typ; if (stn && FT.Krita) { ids.push('slut_station_' + stn); h += '<div class="kt-slutbild" id="sl-station"></div>'; }
+  var stn = typ === 'dolt' ? null : typ, flicka = typ === 'mildare' && !!(s && s.sjukhus);          // flickan från Piribebuy står på perrongen
+  if (stn && FT.Krita) { ids.push('slut_station_' + stn); if (flicka) ids.push('slut_station_flickan'); h += '<div class="kt-slutbild" id="sl-station"></div>'; }
   h += '<button class="tal-knapp" data-kr="slutlas" data-ids="' + ids.join(',') + '" style="display:none">🔊 Läs upp</button>';
   if (typ !== 'dolt' && s) {
     var slag = S.logg.filter(function (l) { return l.grad && K.nod(l.id).typ !== 'samtal'; }), rak = { lysande: 0, seger: 0, taktisk: 0, nederlag: 0 };
@@ -466,14 +467,14 @@ function slutSkarm(typ, s) {
   $('sl-inne').innerHTML = h;
   FT.UI.visa('s-slut'); visarSlut = true;
   $('s-slut').scrollTop = 0;
-  if ($('sl-station')) stationNar($('sl-station'), stn);
+  if ($('sl-station')) stationNar($('sl-station'), stn, flicka);
   if (window.PulsenUI && $('sl-brev')) PulsenUI.brev($('sl-brev'));
   if (FT.Tal) FT.Tal.finns(ids[0]).then(function (f) { var b = $('sl-inne').querySelector('[data-kr=slutlas]'); if (f && b) { b.style.display = ''; FT.Tal.foljd(ids); } });
 }
 // Stationen börjar ritas först när spelaren har läst sig ner till den
-function stationNar(el, typ) {
+function stationNar(el, typ, flicka) {
   el.style.minHeight = Math.round((el.clientWidth || 600) * 0.64) + 'px';
-  function nu() { el.style.minHeight = ''; FT.Krita.slutbild(el, typ); }
+  function nu() { el.style.minHeight = ''; FT.Krita.slutbild(el, typ, { flicka: flicka }); }
   if (!window.IntersectionObserver) return nu();
   var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { o.disconnect(); nu(); } }, { threshold: 0.3 }); o.observe(el);
 }

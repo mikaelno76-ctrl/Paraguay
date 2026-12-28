@@ -15,7 +15,7 @@ Mo.TEST = TEST;
 var BAS = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/[^\/]*$/, '') : 'js/falttag/'; })();
 var PRAT = ['ft_hjarna.js', 'ft_prat_data.js', 'ft_prat.js'];
 Mo.FILER = { officer: ['ft_hjarna.js', 'ft_officer.js', 'ft_officer_ui.js'], mitre: PRAT, fred: PRAT, talt: PRAT, kolera: ['ft_kolera.js', 'ft_kolera_ui.js'], passagen: ['ft_passagen.js'],
-  kanoter: ['ft_kanot_logik.js', 'ft_kanoter.js'], festen: ['ft_fest_logik.js', 'ft_festen.js'], sjukhuset: ['ft_sjukhus_figur.js', 'ft_sjukhus.js'] };
+  kanoter: ['ft_kanot_logik.js', 'ft_kanoter.js'], festen: ['ft_fest_logik.js', 'ft_festen.js'], sjukhuset: ['ft_sjukhus_manus.js', 'ft_sjukhus_figur.js', 'ft_sjukhus.js'] };
 Mo.NAMN = { officer: 'Order till den andra kolonnen', mitre: 'Samtalet med Mitre', fred: 'Freden med Argentina', talt: 'Samtalet i tältet', kolera: 'Koleran', passagen: 'Passagen vid Humaitá',
   kanoter: 'Kanoterna mot pansarskeppen', festen: 'Festen som inte finns', sjukhuset: 'Sjukhuset i Piribebuy' };
 Mo.spel = {};            // momentens startfunktioner, fylls av filerna: Mo.spel.kolera = function (opt) { … }
@@ -174,17 +174,17 @@ Mo.scen = function (def, opt) {
   }
   function borjaOm() { stangLager(); M.t = 0; M.slut = false; M.dom(''); M.status(''); def.init(M); intro(); }
   function lamna() { stang(); if (opt.klar) opt.klar(bast); }
-  // Slutkortet. res: { grad, rubrik, rader: [text], data, igen: bool, knapp }
+  // Slutkortet. res: { grad, rubrik, rader: [text], data, igen: bool, knapp, tyst: bool (betyget räknas men visas inte, och ingen fanfar) }
   M.klar = function (res) {
     if (M.slut) return; M.slut = true; M.paus = true;
     if (res.grad && (!bast || RANG[res.grad] > RANG[bast.grad])) bast = { grad: res.grad, data: res.data || null };
     else if (!res.grad && !bast) bast = { grad: null, data: res.data || null };
-    if (res.grad && M.ljud.pa) { if (RANG[res.grad] >= 2) M.ljud.bra(); }
+    if (res.grad && M.ljud.pa && !res.tyst) { if (RANG[res.grad] >= 2) M.ljud.bra(); }
     var kn = [[res.knapp || (opt.fritt ? 'Klar' : 'Tillbaka till kriget ›'), lamna, 'gron']];
     if (res.igen !== false && def.igen !== false) kn.push(['Försök igen', borjaOm]);
     setTimeout(function () {
       if (stangd) return;
-      M.kort('<h2>' + U.esc(res.rubrik || def.titel) + '</h2>' + (res.grad ? '<div class="mo-medalj ' + res.grad + '">' + GRAD[res.grad] + '</div>' : '') + (res.rader || []).map(function (r) { return '<p>' + U.esc(r) + '</p>'; }).join('') +
+      M.kort('<h2>' + U.esc(res.rubrik || def.titel) + '</h2>' + (res.grad && !res.tyst ? '<div class="mo-medalj ' + res.grad + '">' + GRAD[res.grad] + '</div>' : '') + (res.rader || []).map(function (r) { return '<p>' + U.esc(r) + '</p>'; }).join('') +
         (bast && res.grad && bast.grad !== res.grad ? '<p style="font-style:italic;color:#c9b98e">Ditt bästa försök räknas: ' + GRAD[bast.grad].toLowerCase() + '.</p>' : ''), kn, opt.fritt ? 'Fritt spel' : '');
     }, TEST ? 0 : (res.vanta == null ? 900 : res.vanta));
   };

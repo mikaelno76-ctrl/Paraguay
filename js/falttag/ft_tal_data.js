@@ -24,7 +24,11 @@ FT.TAL = {
     ask_takeda: { namn: 'Sensei Takeda (Åskstenen)', rost: 'Schedar', stil: 'in Swedish, a composed old samurai, precise and unhurried, a slight Japanese accent' },
     ask_capitao: { namn: 'Capitão Duarte (Åskstenen)', rost: 'Alnilam', stil: 'in Swedish, a wounded and tired Brazilian officer, dignified, a slight Portuguese accent' },
     ask_soldat: { namn: 'Brasiliansk jägare (Åskstenen)', rost: 'Puck', stil: 'in Brazilian Portuguese, whispering in disbelief' },
-    bud: { namn: 'Budbäraren', rost: 'Sadachbia', stil: 'in Swedish, out of breath and urgent, like a military messenger reporting to his commander' }
+    bud: { namn: 'Budbäraren', rost: 'Sadachbia', stil: 'in Swedish, out of breath and urgent, like a military messenger reporting to his commander' },
+    sjh_isabel: { namn: 'Doña Isabel (sjukhuset)', rost: 'Vindemiatrix', stil: 'in Swedish, an old, tired and dignified hospital matron, soft and steady, a slight Spanish accent' },
+    sjh_pojken: { namn: 'Pojken som är tyst (sjukhuset)', rost: 'Achernar', stil: 'in Swedish, a small, weak, very quiet boy of about seven, almost whispering, curious rather than afraid' },
+    sjh_sergeant: { namn: 'Den brasilianske sergeanten (sjukhuset)', rost: 'Rasalgethi', stil: 'in Swedish, a tired Brazilian sergeant reporting to his captain, matter-of-fact, a man hiding something, a slight Portuguese accent' },
+    sjh_fange: { namn: 'Den brasilianske fången (sjukhuset)', rost: 'Algieba', stil: 'in Brazilian Portuguese, a wounded soldier, weak but clear, speaking up to his sergeant' }
   },
   rader: [
     // ── Introt: kritprologen (ritas av ft_krita.js och ft_krita_scener.js) ──
@@ -103,6 +107,7 @@ FT.TAL = {
     { id: 'slut_station_bordet', scen: 'Slutet: stationen', roll: 'berattare', sprak: 'sv', stil: 'in Swedish, quiet and dry, letting the last sentence land', text: 'Utanför stationen i Asunción delar sig spåren. På skyltarna står namn på städer i andra länder.' },
     { id: 'slut_station_folket', scen: 'Slutet: stationen', roll: 'berattare', sprak: 'sv', stil: 'in Swedish, quiet and dry, letting the last sentence land', text: 'På perrongen i Asunción trängs folk med korgar och höns. Tåget är försenat, och ingen av dem gör honnör.' },
     { id: 'slut_station_mildare', scen: 'Slutet: stationen', roll: 'berattare', sprak: 'sv', stil: 'in Swedish, quiet and dry, letting the last sentence land', text: 'Utanför stationen i Asunción är spåren trasiga. Men någon har lagt dit en ny sliper.' },
+    { id: 'slut_station_flickan', scen: 'Slutet: stationen', roll: 'berattare', sprak: 'sv', stil: 'in Swedish, quiet and dry, letting the last sentence land', text: 'På perrongen står en flicka med två flätor. Hon väntar på ett tåg som inte går än.' },
     { id: 'slut_station_historia', scen: 'Slutet: stationen', roll: 'berattare', sprak: 'sv', stil: 'in Swedish, quiet and dry, letting the last sentence land', text: 'Vagnarna står kvar på stationen i Asunción. Utanför finns inga spår. Nu vet du varför.' },
     { id: 'slut_dolt', scen: 'Slutet: det dolda slutet', roll: 'berattare', sprak: 'sv', utkast: true, stil: 'in Swedish, warm and direct, like a teacher speaking to one pupil after class',
       text: 'Du har slagit tillbaka hårdare. Du har hittat vänner. Du har förändrat dig själv. Tre gånger har du suttit längst in i klassrummet, och tre gånger har du valt olika. Det låg aldrig något rätt svar och väntade i lärarens bok. Det fanns bara det här: den som blir slagen får välja vem han blir efteråt. De två vid fönstret fick också välja. Nästa gång du ser ett bråk, på en skolgård eller mellan två länder, vet du något som de flesta inte vet. Du vet hur många sätt det kunde ha slutat på.' }

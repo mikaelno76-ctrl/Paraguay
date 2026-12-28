@@ -81,7 +81,7 @@ Kr.prolog = function (opt) { opt = opt || {}; opt.namn = 'Prologen'; return Kr.v
 Kr.slutbild = function (el, typ, opt) {
   opt = opt || {}; if (!Kr.STATION[typ] || !el) return null;
   el.innerHTML = '<canvas class="kt-slut" role="img"></canvas><p class="kt-under"></p>';
-  var cv = el.querySelector('canvas'), s = text('slut_station_' + typ), lugn = opt.lugn == null ? lugnt() : opt.lugn; cv.setAttribute('aria-label', 'Kritteckning av stationen i Asunción. ' + s);
+  var flicka = !!opt.flicka && typ === 'mildare', cv = el.querySelector('canvas'), s = text('slut_station_' + typ) + (flicka ? ' ' + text('slut_station_flickan') : ''), lugn = opt.lugn == null ? lugnt() : opt.lugn; cv.setAttribute('aria-label', 'Kritteckning av stationen i Asunción. ' + s);
   var L = opt.tyst || !ljudPa() ? null : Kr.ljud(true); if (L) L.start();
   var T = Kr.tavla(cv, { paneler: 1, bar: true, res: 1.1, lugn: lugn, ljud: L }), dpr = Math.min(2, window.devicePixelRatio || 1);
   // På en smal skärm går bilden närmare, utom när skyltarna ute i kanterna ska få plats
@@ -90,7 +90,7 @@ Kr.slutbild = function (el, typ, opt) {
     cv.style.height = (h + 18) + 'px'; T.kamera(k, true); T.storlek(b, h, dpr, { x: 0, y: 0, b: b, h: h });
   }
   matt();
-  Kr.stationen(T, 0.2, 5.2, { vaska: typ !== 'historia' }); Kr.STATION[typ](T);
+  Kr.stationen(T, 0.2, 5.2, { vaska: typ !== 'historia' }); Kr.STATION[typ](T, { flicka: flicka });
   el.querySelector('p').textContent = s;
   var sist = 0, stopp = false, tyst = false; addEventListener('resize', matt);
   function sluta() { stopp = true; removeEventListener('resize', matt); if (L) L.stang(); }
