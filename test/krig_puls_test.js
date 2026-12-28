@@ -23,6 +23,17 @@ var TYP = {
   diplomaten: { smak: 'bordet', val: { val_ns: 'soder', val_kolonn: 'yatay', val_curupayty: ['forhandla', 'forfolj', 'vanta'], medlarna: ['spela', 'avsta'], val_lopez: ['folj'] } },
   folketsVan: { smak: 'folket', val: { val_ns: 'soder', val_kolonn: 'yatay', val_curupayty: ['forhandla', 'vanta'], medlarna: ['avsta'], val_lopez: ['stanna', 'folj'] } }
 };
+// Samtalen. Mitre i Yataytí Corá ska vara en högoddsare: få får honom att vilja, och en del
+// får honom att lova för mycket (kuppen). I freden räcker det alltid att López avgår, men den
+// som envisas med att behålla honom kan gå därifrån utan fred. Siffrorna är gissningar.
+var MITRE = { bordet: { skicklig: [0.4, 0.15], vanlig: [0.15, 0.2] }, annan: { skicklig: [0.2, 0.1], vanlig: [0.07, 0.1] } };
+function samtal(n, r, T, sk) {
+  var x = r();
+  if (n.id === 'duellen') return x < 0.75 ? 'seger' : 'nederlag';
+  if (n.id === 'samtal_mitre') { var m = (T.smak === 'bordet' ? MITRE.bordet : MITRE.annan)[sk]; return x < m[0] ? 'seger' : x < m[0] + m[1] ? 'nederlag' : 'taktisk'; }
+  if (n.id === 'h_fred') { var l = sk === 'skicklig' ? 0.15 : 0.05; return x < l ? 'lysande' : x < l + 0.75 ? 'seger' : 'nederlag'; }
+  return x < (T.smak === 'bordet' ? 0.85 : 0.5) ? 'seger' : 'taktisk';
+}
 function ext(P) {
   return { svard: P.antalSteg('svard'), bordet: P.antalSteg('bordet'), folket: P.antalSteg('folket'), ordning: P.lage().ordning,
     bolivia: P.harSteg('bordet', 'santacruz') && P.harSteg('bordet', 'kongressen') };
@@ -43,7 +54,7 @@ function krig(typNamn, sk, seed) {
       K.valj(S, v, ext(P));
     } else if (n.typ === 'scen') K.avgor(S, null, ext(P));
     else {
-      var g = n.typ === 'samtal' ? (n.id === 'duellen' ? (r() < 0.75 ? 'seger' : 'nederlag') : (r() < (T.smak === 'bordet' ? 0.85 : 0.5) ? 'seger' : 'taktisk')) : betyg(r, sk);
+      var g = n.typ === 'samtal' ? samtal(n, r, T, sk) : betyg(r, sk);
       if (n.spel === 'slag') P.signal('slag_klart'); else if (n.spel === 'marsch') P.signal('marsch'); else if (n.spel === 'riachuelo') P.signal('sjoslag');
       if (n.typ === 'samtal') P.signal('samtal');
       K.avgor(S, g, ext(P));

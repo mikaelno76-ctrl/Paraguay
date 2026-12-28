@@ -436,9 +436,15 @@ function slutSkarm(typ, s) {
   var sl = K.SLUT[typ], ids = [], h, exil = s && s.exil;
   ids.push(exil ? sl.talExil : sl.tal);
   if (s && s.sjukhus && (typ === 'mildare' || typ === 'historia')) ids.push('slut_sjukhus');
-  if (s && typ === 'bordet' && s.ar === 1866 && S.flag.fred) ids.push(S.flag.fred.lopez ? 'slut_fred_lopez' : 'slut_fred_land');
+  var fred = s && typ === 'bordet' && s.ar === 1866 ? S.flag.fred : null, pris = '';
+  if (fred) {
+    ids = ['slut_fred_1866', fred.lopez ? 'slut_fred_lopez' : 'slut_fred_land'];
+    var pl = [fred.land === 2 ? 'Misiones och Chaco ner till Pilcomayo' : fred.land === 1 ? 'Misiones' : null, fred.flod === 2 ? 'fri sjöfart för alla flaggor och kedjan vid Humaitá borta' : fred.flod === 1 ? 'fri sjöfart för argentinska fartyg' : null, fred.lopez ? 'marskalkens avgång' : null].filter(Boolean);
+    pris = '<p class="kr-slutp" style="font-style:italic">Det du lade på bordet i palmlunden: ' + esc(pl.join(', ')) + '.</p>';
+  }
   h = '<div class="under">' + (typ === 'dolt' ? 'Efter tre krig' : 'Krigets slut · ' + (s ? s.ar : '')) + '</div><h1>' + esc(exil ? 'Exilen' : sl.rubrik) + '<span class="kr-marke kr-utkast">utkast</span></h1>';
   ids.forEach(function (id) { h += styckaUpp(talText(id)).map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join(''); });
+  h += pris;
   var stn = typ === 'dolt' ? null : typ; if (stn && FT.Krita) { ids.push('slut_station_' + stn); h += '<div class="kt-slutbild" id="sl-station"></div>'; }
   h += '<button class="tal-knapp" data-kr="slutlas" data-ids="' + ids.join(',') + '" style="display:none">🔊 Läs upp</button>';
   if (typ !== 'dolt' && s) {

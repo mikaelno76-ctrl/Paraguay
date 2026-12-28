@@ -32,7 +32,14 @@ Mo.starta = function (spel, opt) {
   if (FT.Tal) FT.Tal.tyst();
   var vanta = document.createElement('div'); vanta.id = 'mo-vanta'; vanta.textContent = Mo.NAMN[spel] || ''; document.body.appendChild(vanta);
   return Mo.ladda(spel).then(function () { vanta.remove(); if (!Mo.spel[spel]) throw new Error('Momentet ' + spel + ' saknas'); return Mo.spel[spel](opt); })
-    .catch(function (e) { vanta.remove(); if (window.console) console.error(e); if (opt.klar) opt.klar(null); });
+    .catch(function (e) {
+      vanta.remove(); if (window.console) console.error(e);
+      // dålig täckning eller en fil som saknas: säg det, och låt spelaren försöka igen
+      var d = document.createElement('div'); d.id = 'mo-vanta'; d.setAttribute('role', 'alertdialog');
+      d.innerHTML = '<div class="mo-kort" style="font-style:normal"><h2>' + U.esc(Mo.NAMN[spel] || 'Momentet') + '</h2><p>Momentet gick inte att ladda. Det brukar bero på dålig täckning.</p><div class="mo-rad"><button class="mo-b gron" data-a="igen">Försök igen</button><button class="mo-b" data-a="bak">Tillbaka</button></div></div>';
+      document.body.appendChild(d);
+      d.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; d.remove(); if (b.getAttribute('data-a') === 'igen') Mo.starta(spel, opt); else if (opt.klar) opt.klar(null); });
+    });
 };
 
 // ═════════ Små hjälpare ═════════
@@ -101,7 +108,7 @@ Mo.Ljud = function () {
     '.mo-toast{position:absolute;left:50%;top:max(58px,calc(env(safe-area-inset-top) + 52px));transform:translateX(-50%);background:rgba(20,15,9,.9);border:1px solid #8a7444;border-radius:8px;padding:8px 14px;font-size:15.5px;z-index:4;max-width:min(92%,560px);text-align:center;pointer-events:none;transition:opacity .4s;line-height:1.4}' +
     '.mo-vrid{position:absolute;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12.5px;color:#b9a87e;font-style:italic;z-index:2;pointer-events:none;white-space:nowrap}' +
     '#mo.mo-blad{overflow-y:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;background:radial-gradient(ellipse at top,#3a2c18,#17130d 70%)}' +
-    '.mo-bladtopp{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:rgba(28,20,10,.96);border-bottom:1px solid #6b5330}.mo-bladtopp b{flex:1;color:#f0d48a;font-weight:normal;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '.mo-bladtopp{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:#1c140a;border-bottom:1px solid #6b5330}.mo-bladtopp b{flex:1;color:#f0d48a;font-weight:normal;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.mo-bladinne{max-width:760px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-right)) max(40px,calc(env(safe-area-inset-bottom) + 28px)) max(14px,env(safe-area-inset-left));font-size:16px;line-height:1.5}' +
     '.mo-bladinne h2{color:#f0d48a;font-weight:normal;font-size:22px;margin:16px 0 4px}.mo-bladinne h3{color:#e9cf8e;font-weight:normal;font-size:17px;margin:16px 0 4px;letter-spacing:.02em}.mo-bladinne p{margin:8px 0}' +
     '.mo-ruta{background:rgba(60,44,22,.55);border:1px solid #6b5330;border-radius:10px;padding:10px 14px;margin:10px 0}.mo-ruta ul{margin:6px 0;padding-left:20px}.mo-ruta li{margin:3px 0}' +
@@ -116,9 +123,11 @@ Mo.blad = function (titel, opt) {
   opt = opt || {};
   var gammal = document.getElementById('mo'); if (gammal) gammal.remove();
   var el = document.createElement('div'); el.id = 'mo'; el.className = 'mo-blad' + (opt.klass ? ' ' + opt.klass : ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', titel);
-  el.innerHTML = '<div class="mo-bladtopp"><b></b><button class="mo-b liten" data-mo="stang">' + U.esc(opt.stangText || 'Lämna') + '</button></div><div class="mo-bladinne"></div>';
+  el.innerHTML = '<div class="mo-bladtopp"><b></b><button class="mo-b liten" data-mo="ljud" aria-label="Ljud av eller på"></button><button class="mo-b liten" data-mo="stang">' + U.esc(opt.stangText || 'Lämna') + '</button></div><div class="mo-bladinne"></div>';
   el.querySelector('b').textContent = titel; document.body.appendChild(el);
-  var B = { el: el, inne: el.querySelector('.mo-bladinne'), stangd: false, ljud: Mo.Ljud() };
+  var B = { el: el, inne: el.querySelector('.mo-bladinne'), stangd: false, ljud: Mo.Ljud() }, lk = el.querySelector('[data-mo=ljud]');
+  function ljudKn() { lk.textContent = B.ljud.pa ? '🔊' : '🔇'; } ljudKn();
+  lk.addEventListener('click', function () { B.ljud.tyst(B.ljud.pa); try { localStorage.setItem('falttag_resa_ljud', B.ljud.pa ? 'pa' : 'av'); } catch (e) {} ljudKn(); if (opt.ljudBytt) opt.ljudBytt(B.ljud.pa); });
   B.stang = function () { if (B.stangd) return; B.stangd = true; B.ljud.stang(); el.remove(); };
   el.querySelector('[data-mo=stang]').addEventListener('click', function () { if (opt.lamna) opt.lamna(); else B.stang(); });
   return B;
