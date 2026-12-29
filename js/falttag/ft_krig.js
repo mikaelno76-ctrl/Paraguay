@@ -376,7 +376,7 @@ K.SLUT = {
   folket: { namn: 'Folket', rubrik: 'Demokratin', tal: 'slut_demokrati', status: 'utkast' },
   mildare: { namn: 'Ett mildare slut', rubrik: 'Ett mildare slut', tal: 'slut_mildare', status: 'utkast' },
   historia: { namn: 'Historiskt slut', rubrik: 'Som det verkligen gick', tal: 'slut_historia', talExil: 'slut_exil', status: 'utkast' },
-  dolt: { namn: 'Dolt slut', rubrik: 'Det dolda slutet', tal: 'slut_dolt', status: 'utkast', svar: 'En kort spelbar scen i det tomma klassrummet: man får svampen och kritan, suddar och ritar vad man vill, och sedan läser lärarens röst talet. Nästa gång spelet startas står teckningen kvar på tavlan. Inte byggt.' }
+  dolt: { namn: 'Dolt slut', rubrik: 'Det dolda slutet', tal: 'slut_dolt', status: 'utkast', svar: 'En kort spelbar scen i det tomma klassrummet: man får svampen och kritan, suddar och ritar vad man vill, och sedan läser lärarens röst talet. Nästa gång spelet startas står teckningen kvar på tavlan. Byggt.' }
 };
 K.SLUTORDNING = ['svard', 'bordet', 'folket', 'mildare', 'historia', 'dolt'];
 K.doltOppet = function (sett) { return !!(sett && sett.svard && sett.bordet && sett.folket); };
@@ -387,6 +387,7 @@ K.UPPDRAG = [
   { id: 'templet', akt: 0, axel: 'svard', namn: 'Shamanen och templet', vid: ['corrientes', 'riachuelo'], status: 'klar', moment: 'askstenen', langd: 'ungefär en kvart', svar: 'Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.',
     kort: 'Över Río Apa med kajmaner och pirajer, genom djungeln, rakt in i ett jägarläger, ner i templet och till sist en närstrid. El Pombero har åskstenen, och han är törstig.',
     besok: { titel: 'Tamói, en gammal payé', plats: 'Payé Arandús gamle läromästare, från skogarna norr om Río Apa', figur: 'halmhatt', halsning: "Mba'éichapa, che ra'y.", halsningSv: 'Hur står det till, min son? (guaraní)',
+      halsningEs: '¿Cómo estás, hijo mío?', textEs: 'Lejos hacia el norte, donde el río baja de la montaña, hay una casa de piedra más vieja que los españoles. Allí está la piedra del trueno de Tupã. Los que fueron a llevársela siguen allí, y no duermen. Pero quien lleve la piedra a casa lleva el trueno consigo. Y lleven algo fuerte para beber. No lo digo por mí.',
       text: 'Långt norrut, där floden kommer ner ur bergen, står ett hus av sten som är äldre än spanjorerna. Där ligger Tupãs åsksten. De som kom för att ta den ligger kvar där, och de sover inte. Men den som bär stenen hem bär åskan med sig. Och ta med något starkt att dricka. Det säger jag inte för min egen skull.',
       ja: 'Skicka elitstyrkan', nej: 'Inte nu' },
     lyckat: { text: 'Rojas kommer tillbaka med en sten inlindad i en poncho och en blick som inte bjuder in till frågor. Artilleristerna i Humaitá påstår efteråt att kanonerna låter annorlunda.', fn: function (S, not) { S.flag.templet = true; poang(S, 'teknik', 1, not, 'Tupãs åsksten följer artilleriet'); } },
@@ -499,7 +500,7 @@ K.FRAGOR = [
   { svar: 'Knappen Hoppa över finns kvar för spelarna men måste förtjänas: den visas efter tre misslyckanden och ger det sämsta resultatet utan belöning. Ett moment man redan klarat får hoppas över fritt. Medan vi bygger finns den alltid. Byggt, och styrs av K.BYGGE i ft_krig.js.' },
   { svar: 'Det äldre slagläget (slag.html) och den äldre diplomatisidan städas bort när ersättarna fungerar och har provats. Först ska hela spelet bli ett. Om någon del senare är värd att bryta ut till något eget är en senare fråga. Inte gjort.' },
   { svar: 'Ett förlorat slag vid Curupayty öppnar en egen gren med två vägar. Antingen rycker fienden fram mycket snabbt och kriget är förlorat redan 1867. Eller, om man har brytt sig om folket och samlat Folkets stöd, reser sig folket, och tillsammans med demokratirörelsen får man chansen att övertyga López att lämna ifrån sig makten. Byggt: Linjen brister, Resningen och två nya dörrar.' },
-  { svar: 'Besökarna och uppdragsgivarna får röster: spanska med svensk text, och de skrivs in i röstmanuset. Shamanen talar guaraní, med svensk text och spansk text under. Inte byggt.' },
+  { svar: 'Besökarna och uppdragsgivarna får röster: spanska med svensk text, och de skrivs in i röstmanuset. Shamanen talar guaraní, med svensk text och spansk text under. Byggt för uppdragsgivarna, samtalen, duellen och momentens inledningar. Pulsens besökare är inte inspelade än.' },
   { svar: 'Omspel: spelet ska vara svårt, så ett slag får ett enda försök. Sparfunktionen tas upp senare: hård men rättvis, så att man vill spela vidare även efter en förlust och inte avinstallerar i ilska. Byggt så långt: ett försök per slag på kartan. Sparfunktionen återstår.' }
 ];
 

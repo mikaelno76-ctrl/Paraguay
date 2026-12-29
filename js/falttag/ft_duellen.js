@@ -33,6 +33,7 @@ function blanda(l, r) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { 
 function nyRunda(M) {
   var S = M.s; if (!S.lek.length) S.lek = blanda(ALLA.filter(function (a) { return !S.sagt[a]; }).concat(ALLA.filter(function (a) { return S.sagt[a]; }).slice(0, 2)), M.rnd);
   S.runda++; S.ord = S.lek.shift(); S.hugg = HUGG[Math.floor(M.rnd() * 3)]; S.fas = 'ord'; S.valt = null; S.tPose = 0;
+  if (FT.Tal && !M.test) FT.Tal.ko(['talt_' + S.ord + '_mot']);
   var val = S.har.filter(function (a) { return !S.sagt[a]; });
   M.dom('<div class="sg-ruta"><div class="sg-rad">Omgång ' + S.runda + ' · sagda argument: ' + S.antal + ' av ' + S.behov + '</div><div class="sg-text">' + (S.sist ? '<p class="sg-gammal">' + U.esc(S.sist) + '</p>' : '') +
     '<p class="sg-rost">– ' + U.esc(ORD[S.ord].mot) + '</p><p>' + U.esc(S.hugg.text) + ' Vad svarar du?</p></div><div class="sg-val">' +
@@ -49,7 +50,7 @@ function efter(M, traff) {
   if (traff) { S.uth--; S.blixt = 0.4; S.rygg = 0.001; M.ljud.brus(0.2, 900, 0.8, 0.3); M.ljud.illa(); rader.push(S.uth > 0 ? 'Klingan går igenom din gard. Du tvingas ett steg bakåt, mot väggen.' : 'Klingan slår värjan ur din hand.'); }
   else { M.ljud.klang(1); rader.push('Stål mot stål. Du håller din plats.'); }
   if (ratt) {
-    S.sagt[a] = true; S.antal++; rader.push('Dina ord hänger kvar i salen. López svarar inte genast, för första gången i kväll.');
+    S.sagt[a] = true; S.antal++; if (FT.Tal && !M.test) FT.Tal.ko(['talt_' + a + '_arg']); rader.push('Dina ord hänger kvar i salen. López svarar inte genast, för första gången i kväll.');
     S.tre.forEach(function (p, i) { if (p.vid === S.antal) { S.vunna = i + 1; rader.push(p.rad); M.ljud.bra(); } });
   } else if (a) rader.push('– Det var inte det jag sade, fnyser López. Svara på det jag säger! Orden får du spara till rätt tillfälle.');
   S.sist = rader.join(' ');

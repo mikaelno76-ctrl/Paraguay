@@ -35,7 +35,7 @@ Mo.spel.festen = function (opt) {
     else { sida = Math.floor(Math.min(m.H - topp, m.B * 0.58)); kx = 0; ky = topp + Math.floor((m.H - topp - sida) / 2); panel.className = 'fe-panel sida'; panel.style.cssText = 'top:' + topp + 'px;bottom:0;right:0;left:' + sida + 'px'; }
     sk = sida / 1000; bgSmuts = true;
   }
-  function sag(t, tid) { text.push({ s: t, t: 0, T: tid || 4 }); if (text.length > 2) text.shift(); }
+  function sag(t, tid) { Mo.las(t); text.push({ s: t, t: 0, T: tid || 4 }); if (text.length > 2) text.shift(); }
   // ── bakgrunden: floden, Chaco, vallen, kyrkan och barackerna ──
   function ritaBg(m) {
     var d = m.dpr, n = Math.round(sida * d); if (!bg || bg.width !== n) bg = U.duk(n, n); var c = bg.getContext('2d'), r = U.rng(21), i; c.setTransform(d * sk, 0, 0, d * sk, 0, 0);

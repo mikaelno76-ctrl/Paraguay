@@ -63,7 +63,7 @@ Mo.spel.kanoter = function (opt) {
   function iLjus(l, t, v, u, marg) { var p = ljusPos(l, t), dv = v - p.v, du = u - p.u, d = Math.hypot(dv, du); if (d > l.r + (marg || 0) || d < 1) return false; var a = ljusRikt(l, t), rv = Math.sin(a), ru = -Math.cos(a); return (dv * rv + du * ru) / d >= Math.cos(l.h + (marg ? 0.06 : 0)); }
   // 0 = mörkt, 1 = en svepande lykta, 2 = en förankrad vaktbåt som hinner titta länge
   function belyst(t, extra) { var hit = 0; S.ljus.forEach(function (l) { [-24, 24].forEach(function (o) { if (iLjus(l, t, S.v + o, S.u + (t - S.t) * STROM, extra)) hit = Math.max(hit, l.typ === 'fast' ? 2 : 1); }); }); return hit; }
-  function sag(vem, text, tid) { S.text.push({ vem: vem, s: text, t: 0, T: tid || 4.2 }); if (S.text.length > 2) S.text.shift(); }
+  function sag(vem, text, tid) { Mo.las(text); S.text.push({ vem: vem, s: text, t: 0, T: tid || 4.2 }); if (S.text.length > 2) S.text.shift(); }
   // ── skede 1: färden ──
   function drift(m, dt) {
     var r = m.rnd; S.u += STROM * dt;

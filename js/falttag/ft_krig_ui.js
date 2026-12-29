@@ -137,6 +137,7 @@ U.visa = function (besok) {
   else if (!S.slut) setTimeout(knacka, TEST ? 0 : 500, besok);
 };
 function rita() {
+  ritaTavla();
   ritaHuvud(); ritaSenast(); ritaNu(); ritaSparat(); ritaVagen(); ritaTrad(); ritaMer();
   if (window.PulsenUI && $('k-pulsen')) PulsenUI.brev($('k-pulsen'));
 }
@@ -407,9 +408,10 @@ function visaUppdrag(u, igen) {
   if (!igen) { K.uppdragVisat(S, u.id); spara(); }
   var bak = PulsenUI.ruta('<div class="pls-topp">' + PulsenUI.figur(b.figur) + '<div><div class="pls-namn">' + esc(b.titel) + '</div><div class="pls-plats">' + esc(b.plats) + '</div></div></div>' +
     '<div class="pls-halsning">' + esc(b.halsning) + (b.halsningSv && b.halsningSv !== b.halsning ? '<small>' + esc(b.halsningSv) + '</small>' : '') + '</div>' +
-    '<p class="pls-text">' + esc(b.text) + '</p>' +
+    '<p class="pls-text">' + esc(b.text) + '</p>' + (b.textEs ? '<p class="pls-text" style="font-size:13.5px;font-style:italic;opacity:.8">' + esc(b.halsningEs) + ' ' + esc(b.textEs) + '</p>' : '') +
     '<div class="pls-knappar"><button class="pls-knapp ja" data-ku="ja">' + esc(b.ja) + '</button><button class="pls-knapp" data-ku="nej">' + esc(b.nej) + '</button></div>',
     'Ett uppdrag: ' + u.namn);
+  if (FT.Tal && !TEST && !igen) FT.Tal.foljd(['besok_' + u.id + '_1', 'besok_' + u.id + '_2'].filter(FT.Tal.finnsNu));
   kopplaUppdrag(bak, u);
 }
 function genomfor(bak, u) {
@@ -450,6 +452,7 @@ function kopplaUppdrag(bak, u) {
   bak.addEventListener('click', function (ev) {
     var k = ev.target.closest && ev.target.closest('[data-ku]'); if (!k) return;
     var v = k.getAttribute('data-ku');
+    if (FT.Tal && v !== 'klar') FT.Tal.tyst();
     if (v === 'nej') { K.uppdragSvar(S, u.id, false); if (pulsPa()) Pulsen.axel(u.axel, -0.6, 'uppdrag_nej:' + u.id); spara(); PulsenUI.stang(bak); rita(); }
     else if (v === 'ja') { K.uppdragSvar(S, u.id, true); if (pulsPa()) Pulsen.axel(u.axel, 1.6, 'uppdrag_ja:' + u.id); spara(); genomfor(bak, u); }
     else if (v === 'spela') spela(bak, u);
@@ -533,7 +536,18 @@ U.visaSlut = function () {
   if (FT.Ljud && !TEST) try { FT.Ljud[S.slut.typ === 'historia' || S.slut.typ === 'mildare' ? 'sorg' : 'fanfar'](); } catch (e) {}
   slutSkarm(S.slut.typ, S.slut);
 };
-function visaDolt() { if (!K.doltOppet(sett)) return; sett.dolt = (sett.dolt || 0) + 1; skriv(SETTNYCKEL, sett); slutSkarm('dolt', null); }
+function visaDolt() {
+  if (!K.doltOppet(sett)) return; sett.dolt = (sett.dolt || 0) + 1; skriv(SETTNYCKEL, sett);
+  function talet() { slutSkarm('dolt', null); ritaTavla(); if (FT.Tal && !TEST) FT.Tal.foljd([K.SLUT.dolt.tal].filter(FT.Tal.finnsNu)); }
+  if (FT.Mo && FT.Mo.finns('dolt')) FT.Mo.starta('dolt', { klar: talet }); else talet();
+}
+// Teckningen från det dolda slutet står kvar på tavlan
+function ritaTavla() {
+  var e = $('kr-nu'); if (!e || !e.parentNode) return; var bild = null; try { bild = localStorage.getItem('falttag_tavlan_v1'); } catch (x) {}
+  var d = $('kr-tavla'); if (!bild) { if (d) d.remove(); return; }
+  if (!d) { d = document.createElement('div'); d.id = 'kr-tavla'; d.style.cssText = 'margin:10px 0;text-align:center'; e.parentNode.insertBefore(d, e); }
+  d.innerHTML = '<img alt="Din teckning på svarta tavlan" style="max-width:min(100%,360px);border:6px solid #5a3c20;border-radius:3px;display:block;margin:0 auto"><div class="under" style="margin-top:4px">Tavlan i klassrummet. Din teckning står kvar.</div>'; d.querySelector('img').src = bild;
+}
 
 // ═════════ Börja om, oklart-listan ═════════
 function omFraga(el) {

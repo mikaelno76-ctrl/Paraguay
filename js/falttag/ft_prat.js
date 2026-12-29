@@ -286,12 +286,14 @@ function bord(def, opt, lamna) {
   };
   function rad(klass, html) { var d = document.createElement('div'); d.className = 'pr-rad ' + klass; d.innerHTML = html; logg.appendChild(d); return d; }
   S.berattare = function (t) { var d = rad('pr-ber', e(t)); S.rulla(); return d; };
-  S.du = function (t, vem) { var d = rad('pr-du', '<small>' + e(vem || 'Du') + '</small>' + e(t)); S.rulla(); return d; };
+  function las(t) { if (FT.Tal && FT.Tal.sagText && !Mo.TEST && t) FT.Tal.sagText(t, { citat: true }); }      // rösten läser repliken, på spanska
+  S.du = function (t, vem) { var d = rad('pr-du', '<small>' + e(vem || 'Du') + '</small>' + e(t)); S.rulla(); las(t); return d; };
   // motpartens replik. Skrivs fram tecken för tecken. Ett tryck på repliken visar allt genast.
   S.han = function (t, klar, tyst) {
     var d = rad('pr-han', '<img alt="" src="portraits/commanders/' + def.bild + '.jpg"><div><small>' + e(def.namn) + '</small><span></span></div>'), sp = d.querySelector('span'), n = 0, fardig = false;
     d.querySelector('img').onerror = function () { this.style.visibility = 'hidden'; };
     function slut() { if (fardig) return; fardig = true; sp.textContent = t; S.rulla(); if (klar) klar(); }
+    if (!tyst) las(t);
     if (t == null) return { el: d, satt: function (x) { sp.textContent = x; S.rulla(); }, vanta: function (x) { sp.innerHTML = '<span class="pr-vanta">' + e(x) + '</span>'; } };
     if (lugnt) { slut(); return { el: d }; }
     d.addEventListener('click', slut); if (!tyst) B.ljud.ton(190, 150, 0.08, 'sine', 0.03);

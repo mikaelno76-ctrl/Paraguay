@@ -61,6 +61,24 @@ T.foljd = function (ids, vid) {
   f.klar = nasta();
   return f;
 };
+// En kö: repliker som läggs till medan något ur kön spelas kommer efteråt i stället för att avbryta.
+var ko = null;
+T.ko = function (ids) {
+  ids = (ids || []).filter(function (id) { return !!fil(id); }); if (!ids.length) return;
+  if (ko && foljdNu === ko.f && !ko.f.stopp) { ids.forEach(function (id) { ko.ids.push(id); }); return; }
+  var lista = ids.slice(); ko = { ids: lista, f: T.foljd(lista) };
+};
+// Läs upp en rad som spelet visar, om den finns inspelad. Texten slås upp i ljud/tal/textindex.json.
+var index = null, indexLaddas = null;
+function norm(t) { return String(t).toLowerCase().replace(/[^a-z0-9åäöéñáíóúü]/g, ''); }
+T.index = function () { return indexLaddas || (indexLaddas = fetch(MAPP + 'textindex.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) { index = j; return j; })); };
+T.idFor = function (text) { return index ? index[norm(text)] || null : null; };
+// opt.citat: läs bara det som står inom citattecken (repliken, inte berättaren runt omkring)
+T.sagText = function (text, opt) {
+  if (!text || !ljudPa()) return;
+  var t = String(text); if (opt && opt.citat) { var c = (t.match(/"([^"]*)"/g) || []).map(function (x) { return x.slice(1, -1); }).join(' '); if (!c) return; t = c; }
+  Promise.all([laddat, T.index()]).then(function () { var id = T.idFor(t); if (id && fil(id)) T.ko([id]); });
+};
 T.knapp = function (id, text) { return '<button class="tal-knapp" data-tal="' + id + '" style="display:none">🔊 ' + (text || 'Läs upp') + '</button>'; };
 T.visaKnappar = function (rot) {
   laddat.then(function () {

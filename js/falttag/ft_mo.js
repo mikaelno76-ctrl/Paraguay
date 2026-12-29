@@ -16,9 +16,9 @@ var BAS = (function () { var s = document.currentScript && document.currentScrip
 var PRAT = ['ft_hjarna.js', 'ft_prat_data.js', 'ft_prat.js'];
 Mo.FILER = { officer: ['ft_hjarna.js', 'ft_officer.js', 'ft_officer_ui.js'], mitre: PRAT, fred: PRAT, talt: PRAT, kolera: ['ft_kolera.js', 'ft_kolera_ui.js'], passagen: ['ft_passagen.js'],
   kanoter: ['ft_kanot_logik.js', 'ft_kanoter.js'], festen: ['ft_fest_logik.js', 'ft_festen.js'], sjukhuset: ['ft_sjukhus_manus.js', 'ft_sjukhus_figur.js', 'ft_sjukhus.js'],
-  acosta: ['ft_stilla.js'], kejsaren: ['ft_stilla.js'], natten: ['ft_saga.js', 'ft_natten.js'], bron: ['ft_saga.js', 'ft_bron.js'], typen: ['ft_saga.js', 'ft_typen.js'], brevet: ['ft_saga.js', 'ft_brevet.js'], krut: ['ft_saga.js', 'ft_krut_logik.js', 'ft_krut.js'], urquiza: ['ft_saga.js', 'ft_urquiza.js'], pampan: ['ft_saga.js', 'ft_pampan.js'], duellen: ['ft_saga.js', 'ft_duellen.js'], lappar: ['ft_saga.js', 'ft_lappar.js'] };
+  acosta: ['ft_stilla.js'], kejsaren: ['ft_stilla.js'], natten: ['ft_saga.js', 'ft_natten.js'], bron: ['ft_saga.js', 'ft_bron.js'], typen: ['ft_saga.js', 'ft_typen.js'], brevet: ['ft_saga.js', 'ft_brevet.js'], krut: ['ft_saga.js', 'ft_krut_logik.js', 'ft_krut.js'], urquiza: ['ft_saga.js', 'ft_urquiza.js'], pampan: ['ft_saga.js', 'ft_pampan.js'], duellen: ['ft_saga.js', 'ft_duellen.js'], lappar: ['ft_saga.js', 'ft_lappar.js'], dolt: ['ft_tavlan.js'] };
 Mo.NAMN = { officer: 'Order till den andra kolonnen', mitre: 'Samtalet med Mitre', fred: 'Freden med Argentina', talt: 'Samtalet i tältet', kolera: 'Koleran', passagen: 'Passagen vid Humaitá',
-  kanoter: 'Kanoterna mot pansarskeppen', festen: 'Festen som inte finns', sjukhuset: 'Sjukhuset i Piribebuy', acosta: 'Acosta Ñu', kejsaren: 'Kejsaren lyssnar', natten: 'Natten i Chacoskogen', bron: 'Bron vid Ytororó', typen: 'Den skumma typen i hamnen', brevet: 'Brevet till Caxias', krut: 'Krutförrådet i Tuyutí', urquiza: 'Urquiza i Entre Ríos', pampan: 'Ner till pampan', duellen: 'Duellen i palatset', lappar: 'Papperslapparna' };
+  kanoter: 'Kanoterna mot pansarskeppen', festen: 'Festen som inte finns', sjukhuset: 'Sjukhuset i Piribebuy', acosta: 'Acosta Ñu', kejsaren: 'Kejsaren lyssnar', natten: 'Natten i Chacoskogen', bron: 'Bron vid Ytororó', typen: 'Den skumma typen i hamnen', brevet: 'Brevet till Caxias', krut: 'Krutförrådet i Tuyutí', urquiza: 'Urquiza i Entre Ríos', pampan: 'Ner till pampan', duellen: 'Duellen i palatset', lappar: 'Papperslapparna', dolt: 'Klassrummet' };
 Mo.spel = {};            // momentens startfunktioner, fylls av filerna: Mo.spel.kolera = function (opt) { … }
 var laddade = {};
 function laddaFil(f) {
@@ -138,6 +138,7 @@ var GRAD = { lysande: 'Lysande seger', seger: 'Seger', taktisk: 'Taktisk seger',
 Mo.GRAD = GRAD; Mo.RANG = RANG;
 Mo.marg = function (krig, vem) { var e = krig && krig.elit; if (!e) return 1; return 1 + 0.08 * (((e.niva || {})[vem] || 1) - 1) - (e.skadad ? 0.12 : 0); };
 Mo.harSak = function (krig, sak) { return !!(krig && krig.elit && krig.elit.saker && krig.elit.saker.indexOf(sak) >= 0); };
+Mo.las = function (text, opt) { if (FT.Tal && FT.Tal.sagText && !TEST) FT.Tal.sagText(text, opt); };
 Mo.lugnt = function () { return TEST || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
 
 // ═════════ Helskärmsmoment på canvas ═════════
@@ -170,7 +171,8 @@ Mo.scen = function (def, opt) {
   M.fortsatt = function () { stangLager(); M.paus = false; sist = 0; };
   function hjalpHtml() { return (def.hjalp && def.hjalp.length ? '<ul>' + def.hjalp.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul>' : ''); }
   function intro() {
-    M.kort('<h2>' + U.esc(def.titel) + '</h2>' + (def.intro || []).map(function (s) { return '<p>' + U.esc(s) + '</p>'; }).join('') + hjalpHtml(), [['Börja ›', function () { M.fortsatt(); if (def.borja) def.borja(M); }, 'gron']].concat(opt.fritt || !opt.klar ? [] : []), opt.etikett || '');
+    if (FT.Tal && !TEST) { var inl = (def.intro || []).map(function (x, i) { return 'inl_' + def.id + '_' + (i + 1); }).filter(FT.Tal.finnsNu); if (inl.length) FT.Tal.foljd(inl); else if (FT.Tal.sagText) (def.intro || []).forEach(function (x) { FT.Tal.sagText(x); }); }
+    M.kort('<h2>' + U.esc(def.titel) + '</h2>' + (def.intro || []).map(function (s) { return '<p>' + U.esc(s) + '</p>'; }).join('') + hjalpHtml(), [['Börja ›', function () { if (FT.Tal) FT.Tal.tyst(); M.fortsatt(); if (def.borja) def.borja(M); }, 'gron']].concat(opt.fritt || !opt.klar ? [] : []), opt.etikett || '');
   }
   function pausa() {
     if (M.slut || lager) return;
