@@ -12,7 +12,7 @@
 
 | filnamn | replik | regi |
 |---|---|---|
-| intro_01 | I Asunción finns en järnvägsstation. Den är vacker, och den är tyst. Där inne står vagnarna kvar, putsade och klara, som om någon strax skulle kliva på. | in Swedish, like a tale told by the fireside: warm, slow and slightly melancholic. Emotion: warm and tender |
+| intro_01 | En Asunción hay una estación de ferrocarril. Es hermosa, y está en silencio. Adentro siguen los vagones, lustrados y listos, como si alguien estuviera a punto de subir. | in Latin American Spanish, like a tale told by the fireside: warm, slow and slightly melancholic. Emotion: warm and tender |
 
 ## –
 
@@ -26,7 +26,7 @@
 
 | filnamn | replik | regi |
 |---|---|---|
-| ask_flod_04 | Jag kan. Rakt ner. | in Swedish, a huge calm blacksmith, very deep voice, few words, deadpan, a slight Spanish accent. Emotion: calm and even |
+| ask_flod_04 | Yo sé. Derecho para abajo. | in Latin American Spanish, a huge calm blacksmith, very deep voice, few words, deadpan, Paraguayan accent. Emotion: calm and even |
 
 ## –
 
@@ -42,7 +42,7 @@
 
 | filnamn | replik | regi |
 |---|---|---|
-| sjh_lofte1 | Du kommer aldrig mer att drabbas av orättvisor i hela ditt liv. | in Swedish, hoarse after crying, very quiet and absolutely determined, speaking to a small child; a slight Spanish accent. Emotion: on the verge of tears, voice breaking |
+| sjh_lofte1 | Nunca más vas a sufrir una injusticia en toda tu vida. | in Latin American Spanish, hoarse after crying, very quiet and absolutely determined, speaking to a small child, Paraguayan accent. Emotion: on the verge of tears, voice breaking |
 
 ## –
 

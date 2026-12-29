@@ -34,7 +34,7 @@ if (FT.Krig) {
     if (n.typ !== 'scen' && n.typ !== 'val') return;
     var texter = FT.Krig.text(n), ids = FT.Krig.tal(n), namn = FT.Krig.info(n.id).namn;
     texter.forEach(function (t, i) {
-      if (finns[ids[i]]) return;
+      if (!ids[i] || finns[ids[i]]) return;
       lagg({ id: ids[i], scen: 'Kriget: ' + namn, roll: 'berattare', sprak: 'sv', utkast: true, text: t, kalla: 'ft_krig.js', nar: n.typ === 'val' ? 'vägval' : n.hyp ? 'vad om' : 'scen',
         stil: n.minne ? 'in Swedish, very slowly and quietly, with long pauses, as at a memorial' : undefined });
     });
@@ -72,6 +72,18 @@ rader.forEach(function (r) {
   if (!r.kansla || !KN.K[r.kansla]) throw new Error('Saknar känsla: ' + r.id + ' (' + r.kansla + ')');
 });
 
+// Allt tal på spanska (tts/spanska/del*.json): det som förut lästes på svenska läses nu på spanska.
+// Den svenska texten ligger kvar i fältet sv och är det som spelet visar på skärmen.
+var ES = {}, saknar = [];
+fs.readdirSync(path.join(__dirname, 'spanska')).filter(function (f) { return /\.json$/.test(f); }).sort().forEach(function (f) { Object.assign(ES, JSON.parse(fs.readFileSync(path.join(__dirname, 'spanska', f), 'utf8'))); });
+function stilEs(s) { return s.replace(/\bin Swedish\b/, 'in Latin American Spanish').replace(/[,;] a slight Spanish accent/, ', Paraguayan accent').replace(/a slight Portuguese accent/, 'a Brazilian Portuguese accent'); }
+rader.forEach(function (r) {
+  if (r.sprak !== 'sv') return;
+  if (!ES[r.id]) { saknar.push(r.id); return; }
+  r.sv = r.text; r.text = ES[r.id]; r.sprak = 'es'; r.stil = stilEs(r.stil || TAL.roller[r.roll].stil);
+});
+if (saknar.length) console.warn('Saknar spansk översättning (läses på svenska): ' + saknar.join(', '));
+
 var tecken = rader.reduce(function (a, r) { return a + r.text.length; }, 0);
 var sek = Math.round(tecken / 14);   // ungefär 14 tecken per sekund i lugnt tal
 var ut = { skapad: new Date().toISOString().slice(0, 10), modell: 'gemini-3.8-flash-tts', roller: TAL.roller, rader: rader.map(function (r) {
@@ -86,7 +98,7 @@ md.push('# Fälttåget 1864–1870: allt tal i spelet');
 md.push('');
 md.push('Det här manuset samlar varje replik och all berättarröst i fälttåget, utom närstriden (Elite Melee), som redan har egna röster i `ljud/roster/`. Filen skapas av `node tts/exportera.js` och ska inte redigeras för hand. Ändra i stället texten i källan som står vid varje replik och kör skriptet igen.');
 md.push('');
-md.push('Rollfigurerna talar spanska, och spelet visar den svenska översättningen som text. Berättaren och budbäraren talar svenska, liksom figurerna i Åskstenen och på sjukhuset (brasilianarna där talar portugisiska). Shamanen Tamói talar guaraní, med svensk och spansk text.');
+md.push('Allt tal är på spanska, också berättaren, och spelet visar den svenska texten på skärmen. Undantagen är två repliker på portugisiska på sjukhuset och shamanen Tamói, som talar guaraní med svensk och spansk text. De spanska översättningarna av det som förut lästes på svenska ligger i `tts/spanska/`.');
 md.push('');
 md.push('På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana Gómez · kvinna · ledsen`. Texten efter `>` är det som ska läsas upp. Kursiv text under är översättning och ska inte läsas upp.');
 md.push('');

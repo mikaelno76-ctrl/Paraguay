@@ -2,7 +2,7 @@
 
 Det här manuset samlar varje replik och all berättarröst i fälttåget, utom närstriden (Elite Melee), som redan har egna röster i `ljud/roster/`. Filen skapas av `node tts/exportera.js` och ska inte redigeras för hand. Ändra i stället texten i källan som står vid varje replik och kör skriptet igen.
 
-Rollfigurerna talar spanska, och spelet visar den svenska översättningen som text. Berättaren och budbäraren talar svenska, liksom figurerna i Åskstenen och på sjukhuset (brasilianarna där talar portugisiska). Shamanen Tamói talar guaraní, med svensk och spansk text.
+Allt tal är på spanska, också berättaren, och spelet visar den svenska texten på skärmen. Undantagen är två repliker på portugisiska på sjukhuset och shamanen Tamói, som talar guaraní med svensk och spansk text. De spanska översättningarna av det som förut lästes på svenska ligger i `tts/spanska/`.
 
 På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana Gómez · kvinna · ledsen`. Texten efter `>` är det som ska läsas upp. Kursiv text under är översättning och ska inte läsas upp.
 
@@ -14,13 +14,13 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 - Obs: OpenAI stänger de gamla tal-modellerna (`gpt-4o-mini-tts`, `tts-1`) den 6 januari 2027. Deras dokumentation hänvisar till `gpt-realtime-2.1-mini` i Realtime API.
 - Filen `manus.json` har samma innehåll som maskinläsbar lista.
 
-**Omfång:** 543 repliker, 50 233 tecken, ungefär 60 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
+**Omfång:** 545 repliker, 54 310 tecken, ungefär 65 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
 
 ## Röster
 
 | Roll | Kön | Röst i Gemini | Hur rösten ska låta | Repliker |
 |---|---|---|---|---|
-| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 273 |
+| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 275 |
 | Jefe de la Escuadra (kommendör Meza) | man | Iapetus | in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent | 5 |
 | Comandante en Jefe (generalen från López stab) | man | Algenib | in a dry, sardonic and blunt tone, unhurried and amused, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 2 |
 | Utkiken | man | Puck | shouting urgently from a ship mast at night, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 4 |
@@ -69,47 +69,69 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **varm** · `intro_01`
 
-> I Asunción finns en järnvägsstation. Den är vacker, och den är tyst. Där inne står vagnarna kvar, putsade och klara, som om någon strax skulle kliva på.
+> En Asunción hay una estación de ferrocarril. Es hermosa, y está en silencio. Adentro siguen los vagones, lustrados y listos, como si alguien estuviera a punto de subir.
+>
+> *I Asunción finns en järnvägsstation. Den är vacker, och den är tyst. Där inne står vagnarna kvar, putsade och klara, som om någon strax skulle kliva på.*
 
 **Berättaren** · kvinna · **lugn** · `intro_02`
 
-> Men utanför tar spåren slut. Man kan stå där en bra stund och undra. Vart ledde de? Och vem tog resten?
+> Pero afuera los rieles se acaban. Uno puede quedarse ahí un buen rato, preguntándose. ¿Adónde llevaban? ¿Y quién se llevó el resto?
+>
+> *Men utanför tar spåren slut. Man kan stå där en bra stund och undra. Vart ledde de? Och vem tog resten?*
 
 **Berättaren** · kvinna · **lugn** · `intro_03`
 
-> För att förstå det får man gå långt tillbaka, till en klass vid de stora floderna. Där fanns två som alltid hade bestämt. De var störst, de satt vid fönstret mot havet, och de tålde inte varandra.
+> Para entenderlo hay que ir muy atrás, a un aula junto a los grandes ríos. Allí había dos que siempre habían mandado. Eran los más grandes, se sentaban junto a la ventana que daba al mar, y no se soportaban.
+>
+> *För att förstå det får man gå långt tillbaka, till en klass vid de stora floderna. Där fanns två som alltid hade bestämt. De var störst, de satt vid fönstret mot havet, och de tålde inte varandra.*
 
 **Berättaren** · kvinna · **lugn** · `intro_04`
 
-> Längst in, där floden smalnar, satt en tredje. Han hade ärvt platsen efter sin far, och fadern hade inte bråkat om fönstret. Han hade byggt. En järnväg. En tråd att skicka bud längs. En smedja där järnet glödde. Ett varv för egna ångare.
+> Al fondo, donde el río se angosta, se sentaba un tercero. Había heredado el lugar de su padre, y el padre no había peleado por la ventana. Había construido. Un ferrocarril. Un hilo para mandar mensajes. Una fundición donde el hierro ardía al rojo. Un astillero para vapores propios.
+>
+> *Längst in, där floden smalnar, satt en tredje. Han hade ärvt platsen efter sin far, och fadern hade inte bråkat om fönstret. Han hade byggt. En järnväg. En tråd att skicka bud längs. En smedja där järnet glödde. Ett varv för egna ångare.*
 
 **Berättaren** · kvinna · **varm** · `intro_05`
 
-> Han lånade ingenjörer från England, men aldrig pengar. Det var ingen fri klass, för fadern bestämde allt. Men det som stod där hade folket byggt själva, och det var betalt.
+> Pidió ingenieros prestados a Inglaterra, pero nunca dinero. No era un aula libre, porque el padre lo decidía todo. Pero lo que allí se levantaba lo había construido el pueblo con sus manos, y estaba pagado.
+>
+> *Han lånade ingenjörer från England, men aldrig pengar. Det var ingen fri klass, för fadern bestämde allt. Men det som stod där hade folket byggt själva, och det var betalt.*
 
 **Berättaren** · kvinna · **allvarlig** · `intro_06`
 
-> Så dog fadern, och sonen ärvde kritan. Han var stolt över allt som stod där, och det hade han rätt att vara. Men han ville mer än så. Han ville att de stora skulle räkna med honom.
+> Entonces murió el padre, y el hijo heredó la tiza. Estaba orgulloso de todo lo que allí había, y tenía derecho a estarlo. Pero quería más que eso. Quería que los grandes contaran con él.
+>
+> *Så dog fadern, och sonen ärvde kritan. Han var stolt över allt som stod där, och det hade han rätt att vara. Men han ville mer än så. Han ville att de stora skulle räkna med honom.*
 
 **Berättaren** · kvinna · **lugn** · `intro_07`
 
-> En dag gav sig den ene av de stora på den minsta i klassen. Då reste sig pojken längst in och slog till, först åt det ena hållet och sedan åt det andra. De två vid fönstret skulle aldrig hålla ihop, tänkte han. De hade ju hatat varandra i alla år.
+> Un día, uno de los grandes se lanzó sobre el más chico del aula. Entonces el muchacho del fondo se levantó y golpeó, primero hacia un lado y después hacia el otro. Los dos de la ventana jamás se unirían, pensó. Si se habían odiado todos esos años.
+>
+> *En dag gav sig den ene av de stora på den minsta i klassen. Då reste sig pojken längst in och slog till, först åt det ena hållet och sedan åt det andra. De två vid fönstret skulle aldrig hålla ihop, tänkte han. De hade ju hatat varandra i alla år.*
 
 **Berättaren** · kvinna · **allvarlig** · `intro_08`
 
-> Men det finns ett lim som är starkare än vänskap. Det är rädslan för den som blir för stark. De två gick ihop, och den minsta fick följa med.
+> Pero hay un pegamento más fuerte que la amistad. Es el miedo al que se vuelve demasiado fuerte. Los dos se unieron, y al más chico le tocó seguirlos.
+>
+> *Men det finns ett lim som är starkare än vänskap. Det är rädslan för den som blir för stark. De två gick ihop, och den minsta fick följa med.*
 
 **Berättaren** · kvinna · **sorgsen och långsam** · `intro_09`
 
-> Sedan kom svampen. Den tog smedjan. Den tog varvet. Den tog en stor bit av golvet han stod på. Och den tog människor, så många att ingen riktigt har kunnat räkna dem.
+> Después vino el borrador. Se llevó la fundición. Se llevó el astillero. Se llevó un gran pedazo del suelo que él pisaba. Y se llevó gente, tanta que nadie ha podido contarla del todo.
+>
+> *Sedan kom svampen. Den tog smedjan. Den tog varvet. Den tog en stor bit av golvet han stod på. Och den tog människor, så många att ingen riktigt har kunnat räkna dem.*
 
 **Berättaren** · kvinna · **ledsen** · `intro_10`
 
-> Järnvägen blev kvar, men den såldes för att betala kriget. Tågen gick i många år till, långsammare och långsammare, tills de stannade för gott.
+> El ferrocarril quedó, pero se vendió para pagar la guerra. Los trenes anduvieron muchos años más, cada vez más despacio, hasta que se detuvieron para siempre.
+>
+> *Järnvägen blev kvar, men den såldes för att betala kriget. Tågen gick i många år till, långsammare och långsammare, tills de stannade för gott.*
 
 **Berättaren** · kvinna · **allvarlig** · `intro_11`
 
-> Det här är ingen berättelse om hjältar och skurkar. Det är en berättelse om vad ett land hann bygga, och vad det kostar när ingen backar.
+> Esta no es una historia de héroes y villanos. Es una historia sobre lo que un país alcanzó a construir, y lo que cuesta cuando nadie da un paso atrás.
+>
+> *Det här är ingen berättelse om hjältar och skurkar. Det är en berättelse om vad ett land hann bygga, och vad det kostar när ingen backar.*
 
 ## Maskinrummet
 
@@ -253,917 +275,1333 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **triumferande** *(utkast)* · `slut_militar`
 
-> De hissade den vita flaggan en grå morgon. Kanonerna tystnade en efter en, som om de skämdes. Du hade gjort det som alla sa var omöjligt. Du slog tillbaka, och du slog hårdare än de någonsin hade slagit dig. Och det fungerade. Det är det svåraste att säga. Det fungerade. I byarna längs floden står husen kvar, men det är tyst i dem. Pojken längst in i klassrummet sitter nu på tronen han ville ha. Ingen mobbar honom längre. Ingen sitter bredvid honom heller. Var det här det bästa som kunde hända? Det är du som vet hur många som inte kom hem.
+> Izaron la bandera blanca una mañana gris. Los cañones callaron uno tras otro, como si tuvieran vergüenza. Habías hecho lo que todos decían que era imposible. Devolviste el golpe, y golpeaste más fuerte de lo que ellos te habían golpeado jamás. Y funcionó. Eso es lo más difícil de decir. Funcionó. En los pueblos a lo largo del río las casas siguen en pie, pero adentro hay silencio. El muchacho del fondo del aula está ahora sentado en el trono que quería. Ya nadie lo molesta. Tampoco se sienta nadie a su lado. ¿Fue esto lo mejor que podía pasar? Eres tú quien sabe cuántos no volvieron a casa.
+>
+> *De hissade den vita flaggan en grå morgon. Kanonerna tystnade en efter en, som om de skämdes. Du hade gjort det som alla sa var omöjligt. Du slog tillbaka, och du slog hårdare än de någonsin hade slagit dig. Och det fungerade. Det är det svåraste att säga. Det fungerade. I byarna längs floden står husen kvar, men det är tyst i dem. Pojken längst in i klassrummet sitter nu på tronen han ville ha. Ingen mobbar honom längre. Ingen sitter bredvid honom heller. Var det här det bästa som kunde hända? Det är du som vet hur många som inte kom hem.*
 
 ## Slutet: den diplomatiska segern
 
 **Berättaren** · kvinna · **stolt** *(utkast)* · `slut_diplomati`
 
-> Det började med ett brev som kom för sent till Lima. Det slutade med att en hel kontinent lyssnade. Vi är små, sa du, men vi är många. Först skrattade de. Sedan slutade de skratta. Den morgonen stod den paraguayanska armén ensam på slätten mot en mycket större. Och så, över kullen: Bolivias fanor. Perus. Chiles. Ecuadors. Ingen avlossade ett skott. En brasiliansk general sänkte långsamt sin värja, som en man som plötsligt förstår att rummet är fullt. Pojken längst in i klassrummet hade inte blivit starkare. Han hade slutat vara ensam. Och de två vid fönstret satte sig ner.
+> Empezó con una carta que llegó tarde a Lima. Terminó con todo un continente escuchando. Somos pequeños, dijiste, pero somos muchos. Primero se rieron. Después dejaron de reírse. Aquella mañana el ejército paraguayo estaba solo en la llanura frente a otro mucho mayor. Y entonces, sobre la loma: las banderas de Bolivia. Las del Perú. Las de Chile. Las del Ecuador. Nadie disparó un solo tiro. Un general brasileño bajó despacio su espada, como un hombre que de pronto comprende que la sala está llena. El muchacho del fondo del aula no se había vuelto más fuerte. Había dejado de estar solo. Y los dos de la ventana se sentaron.
+>
+> *Det började med ett brev som kom för sent till Lima. Det slutade med att en hel kontinent lyssnade. Vi är små, sa du, men vi är många. Först skrattade de. Sedan slutade de skratta. Den morgonen stod den paraguayanska armén ensam på slätten mot en mycket större. Och så, över kullen: Bolivias fanor. Perus. Chiles. Ecuadors. Ingen avlossade ett skott. En brasiliansk general sänkte långsamt sin värja, som en man som plötsligt förstår att rummet är fullt. Pojken längst in i klassrummet hade inte blivit starkare. Han hade slutat vara ensam. Och de två vid fönstret satte sig ner.*
 
 ## Slutet: demokratin
 
 **Berättaren** · kvinna · **stolt** *(utkast)* · `slut_demokrati`
 
-> Det svåraste slaget utkämpades inte på någon flod. Det utkämpades i ett palats, med ord, mot en man som trodde att landet var han själv. Du vann inte över honom. Du vann över dem som stod runt honom. Vakten som sänkte geväret. Officeren som lade ner sin värja. Tjänaren som öppnade fönstret. Den som vågar förändra sig själv inifrån gör något modigare än den som besegrar en fiende. Han besegrar sina egna demoner. Folket röstade för fred, och kriget tog slut, inte för att någon vann det, utan för att ingen längre ville föra det. I klassrummet ställdes bänkarna i en ring.
+> La batalla más difícil no se libró en ningún río. Se libró en un palacio, con palabras, contra un hombre que creía que el país era él mismo. No lo venciste a él. Venciste a los que estaban a su alrededor. El guardia que bajó el fusil. El oficial que dejó su espada. El sirviente que abrió la ventana. Quien se atreve a cambiarse por dentro hace algo más valiente que quien derrota a un enemigo. Derrota a sus propios demonios. El pueblo votó por la paz, y la guerra terminó, no porque alguien la ganara, sino porque ya nadie quería hacerla. En el aula pusieron los bancos en ronda.
+>
+> *Det svåraste slaget utkämpades inte på någon flod. Det utkämpades i ett palats, med ord, mot en man som trodde att landet var han själv. Du vann inte över honom. Du vann över dem som stod runt honom. Vakten som sänkte geväret. Officeren som lade ner sin värja. Tjänaren som öppnade fönstret. Den som vågar förändra sig själv inifrån gör något modigare än den som besegrar en fiende. Han besegrar sina egna demoner. Folket röstade för fred, och kriget tog slut, inte för att någon vann det, utan för att ingen längre ville föra det. I klassrummet ställdes bänkarna i en ring.*
 
 ## Slutet: som det verkligen gick
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `slut_historia`
 
-> Det tog fem år. Det slutade vid Cerro Corá i norr, den första mars artonhundrasjuttio. Paraguay förlorade en stor del av sitt folk. Hur stor del grälar historikerna fortfarande om, men ingen grälar om att det var för många. Länder byggs upp igen, men det tog generationer. Pojken längst in i klassrummet blev en berättelse. Vissa berättar den som en hjältesaga, andra som en varning. Kanske är den båda. Det här var hur det faktiskt gick. Du har sett att det kunde ha gått annorlunda.
+> Duró cinco años. Terminó en Cerro Corá, en el norte, el primero de marzo de mil ochocientos setenta. El Paraguay perdió gran parte de su pueblo. Cuánta, los historiadores todavía lo discuten, pero nadie discute que fueron demasiados. Los países se reconstruyen, pero llevó generaciones. El muchacho del fondo del aula se volvió un relato. Algunos lo cuentan como una epopeya, otros como una advertencia. Quizá sea las dos cosas. Así fue como ocurrió de verdad. Has visto que pudo haber sido distinto.
+>
+> *Det tog fem år. Det slutade vid Cerro Corá i norr, den första mars artonhundrasjuttio. Paraguay förlorade en stor del av sitt folk. Hur stor del grälar historikerna fortfarande om, men ingen grälar om att det var för många. Länder byggs upp igen, men det tog generationer. Pojken längst in i klassrummet blev en berättelse. Vissa berättar den som en hjältesaga, andra som en varning. Kanske är den båda. Det här var hur det faktiskt gick. Du har sett att det kunde ha gått annorlunda.*
 
 ## Slutet: ett mildare slut
 
 **Berättaren** · kvinna · **hoppfull** *(utkast)* · `slut_mildare`
 
-> Kriget tog slut i augusti 1869. Paraguay förlorade det. Men när Piribebuy hade fallit gick armén inte vidare upp i bergen. López fördes nedför floden i bojor på en brasiliansk ångare, förbi stranden där han en gång lät Marquês de Olinda föras in. Den 16 augusti hände ingenting på slätten vid Acosta Ñu. Gräset stod orört. Det är det enda monument det här slutet har: en dag då ingenting hände. Landet var slaget, fattigt och ockuperat, och det skulle ta generationer att bygga upp det igen. Men det fanns fler kvar som kunde bygga.
+> La guerra terminó en agosto de mil ochocientos sesenta y nueve. El Paraguay la perdió. Pero cuando cayó Piribebuy, el ejército no siguió hacia las sierras. A López lo llevaron río abajo, engrillado, en un vapor brasileño, frente a la orilla donde una vez hizo traer al Marquês de Olinda. El dieciséis de agosto no pasó nada en el campo de Acosta Ñu. El pasto quedó intacto. Es el único monumento que tiene este final: un día en que no pasó nada. El país estaba vencido, pobre y ocupado, y llevaría generaciones levantarlo otra vez. Pero quedaban más manos para levantarlo.
+>
+> *Kriget tog slut i augusti 1869. Paraguay förlorade det. Men när Piribebuy hade fallit gick armén inte vidare upp i bergen. López fördes nedför floden i bojor på en brasiliansk ångare, förbi stranden där han en gång lät Marquês de Olinda föras in. Den 16 augusti hände ingenting på slätten vid Acosta Ñu. Gräset stod orört. Det är det enda monument det här slutet har: en dag då ingenting hände. Landet var slaget, fattigt och ockuperat, och det skulle ta generationer att bygga upp det igen. Men det fanns fler kvar som kunde bygga.*
 
 ## Slutet: sjukhuset i Piribebuy
 
 **Berättaren** · kvinna · **varm** *(utkast)* · `slut_sjukhus`
 
-> I Piribebuy stod sjukhuset tomt när staden föll. De som hade legat där var redan över åsen, burna längs en bakväg i regnet. Det ändrade inte krigets gång. Det ändrade allt för dem som bars.
+> En Piribebuy el hospital estaba vacío cuando cayó la ciudad. Los que habían estado allí ya habían cruzado la loma, cargados por un camino de atrás bajo la lluvia. No cambió el rumbo de la guerra. Lo cambió todo para los que fueron cargados.
+>
+> *I Piribebuy stod sjukhuset tomt när staden föll. De som hade legat där var redan över åsen, burna längs en bakväg i regnet. Det ändrade inte krigets gång. Det ändrade allt för dem som bars.*
 
 ## Slutet: exilen
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `slut_exil`
 
-> Vid Cerro Corá bröt resterna av armén igenom och försvann norrut genom skogarna, mot Bolivia. Det ändrade ingenting och allt. Paraguay var slaget och ockuperat, precis som i historien. Men någonstans bortom Chaco fanns en fana, en regering i exil och några hundra man som aldrig hade kapitulerat. I klassrummet står en bänk tom. Ingen vet om han kommer tillbaka, och ingen vet om de vill det.
+> En Cerro Corá los restos del ejército rompieron el cerco y desaparecieron hacia el norte por los montes, rumbo a Bolivia. No cambió nada, y lo cambió todo. El Paraguay estaba vencido y ocupado, igual que en la historia. Pero en algún lugar más allá del Chaco había una bandera, un gobierno en el exilio y unos cientos de hombres que nunca se habían rendido. En el aula hay un banco vacío. Nadie sabe si va a volver, y nadie sabe si quieren que vuelva.
+>
+> *Vid Cerro Corá bröt resterna av armén igenom och försvann norrut genom skogarna, mot Bolivia. Det ändrade ingenting och allt. Paraguay var slaget och ockuperat, precis som i historien. Men någonstans bortom Chaco fanns en fana, en regering i exil och några hundra man som aldrig hade kapitulerat. I klassrummet står en bänk tom. Ingen vet om han kommer tillbaka, och ingen vet om de vill det.*
 
 ## Slutet: freden med Argentina 1866
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `slut_fred_1866`
 
-> Det slutade inte på något slagfält. Det slutade i en palmlund i regnet, med två trötta män och ett papper. Argentina gick hem. Brasilien stod kvar vid floden en vinter till, utan argentinskt bröd och argentinska hamnar, och sedan gick också kejsarens armé. Ingen i Buenos Aires kallade det en seger, och ingen i Asunción kallade det ett nederlag. De två vid fönstret hade slutat vara två. Mer än så behövdes inte.
+> No terminó en ningún campo de batalla. Terminó en un palmar bajo la lluvia, con dos hombres cansados y un papel. La Argentina se fue a casa. El Brasil se quedó junto al río un invierno más, sin pan argentino ni puertos argentinos, y después se fue también el ejército del emperador. Nadie en Buenos Aires lo llamó victoria, y nadie en Asunción lo llamó derrota. Los dos de la ventana habían dejado de ser dos. No hizo falta más que eso.
+>
+> *Det slutade inte på något slagfält. Det slutade i en palmlund i regnet, med två trötta män och ett papper. Argentina gick hem. Brasilien stod kvar vid floden en vinter till, utan argentinskt bröd och argentinska hamnar, och sedan gick också kejsarens armé. Ingen i Buenos Aires kallade det en seger, och ingen i Asunción kallade det ett nederlag. De två vid fönstret hade slutat vara två. Mer än så behövdes inte.*
 
 ## Slutet: freden 1866, López avgår
 
 **Berättaren** · kvinna · **ledsen** *(utkast)* · `slut_fred_lopez`
 
-> Freden kostade en man. Francisco Solano López lämnade över till vicepresidenten och gick ombord på en ångare till Europa. Han såg aldrig palatset som byggdes åt honom färdigt. Men han gick som segraren från Curupayty, och de som stod på kajen levde.
+> La paz costó un hombre. Francisco Solano López entregó el mando al vicepresidente y se embarcó en un vapor hacia Europa. Nunca vio terminado el palacio que le construían. Pero se fue como el vencedor de Curupayty, y los que estaban en el muelle vivían.
+>
+> *Freden kostade en man. Francisco Solano López lämnade över till vicepresidenten och gick ombord på en ångare till Europa. Han såg aldrig palatset som byggdes åt honom färdigt. Men han gick som segraren från Curupayty, och de som stod på kajen levde.*
 
 ## Slutet: freden 1866, priset
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `slut_fred_land`
 
-> Freden hade ett pris, och det stod på pappret i palmlunden. Kartan i klassrummet ritades om. Marskalken satt kvar. Folket glömde inte vad det kostade, men de levde för att minnas det.
+> La paz tuvo un precio, y estaba escrito en el papel del palmar. El mapa del aula se dibujó de nuevo. El mariscal siguió en su puesto. El pueblo no olvidó lo que costó, pero vivió para recordarlo.
+>
+> *Freden hade ett pris, och det stod på pappret i palmlunden. Kartan i klassrummet ritades om. Marskalken satt kvar. Folket glömde inte vad det kostade, men de levde för att minnas det.*
 
 ## Slutet: stationen
 
 **Berättaren** · kvinna · **lugn** · `slut_station_svard`
 
-> Spåren ligger kvar utanför stationen i Asunción, och tåget går i tid. Det är gott om plats i vagnarna.
+> Los rieles siguen ahí, frente a la estación de Asunción, y el tren sale a horario. Sobra lugar en los vagones.
+>
+> *Spåren ligger kvar utanför stationen i Asunción, och tåget går i tid. Det är gott om plats i vagnarna.*
 
 **Berättaren** · kvinna · **ledsen** · `slut_station_bordet`
 
-> Utanför stationen i Asunción delar sig spåren. På skyltarna står namn på städer i andra länder.
+> Frente a la estación de Asunción los rieles se bifurcan. En los carteles hay nombres de ciudades de otros países.
+>
+> *Utanför stationen i Asunción delar sig spåren. På skyltarna står namn på städer i andra länder.*
 
 **Berättaren** · kvinna · **lugn** · `slut_station_folket`
 
-> På perrongen i Asunción trängs folk med korgar och höns. Tåget är försenat, och ingen av dem gör honnör.
+> En el andén de Asunción la gente se apretuja con canastos y gallinas. El tren viene atrasado, y ninguno de ellos hace la venia.
+>
+> *På perrongen i Asunción trängs folk med korgar och höns. Tåget är försenat, och ingen av dem gör honnör.*
 
 **Berättaren** · kvinna · **varm** · `slut_station_mildare`
 
-> Utanför stationen i Asunción är spåren trasiga. Men någon har lagt dit en ny sliper.
+> Frente a la estación de Asunción los rieles están rotos. Pero alguien ha puesto un durmiente nuevo.
+>
+> *Utanför stationen i Asunción är spåren trasiga. Men någon har lagt dit en ny sliper.*
 
 **Berättaren** · kvinna · **hoppfull** · `slut_station_flickan`
 
-> På perrongen står en flicka med två flätor. Hon väntar på ett tåg som inte går än.
+> En el andén hay una niña con dos trenzas. Espera un tren que todavía no sale.
+>
+> *På perrongen står en flicka med två flätor. Hon väntar på ett tåg som inte går än.*
 
 **Berättaren** · kvinna · **sorgsen och långsam** · `slut_station_historia`
 
-> Vagnarna står kvar på stationen i Asunción. Utanför finns inga spår. Nu vet du varför.
+> Los vagones siguen en la estación de Asunción. Afuera no hay rieles. Ahora sabes por qué.
+>
+> *Vagnarna står kvar på stationen i Asunción. Utanför finns inga spår. Nu vet du varför.*
 
 ## Slutet: det dolda slutet
 
 **Berättaren** · kvinna · **varm** *(utkast)* · `slut_dolt`
 
-> Du har slagit tillbaka hårdare. Du har hittat vänner. Du har förändrat dig själv. Tre gånger har du suttit längst in i klassrummet, och tre gånger har du valt olika. Det låg aldrig något rätt svar och väntade i lärarens bok. Det fanns bara det här: den som blir slagen får välja vem han blir efteråt. De två vid fönstret fick också välja. Nästa gång du ser ett bråk, på en skolgård eller mellan två länder, vet du något som de flesta inte vet. Du vet hur många sätt det kunde ha slutat på.
+> Has devuelto el golpe con más fuerza. Has encontrado amigos. Te has cambiado a ti mismo. Tres veces te has sentado al fondo del aula, y tres veces has elegido distinto. Nunca hubo una respuesta correcta esperando en el libro del maestro. Solo había esto: el que recibe el golpe puede elegir quién será después. Los dos de la ventana también pudieron elegir. La próxima vez que veas una pelea, en el patio de una escuela o entre dos países, sabrás algo que la mayoría no sabe. Sabrás de cuántas maneras pudo haber terminado.
+>
+> *Du har slagit tillbaka hårdare. Du har hittat vänner. Du har förändrat dig själv. Tre gånger har du suttit längst in i klassrummet, och tre gånger har du valt olika. Det låg aldrig något rätt svar och väntade i lärarens bok. Det fanns bara det här: den som blir slagen får välja vem han blir efteråt. De två vid fönstret fick också välja. Nästa gång du ser ett bråk, på en skolgård eller mellan två länder, vet du något som de flesta inte vet. Du vet hur många sätt det kunde ha slutat på.*
 
 ## Slaget: Estero Bellaco
 
 **Berättaren** · kvinna · **allvarlig** · `brief_bellaco` · genomgången
 
-> De allierade har just gått över Paraná, och general Flores förtrupp ligger i läger på träskets södra kant. Vid middagstid bröt överste Díaz fram genom passen och överrumplade den. Fyra kanoner och flera vagnar med moderna vapen togs. Men Díaz förföljde för långt, Osórios brasilianare hann fram, och paraguayanerna pressades tillbaka med svåra förluster.
+> Los aliados acaban de cruzar el Paraná, y la vanguardia del general Flores acampa en el borde sur del estero. Al mediodía, el coronel Díaz irrumpió por los pasos y la tomó por sorpresa. Se capturaron cuatro cañones y varios carros con armas modernas. Pero Díaz persiguió demasiado lejos, los brasileños de Osório alcanzaron a llegar, y los paraguayos fueron rechazados con graves pérdidas.
+>
+> *De allierade har just gått över Paraná, och general Flores förtrupp ligger i läger på träskets södra kant. Vid middagstid bröt överste Díaz fram genom passen och överrumplade den. Fyra kanoner och flera vagnar med moderna vapen togs. Men Díaz förföljde för långt, Osórios brasilianare hann fram, och paraguayanerna pressades tillbaka med svåra förluster.*
 
 **Budbäraren** · man · **ropar** · `forst_bellaco_3` · tur 3
 
-> Osórios brasilianare kommer upp söderifrån!
+> ¡Los brasileños de Osório suben desde el sur!
+>
+> *Osórios brasilianare kommer upp söderifrån!*
 
 **Budbäraren** · man · **ropar** · `forst_bellaco_5` · tur 5
 
-> Argentinska kolonner syns i sydost!
+> ¡Se ven columnas argentinas al sudeste!
+>
+> *Argentinska kolonner syns i sydost!*
 
 **Berättaren** · kvinna · **triumferande** · `efter_bellaco_lysande` · efter slaget, lysande seger
 
-> Kanonerna, vagnarna och fanorna är över passen innan Osório hinner fram, och divisionen är nästan oskadd. Det här är slaget Díaz borde ha utkämpat.
+> Los cañones, los carros y las banderas ya cruzaron los pasos antes de que llegue Osório, y la división está casi intacta. Esta es la batalla que Díaz debió haber librado.
+>
+> *Kanonerna, vagnarna och fanorna är över passen innan Osório hinner fram, och divisionen är nästan oskadd. Det här är slaget Díaz borde ha utkämpat.*
 
 **Berättaren** · kvinna · **lättad** · `efter_bellaco_seger` · efter slaget, seger
 
-> Lägret och batteriet är plundrade och divisionen är hemma. Bytet är detsamma som i verkligheten, men det kostade mindre.
+> El campamento y la batería están saqueados y la división está en casa. El botín es el mismo que en la realidad, pero costó menos.
+>
+> *Lägret och batteriet är plundrade och divisionen är hemma. Bytet är detsamma som i verkligheten, men det kostade mindre.*
 
 **Berättaren** · kvinna · **allvarlig** · `efter_bellaco_taktisk` · efter slaget, taktisk seger
 
-> Bytet kom hem, men till ett högt pris. Ungefär så gick det på riktigt: ett djärvt överfall som kostade mer än det gav.
+> El botín llegó a casa, pero a un precio alto. Más o menos así ocurrió de verdad: un asalto audaz que costó más de lo que dio.
+>
+> *Bytet kom hem, men till ett högt pris. Ungefär så gick det på riktigt: ett djärvt överfall som kostade mer än det gav.*
 
 **Berättaren** · kvinna · **ledsen** · `efter_bellaco_nederlag` · efter slaget, nederlag
 
-> För mycket av divisionen blev kvar söder om träsket. Bytet var inte värt det.
+> Demasiado de la división quedó al sur del estero. El botín no lo valía.
+>
+> *För mycket av divisionen blev kvar söder om träsket. Bytet var inte värt det.*
 
 ## Slaget: Första Tuyutí
 
 **Berättaren** · kvinna · **allvarlig** · `brief_tuyuti` · genomgången
 
-> López kastade nästan hela armén mot det allierade lägret vid Tuyutí. Kolonnerna skulle slå till samtidigt från flera håll, men Barrios kom fram utmattad och försenad genom Sauceskogen, och signalraketen gick först strax före tolv. Anfallen maldes ner ett i taget, inte minst framför Mallets räfflade kanoner. Det blev Sydamerikas största fältslag.
+> López lanzó casi todo el ejército contra el campamento aliado de Tuyutí. Las columnas debían atacar al mismo tiempo desde varios lados, pero Barrios llegó agotado y con retraso a través del monte del Sauce, y el cohete de señal subió recién poco antes de las doce. Los ataques fueron triturados uno por uno, sobre todo frente a los cañones rayados de Mallet. Fue la mayor batalla campal de Sudamérica.
+>
+> *López kastade nästan hela armén mot det allierade lägret vid Tuyutí. Kolonnerna skulle slå till samtidigt från flera håll, men Barrios kom fram utmattad och försenad genom Sauceskogen, och signalraketen gick först strax före tolv. Anfallen maldes ner ett i taget, inte minst framför Mallets räfflade kanoner. Det blev Sydamerikas största fältslag.*
 
 **Budbäraren** · man · **ropar** · `forst_tuyuti_3` · tur 3
 
-> Barrios kolonn bryter fram ur Sauceskogen i väster!
+> ¡La columna de Barrios sale del monte del Sauce, al oeste!
+>
+> *Barrios kolonn bryter fram ur Sauceskogen i väster!*
 
 **Berättaren** · kvinna · **triumferande** · `efter_tuyuti_lysande` · efter slaget, lysande seger
 
-> Den allierade armén är bruten. Det som i verkligheten blev Paraguays katastrof har blivit dess största seger, och resterna flyr mot Paraná och flottans kanoner.
+> El ejército aliado está quebrado. Lo que en la realidad fue la catástrofe del Paraguay se ha vuelto su mayor victoria, y los restos huyen hacia el Paraná y los cañones de la escuadra.
+>
+> *Den allierade armén är bruten. Det som i verkligheten blev Paraguays katastrof har blivit dess största seger, och resterna flyr mot Paraná och flottans kanoner.*
 
 **Berättaren** · kvinna · **lättad** · `efter_tuyuti_seger` · efter slaget, seger
 
-> Lägret är genombrutet på flera ställen och de allierade måste dra sig tillbaka för att ordna om sig. Paraguay har köpt sig månader, och armén finns kvar.
+> El campamento está roto en varios puntos y los aliados deben retirarse para reorganizarse. El Paraguay ha comprado meses, y el ejército sigue existiendo.
+>
+> *Lägret är genombrutet på flera ställen och de allierade måste dra sig tillbaka för att ordna om sig. Paraguay har köpt sig månader, och armén finns kvar.*
 
 **Berättaren** · kvinna · **allvarlig** · `efter_tuyuti_taktisk` · efter slaget, taktisk seger
 
-> Två mål tagna, och armén finns kvar. Det är redan långt bättre än det som faktiskt hände, då tusentals paraguayaner blev liggande framför kanonerna.
+> Dos objetivos tomados, y el ejército sigue existiendo. Ya es mucho mejor que lo que pasó de verdad, cuando miles de paraguayos quedaron tendidos frente a los cañones.
+>
+> *Två mål tagna, och armén finns kvar. Det är redan långt bättre än det som faktiskt hände, då tusentals paraguayaner blev liggande framför kanonerna.*
 
 **Berättaren** · kvinna · **ledsen** · `efter_tuyuti_nederlag` · efter slaget, nederlag
 
-> Kolonnerna maldes ner en i taget, precis som den 24 maj 1866. Paraguays bästa armé finns inte längre.
+> Las columnas fueron trituradas una por una, igual que el veinticuatro de mayo de mil ochocientos sesenta y seis. El mejor ejército del Paraguay ya no existe.
+>
+> *Kolonnerna maldes ner en i taget, precis som den 24 maj 1866. Paraguays bästa armé finns inte längre.*
 
 ## Slaget: Curupayty
 
 **Berättaren** · kvinna · **allvarlig** · `brief_curupayty` · genomgången
 
-> Omkring 20 000 brasilianare och argentinare stormade general Díaz skyttegravar, sedan flottans pansarskepp hade beskjutit dem hela morgonen. Bakom vallarna stod 5 000 man och 49 kanoner. Anfallet bröt samman i leran framför graven: de allierade förlorade över 4 000 man, Paraguay 92. Det var Paraguays största seger i kriget.
+> Unos veinte mil brasileños y argentinos asaltaron las trincheras del general Díaz, después de que los acorazados de la escuadra las bombardearan toda la mañana. Detrás de los parapetos había cinco mil hombres y cuarenta y nueve cañones. El ataque se deshizo en el barro frente al foso: los aliados perdieron más de cuatro mil hombres, el Paraguay noventa y dos. Fue la mayor victoria del Paraguay en la guerra.
+>
+> *Omkring 20 000 brasilianare och argentinare stormade general Díaz skyttegravar, sedan flottans pansarskepp hade beskjutit dem hela morgonen. Bakom vallarna stod 5 000 man och 49 kanoner. Anfallet bröt samman i leran framför graven: de allierade förlorade över 4 000 man, Paraguay 92. Det var Paraguays största seger i kriget.*
 
 **Budbäraren** · man · **ropar** · `forst_curupayty_4` · tur 4
 
-> Andra vågen går fram ur lägret vid Curuzú!
+> ¡La segunda oleada sale del campamento de Curuzú!
+>
+> *Andra vågen går fram ur lägret vid Curuzú!*
 
 **Berättaren** · kvinna · **triumferande** · `efter_curupayty_lysande` · efter slaget, lysande seger
 
-> Inte en flagga förlorad. De allierade kolonnerna ligger kvar i leran framför graven, precis som den 22 september 1866.
+> Ni una bandera perdida. Las columnas aliadas quedaron en el barro frente al foso, igual que el veintidós de septiembre de mil ochocientos sesenta y seis.
+>
+> *Inte en flagga förlorad. De allierade kolonnerna ligger kvar i leran framför graven, precis som den 22 september 1866.*
 
 **Berättaren** · kvinna · **lättad** · `efter_curupayty_seger` · efter slaget, seger
 
-> Linjen sviktade på ett ställe men höll. De allierade drar sig tillbaka mot Curuzú.
+> La línea cedió en un punto, pero aguantó. Los aliados se retiran hacia Curuzú.
+>
+> *Linjen sviktade på ett ställe men höll. De allierade drar sig tillbaka mot Curuzú.*
 
 **Berättaren** · kvinna · **allvarlig** · `efter_curupayty_taktisk` · efter slaget, taktisk seger
 
-> Curupayty håller, men bara nätt och jämnt, och till ett pris som den verkliga segern aldrig kostade.
+> Curupayty resiste, pero apenas, y a un precio que la victoria verdadera nunca costó.
+>
+> *Curupayty håller, men bara nätt och jämnt, och till ett pris som den verkliga segern aldrig kostade.*
 
 **Berättaren** · kvinna · **ledsen** · `efter_curupayty_nederlag` · efter slaget, nederlag
 
-> Linjen är genombruten och vägen till Humaitá ligger öppen. I verkligheten höll Díaz den med 92 mans förlust.
+> La línea está rota y el camino a Humaitá queda abierto. En la realidad, Díaz la sostuvo perdiendo noventa y dos hombres.
+>
+> *Linjen är genombruten och vägen till Humaitá ligger öppen. I verkligheten höll Díaz den med 92 mans förlust.*
 
 ## Slaget: Driv dem i floden
 
 **Berättaren** · kvinna · **allvarlig** · `brief_h_patria` · genomgången
 
-> I verkligheten slutade Tuyutí i katastrof för Paraguay. Men om kolonnerna hade slagit till samtidigt och den allierade armén hade brutits? Då hade resterna trängts ihop mot Paraná vid landstigningsplatsen, med flottans kanoner som enda skydd.
+> En la realidad, Tuyutí terminó en catástrofe para el Paraguay. Pero ¿y si las columnas hubieran golpeado al mismo tiempo y el ejército aliado se hubiera quebrado? Entonces los restos habrían quedado apretados contra el Paraná, en el lugar del desembarco, con los cañones de la escuadra como único amparo.
+>
+> *I verkligheten slutade Tuyutí i katastrof för Paraguay. Men om kolonnerna hade slagit till samtidigt och den allierade armén hade brutits? Då hade resterna trängts ihop mot Paraná vid landstigningsplatsen, med flottans kanoner som enda skydd.*
 
 **Berättaren** · kvinna · **triumferande** · `efter_h_patria_lysande` · efter slaget, lysande seger
 
-> Den allierade armén finns inte längre på paraguayansk mark. Flottan ligger kvar på floden, men den har ingen armé att bära.
+> El ejército aliado ya no está en suelo paraguayo. La escuadra sigue en el río, pero no tiene ejército que llevar.
+>
+> *Den allierade armén finns inte längre på paraguayansk mark. Flottan ligger kvar på floden, men den har ingen armé att bära.*
 
 **Berättaren** · kvinna · **lättad** · `efter_h_patria_seger` · efter slaget, seger
 
-> Landstigningsplatsen är tagen. Det som finns kvar av armén har räddats över till Corrientes under flottans kanoner.
+> El lugar del desembarco está tomado. Lo que queda del ejército se salvó cruzando a Corrientes bajo los cañones de la escuadra.
+>
+> *Landstigningsplatsen är tagen. Det som finns kvar av armén har räddats över till Corrientes under flottans kanoner.*
 
 **Berättaren** · kvinna · **allvarlig** · `efter_h_patria_taktisk` · efter slaget, taktisk seger
 
-> Brohuvudet har krympt till en remsa under flottans kanoner. De allierade sitter kvar, men de kan inte röra sig.
+> La cabeza de puente se ha encogido hasta ser una franja bajo los cañones de la escuadra. Los aliados siguen ahí, pero no pueden moverse.
+>
+> *Brohuvudet har krympt till en remsa under flottans kanoner. De allierade sitter kvar, men de kan inte röra sig.*
 
 **Berättaren** · kvinna · **ledsen** · `efter_h_patria_nederlag` · efter slaget, nederlag
 
-> Brohuvudet höll. Flottans kanoner och de hastigt grävda vallarna räckte, och de allierade får tid att hämta sig.
+> La cabeza de puente aguantó. Los cañones de la escuadra y los parapetos cavados a toda prisa alcanzaron, y los aliados tienen tiempo para reponerse.
+>
+> *Brohuvudet höll. Flottans kanoner och de hastigt grävda vallarna räckte, och de allierade får tid att hämta sig.*
 
 ## Slaget: Ilmarschen mot Paysandú
 
 **Berättaren** · kvinna · **allvarlig** · `brief_h_paysandu` · genomgången
 
-> Paraguays bundsförvanter i Uruguay var Blancos, partiet som satt i Montevideo. Brasilien gick in för att hjälpa Flores Colorados, och från början av december 1864 belägrades Paysandú, som general Leandro Gómez försvarade. I verkligheten skickade López armén norrut mot Mato Grosso, och Paysandú föll den 2 januari 1865. Först i maj 1865, när kriget i Uruguay redan var förlorat, marscherade Estigarribias kolonn ner längs Uruguayfloden. Den gav upp vid Uruguaiana när all mat utom socker var slut. Här går kolonnen söderut direkt.
+> Los aliados del Paraguay en el Uruguay eran los blancos, el partido que gobernaba en Montevideo. El Brasil entró para ayudar a los colorados de Flores, y desde principios de diciembre de mil ochocientos sesenta y cuatro quedó sitiada Paysandú, defendida por el general Leandro Gómez. En la realidad, López mandó el ejército al norte, contra Mato Grosso, y Paysandú cayó el dos de enero de mil ochocientos sesenta y cinco. Recién en mayo, cuando la guerra en el Uruguay ya estaba perdida, la columna de Estigarribia marchó a lo largo del río Uruguay. Se rindió en Uruguayana cuando se acabó toda la comida menos el azúcar. Aquí la columna va al sur de inmediato.
+>
+> *Paraguays bundsförvanter i Uruguay var Blancos, partiet som satt i Montevideo. Brasilien gick in för att hjälpa Flores Colorados, och från början av december 1864 belägrades Paysandú, som general Leandro Gómez försvarade. I verkligheten skickade López armén norrut mot Mato Grosso, och Paysandú föll den 2 januari 1865. Först i maj 1865, när kriget i Uruguay redan var förlorat, marscherade Estigarribias kolonn ner längs Uruguayfloden. Den gav upp vid Uruguaiana när all mat utom socker var slut. Här går kolonnen söderut direkt.*
 
 **Berättaren** · kvinna · **triumferande** · `efter_h_paysandu_lysande` · efter slaget, lysande seger
 
-> Kolonnen kommer fram i tid, frisk och stridsduglig. Flores belägrare får Paraguays armé i ryggen och Leandro Gómez kan bryta ut. I verkligheten föll Paysandú den 2 januari 1865, och ingen kom.
+> La columna llega a tiempo, sana y en condiciones de pelear. Los sitiadores de Flores tienen al ejército paraguayo a la espalda y Leandro Gómez puede romper el cerco. En la realidad, Paysandú cayó el dos de enero de mil ochocientos sesenta y cinco, y no llegó nadie.
+>
+> *Kolonnen kommer fram i tid, frisk och stridsduglig. Flores belägrare får Paraguays armé i ryggen och Leandro Gómez kan bryta ut. I verkligheten föll Paysandú den 2 januari 1865, och ingen kom.*
 
 **Berättaren** · kvinna · **lättad** · `efter_h_paysandu_seger` · efter slaget, seger
 
-> Kolonnen kommer fram i tid, trött men stridsduglig. Det räcker för att belägringen ska hävas, åtminstone för en tid.
+> La columna llega a tiempo, cansada pero en condiciones de pelear. Alcanza para que se levante el sitio, al menos por un tiempo.
+>
+> *Kolonnen kommer fram i tid, trött men stridsduglig. Det räcker för att belägringen ska hävas, åtminstone för en tid.*
 
 **Berättaren** · kvinna · **allvarlig** · `efter_h_paysandu_taktisk` · efter slaget, taktisk seger
 
-> Kolonnen når Colón, men det är en sliten armé som står vid floden. Den kan hota belägrarna, inte slå dem.
+> La columna llega a Colón, pero es un ejército gastado el que está junto al río. Puede amenazar a los sitiadores, no vencerlos.
+>
+> *Kolonnen når Colón, men det är en sliten armé som står vid floden. Den kan hota belägrarna, inte slå dem.*
 
 **Berättaren** · kvinna · **ledsen** · `efter_h_paysandu_nederlag` · efter slaget, nederlag
 
-> Kolonnen kom inte fram i tid eller i ett skick att slåss. Det var så det gick för Estigarribia ett halvår senare: sjukdomar, hunger och till sist kapitulation vid Uruguaiana.
+> La columna no llegó a tiempo ni en estado de pelear. Así le fue a Estigarribia medio año después: enfermedades, hambre y por fin la rendición en Uruguayana.
+>
+> *Kolonnen kom inte fram i tid eller i ett skick att slåss. Det var så det gick för Estigarribia ett halvår senare: sjukdomar, hunger och till sist kapitulation vid Uruguaiana.*
 
 ## Slaget: Riachuelo: maskinrummet och resan
 
 **Berättaren** · kvinna · **allvarlig** · `brief_riachuelo` · genomgången
 
-> Den brasilianska flottan ligger för ankar vid Riachuelo nedanför Corrientes, och besättningarna sover i land. López plan är att Meza ska gå nedför floden i mörkret med nio ångare och sju chatas på släp och äntra fartygen före gryningen. I verkligheten gick Yberás maskin sönder vid Nuatá-pytá, två legua från Humaitá. Timmar gick förlorade, och flottan kom fram i fullt dagsljus. Elden öppnades 9.25, överraskningen var borta och slaget förlorat.
+> La escuadra brasileña está fondeada en el Riachuelo, abajo de Corrientes, y las tripulaciones duermen en tierra. El plan de López es que Meza baje el río en la oscuridad con nueve vapores y siete chatas a remolque y aborde los buques antes del alba. En la realidad, la máquina del Yberá se rompió en Nuatá-pytá, a dos leguas de Humaitá. Se perdieron horas, y la escuadra llegó a plena luz del día. El fuego se abrió a las nueve y veinticinco, la sorpresa se había perdido y la batalla también.
+>
+> *Den brasilianska flottan ligger för ankar vid Riachuelo nedanför Corrientes, och besättningarna sover i land. López plan är att Meza ska gå nedför floden i mörkret med nio ångare och sju chatas på släp och äntra fartygen före gryningen. I verkligheten gick Yberás maskin sönder vid Nuatá-pytá, två legua från Humaitá. Timmar gick förlorade, och flottan kom fram i fullt dagsljus. Elden öppnades 9.25, överraskningen var borta och slaget förlorat.*
 
 ## Kriget: Prolog: klassrummet
 
 **Berättaren** · kvinna · **lugn** *(utkast)* · `krig_prolog_1` · scen
 
-> November 1864. Den brasilianska ångaren Marquês de Olinda går uppför Paraguayfloden med Mato Grossos nye guvernör ombord. López skickar kanonbåten Tacuarí efter den. När ångaren förs tillbaka till Asunción finns det ingen väg tillbaka.
+> Noviembre de mil ochocientos sesenta y cuatro. El vapor brasileño Marquês de Olinda remonta el río Paraguay con el nuevo gobernador de Mato Grosso a bordo. López manda tras él a la cañonera Tacuarí. Cuando el vapor es llevado de vuelta a Asunción, ya no hay camino de regreso.
+>
+> *November 1864. Den brasilianska ångaren Marquês de Olinda går uppför Paraguayfloden med Mato Grossos nye guvernör ombord. López skickar kanonbåten Tacuarí efter den. När ångaren förs tillbaka till Asunción finns det ingen väg tillbaka.*
 
 ## Kriget: Norr eller söder?
 
 **Berättaren** · kvinna · **lugn** *(utkast)* · `krig_val_ns_1` · vägval
 
-> Armén står redo. Norrut ligger Mato Grosso, nästan oförsvarat och fullt av vapen och krut. Söderut, 620 kilometer bort genom Corrientes träsk, håller Paraguays vänner i Uruguay på att förlora Paysandú.
+> El ejército está listo. Al norte queda Mato Grosso, casi indefenso y lleno de armas y pólvora. Al sur, a seiscientos veinte kilómetros por los esteros de Corrientes, los amigos del Paraguay en el Uruguay están perdiendo Paysandú.
+>
+> *Armén står redo. Norrut ligger Mato Grosso, nästan oförsvarat och fullt av vapen och krut. Söderut, 620 kilometer bort genom Corrientes träsk, håller Paraguays vänner i Uruguay på att förlora Paysandú.*
 
 **Berättaren** · kvinna · **angelägen** *(utkast)* · `krig_val_ns_2` · vägval
 
-> Du hinner bara med det ena.
+> Solo alcanzas a hacer una de las dos cosas.
+>
+> *Du hinner bara med det ena.*
 
 ## Kriget: Vilken kolonn?
 
 **Berättaren** · kvinna · **lugn** *(utkast)* · `krig_val_kolonn_1` · vägval
 
-> Två kolonner går söderut längs Uruguayfloden, en på var strand: Estigarribia med huvudstyrkan mot Uruguaiana på den östra, major Duarte med omkring 3 000 man mot Yatay på den västra.
+> Dos columnas marchan al sur a lo largo del río Uruguay, una por cada orilla: Estigarribia con el grueso hacia Uruguayana por la oriental, el mayor Duarte con unos tres mil hombres hacia Yatay por la occidental.
+>
+> *Två kolonner går söderut längs Uruguayfloden, en på var strand: Estigarribia med huvudstyrkan mot Uruguaiana på den östra, major Duarte med omkring 3 000 man mot Yatay på den västra.*
 
 **Berättaren** · kvinna · **angelägen** *(utkast)* · `krig_val_kolonn_2` · vägval
 
-> Du kan bara vara på ett ställe. Den andra kolonnen får klara sig själv.
+> Solo puedes estar en un lugar. La otra columna tendrá que arreglárselas sola.
+>
+> *Du kan bara vara på ett ställe. Den andra kolonnen får klara sig själv.*
 
 ## Kriget: Order till major Duarte
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_order_yatay_1` · scen
 
-> Du rider med Estigarribia på den östra stranden. På den västra står major Pedro Duarte med omkring 3 000 man och inga kanoner, och söderifrån kommer Flores med tre gånger så många.
+> Cabalgas con Estigarribia por la orilla oriental. En la occidental está el mayor Pedro Duarte con unos tres mil hombres y ningún cañón, y desde el sur viene Flores con tres veces más.
+>
+> *Du rider med Estigarribia på den östra stranden. På den västra står major Pedro Duarte med omkring 3 000 man och inga kanoner, och söderifrån kommer Flores med tre gånger så många.*
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_order_yatay_2` · scen
 
-> Duarte gör det du skriver. Det du inte skriver avgör han själv, och han går hellre fram än tillbaka.
+> Duarte hace lo que escribas. Lo que no escribas lo decide él, y prefiere avanzar antes que retroceder.
+>
+> *Duarte gör det du skriver. Det du inte skriver avgör han själv, och han går hellre fram än tillbaka.*
 
 ## Kriget: Order till överstelöjtnant Estigarribia
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_order_uruguaiana_1` · scen
 
-> Du rider med Duarte på den västra stranden. På den östra går överstelöjtnant Antonio Estigarribia med huvudstyrkan mot staden Uruguaiana, och brasilianerna samlar sig runt honom.
+> Cabalgas con Duarte por la orilla occidental. Por la oriental marcha el teniente coronel Antonio Estigarribia con el grueso hacia la ciudad de Uruguayana, y los brasileños se van juntando a su alrededor.
+>
+> *Du rider med Duarte på den västra stranden. På den östra går överstelöjtnant Antonio Estigarribia med huvudstyrkan mot staden Uruguaiana, och brasilianerna samlar sig runt honom.*
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_order_uruguaiana_2` · scen
 
-> Estigarribia gör det du skriver. Det du inte skriver avgör han själv, och han tvekar gärna tills det är för sent.
+> Estigarribia hace lo que escribas. Lo que no escribas lo decide él, y suele dudar hasta que es demasiado tarde.
+>
+> *Estigarribia gör det du skriver. Det du inte skriver avgör han själv, och han tvekar gärna tills det är för sent.*
 
 ## Kriget: Förfölja eller förhandla?
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_val_curupayty_1` · vägval
 
-> Den allierade armén är skakad efter Curupayty, och i Buenos Aires ropar tidningarna på fred. I historien gjorde López ingenting med segern.
+> El ejército aliado está sacudido después de Curupayty, y en Buenos Aires los diarios claman por la paz. En la historia, López no hizo nada con la victoria.
+>
+> *Den allierade armén är skakad efter Curupayty, och i Buenos Aires ropar tidningarna på fred. I historien gjorde López ingenting med segern.*
 
 **Berättaren** · kvinna · **angelägen** *(utkast)* · `krig_val_curupayty_2` · vägval
 
-> Vad gör du?
+> ¿Qué haces tú?
+>
+> *Vad gör du?*
 
 ## Kriget: Budet över linjerna
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_val_budet_1` · vägval
 
-> Ni vet nu att det är vattnet. På andra sidan linjerna, en halv mil bort, bär de ut sina döda varje morgon, och deras läkare eldar tjärtunnor mot den dåliga luften.
+> Ahora saben que es el agua. Del otro lado de las líneas, a media legua, sacan a sus muertos cada mañana, y sus médicos queman barriles de brea contra el mal aire.
+>
+> *Ni vet nu att det är vattnet. På andra sidan linjerna, en halv mil bort, bär de ut sina döda varje morgon, och deras läkare eldar tjärtunnor mot den dåliga luften.*
 
 **Berättaren** · kvinna · **angelägen** *(utkast)* · `krig_val_budet_2` · vägval
 
-> En ryttare med vit flagga och ett brev från Capitana Gómez skulle räcka. Skickar du honom?
+> Bastaría un jinete con bandera blanca y una carta de la capitana Gómez. ¿Lo mandas?
+>
+> *En ryttare med vit flagga och ett brev från Capitana Gómez skulle räcka. Skickar du honom?*
 
 ## Kriget: Natten i tältet
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_taltet_1` · scen
 
-> 1867 kommer två främlingar genom linjerna. Washburn, Förenta staternas minister i Asunción, försöker medla på våren. På sensommaren kommer Gould, sekreterare vid den brittiska legationen i Buenos Aires, med ett färdigt förslag: fred, och López reser till Europa.
+> En mil ochocientos sesenta y siete llegan dos extranjeros a través de las líneas. Washburn, ministro de los Estados Unidos en Asunción, intenta mediar en la primavera. A fines del verano llega Gould, secretario de la legación británica en Buenos Aires, con una propuesta lista: la paz, y López se va a Europa.
+>
+> *1867 kommer två främlingar genom linjerna. Washburn, Förenta staternas minister i Asunción, försöker medla på våren. På sensommaren kommer Gould, sekreterare vid den brittiska legationen i Buenos Aires, med ett färdigt förslag: fred, och López reser till Europa.*
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_taltet_2` · scen
 
-> I morgon ska marskalken svara. I natt brinner ett ensamt ljus i hans tält, och vakten släpper in dig.
+> Mañana el mariscal dará su respuesta. Esta noche arde una sola vela en su carpa, y el centinela te deja pasar.
+>
+> *I morgon ska marskalken svara. I natt brinner ett ensamt ljus i hans tält, och vakten släpper in dig.*
 
 ## Kriget: Medlarna
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_medlarna_1` · vägval
 
-> Morgonen efter ger López sitt svar till Gould. De allierade kan tänka sig villkoren. Allt hänger på den sista punkten: att marskalken lämnar landet.
+> A la mañana siguiente López da su respuesta a Gould. Los aliados podrían aceptar las condiciones. Todo depende del último punto: que el mariscal deje el país.
+>
+> *Morgonen efter ger López sitt svar till Gould. De allierade kan tänka sig villkoren. Allt hänger på den sista punkten: att marskalken lämnar landet.*
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_medlarna_2` · vägval
 
-> Han tänker säga nej. Det enda som kan ändra saken är att du har så många vänner bakom dig att du kan kräva en annan sista punkt.
+> Piensa decir que no. Lo único que puede cambiarlo es que tengas tantos amigos detrás de ti que puedas exigir otro último punto.
+>
+> *Han tänker säga nej. Det enda som kan ändra saken är att du har så många vänner bakom dig att du kan kräva en annan sista punkt.*
 
 ## Kriget: Följa López eller stanna?
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_val_lopez_1` · vägval
 
-> Vid årsskiftet rider López österut mot bergen med en handfull ryttare, för att bygga en ny armé av dem som finns kvar.
+> A fin de año López cabalga al este, hacia las sierras, con un puñado de jinetes, para armar un ejército nuevo con los que quedan.
+>
+> *Vid årsskiftet rider López österut mot bergen med en handfull ryttare, för att bygga en ny armé av dem som finns kvar.*
 
 **Berättaren** · kvinna · **angelägen** *(utkast)* · `krig_val_lopez_2` · vägval
 
-> Du måste bestämma dig i natt.
+> Tienes que decidirte esta noche.
+>
+> *Du måste bestämma dig i natt.*
 
 ## Kriget: Stanna hos folket
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_h_stanna_1` · vad om
 
-> Vad om. Du rider inte efter López. I Asunción finns tryckaren, löjtnanten som tvivlar och alla som har läst lapparna under dörrarna. De har väntat på att någon ska stanna.
+> ¿Y si…? No cabalgas tras López. En Asunción están el impresor, el teniente que duda y todos los que han leído los papeles bajo las puertas. Han estado esperando que alguien se quede.
+>
+> *Vad om. Du rider inte efter López. I Asunción finns tryckaren, löjtnanten som tvivlar och alla som har läst lapparna under dörrarna. De har väntat på att någon ska stanna.*
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_h_stanna_2` · vad om
 
-> Innan López lämnar slätten rider han en sista natt till det tomma palatset för att hämta det han inte vill lämna kvar. Det är där du väntar på honom, med en värja och allt du har lärt dig.
+> Antes de dejar la llanura, López cabalga una última noche hasta el palacio vacío para buscar lo que no quiere dejar atrás. Es allí donde lo esperas, con una espada y todo lo que has aprendido.
+>
+> *Innan López lämnar slätten rider han en sista natt till det tomma palatset för att hämta det han inte vill lämna kvar. Det är där du väntar på honom, med en värja och allt du har lärt dig.*
 
 ## Kriget: Caxias går
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_caxias_1` · scen
 
-> Januari 1869. De allierade går in i ett nästan tomt Asunción. Marskalk Caxias, sjuk och trött på kriget, anser att det är vunnet: armén är slagen och huvudstaden tagen. Han ber att få lämna befälet och reser hem.
+> Enero de mil ochocientos sesenta y nueve. Los aliados entran en una Asunción casi vacía. El mariscal Caxias, enfermo y cansado de la guerra, la da por ganada: el ejército está vencido y la capital tomada. Pide dejar el mando y se vuelve a casa.
+>
+> *Januari 1869. De allierade går in i ett nästan tomt Asunción. Marskalk Caxias, sjuk och trött på kriget, anser att det är vunnet: armén är slagen och huvudstaden tagen. Han ber att få lämna befälet och reser hem.*
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_caxias_2` · scen
 
-> I Rio de Janeiro ser kejsaren det annorlunda. Fördraget säger att López ska bort, och López lever. I april tar kejsarens svärson, greven av Eu, över armén.
+> En Río de Janeiro el emperador lo ve de otro modo. El tratado dice que López debe irse, y López vive. En abril, el yerno del emperador, el conde de Eu, toma el mando del ejército.
+>
+> *I Rio de Janeiro ser kejsaren det annorlunda. Fördraget säger att López ska bort, och López lever. I april tar kejsarens svärson, greven av Eu, över armén.*
 
 **Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_caxias_3` · scen
 
-> Någonstans mellan de två männen avgörs hur kriget ska sluta.
+> En algún punto entre esos dos hombres se decide cómo va a terminar la guerra.
+>
+> *Någonstans mellan de två männen avgörs hur kriget ska sluta.*
 
 ## Kriget: Kejsaren lyssnar
 
 **Berättaren** · kvinna · **hoppfull** *(utkast)* · `krig_h_brevet_1` · vad om
 
-> Vad om. Brevet nådde fram. I det låg listorna: stupade, sjuka, pojkar i för stora uniformer, nedtecknade av paraguayanska officerare som inte längre trodde på kriget. Caxias lade dem på kejsarens bord innan han drog sig tillbaka.
+> ¿Y si…? La carta llegó. Adentro estaban las listas: caídos, enfermos, muchachos con uniformes demasiado grandes, anotados por oficiales paraguayos que ya no creían en la guerra. Caxias las dejó sobre la mesa del emperador antes de retirarse.
+>
+> *Vad om. Brevet nådde fram. I det låg listorna: stupade, sjuka, pojkar i för stora uniformer, nedtecknade av paraguayanska officerare som inte längre trodde på kriget. Caxias lade dem på kejsarens bord innan han drog sig tillbaka.*
 
 **Berättaren** · kvinna · **hoppfull** *(utkast)* · `krig_h_brevet_2` · vad om
 
-> Kejsaren ger efter på en punkt. När López är fångad ska armén gå hem. Det blir ingen jakt genom bergen på det som finns kvar av ett folk.
+> El emperador cede en un punto. Cuando López esté preso, el ejército se irá a casa. No habrá cacería por las sierras de lo que queda de un pueblo.
+>
+> *Kejsaren ger efter på en punkt. När López är fångad ska armén gå hem. Det blir ingen jakt genom bergen på det som finns kvar av ett folk.*
 
 ## Kriget: Acosta Ñu
 
 **Berättaren** · kvinna · **sorgsen och långsam** *(utkast)* · `krig_acosta_1` · scen
 
-> 16 augusti 1869. Slätten vid Acosta Ñu.
+> Dieciséis de agosto de mil ochocientos sesenta y nueve. El campo de Acosta Ñu.
+>
+> *16 augusti 1869. Slätten vid Acosta Ñu.*
 
 **Berättaren** · kvinna · **sorgsen och långsam** *(utkast)* · `krig_acosta_2` · scen
 
-> För att ge López tid att komma undan ställer general Caballero upp eftertruppen mot hela den allierade armén. Det som finns kvar att ställa upp är mest pojkar och gamla män. De håller emot en hel dag.
+> Para darle tiempo a López de escapar, el general Caballero forma la retaguardia frente a todo el ejército aliado. Lo que queda para formar son sobre todo niños y ancianos. Resisten un día entero.
+>
+> *För att ge López tid att komma undan ställer general Caballero upp eftertruppen mot hela den allierade armén. Det som finns kvar att ställa upp är mest pojkar och gamla män. De håller emot en hel dag.*
 
 **Berättaren** · kvinna · **sorgsen och långsam** *(utkast)* · `krig_acosta_3` · scen
 
-> I Paraguay är den 16 augusti barnens dag.
+> En el Paraguay, el dieciséis de agosto es el Día del Niño.
+>
+> *I Paraguay är den 16 augusti barnens dag.*
 
 **Berättaren** · kvinna · **sorgsen och långsam** *(utkast)* · `krig_acosta_4` · scen
 
-> Det här slaget spelas inte. Det finns ingenting att vinna här.
+> Esta batalla no se juega. Aquí no hay nada que ganar.
+>
+> *Det här slaget spelas inte. Det finns ingenting att vinna här.*
 
 ## Åskstenen: Floden
 
 **Teniente Rojas (Åskstenen)** · man · **lugn** · `ask_flod_01` · samtal
 
-> Río Apa. På andra sidan ligger Mato Grosso, och någonstans i det ligger Tamóis tempel.
+> Río Apa. Del otro lado está Mato Grosso, y en algún lugar de ahí está el templo de Tamói.
+>
+> *Río Apa. På andra sidan ligger Mato Grosso, och någonstans i det ligger Tamóis tempel.*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **torr** · `ask_flod_02` · samtal
 
-> Och mellan oss och det ligger ett tjugotal kajmaner. Jag räknade ögonen och delade med två.
+> Y entre nosotros y eso hay unos veinte yacarés. Conté los ojos y dividí por dos.
+>
+> *Och mellan oss och det ligger ett tjugotal kajmaner. Jag räknade ögonen och delade med två.*
 
 **Teniente Rojas (Åskstenen)** · man · **torr** · `ask_flod_03` · samtal
 
-> Någon får simma över med repet och knyta fast det, så går vi andra armgång. Jag hade gärna gått själv, men jag kan inte simma.
+> Alguien tiene que cruzar a nado con la soga y atarla, y los demás pasamos colgados de las manos. Con gusto iría yo, pero no sé nadar.
+>
+> *Någon får simma över med repet och knyta fast det, så går vi andra armgång. Jag hade gärna gått själv, men jag kan inte simma.*
 
 **Sargento Bloom (Åskstenen)** · man · **lugn** · `ask_flod_04` · samtal
 
-> Jag kan. Rakt ner.
+> Yo sé. Derecho para abajo.
+>
+> *Jag kan. Rakt ner.*
 
 **Payé Arandú (Åskstenen)** · man · **torr** · `ask_flod_05` · samtal
 
-> Floden är släkt med min hustru. Vi talar inte med varandra.
+> El río es pariente de mi mujer. No nos hablamos.
+>
+> *Floden är släkt med min hustru. Vi talar inte med varandra.*
 
 **Sensei Takeda (Åskstenen)** · man · **torr** · `ask_flod_06` · samtal
 
-> Jag bär saken.
+> Yo llevo la cosa.
+>
+> *Jag bär saken.*
 
 **Teniente Rojas (Åskstenen)** · man · **förvånad** · `ask_flod_07` · samtal
 
-> Vilken sak?
+> ¿Qué cosa?
+>
+> *Vilken sak?*
 
 **Sensei Takeda (Åskstenen)** · man · **lugn** · `ask_flod_08` · samtal
 
-> Saken. Från Japan. Den får inte bli blöt.
+> La cosa. Del Japón. No se puede mojar.
+>
+> *Saken. Från Japan. Den får inte bli blöt.*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `ask_flod_09` · samtal
 
-> Jag är er läkare. Blir jag biten finns det ingen här som kan sy ihop mig.
+> Soy la médica de ustedes. Si me muerden, aquí no hay nadie que pueda coserme.
+>
+> *Jag är er läkare. Blir jag biten finns det ingen här som kan sy ihop mig.*
 
 **Teniente Rojas (Åskstenen)** · man · **torr** · `ask_flod_10` · samtal
 
-> Då rekommenderar jag att ni inte blir biten, min kapten.
+> Entonces le recomiendo que no se deje morder, mi capitana.
+>
+> *Då rekommenderar jag att ni inte blir biten, min kapten.*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `ask_flod_11` · samtal
 
-> Ge mig repet. Och min kniv.
+> Deme la soga. Y mi cuchillo.
+>
+> *Ge mig repet. Och min kniv.*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **torr** · `ask_flod_12` · samtal
 
-> Det där är ingen kniv. Det är ett svärd med dåligt självförtroende.
+> Eso no es un cuchillo. Es una espada con poca confianza en sí misma.
+>
+> *Det där är ingen kniv. Det är ett svärd med dåligt självförtroende.*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **ropar** · `ask_over_01` · samtal
 
-> Repet sitter! Kom, en i taget!
+> ¡La soga está firme! ¡Vengan, de a uno!
+>
+> *Repet sitter! Kom, en i taget!*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **road** · `ask_over_02` · samtal
 
-> Titta inte ner, Bloom.
+> No mires para abajo, Bloom.
+>
+> *Titta inte ner, Bloom.*
 
 **Sargento Bloom (Åskstenen)** · man · **nervös** · `ask_over_03` · samtal
 
-> Jag tittar inte ner. Något där nere tittar upp.
+> No miro para abajo. Algo ahí abajo mira para arriba.
+>
+> *Jag tittar inte ner. Något där nere tittar upp.*
 
 **Sensei Takeda (Åskstenen)** · man · **torr** · `ask_over_04` · samtal
 
-> Saken är torr.
+> La cosa está seca.
+>
+> *Saken är torr.*
 
 ## Åskstenen: Djungeln
 
 **Payé Arandú (Åskstenen)** · man · **lugn** · `ask_djungel_01` · samtal
 
-> Härifrån går vi dit skogen låter oss gå. Tamóis märken sitter i träden. Tre jack, alltid på högra sidan.
+> De aquí en adelante vamos por donde el monte nos deje pasar. Las marcas de Tamói están en los árboles. Tres tajos, siempre del lado derecho.
+>
+> *Härifrån går vi dit skogen låter oss gå. Tamóis märken sitter i träden. Tre jack, alltid på högra sidan.*
 
 **Sargento Bloom (Åskstenen)** · man · **nervös** · `ask_djungel_02` · samtal
 
-> Det är väldigt tyst.
+> Hay mucho silencio.
+>
+> *Det är väldigt tyst.*
 
 **Payé Arandú (Åskstenen)** · man · **hemlighetsfull** · `ask_djungel_03` · samtal
 
-> Skogen är bara tyst när någon annan jagar.
+> El monte solo calla cuando otro está cazando.
+>
+> *Skogen är bara tyst när någon annan jagar.*
 
 **Teniente Rojas (Åskstenen)** · man · **bestämd** · `ask_djungel_04` · samtal
 
-> Jag går först. Håll ihop, och ingen skjuter på något som är sött.
+> Yo voy primero. No se separen, y nadie le dispara a nada que sea lindo.
+>
+> *Jag går först. Håll ihop, och ingen skjuter på något som är sött.*
 
 ## Åskstenen: Lägret
 
 **Brasiliansk jägare (Åskstenen)** · man · **viskar** · `ask_lager_01` · samtal
 
 > Meu Deus.
+>
+> *Meu Deus.*
 
 **Teniente Rojas (Åskstenen)** · man · **road** · `ask_lager_02` · samtal
 
-> Buenas noches. Vi söker ett tempel.
+> Buenas noches. Buscamos un templo.
+>
+> *Buenas noches. Vi söker ett tempel.*
 
 **Capitão Duarte (Åskstenen)** · man · **trött** · `ask_lagerefter_01` · samtal
 
-> Nog. Mina pojkar har fått nog.
+> Basta. Mis muchachos ya tuvieron bastante.
+>
+> *Nog. Mina pojkar har fått nog.*
 
 **Teniente Rojas (Åskstenen)** · man · **lugn** · `ask_lagerefter_02` · samtal
 
-> Då har vi samma åsikt, kapten.
+> Entonces opinamos lo mismo, capitán.
+>
+> *Då har vi samma åsikt, kapten.*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `ask_lagerefter_03` · samtal
 
-> Lägg er ner, den där axeln måste sys. Ni också. Och ni där borta, sluta blöda på mina förband.
+> Acuéstese, ese hombro hay que coserlo. Usted también. Y ustedes, los de allá, dejen de sangrar sobre mis vendas.
+>
+> *Lägg er ner, den där axeln måste sys. Ni också. Och ni där borta, sluta blöda på mina förband.*
 
 **Capitão Duarte (Åskstenen)** · man · **misstänksam** · `ask_lagerefter_04` · samtal
 
-> Ni skjuter oss först och lagar oss sedan?
+> ¿Primero nos disparan y después nos remiendan?
+>
+> *Ni skjuter oss först och lagar oss sedan?*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **spydig** · `ask_lagerefter_05` · samtal
 
-> Jag hade gärna börjat i andra änden.
+> Con gusto habría empezado por la otra punta.
+>
+> *Jag hade gärna börjat i andra änden.*
 
 **Capitão Duarte (Åskstenen)** · man · **trött** · `ask_lagerefter_06` · samtal
 
-> Templet ligger där uppe. Vi skickade in tolv man i förrgår. Vi har slutat vänta.
+> El templo está allá arriba. Mandamos doce hombres anteayer. Ya dejamos de esperar.
+>
+> *Templet ligger där uppe. Vi skickade in tolv man i förrgår. Vi har slutat vänta.*
 
 ## Åskstenen: Templet
 
 **Payé Arandú (Åskstenen)** · man · **lugn** · `ask_tempel_01` · samtal
 
-> Huset är äldre än spanjorerna. De som kom för att ta stenen ligger kvar där inne.
+> La casa es más vieja que los españoles. Los que vinieron a llevarse la piedra siguen acostados ahí adentro.
+>
+> *Huset är äldre än spanjorerna. De som kom för att ta stenen ligger kvar där inne.*
 
 **Teniente Rojas (Åskstenen)** · man · **torr** · `ask_tempel_02` · samtal
 
-> Ligger är bra.
+> Acostados está bien.
+>
+> *Ligger är bra.*
 
 **Payé Arandú (Åskstenen)** · man · **torr** · `ask_tempel_03` · samtal
 
-> Jag sa inte att de låg stilla.
+> No dije que estuvieran quietos.
+>
+> *Jag sa inte att de låg stilla.*
 
 ## Åskstenen: Vid altaret
 
 **Teniente Rojas (Åskstenen)** · man · **torr** · `ask_final_01` · samtal
 
-> Altaret är tomt. Någon har tagit åskstenen och lämnat en fimp.
+> El altar está vacío. Alguien se llevó la piedra del trueno y dejó una colilla.
+>
+> *Altaret är tomt. Någon har tagit åskstenen och lämnat en fimp.*
 
 **Payé Arandú (Åskstenen)** · man · **hemlighetsfull** · `ask_final_02` · samtal
 
-> Rök. Tobak. Och fotspår som går baklänges. Jag vet vem som har varit här.
+> Humo. Tabaco. Y huellas que caminan para atrás. Ya sé quién estuvo aquí.
+>
+> *Rök. Tobak. Och fotspår som går baklänges. Jag vet vem som har varit här.*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **misstänksam** · `ask_final_03` · samtal
 
-> Vi har sällskap först. De sista jägarna har följt våra spår hela vägen.
+> Primero tenemos compañía. Los últimos cazadores siguieron nuestro rastro todo el camino.
+>
+> *Vi har sällskap först. De sista jägarna har följt våra spår hela vägen.*
 
 **Sargento Bloom (Åskstenen)** · man · **nervös** · `ask_final_04` · samtal
 
-> Och golvet rör på sig.
+> Y el piso se mueve.
+>
+> *Och golvet rör på sig.*
 
 **Sensei Takeda (Åskstenen)** · man · **bestämd** · `ask_final_05` · samtal
 
-> Jag håller i saken.
+> Yo sostengo la cosa.
+>
+> *Jag håller i saken.*
 
 **Teniente Rojas (Åskstenen)** · man · **lugn** · `ask_final_06` · samtal
 
-> Rummet är för trångt för sex. En av oss går fram. De andra håller dörren.
+> El cuarto es muy chico para seis. Uno de nosotros se adelanta. Los demás cuidan la puerta.
+>
+> *Rummet är för trångt för sex. En av oss går fram. De andra håller dörren.*
 
 ## Åskstenen: Floden, rop
 
 **Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `ask_rop_kajv_1` · ropas under spelet
 
-> Ögon till vänster! Dyk under den!
+> ¡Ojos a la izquierda! ¡Pase por debajo!
+>
+> *Ögon till vänster! Dyk under den!*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `ask_rop_kajv_2` · ropas under spelet
 
-> Kajman till vänster! Ner med er!
+> ¡Yacaré a la izquierda! ¡Abajo!
+>
+> *Kajman till vänster! Ner med er!*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `ask_rop_kajh_1` · ropas under spelet
 
-> Ögon till höger! Dyk under den!
+> ¡Ojos a la derecha! ¡Pase por debajo!
+>
+> *Ögon till höger! Dyk under den!*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `ask_rop_kajh_2` · ropas under spelet
 
-> Kajman till höger! Ner med er!
+> ¡Yacaré a la derecha! ¡Abajo!
+>
+> *Kajman till höger! Ner med er!*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `ask_rop_kajf_1` · ropas under spelet
 
-> Kajman rakt fram! Dyk!
+> ¡Yacaré al frente! ¡Zambúllase!
+>
+> *Kajman rakt fram! Dyk!*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `ask_rop_kajf_2` · ropas under spelet
 
-> Rakt fram! Den ligger vid ytan, så gå under!
+> ¡Al frente! ¡Está en la superficie, pase por debajo!
+>
+> *Rakt fram! Den ligger vid ytan, så gå under!*
 
 **Payé Arandú (Åskstenen)** · man · **ropar** · `ask_rop_pirv_1` · ropas under spelet
 
-> Vattnet kokar till vänster. Pirajer! Håll höger!
+> El agua hierve a la izquierda. ¡Pirañas! ¡Manténgase a la derecha!
+>
+> *Vattnet kokar till vänster. Pirajer! Håll höger!*
 
 **Payé Arandú (Åskstenen)** · man · **ropar** · `ask_rop_pirh_1` · ropas under spelet
 
-> Vattnet kokar till höger. Pirajer! Håll vänster!
+> El agua hierve a la derecha. ¡Pirañas! ¡Manténgase a la izquierda!
+>
+> *Vattnet kokar till höger. Pirajer! Håll vänster!*
 
 **Payé Arandú (Åskstenen)** · man · **ropar** · `ask_rop_pirf_1` · ropas under spelet
 
-> Fåglarna cirklar rakt fram! Pirajer! Simma runt!
+> ¡Los pájaros dan vueltas al frente! ¡Pirañas! ¡Nade alrededor!
+>
+> *Fåglarna cirklar rakt fram! Pirajer! Simma runt!*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `ask_rop_stockv_1` · ropas under spelet
 
-> Stock från vänster! Dyk!
+> ¡Tronco por la izquierda! ¡Zambúllase!
+>
+> *Stock från vänster! Dyk!*
 
 **Teniente Rojas (Åskstenen)** · man · **ropar** · `ask_rop_sten_1` · ropas under spelet
 
-> Bakom stenen är det lugnt. Hämta andan där!
+> Detrás de la piedra está tranquilo. ¡Tome aire ahí!
+>
+> *Bakom stenen är det lugnt. Hämta andan där!*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `ask_rop_grepp_1` · ropas under spelet
 
-> HUGG! HUGG DEN PÅ NOSEN!
+> ¡CÓRTELO! ¡DELE EN EL HOCICO!
+>
+> *HUGG! HUGG DEN PÅ NOSEN!*
 
 **Sargento Bloom (Åskstenen)** · man · **lättad** · `ask_rop_fri_1` · ropas under spelet
 
-> Den simmar hem och klagar!
+> ¡Se va nadando a casa a quejarse!
+>
+> *Den simmar hem och klagar!*
 
 **Sargento Bloom (Åskstenen)** · man · **lättad** · `ask_rop_fri_2` · ropas under spelet
 
-> Bra! Den kommer att tänka på er länge!
+> ¡Bien! ¡Se va a acordar de usted mucho tiempo!
+>
+> *Bra! Den kommer att tänka på er länge!*
 
 **Sargento Bloom (Åskstenen)** · man · **ropar** · `ask_rop_luft_1` · ropas under spelet
 
-> Hon behöver luft!
+> ¡Le falta aire!
+>
+> *Hon behöver luft!*
 
 **Payé Arandú (Åskstenen)** · man · **ropar** · `ask_rop_blod_1` · ropas under spelet
 
-> Ni blöder! Pirajerna känner det!
+> ¡Está sangrando! ¡Las pirañas lo sienten!
+>
+> *Ni blöder! Pirajerna känner det!*
 
 **Sensei Takeda (Åskstenen)** · man · **ropar** · `ask_rop_halv_1` · ropas under spelet
 
-> Halvvägs! Det är här floden är som argast!
+> ¡A mitad de camino! ¡Aquí es donde el río está más furioso!
+>
+> *Halvvägs! Det är här floden är som argast!*
 
 **Teniente Rojas (Åskstenen)** · man · **ropar** · `ask_rop_nara_1` · ropas under spelet
 
-> Nästan framme! Trädet lutar åt er!
+> ¡Ya casi llega! ¡El árbol se inclina hacia usted!
+>
+> *Nästan framme! Trädet lutar åt er!*
 
 ## Åskstenen: Djungeln, rop
 
 **Payé Arandú (Åskstenen)** · man · **ropar** · `ask_djungel_rop_lian` · ropas under spelet
 
-> Lianer. Macheten, löjtnant. Hugg er igenom.
+> Lianas. El machete, teniente. Ábrase paso.
+>
+> *Lianer. Macheten, löjtnant. Hugg er igenom.*
 
 **Payé Arandú (Åskstenen)** · man · **lugn** · `ask_djungel_rop_marke` · ropas under spelet
 
-> Tre jack. Vi går rätt.
+> Tres tajos. Vamos bien.
+>
+> *Tre jack. Vi går rätt.*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `ask_djungel_rop_tyst` · ropas under spelet
 
-> Det rörde sig något. Stort. Det går på två ben.
+> Algo se movió. Grande. Camina en dos patas.
+>
+> *Det rörde sig något. Stort. Det går på två ben.*
 
 **Payé Arandú (Åskstenen)** · man · **ropar** · `ask_djungel_rop_ava` · ropas under spelet
 
-> Jaguareté-avá! Människojaguaren! Sikta på bröstet!
+> ¡Jaguareté-avá! ¡El hombre jaguar! ¡Apunte al pecho!
+>
+> *Jaguareté-avá! Människojaguaren! Sikta på bröstet!*
 
 **Sargento Bloom (Åskstenen)** · man · **torr** · `ask_djungel_rop_avadod` · ropas under spelet
 
-> Den var inte söt.
+> Ese no era lindo.
+>
+> *Den var inte söt.*
 
 **Teniente Rojas (Åskstenen)** · man · **ropar** · `ask_djungel_rop_ras` · ropas under spelet
 
-> Marken ger vika! Håll i er!
+> ¡El suelo cede! ¡Agárrense!
+>
+> *Marken ger vika! Håll i er!*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `ask_djungel_rop_ras2` · ropas under spelet
 
-> Det finns ingenting att hålla i!
+> ¡No hay de qué agarrarse!
+>
+> *Det finns ingenting att hålla i!*
 
 ## Åskstenen: Lägret, rop
 
 **Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `ask_lager_rop_strid` · ropas under spelet
 
-> Jägarbataljonen! De är riktigt bra! Ta skydd!
+> ¡El batallón de cazadores! ¡Son muy buenos! ¡A cubierto!
+>
+> *Jägarbataljonen! De är riktigt bra! Ta skydd!*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `ask_lager_rop_tunna` · ropas under spelet
 
-> Kruttunnorna! Skjut på kruttunnorna!
+> ¡Los barriles de pólvora! ¡Tiren a los barriles de pólvora!
+>
+> *Kruttunnorna! Skjut på kruttunnorna!*
 
 **Sargento Bloom (Åskstenen)** · man · **ropar** · `ask_lager_rop_kapten` · ropas under spelet
 
-> Officeren vid stora tältet! Den med sabeln!
+> ¡El oficial junto a la carpa grande! ¡El del sable!
+>
+> *Officeren vid stora tältet! Den med sabeln!*
 
 **Sargento Bloom (Åskstenen)** · man · **ropar** · `ask_lager_rop_vagn` · ropas under spelet
 
-> Grinden är låst. Jag tar deras krutvagn och knuffar dit den. Täck mig!
+> El portón está cerrado. Agarro su carro de pólvora y lo empujo hasta ahí. ¡Cúbranme!
+>
+> *Grinden är låst. Jag tar deras krutvagn och knuffar dit den. Täck mig!*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **ropar** · `ask_lager_rop_vagn2` · ropas under spelet
 
-> De kommer från båda sidorna! Skydda Bloom!
+> ¡Vienen por los dos lados! ¡Protejan a Bloom!
+>
+> *De kommer från båda sidorna! Skydda Bloom!*
 
 **Sargento Bloom (Åskstenen)** · man · **ropar** · `ask_lager_rop_framme` · ropas under spelet
 
-> Den står vid grinden! Alla bakåt! SKJUT PÅ VAGNEN!
+> ¡Ya está en el portón! ¡Todos atrás! ¡TIREN AL CARRO!
+>
+> *Den står vid grinden! Alla bakåt! SKJUT PÅ VAGNEN!*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **ropar** · `ask_lager_rop_nara` · ropas under spelet
 
-> Längre bort! Gå längre bort från vagnen!
+> ¡Más lejos! ¡Aléjense más del carro!
+>
+> *Längre bort! Gå längre bort från vagnen!*
 
 **Sensei Takeda (Åskstenen)** · man · **lättad** · `ask_lager_rop_bom` · ropas under spelet
 
-> Grinden är öppen.
+> El portón está abierto.
+>
+> *Grinden är öppen.*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **ropar** · `ask_lager_rop_lagtliv` · ropas under spelet
 
-> Rojas! Skydda er en stund, så stoppar ni blödningen!
+> ¡Rojas! ¡Cúbrase un momento y pare esa hemorragia!
+>
+> *Rojas! Skydda er en stund, så stoppar ni blödningen!*
 
 ## Åskstenen: Templet, rop
 
 **Sargento Bloom (Åskstenen)** · man · **ropar** · `ask_tempel_rop_port` · ropas under spelet
 
-> Porten! Rojas! Den går inte att rubba!
+> ¡La puerta! ¡Rojas! ¡No se mueve!
+>
+> *Porten! Rojas! Den går inte att rubba!*
 
 **Payé Arandú (Åskstenen)** · man · **ropar** · `ask_tempel_rop_port2` · ropas under spelet
 
-> Vi hittar en annan väg in! Sök upp solen och månen, de öppnar den stora dörren!
+> ¡Buscamos otra entrada! ¡Encuentre el sol y la luna, ellos abren la puerta grande!
+>
+> *Vi hittar en annan väg in! Sök upp solen och månen, de öppnar den stora dörren!*
 
 **Teniente Rojas (Åskstenen)** · man · **torr** · `ask_tempel_rop_forsta` · ropas under spelet
 
-> Buenas noches. Nej. Nej, ligg kvar.
+> Buenas noches. No. No, quédese acostado.
+>
+> *Buenas noches. Nej. Nej, ligg kvar.*
 
 **Teniente Rojas (Åskstenen)** · man · **torr** · `ask_tempel_rop_spjut` · ropas under spelet
 
-> Hål i golvet. Hål brukar betyda något.
+> Agujeros en el piso. Los agujeros suelen querer decir algo.
+>
+> *Hål i golvet. Hål brukar betyda något.*
 
 **Teniente Rojas (Åskstenen)** · man · **torr** · `ask_tempel_rop_bossa` · ropas under spelet
 
-> Blooms elefantbössa har en släkting. Tack så mycket.
+> La escopeta de elefantes de Bloom tiene un pariente. Muchas gracias.
+>
+> *Blooms elefantbössa har en släkting. Tack så mycket.*
 
 **Teniente Rojas (Åskstenen)** · man · **torr** · `ask_tempel_rop_fyllt` · ropas under spelet
 
-> Självklart. Allihop samtidigt.
+> Por supuesto. Todos al mismo tiempo.
+>
+> *Självklart. Allihop samtidigt.*
 
 **Teniente Rojas (Åskstenen)** · man · **lugn** · `ask_tempel_rop_sol` · ropas under spelet
 
-> Solen. En kvar.
+> El sol. Falta una.
+>
+> *Solen. En kvar.*
 
 **Teniente Rojas (Åskstenen)** · man · **lugn** · `ask_tempel_rop_mane` · ropas under spelet
 
-> Månen. En kvar.
+> La luna. Falta una.
+>
+> *Månen. En kvar.*
 
 **Teniente Rojas (Åskstenen)** · man · **lugn** · `ask_tempel_rop_bada` · ropas under spelet
 
-> Sol och måne. Nu till den stora dörren.
+> Sol y luna. Ahora, a la puerta grande.
+>
+> *Sol och måne. Nu till den stora dörren.*
 
 **Teniente Rojas (Åskstenen)** · man · **lugn** · `ask_tempel_rop_last` · ropas under spelet
 
-> Två fördjupningar i dörren. En rund, en som en skära.
+> Dos huecos en la puerta. Uno redondo, otro como una hoz.
+>
+> *Två fördjupningar i dörren. En rund, en som en skära.*
 
 **Teniente Rojas (Åskstenen)** · man · **misstänksam** · `ask_tempel_rop_hopp` · ropas under spelet
 
-> Det där lät som ett helt kompani som reser sig.
+> Eso sonó como una compañía entera que se levanta.
+>
+> *Det där lät som ett helt kompani som reser sig.*
 
 **Teniente Rojas (Åskstenen)** · man · **torr** · `ask_tempel_rop_kapten` · ropas under spelet
 
-> Den där var någon viktig. Förut.
+> Ese era alguien importante. Antes.
+>
+> *Den där var någon viktig. Förut.*
 
 **Teniente Rojas (Åskstenen)** · man · **lättad** · `ask_tempel_rop_dorr` · ropas under spelet
 
-> Den öppnar sig.
+> Se abre.
+>
+> *Den öppnar sig.*
 
 ## Uppdraget: sjukhuset i Piribebuy
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_in1`
 
-> Piribebuy, kvällen den 11 augusti 1869. Sjukhuset är en lång lada med halmtak. I väster hörs kanonerna, än så länge som åska.
+> Piribebuy, la noche del once de agosto de mil ochocientos sesenta y nueve. El hospital es un galpón largo con techo de paja. Al oeste se oyen los cañones, por ahora como truenos.
+>
+> *Piribebuy, kvällen den 11 augusti 1869. Sjukhuset är en lång lada med halmtak. I väster hörs kanonerna, än så länge som åska.*
 
 **Doña Isabel (sjukhuset)** · kvinna · **trött** · `sjh_in2`
 
-> De som kan gå har gått. Här ligger de som inte kan. Och så barnen.
+> Los que pueden caminar ya se fueron. Aquí están los que no pueden. Y los niños.
+>
+> *De som kan gå har gått. Här ligger de som inte kan. Och så barnen.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_in3`
 
-> Capitana Gómez är fruktad längs hela Paraná för sina knivar. I kväll har hon en rulle linne i händerna.
+> A la capitana Gómez la temen a lo largo de todo el Paraná por sus cuchillos. Esta noche tiene un rollo de lienzo en las manos.
+>
+> *Capitana Gómez är fruktad längs hela Paraná för sina knivar. I kväll har hon en rulle linne i händerna.*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **varm** · `sjh_liten`
 
-> Du är inte skadad, lilla vän. Du är bara rädd. Det är jag också.
+> No estás herida, mi chiquita. Solo tienes miedo. Yo también.
+>
+> *Du är inte skadad, lilla vän. Du är bara rädd. Det är jag också.*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **bestämd** · `sjh_tystforst`
 
-> Den som skriker har luft i lungorna. Jag börjar med den som är tyst.
+> El que grita tiene aire en los pulmones. Empiezo por el que calla.
+>
+> *Den som skriker har luft i lungorna. Jag börjar med den som är tyst.*
 
 **Berättaren** · kvinna · **nervös** · `sjh_blek1`
 
-> Medan hon lindar har pojken bredvid blivit allt blekare. Han har inte sagt ett ord på hela tiden.
+> Mientras ella venda, el niño de al lado se ha puesto cada vez más pálido. No ha dicho una palabra en todo este tiempo.
+>
+> *Medan hon lindar har pojken bredvid blivit allt blekare. Han har inte sagt ett ord på hela tiden.*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **gråtfärdig** · `sjh_blek2`
 
-> Förlåt mig. Dig skulle jag ha sett först.
+> Perdóname. A ti debí haberte visto primero.
+>
+> *Förlåt mig. Dig skulle jag ha sett först.*
 
 **Pojken som är tyst (sjukhuset)** · barn (pojke) · **nervös** · `sjh_ont1`
 
-> Gör det ont på dig också?
+> ¿A ti también te duele?
+>
+> *Gör det ont på dig också?*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **ledsen** · `sjh_ont2`
 
-> Ibland.
+> A veces.
+>
+> *Ibland.*
 
 **Berättaren** · kvinna · **lugn** · `sjh_ont3`
 
-> Han nickar, som om det var det svar han hade väntat sig.
+> Asiente, como si fuera la respuesta que esperaba.
+>
+> *Han nickar, som om det var det svar han hade väntat sig.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_ut1`
 
-> Pojken med knät slutar skrika när han får hålla i rullen själv.
+> El niño de la rodilla deja de gritar cuando le dan el rollo para que lo sostenga él mismo.
+>
+> *Pojken med knät slutar skrika när han får hålla i rullen själv.*
 
 **Berättaren** · kvinna · **varm** · `sjh_ut2`
 
-> Den minsta får en remsa runt handen, för rättvisans skull, och somnar mot Gómez axel innan knuten är knuten.
+> A la más pequeña le toca una tira alrededor de la mano, por justicia, y se duerme contra el hombro de Gómez antes de que el nudo esté hecho.
+>
+> *Den minsta får en remsa runt handen, för rättvisans skull, och somnar mot Gómez axel innan knuten är knuten.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_ut3`
 
-> En kanon, närmare nu. Halmen i taket rör sig.
+> Un cañón, más cerca ahora. La paja del techo se mueve.
+>
+> *En kanon, närmare nu. Halmen i taket rör sig.*
 
 **Capitana Gómez (Åskstenen)** · kvinna · **bestämd** · `sjh_ut4`
 
-> Bär ut dem. Bakvägen. Nu.
+> Sáquenlos. Por atrás. Ahora.
+>
+> *Bär ut dem. Bakvägen. Nu.*
 
 **Berättaren** · kvinna · **lugn** · `sjh_vag1` · medan man spelar
 
-> Bakvägen är lera. Rojas går först, med lyktan skyddad under kappan.
+> El camino de atrás es barro. Rojas va primero, con el farol protegido bajo la capa.
+>
+> *Bakvägen är lera. Rojas går först, med lyktan skyddad under kappan.*
 
 **Berättaren** · kvinna · **lugn** · `sjh_vag2` · medan man spelar
 
-> Bloom bär ett litet barn i de händer som har knäckt ryggrader.
+> Bloom carga a una criatura en las manos que han quebrado espinazos.
+>
+> *Bloom bär ett litet barn i de händer som har knäckt ryggrader.*
 
 **Berättaren** · kvinna · **varm** · `sjh_vag3` · medan man spelar
 
-> Sammanbiten. Med en tår i ögonvrån som ingen låtsas se.
+> Con los dientes apretados. Con una lágrima en el rabillo del ojo que nadie finge ver.
+>
+> *Sammanbiten. Med en tår i ögonvrån som ingen låtsas se.*
 
 **Berättaren** · kvinna · **lugn** · `sjh_vag4` · medan man spelar
 
-> Takeda går efter, tyst som en vålnad. Ett barn över var axel i stället för ett i famnen.
+> Takeda va detrás, callado como un fantasma. Un niño sobre cada hombro, en vez de uno en brazos.
+>
+> *Takeda går efter, tyst som en vålnad. Ett barn över var axel i stället för ett i famnen.*
 
 **Berättaren** · kvinna · **varm** · `sjh_vag5` · medan man spelar
 
-> Ett av barnen har somnat mot hans hals. Han som aldrig ändrar takt går långsammare.
+> Uno de los niños se ha dormido contra su cuello. Él, que nunca cambia el paso, camina más despacio.
+>
+> *Ett av barnen har somnat mot hans hals. Han som aldrig ändrar takt går långsammare.*
 
 **Berättaren** · kvinna · **lugn** · `sjh_vag6` · medan man spelar
 
-> Bakom dem har fler börjat bära: kvinnor från staden, gamla män, sårade som stöder sårade.
+> Detrás de ellos otros han empezado a cargar: mujeres del pueblo, ancianos, heridos que sostienen a heridos.
+>
+> *Bakom dem har fler börjat bära: kvinnor från staden, gamla män, sårade som stöder sårade.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_vag7` · medan man spelar
 
-> Kanonerna i väster har börjat skjuta in sig.
+> Los cañones del oeste han empezado a afinar la puntería.
+>
+> *Kanonerna i väster har börjat skjuta in sig.*
 
 **Berättaren** · kvinna · **lugn** · `sjh_as1`
 
-> Uppe på åsen väntar oxkärrorna. Bloom lägger barnet i en kvinnas famn och blir stående med tomma händer.
+> Arriba, en la loma, esperan las carretas de bueyes. Bloom deja a la criatura en brazos de una mujer y se queda parado con las manos vacías.
+>
+> *Uppe på åsen väntar oxkärrorna. Bloom lägger barnet i en kvinnas famn och blir stående med tomma händer.*
 
 **Berättaren** · kvinna · **ledsen** · `sjh_as2`
 
-> Sedan går han ner igen. Det är många kvar.
+> Después baja otra vez. Quedan muchos.
+>
+> *Sedan går han ner igen. Det är många kvar.*
 
 **Berättaren** · kvinna · **lugn** · `sjh_kok1`
 
-> Sent på kvällen är salen nästan tom. Från köket hörs porslin.
+> Tarde en la noche la sala está casi vacía. De la cocina llega ruido de loza.
+>
+> *Sent på kvällen är salen nästan tom. Från köket hörs porslin.*
 
 **Berättaren** · kvinna · **lugn** · `sjh_kok2`
 
-> Cabo Villalba har hittat lasarettets kaffekoppar. Hon tar dem en i taget.
+> La cabo Villalba ha encontrado las tazas de café del hospital. Las va tomando de a una.
+>
+> *Cabo Villalba har hittat lasarettets kaffekoppar. Hon tar dem en i taget.*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **rasande** · `sjh_kok3`
 
-> Argentinare! Brasilianare!
+> ¡Argentinos! ¡Brasileños!
+>
+> *Argentinare! Brasilianare!*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **rasande** · `sjh_kok4`
 
-> Kejsare, presidenter, generaler! Åt helvete med er, allihop!
+> ¡Emperadores, presidentes, generales! ¡Al diablo con todos ustedes!
+>
+> *Kejsare, presidenter, generaler! Åt helvete med er, allihop!*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_kok5`
 
-> Hon förbannar dem alla, en kopp för var och en.
+> Los maldice a todos, una taza para cada uno.
+>
+> *Hon förbannar dem alla, en kopp för var och en.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_vagg`
 
-> När kopparna är slut slår hon i väggen. Om och om igen.
+> Cuando se acaban las tazas, golpea la pared. Una y otra vez.
+>
+> *När kopparna är slut slår hon i väggen. Om och om igen.*
 
 **Berättaren** · kvinna · **ledsen** · `sjh_hand`
 
-> Han säger ingenting. Hans ansikte säger det: det räcker nu. Vi går vidare.
+> Él no dice nada. Lo dice su cara: ya basta. Seguimos adelante.
+>
+> *Han säger ingenting. Hans ansikte säger det: det räcker nu. Vi går vidare.*
 
 **Berättaren** · kvinna · **varm** · `sjh_kast`
 
-> Ilskan släpper. Hon kastar sig om honom.
+> La rabia afloja. Ella se le echa al cuello.
+>
+> *Ilskan släpper. Hon kastar sig om honom.*
 
 **Berättaren** · kvinna · **ledsen** · `sjh_famn1` · medan man spelar
 
-> Fingrarna kröks in i hans rygg. Hon vill inte släppa.
+> Los dedos se le clavan en la espalda. No quiere soltarlo.
+>
+> *Fingrarna kröks in i hans rygg. Hon vill inte släppa.*
 
 **Berättaren** · kvinna · **ledsen** · `sjh_famn2` · medan man spelar
 
-> Att han står där är just nu hennes enda anledning att finnas till.
+> Que él esté ahí parado es, en este momento, su única razón para existir.
+>
+> *Att han står där är just nu hennes enda anledning att finnas till.*
 
 **Berättaren** · kvinna · **gråtfärdig** · `sjh_famn3` · medan man spelar
 
-> Mer sorg än en vanlig människa får ur sig på tio livstider.
+> Más pena de la que una persona común alcanza a sacar en diez vidas.
+>
+> *Mer sorg än en vanlig människa får ur sig på tio livstider.*
 
 **Berättaren** · kvinna · **ledsen** · `sjh_efter`
 
-> Hon släpper taget och torkar ansiktet med ärmen. Det finns ingenting kvar i henne.
+> Lo suelta y se seca la cara con la manga. No le queda nada adentro.
+>
+> *Hon släpper taget och torkar ansiktet med ärmen. Det finns ingenting kvar i henne.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_ogon`
 
-> I hörnet sitter en liten flicka. Hon har sett alltihop, med stora ögon.
+> En el rincón hay una niña pequeña. Lo ha visto todo, con los ojos muy abiertos.
+>
+> *I hörnet sitter en liten flicka. Hon har sett alltihop, med stora ögon.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_reser`
 
-> Villalba ser henne. Något kommer tillbaka. Hon rätar på ryggen.
+> Villalba la ve. Algo vuelve. Endereza la espalda.
+>
+> *Villalba ser henne. Något kommer tillbaka. Hon rätar på ryggen.*
 
 **Berättaren** · kvinna · **varm** · `sjh_lyft1`
 
-> Hon går fram och lyfter upp flickan.
+> Se acerca y levanta a la niña.
+>
+> *Hon går fram och lyfter upp flickan.*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **gråtfärdig** · `sjh_lofte1`
 
-> Du kommer aldrig mer att drabbas av orättvisor i hela ditt liv.
+> Nunca más vas a sufrir una injusticia en toda tu vida.
+>
+> *Du kommer aldrig mer att drabbas av orättvisor i hela ditt liv.*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **bestämd** · `sjh_lofte2`
 
-> Det får ske över min döda kropp.
+> Tendrá que ser sobre mi cadáver.
+>
+> *Det får ske över min döda kropp.*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **gråtfärdig** · `sjh_lofte3`
 
-> Jag tar hand om dig, vad som än händer.
+> Yo te voy a cuidar, pase lo que pase.
+>
+> *Jag tar hand om dig, vad som än händer.*
 
 **Berättaren** · kvinna · **varm** · `sjh_lyft2`
 
-> Sedan går hon vidare, med flickan på armen.
+> Después sigue adelante, con la niña en brazos.
+>
+> *Sedan går hon vidare, med flickan på armen.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_fange1`
 
-> På den sista britsen ligger en brasiliansk fånge med benet i spjälor. Han ser på henne och väntar på att bli lämnad.
+> En el último catre hay un prisionero brasileño con la pierna entablillada. La mira y espera que lo dejen.
+>
+> *På den sista britsen ligger en brasiliansk fånge med benet i spjälor. Han ser på henne och väntar på att bli lämnad.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_fange2`
 
-> Villalba, som nyss förbannade alla brasilianare, står länge och ser på honom.
+> Villalba, que hace un momento maldecía a todos los brasileños, se queda largo rato mirándolo.
+>
+> *Villalba, som nyss förbannade alla brasilianare, står länge och ser på honom.*
 
 **Cabo Villalba (Åskstenen)** · kvinna · **varm** · `sjh_fange3`
 
-> Du också.
+> Tú también.
+>
+> *Du också.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_fange4`
 
-> Hon sveper sin rock om flickan, sätter henne på höften, lägger hans arm över sina axlar och reser honom.
+> Envuelve a la niña en su casaca, se la acomoda en la cadera, pasa el brazo de él sobre sus hombros y lo levanta.
+>
+> *Hon sveper sin rock om flickan, sätter henne på höften, lägger hans arm över sina axlar och reser honom.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_port1`
 
-> Det är sista vändan. Utanför bakdörren står en brasiliansk förtrupp: fyra man, genomblöta, med gevären höjda.
+> Es la última vuelta. Frente a la puerta de atrás hay una avanzada brasileña: cuatro hombres, empapados, con los fusiles en alto.
+>
+> *Det är sista vändan. Utanför bakdörren står en brasiliansk förtrupp: fyra man, genomblöta, med gevären höjda.*
 
 **Den brasilianske sergeanten (sjukhuset)** · man · **ropar** · `sjh_alto`
 
@@ -1173,23 +1611,33 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Teniente Rojas (Åskstenen)** · man · **bestämd** · `sjh_rojas1`
 
-> Ur vägen.
+> Fuera del camino.
+>
+> *Ur vägen.*
 
 **Teniente Rojas (Åskstenen)** · man · **bestämd** · `sjh_rojas2`
 
-> Det orättvisa har vunnit tillräckligt många segrar i det här kriget. Det får inte den här.
+> La injusticia ya ha ganado bastantes victorias en esta guerra. Esta no se la lleva.
+>
+> *Det orättvisa har vunnit tillräckligt många segrar i det här kriget. Det får inte den här.*
 
 **Teniente Rojas (Åskstenen)** · man · **hotfull** · `sjh_rojas3`
 
-> Ni kan skjuta. Men då ska ni veta att jag aldrig har slagits rent en enda dag, och jag tänker inte börja i kväll.
+> Pueden disparar. Pero sepan que jamás he peleado limpio un solo día, y no pienso empezar esta noche.
+>
+> *Ni kan skjuta. Men då ska ni veta att jag aldrig har slagits rent en enda dag, och jag tänker inte börja i kväll.*
 
 **Berättaren** · kvinna · **lugn** · `sjh_port2`
 
-> Ingen rör sig. Regnet rinner längs pipan på sergeantens gevär.
+> Nadie se mueve. La lluvia corre por el cañón del fusil del sargento.
+>
+> *Ingen rör sig. Regnet rinner längs pipan på sergeantens gevär.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_port3`
 
-> Då ser de henne: den lilla korpralen i skjortärmarna, med ett barn på höften, och över hennes axlar en man i deras egen blå rock.
+> Entonces la ven: la pequeña cabo en mangas de camisa, con una criatura en la cadera, y sobre sus hombros un hombre con la casaca azul de ellos.
+>
+> *Då ser de henne: den lilla korpralen i skjortärmarna, med ett barn på höften, och över hennes axlar en man i deras egen blå rock.*
 
 **Den brasilianske fången (sjukhuset)** · man · **angelägen** · `sjh_fangen`
 
@@ -1199,31 +1647,45 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **varm** · `sjh_port4`
 
-> Sergeanten sänker geväret. En av de andra tar av sig mössan.
+> El sargento baja el fusil. Uno de los otros se quita la gorra.
+>
+> *Sergeanten sänker geväret. En av de andra tar av sig mössan.*
 
 **Berättaren** · kvinna · **varm** · `sjh_port5`
 
-> De går åt sidan, och ingen säger något.
+> Se hacen a un lado, y nadie dice nada.
+>
+> *De går åt sidan, och ingen säger något.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_lager1`
 
-> En timme senare, i det brasilianska lägret.
+> Una hora después, en el campamento brasileño.
+>
+> *En timme senare, i det brasilianska lägret.*
 
 **Den brasilianske sergeanten (sjukhuset)** · man · **trött** · `sjh_lager2`
 
-> Sjukhuset var tomt, senhor capitão. Dit behöver ingen gå.
+> El hospital estaba vacío, senhor capitão. Allí no hace falta que vaya nadie.
+>
+> *Sjukhuset var tomt, senhor capitão. Dit behöver ingen gå.*
 
 **Den brasilianske sergeanten (sjukhuset)** · man · **bestämd** · `sjh_lager3`
 
-> Söder om staden finns en öde kulle. Där borde vi gräva ner oss. Där stöter vi knappast på något motstånd.
+> Al sur del pueblo hay una loma desierta. Ahí deberíamos atrincherarnos. Ahí difícilmente encontremos resistencia.
+>
+> *Söder om staden finns en öde kulle. Där borde vi gräva ner oss. Där stöter vi knappast på något motstånd.*
 
 **Berättaren** · kvinna · **allvarlig** · `sjh_lager4`
 
-> De ljög för sitt befäl.
+> Le mintieron a su jefe.
+>
+> *De ljög för sitt befäl.*
 
 **Berättaren** · kvinna · **varm** · `sjh_tom`
 
-> Nästa dag, när staden föll, var det sant.
+> Al día siguiente, cuando cayó la ciudad, era verdad.
+>
+> *Nästa dag, när staden föll, var det sant.*
 
 ## Uppdrag: Shamanen och templet
 
@@ -1245,11 +1707,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **varm** · `uppdrag_templet_lyckat`
 
-> Rojas kommer tillbaka med en sten inlindad i en poncho och en blick som inte bjuder in till frågor. Artilleristerna i Humaitá påstår efteråt att kanonerna låter annorlunda.
+> Rojas vuelve con una piedra envuelta en un poncho y una mirada que no invita a preguntar. Los artilleros de Humaitá aseguran después que los cañones suenan distinto.
+>
+> *Rojas kommer tillbaka med en sten inlindad i en poncho och en blick som inte bjuder in till frågor. Artilleristerna i Humaitá påstår efteråt att kanonerna låter annorlunda.*
 
 **Berättaren** · kvinna · **ledsen** · `uppdrag_templet_misslyckat`
 
-> Patrullen kommer tillbaka utan stenen och vill inte tala om vad de såg. Tamói nickar bara, som om han hade väntat sig det.
+> La patrulla vuelve sin la piedra y no quiere hablar de lo que vio. Tamói solo asiente, como si lo hubiera esperado.
+>
+> *Patrullen kommer tillbaka utan stenen och vill inte tala om vad de såg. Tamói nickar bara, som om han hade väntat sig det.*
 
 ## Uppdrag: Urquiza i Entre Ríos
 
@@ -1267,11 +1733,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **varm** · `uppdrag_urquiza_lyckat`
 
-> Tre nätter senare är lägret halvtomt. Ryttarna har ridit hem i grupper om tio och tjugo, och ingen officer vågar stoppa dem.
+> Tres noches después el campamento está medio vacío. Los jinetes se han vuelto a casa en grupos de diez y de veinte, y ningún oficial se atreve a detenerlos.
+>
+> *Tre nätter senare är lägret halvtomt. Ryttarna har ridit hem i grupper om tio och tjugo, och ingen officer vågar stoppa dem.*
 
 **Berättaren** · kvinna · **ledsen** · `uppdrag_urquiza_misslyckat`
 
-> Elitstyrkan blir igenkänd och får rida för livet. Urquizas ryttare marscherar, missnöjda men i ordning.
+> Reconocen a la tropa de élite, que tiene que cabalgar para salvar la vida. Los jinetes de Urquiza marchan, descontentos pero en orden.
+>
+> *Elitstyrkan blir igenkänd och får rida för livet. Urquizas ryttare marscherar, missnöjda men i ordning.*
 
 ## Uppdrag: Natten i Chacoskogen
 
@@ -1289,11 +1759,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **varm** · `uppdrag_pombero_lyckat`
 
-> Rojas hittar patrullen i gryningen, oskadd och mycket tyst. Vad som hände i skogen berättar han aldrig, men sedan den natten ligger det alltid lite tobak på en stubbe utanför lägret.
+> Rojas encuentra a la patrulla al amanecer, ilesa y muy callada. Lo que pasó en el monte no lo cuenta nunca, pero desde esa noche siempre hay un poco de tabaco sobre un tocón fuera del campamento.
+>
+> *Rojas hittar patrullen i gryningen, oskadd och mycket tyst. Vad som hände i skogen berättar han aldrig, men sedan den natten ligger det alltid lite tobak på en stubbe utanför lägret.*
 
 **Berättaren** · kvinna · **ledsen** · `uppdrag_pombero_misslyckat`
 
-> Rojas kommer ut ur skogen ensam, utan hatt och med brutna revben. Patrullen hittar hem själv två dagar senare. Ingen av dem vill tala om saken.
+> Rojas sale del monte solo, sin sombrero y con las costillas rotas. La patrulla encuentra sola el camino a casa dos días después. Ninguno quiere hablar del asunto.
+>
+> *Rojas kommer ut ur skogen ensam, utan hatt och med brutna revben. Patrullen hittar hem själv två dagar senare. Ingen av dem vill tala om saken.*
 
 ## Uppdrag: Ner till pampan
 
@@ -1311,11 +1785,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **varm** · `uppdrag_pampan_lyckat`
 
-> Elitstyrkan rider med montoneros i sex veckor. När de kommer tillbaka har Mitre fått dra regementen från fronten, och i Buenos Aires talar tidningarna om fred.
+> La tropa de élite cabalga con los montoneros durante seis semanas. Cuando vuelve, Mitre ha tenido que sacar regimientos del frente, y en Buenos Aires los diarios hablan de paz.
+>
+> *Elitstyrkan rider med montoneros i sex veckor. När de kommer tillbaka har Mitre fått dra regementen från fronten, och i Buenos Aires talar tidningarna om fred.*
 
 **Berättaren** · kvinna · **ledsen** · `uppdrag_pampan_misslyckat`
 
-> Upproret slås ner innan elitstyrkan hinner fram. De vänder vid floden och rider hem med oförrättat ärende.
+> Aplastan la rebelión antes de que llegue la tropa de élite. Dan la vuelta en el río y cabalgan a casa con las manos vacías.
+>
+> *Upproret slås ner innan elitstyrkan hinner fram. De vänder vid floden och rider hem med oförrättat ärende.*
 
 ## Uppdrag: Papperslapparna
 
@@ -1333,11 +1811,21 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **varm** · `uppdrag_lappar_lyckat`
 
-> Bakom tryckeriet väntar sju personer och en lykta. Ingen säger sitt namn. När du går därifrån har du fått tre argument, två adresser och en känsla av att det här är större än du trodde.
+> Detrás de la imprenta esperan siete personas y un farol. Nadie dice su nombre. Cuando te vas de ahí, llevas tres argumentos, dos direcciones y la sensación de que esto es más grande de lo que creías.
+>
+> *Bakom tryckeriet väntar sju personer och en lykta. Ingen säger sitt namn. När du går därifrån har du fått tre argument, två adresser och en känsla av att det här är större än du trodde.*
 
 **Berättaren** · kvinna · **ledsen** · `uppdrag_lappar_misslyckat`
 
-> Någon har varnat polisen. Du ser lyktorna i tid och går förbi som om du vore på väg någon annanstans. Lapparna slutar komma en tid.
+> Alguien avisó a la policía. Ves los faroles a tiempo y pasas de largo como si fueras a otra parte. Los papeles dejan de llegar por un tiempo.
+>
+> *Någon har varnat polisen. Du ser lyktorna i tid och går förbi som om du vore på väg någon annanstans. Lapparna slutar komma en tid.*
+
+**Berättaren** · kvinna · **varm** · `uppdrag_lappar_spelat`
+
+> Un impresor, una mujer en la plaza y un teniente en el portón. Ninguno de ellos sabe cómo se llaman los otros.
+>
+> *En tryckare, en kvinna på torget och en löjtnant vid porten. Ingen av dem vet vad de andra heter.*
 
 ## Uppdrag: Krutförrådet i Tuyutí
 
@@ -1355,11 +1843,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **varm** · `uppdrag_krut_lyckat`
 
-> Smällen hörs ända till Humaitá. När Barrios anfaller i gryningen står halva det allierade artilleriet utan krut.
+> El estruendo se oye hasta Humaitá. Cuando Barrios ataca al amanecer, la mitad de la artillería aliada está sin pólvora.
+>
+> *Smällen hörs ända till Humaitá. När Barrios anfaller i gryningen står halva det allierade artilleriet utan krut.*
 
 **Berättaren** · kvinna · **ledsen** · `uppdrag_krut_misslyckat`
 
-> En vakt hostar vid fel tillfälle. Villalba får med sig alla hem, men förrådet står kvar.
+> Un centinela tose en el momento equivocado. Villalba trae a todos de vuelta, pero el polvorín sigue en pie.
+>
+> *En vakt hostar vid fel tillfälle. Villalba får med sig alla hem, men förrådet står kvar.*
 
 ## Uppdrag: Bron vid Ytororó
 
@@ -1377,11 +1869,21 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **varm** · `uppdrag_bron_lyckat`
 
-> Laddningarna ligger på plats före gryningen, torra och väl gömda.
+> Las cargas están en su lugar antes del alba, secas y bien escondidas.
+>
+> *Laddningarna ligger på plats före gryningen, torra och väl gömda.*
 
 **Berättaren** · kvinna · **ledsen** · `uppdrag_bron_misslyckat`
 
-> Regnet kommer före stubintråden. Krutet är blött när brasilianarna når bron.
+> La lluvia llega antes que la mecha. La pólvora está mojada cuando los brasileños alcanzan el puente.
+>
+> *Regnet kommer före stubintråden. Krutet är blött när brasilianarna når bron.*
+
+**Berättaren** · kvinna · **varm** · `uppdrag_bron_spelat`
+
+> Fue como tú elegiste junto al arroyo.
+>
+> *Det blev som du valde vid bäcken.*
 
 ## Uppdrag: Den skumma typen i hamnen
 
@@ -1399,11 +1901,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **varm** · `uppdrag_typen_lyckat`
 
-> Hälften av det han säger är påhitt. Den andra hälften är tre namn i palatsvakten, och alla tre stämmer.
+> La mitad de lo que dice es invento. La otra mitad son tres nombres de la guardia del palacio, y los tres son ciertos.
+>
+> *Hälften av det han säger är påhitt. Den andra hälften är tre namn i palatsvakten, och alla tre stämmer.*
 
 **Berättaren** · kvinna · **ledsen** · `uppdrag_typen_misslyckat`
 
-> Han tar yerban och försvinner med morgonbåten. Namnen han gav dig tillhör två döda och en häst.
+> Se lleva la yerba y desaparece en el barco de la mañana. Los nombres que te dio son de dos muertos y un caballo.
+>
+> *Han tar yerban och försvinner med morgonbåten. Namnen han gav dig tillhör två döda och en häst.*
 
 ## Uppdrag: Brevet till Caxias
 
@@ -1421,11 +1927,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **varm** · `uppdrag_brevet_lyckat`
 
-> Brevet byter händer fyra gånger: en tvätterska, en fältpräst, en adjutant som låtsas att han inte ser. Den femte handen är marskalkens.
+> La carta cambia de manos cuatro veces: una lavandera, un capellán, un ayudante que finge no ver. La quinta mano es la del mariscal.
+>
+> *Brevet byter händer fyra gånger: en tvätterska, en fältpräst, en adjutant som låtsas att han inte ser. Den femte handen är marskalkens.*
 
 **Berättaren** · kvinna · **ledsen** · `uppdrag_brevet_misslyckat`
 
-> Kuriren grips vid den tredje posteringen. Listorna hamnar i en låda hos en officer som aldrig läser dem.
+> Al correo lo detienen en el tercer puesto. Las listas van a parar a un cajón, en poder de un oficial que nunca las lee.
+>
+> *Kuriren grips vid den tredje posteringen. Listorna hamnar i en låda hos en officer som aldrig läser dem.*
 
 ## Uppdrag: Sjukhuset i Piribebuy
 
@@ -1443,29 +1953,41 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **varm** · `uppdrag_sjukhuset_lyckat`
 
-> Ingen strid, ingen musik. Bara regnet, stegen i leran och kanonerna som kommer närmare. Rojas går först och visar vägen. Bloom bär ett litet barn i de händer som har knäckt ryggrader, sammanbiten, med en tår i ögonvrån som ingen låtsas se. När den sista båren är över åsen står han kvar en stund med tomma händer.
+> Sin combate, sin música. Solo la lluvia, los pasos en el barro y los cañones que se acercan. Rojas va primero y muestra el camino. Bloom carga a una criatura en las manos que han quebrado espinazos, con los dientes apretados, con una lágrima en el rabillo del ojo que nadie finge ver. Cuando la última camilla cruza la loma, se queda un momento parado con las manos vacías.
+>
+> *Ingen strid, ingen musik. Bara regnet, stegen i leran och kanonerna som kommer närmare. Rojas går först och visar vägen. Bloom bär ett litet barn i de händer som har knäckt ryggrader, sammanbiten, med en tår i ögonvrån som ingen låtsas se. När den sista båren är över åsen står han kvar en stund med tomma händer.*
 
 **Berättaren** · kvinna · **ledsen** · `uppdrag_sjukhuset_misslyckat`
 
-> De hinner bära ut de flesta. Inte alla. Bloom säger ingenting på vägen tillbaka, och ingen frågar.
+> Alcanzan a sacar a la mayoría. No a todos. Bloom no dice nada en el camino de vuelta, y nadie pregunta.
+>
+> *De hinner bära ut de flesta. Inte alla. Bloom säger ingenting på vägen tillbaka, och ingen frågar.*
 
 **Berättaren** · kvinna · **varm** · `uppdrag_sjukhuset_spelat`
 
-> Före gryningen är den sista kärran över åsen. I Piribebuy står en lång lada med halmtak tom.
+> Antes del alba la última carreta ha cruzado la loma. En Piribebuy queda vacío un galpón largo con techo de paja.
+>
+> *Före gryningen är den sista kärran över åsen. I Piribebuy står en lång lada med halmtak tom.*
 
 ## Samtalet: Yataytí Corá
 
 **Berättaren** · kvinna · **lugn** · `mitre_intro1`
 
-> 12 september 1866, i en palmlund mellan linjerna. Mitre kommer ridande i enkel rock och gammal hatt. López bär paraduniform och en scharlakansröd poncho.
+> Doce de septiembre de mil ochocientos sesenta y seis, en un palmar entre las líneas. Mitre llega a caballo, con levita sencilla y sombrero viejo. López viste uniforme de gala y un poncho escarlata.
+>
+> *12 september 1866, i en palmlund mellan linjerna. Mitre kommer ridande i enkel rock och gammal hatt. López bär paraduniform och en scharlakansröd poncho.*
 
 **Berättaren** · kvinna · **lugn** · `mitre_intro2`
 
-> Vid Mitres sida rider Venancio Flores, Uruguays ledare. Ni ska tala i fem timmar, och det är du som bestämmer hur marskalken lägger fram saken.
+> Al lado de Mitre cabalga Venancio Flores, el jefe del Uruguay. Van a hablar durante cinco horas, y eres tú quien decide cómo plantea las cosas el mariscal.
+>
+> *Vid Mitres sida rider Venancio Flores, Uruguays ledare. Ni ska tala i fem timmar, och det är du som bestämmer hur marskalken lägger fram saken.*
 
 **Berättaren** · kvinna · **lugn** · `mitre_oppning_f`
 
-> Mitre sitter av, hälsar med två fingrar mot hattbrättet och tänder en cigarr. Flores stannar kvar i sadeln en bit bort.
+> Mitre desmonta, saluda con dos dedos en el ala del sombrero y enciende un cigarro. Flores se queda en la montura, un poco apartado.
+>
+> *Mitre sitter av, hälsar med två fingrar mot hattbrättet och tänder en cigarr. Flores stannar kvar i sadeln en bit bort.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **lugn** · `mitre_oppning`
 
@@ -1475,27 +1997,39 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_lage0`
 
-> Flores sitter av och hälsar kort. Han ser på López som på en häst han inte tänker köpa.
+> Flores desmonta y saluda apenas. Mira a López como a un caballo que no piensa comprar.
+>
+> *Flores sitter av och hälsar kort. Han ser på López som på en häst han inte tänker köpa.*
 
 **Berättaren** · kvinna · **lugn** · `mitre_0_0b`
 
-> Flores blir vit om näsan, svarar något om banditer och rider därifrån i galopp. Mitre ser efter honom och suckar. Sedan drar han fram en stol. Nu är ni ensamma.
+> A Flores se le pone blanca la nariz, contesta algo sobre bandidos y se va al galope. Mitre lo sigue con la mirada y suspira. Después acerca una silla. Ahora están solos.
+>
+> *Flores blir vit om näsan, svarar något om banditer och rider därifrån i galopp. Mitre ser efter honom och suckar. Sedan drar han fram en stol. Nu är ni ensamma.*
 
 **Berättaren** · kvinna · **lugn** · `mitre_0_1b`
 
-> Flores rycker på axlarna. Han har ändå inget att säga till en man han tänker störta. Han rider bort i skritt, och Mitre nickar kort åt dig, som åt en man som kan uppföra sig.
+> Flores se encoge de hombros. De todos modos no tiene nada que decirle a un hombre al que piensa derrocar. Se aleja al paso, y Mitre te hace un gesto breve con la cabeza, como a un hombre que sabe comportarse.
+>
+> *Flores rycker på axlarna. Han har ändå inget att säga till en man han tänker störta. Han rider bort i skritt, och Mitre nickar kort åt dig, som åt en man som kan uppföra sig.*
 
 **Berättaren** · kvinna · **lugn** · `mitre_0_2b`
 
-> Flores står kvar en stund, obekväm. Sedan mumlar han något om sina linjer och rider bort. Mitre höjer ett ögonbryn men säger ingenting.
+> Flores se queda un momento, incómodo. Después murmura algo sobre sus líneas y se va. Mitre levanta una ceja, pero no dice nada.
+>
+> *Flores står kvar en stund, obekväm. Sedan mumlar han något om sina linjer och rider bort. Mitre höjer ett ögonbryn men säger ingenting.*
 
 **Berättaren** · kvinna · **lugn** · `mitre_lage1`
 
-> Mitre tänder en cigarr och väntar. Det är du som har bett om samtalet. Var börjar du?
+> Mitre enciende un cigarro y espera. Eres tú quien ha pedido la conversación. ¿Por dónde empiezas?
+>
+> *Mitre tänder en cigarr och väntar. Det är du som har bett om samtalet. Var börjar du?*
 
 **Berättaren** · kvinna · **lugn** · `mitre_1_0m_f`
 
-> Mitre nickar långsamt. Han har också skrivit brev till mödrar.
+> Mitre asiente despacio. Él también ha escrito cartas a las madres.
+>
+> *Mitre nickar långsamt. Han har också skrivit brev till mödrar.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **trött** · `mitre_1_0m`
 
@@ -1505,7 +2039,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_1_1m_f`
 
-> Cigarren stannar halvvägs till munnen.
+> El cigarro se detiene a mitad de camino hacia la boca.
+>
+> *Cigarren stannar halvvägs till munnen.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **ledsen** · `mitre_1_1m`
 
@@ -1515,7 +2051,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_1_2m_f`
 
-> Mitre ser bort mot sina egna linjer. Det här har han hört förut, och svarat på förut.
+> Mitre mira hacia sus propias líneas. Esto ya lo ha oído antes, y ya lo ha contestado antes.
+>
+> *Mitre ser bort mot sina egna linjer. Det här har han hört förut, och svarat på förut.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **irriterad** · `mitre_1_2m`
 
@@ -1531,7 +2069,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_l2_e`
 
-> Han säger inte vad som står i det.
+> No dice lo que hay escrito en ella.
+>
+> *Han säger inte vad som står i det.*
 
 **Francisco Solano López (marskalken)** · man · **hotfull** · `mitre_2_0d`
 
@@ -1547,7 +2087,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_2_0m_e`
 
-> Men han ser sig om över axeln, som för att se vem som lyssnar.
+> Pero mira por encima del hombro, como para ver quién escucha.
+>
+> *Men han ser sig om över axeln, som för att se vem som lyssnar.*
 
 **Francisco Solano López (marskalken)** · man · **varm** · `mitre_2_1d`
 
@@ -1557,7 +2099,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_2_1m_f`
 
-> Mitre betraktar dig länge.
+> Mitre te observa largo rato.
+>
+> *Mitre betraktar dig länge.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **förvånad** · `mitre_2_1m`
 
@@ -1567,7 +2111,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_2_1m_e`
 
-> Han sätter sig bekvämare.
+> Se acomoda mejor en la silla.
+>
+> *Han sätter sig bekvämare.*
 
 **Francisco Solano López (marskalken)** · man · **spydig** · `mitre_2_2d`
 
@@ -1577,7 +2123,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_2_2m_f`
 
-> Det rycker i mungipan.
+> Le tiembla la comisura de la boca.
+>
+> *Det rycker i mungipan.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **spydig** · `mitre_2_2m`
 
@@ -1587,7 +2135,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_lage3`
 
-> Solen står högt. En ordonnans ställer fram konjak och två glas. Vad talar du om nu?
+> El sol está alto. Un ordenanza trae coñac y dos copas. ¿De qué hablas ahora?
+>
+> *Solen står högt. En ordonnans ställer fram konjak och två glas. Vad talar du om nu?*
 
 **Bartolomé Mitre (Argentinas president)** · man · **misstänksam** · `mitre_3_0m`
 
@@ -1597,11 +2147,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_3_0m_e`
 
-> Han rör inte glaset.
+> No toca la copa.
+>
+> *Han rör inte glaset.*
 
 **Berättaren** · kvinna · **lugn** · `mitre_3_1m_f`
 
-> Mitre vrider glaset mellan fingrarna.
+> Mitre hace girar la copa entre los dedos.
+>
+> *Mitre vrider glaset mellan fingrarna.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **trött** · `mitre_3_1m`
 
@@ -1617,7 +2171,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_3_2m_e`
 
-> Han behöver inte säga mer.
+> No necesita decir más.
+>
+> *Han behöver inte säga mer.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **spydig** · `mitre_3_3m`
 
@@ -1627,11 +2183,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_lage4`
 
-> Skuggorna har blivit långa. Mitre frågar vad du egentligen har att erbjuda.
+> Las sombras se han alargado. Mitre pregunta qué es lo que de verdad tienes para ofrecer.
+>
+> *Skuggorna har blivit långa. Mitre frågar vad du egentligen har att erbjuda.*
 
 **Berättaren** · kvinna · **lugn** · `mitre_4_0m_f`
 
-> Mitre lutar sig fram. Det här är första gången någon nämner något konkret.
+> Mitre se inclina hacia adelante. Es la primera vez que alguien menciona algo concreto.
+>
+> *Mitre lutar sig fram. Det här är första gången någon nämner något konkret.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **hoppfull** · `mitre_4_0m`
 
@@ -1647,7 +2207,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_4_1m_f`
 
-> Det blir tyst länge.
+> Hay un silencio largo.
+>
+> *Det blir tyst länge.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **ledsen** · `mitre_4_1m`
 
@@ -1657,7 +2219,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_4_2m_f`
 
-> Mitre slår ut med händerna.
+> Mitre abre las manos.
+>
+> *Mitre slår ut med händerna.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **irriterad** · `mitre_4_2m`
 
@@ -1667,7 +2231,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_l5_f`
 
-> Mitre har rest sig och går några steg bland palmerna. När han vänder sig om är rösten lägre.
+> Mitre se ha levantado y da unos pasos entre las palmeras. Cuando se vuelve, su voz es más baja.
+>
+> *Mitre har rest sig och går några steg bland palmerna. När han vänder sig om är rösten lägre.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **varm** · `mitre_l5`
 
@@ -1683,7 +2249,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_5_0m_f`
 
-> Mitre ser på din utsträckta hand. Han ser bort mot linjerna, där de brasilianska fanorna står. Sedan tar han den.
+> Mitre mira tu mano tendida. Mira hacia las líneas, donde están las banderas brasileñas. Después la estrecha.
+>
+> *Mitre ser på din utsträckta hand. Han ser bort mot linjerna, där de brasilianska fanorna står. Sedan tar han den.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **allvarlig** · `mitre_5_0m`
 
@@ -1693,7 +2261,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_5_0m_e`
 
-> Det är det vackraste du har hört på två år.
+> Es lo más hermoso que has oído en dos años.
+>
+> *Det är det vackraste du har hört på två år.*
 
 **Francisco Solano López (marskalken)** · man · **lugn** · `mitre_5_1d`
 
@@ -1703,7 +2273,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_5_1m_f`
 
-> Mitre andas ut, som en man som har sluppit en fråga han fruktade.
+> Mitre suelta el aire, como un hombre que se ha librado de una pregunta que temía.
+>
+> *Mitre andas ut, som en man som har sluppit en fråga han fruktade.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **varm** · `mitre_5_1m`
 
@@ -1725,11 +2297,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_5_2m_e`
 
-> Mitre stelnar.
+> Mitre se pone rígido.
+>
+> *Mitre stelnar.*
 
 **Berättaren** · kvinna · **lugn** · `mitre_lage6`
 
-> Mitre ser på solen och sedan på sin klocka. Samtalet går mot sitt slut, och han har inte sagt något som han inte kunde ha sagt inför sina allierade.
+> Mitre mira el sol y después su reloj. La conversación se acerca al final, y él no ha dicho nada que no hubiera podido decir delante de sus aliados.
+>
+> *Mitre ser på solen och sedan på sin klocka. Samtalet går mot sitt slut, och han har inte sagt något som han inte kunde ha sagt inför sina allierade.*
 
 **Francisco Solano López (marskalken)** · man · **angelägen** · `mitre_6_0d`
 
@@ -1757,7 +2333,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_6_1m_e`
 
-> Nästan med ett leende.
+> Casi con una sonrisa.
+>
+> *Nästan med ett leende.*
 
 **Francisco Solano López (marskalken)** · man · **hotfull** · `mitre_6_2d`
 
@@ -1773,19 +2351,27 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_lage7`
 
-> Fem timmar har gått. Ordonnanserna leder fram hästarna.
+> Han pasado cinco horas. Los ordenanzas traen los caballos.
+>
+> *Fem timmar har gått. Ordonnanserna leder fram hästarna.*
 
 **Berättaren** · kvinna · **lugn** · `mitre_7_0b`
 
-> Ni byter ridspön och dricker ett sista glas. Mitre får en ask paraguayanska cigarrer med sig.
+> Intercambian las fustas y beben una última copa. Mitre se lleva una caja de cigarros paraguayos.
+>
+> *Ni byter ridspön och dricker ett sista glas. Mitre får en ask paraguayanska cigarrer med sig.*
 
 **Berättaren** · kvinna · **lugn** · `mitre_7_1b`
 
-> I en halvtimme är ni två bildade herrar i en palmlund, och inget annat.
+> Durante media hora son dos caballeros cultos en un palmar, y nada más.
+>
+> *I en halvtimme är ni två bildade herrar i en palmlund, och inget annat.*
 
 **Berättaren** · kvinna · **lugn** · `mitre_7_2m_f`
 
-> Mitre sitter upp.
+> Mitre monta.
+>
+> *Mitre sitter upp.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **arg** · `mitre_7_2m`
 
@@ -1795,25 +2381,35 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `mitre_7_2m_e`
 
-> Och rider.
+> Y se va.
+>
+> *Och rider.*
 
 ## Samtalet: Fred med Argentina
 
 **Berättaren** · kvinna · **lugn** · `fred_intro1`
 
-> December 1866. Samma palmlund, men nu hänger regnet i kronorna. Den allierade armén ligger slagen framför Curupayty, och i provinserna rider upprorsmän mot Buenos Aires.
+> Diciembre de mil ochocientos sesenta y seis. El mismo palmar, pero ahora la lluvia cuelga de las copas. El ejército aliado yace vencido frente a Curupayty, y en las provincias hay rebeldes cabalgando contra Buenos Aires.
+>
+> *December 1866. Samma palmlund, men nu hänger regnet i kronorna. Den allierade armén ligger slagen framför Curupayty, och i provinserna rider upprorsmän mot Buenos Aires.*
 
 **Berättaren** · kvinna · **lugn** · `fred_intro2`
 
-> Den här gången kommer Mitre ensam, med fullmakt från sin kongress att förhandla för Argentina. På bordet mellan er ligger tre saker du kan ge. Frågan är vad freden får kosta.
+> Esta vez Mitre viene solo, con poderes de su Congreso para negociar por la Argentina. Sobre la mesa, entre ustedes, hay tres cosas que puedes dar. La pregunta es cuánto puede costar la paz.
+>
+> *Den här gången kommer Mitre ensam, med fullmakt från sin kongress att förhandla för Argentina. På bordet mellan er ligger tre saker du kan ge. Frågan är vad freden får kosta.*
 
 **Berättaren** · kvinna · **lugn** · `fred_intro3`
 
-> Marskalken har sagt en sak till dig i natt: efter Curupayty kan han gå som segrare, om landet får vara helt. I morgon tänker han kanske annorlunda.
+> El mariscal te ha dicho una cosa esta noche: después de Curupayty puede irse como vencedor, si el país queda entero. Mañana quizá piense distinto.
+>
+> *Marskalken har sagt en sak till dig i natt: efter Curupayty kan han gå som segrare, om landet får vara helt. I morgon tänker han kanske annorlunda.*
 
 **Berättaren** · kvinna · **lugn** · `fred_oppning_b`
 
-> Mitre är blöt om axlarna och har inte brytt sig om att borsta av hatten. Han lägger en mapp på bordet och sätter sig utan att vänta på att bli bjuden.
+> Mitre tiene los hombros mojados y no se ha molestado en sacudir el sombrero. Deja una carpeta sobre la mesa y se sienta sin esperar que lo inviten.
+>
+> *Mitre är blöt om axlarna och har inte brytt sig om att borsta av hatten. Han lägger en mapp på bordet och sätter sig utan att vänta på att bli bjuden.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **trött** · `fred_l0`
 
@@ -1841,7 +2437,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `fred_0_1b`
 
-> Mitre ser upp. Det var inte det svar han hade väntat sig.
+> Mitre levanta la vista. No era la respuesta que esperaba.
+>
+> *Mitre ser upp. Det var inte det svar han hade väntat sig.*
 
 **Officeren (spelaren)** · man · **likgiltig** · `fred_0_2d`
 
@@ -1893,7 +2491,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `fred_1_2b`
 
-> Mitre nickar och väntar på mer. Det kommer inget mer.
+> Mitre asiente y espera más. No viene nada más.
+>
+> *Mitre nickar och väntar på mer. Det kommer inget mer.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **allvarlig** · `fred_l2`
 
@@ -1921,7 +2521,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `fred_2_1m_f`
 
-> Mitre ler för första gången.
+> Mitre sonríe por primera vez.
+>
+> *Mitre ler för första gången.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **glad** · `fred_2_1m`
 
@@ -1943,7 +2545,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `fred_l3_f`
 
-> Mitre lägger handen på pappren.
+> Mitre pone la mano sobre los papeles.
+>
+> *Mitre lägger handen på pappren.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **misstänksam** · `fred_l3`
 
@@ -1971,7 +2575,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `fred_3_1m_f`
 
-> Mitre antecknar något i marginalen.
+> Mitre anota algo en el margen.
+>
+> *Mitre antecknar något i marginalen.*
 
 **Bartolomé Mitre (Argentinas president)** · man · **glad** · `fred_3_1m`
 
@@ -1987,55 +2593,79 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `fred_3_2b`
 
-> Mitre lägger ner pennan och ser på dig tills du önskar att du hade tigit.
+> Mitre deja la pluma y te mira hasta que desearías haberte callado.
+>
+> *Mitre lägger ner pennan och ser på dig tills du önskar att du hade tigit.*
 
 ## Samtalet: Yataytí Corá
 
 **Berättaren** · kvinna · **allvarlig** · `mitre_slut_lofte1`
 
-> Ni skiljs som vänner. Mitre rider hem med ett löfte som han inte hade rätt att ge, och i Yataytí Corá finns det fler öron än palmer.
+> Se despiden como amigos. Mitre vuelve a casa con una promesa que no tenía derecho a dar, y en Yataytí Corá hay más oídos que palmeras.
+>
+> *Ni skiljs som vänner. Mitre rider hem med ett löfte som han inte hade rätt att ge, och i Yataytí Corá finns det fler öron än palmer.*
 
 **Berättaren** · kvinna · **allvarlig** · `mitre_slut_lofte2`
 
-> Pappret han talade om var alliansens fördrag. I dess sjätte artikel lovar de tre allierade att aldrig sluta fred var för sig. När du fick honom att lova fred fick du honom att bryta sitt ord till Brasilien och Uruguay.
+> El papel del que hablaba era el tratado de la alianza. En su artículo sexto, los tres aliados prometen no firmar jamás la paz por separado. Cuando lograste que prometiera la paz, lograste que rompiera su palabra con el Brasil y con el Uruguay.
+>
+> *Pappret han talade om var alliansens fördrag. I dess sjätte artikel lovar de tre allierade att aldrig sluta fred var för sig. När du fick honom att lova fred fick du honom att bryta sitt ord till Brasilien och Uruguay.*
 
 **Berättaren** · kvinna · **allvarlig** · `mitre_slut_lofte3`
 
-> Det går inte obemärkt förbi.
+> Eso no pasa inadvertido.
+>
+> *Det går inte obemärkt förbi.*
 
 **Berättaren** · kvinna · **hoppfull** · `mitre_slut_vill1`
 
-> Mitre lovar ingenting. Han kan inte: i alliansens fördrag har han svurit att aldrig sluta fred på egen hand.
+> Mitre no promete nada. No puede: en el tratado de la alianza ha jurado no firmar jamás la paz por su cuenta.
+>
+> *Mitre lovar ingenting. Han kan inte: i alliansens fördrag har han svurit att aldrig sluta fred på egen hand.*
 
 **Berättaren** · kvinna · **hoppfull** · `mitre_slut_vill2`
 
-> Men i breven hem till Buenos Aires skriver han mer än han sa i palmlunden, och hans vicepresident läser dem två gånger. Om kriget ger honom en anledning vet du nu att han vill.
+> Pero en las cartas a Buenos Aires escribe más de lo que dijo en el palmar, y su vicepresidente las lee dos veces. Si la guerra le da un motivo, ahora sabes que quiere.
+>
+> *Men i breven hem till Buenos Aires skriver han mer än han sa i palmlunden, och hans vicepresident läser dem två gånger. Om kriget ger honom en anledning vet du nu att han vill.*
 
 **Berättaren** · kvinna · **allvarlig** · `mitre_slut_inget1`
 
-> Samtalet är vänligt och leder ingenstans, som i historien. Mitre rider hem lika bunden av sitt fördrag som han kom.
+> La conversación es amable y no lleva a ninguna parte, como en la historia. Mitre vuelve a casa tan atado a su tratado como vino.
+>
+> *Samtalet är vänligt och leder ingenstans, som i historien. Mitre rider hem lika bunden av sitt fördrag som han kom.*
 
 **Berättaren** · kvinna · **allvarlig** · `mitre_slut_inget2`
 
-> Tio dagar senare stormar de allierade Curupayty.
+> Diez días después, los aliados asaltan Curupayty.
+>
+> *Tio dagar senare stormar de allierade Curupayty.*
 
 ## Samtalet: Natten i tältet
 
 **Berättaren** · kvinna · **lugn** · `talt_intro1`
 
-> Paso Pucú, september 1867. Engelsmannen Gould har lagt fram sitt förslag: fred, och marskalken reser till Europa. I morgon ska López svara.
+> Paso Pucú, septiembre de mil ochocientos sesenta y siete. El inglés Gould ha presentado su propuesta: la paz, y el mariscal se va a Europa. Mañana López dará su respuesta.
+>
+> *Paso Pucú, september 1867. Engelsmannen Gould har lagt fram sitt förslag: fred, och marskalken reser till Europa. I morgon ska López svara.*
 
 **Berättaren** · kvinna · **lugn** · `talt_intro2`
 
-> Han kommer inte att gå. Det vet du redan. Men i natt är han vaken, och han talar med den som frågar rätt. Det du får honom att säga bär du med dig, och du får höra vad han svarar.
+> No se va a ir. Eso ya lo sabes. Pero esta noche está despierto, y habla con quien pregunta bien. Lo que logres que diga te lo llevas contigo, y vas a oír lo que contesta.
+>
+> *Han kommer inte att gå. Det vet du redan. Men i natt är han vaken, och han talar med den som frågar rätt. Det du får honom att säga bär du med dig, och du får höra vad han svarar.*
 
 **Berättaren** · kvinna · **lugn** · `talt_intro3`
 
-> På bordet brinner ett ljus. När det har brunnit ner är natten slut.
+> Sobre la mesa arde una vela. Cuando se consuma, la noche habrá terminado.
+>
+> *På bordet brinner ett ljus. När det har brunnit ner är natten slut.*
 
 **Berättaren** · kvinna · **lugn** · `talt_oppning_f`
 
-> López sitter i skjortärmarna med uniformsrocken över axlarna. Framför honom ligger Goulds papper, och han har inte rört dem.
+> López está en mangas de camisa, con la casaca del uniforme sobre los hombros. Tiene delante los papeles de Gould, y no los ha tocado.
+>
+> *López sitter i skjortärmarna med uniformsrocken över axlarna. Framför honom ligger Goulds papper, och han har inte rört dem.*
 
 **Francisco Solano López (marskalken)** · man · **trött** · `talt_oppning`
 
@@ -2045,7 +2675,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_oppning_e`
 
-> Utan att se upp.
+> Sin levantar la vista.
+>
+> *Utan att se upp.*
 
 **Francisco Solano López (marskalken)** · man · **varm** · `talt_far_l`
 
@@ -2055,7 +2687,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_far_l_e`
 
-> Säger López, och något i ansiktet lossnar. Han häller upp ett glas åt dig också.
+> Dice López, y algo en la cara se le afloja. Te sirve una copa a ti también.
+>
+> *Säger López, och något i ansiktet lossnar. Han häller upp ett glas åt dig också.*
 
 **Francisco Solano López (marskalken)** · man · **stolt** · `talt_paris_l`
 
@@ -2065,11 +2699,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_paris_l_e`
 
-> Han ler nästan.
+> Casi sonríe.
+>
+> *Han ler nästan.*
 
 **Berättaren** · kvinna · **lugn** · `talt_fordraget_l_f`
 
-> Han slår handflatan i bordet så att ljuset hoppar.
+> Golpea la mesa con la palma, y la vela salta.
+>
+> *Han slår handflatan i bordet så att ljuset hoppar.*
 
 **Francisco Solano López (marskalken)** · man · **arg** · `talt_fordraget_l`
 
@@ -2079,11 +2717,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_fordraget_l_e`
 
-> Han är varm nu, och han talar länge.
+> Ahora está encendido, y habla largo rato.
+>
+> *Han är varm nu, och han talar länge.*
 
 **Berättaren** · kvinna · **lugn** · `talt_vakten_l_f`
 
-> Du väntar dig att han inte ska veta.
+> Esperas que no lo sepa.
+>
+> *Du väntar dig att han inte ska veta.*
 
 **Francisco Solano López (marskalken)** · man · **varm** · `talt_vakten_l`
 
@@ -2093,7 +2735,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_vakten_l_e`
 
-> Säger López. Han ser på tältduken, åt det håll där vakten står.
+> Dice López. Mira la lona de la carpa, hacia donde está el centinela.
+>
+> *Säger López. Han ser på tältduken, åt det håll där vakten står.*
 
 **Officeren (spelaren)** · man · **allvarlig** · `talt_arv_d`
 
@@ -2103,7 +2747,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_arv_l_f`
 
-> Han är tyst en stund.
+> Se queda callado un momento.
+>
+> *Han är tyst en stund.*
 
 **Francisco Solano López (marskalken)** · man · **ledsen** · `talt_arv_l`
 
@@ -2113,7 +2759,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_arv_l_e`
 
-> Sedan rätar han på sig.
+> Después se endereza.
+>
+> *Sedan rätar han på sig.*
 
 ## Duellen i palatset (argument och motargument)
 
@@ -2145,7 +2793,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_fel_l_e`
 
-> Säger López. Han tänker efter, längre än han brukar.
+> Dice López. Lo piensa, más tiempo que de costumbre.
+>
+> *Säger López. Han tänker efter, längre än han brukar.*
 
 ## Duellen i palatset (argument och motargument)
 
@@ -2177,7 +2827,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_kongress_l_e`
 
-> Skarpt. Men han ser inte på dig när han säger det.
+> Cortante. Pero no te mira cuando lo dice.
+>
+> *Skarpt. Men han ser inte på dig när han säger det.*
 
 ## Duellen i palatset (argument och motargument)
 
@@ -2209,7 +2861,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_soldater_l_e`
 
-> Säger López. Han säger det som om han hade sagt det förr, till sig själv.
+> Dice López. Lo dice como si ya lo hubiera dicho antes, para sí mismo.
+>
+> *Säger López. Han säger det som om han hade sagt det förr, till sig själv.*
 
 ## Duellen i palatset (argument och motargument)
 
@@ -2241,7 +2895,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_tidningen_l_e`
 
-> Han tystnar.
+> Se calla.
+>
+> *Han tystnar.*
 
 ## Duellen i palatset (argument och motargument)
 
@@ -2267,7 +2923,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_folket_l_f`
 
-> Lågan fladdrar i draget från hans andetag.
+> La llama tiembla con el aire de su respiración.
+>
+> *Lågan fladdrar i draget från hans andetag.*
 
 **Francisco Solano López (marskalken)** · man · **misstänksam** · `talt_folket_l`
 
@@ -2277,7 +2935,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_folket_l_e`
 
-> Han ser länge på dig.
+> Te mira largo rato.
+>
+> *Han ser länge på dig.*
 
 ## Duellen i palatset (argument och motargument)
 
@@ -2303,7 +2963,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_freden_l_f`
 
-> Han reser sig, och skuggan fyller hela tältväggen.
+> Se levanta, y su sombra llena toda la pared de la carpa.
+>
+> *Han reser sig, och skuggan fyller hela tältväggen.*
 
 **Francisco Solano López (marskalken)** · man · **arg** · `talt_freden_l`
 
@@ -2313,7 +2975,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_freden_l_e`
 
-> Sedan sätter han sig, långsamt.
+> Después se sienta, despacio.
+>
+> *Sedan sätter han sig, långsamt.*
 
 ## Duellen i palatset (argument och motargument)
 
@@ -2345,7 +3009,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_efterat_l_e`
 
-> Säger López. Han nickar mot de allierades linjer. Sedan, lägre:
+> Dice López. Señala con la cabeza hacia las líneas aliadas. Después, más bajo:
+>
+> *Säger López. Han nickar mot de allierades linjer. Sedan, lägre:*
 
 ## Duellen i palatset (argument och motargument)
 
@@ -2371,11 +3037,15 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `talt_utblast_e`
 
-> Säger López. Han fuktar två fingrar och släcker ljuset. I mörkret hör du honom vända sig bort.
+> Dice López. Se moja dos dedos y apaga la vela. En la oscuridad lo oyes darse vuelta.
+>
+> *Säger López. Han fuktar två fingrar och släcker ljuset. I mörkret hör du honom vända sig bort.*
 
 **Berättaren** · kvinna · **lugn** · `talt_nerbrunnet_f`
 
-> Ljuset har brunnit ner till mässingen. López gnuggar sig i ögonen.
+> La vela se ha consumido hasta el bronce. López se frota los ojos.
+>
+> *Ljuset har brunnit ner till mässingen. López gnuggar sig i ögonen.*
 
 **Francisco Solano López (marskalken)** · man · **trött** · `talt_nerbrunnet`
 
@@ -2385,7 +3055,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **allvarlig** · `talt_varning`
 
-> López svarar inte. Han ser på ljuset i stället, och lågan fladdrar. En fråga till av det slaget i natt, och han blåser ut det.
+> López no contesta. Mira la vela, y la llama tiembla. Otra pregunta de esa clase esta noche, y la apaga.
+>
+> *López svarar inte. Han ser på ljuset i stället, och lågan fladdrar. En fråga till av det slaget i natt, och han blåser ut det.*
 
 ## Samtalet: Fred med Argentina
 
@@ -2447,109 +3119,157 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `fred_b1`
 
-> Ljuset har brunnit ner till mässingen. López tar ett nytt ur lådan och tänder det på stumpen av det gamla.
+> La vela se ha consumido hasta el bronce. López saca una nueva del cajón y la enciende con el cabo de la vieja.
+>
+> *Ljuset har brunnit ner till mässingen. López tar ett nytt ur lådan och tänder det på stumpen av det gamla.*
 
 ## Samtalet: Fred med Argentina
 
 **Berättaren** · kvinna · **lugn** · `fred_b2`
 
-> Mitre läser pappret två gånger. Sedan doppar han pennan.
+> Mitre lee el papel dos veces. Después moja la pluma.
+>
+> *Mitre läser pappret två gånger. Sedan doppar han pennan.*
 
 **Berättaren** · kvinna · **lugn** · `fred_b3`
 
-> Marskalken sitter kvar. Det har kostat land och flod, all sparad välvilja och ett samtal utan ett enda felsteg.
+> El mariscal sigue en su puesto. Ha costado tierra y río, toda la buena voluntad guardada y una conversación sin un solo paso en falso.
+>
+> *Marskalken sitter kvar. Det har kostat land och flod, all sparad välvilja och ett samtal utan ett enda felsteg.*
 
 **Berättaren** · kvinna · **lugn** · `fred_b4`
 
-> Brasilien står ensamt vid floden, utan argentinskt bröd och argentinska hamnar.
+> El Brasil queda solo junto al río, sin pan argentino ni puertos argentinos.
+>
+> *Brasilien står ensamt vid floden, utan argentinskt bröd och argentinska hamnar.*
 
 **Berättaren** · kvinna · **lugn** · `fred_b5`
 
-> Mitre reser sig och knäpper rocken.
+> Mitre se levanta y se abrocha la levita.
+>
+> *Mitre reser sig och knäpper rocken.*
 
 **Berättaren** · kvinna · **ledsen** · `fred_b6`
 
-> Kriget går vidare. Men Argentina för det med halva hjärtat efter det här.
+> La guerra sigue. Pero después de esto la Argentina la hace con medio corazón.
+>
+> *Kriget går vidare. Men Argentina för det med halva hjärtat efter det här.*
 
 ## Koleran
 
 **Berättaren** · kvinna · **allvarlig** · `inl_kolera_1`
 
-> Våren 1867. Koleran har kommit till lägret vid Paso Pucú, och ingen vet varför folk dör. Överläkaren säger att det är dålig luft från esteron.
+> Primavera de mil ochocientos sesenta y siete. El cólera ha llegado al campamento de Paso Pucú, y nadie sabe por qué muere la gente. El cirujano mayor dice que es el mal aire del estero.
+>
+> *Våren 1867. Koleran har kommit till lägret vid Paso Pucú, och ingen vet varför folk dör. Överläkaren säger att det är dålig luft från esteron.*
 
 **Berättaren** · kvinna · **allvarlig** · `inl_kolera_2`
 
-> Capitana Gómez tror inte på luften. Hon för bok över vilka som insjuknar, och hon behöver din hjälp att se mönstret.
+> La capitana Gómez no cree en el aire. Lleva un registro de quiénes se enferman, y necesita tu ayuda para ver el patrón.
+>
+> *Capitana Gómez tror inte på luften. Hon för bok över vilka som insjuknar, och hon behöver din hjälp att se mönstret.*
 
 **Berättaren** · kvinna · **allvarlig** · `inl_kolera_3`
 
-> Betyget är hur många som vaknar när det är över. Varje dag du väntar kostar liv.
+> La nota es cuántos despiertan cuando todo termina. Cada día que esperas cuesta vidas.
+>
+> *Betyget är hur många som vaknar när det är över. Varje dag du väntar kostar liv.*
 
 **Berättaren** · kvinna · **lugn** · `slutkort_kolera_1`
 
-> I verkligheten kom koleran till båda sidors läger våren 1867. Att den sprids med vattnet hade John Snow visat i London 1854, men få läkare trodde honom ännu.
+> En la realidad, el cólera llegó a los campamentos de los dos bandos en la primavera de mil ochocientos sesenta y siete. Que se propaga por el agua lo había demostrado John Snow en Londres en mil ochocientos cincuenta y cuatro, pero pocos médicos le creían todavía.
+>
+> *I verkligheten kom koleran till båda sidors läger våren 1867. Att den sprids med vattnet hade John Snow visat i London 1854, men få läkare trodde honom ännu.*
 
 ## Passagen
 
 **Berättaren** · kvinna · **allvarlig** · `inl_passagen_1`
 
-> Natten till den 19 februari 1868. Sex brasilianska pansarfartyg går uppför floden, två och två: ett pansarskepp med en monitor surrad bakom sig. Du har befälet över strandbatterierna.
+> La noche del dieciocho al diecinueve de febrero de mil ochocientos sesenta y ocho. Seis buques blindados brasileños remontan el río, de dos en dos: un acorazado con un monitor amarrado detrás. Tú mandas las baterías de la costa.
+>
+> *Natten till den 19 februari 1868. Sex brasilianska pansarfartyg går uppför floden, två och två: ett pansarskepp med en monitor surrad bakom sig. Du har befälet över strandbatterierna.*
 
 **Berättaren** · kvinna · **allvarlig** · `inl_passagen_2`
 
-> Kulorna studsar mot pansaret. Sikta på det som inte är pansar, och håll dem kvar framför kedjan tills det ljusnar.
+> Las balas rebotan en el blindaje. Apunta a lo que no es blindaje, y retenlos frente a la cadena hasta que aclare.
+>
+> *Kulorna studsar mot pansaret. Sikta på det som inte är pansar, och håll dem kvar framför kedjan tills det ljusnar.*
 
 **Berättaren** · kvinna · **lugn** · `slutkort_passagen_1`
 
-> I verkligheten gick alla sex förbi den natten. Kulorna studsade, och kedjan låg så djupt att kölarna gled över den. En av monitorerna, Alagoas, fick trossen avskjuten och drev bort, men ångade förbi ensam i gryningen.
+> En la realidad, los seis pasaron esa noche. Las balas rebotaron, y la cadena estaba tan hundida que las quillas se deslizaron por encima. A uno de los monitores, el Alagoas, le cortaron el cabo a tiros y se fue a la deriva, pero pasó solo, a vapor, al amanecer.
+>
+> *I verkligheten gick alla sex förbi den natten. Kulorna studsade, och kedjan låg så djupt att kölarna gled över den. En av monitorerna, Alagoas, fick trossen avskjuten och drev bort, men ångade förbi ensam i gryningen.*
 
 ## Kanoterna
 
 **Berättaren** · kvinna · **allvarlig** · `inl_kanoter_1`
 
-> Natten till den 2 mars 1868. De brasilianska pansarskeppen ligger för ankar i floden. Mot dem glider kanoter nerför strömmen, två och två med ett rep emellan, täckta av grenar och vattenväxter.
+> La noche del primero al dos de marzo de mil ochocientos sesenta y ocho. Los acorazados brasileños están fondeados en el río. Hacia ellos bajan canoas con la corriente, de dos en dos, con una soga entre ambas, cubiertas de ramas y camalotes.
+>
+> *Natten till den 2 mars 1868. De brasilianska pansarskeppen ligger för ankar i floden. Mot dem glider kanoter nerför strömmen, två och två med ett rep emellan, täckta av grenar och vattenväxter.*
 
 **Berättaren** · kvinna · **allvarlig** · `inl_kanoter_2`
 
-> Vid paddlarna sitter payaguá, flodens gamla kanotfolk. De som ska äntra är kapten Genes soldater. Folken har varit fiender i tvåhundra år, och i natt sitter de i samma båt.
+> A los remos van los payaguá, el viejo pueblo canoero del río. Los que van a abordar son los soldados del capitán Genes. Los dos pueblos han sido enemigos durante doscientos años, y esta noche van en el mismo bote.
+>
+> *Vid paddlarna sitter payaguá, flodens gamla kanotfolk. De som ska äntra är kapten Genes soldater. Folken har varit fiender i tvåhundra år, och i natt sitter de i samma båt.*
 
 **Berättaren** · kvinna · **lugn** · `slutkort_kanoter_1`
 
-> Det blev inte ert skepp. Men det skjuter aldrig mer, och hela floden är vaken.
+> No fue el buque de ustedes. Pero no dispara nunca más, y todo el río está despierto.
+>
+> *Det blev inte ert skepp. Men det skjuter aldrig mer, och hela floden är vaken.*
 
 **Berättaren** · kvinna · **lugn** · `slutkort_kanoter_2`
 
-> De sämst beväpnade männen i hela kriget, i urholkade trädstammar, har tagit det modernaste som flyter på floden. De gjorde det med floden själv.
+> Los hombres peor armados de toda la guerra, en troncos ahuecados, han tomado lo más moderno que flota en el río. Lo hicieron con el río mismo.
+>
+> *De sämst beväpnade männen i hela kriget, i urholkade trädstammar, har tagit det modernaste som flyter på floden. De gjorde det med floden själv.*
 
 **Berättaren** · kvinna · **lugn** · `slutkort_kanoter_3`
 
-> Ankaret gick, men ingen paddlade skeppet mot land. Det drev rakt nedströms och satte sig på en sandbank mitt i floden, under de andras kanoner.
+> El ancla se soltó, pero nadie remó para llevar el buque a tierra. Derivó aguas abajo y encalló en un banco de arena en medio del río, bajo los cañones de los otros.
+>
+> *Ankaret gick, men ingen paddlade skeppet mot land. Det drev rakt nedströms och satte sig på en sandbank mitt i floden, under de andras kanoner.*
 
 **Berättaren** · kvinna · **lugn** · `slutkort_kanoter_4`
 
-> Så gick det också i verkligheten.
+> Así ocurrió también en la realidad.
+>
+> *Så gick det också i verkligheten.*
 
 **Berättaren** · kvinna · **lugn** · `slutkort_kanoter_5`
 
-> I verkligheten kom männen upp på däcken på Lima Barros och Cabral den natten. Besättningarna stängde luckorna, och två andra pansarskepp sköt rent däck. Kanotfolket payaguá hade då behärskat floden i över tvåhundra år.
+> En la realidad, los hombres subieron esa noche a las cubiertas del Lima Barros y del Cabral. Las tripulaciones cerraron las escotillas, y otros dos acorazados barrieron las cubiertas a cañonazos. El pueblo canoero payaguá dominaba el río desde hacía más de doscientos años.
+>
+> *I verkligheten kom männen upp på däcken på Lima Barros och Cabral den natten. Besättningarna stängde luckorna, och två andra pansarskepp sköt rent däck. Kanotfolket payaguá hade då behärskat floden i över tvåhundra år.*
 
 ## Befästningen
 
 **Berättaren** · kvinna · **allvarlig** · `inl_festen_1`
 
-> 24 juli 1868, marskalkens födelsedag. Humaitá har svultit i månader. I natt ska fästningen utrymmas över floden, kanot för kanot, och belägrarna får inte märka något.
+> Veinticuatro de julio de mil ochocientos sesenta y ocho, cumpleaños del mariscal. Humaitá lleva meses pasando hambre. Esta noche hay que evacuar la fortaleza cruzando el río, canoa por canoa, y los sitiadores no deben notar nada.
+>
+> *24 juli 1868, marskalkens födelsedag. Humaitá har svultit i månader. I natt ska fästningen utrymmas över floden, kanot för kanot, och belägrarna får inte märka något.*
 
 **Berättaren** · kvinna · **allvarlig** · `inl_festen_2`
 
-> Därför ska det låta som en fest. Eldar ska brinna, musiken ska spela och en kanon ska smälla då och då, fast vallarna blir tommare för varje kanot som lägger ut.
+> Por eso tiene que sonar como una fiesta. Deben arder las fogatas, debe tocar la música y un cañón debe tronar de vez en cuando, aunque los parapetos se vacíen con cada canoa que sale.
+>
+> *Därför ska det låta som en fest. Eldar ska brinna, musiken ska spela och en kanon ska smälla då och då, fast vallarna blir tommare för varje kanot som lägger ut.*
 
 **Berättaren** · kvinna · **lugn** · `slutkort_festen_1`
 
-> Det slutar stilla. På Isla Poí, en remsa torr mark i träsket, ligger de sista under kanonbåtarnas eld, utan mat och utan krut. En brasiliansk fältpräst vadar ut till dem med ett kors i handen och ber dem ge sig. De får bröd, och ingen rör dem.
+> Termina en calma. En Isla Poí, una franja de tierra seca en el estero, los últimos quedan bajo el fuego de las cañoneras, sin comida y sin pólvora. Un capellán brasileño vadea hasta ellos con una cruz en la mano y les pide que se entreguen. Les dan pan, y nadie los toca.
+>
+> *Det slutar stilla. På Isla Poí, en remsa torr mark i träsket, ligger de sista under kanonbåtarnas eld, utan mat och utan krut. En brasiliansk fältpräst vadar ut till dem med ett kors i handen och ber dem ge sig. De får bröd, och ingen rör dem.*
 
 **Berättaren** · kvinna · **lugn** · `slutkort_festen_2`
 
-> I verkligheten var de sista över floden den 24 juli utan att belägrarna hade märkt något. Den 5 augusti gav sig överste Martínez vid Laguna Verá med drygt 1 300 man, kvinnor och barn. Marskalken kallade det förräderi, och det var överstens hustru som fick betala för det.
+> En la realidad, los últimos cruzaron el río el veinticuatro de julio sin que los sitiadores notaran nada. El cinco de agosto, el coronel Martínez se rindió en Laguna Verá con algo más de mil trescientos hombres, mujeres y niños. El mariscal lo llamó traición, y fue la esposa del coronel quien pagó por ello.
+>
+> *I verkligheten var de sista över floden den 24 juli utan att belägrarna hade märkt något. Den 5 augusti gav sig överste Martínez vid Laguna Verá med drygt 1 300 man, kvinnor och barn. Marskalken kallade det förräderi, och det var överstens hustru som fick betala för det.*
 
 ## Kanoterna
 
@@ -2597,105 +3317,155 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b1`
 
-> Larm! En lykta står stilla på er, och någon ropar på portugisiska.
+> ¡Alarma! Un farol se ha quedado fijo sobre ustedes, y alguien grita en portugués.
+>
+> *Larm! En lykta står stilla på er, och någon ropar på portugisiska.*
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b2`
 
-> Kanoten slår i ett dött träd. Det dånar över vattnet, och paret bakom er fastnar.
+> La canoa choca contra un árbol muerto. Retumba sobre el agua, y la pareja que viene detrás queda enganchada.
+>
+> *Kanoten slår i ett dött träd. Det dånar över vattnet, och paret bakom er fastnar.*
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b3`
 
-> Repet tar inte. Strömmen bär er förbi skrovet och ut i mörkret.
+> La soga no agarra. La corriente los lleva más allá del casco, hacia la oscuridad.
+>
+> *Repet tar inte. Strömmen bär er förbi skrovet och ut i mörkret.*
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b4`
 
-> En lykta höjs, och någon ropar. De har sett kanoterna.
+> Se levanta un farol, y alguien grita. Han visto las canoas.
+>
+> *En lykta höjs, och någon ropar. De har sett kanoterna.*
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b5`
 
-> En annan vakt såg honom falla.
+> Otro centinela lo vio caer.
+>
+> *En annan vakt såg honom falla.*
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b6`
 
-> Han hinner ropa till innan han faller.
+> Alcanza a gritar antes de caer.
+>
+> *Han hinner ropa till innan han faller.*
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b7`
 
-> Han faller över relingen. Det plaskar.
+> Cae por la borda. Se oye el chapuzón.
+>
+> *Han faller över relingen. Det plaskar.*
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b8`
 
-> En vakt övermannad.
+> Un centinela reducido.
+>
+> *En vakt övermannad.*
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b9`
 
-> En av de dina faller.
+> Cae uno de los tuyos.
+>
+> *En av de dina faller.*
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b10`
 
-> En lucka slås upp! Besättningen kommer upp på däck.
+> ¡Se abre una escotilla! La tripulación sube a cubierta.
+>
+> *En lucka slås upp! Besättningen kommer upp på däck.*
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b11`
 
-> Signalskott inifrån skrovet! Långt uppströms tänds lyktor.
+> ¡Disparo de señal desde adentro del casco! Lejos, aguas arriba, se encienden faroles.
+>
+> *Signalskott inifrån skrovet! Långt uppströms tänds lyktor.*
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b12`
 
-> Signalskott inifrån skrovet! De andra pansarskeppen lättar ankar.
+> ¡Disparo de señal desde adentro del casco! Los otros acorazados levan anclas.
+>
+> *Signalskott inifrån skrovet! De andra pansarskeppen lättar ankar.*
 
 **Berättaren** · kvinna · **angelägen** · `kanot_b13`
 
-> Kartescher sveper över däcket!
+> ¡La metralla barre la cubierta!
+>
+> *Kartescher sveper över däcket!*
 
 **Berättaren** · kvinna · **varm** · `kanot_b14`
 
-> Kölen tar i sanden vid den egna stranden.
+> La quilla toca la arena de la orilla propia.
+>
+> *Kölen tar i sanden vid den egna stranden.*
 
 ## Befästningen
 
 **Berättaren** · kvinna · **lugn** · `fest_b1`
 
-> En lunta har brunnit ner. Kanonen går av, fast ingen står vid den.
+> Una mecha se ha consumido. El cañón dispara, aunque no hay nadie junto a él.
+>
+> *En lunta har brunnit ner. Kanonen går av, fast ingen står vid den.*
 
 **Berättaren** · kvinna · **lugn** · `fest_b2`
 
-> Kikaren stannar vid en eld som har slocknat.
+> El catalejo se detiene en una fogata que se ha apagado.
+>
+> *Kikaren stannar vid en eld som har slocknat.*
 
 **Berättaren** · kvinna · **lugn** · `fest_b3`
 
-> Kikaren sveper över en tom bit av vallen.
+> El catalejo recorre un tramo vacío del parapeto.
+>
+> *Kikaren sveper över en tom bit av vallen.*
 
 **Berättaren** · kvinna · **lugn** · `fest_b4`
 
-> Kikaren dröjer vid en vaktpost som inte har rört sig på länge.
+> El catalejo se demora en un centinela que hace rato no se mueve.
+>
+> *Kikaren dröjer vid en vaktpost som inte har rört sig på länge.*
 
 **Berättaren** · kvinna · **angelägen** · `fest_b5`
 
-> En patrull smyger mot vallgraven. Låt en kanon smälla!
+> Una patrulla se arrastra hacia el foso. ¡Haz tronar un cañón!
+>
+> *En patrull smyger mot vallgraven. Låt en kanon smälla!*
 
 **Berättaren** · kvinna · **lugn** · `fest_b6`
 
-> Patrullen kastar sig ner och kryper tillbaka.
+> La patrulla se tira al suelo y vuelve gateando.
+>
+> *Patrullen kastar sig ner och kryper tillbaka.*
 
 **Berättaren** · kvinna · **lugn** · `fest_b7`
 
-> Patrullen kom ända fram till vallgraven, och ingen sköt.
+> La patrulla llegó hasta el foso, y nadie disparó.
+>
+> *Patrullen kom ända fram till vallgraven, och ingen sköt.*
 
 **Berättaren** · kvinna · **lugn** · `fest_b8`
 
-> Vinden vänder och tar i. Eldarna brinner fortare.
+> El viento cambia y arrecia. Las fogatas arden más rápido.
+>
+> *Vinden vänder och tar i. Eldarna brinner fortare.*
 
 **Berättaren** · kvinna · **lugn** · `fest_b9`
 
-> Fästningen är tom. Eldarna brinner, och halmgubbarna håller vakt.
+> La fortaleza está vacía. Las fogatas arden, y los muñecos de paja montan guardia.
+>
+> *Fästningen är tom. Eldarna brinner, och halmgubbarna håller vakt.*
 
 **Berättaren** · kvinna · **lugn** · `fest_b10`
 
-> Det ljusnar. Från tornet ser de rakt in över de tomma vallarna.
+> Amanece. Desde la torre ven de lleno los parapetos vacíos.
+>
+> *Det ljusnar. Från tornet ser de rakt in över de tomma vallarna.*
 
 **Berättaren** · kvinna · **lugn** · `fest_b11`
 
-> Bluffen spricker. Belägrarna går över vallen, och ingen skjuter.
+> El engaño se descubre. Los sitiadores cruzan el parapeto, y nadie dispara.
+>
+> *Bluffen spricker. Belägrarna går över vallen, och ingen skjuter.*
 
 ## Koleran: soldaterna
 

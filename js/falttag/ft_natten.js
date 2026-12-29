@@ -120,12 +120,13 @@ var NODER = {
     vid: function (S, M) { S.glod = 0; S.slackt = 0.001; M.ljud.ton(300, 60, 0.9, 'sawtooth', 0.05, 1.2); },
     text: function (S) { return [S.brott.indexOf('gevar') >= 0 ? 'Du lyfter geväret mot glöden. Hanen klickar. Det gör ingenting annat.' : S.brott.indexOf('namn') >= 0 ? 'Du säger hans namn, högt, och befaller. Det sista ordet kommer aldrig ut.' : '– Kom fram, din lille tjuv. Det låter modigare i huvudet än i skogen.',
       'Glöden slocknar. Sedan slocknar lyktan, fast det finns olja kvar.', 'Något litet och mycket starkt tar tag i din rem bakifrån. Resten av natten minns du inte i rätt ordning.']; },
-    val: [{ t: '…', till: 'gryning' }]
+    val: function (S) { return S.slass ? [] : [{ t: 'Slå dig fri', liten: 'Närstrid. Grovt, tecknat och inget för barn', gor: slass }, { t: 'Låt mörkret ta natten', till: 'gryning' }]; }
   },
   gryning: {
     vid: function (S) { S.plats = 'gryning'; S.syrsor = 0; },
     slut: function (S, M) {
       var g = gavor(S).length, stort = S.brott.some(function (b) { return b === 'hana' || b === 'namn' || b === 'gevar'; }), litet = S.brott.length && !stort, grad, rader;
+      if (S.slogs) return { grad: 'taktisk', rubrik: 'Gryning', rader: ['Du kommer ut ur skogen i gryningen med fyra sovande man på en bår av grenar, en tom sakeflaska som inte är din och ett blåmärke i formen av en mycket liten hand.', 'Ingen frågar. Men du har brutit mot reglerna och betalat med knogarna, och han som bor där inne glömmer inte ett ansikte.'], data: { xp: 1, skadad: 'rojas' } };
       if (stort || (!S.gett && !S.tomt)) { grad = 'nederlag'; rader = ['Du hittas i skogsbrynet i gryningen med rocken bakfram och alla knappar borta. Du säger att du har ramlat.', 'Patrullen kommer tillbaka av sig själv två dagar senare, en mil därifrån, barfota och utan att kunna säga var de har varit. I lägret viskas det mer än förut.']; }
       else if (S.gett && g >= 2 && !litet) { grad = g === 3 && !S.vilse ? 'lysande' : 'seger'; rader = ['När det ljusnar sitter fyra man mot var sin stam i gläntans kant och sover som barn. Kängorna står bredvid dem. De minns ingenting, utom att någon har bjudit dem på honung.', 'Du berättar aldrig vad som hände. Men efter den natten ligger det alltid lite tobak på en stubbe utanför lägret, och ingen patrull går vilse igen.']; }
       else { grad = 'taktisk'; rader = ['När det ljusnar sitter fyra man i gläntans kant och sover. Kängorna står bredvid dem, och den yngste saknar sin mössa.', litet ? 'Du får dem med dig hem. Men något följde efter er till brynet, och i tre nätter visslar det utanför ditt tält. Du sover inte mycket.' : 'Du får dem med dig hem. Det du lämnade räckte, men inte mer än precis, och det tar dagar innan händerna slutar skaka.']; }
@@ -133,6 +134,16 @@ var NODER = {
     }
   }
 };
+
+// Den som bryter mot reglerna får slåss: närstriden i arkadform (två soldater, två odöda, El Pombero).
+// Vinner Rojas blir natten lyckad men dyr. Avstår han, eller finns närstriden inte, tar mörkret natten.
+function slass(S, M) {
+  if (!window.AV) { S.slass = false; M.sg.ga('gryning'); return; }
+  S.slass = true; if (FT.Tal) FT.Tal.tyst(); M.paus = true;
+  AV.starta({ strid: true, hjalte: 'rojas', stridText: 'Något litet och mycket starkt har tagit din rem. Mellan dig och honom står först två soldater som också har gått vilse, och två som har varit döda sedan spanjorernas tid.',
+    stridSlut: ['El Pombero tar saken, luktar på den och släpper din rem.', 'Fyra man ligger och sover i gläntans kant. Du får bära dem själv.'],
+    klar: function (res) { M.paus = false; S.slogs = !!(res && res.lyckat); M.sg.ga('gryning'); } });
+}
 
 // ═════════ Bilden: en lykta i en skog som är svartare än natten ═════════
 function stam(c, x, y0, b, H, ljus) {

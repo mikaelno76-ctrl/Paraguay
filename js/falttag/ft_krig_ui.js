@@ -372,7 +372,8 @@ function ritaFritt() {
     ['urquiza', 'Urquiza i Entre Ríos'], ['natten', 'Natten i Chacoskogen'], ['pampan', 'Ner till pampan'], ['lappar', 'Papperslapparna'], ['krut', 'Krutförrådet i Tuyutí'], ['bron', 'Bron vid Ytororó'], ['typen', 'Typen i hamnen'], ['brevet', 'Brevet till Caxias'],
     ['duellen', 'Duellen i palatset'], ['kejsaren', 'Kejsaren lyssnar'], ['acosta', 'Acosta Ñu'],
     ['sandebud', 'Sändebudet från Peru', 'peru'], ['sandebud', 'Sändebudet från Bolivia', 'bolivia'], ['sandebud', 'Sändebudet från Chile', 'chile'], ['sandebud', 'Sändebudet från Ecuador', 'ecuador']].filter(function (x) { return FT.Mo.finns(x[0]); });
-  d.innerHTML = '<div class="under" style="margin-top:10px">Moment och samtal. I fritt spel räknas resultatet inte i kriget.</div>' + L.map(function (x) { return '<button class="knapp liten" data-kr="mofritt" data-s="' + x[0] + '"' + (x[2] ? ' data-m="' + x[2] + '"' : '') + '>' + esc(x[1]) + ' ›</button>'; }).join('');
+  d.innerHTML = '<div class="under" style="margin-top:10px">Moment och samtal. I fritt spel räknas resultatet inte i kriget.</div>' + L.map(function (x) { return '<button class="knapp liten" data-kr="mofritt" data-s="' + x[0] + '"' + (x[2] ? ' data-m="' + x[2] + '"' : '') + '>' + esc(x[1]) + ' ›</button>'; }).join('') +
+    (window.AV ? '<button class="knapp liten" data-kr="strid">Närstriden: soldater, odöda och El Pombero ›</button>' : '');
   k.parentNode.insertBefore(d, k.nextSibling);
 }
 function ritaMer() {
@@ -643,6 +644,7 @@ function tryck(ev) {
   else if (a === 'prolog-igen') FT.Krita.prolog({ knapp: 'Tillbaka ›' });
   else if (a === 'mo') startaMoment(n);
   else if (a === 'mo-forbi') avgor(null);
+  else if (a === 'strid') { if (FT.Tal) FT.Tal.tyst(); AV.starta({ fritt: true, strid: true, klar: function () { rita(); } }); }
   else if (a === 'mofritt') { var sp0 = b.getAttribute('data-s'), mt = b.getAttribute('data-m'); FT.Mo.starta(sp0, { fritt: true, uppdrag: !!K.UPPDRAG.filter(function (u) { return u.moment === sp0; })[0], krig: krigInfo(mt ? { mottagare: mt } : null, true), klar: function () { rita(); } }); }
   else if (a === 'las') { if (FT.Tal) FT.Tal.foljd(K.tal(n)); }
   else if (a === 'slutlas') { if (FT.Tal) FT.Tal.foljd(b.getAttribute('data-ids').split(',')); }

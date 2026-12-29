@@ -434,9 +434,9 @@ AV.harSparat = function () { NYCKEL = KRIG; var s = sparat(); return s ? AV.NAMN
 AV.glom = function () { try { localStorage.removeItem(KRIG); } catch (e) {} };
 function nystat() { return { tid: 0, forsok: {}, hopp: [], hugg: 0, bett: 0, traffar: 0, skott: 0 }; }
 AV.starta = function (o) {
-  opt = o || {}; NYCKEL = opt.fritt || opt.fristaende ? KRIG + '_fri' : KRIG; bygg(); AV.aktiv = true; AV.iFinal = false; AV.tid = AV.tid || 0;
+  opt = o || {}; if (opt.strid) opt.fran = 'final'; NYCKEL = opt.fritt || opt.fristaende || opt.strid ? KRIG + '_fri' : KRIG; bygg(); AV.aktiv = true; AV.iFinal = false; AV.tid = AV.tid || 0;
   document.body.classList.add('av-pa'); rot.style.display = '';
-  AV.kort('<h2>Åskstenen</h2><p id="av-ladd">Laddar uppdraget.</p>');
+  AV.kort('<h2>' + (opt.strid ? 'Närstriden' : 'Åskstenen') + '</h2><p id="av-ladd">Laddar uppdraget.</p>');
   return AV.ladda(function (i, n) { var e = $('av-ladd'); if (e) e.textContent = 'Laddar uppdraget, ' + Math.round(100 * i / n) + ' procent.'; }).then(function () {
     if (!AV.aktiv) return;
     dolj(true); AV.stangKort();
@@ -497,6 +497,7 @@ function slut(lyckat) {
   spara(null); var s = stat; s.lyckat = lyckat; AV.senasteStat = s;
   if (AV.nu && AV.nu.riv) AV.nu.riv(); AV.nu = null; AV.iFinal = false;
   if (!lyckat) { stang({ lyckat: false, stat: s }); return; }
+  if (opt.strid) { AV.hud(false); AV.kort('<h2>Striden är över</h2>' + (opt.stridSlut || ['El Pombero fick till slut sin sake. Det är tyst mellan träden. Nästan.']).map(function (t) { return '<p>' + t + '</p>'; }).join(''), [{ t: opt.fritt ? 'Klart' : 'Vidare', ja: 1, f: function () { stang({ lyckat: true, stat: s }); } }]); return; }
   AV.hud(false); AV.tona(false);
   var m = Math.max(1, Math.round(s.tid / 60));
   AV.kort('<h2>' + AV.MANUS.slutRubrik + '</h2>' + AV.MANUS.slut.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '<p>Tid: ' + m + (m === 1 ? ' minut' : ' minuter') + '. Kajmaner avvisade med kniv: ' + s.hugg + '. Bett: ' + s.bett + '.' + (s.skott ? ' Träffsäkerhet: ' + Math.round(100 * s.traffar / s.skott) + ' procent.' : '') + '</p>',
@@ -510,6 +511,7 @@ function stang(res) {
   if (opt.klar) opt.klar(res);
 }
 AV.stat = function () { return stat; };
+AV.lage = function () { return opt || {}; };
 
 // ═════════ Klockan ═════════
 var igang = false, sist = 0, medel = 16, langsamt = 0;

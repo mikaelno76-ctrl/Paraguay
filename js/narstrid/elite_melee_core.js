@@ -23,7 +23,7 @@ Object.assign(window.EliteMelee, {
             return { type: 'lobizon', nation: 'myth', name: '🐺 BOSS: EL LOBIZÓN (Séptimo Hijo Varón)', x: 640, y: 432, hp: 240, maxHp: 240, pose: 'idle', poseTimer: 0, aiCooldown: 0.6, facing: -1, injuries: this.freshInjuries() };
         }
         if (stage === 'soldiers') {
-            const upp = !!(window.Arkad && window.Arkad.uppdrag), isArg = !upp && Math.random() < 0.5, num = this.gauntlet.soldierKills + 1;
+            const upp = !!(window.Arkad && window.Arkad.uppdrag), isArg = (!upp || window.Arkad.blandat) && Math.random() < 0.5, num = this.gauntlet.soldierKills + 1;
             return { type: 'assassin', nation: isArg ? 'arg' : 'bra', name: (isArg ? 'Argentinsk Spejare' : upp ? 'Brasiliansk jägare' : 'Brasiliansk Corta-Gargantas') + ' (#' + num + '/' + this.gauntlet.soldierTarget + ')', x: 640, y: 432, hp: 68, maxHp: 68, pose: 'idle', poseTimer: 0, aiCooldown: 0.85, facing: -1, injuries: this.freshInjuries() };
         } else if (stage === 'conquistadors') {
             const num = this.gauntlet.conquistadorKills + 1;

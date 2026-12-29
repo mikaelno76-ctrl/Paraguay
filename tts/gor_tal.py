@@ -136,7 +136,10 @@ def direkt_en(rad, modell):
 def gc_kropp(rad, med_stil):
     text = rad['text']
     if med_stil and rad.get('stil'):
-        text = 'Say %s: %s' % (rad['stil'], text)
+        # Gemini 3.8 TTS läser upp allt som står i text. Regin skickas därför som speech_metadata.style.
+        return {'contents': [{'role': 'user', 'parts': [{'text': text, 'speech_metadata': {'style': rad['stil']}}]}],
+                'generationConfig': {'responseModalities': ['AUDIO'],
+                                     'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': rad['rost']}}}}}
     return {'contents': [{'role': 'user', 'parts': [{'text': text}]}],
             'generationConfig': {'responseModalities': ['AUDIO'],
                                  'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': rad['rost']}}}}}
