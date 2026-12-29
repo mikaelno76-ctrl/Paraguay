@@ -504,7 +504,7 @@ var SLUTORD = { lyckat: 'Uppdraget lyckades', dyrt: 'Lyckat, men dyrt', misslyck
 function utfall(bak, u, lyckat, spelat, data) {
   if (lyckat === true) lyckat = 'lyckat'; else if (!lyckat) lyckat = 'misslyckat';
   var not = K.uppdragUtfall(S, u.id, lyckat, data); spara();
-  if (FT.Tal && !TEST) FT.Tal.spela('uppdrag_' + u.id + '_' + (lyckat === 'misslyckat' ? 'misslyckat' : spelat && u.lyckat.spelat ? 'spelat' : 'lyckat'));
+  if (FT.Tal && !TEST) FT.Tal.spela('uppdrag_' + u.id + '_' + (lyckat === 'misslyckat' ? 'misslyckat' : lyckat === 'dyrt' && FT.Tal.finnsNu('uppdrag_' + u.id + '_dyrt') ? 'dyrt' : spelat && u.lyckat.spelat ? 'spelat' : 'lyckat'));
   bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + esc(u.namn) + '</div><div class="kr-etik">' + SLUTORD[lyckat] + '</div><p class="pls-stycke">' + esc(lyckat !== 'misslyckat' ? (spelat && u.lyckat.spelat) || u.lyckat.text : u.misslyckat.text) + '</p>' +
     (lyckat === 'dyrt' ? '<p class="pls-stycke">' + esc(u.dyrt || 'Det gick, men inte utan pris.') + '</p>' : '') +
     (not.length ? '<div class="pls-effekt">' + not.map(esc).join(' ') + '</div>' : '') +

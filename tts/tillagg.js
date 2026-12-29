@@ -133,6 +133,31 @@ module.exports = function (FT, roller, lagg) {
     while ((t = re.exec(k))) S('slutkort_' + mn + '_' + (++n), x[1], 'berattare', 'lu', t[1].replace(/\\'/g, "'"), x[0]);
   });
 
+  // ── De nya uppdragens texter (tilläggsbatchen) ──
+  // Meningarna plockas ur momentens källkod och får ett id efter sin egen text, så att id:t står sig
+  // när filen ändras runt omkring. Spelet hittar rösten på texten (ljud/tal/textindex.json).
+  var krypto = require('crypto');
+  [['ft_natten.js', 'Natten i Chacoskogen'], ['ft_bron.js', 'Bron vid Ytororó'], ['ft_typen.js', 'Typen i hamnen'], ['ft_brevet.js', 'Brevet till Caxias'], ['ft_lappar.js', 'Papperslapparna'],
+    ['ft_krut.js', 'Krutförrådet'], ['ft_urquiza.js', 'Urquizas ryttare'], ['ft_pampan.js', 'Montoneros'], ['ft_duellen.js', 'Duellen i palatset'], ['ft_tavlan.js', 'Tavlan']].forEach(function (x) {
+    var k = fs.readFileSync(path.join(__dirname, '..', 'js', 'falttag', x[0]), 'utf8'), mn = x[0].slice(3, -3), re = /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g, m, sedd = {};
+    // hjälptexter och bildbeskrivningar läses inte upp
+    var bort = []; k.replace(/(hjalp|alt|beskr|beskrivning): (\[[^\]]*\]|'(?:[^'\\\n]|\\.)*')/g, function (hel, n, v, i) { bort.push([i, i + hel.length]); return hel; });
+    while ((m = re.exec(k))) {
+      var t = (m[1] !== undefined ? m[1] : m[2]).replace(/\\'/g, "'").replace(/\\"/g, '"').trim(), fore = k.slice(Math.max(0, m.index - 12), m.index);
+      var ip = t.match(/<p[^>]*>([^<]{22,})<\/p>/); if (ip) t = ip[1].trim();      // ett stycke inuti en html-sträng
+      if (bort.some(function (b) { return m.index >= b[0] && m.index < b[1]; })) continue;
+      if (/(\bt|liten|titel|rubrik|namn|id|typ|knapp|aria|label|cssText|font|fillStyle|strokeStyle):\s*$/.test(fore)) continue;
+      if (t.length < 22 || !/ /.test(t) || !/^[A-ZÅÄÖÑ0-9–"¡¿]/.test(t) || !/[.!?…”"]$/.test(t) || /[{};<>=]|px|rgba|#[0-9a-f]{3}/.test(t)) continue;
+      if (/fillText\(\s*$/.test(fore) || /^(Kostar en |Tryck på namnen|Säg det till henne|Tala med honom om|Hon har redan gett dig|Ingenting sätter igång|Du har hört nog|Han får inte vara framme|Tryck dit Rojas)/.test(t)) continue;      // etiketter och anvisningar, inte berättelse
+      if (sedd[t]) continue; sedd[t] = 1;
+      var id = 'mo_' + mn + '_' + krypto.createHash('sha1').update(t).digest('hex').slice(0, 6);
+      S(id, x[1], mn === 'duellen' && /!$/.test(t) && t.length < 70 ? 'lopez' : 'berattare', 'lu', t, x[0]);
+    }
+  });
+  // Elituppdragens "lyckat, men dyrt"
+  var UPPD = (global.FT || global.window.FT).Krig.UPPDRAG;
+  Object.keys(UPPD).forEach(function (k) { var u = UPPD[k], id = u.id || k; if (u.dyrt) S('uppdrag_' + id + '_dyrt', 'Elituppdrag: ' + u.namn, 'berattare', 'lu', u.dyrt, 'ft_krig.js'); });
+
   Object.keys(ES).forEach(function (id) { if (!hamtade[id]) throw new Error('Spanska utan källa: ' + id); });
 
   // ── Kanoterna ──

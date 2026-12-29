@@ -139,6 +139,8 @@ Mo.GRAD = GRAD; Mo.RANG = RANG;
 Mo.marg = function (krig, vem) { var e = krig && krig.elit; if (!e) return 1; return 1 + 0.08 * (((e.niva || {})[vem] || 1) - 1) - (e.skadad ? 0.12 : 0); };
 Mo.harSak = function (krig, sak) { return !!(krig && krig.elit && krig.elit.saker && krig.elit.saker.indexOf(sak) >= 0); };
 Mo.las = function (text, opt) { if (FT.Tal && FT.Tal.sagText && !TEST) FT.Tal.sagText(text, opt); };
+// Läs upp flera stycken i följd. Det som redan läses avbryts, så att rösten aldrig hamnar efter texten.
+Mo.lasFlera = function (texter) { if (!FT.Tal || !FT.Tal.sagFlera || TEST) return; FT.Tal.sagFlera(texter); };
 Mo.lugnt = function () { return TEST || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
 
 // ═════════ Helskärmsmoment på canvas ═════════
@@ -154,8 +156,13 @@ Mo.scen = function (def, opt) {
   var M = { el: el, cv: cv, c: c, B: 0, H: 0, dpr: 1, t: 0, paus: true, test: TEST, opt: opt, krig: opt.krig || {}, under: under, ljud: Mo.Ljud(), rnd: U.rng(TEST ? 4242 : (Date.now() & 0xffffff)), slut: false, tangenter: {} };
   function matt() { M.B = el.clientWidth || innerWidth; M.H = el.clientHeight || innerHeight; M.dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(M.B * M.dpr); cv.height = Math.round(M.H * M.dpr); M.portratt = M.H > M.B; var v = el.querySelector('.mo-vrid'); if (v) v.style.display = M.portratt ? '' : 'none'; if (def.storlek) def.storlek(M); }
   M.status = function (t) { if (status.textContent !== t) status.textContent = t; };
-  M.toast = function (t, tid) { if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'mo-toast'; toastEl.setAttribute('aria-live', 'polite'); el.appendChild(toastEl); } toastEl.textContent = t; toastEl.style.opacity = 1; toastT = tid || 3.2; };
-  M.dom = function (html) { under.innerHTML = html || ''; };
+  M.toast = function (t, tid) { if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'mo-toast'; toastEl.setAttribute('aria-live', 'polite'); el.appendChild(toastEl); } toastEl.textContent = t; toastEl.style.opacity = 1; toastT = tid || 3.2; Mo.las(t); };
+  var lastaStycken = {};
+  M.dom = function (html) {
+    under.innerHTML = html || '';
+    var nu = {}, nya = []; Array.prototype.forEach.call(under.querySelectorAll('.sg-text p'), function (p) { var t = p.textContent; nu[t] = 1; if (!lastaStycken[t] && !p.classList.contains('sg-gammal')) nya.push(t); });
+    lastaStycken = nu; if (nya.length) Mo.lasFlera(nya);
+  };
   function ljudKnapp() { var b = el.querySelector('[data-mo=ljud]'); b.textContent = M.ljud.pa ? '🔊' : '🔇'; }
   function stangLager() { if (lager) { lager.remove(); lager = null; } }
   // ett kort ovanpå spelet. knappar: [[text, fn, klass]]
@@ -193,6 +200,7 @@ Mo.scen = function (def, opt) {
     if (res.igen !== false && def.igen !== false) kn.push([opt.uppdrag && !forsok && res.grad !== 'taktisk' && res.grad !== 'nederlag' ? 'Försök igen' : opt.uppdrag ? 'Gör om (som bäst lyckat, men dyrt)' : 'Försök igen', borjaOm]);
     setTimeout(function () {
       if (stangd) return;
+      if (!res.tyst) Mo.lasFlera(res.rader || []);
       M.kort('<h2>' + U.esc(res.rubrik || def.titel) + '</h2>' + (res.grad && !res.tyst ? '<div class="mo-medalj ' + res.grad + '">' + (opt.uppdrag ? UPPGRAD[res.grad] : GRAD[res.grad]) + '</div>' : '') + (res.rader || []).map(function (r) { return '<p>' + U.esc(r) + '</p>'; }).join('') +
         (bast && res.grad && bast.grad !== res.grad ? '<p style="font-style:italic;color:#c9b98e">Ditt bästa försök räknas: ' + (opt.uppdrag ? UPPGRAD : GRAD)[bast.grad].toLowerCase() + '.</p>' : ''), kn, opt.fritt ? 'Fritt spel' : '');
     }, TEST ? 0 : (res.vanta == null ? 900 : res.vanta));

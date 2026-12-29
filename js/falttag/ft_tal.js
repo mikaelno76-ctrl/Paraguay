@@ -73,11 +73,26 @@ var index = null, indexLaddas = null;
 function norm(t) { return String(t).toLowerCase().replace(/[^a-z0-9åäöéñáíóúü]/g, ''); }
 T.index = function () { return indexLaddas || (indexLaddas = fetch(MAPP + 'textindex.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) { index = j; return j; })); };
 T.idFor = function (text) { return index ? index[norm(text)] || null : null; };
+// Ett stycke som är hopsatt av flera inspelade meningar: hitta dem som ingår, i den ordning de står.
+var nycklar = null;
+T.idsFor = function (text) {
+  if (!index) return [];
+  var n = norm(text), hel = index[n]; if (hel) return [hel];
+  if (!nycklar) nycklar = Object.keys(index).filter(function (k) { return k.length >= 16; }).sort(function (a, b) { return b.length - a.length; });
+  var tagna = [], ut = [];
+  nycklar.forEach(function (k) { var i = n.indexOf(k); if (i < 0) return; if (tagna.some(function (t) { return i < t[1] && i + k.length > t[0]; })) return; tagna.push([i, i + k.length]); ut.push([i, index[k]]); });
+  return ut.sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; });
+};
 // opt.citat: läs bara det som står inom citattecken (repliken, inte berättaren runt omkring)
 T.sagText = function (text, opt) {
   if (!text || !ljudPa()) return;
   var t = String(text); if (opt && opt.citat) { var c = (t.match(/"([^"]*)"/g) || []).map(function (x) { return x.slice(1, -1); }).join(' '); if (!c) return; t = c; }
-  Promise.all([laddat, T.index()]).then(function () { var id = T.idFor(t); if (id && fil(id)) T.ko([id]); });
+  Promise.all([laddat, T.index()]).then(function () { T.ko(T.idsFor(t).filter(fil)); });
+};
+// Flera stycken i följd. Bara de som finns inspelade läses, och det som redan spelas avbryts.
+T.sagFlera = function (texter) {
+  if (!texter || !texter.length || !ljudPa()) return;
+  Promise.all([laddat, T.index()]).then(function () { var ids = []; texter.forEach(function (t) { T.idsFor(t).forEach(function (id) { if (fil(id)) ids.push(id); }); }); if (ids.length) { T.tyst(); T.ko(ids); } });
 };
 T.knapp = function (id, text) { return '<button class="tal-knapp" data-tal="' + id + '" style="display:none">🔊 ' + (text || 'Läs upp') + '</button>'; };
 T.visaKnappar = function (rot) {

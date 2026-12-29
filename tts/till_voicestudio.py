@@ -35,6 +35,14 @@ def bygg(rader, roller):
 m = json.load(open(os.path.join(ROT, 'tts', 'manus.json'), encoding='utf-8'))
 mapp = os.path.join(ROT, 'docs', 'tal')
 prov = ['intro_01', 'mitre_l2', 'sjh_lofte1', 'besok_templet_1', 'ask_flod_04', 'kanot_1']
+# Tillägget: det som ännu inte finns inspelat i ljud/tal
+try:
+    klara = set(json.load(open(os.path.join(ROT, 'ljud', 'tal', 'manifest.json'), encoding='utf-8'))['rader'])
+except Exception:
+    klara = set()
+nya = [r for r in m['rader'] if r['id'] not in klara]
+open(os.path.join(mapp, 'voicestudio_tillagg.md'), 'w', encoding='utf-8').write(bygg(nya, m['roller']))
+print('voicestudio_tillagg.md', len(nya), 'repliker,', sum(len(r['text']) for r in nya), 'tecken')
 for namn, rader in [('voicestudio_prov.md', [r for r in m['rader'] if r['id'] in prov]), ('voicestudio_allt.md', m['rader'])]:
     open(os.path.join(mapp, namn), 'w', encoding='utf-8').write(bygg(rader, m['roller']))
     print(namn, len(rader), 'repliker')
