@@ -26,8 +26,8 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
 
 ## Vad som är byggt
 
-- **Spelbart nu (19 slag och moment, 2 uppdrag):** Ilmarschen mot Paysandú, Riachuelo, Order till major Duarte, Order till överstelöjtnant Estigarribia, Estero Bellaco, Första Tuyutí, Driv dem i floden, Yataytí Corá: samtalet med Mitre, Curupayty, Resningen, Fred med Argentina, Koleran, Natten i tältet, Passagen vid Humaitá, Kanoterna mot pansarskeppen, Humaitás fall, Duellen i palatset, Kejsaren lyssnar, Acosta Ñu, Shamanen och templet, Sjukhuset i Piribebuy.
-- **Skisser (23 slag, moment och samtal, och 8 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
+- **Spelbart nu (19 slag och moment, 6 uppdrag):** Ilmarschen mot Paysandú, Riachuelo, Order till major Duarte, Order till överstelöjtnant Estigarribia, Estero Bellaco, Första Tuyutí, Driv dem i floden, Yataytí Corá: samtalet med Mitre, Curupayty, Resningen, Fred med Argentina, Koleran, Natten i tältet, Passagen vid Humaitá, Kanoterna mot pansarskeppen, Humaitás fall, Duellen i palatset, Kejsaren lyssnar, Acosta Ñu, Shamanen och templet, Natten i Chacoskogen, Bron vid Ytororó, Den skumma typen i hamnen, Brevet till Caxias, Sjukhuset i Piribebuy.
+- **Skisser (23 slag, moment och samtal, och 4 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
 - **Utkast (2 scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.
 - Märkningen syns i spelet som SKISS, UTKAST och VAD OM, och varje oklar punkt står under sin nod.
 
@@ -286,7 +286,7 @@ Uppdrag som kan knacka på i akten: Brevet till Caxias, Sjukhuset i Piribebuy.
 
 ## Uppdragen
 
-Shamanen och templet, Sjukhuset i Piribebuy går att spela. De andra uppdragen är skisser: kortet med uppdragsgivaren finns, och utfallet påverkar kriget, men själva uppdraget är inte byggt. Där väljer spelaren tills vidare om det lyckades.
+Shamanen och templet, Natten i Chacoskogen, Bron vid Ytororó, Den skumma typen i hamnen, Brevet till Caxias, Sjukhuset i Piribebuy går att spela. De andra uppdragen är skisser: kortet med uppdragsgivaren finns, och utfallet påverkar kriget, men själva uppdraget är inte byggt. Där väljer spelaren tills vidare om det lyckades.
 
 ### Shamanen och templet
 
@@ -310,7 +310,7 @@ Shamanen och templet, Sjukhuset i Piribebuy går att spela. De andra uppdragen �
 - **Uppdragsgivare:** Korpral Ayala. Blek, och han ser sig om över axeln.
 - **Vad det gäller:** En patrull går vilse och något i mörkret visslar. El Pombero har sina egna regler.
 - **Om det lyckas:** Folkets stöd +1: soldaterna sover lugnare.
-- **Bestämt:** En kort berättelse med val och krypande skräck: visslingar, mörker, vilsenhet, så att man nästan ser sig om i rummet. Vissla tillbaka, håna eller lämna tobak, honung och caña. Offergåvan gör inte natten ofarlig, men den behöver inte bli splatter; närstriden får den som har brutit reglerna. Utgången räknas i kriget (folkets stöd). Inte byggt.
+- **Byggt:** se `docs/ASKSTENEN.md`.
 
 ### Ner till pampan
 
@@ -341,8 +341,8 @@ Shamanen och templet, Sjukhuset i Piribebuy går att spela. De andra uppdragen �
 - **Akt IV**, väg: Svärdet. Knackar på inför: Ytororó.
 - **Uppdragsgivare:** Kapten Medina, ingenjörstrupperna. Med lera upp till knäna och en krutkagge under armen.
 - **Vad det gäller:** Minera bron innan Caxias kår kommer över.
-- **Om det lyckas:** Bron vid Ytororó är minerad. Läget: litet övertag.
-- **Bestämt:** Ja, ett val i sista stund. Laddningarna läggs på natten; på morgonen ser man Caxias soldater komma med stubintråden i handen. Spräng i rätt ögonblick och kåren delas, eller låt bron stå så hinner fler av de egna hem (folkets stöd). Inget val är fel, och man får inte veta vad det andra hade gett. Inte byggt.
+- **Om det lyckas:** Bron vid Ytororó är sprängd. Läget: litet övertag.
+- **Byggt:** se `docs/ASKSTENEN.md`.
 
 ### Den skumma typen i hamnen
 
@@ -350,7 +350,7 @@ Shamanen och templet, Sjukhuset i Piribebuy går att spela. De andra uppdragen �
 - **Uppdragsgivare:** En man som kallar sig Don Nadie. Hamnen i Asunción. Han luktar caña och dyrt rakvatten.
 - **Vad det gäller:** Han vet var López sover och vilka vakter som tvivlar. Han vill ha betalt i yerba och ljuger om det mesta.
 - **Om det lyckas:** Folkets stöd +2: tre namn i palatsvakten.
-- **Bestämt:** Ja på båda. Ett samtal där man måste skilja lögn från sanning, med påståenden som går att pröva mot vad man själv har varit med om i kriget. Varje fråga kostar en säck yerba som annars hade gått till soldaterna. Rojas sköter snacket. Inte byggt.
+- **Byggt:** se `docs/ASKSTENEN.md`.
 
 ### Brevet till Caxias
 
@@ -358,7 +358,7 @@ Shamanen och templet, Sjukhuset i Piribebuy går att spela. De andra uppdragen �
 - **Uppdragsgivare:** Löjtnant Ocampos. Han har ridit hela natten.
 - **Vad det gäller:** Smuggla in bevis på att armén är slagen, så att Caxias står starkare mot kejsaren som vill fortsätta.
 - **Om det lyckas:** Brevet har nått Caxias. Öppnar scenen Kejsaren lyssnar och dörren till ett mildare slut.
-- **Bestämt:** Ett pussel om tillit: vid varje led två möjliga bärare att iaktta en stund innan man väljer, och ett fel val märks först längre fram. Kapten Gómez bär det första ledet; hennes ärlighet är en styrka. Det får vara svårt, men ledtrådarna ska räcka för den som tittar noga. Inte byggt.
+- **Byggt:** se `docs/ASKSTENEN.md`.
 
 ### Sjukhuset i Piribebuy
 
@@ -396,13 +396,13 @@ Frågor som har fått sitt svar. Numren ligger fast.
 13. **Akt V: Genombrottet.** Inget eget slut. Det förblir en variant av det historiska slutet, men får en egen kritbild: klassrummet med en tom bänk och dörren på glänt. Ingen fanfar. Byggt.
 14. **Uppdrag: Shamanen och templet.** Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.
 15. **Uppdrag: Urquiza i Entre Ríos.** Båda i en kedja: smyg mellan lägereldarna och tjuvlyssna vid tre av dem, sedan ett samtal med en gammal förman vid den sista, med det man har hört som argument. Upptäckt ger flykt till häst, utan strid. Färdiga svar. Det är Rojas som både lyssnar och sköter snacket: han är ful nog att sprida rykten, dra nödlögner och spela på alla psykologiska strängar. Inte byggt.
-16. **Uppdrag: Natten i Chacoskogen.** En kort berättelse med val och krypande skräck: visslingar, mörker, vilsenhet, så att man nästan ser sig om i rummet. Vissla tillbaka, håna eller lämna tobak, honung och caña. Offergåvan gör inte natten ofarlig, men den behöver inte bli splatter; närstriden får den som har brutit reglerna. Utgången räknas i kriget (folkets stöd). Inte byggt.
+16. **Uppdrag: Natten i Chacoskogen.** En kort berättelse med val och krypande skräck: visslingar, mörker, vilsenhet, så att man nästan ser sig om i rummet. Vissla tillbaka, håna eller lämna tobak, honung och caña. Offergåvan gör inte natten ofarlig, men den behöver inte bli splatter; närstriden får den som har brutit reglerna. Utgången räknas i kriget (folkets stöd). Byggt, utom närstriden för den som bryter reglerna: där slutar natten illa utan strid tills vidare.
 17. **Uppdrag: Ner till pampan.** Ritt och sedan strid, ingen förhandling. I ritten får man tänka efter: hästarna kan inte jagas hur som helst, de behöver vatten och har en begränsad ork. Striden är lansar mot gevär, i skydd av dammet och medan fienden laddar om. Inte byggt.
 18. **Uppdrag: Papperslapparna.** Peka-och-klicka i tre korta kapitel (tryckpressen i källaren, torget och porten vid palatset), fem till tio minuter var. I varje kapitel lär man känna och hjälper en människa; de tre står sedan runt omkring i duellen. Argumenten hittas här, och fler kan fås vid andra tillfällen, framför allt natten i tältet. Inte byggt.
 19. **Uppdrag: Krutförrådet i Tuyutí.** Tidspussel med ett enda skott: spana på vakternas ronder i kikaren, ge var och en av de fyra en väg och ett klockslag, se planen rulla, och Villalba har en kula om något går snett. Det ska förklaras väl, så att ingen undrar vad man ska göra: man får tid att titta och läsa innan något sätter igång. Inte byggt.
-20. **Uppdrag: Bron vid Ytororó.** Ja, ett val i sista stund. Laddningarna läggs på natten; på morgonen ser man Caxias soldater komma med stubintråden i handen. Spräng i rätt ögonblick och kåren delas, eller låt bron stå så hinner fler av de egna hem (folkets stöd). Inget val är fel, och man får inte veta vad det andra hade gett. Inte byggt.
-21. **Uppdrag: Den skumma typen i hamnen.** Ja på båda. Ett samtal där man måste skilja lögn från sanning, med påståenden som går att pröva mot vad man själv har varit med om i kriget. Varje fråga kostar en säck yerba som annars hade gått till soldaterna. Rojas sköter snacket. Inte byggt.
-22. **Uppdrag: Brevet till Caxias.** Ett pussel om tillit: vid varje led två möjliga bärare att iaktta en stund innan man väljer, och ett fel val märks först längre fram. Kapten Gómez bär det första ledet; hennes ärlighet är en styrka. Det får vara svårt, men ledtrådarna ska räcka för den som tittar noga. Inte byggt.
+20. **Uppdrag: Bron vid Ytororó.** Ja, ett val i sista stund. Laddningarna läggs på natten; på morgonen ser man Caxias soldater komma med stubintråden i handen. Spräng i rätt ögonblick och kåren delas, eller låt bron stå så hinner fler av de egna hem (folkets stöd). Inget val är fel, och man får inte veta vad det andra hade gett. Byggt.
+21. **Uppdrag: Den skumma typen i hamnen.** Ja på båda. Ett samtal där man måste skilja lögn från sanning, med påståenden som går att pröva mot vad man själv har varit med om i kriget. Varje fråga kostar en säck yerba som annars hade gått till soldaterna. Rojas sköter snacket. Byggt.
+22. **Uppdrag: Brevet till Caxias.** Ett pussel om tillit: vid varje led två möjliga bärare att iaktta en stund innan man väljer, och ett fel val märks först längre fram. Kapten Gómez bär det första ledet; hennes ärlighet är en styrka. Det får vara svårt, men ledtrådarna ska räcka för den som tittar noga. Byggt.
 23. **Uppdrag: Sjukhuset i Piribebuy.** Gómez plåstrar om barnen i ett minispel med bandage, där den som är tyst behöver hjälp först. Bloom och Takeda bär. Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hon bär också ut en sårad brasiliansk fånge. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. I det mildare slutet står flickan på perrongen. Styrningen på bakvägen, att spelaren håller kvar under omfamningen och fångens replik vid dörren är Claudes val och kan ändras. Se docs/SJUKHUSET.md. Byggt.
 24. **Slut: Dolt slut.** En kort spelbar scen i det tomma klassrummet: man får svampen och kritan, suddar och ritar vad man vill, och sedan läser lärarens röst talet. Nästa gång spelet startas står teckningen kvar på tavlan. Inte byggt.
 25. **Hela spelet.** Dörrarnas svårighet: lagom svårt tills vidare. En uppmärksam spelare bör lyckas första gången ungefär: det mildare slutet 1869 en av tre, folket eller svärdet de sena åren en av tio, bordet 1866 en av tjugo, svärdet 1865 en av tjugo. Trösklarna är inte omräknade än och behöver speltestas av människor.

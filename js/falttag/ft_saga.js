@@ -47,7 +47,7 @@ Mo.Saga = function (def) {
     var g = M.sg, v = g.val[k]; if (!v || M.slut) return;
     if (v.gor) v.gor(g.S, M);
     var till = typeof v.till === 'function' ? v.till(g.S, M) : v.till;
-    if (till) ga(M, till); else { g.st = stycken(M); g.val = valen(M); g.i = Math.min(g.i, Math.max(0, g.st.length - 1)); rita(M); }
+    if (till) ga(M, till); else { g.st = stycken(M); g.val = valen(M); g.i = Math.max(0, g.st.length - 1); rita(M); }
   }
   return {
     id: def.id, titel: def.titel, intro: def.intro, hjalp: def.hjalp || ['Läs, och välj. Det finns ingen klocka om inget annat sägs.', 'Tangenter: mellanslag går vidare, siffrorna väljer.'], liggande: def.liggande,
