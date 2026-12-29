@@ -464,7 +464,38 @@ function flickan(P) {
   P.ring(0, -52, 8, 8.5).poly([-6, -43, -13, -13, 13, -13, 6, -43]).linje(-4, -13, -5, 0).linje(4, -13, 5, 0).linje(-7, -38, -14, -25).linje(7, -38, 14, -25);
   P.bredd(3).kurva([-7, -51, -13, -41, -11, -30]).kurva([7, -51, 13, -41, 11, -30]); P.vid(0, 0, 1);
 }
+// Efter genombrottet vid Cerro Corá: inget eget slut, bara klassrummet med en tom bänk och dörren på glänt
+function tomtRum(P) {
+  P.bredd(6).tryck(0.8).linje(90, 772, 1150, 772).linje(1392, 772, 1520, 772);            // golvet
+  P.bredd(3).tryck(0.4).linje(90, 752, 1150, 752);
+  P.bredd(5).tryck(0.72).poly([210, 250, 470, 250, 470, 520, 210, 520], true);           // fönstret
+  P.bredd(3.2).tryck(0.55).linje(340, 250, 340, 520).linje(210, 385, 470, 385).linje(196, 534, 484, 534);
+}
+function bank(P) {                                                                          // skolbänken från sidan: sits till vänster, pulpet till höger
+  P.bredd(6).tryck(0.88).linje(694, 556, 884, 538);                                         // den lutande skivan
+  P.bredd(5).tryck(0.8).linje(880, 540, 880, 772).linje(716, 554, 716, 772).linje(716, 640, 880, 640);
+  P.bredd(3.4).tryck(0.55).linje(716, 600, 880, 596);
+  P.bredd(5.5).tryck(0.85).linje(528, 652, 696, 652);                                       // sitsen
+  P.bredd(5).tryck(0.8).linje(548, 652, 532, 530).linje(556, 652, 556, 772).linje(676, 652, 676, 772);
+  P.bredd(4).tryck(0.65).linje(556, 742, 880, 742).linje(520, 536, 546, 532);
+  P.skugga([500, 790, 930, 790, 910, 806, 520, 806], 0.02, 7, 0.4, 3.4);
+}
+function dorr(P) {
+  P.bredd(6).tryck(0.85).poly([1150, 772, 1150, 250, 1392, 250, 1392, 772]);              // karmen
+  P.bredd(5).tryck(0.8).poly([1392, 258, 1296, 292, 1296, 806, 1392, 772], true);         // dörrbladet, på glänt
+  P.bredd(3.4).tryck(0.55).poly([1376, 300, 1312, 320, 1312, 500, 1376, 486], true).poly([1376, 530, 1312, 544, 1312, 760, 1376, 734], true);
+  P.ring(1310, 548, 6);
+}
+function ljusstrimma(P) {
+  P.farg('gul').bredd(4).tryck(0.5);
+  var i; for (i = 0; i < 10; i++) P.linje(1160 + i * 14.4, 782, 900 + i * 37.8, 944);
+  P.bredd(5).tryck(0.6).linje(1156, 780, 1290, 780);
+  P.farg('vit');
+}
 Kr.STATION = {
+  exil: function (T) {
+    T.rita(0, G(40, tomtRum), 0.3, 2.2); T.rita(0, G(41, dorr), 2.2, 2.2); T.rita(0, G(42, bank), 4.2, 2.8); T.rita(0, G(43, ljusstrimma), 7.2, 1.8, 0, { tyst: true });
+  },
   svard: function (T) { T.rita(0, G(20, function (P) { spar(P, 640, 990); }), 3, 2.6); T.vid(5.4, function () { rok(T, 0, function () { return [800, 400]; }, { takt: 0.42, vind: 12, stor: 60, upp: 60, liv: 3.4 }); }); T.vid(5.6, function () { lampa(T); }); T.rita(0, G(23, function (P) { gras(P, [[420, 790, 24], [1190, 800, 26]]); }), 5, 0.6, 0, { tyst: true }); },
   bordet: function (T) {
     T.rita(0, G(20, function (P) { spar(P, 640, 716); sparBojt(P, [770, 722, 700, 772, 520, 806, 300, 806, 60, 790], 34, 30); sparBojt(P, [788, 728, 740, 820, 600, 920, 470, 996], 40, 62); sparBojt(P, [812, 728, 860, 820, 1000, 920, 1130, 996], 40, 62); sparBojt(P, [830, 722, 900, 772, 1080, 806, 1300, 806, 1540, 790], 34, 30); }), 3, 3);

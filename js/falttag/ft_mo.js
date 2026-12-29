@@ -15,9 +15,10 @@ Mo.TEST = TEST;
 var BAS = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/[^\/]*$/, '') : 'js/falttag/'; })();
 var PRAT = ['ft_hjarna.js', 'ft_prat_data.js', 'ft_prat.js'];
 Mo.FILER = { officer: ['ft_hjarna.js', 'ft_officer.js', 'ft_officer_ui.js'], mitre: PRAT, fred: PRAT, talt: PRAT, kolera: ['ft_kolera.js', 'ft_kolera_ui.js'], passagen: ['ft_passagen.js'],
-  kanoter: ['ft_kanot_logik.js', 'ft_kanoter.js'], festen: ['ft_fest_logik.js', 'ft_festen.js'], sjukhuset: ['ft_sjukhus_manus.js', 'ft_sjukhus_figur.js', 'ft_sjukhus.js'] };
+  kanoter: ['ft_kanot_logik.js', 'ft_kanoter.js'], festen: ['ft_fest_logik.js', 'ft_festen.js'], sjukhuset: ['ft_sjukhus_manus.js', 'ft_sjukhus_figur.js', 'ft_sjukhus.js'],
+  acosta: ['ft_stilla.js'], kejsaren: ['ft_stilla.js'] };
 Mo.NAMN = { officer: 'Order till den andra kolonnen', mitre: 'Samtalet med Mitre', fred: 'Freden med Argentina', talt: 'Samtalet i tältet', kolera: 'Koleran', passagen: 'Passagen vid Humaitá',
-  kanoter: 'Kanoterna mot pansarskeppen', festen: 'Festen som inte finns', sjukhuset: 'Sjukhuset i Piribebuy' };
+  kanoter: 'Kanoterna mot pansarskeppen', festen: 'Festen som inte finns', sjukhuset: 'Sjukhuset i Piribebuy', acosta: 'Acosta Ñu', kejsaren: 'Kejsaren lyssnar' };
 Mo.spel = {};            // momentens startfunktioner, fylls av filerna: Mo.spel.kolera = function (opt) { … }
 var laddade = {};
 function laddaFil(f) {

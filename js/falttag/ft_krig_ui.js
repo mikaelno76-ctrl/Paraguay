@@ -198,7 +198,7 @@ function kravRad() {
   return k ? '<div class="kr-krav' + (k.ok ? ' ok' : '') + '">' + esc(k.text) + '</div>' : '';
 }
 // ═════════ De nya momenten (ft_mo.js): startas ovanpå krigsskärmen och rapporterar hit ═════════
-var MOKNAPP = { officer: 'Skriv ordern ›', mitre: 'Rid ut till palmlunden ›', fred: 'Till förhandlingsbordet ›', kolera: 'Till lägret ›', talt: 'Gå in i tältet ›', passagen: 'Till strandbatterierna ›', kanoter: 'Ner till kanoterna ›', festen: 'Till fästningen ›' };
+var MOKNAPP = { officer: 'Skriv ordern ›', mitre: 'Rid ut till palmlunden ›', fred: 'Till förhandlingsbordet ›', kolera: 'Till lägret ›', talt: 'Gå in i tältet ›', passagen: 'Till strandbatterierna ›', kanoter: 'Ner till kanoterna ›', festen: 'Till fästningen ›', acosta: 'Stanna en stund', kejsaren: 'Till skrivbordet ›', duellen: 'Gå in i palatset ›' };
 var MOFORBI = { officer: 'Skicka ingen order: han står kvar som i historien', talt: 'Gå förbi tältet' };
 function nyttMoment(n) { return !!(n && n.spel && FT.Mo && FT.Mo.finns(n.spel)); }
 // Vilken teknik som finns: forskningen i hela spelet, annars det som har sparats i kriget
@@ -235,7 +235,7 @@ function ritaNu() {
     var lr = n.typ === 'slag' ? U.lageRad(n.id) : '';
     e.innerHTML = huvud(n) + '<p>' + esc(inf.kort) + '</p>' + kravRad() + (lr ? '<div class="kr-krav">' + esc(lr) + '</div>' : '') +
       '<button class="knapp gron" data-kr="mo">' + esc(MOKNAPP[n.spel] || 'Spela ›') + '</button>' +
-      (n.typ === 'scen' ? '<button class="lank kr-hoppa" data-kr="mo-forbi">' + esc(MOFORBI[n.spel] || 'Gå vidare utan att spela') + '</button>' : hoppaRad(n, 'Hoppa över: välj utfall'));
+      (n.minne ? '' : n.typ === 'scen' ? '<button class="lank kr-hoppa" data-kr="mo-forbi">' + esc(MOFORBI[n.spel] || 'Gå vidare utan att spela') + '</button>' : hoppaRad(n, 'Hoppa över: välj utfall'));
     return;
   }
   if (n.typ === 'scen' && n.krita && FT.Krita && !TEST) {
@@ -492,7 +492,8 @@ function slutSkarm(typ, s) {
   ids.forEach(function (id) { h += styckaUpp(talText(id)).map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join(''); });
   h += pris;
   var stn = typ === 'dolt' ? null : typ, flicka = typ === 'mildare' && !!(s && s.sjukhus);          // flickan från Piribebuy står på perrongen
-  if (stn && FT.Krita) { ids.push('slut_station_' + stn); if (flicka) ids.push('slut_station_flickan'); h += '<div class="kt-slutbild" id="sl-station"></div>'; }
+  if (exil && FT.Krita) { stn = 'exil'; h += '<div class="kt-slutbild" id="sl-station"></div>'; }
+  else if (stn && FT.Krita) { ids.push('slut_station_' + stn); if (flicka) ids.push('slut_station_flickan'); h += '<div class="kt-slutbild" id="sl-station"></div>'; }
   h += '<button class="tal-knapp" data-kr="slutlas" data-ids="' + ids.join(',') + '" style="display:none">🔊 Läs upp</button>';
   if (typ !== 'dolt' && s) {
     var slag = S.logg.filter(function (l) { return l.grad && K.nod(l.id).typ !== 'samtal'; }), rak = { lysande: 0, seger: 0, taktisk: 0, nederlag: 0 };
