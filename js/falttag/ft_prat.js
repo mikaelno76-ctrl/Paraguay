@@ -248,7 +248,20 @@ function ritaTalt(c, W, Hh, st) {
   // vinjett
   var vg = c.createRadialGradient(W * 0.5, Hh * 0.5, Math.min(W, Hh) * 0.35, W * 0.5, Hh * 0.5, Math.max(W, Hh) * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)'); c.fillStyle = vg; c.fillRect(0, 0, W, Hh);
 }
-var RITA = { lund: ritaLund, lund2: function (c, W, Hh, st) { st.regn = true; ritaLund(c, W, Hh, st); }, talt: ritaTalt };
+// Kansliet i Asunción: ett bord med en karta över kontinenten, en lampa och två som sitter mitt emot varandra
+function ritaKansli(c, W, Hh, st) {
+  var g = c.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, '#3a2a1c'); g.addColorStop(1, '#1c140c'); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
+  var s = Math.min(W / 420, Hh / 230), gy = Hh * 0.8, fl = 0.92 + 0.08 * Math.sin(st.t * 7) * Math.sin(st.t * 3.1);
+  c.fillStyle = '#26324a'; c.fillRect(W * 0.62, Hh * 0.12, W * 0.2, Hh * 0.34); c.fillStyle = '#4a5a7a'; c.beginPath(); c.moveTo(W * 0.62, Hh * 0.46); c.lineTo(W * 0.68, Hh * 0.3); c.lineTo(W * 0.73, Hh * 0.38); c.lineTo(W * 0.78, Hh * 0.26); c.lineTo(W * 0.82, Hh * 0.46); c.fill(); c.strokeStyle = '#1c140c'; c.lineWidth = 3; c.strokeRect(W * 0.62, Hh * 0.12, W * 0.2, Hh * 0.34);
+  c.fillStyle = '#d9cba0'; c.fillRect(W * 0.14, Hh * 0.12, W * 0.26, Hh * 0.36); c.strokeStyle = '#6b5330'; c.lineWidth = 2; c.strokeRect(W * 0.14, Hh * 0.12, W * 0.26, Hh * 0.36);
+  c.strokeStyle = '#6a5a3a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(W * 0.24, Hh * 0.15); c.quadraticCurveTo(W * 0.18, Hh * 0.28, W * 0.25, Hh * 0.45); c.moveTo(W * 0.24, Hh * 0.15); c.quadraticCurveTo(W * 0.38, Hh * 0.2, W * 0.34, Hh * 0.34); c.quadraticCurveTo(W * 0.3, Hh * 0.42, W * 0.25, Hh * 0.45); c.stroke();
+  var v = st.v == null ? 1 : st.v; c.fillStyle = 'rgba(44,140,140,' + (0.15 + 0.17 * v) + ')'; c.beginPath(); c.ellipse(W * 0.215, Hh * 0.29, W * 0.022, Hh * 0.1, 0.1, 0, 6.3); c.fill(); c.fillStyle = '#c43225'; c.beginPath(); c.arc(W * 0.3, Hh * 0.33, 3.5 * s, 0, 6.3); c.fill();
+  Mo.U.glod(c, W * 0.5, gy - 58 * s, 150 * s * fl, '255,200,120', 0.4);
+  c.fillStyle = '#4a3420'; c.fillRect(W * 0.3, gy - 30 * s, W * 0.4, 8 * s); c.fillRect(W * 0.33, gy - 22 * s, 6 * s, 30 * s); c.fillRect(W * 0.67 - 6 * s, gy - 22 * s, 6 * s, 30 * s);
+  c.fillStyle = '#e9dfc4'; c.fillRect(W * 0.42, gy - 34 * s, 40 * s, 4 * s); c.fillStyle = '#c9a44e'; c.fillRect(W * 0.5 - 2 * s, gy - 52 * s, 4 * s, 22 * s); c.fillStyle = '#ffe2a0'; c.beginPath(); c.arc(W * 0.5, gy - 56 * s, 5 * s, 0, 6.3); c.fill();
+  [[W * 0.24, '#7a2c24', 1], [W * 0.76, '#2c2a36', -1]].forEach(function (f) { c.fillStyle = f[1]; c.beginPath(); c.moveTo(f[0] - 16 * s, gy + 8 * s); c.quadraticCurveTo(f[0] - 20 * s, gy - 52 * s, f[0], gy - 58 * s); c.quadraticCurveTo(f[0] + 20 * s, gy - 52 * s, f[0] + 16 * s, gy + 8 * s); c.fill(); c.fillStyle = '#a07a5c'; c.beginPath(); c.arc(f[0], gy - 68 * s, 10 * s, 0, 6.3); c.fill(); c.strokeStyle = f[1]; c.lineWidth = 7 * s; c.lineCap = 'round'; c.beginPath(); c.moveTo(f[0] + f[2] * 12 * s, gy - 40 * s); c.lineTo(f[0] + f[2] * 40 * s, gy - 30 * s); c.stroke(); });
+}
+var RITA = { lund: ritaLund, lund2: function (c, W, Hh, st) { st.regn = true; ritaLund(c, W, Hh, st); }, talt: ritaTalt, kansli: ritaKansli };
 
 // ═════════ Scenbordet: scenen, loggen och det spelaren gör ═════════
 function bord(def, opt, lamna) {
@@ -583,6 +596,40 @@ Mo.spel.talt = function (opt) {
   S.steg = function (dt) { S.st.lagaVis += (st.laga - S.st.lagaVis) * Math.min(1, dt * 2.5); S.st.ljusVis += (S.st.ljus - S.st.ljusVis) * Math.min(1, dt * (S.st.ljus > S.st.ljusVis ? 4 : 0.9)); };
   scen(); def.intro.forEach(function (p) { S.berattare(p); });
   valjSatt(S, function () { S.han(def.oppning, fardig); }, function () { S.han(def.oppning, friDel); }, 'Du skriver själv, och López svarar som sig själv. Efteråt avgörs vilka argument du faktiskt lade fram.');
+  if (Mo.TEST) Mo._test.spel = st;
+  return S.B;
+};
+// ═════════ Sändebuden: Bordets nya diplomati ═════════
+// opt.land: 'peru' | 'bolivia' | 'ecuador' | 'chile'. Spelaren förhandlar själv med det landet, i färdiga repliker eller
+// fritt med en AI, och skickar sedan sitt främsta sändebud till ett av de andra tre. res.data.delta = { land: ändring i relation }.
+Mo.spel.sandebud = function (opt) {
+  var alla = D.sandebud.lander, onskat = opt.land || (opt.krig && opt.krig.mottagare), land = alla[onskat] ? onskat : 'peru', L = alla[land], def = { titel: 'Sändebudet från ' + L.land, scen: 'kansli', namn: L.namn, bild: L.bild, system: L.system, forsta: L.forsta },
+    st = { v: 1 }, borjat = false, klart = false, S;
+  function scen() { S.st.v = U.klam(st.v, 0, 4); S.tid('Asunción · ' + L.land); S.rita(); }
+  function slut(motiv) {
+    if (klart) return; klart = true; S.tom();
+    var v = U.klam(Math.round(st.v), -2, 7), egen = v >= 6 ? 24 : v >= 4 ? 16 : v >= 2 ? 8 : v >= 1 ? 3 : -4, andra = Object.keys(alla).filter(function (k) { return k !== land; });
+    S.berattare(v >= 4 ? L.namn + ' reser sig och bugar. Det här var mer än ett artighetsbesök.' : v >= 2 ? L.namn + ' tackar för samtalet. Något har det gett.' : L.namn + ' tar sin hatt. Det här samtalet kommer inte att nämnas i något brev.');
+    S.val(andra.map(function (k) { return { t: 'Skicka ert främsta sändebud till ' + alla[k].land, liten: 'De två andra får brev.' }; }), function (i) {
+      var delta = {}; delta[land] = egen; andra.forEach(function (k, j) { delta[k] = j === i ? 6 : 2; });
+      S.resultat({ grad: v >= 6 ? 'lysande' : v >= 4 ? 'seger' : v >= 2 ? 'taktisk' : 'nederlag', rubrik: 'Bordet', rader: ['Relationen med ' + L.land + ': ' + (egen > 0 ? '+' : '−') + Math.abs(egen) + '.', 'Sändebud till ' + alla[andra[i]].land + ': +6. Brev till ' + andra.filter(function (k, j) { return j !== i; }).map(function (k) { return alla[k].land; }).join(' och ') + ': +2 var.', 'Det syns som färger på storkartan.'].concat(motiv ? ['Bedömningen: ' + motiv] : []), data: { land: land, delta: delta } }, null);
+    }, 'Och de andra länderna?');
+  }
+  function runda(i) {
+    if (i >= L.rundor.length) return slut();
+    var R = L.rundor[i]; scen(); S.berattare(R.lage); var v0 = blanda(R.val, fro());
+    S.val(v0.map(function (v) { return { t: v.t }; }), function (k) { var v = v0[k]; borjat = true; S.du(v.t); st.v += v.e.v || 0; scen(); S.han(v.svar, function () { runda(i + 1); }); });
+  }
+  function friDel() {
+    S.berattare('Du talar själv. ' + L.namn + ' svarar som sig själv. Tänk på vad ' + L.land + ' vill: ' + L.vill);
+    fritt(S, { system: def.system, forsta: def.forsta, turer: D.sandebud.turer, json: true, vem: 'Du', plats: 'Skriv vad du säger till sändebudet', vantar: L.namn + ' tänker efter',
+      kvarText: function (n) { return 'Repliker kvar: ' + n; }, slutText: 'Avsluta samtalet',
+      efterSvar: function (svar, x) { borjat = true; if (x && x.valvilja != null && isFinite(+x.valvilja)) st.v = U.klam(+x.valvilja, 0, 4) * 1.6; scen(); },
+      klar: function () { if (!S.B.stangd) slut(); } });
+  }
+  S = bord(def, opt, function () { if (!borjat || klart) { S.B.stang(); if (opt.klar) opt.klar(null); return; } S.fragaLamna('Lämnar du nu avslutas samtalet som det står.', function () { slut(); }); });
+  scen(); S.berattare(L.vill);
+  valjSatt(S, function () { S.han(L.oppning, function () { runda(0); }); }, function () { S.han(L.oppning, friDel); }, 'Du skriver själv, och sändebudet svarar som sig själv.');
   if (Mo.TEST) Mo._test.spel = st;
   return S.B;
 };

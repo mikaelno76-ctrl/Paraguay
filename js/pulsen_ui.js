@@ -100,7 +100,7 @@ U.visa = function (b, opt) {
     if (v === 'ja') {
       Pulsen.svara(b, true);
       bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + b.namn + '</div><p class="pls-stycke">' + b.svar + '</p>' +
-        '<div class="pls-effekt">' + b.effekt + '</div><div class="pls-knappar"><button class="pls-knapp" data-pls="klar">Tillbaka till kriget</button></div>';
+        '<div class="pls-effekt">' + b.effekt + '</div><div class="pls-knappar">' + (forhandlaLand(b) ? '<button class="pls-knapp ja" style="flex-basis:100%" data-pls="forhandla">Förhandla själv med ' + LANDNAMN[forhandlaLand(b)] + ' ›</button>' : '') + '<button class="pls-knapp" data-pls="klar">Tillbaka till kriget</button></div>';
     } else if (v === 'nej') {
       Pulsen.svara(b, false); stang(bak);
       if (opt.efter) opt.efter(b, false);
@@ -108,11 +108,33 @@ U.visa = function (b, opt) {
       stang(bak);
       U.tillampa(opt.uppdatera);
       if (opt.efter) opt.efter(b, true);
+    } else if (v === 'forhandla') {          // Bordets nya diplomati: förhandla själv med landet, och skicka sändebud till de andra
+      var land = forhandlaLand(b); stang(bak); U.tillampa(opt.uppdatera);
+      FT.Mo.starta('sandebud', { land: land, krig: {}, klar: function (res) {
+        if (res && res.data && res.data.delta) U.relationer(res.data.delta);
+        if (opt.uppdatera) try { opt.uppdatera([]); } catch (x) {}
+        if (opt.efter) opt.efter(b, true);
+      } });
     }
   });
   return bak;
 };
 
+// Vilket land en besökare från Bordet talar för, om det går att förhandla själv med det
+var LANDNAMN = { peru: 'Peru', bolivia: 'Bolivia', ecuador: 'Ecuador', chile: 'Chile' };
+function forhandlaLand(b) {
+  if (!b || b.axel !== 'bordet' || !window.FT || !FT.Mo || !FT.Mo.finns || !FT.Mo.finns('sandebud')) return null;
+  var u = (b.utfall || []).filter(function (x) { return x.typ === 'relation' && LANDNAMN[x.land]; })[0]; return u ? u.land : null;
+}
+// Ändra relationen med flera länder på en gång. Vid 85 eller mer skrivs ett fördrag under på stället.
+U.relationer = function (delta) {
+  if (!window.GameState || !GameState.data || !GameState.data.diplomacy) return [];
+  var d = GameState.data.diplomacy, nya = [];
+  Object.keys(delta).forEach(function (k) { if (!d[k]) return; d[k].relation = Math.max(0, Math.min(100, (d[k].relation || 0) + delta[k])); if (!d[k].treaty && d[k].relation >= 85) { d[k].treaty = true; nya.push(LANDNAMN[k] || k); } });
+  try { if (GameState.save) GameState.save(); } catch (e) {}
+  if (nya.length) toast('Fördrag undertecknat med ' + nya.join(' och ') + '.');
+  return nya;
+};
 // Utfall som gäller storkartans spelläge
 U.tillampa = function (cb) {
   if (!window.GameState || !window.Pulsen || !GameState.data) return [];

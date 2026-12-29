@@ -45,6 +45,14 @@ var T = K.TROSKEL;
 var LAGE = { '3': 'stort övertag', '2': 'övertag', '1': 'litet övertag', '0': 'jämnt', '-1': 'pressat', '-2': 'hårt pressat', '-3': 'desperat' };
 K.lageText = function (l) { return LAGE[String(klam(l || 0, -3, 3))]; };
 K.PRESTIGE_PER_LAGE = 8;
+// Vad varje vän i Anderna ger när fördraget är undertecknat. Ingen av dem ger samma sak.
+K.ALLIERAD = {
+  bolivia: { namn: 'Bolivia', ger: 'Trupper: en boliviansk kår kommer ner genom Chaco efter koleran.' },
+  peru: { namn: 'Peru', ger: 'Flottan: peruanska kapare stör alliansens sjöfart. Teknik +1.' },
+  chile: { namn: 'Chile', ger: 'Hamnarna: vapen och medicin över Anderna från Valparaíso. 6 extra prestige i varje slag.' },
+  ecuador: { namn: 'Ecuador', ger: 'Medlingen: brev till varje huvudstad längs Stilla havet. Diplomati +1.' }
+};
+K.CHILE_PRESTIGE = 6;
 
 function flyttaLage(S, d, not, varfor) {
   var fore = S.lage; S.lage = klam(S.lage + d, -3, 3);
@@ -494,8 +502,8 @@ K.uppdrag = function (id) { return UPP[id] || null; };
 K.FRAGOR = [
   { svar: 'Dörrarnas svårighet: lagom svårt tills vidare. En uppmärksam spelare bör lyckas första gången ungefär: det mildare slutet 1869 en av tre, folket eller svärdet de sena åren en av tio, bordet 1866 en av tjugo, svärdet 1865 en av tjugo. Trösklarna är inte omräknade än och behöver speltestas av människor.' },
   { svar: 'Sparade poäng i slagen: ja. De poäng som annars räknas mot en dörr får läggas på ett slag för att göra det lättare, och räknas sedan inte längre mot dörren. Forskade tekniker i teknikträdet förbrukas inte, de finns kvar. Byggt: varje poäng ger 10 prestige, högst tre per slag.' },
-  { svar: 'Storkartan finns kvar som överblick. Chile, Bolivia, Peru och Ecuador skiftar färg efter hur de står gentemot Paraguay och gentemot alliansen, så att man snabbt ser var diplomatin behöver resurser. Varje land som allierad kan ge olika fördelar, för något kanske trupper. Inte byggt.' },
-  { svar: 'Den nya diplomatin (AI-samtal i flera rundor) kommer in när Bordet får besök: man förhandlar själv med ett land och skickar sändebud till de andra, och resultatet syns som färger på storkartan. Samtalet med Mitre och Medlarna förblir egna stunder. Inte byggt.' },
+  { svar: 'Storkartan finns kvar som överblick. Chile, Bolivia, Peru och Ecuador skiftar färg efter hur de står gentemot Paraguay och gentemot alliansen, så att man snabbt ser var diplomatin behöver resurser. Varje land som allierad kan ge olika fördelar, för något kanske trupper. Byggt: Bolivia ger trupper, Peru teknik, Chile prestige i slagen och Ecuador diplomati.' },
+  { svar: 'Den nya diplomatin (AI-samtal i flera rundor) kommer in när Bordet får besök: man förhandlar själv med ett land och skickar sändebud till de andra, och resultatet syns som färger på storkartan. Samtalet med Mitre och Medlarna förblir egna stunder. Byggt, med färdiga repliker eller fritt samtal med AI.' },
   { svar: 'Elituppdragen får början, mål och ett av tre slut: lyckat, lyckat men dyrt (någon är skadad och svagare nästa gång) eller misslyckat (kriget går vidare). Ett moment får göras om men drar ner resultatet till dyrt. Alla i styrkan är alltid med, eftersom brevet till Caxias och sjukhuset behöver dem. Omvägar, extra tält och utforskande kan ge fler strider med erfarenhetspoäng som höjer färdigheterna, och personliga föremål som hjälper i senare uppdrag. Byggt.' },
   { svar: 'Knappen Hoppa över finns kvar för spelarna men måste förtjänas: den visas efter tre misslyckanden och ger det sämsta resultatet utan belöning. Ett moment man redan klarat får hoppas över fritt. Medan vi bygger finns den alltid. Byggt, och styrs av K.BYGGE i ft_krig.js.' },
   { svar: 'Det äldre slagläget (slag.html) och den äldre diplomatisidan städas bort när ersättarna fungerar och har provats. Först ska hela spelet bli ett. Om någon del senare är värd att bryta ut till något eget är en senare fråga. Inte gjort.' },
@@ -513,8 +521,8 @@ K.nytt = function () {
 K.sparat = function (S, ext) {
   ext = ext || {};
   return {
-    teknik: (ext.svard || 0) + S.bonus.teknik + Math.min(4, ext.tekKrig || 0),
-    dipl: (ext.bordet || 0) + S.bonus.dipl + 2 * Math.min(3, ext.fordrag || 0),
+    teknik: (ext.svard || 0) + S.bonus.teknik + Math.min(4, ext.tekKrig || 0) + (ext.allierade && ext.allierade.peru ? 1 : 0),
+    dipl: (ext.bordet || 0) + S.bonus.dipl + 2 * Math.min(3, ext.fordrag || 0) + (ext.allierade && ext.allierade.ecuador ? 1 : 0),
     folk: (ext.folket || 0) + S.bonus.folk + Math.min(2, Math.floor((ext.tekFolk || 0) / 2))
   };
 };

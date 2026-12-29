@@ -147,6 +147,14 @@
         .owner-COL { fill: #c79a32; }
         .owner-VEN { fill: #2f7a6b; }
         .owner-ALLY { fill: #2c8c8c; }
+        /* Länderna i Anderna skiftar färg efter hur de står: mot Paraguay eller mot alliansen */
+        .province.hall-van { fill: #1f9a8a; }
+        .province.hall-varm { fill: #6fae8c; }
+        .province.hall-neutral { fill: #a39a82; }
+        .province.hall-kall { fill: #5f7f9a; }
+        #hall-ruta { position: fixed; left: 10px; bottom: 10px; z-index: 40; background: rgba(20,15,9,.9); border: 1px solid #8a7444; border-radius: 8px; padding: 8px 10px; font: 13px/1.45 Georgia, serif; color: #eadfc4; max-width: min(300px, 70vw); }
+        #hall-ruta b { color: #f0d48a; font-weight: normal; } #hall-ruta i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+        #hall-ruta .behov { color: #f3cf8a; }
 
         .prov-label {
             font-size: 15px;
@@ -556,6 +564,17 @@ function setMapLayer(layer) {
     renderAll();
 }
 
+// Hur länderna i Anderna står: fördrag, varmt, avvaktande eller på väg mot alliansen
+const HALL_LAND = { BOL: 'bolivia', CHL: 'chile', PER: 'peru', ECU: 'ecuador' };
+function hallLage(d) { return !d ? '' : d.treaty ? 'van' : d.relation >= 70 ? 'varm' : d.relation >= 45 ? 'neutral' : 'kall'; }
+function hallning(s, owner) { const k = HALL_LAND[owner]; if (!k || !s.diplomacy || !s.diplomacy[k]) return ''; return ' hall-' + hallLage(s.diplomacy[k]); }
+function ritaHallning(s) {
+    let r = document.getElementById('hall-ruta'); if (!r) { r = document.createElement('div'); r.id = 'hall-ruta'; document.body.appendChild(r); }
+    const namn = { van: 'vän, fördrag', varm: 'vänligt', neutral: 'avvaktar', kall: 'lutar åt alliansen' }, farg = { van: '#1f9a8a', varm: '#6fae8c', neutral: '#a39a82', kall: '#5f7f9a' };
+    const ger = { bolivia: 'trupper genom Chaco', peru: 'kapare, Teknik +1', chile: 'vapen över Anderna', ecuador: 'medling, Diplomati +1' };
+    let narmast = null; Object.values(HALL_LAND).forEach(k => { const d = s.diplomacy[k]; if (d && !d.treaty && (!narmast || d.relation > s.diplomacy[narmast].relation)) narmast = k; });
+    r.innerHTML = '<b>Anderna</b><br>' + Object.values(HALL_LAND).map(k => { const d = s.diplomacy[k], l = hallLage(d); return '<i style="background:' + farg[l] + '"></i>' + d.name + ': ' + namn[l] + ' (' + Math.round(d.relation) + ')' + (d.treaty ? ' · ' + ger[k] : k === narmast ? ' <span class="behov">· närmast ett fördrag</span>' : ''); }).join('<br>') + '<br><span style="font-style:italic;color:#c9b98e">Fördrag vid 85. Som vän ger landet: ' + Object.values(HALL_LAND).filter(k => !s.diplomacy[k].treaty).map(k => s.diplomacy[k].name + ' ' + ger[k]).join('; ') + '.</span>';
+}
 function renderAll() {
     const s = GameState.data;
     const mNames = ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"];
@@ -593,6 +612,7 @@ function renderAll() {
     ukBadge.className = ukRisk >= 70 ? "status-tag tag-closed" : "status-tag tag-warn";
 
     // Rensa och rita ut etiketter baserat på aktuella polygon-positioner
+    try { ritaHallning(s); } catch (e) {}
     const labelsLayer = document.getElementById('labels-layer');
     labelsLayer.innerHTML = '';
 
@@ -601,7 +621,7 @@ function renderAll() {
         const poly = document.getElementById('prov-' + key);
         if (!poly) continue;
 
-        poly.className.baseVal = "province owner-" + p.owner;
+        poly.className.baseVal = "province owner-" + p.owner + hallning(s, p.owner);
 
         const savedCustom = (s.customPolygonPoints && s.customPolygonPoints['prov-' + key]) || {};
         const center = savedCustom.labelPos || getPolygonCenter(poly.getAttribute('points'));

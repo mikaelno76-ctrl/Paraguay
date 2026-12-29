@@ -47,7 +47,7 @@ function ext() {
   var d = gs(), kat = window.DataTeknologi && DataTeknologi.catalog;
   if (d) {
     (d.unlockedTechs || []).forEach(function (id) { if (BASTEK[id] || !kat || !kat[id]) return; var c = kat[id].category; if (KRIGSTEK[c]) e.tekKrig++; else if (FOLKTEK[c]) e.tekFolk++; });
-    ['bolivia', 'chile', 'peru', 'ecuador'].forEach(function (l) { if (d.diplomacy && d.diplomacy[l] && d.diplomacy[l].treaty) e.fordrag++; });
+    e.allierade = {}; ['bolivia', 'chile', 'peru', 'ecuador'].forEach(function (l) { if (d.diplomacy && d.diplomacy[l] && d.diplomacy[l].treaty) { e.fordrag++; e.allierade[l] = true; } });
     if (d.diplomacy && d.diplomacy.bolivia && d.diplomacy.bolivia.treaty) e.bolivia = true;
   }
   // Alla fyra små länderna bakom sig: fyra fördrag (hela spelet) eller alla fyra sändebuden mottagna (Pulsen)
@@ -107,7 +107,7 @@ U.rapport = function (id, grad) { var ok = K.rapport(S, id, grad); if (ok) spara
 U.arNu = function (id) { return !S.slut && S.pos === id; };
 U.vantar = function () { return K.vantar(S); };
 // Läget ger fler eller färre prestige i slaget som står på tur
-U.bonus = function (id) { return U.arNu(id) ? K.PRESTIGE_PER_LAGE * S.lage + 4 * S.mot.egen + K.INSATS_PRESTIGE * K.insatsNu(S) : 0; };
+U.bonus = function (id) { return U.arNu(id) ? K.PRESTIGE_PER_LAGE * S.lage + 4 * S.mot.egen + K.INSATS_PRESTIGE * K.insatsNu(S) + ((ext().allierade || {}).chile ? K.CHILE_PRESTIGE : 0) : 0; };
 U.ettForsok = function (id) { return U.arNu(id) && K.ettForsok(K.nod(id)); };
 U.mot = function (id) { return id == null || U.arNu(id) ? { egen: S.mot.egen, fiende: S.mot.fiende, tunn: S.tunn } : { egen: 0, fiende: 0, tunn: 0 }; };
 U.data = function (id, data) { var ok = K.momData(S, id, data); if (ok) spara(); return ok; };
@@ -118,6 +118,7 @@ U.lageRad = function (id) {
   if (S.mot.egen) t.push('De egnas motivation +' + S.mot.egen + ': ' + 4 * S.mot.egen + ' extra prestige.');
   if (S.mot.fiende) t.push('Fiendens motivation ' + S.mot.fiende + ': deras eld träffar sämre.');
   if (S.tunn) t.push('Koleran har tunnat ut fiendens led: de är färre i det här slaget.');
+  if ((ext().allierade || {}).chile) t.push('Vapen över Anderna från Chile: ' + K.CHILE_PRESTIGE + ' extra prestige.');
   var ins = K.insatsNu(S); if (ins) t.push('Du har lagt ' + ins + ' sparade poäng på slaget: ' + K.INSATS_PRESTIGE * ins + ' extra prestige.');
   return t.join(' ');
 };
@@ -303,6 +304,8 @@ function ritaSparat() {
     h += '<div class="kr-sp">' + (S.mot.egen || S.mot.fiende ? '<span>Motivation:</span><span>de egna <b>' + (S.mot.egen > 0 ? '+' : '') + S.mot.egen + '</b></span><span>fienden <b>' + (S.mot.fiende > 0 ? '+' : '') + String(S.mot.fiende).replace('-', '−') + '</b></span>' : '') +
       (S.tunn ? '<span>Fienden är uttunnad i nästa slag</span>' : '') + (S.arg.length ? '<span>Argument till palatset: <b>' + S.arg.length + '</b></span>' : '') + '</div>';
   }
+  var al = ext().allierade || {}, vanner = Object.keys(K.ALLIERAD).filter(function (k) { return al[k]; });
+  if (vanner.length) h += '<details class="kr-forkl"><summary>Vänner i Anderna: ' + vanner.map(function (k) { return K.ALLIERAD[k].namn; }).join(', ') + '</summary><ul>' + vanner.map(function (k) { return '<li><b>' + K.ALLIERAD[k].namn + '.</b> ' + esc(K.ALLIERAD[k].ger) + '</li>'; }).join('') + '</ul></details>';
   var E = K.elitNu(S), harXp = Object.keys(E.xp).length || E.saker.length || E.skadad;
   if (harXp) {
     h += '<details class="kr-forkl"><summary>Elitstyrkan' + (E.skadad ? ': ' + esc(K.ELIT[E.skadad]) + ' är skadad' : '') + '</summary><p>' + Object.keys(K.ELIT).map(function (v) { return esc(K.ELIT[v]) + ': färdighet ' + E.niva[v] + (E.skadad === v ? ' (skadad)' : ''); }).join(' · ') + '</p>' +
@@ -311,7 +314,7 @@ function ritaSparat() {
   }
   if (HELA && !S.slut) {
     h += '<div class="kr-mellan"><span>Mellan slagen:</span><a class="knapp liten" href="teknologi_industri.html">Teknologi och industri' + (d ? ' (' + Math.round(d.resources.researchPoints || 0) + ' forskningspoäng)' : '') + '</a>' +
-      '<a class="knapp liten" href="diplomati.html">Diplomati</a><a class="knapp liten" href="elitsoldater_trupper.html">Elitstyrkan</a></div>';
+      '<a class="knapp liten" href="storkarta.html">Storkartan</a><a class="knapp liten" href="diplomati.html">Diplomati</a><a class="knapp liten" href="elitsoldater_trupper.html">Elitstyrkan</a></div>';
   }
   $('kr-sparat').innerHTML = h;
 }
@@ -364,7 +367,8 @@ function ritaFritt() {
   var d = document.createElement('div'); d.id = 'kr-mofritt';
   var L = [['kolera', 'Koleran'], ['passagen', 'Passagen vid Humaitá'], ['kanoter', 'Kanoterna'], ['festen', 'Festen som inte finns'], ['sjukhuset', 'Sjukhuset i Piribebuy'], ['mitre', 'Samtalet med Mitre'], ['fred', 'Freden med Argentina'], ['talt', 'Natten i tältet'], ['officer', 'Order till Duarte', 'duarte'], ['officer', 'Order till Estigarribia', 'estigarribia'],
     ['urquiza', 'Urquiza i Entre Ríos'], ['natten', 'Natten i Chacoskogen'], ['pampan', 'Ner till pampan'], ['lappar', 'Papperslapparna'], ['krut', 'Krutförrådet i Tuyutí'], ['bron', 'Bron vid Ytororó'], ['typen', 'Typen i hamnen'], ['brevet', 'Brevet till Caxias'],
-    ['duellen', 'Duellen i palatset'], ['kejsaren', 'Kejsaren lyssnar'], ['acosta', 'Acosta Ñu']].filter(function (x) { return FT.Mo.finns(x[0]); });
+    ['duellen', 'Duellen i palatset'], ['kejsaren', 'Kejsaren lyssnar'], ['acosta', 'Acosta Ñu'],
+    ['sandebud', 'Sändebudet från Peru', 'peru'], ['sandebud', 'Sändebudet från Bolivia', 'bolivia'], ['sandebud', 'Sändebudet från Chile', 'chile'], ['sandebud', 'Sändebudet från Ecuador', 'ecuador']].filter(function (x) { return FT.Mo.finns(x[0]); });
   d.innerHTML = '<div class="under" style="margin-top:10px">Moment och samtal. I fritt spel räknas resultatet inte i kriget.</div>' + L.map(function (x) { return '<button class="knapp liten" data-kr="mofritt" data-s="' + x[0] + '"' + (x[2] ? ' data-m="' + x[2] + '"' : '') + '>' + esc(x[1]) + ' ›</button>'; }).join('');
   k.parentNode.insertBefore(d, k.nextSibling);
 }
