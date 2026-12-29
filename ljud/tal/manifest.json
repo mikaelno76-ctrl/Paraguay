@@ -1,3 +1,3819 @@
 {
- "rader": {}
+ "rader": {
+  "ask_djungel_01": {
+   "fil": "ask_djungel_01.mp3",
+   "hash": "05eb7e1b1aac",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 16.7
+  },
+  "ask_djungel_02": {
+   "fil": "ask_djungel_02.mp3",
+   "hash": "e9d0a10b8978",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 1.9
+  },
+  "ask_djungel_03": {
+   "fil": "ask_djungel_03.mp3",
+   "hash": "7e4d89987436",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 4.6
+  },
+  "ask_djungel_04": {
+   "fil": "ask_djungel_04.mp3",
+   "hash": "de76957e025a",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 5.5
+  },
+  "ask_djungel_rop_ava": {
+   "fil": "ask_djungel_rop_ava.mp3",
+   "hash": "d9e6e2f2cab0",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 4.4
+  },
+  "ask_djungel_rop_avadod": {
+   "fil": "ask_djungel_rop_avadod.mp3",
+   "hash": "ec082b64a002",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 2.7
+  },
+  "ask_djungel_rop_lian": {
+   "fil": "ask_djungel_rop_lian.mp3",
+   "hash": "88aebefff276",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 4.1
+  },
+  "ask_djungel_rop_marke": {
+   "fil": "ask_djungel_rop_marke.mp3",
+   "hash": "6420717aba15",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 4.1
+  },
+  "ask_djungel_rop_ras": {
+   "fil": "ask_djungel_rop_ras.mp3",
+   "hash": "dc4fb674abf9",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.4
+  },
+  "ask_djungel_rop_ras2": {
+   "fil": "ask_djungel_rop_ras2.mp3",
+   "hash": "b4f64c75d953",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 1.3
+  },
+  "ask_djungel_rop_tyst": {
+   "fil": "ask_djungel_rop_tyst.mp3",
+   "hash": "5188abf8b1d9",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "ask_final_01": {
+   "fil": "ask_final_01.mp3",
+   "hash": "34175867db27",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 6.3
+  },
+  "ask_final_02": {
+   "fil": "ask_final_02.mp3",
+   "hash": "1ecb51b58286",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 10.5
+  },
+  "ask_final_03": {
+   "fil": "ask_final_03.mp3",
+   "hash": "18dd518aa77d",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 5.0
+  },
+  "ask_final_04": {
+   "fil": "ask_final_04.mp3",
+   "hash": "a2c71fe287fe",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 3.1
+  },
+  "ask_final_05": {
+   "fil": "ask_final_05.mp3",
+   "hash": "4a2b703e4da7",
+   "rost": "Schedar",
+   "satt": "voicestudio-batch",
+   "sek": 2.8
+  },
+  "ask_final_06": {
+   "fil": "ask_final_06.mp3",
+   "hash": "4de313b7f4de",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 7.0
+  },
+  "ask_flod_01": {
+   "fil": "ask_flod_01.mp3",
+   "hash": "f53c093ab82b",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 8.3
+  },
+  "ask_flod_02": {
+   "fil": "ask_flod_02.mp3",
+   "hash": "6edc4d9c5de7",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 5.8
+  },
+  "ask_flod_03": {
+   "fil": "ask_flod_03.mp3",
+   "hash": "9f88116b98b0",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 11.0
+  },
+  "ask_flod_04": {
+   "fil": "ask_flod_04.mp3",
+   "hash": "95c2b375a785",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 3.2
+  },
+  "ask_flod_05": {
+   "fil": "ask_flod_05.mp3",
+   "hash": "cee8ecd6c509",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 6.0
+  },
+  "ask_flod_06": {
+   "fil": "ask_flod_06.mp3",
+   "hash": "f25d1220d1a1",
+   "rost": "Schedar",
+   "satt": "voicestudio-batch",
+   "sek": 2.5
+  },
+  "ask_flod_07": {
+   "fil": "ask_flod_07.mp3",
+   "hash": "54b02240950e",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 0.6
+  },
+  "ask_flod_08": {
+   "fil": "ask_flod_08.mp3",
+   "hash": "528964aaf8ad",
+   "rost": "Schedar",
+   "satt": "voicestudio-batch",
+   "sek": 5.1
+  },
+  "ask_flod_09": {
+   "fil": "ask_flod_09.mp3",
+   "hash": "b713bc8ca0f6",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 3.9
+  },
+  "ask_flod_10": {
+   "fil": "ask_flod_10.mp3",
+   "hash": "8cb1cd7b28db",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 4.4
+  },
+  "ask_flod_11": {
+   "fil": "ask_flod_11.mp3",
+   "hash": "0a2b238f3a01",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 2.2
+  },
+  "ask_flod_12": {
+   "fil": "ask_flod_12.mp3",
+   "hash": "63247dfcde68",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 4.0
+  },
+  "ask_lager_01": {
+   "fil": "ask_lager_01.mp3",
+   "hash": "3c383ad9cebe",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 1.3
+  },
+  "ask_lager_02": {
+   "fil": "ask_lager_02.mp3",
+   "hash": "fc0afb530b48",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 3.5
+  },
+  "ask_lager_rop_bom": {
+   "fil": "ask_lager_rop_bom.mp3",
+   "hash": "5a82837e8b7b",
+   "rost": "Schedar",
+   "satt": "voicestudio-batch",
+   "sek": 3.6
+  },
+  "ask_lager_rop_framme": {
+   "fil": "ask_lager_rop_framme.mp3",
+   "hash": "e018fd5c12ae",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 3.8
+  },
+  "ask_lager_rop_kapten": {
+   "fil": "ask_lager_rop_kapten.mp3",
+   "hash": "9cb81906e138",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 3.6
+  },
+  "ask_lager_rop_lagtliv": {
+   "fil": "ask_lager_rop_lagtliv.mp3",
+   "hash": "1cf16db9015d",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "ask_lager_rop_nara": {
+   "fil": "ask_lager_rop_nara.mp3",
+   "hash": "2a77c76ad06c",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 2.2
+  },
+  "ask_lager_rop_strid": {
+   "fil": "ask_lager_rop_strid.mp3",
+   "hash": "e374640ee993",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 3.1
+  },
+  "ask_lager_rop_tunna": {
+   "fil": "ask_lager_rop_tunna.mp3",
+   "hash": "d3f0e23651a2",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "ask_lager_rop_vagn": {
+   "fil": "ask_lager_rop_vagn.mp3",
+   "hash": "1d00da3dbcef",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 6.5
+  },
+  "ask_lager_rop_vagn2": {
+   "fil": "ask_lager_rop_vagn2.mp3",
+   "hash": "a86851fcb976",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 2.3
+  },
+  "ask_lagerefter_01": {
+   "fil": "ask_lagerefter_01.mp3",
+   "hash": "57aaa26d2ed1",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 3.6
+  },
+  "ask_lagerefter_02": {
+   "fil": "ask_lagerefter_02.mp3",
+   "hash": "f3912b528460",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.7
+  },
+  "ask_lagerefter_03": {
+   "fil": "ask_lagerefter_03.mp3",
+   "hash": "9e5785d7b752",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 7.3
+  },
+  "ask_lagerefter_04": {
+   "fil": "ask_lagerefter_04.mp3",
+   "hash": "63705cb9d43f",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 3.5
+  },
+  "ask_lagerefter_05": {
+   "fil": "ask_lagerefter_05.mp3",
+   "hash": "3788f8b26da5",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 2.3
+  },
+  "ask_lagerefter_06": {
+   "fil": "ask_lagerefter_06.mp3",
+   "hash": "01cb7f02d005",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 12.6
+  },
+  "ask_over_01": {
+   "fil": "ask_over_01.mp3",
+   "hash": "ab6b431a8f5b",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 2.5
+  },
+  "ask_over_02": {
+   "fil": "ask_over_02.mp3",
+   "hash": "c4799ca2fbd4",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.1
+  },
+  "ask_over_03": {
+   "fil": "ask_over_03.mp3",
+   "hash": "dd2977089e1b",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 5.1
+  },
+  "ask_over_04": {
+   "fil": "ask_over_04.mp3",
+   "hash": "3c0dd67f51e9",
+   "rost": "Schedar",
+   "satt": "voicestudio-batch",
+   "sek": 2.2
+  },
+  "ask_rop_blod_1": {
+   "fil": "ask_rop_blod_1.mp3",
+   "hash": "11bc7618f035",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 3.7
+  },
+  "ask_rop_fri_1": {
+   "fil": "ask_rop_fri_1.mp3",
+   "hash": "331b74a3644e",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 4.0
+  },
+  "ask_rop_fri_2": {
+   "fil": "ask_rop_fri_2.mp3",
+   "hash": "a46483944c3b",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 4.5
+  },
+  "ask_rop_grepp_1": {
+   "fil": "ask_rop_grepp_1.mp3",
+   "hash": "0680d56b4fd6",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 1.9
+  },
+  "ask_rop_halv_1": {
+   "fil": "ask_rop_halv_1.mp3",
+   "hash": "ee494dcec1c4",
+   "rost": "Schedar",
+   "satt": "voicestudio-batch",
+   "sek": 5.4
+  },
+  "ask_rop_kajf_1": {
+   "fil": "ask_rop_kajf_1.mp3",
+   "hash": "dd7be7a7ed09",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 1.7
+  },
+  "ask_rop_kajf_2": {
+   "fil": "ask_rop_kajf_2.mp3",
+   "hash": "ba9783f6d035",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.9
+  },
+  "ask_rop_kajh_1": {
+   "fil": "ask_rop_kajh_1.mp3",
+   "hash": "d718cd76765a",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.3
+  },
+  "ask_rop_kajh_2": {
+   "fil": "ask_rop_kajh_2.mp3",
+   "hash": "103e5710db9f",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 1.7
+  },
+  "ask_rop_kajv_1": {
+   "fil": "ask_rop_kajv_1.mp3",
+   "hash": "072055ecbcb1",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.4
+  },
+  "ask_rop_kajv_2": {
+   "fil": "ask_rop_kajv_2.mp3",
+   "hash": "0d1de179512e",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 1.5
+  },
+  "ask_rop_luft_1": {
+   "fil": "ask_rop_luft_1.mp3",
+   "hash": "9489e0ec9b98",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 1.4
+  },
+  "ask_rop_nara_1": {
+   "fil": "ask_rop_nara_1.mp3",
+   "hash": "bb7ce44026cb",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.9
+  },
+  "ask_rop_pirf_1": {
+   "fil": "ask_rop_pirf_1.mp3",
+   "hash": "b72fdaa4b420",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 5.0
+  },
+  "ask_rop_pirh_1": {
+   "fil": "ask_rop_pirh_1.mp3",
+   "hash": "63a7bc249670",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 6.5
+  },
+  "ask_rop_pirv_1": {
+   "fil": "ask_rop_pirv_1.mp3",
+   "hash": "7e854832174c",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 5.5
+  },
+  "ask_rop_sten_1": {
+   "fil": "ask_rop_sten_1.mp3",
+   "hash": "294750031cd8",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.7
+  },
+  "ask_rop_stockv_1": {
+   "fil": "ask_rop_stockv_1.mp3",
+   "hash": "9f31681e9513",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 1.8
+  },
+  "ask_tempel_01": {
+   "fil": "ask_tempel_01.mp3",
+   "hash": "296951c2437e",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 10.7
+  },
+  "ask_tempel_02": {
+   "fil": "ask_tempel_02.mp3",
+   "hash": "b34943ee4ef4",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.8
+  },
+  "ask_tempel_03": {
+   "fil": "ask_tempel_03.mp3",
+   "hash": "c01779e3b5af",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 3.4
+  },
+  "ask_tempel_rop_bada": {
+   "fil": "ask_tempel_rop_bada.mp3",
+   "hash": "e67768adb5f8",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 4.1
+  },
+  "ask_tempel_rop_bossa": {
+   "fil": "ask_tempel_rop_bossa.mp3",
+   "hash": "78d451e59ddb",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 5.2
+  },
+  "ask_tempel_rop_dorr": {
+   "fil": "ask_tempel_rop_dorr.mp3",
+   "hash": "4572822ad015",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 0.9
+  },
+  "ask_tempel_rop_forsta": {
+   "fil": "ask_tempel_rop_forsta.mp3",
+   "hash": "4a22c7c09a1f",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 4.1
+  },
+  "ask_tempel_rop_fyllt": {
+   "fil": "ask_tempel_rop_fyllt.mp3",
+   "hash": "6566778b4746",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 3.2
+  },
+  "ask_tempel_rop_hopp": {
+   "fil": "ask_tempel_rop_hopp.mp3",
+   "hash": "754607daec87",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 4.3
+  },
+  "ask_tempel_rop_kapten": {
+   "fil": "ask_tempel_rop_kapten.mp3",
+   "hash": "7c18061cff5d",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 3.8
+  },
+  "ask_tempel_rop_last": {
+   "fil": "ask_tempel_rop_last.mp3",
+   "hash": "a8af8940062a",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 5.9
+  },
+  "ask_tempel_rop_mane": {
+   "fil": "ask_tempel_rop_mane.mp3",
+   "hash": "7c8c1f5bb199",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "ask_tempel_rop_port": {
+   "fil": "ask_tempel_rop_port.mp3",
+   "hash": "63f392896774",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 2.7
+  },
+  "ask_tempel_rop_port2": {
+   "fil": "ask_tempel_rop_port2.mp3",
+   "hash": "2841d779a646",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 7.6
+  },
+  "ask_tempel_rop_sol": {
+   "fil": "ask_tempel_rop_sol.mp3",
+   "hash": "6d43f6df6153",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.9
+  },
+  "ask_tempel_rop_spjut": {
+   "fil": "ask_tempel_rop_spjut.mp3",
+   "hash": "f95ae7916d22",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 5.8
+  },
+  "besok_brevet_1": {
+   "fil": "besok_brevet_1.mp3",
+   "hash": "ccf1f9dbfa9b",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.7
+  },
+  "besok_brevet_2": {
+   "fil": "besok_brevet_2.mp3",
+   "hash": "3cda323c3007",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 28.6
+  },
+  "besok_bron_1": {
+   "fil": "besok_bron_1.mp3",
+   "hash": "2c5268d7d061",
+   "rost": "Achird",
+   "satt": "voicestudio-batch",
+   "sek": 0.9
+  },
+  "besok_bron_2": {
+   "fil": "besok_bron_2.mp3",
+   "hash": "7cda50bacdbc",
+   "rost": "Achird",
+   "satt": "voicestudio-batch",
+   "sek": 13.3
+  },
+  "besok_krut_1": {
+   "fil": "besok_krut_1.mp3",
+   "hash": "961bb2c89747",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 0.5
+  },
+  "besok_krut_2": {
+   "fil": "besok_krut_2.mp3",
+   "hash": "b2557fa835e3",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 10.8
+  },
+  "besok_lappar_1": {
+   "fil": "besok_lappar_1.mp3",
+   "hash": "71a2cd1f52e8",
+   "rost": "Despina",
+   "satt": "voicestudio-batch",
+   "sek": 4.0
+  },
+  "besok_lappar_2": {
+   "fil": "besok_lappar_2.mp3",
+   "hash": "08616b3cbed0",
+   "rost": "Despina",
+   "satt": "voicestudio-batch",
+   "sek": 17.4
+  },
+  "besok_pampan_1": {
+   "fil": "besok_pampan_1.mp3",
+   "hash": "089ffb2bfa6a",
+   "rost": "Algenib",
+   "satt": "voicestudio-batch",
+   "sek": 1.9
+  },
+  "besok_pampan_2": {
+   "fil": "besok_pampan_2.mp3",
+   "hash": "c6e95b864104",
+   "rost": "Algenib",
+   "satt": "voicestudio-batch",
+   "sek": 15.6
+  },
+  "besok_pombero_1": {
+   "fil": "besok_pombero_1.mp3",
+   "hash": "8a0f4e142806",
+   "rost": "Zubenelgenubi",
+   "satt": "voicestudio-batch",
+   "sek": 1.1
+  },
+  "besok_pombero_2": {
+   "fil": "besok_pombero_2.mp3",
+   "hash": "64f355f15938",
+   "rost": "Zubenelgenubi",
+   "satt": "voicestudio-batch",
+   "sek": 22.7
+  },
+  "besok_sjukhuset_1": {
+   "fil": "besok_sjukhuset_1.mp3",
+   "hash": "2a3706b65d82",
+   "rost": "Vindemiatrix",
+   "satt": "voicestudio-batch",
+   "sek": 2.3
+  },
+  "besok_sjukhuset_2": {
+   "fil": "besok_sjukhuset_2.mp3",
+   "hash": "6733252323b0",
+   "rost": "Vindemiatrix",
+   "satt": "voicestudio-batch",
+   "sek": 20.2
+  },
+  "besok_templet_1": {
+   "fil": "besok_templet_1.mp3",
+   "hash": "6aae016818e8",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "besok_templet_2": {
+   "fil": "besok_templet_2.mp3",
+   "hash": "31d08b1432c5",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 38.6
+  },
+  "besok_typen_1": {
+   "fil": "besok_typen_1.mp3",
+   "hash": "f06c9e876a6e",
+   "rost": "Umbriel",
+   "satt": "voicestudio-batch",
+   "sek": 1.3
+  },
+  "besok_typen_2": {
+   "fil": "besok_typen_2.mp3",
+   "hash": "6befce279b24",
+   "rost": "Umbriel",
+   "satt": "voicestudio-batch",
+   "sek": 16.7
+  },
+  "besok_urquiza_1": {
+   "fil": "besok_urquiza_1.mp3",
+   "hash": "8b201295d67c",
+   "rost": "Fenrir",
+   "satt": "voicestudio-batch",
+   "sek": 2.0
+  },
+  "besok_urquiza_2": {
+   "fil": "besok_urquiza_2.mp3",
+   "hash": "825784b7568e",
+   "rost": "Fenrir",
+   "satt": "voicestudio-batch",
+   "sek": 20.3
+  },
+  "brief_bellaco": {
+   "fil": "brief_bellaco.mp3",
+   "hash": "e9e4e0ce62fd",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 27.5
+  },
+  "brief_curupayty": {
+   "fil": "brief_curupayty.mp3",
+   "hash": "a7a64a3e3c83",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 29.2
+  },
+  "brief_h_patria": {
+   "fil": "brief_h_patria.mp3",
+   "hash": "8fa875eab162",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 21.8
+  },
+  "brief_h_paysandu": {
+   "fil": "brief_h_paysandu.mp3",
+   "hash": "2a0d667292d9",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 45.5
+  },
+  "brief_riachuelo": {
+   "fil": "brief_riachuelo.mp3",
+   "hash": "66f308373c13",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 35.3
+  },
+  "brief_tuyuti": {
+   "fil": "brief_tuyuti.mp3",
+   "hash": "65c14c1af65e",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 27.7
+  },
+  "bud_borjan": {
+   "fil": "bud_borjan.mp3",
+   "hash": "f86b1f44def8",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 4.6
+  },
+  "bud_ja": {
+   "fil": "bud_ja.mp3",
+   "hash": "37810481e6de",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 2.2
+  },
+  "bud_langt": {
+   "fil": "bud_langt.mp3",
+   "hash": "52e332561c54",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 2.8
+  },
+  "bud_nara": {
+   "fil": "bud_nara.mp3",
+   "hash": "1754a43a58a0",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "bud_skriv": {
+   "fil": "bud_skriv.mp3",
+   "hash": "62ebf2f67627",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 3.9
+  },
+  "bud_tomt": {
+   "fil": "bud_tomt.mp3",
+   "hash": "1eca26908106",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 2.1
+  },
+  "efter_bellaco_lysande": {
+   "fil": "efter_bellaco_lysande.mp3",
+   "hash": "bddd4b2a75c2",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 14.1
+  },
+  "efter_bellaco_nederlag": {
+   "fil": "efter_bellaco_nederlag.mp3",
+   "hash": "d149f8fee236",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.1
+  },
+  "efter_bellaco_seger": {
+   "fil": "efter_bellaco_seger.mp3",
+   "hash": "52e3380ef612",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.1
+  },
+  "efter_bellaco_taktisk": {
+   "fil": "efter_bellaco_taktisk.mp3",
+   "hash": "7b352c1ebe71",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.7
+  },
+  "efter_curupayty_lysande": {
+   "fil": "efter_curupayty_lysande.mp3",
+   "hash": "cd3b782b9941",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.2
+  },
+  "efter_curupayty_nederlag": {
+   "fil": "efter_curupayty_nederlag.mp3",
+   "hash": "1df8addad854",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.8
+  },
+  "efter_curupayty_seger": {
+   "fil": "efter_curupayty_seger.mp3",
+   "hash": "6a49c818c48a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.6
+  },
+  "efter_curupayty_taktisk": {
+   "fil": "efter_curupayty_taktisk.mp3",
+   "hash": "cb9a8d49804c",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.9
+  },
+  "efter_h_patria_lysande": {
+   "fil": "efter_h_patria_lysande.mp3",
+   "hash": "30193089f258",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.2
+  },
+  "efter_h_patria_nederlag": {
+   "fil": "efter_h_patria_nederlag.mp3",
+   "hash": "8d2e87166bdf",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.4
+  },
+  "efter_h_patria_seger": {
+   "fil": "efter_h_patria_seger.mp3",
+   "hash": "b215603a1d77",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.5
+  },
+  "efter_h_patria_taktisk": {
+   "fil": "efter_h_patria_taktisk.mp3",
+   "hash": "fa35de669489",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.9
+  },
+  "efter_h_paysandu_lysande": {
+   "fil": "efter_h_paysandu_lysande.mp3",
+   "hash": "2d5d28ec7974",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 20.4
+  },
+  "efter_h_paysandu_nederlag": {
+   "fil": "efter_h_paysandu_nederlag.mp3",
+   "hash": "165870ab8cf5",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.2
+  },
+  "efter_h_paysandu_seger": {
+   "fil": "efter_h_paysandu_seger.mp3",
+   "hash": "e2664ae1c26b",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.6
+  },
+  "efter_h_paysandu_taktisk": {
+   "fil": "efter_h_paysandu_taktisk.mp3",
+   "hash": "b0d9afc66cb9",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.1
+  },
+  "efter_tuyuti_lysande": {
+   "fil": "efter_tuyuti_lysande.mp3",
+   "hash": "75e338a311f8",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.5
+  },
+  "efter_tuyuti_nederlag": {
+   "fil": "efter_tuyuti_nederlag.mp3",
+   "hash": "91966c222972",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.0
+  },
+  "efter_tuyuti_seger": {
+   "fil": "efter_tuyuti_seger.mp3",
+   "hash": "01cce2ecaf00",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.8
+  },
+  "efter_tuyuti_taktisk": {
+   "fil": "efter_tuyuti_taktisk.mp3",
+   "hash": "43cb8bef8ff5",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.4
+  },
+  "fest_b1": {
+   "fil": "fest_b1.mp3",
+   "hash": "df17bc0be864",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.7
+  },
+  "fest_b10": {
+   "fil": "fest_b10.mp3",
+   "hash": "4ae4214728f6",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.6
+  },
+  "fest_b11": {
+   "fil": "fest_b11.mp3",
+   "hash": "0c79e603c08b",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.9
+  },
+  "fest_b2": {
+   "fil": "fest_b2.mp3",
+   "hash": "943157f5a9ba",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.0
+  },
+  "fest_b3": {
+   "fil": "fest_b3.mp3",
+   "hash": "eef03721e7af",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.2
+  },
+  "fest_b4": {
+   "fil": "fest_b4.mp3",
+   "hash": "6b6387bfb58a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.4
+  },
+  "fest_b5": {
+   "fil": "fest_b5.mp3",
+   "hash": "e226e2c6ba44",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.3
+  },
+  "fest_b6": {
+   "fil": "fest_b6.mp3",
+   "hash": "ff4ce96e7697",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.2
+  },
+  "fest_b7": {
+   "fil": "fest_b7.mp3",
+   "hash": "6f2dfff4ace5",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.6
+  },
+  "fest_b8": {
+   "fil": "fest_b8.mp3",
+   "hash": "f13362872918",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.5
+  },
+  "fest_b9": {
+   "fil": "fest_b9.mp3",
+   "hash": "90337957f938",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.6
+  },
+  "forst_bellaco_3": {
+   "fil": "forst_bellaco_3.mp3",
+   "hash": "22690dd5c941",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 3.5
+  },
+  "forst_bellaco_5": {
+   "fil": "forst_bellaco_5.mp3",
+   "hash": "84553ef018c5",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 3.7
+  },
+  "forst_curupayty_4": {
+   "fil": "forst_curupayty_4.mp3",
+   "hash": "91eedf769213",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 3.7
+  },
+  "forst_tuyuti_3": {
+   "fil": "forst_tuyuti_3.mp3",
+   "hash": "00f1e09bec98",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 4.9
+  },
+  "fred_0_0d": {
+   "fil": "fred_0_0d.mp3",
+   "hash": "34770fd23c4f",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 3.6
+  },
+  "fred_0_0m": {
+   "fil": "fred_0_0m.mp3",
+   "hash": "362952364cb4",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 1.9
+  },
+  "fred_0_1b": {
+   "fil": "fred_0_1b.mp3",
+   "hash": "00d81ecdcfd9",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.6
+  },
+  "fred_0_1d": {
+   "fil": "fred_0_1d.mp3",
+   "hash": "216718ea4a3b",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 3.6
+  },
+  "fred_0_2d": {
+   "fil": "fred_0_2d.mp3",
+   "hash": "db0ca75b95e8",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "fred_0_2m": {
+   "fil": "fred_0_2m.mp3",
+   "hash": "9076875aec61",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 2.9
+  },
+  "fred_1_0d": {
+   "fil": "fred_1_0d.mp3",
+   "hash": "4f878fef58fa",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 5.1
+  },
+  "fred_1_0m": {
+   "fil": "fred_1_0m.mp3",
+   "hash": "cbf867776090",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 4.4
+  },
+  "fred_1_1d": {
+   "fil": "fred_1_1d.mp3",
+   "hash": "1e9e60a5cb05",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 6.1
+  },
+  "fred_1_1m": {
+   "fil": "fred_1_1m.mp3",
+   "hash": "2043e67e19bd",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 4.3
+  },
+  "fred_1_2b": {
+   "fil": "fred_1_2b.mp3",
+   "hash": "9c5429630397",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.1
+  },
+  "fred_1_2d": {
+   "fil": "fred_1_2d.mp3",
+   "hash": "2acaf39e49f2",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 2.1
+  },
+  "fred_2_0d": {
+   "fil": "fred_2_0d.mp3",
+   "hash": "f67557afc9ec",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "fred_2_0m": {
+   "fil": "fred_2_0m.mp3",
+   "hash": "05e874c57267",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "fred_2_1d": {
+   "fil": "fred_2_1d.mp3",
+   "hash": "01f715da7e3e",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 10.2
+  },
+  "fred_2_1m": {
+   "fil": "fred_2_1m.mp3",
+   "hash": "8d8afc882c10",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 4.2
+  },
+  "fred_2_1m_f": {
+   "fil": "fred_2_1m_f.mp3",
+   "hash": "d62d0a4a08bc",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "fred_2_2d": {
+   "fil": "fred_2_2d.mp3",
+   "hash": "ca5c7be4f3ef",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 4.3
+  },
+  "fred_2_2m": {
+   "fil": "fred_2_2m.mp3",
+   "hash": "e2e424d47e14",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 2.9
+  },
+  "fred_3_0d": {
+   "fil": "fred_3_0d.mp3",
+   "hash": "c4c136b2ad7a",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 3.6
+  },
+  "fred_3_0m": {
+   "fil": "fred_3_0m.mp3",
+   "hash": "2918cc86577e",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 3.9
+  },
+  "fred_3_1d": {
+   "fil": "fred_3_1d.mp3",
+   "hash": "02dbcaf2e8b2",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 8.8
+  },
+  "fred_3_1m": {
+   "fil": "fred_3_1m.mp3",
+   "hash": "32fd198609f1",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 3.8
+  },
+  "fred_3_1m_f": {
+   "fil": "fred_3_1m_f.mp3",
+   "hash": "29e259ef06fa",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "fred_3_2b": {
+   "fil": "fred_3_2b.mp3",
+   "hash": "1462b68c285d",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.6
+  },
+  "fred_3_2d": {
+   "fil": "fred_3_2d.mp3",
+   "hash": "844d199c1d59",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 1.5
+  },
+  "fred_b1": {
+   "fil": "fred_b1.mp3",
+   "hash": "c24d9d979a0a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.8
+  },
+  "fred_b2": {
+   "fil": "fred_b2.mp3",
+   "hash": "1f4f5e2835a1",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.6
+  },
+  "fred_b3": {
+   "fil": "fred_b3.mp3",
+   "hash": "efe27cc6ce73",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.6
+  },
+  "fred_b4": {
+   "fil": "fred_b4.mp3",
+   "hash": "502368b21e43",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.9
+  },
+  "fred_b5": {
+   "fil": "fred_b5.mp3",
+   "hash": "e333c6f20e6d",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.7
+  },
+  "fred_b6": {
+   "fil": "fred_b6.mp3",
+   "hash": "0928a2140416",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.0
+  },
+  "fred_intro1": {
+   "fil": "fred_intro1.mp3",
+   "hash": "5c4e6a960252",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 16.2
+  },
+  "fred_intro2": {
+   "fil": "fred_intro2.mp3",
+   "hash": "7a5d5047a9e7",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 16.2
+  },
+  "fred_intro3": {
+   "fil": "fred_intro3.mp3",
+   "hash": "20bd97557e10",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.6
+  },
+  "fred_ja": {
+   "fil": "fred_ja.mp3",
+   "hash": "91292b32f0f2",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 1.7
+  },
+  "fred_l0": {
+   "fil": "fred_l0.mp3",
+   "hash": "2a48e3b6cc4c",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 6.9
+  },
+  "fred_l1": {
+   "fil": "fred_l1.mp3",
+   "hash": "997a1916bd71",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 7.3
+  },
+  "fred_l2": {
+   "fil": "fred_l2.mp3",
+   "hash": "aca9a967ca5a",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 7.4
+  },
+  "fred_l3": {
+   "fil": "fred_l3.mp3",
+   "hash": "4d0ae8058644",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 9.3
+  },
+  "fred_l3_f": {
+   "fil": "fred_l3_f.mp3",
+   "hash": "1e39054ab38a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "fred_nej": {
+   "fil": "fred_nej.mp3",
+   "hash": "7e317e1d11d6",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 5.9
+  },
+  "fred_oppning_b": {
+   "fil": "fred_oppning_b.mp3",
+   "hash": "5adfda35ffb4",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.9
+  },
+  "inl_festen_1": {
+   "fil": "inl_festen_1.mp3",
+   "hash": "54026368af62",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 19.3
+  },
+  "inl_festen_2": {
+   "fil": "inl_festen_2.mp3",
+   "hash": "4310bae83c25",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 15.2
+  },
+  "inl_kanoter_1": {
+   "fil": "inl_kanoter_1.mp3",
+   "hash": "c5fe7cb23141",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 22.2
+  },
+  "inl_kanoter_2": {
+   "fil": "inl_kanoter_2.mp3",
+   "hash": "ad70a4c75dfe",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 16.4
+  },
+  "inl_kolera_1": {
+   "fil": "inl_kolera_1.mp3",
+   "hash": "54502d051872",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 15.1
+  },
+  "inl_kolera_2": {
+   "fil": "inl_kolera_2.mp3",
+   "hash": "3aae6a6af30b",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.4
+  },
+  "inl_kolera_3": {
+   "fil": "inl_kolera_3.mp3",
+   "hash": "1ac041cea3cb",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.2
+  },
+  "inl_passagen_1": {
+   "fil": "inl_passagen_1.mp3",
+   "hash": "2723db989f22",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 19.3
+  },
+  "inl_passagen_2": {
+   "fil": "inl_passagen_2.mp3",
+   "hash": "ddf77d066f2b",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.6
+  },
+  "intro_01": {
+   "fil": "intro_01.mp3",
+   "hash": "36099dbcce7e",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 16.1
+  },
+  "intro_02": {
+   "fil": "intro_02.mp3",
+   "hash": "d9cca04d8ddf",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.8
+  },
+  "intro_03": {
+   "fil": "intro_03.mp3",
+   "hash": "6c4e8138b79c",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 17.6
+  },
+  "intro_04": {
+   "fil": "intro_04.mp3",
+   "hash": "701fe156637f",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 25.3
+  },
+  "intro_05": {
+   "fil": "intro_05.mp3",
+   "hash": "a3c6353e84b0",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 15.5
+  },
+  "intro_06": {
+   "fil": "intro_06.mp3",
+   "hash": "3c026a4110bd",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 15.7
+  },
+  "intro_07": {
+   "fil": "intro_07.mp3",
+   "hash": "409c478245e9",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 21.2
+  },
+  "intro_08": {
+   "fil": "intro_08.mp3",
+   "hash": "df05013fc7d5",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.9
+  },
+  "intro_09": {
+   "fil": "intro_09.mp3",
+   "hash": "d4e235cfd903",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 19.5
+  },
+  "intro_10": {
+   "fil": "intro_10.mp3",
+   "hash": "ac0bad027ee8",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.9
+  },
+  "intro_11": {
+   "fil": "intro_11.mp3",
+   "hash": "b398a212b035",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.6
+  },
+  "kanot_1": {
+   "fil": "kanot_1.mp3",
+   "hash": "68143405025f",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 5.2
+  },
+  "kanot_2": {
+   "fil": "kanot_2.mp3",
+   "hash": "f1a9d83b5b2c",
+   "rost": "Algieba",
+   "satt": "voicestudio-batch",
+   "sek": 6.9
+  },
+  "kanot_3": {
+   "fil": "kanot_3.mp3",
+   "hash": "d9c025a3ffa3",
+   "rost": "Algieba",
+   "satt": "voicestudio-batch",
+   "sek": 4.4
+  },
+  "kanot_4": {
+   "fil": "kanot_4.mp3",
+   "hash": "19689c81e756",
+   "rost": "Algieba",
+   "satt": "voicestudio-batch",
+   "sek": 5.6
+  },
+  "kanot_5": {
+   "fil": "kanot_5.mp3",
+   "hash": "82882b21ac8b",
+   "rost": "Algieba",
+   "satt": "voicestudio-batch",
+   "sek": 2.4
+  },
+  "kanot_6": {
+   "fil": "kanot_6.mp3",
+   "hash": "4948446e8c05",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 5.5
+  },
+  "kanot_7": {
+   "fil": "kanot_7.mp3",
+   "hash": "66c9cef70549",
+   "rost": "Algieba",
+   "satt": "voicestudio-batch",
+   "sek": 4.4
+  },
+  "kanot_b1": {
+   "fil": "kanot_b1.mp3",
+   "hash": "d073f5295186",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.2
+  },
+  "kanot_b10": {
+   "fil": "kanot_b10.mp3",
+   "hash": "a98954f40df8",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.1
+  },
+  "kanot_b11": {
+   "fil": "kanot_b11.mp3",
+   "hash": "4aa22d0672d9",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.8
+  },
+  "kanot_b12": {
+   "fil": "kanot_b12.mp3",
+   "hash": "d06845e86f36",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.8
+  },
+  "kanot_b13": {
+   "fil": "kanot_b13.mp3",
+   "hash": "fc47b41389b0",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "kanot_b14": {
+   "fil": "kanot_b14.mp3",
+   "hash": "357a01f44614",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.1
+  },
+  "kanot_b2": {
+   "fil": "kanot_b2.mp3",
+   "hash": "e2f01c778ad9",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.9
+  },
+  "kanot_b3": {
+   "fil": "kanot_b3.mp3",
+   "hash": "0247a9557a54",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.5
+  },
+  "kanot_b4": {
+   "fil": "kanot_b4.mp3",
+   "hash": "7d4ff39820bb",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.8
+  },
+  "kanot_b5": {
+   "fil": "kanot_b5.mp3",
+   "hash": "6ea9c610b719",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.4
+  },
+  "kanot_b6": {
+   "fil": "kanot_b6.mp3",
+   "hash": "62abe1f27913",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.1
+  },
+  "kanot_b7": {
+   "fil": "kanot_b7.mp3",
+   "hash": "cc6f84b67b9a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.4
+  },
+  "kanot_b8": {
+   "fil": "kanot_b8.mp3",
+   "hash": "d629784bf0cd",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.2
+  },
+  "kanot_b9": {
+   "fil": "kanot_b9.mp3",
+   "hash": "33a1934c0aeb",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 1.9
+  },
+  "kolera_1": {
+   "fil": "kolera_1.mp3",
+   "hash": "1e7293c78268",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 7.4
+  },
+  "kolera_2": {
+   "fil": "kolera_2.mp3",
+   "hash": "b958083e63c6",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 6.6
+  },
+  "kolera_3": {
+   "fil": "kolera_3.mp3",
+   "hash": "fa8334309309",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 5.3
+  },
+  "kolera_4": {
+   "fil": "kolera_4.mp3",
+   "hash": "1bafda74f936",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "kolera_5": {
+   "fil": "kolera_5.mp3",
+   "hash": "f986f0da4047",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 4.7
+  },
+  "kolera_6": {
+   "fil": "kolera_6.mp3",
+   "hash": "25d406f0dc33",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 5.0
+  },
+  "kolera_7": {
+   "fil": "kolera_7.mp3",
+   "hash": "d690430dbd5f",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 2.5
+  },
+  "kolera_8": {
+   "fil": "kolera_8.mp3",
+   "hash": "ac9a1852172d",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 4.2
+  },
+  "krig_acosta_1": {
+   "fil": "krig_acosta_1.mp3",
+   "hash": "ccfe21965a75",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.3
+  },
+  "krig_acosta_2": {
+   "fil": "krig_acosta_2.mp3",
+   "hash": "0f0dd9c72845",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 27.3
+  },
+  "krig_acosta_3": {
+   "fil": "krig_acosta_3.mp3",
+   "hash": "e1856013448d",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.7
+  },
+  "krig_acosta_4": {
+   "fil": "krig_acosta_4.mp3",
+   "hash": "554712122a23",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.4
+  },
+  "krig_caxias_1": {
+   "fil": "krig_caxias_1.mp3",
+   "hash": "9a7760527ee7",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 22.8
+  },
+  "krig_caxias_2": {
+   "fil": "krig_caxias_2.mp3",
+   "hash": "51608d59155b",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 14.2
+  },
+  "krig_caxias_3": {
+   "fil": "krig_caxias_3.mp3",
+   "hash": "eb0d1b317208",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.9
+  },
+  "krig_h_brevet_1": {
+   "fil": "krig_h_brevet_1.mp3",
+   "hash": "b4a05e1e87dc",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 18.9
+  },
+  "krig_h_brevet_2": {
+   "fil": "krig_h_brevet_2.mp3",
+   "hash": "08f1f4020d97",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.8
+  },
+  "krig_h_stanna_1": {
+   "fil": "krig_h_stanna_1.mp3",
+   "hash": "c2304b8ad259",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 15.9
+  },
+  "krig_h_stanna_2": {
+   "fil": "krig_h_stanna_2.mp3",
+   "hash": "2070b26d9af8",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 15.5
+  },
+  "krig_medlarna_1": {
+   "fil": "krig_medlarna_1.mp3",
+   "hash": "f0cccae7c0a0",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.1
+  },
+  "krig_medlarna_2": {
+   "fil": "krig_medlarna_2.mp3",
+   "hash": "850aadabd780",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.1
+  },
+  "krig_order_uruguaiana_1": {
+   "fil": "krig_order_uruguaiana_1.mp3",
+   "hash": "ce0b80911800",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 14.7
+  },
+  "krig_order_uruguaiana_2": {
+   "fil": "krig_order_uruguaiana_2.mp3",
+   "hash": "31be0271d27b",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.4
+  },
+  "krig_order_yatay_1": {
+   "fil": "krig_order_yatay_1.mp3",
+   "hash": "94d88c06d468",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.9
+  },
+  "krig_order_yatay_2": {
+   "fil": "krig_order_yatay_2.mp3",
+   "hash": "460e49482d90",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.6
+  },
+  "krig_prolog_1": {
+   "fil": "krig_prolog_1.mp3",
+   "hash": "99c55655e031",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 20.5
+  },
+  "krig_taltet_1": {
+   "fil": "krig_taltet_1.mp3",
+   "hash": "ec8164e4b1cf",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 22.5
+  },
+  "krig_taltet_2": {
+   "fil": "krig_taltet_2.mp3",
+   "hash": "7d184b343d6a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.5
+  },
+  "krig_val_budet_1": {
+   "fil": "krig_val_budet_1.mp3",
+   "hash": "e3ec0b6d6a11",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.2
+  },
+  "krig_val_budet_2": {
+   "fil": "krig_val_budet_2.mp3",
+   "hash": "1f8f33ab7538",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.4
+  },
+  "krig_val_curupayty_1": {
+   "fil": "krig_val_curupayty_1.mp3",
+   "hash": "52d47705d868",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.0
+  },
+  "krig_val_curupayty_2": {
+   "fil": "krig_val_curupayty_2.mp3",
+   "hash": "97f720a618ae",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 1.0
+  },
+  "krig_val_kolonn_1": {
+   "fil": "krig_val_kolonn_1.mp3",
+   "hash": "ad10809cf316",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 15.6
+  },
+  "krig_val_kolonn_2": {
+   "fil": "krig_val_kolonn_2.mp3",
+   "hash": "a28e51b04454",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.0
+  },
+  "krig_val_lopez_1": {
+   "fil": "krig_val_lopez_1.mp3",
+   "hash": "1e59642bbc62",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.3
+  },
+  "krig_val_lopez_2": {
+   "fil": "krig_val_lopez_2.mp3",
+   "hash": "901e873542db",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "krig_val_ns_1": {
+   "fil": "krig_val_ns_1.mp3",
+   "hash": "6bab55636489",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 19.5
+  },
+  "krig_val_ns_2": {
+   "fil": "krig_val_ns_2.mp3",
+   "hash": "313d71f5375b",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.3
+  },
+  "maskin_eldare": {
+   "fil": "maskin_eldare.mp3",
+   "hash": "f20e9f45bab8",
+   "rost": "Umbriel",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "maskin_framme": {
+   "fil": "maskin_framme.mp3",
+   "hash": "bf94a694e5c4",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 3.7
+  },
+  "mitre_0_0b": {
+   "fil": "mitre_0_0b.mp3",
+   "hash": "288850d97944",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 14.3
+  },
+  "mitre_0_1b": {
+   "fil": "mitre_0_1b.mp3",
+   "hash": "37445afdd3d4",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 15.9
+  },
+  "mitre_0_2b": {
+   "fil": "mitre_0_2b.mp3",
+   "hash": "fee567070288",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.2
+  },
+  "mitre_1_0m": {
+   "fil": "mitre_1_0m.mp3",
+   "hash": "37313644a0a8",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 4.8
+  },
+  "mitre_1_0m_f": {
+   "fil": "mitre_1_0m_f.mp3",
+   "hash": "52223a0d7a5f",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.2
+  },
+  "mitre_1_1m": {
+   "fil": "mitre_1_1m.mp3",
+   "hash": "3f04f734fc2f",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 4.4
+  },
+  "mitre_1_1m_f": {
+   "fil": "mitre_1_1m_f.mp3",
+   "hash": "73bf61f76194",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.8
+  },
+  "mitre_1_2m": {
+   "fil": "mitre_1_2m.mp3",
+   "hash": "59327aa9a420",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 3.3
+  },
+  "mitre_1_2m_f": {
+   "fil": "mitre_1_2m_f.mp3",
+   "hash": "a727f8588db8",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.4
+  },
+  "mitre_2_0d": {
+   "fil": "mitre_2_0d.mp3",
+   "hash": "9580ac68bc49",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 5.8
+  },
+  "mitre_2_0m": {
+   "fil": "mitre_2_0m.mp3",
+   "hash": "7ca0ca515769",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 1.2
+  },
+  "mitre_2_0m_e": {
+   "fil": "mitre_2_0m_e.mp3",
+   "hash": "4bb9bc41c65a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.4
+  },
+  "mitre_2_1d": {
+   "fil": "mitre_2_1d.mp3",
+   "hash": "d4114a4897a0",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 6.4
+  },
+  "mitre_2_1m": {
+   "fil": "mitre_2_1m.mp3",
+   "hash": "00b5a774d0f1",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 3.9
+  },
+  "mitre_2_1m_e": {
+   "fil": "mitre_2_1m_e.mp3",
+   "hash": "263562522ca3",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.4
+  },
+  "mitre_2_1m_f": {
+   "fil": "mitre_2_1m_f.mp3",
+   "hash": "62d78c40dde7",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "mitre_2_2d": {
+   "fil": "mitre_2_2d.mp3",
+   "hash": "551c521281e3",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 3.5
+  },
+  "mitre_2_2m": {
+   "fil": "mitre_2_2m.mp3",
+   "hash": "22f5f3abb1ef",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 5.7
+  },
+  "mitre_2_2m_f": {
+   "fil": "mitre_2_2m_f.mp3",
+   "hash": "b4275d65cafb",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.9
+  },
+  "mitre_3_0m": {
+   "fil": "mitre_3_0m.mp3",
+   "hash": "87620cf7bdb5",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 6.1
+  },
+  "mitre_3_0m_e": {
+   "fil": "mitre_3_0m_e.mp3",
+   "hash": "2a7ebbb3dba4",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.2
+  },
+  "mitre_3_1m": {
+   "fil": "mitre_3_1m.mp3",
+   "hash": "1e7ef917ea4b",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 5.4
+  },
+  "mitre_3_1m_f": {
+   "fil": "mitre_3_1m_f.mp3",
+   "hash": "1fee45eb25f7",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.9
+  },
+  "mitre_3_2m": {
+   "fil": "mitre_3_2m.mp3",
+   "hash": "0f9c10eea5dd",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 1.0
+  },
+  "mitre_3_2m_e": {
+   "fil": "mitre_3_2m_e.mp3",
+   "hash": "e03c2565c2c3",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.5
+  },
+  "mitre_3_3m": {
+   "fil": "mitre_3_3m.mp3",
+   "hash": "4a6fd63e88a6",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 5.7
+  },
+  "mitre_4_0m": {
+   "fil": "mitre_4_0m.mp3",
+   "hash": "bb8d31f47274",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 3.9
+  },
+  "mitre_4_0m_f": {
+   "fil": "mitre_4_0m_f.mp3",
+   "hash": "ba4489d0a64a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.1
+  },
+  "mitre_4_1d": {
+   "fil": "mitre_4_1d.mp3",
+   "hash": "7a381bf34b52",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 4.8
+  },
+  "mitre_4_1m": {
+   "fil": "mitre_4_1m.mp3",
+   "hash": "66ba9b2ddecf",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 7.3
+  },
+  "mitre_4_1m_f": {
+   "fil": "mitre_4_1m_f.mp3",
+   "hash": "5858c6bd239f",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 1.9
+  },
+  "mitre_4_2m": {
+   "fil": "mitre_4_2m.mp3",
+   "hash": "5ce8b9b9c66c",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "mitre_4_2m_f": {
+   "fil": "mitre_4_2m_f.mp3",
+   "hash": "7ef6cdd7e55c",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 1.8
+  },
+  "mitre_5_0d": {
+   "fil": "mitre_5_0d.mp3",
+   "hash": "84b616930bba",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 5.0
+  },
+  "mitre_5_0m": {
+   "fil": "mitre_5_0m.mp3",
+   "hash": "122273f42b02",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 1.2
+  },
+  "mitre_5_0m_e": {
+   "fil": "mitre_5_0m_e.mp3",
+   "hash": "c480f17fcf36",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.4
+  },
+  "mitre_5_0m_f": {
+   "fil": "mitre_5_0m_f.mp3",
+   "hash": "a40b84c218c8",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.3
+  },
+  "mitre_5_1d": {
+   "fil": "mitre_5_1d.mp3",
+   "hash": "0b1a18c3bf32",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 5.0
+  },
+  "mitre_5_1m": {
+   "fil": "mitre_5_1m.mp3",
+   "hash": "b79799b0e0a7",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 4.3
+  },
+  "mitre_5_1m_f": {
+   "fil": "mitre_5_1m_f.mp3",
+   "hash": "7c8799263392",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.5
+  },
+  "mitre_5_2d": {
+   "fil": "mitre_5_2d.mp3",
+   "hash": "94a9a5dc255f",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 3.9
+  },
+  "mitre_5_2m": {
+   "fil": "mitre_5_2m.mp3",
+   "hash": "99e3f1406e6a",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 4.9
+  },
+  "mitre_5_2m_e": {
+   "fil": "mitre_5_2m_e.mp3",
+   "hash": "7bbd5f22a2c9",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.0
+  },
+  "mitre_6_0d": {
+   "fil": "mitre_6_0d.mp3",
+   "hash": "0f62e707ac0e",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 3.1
+  },
+  "mitre_6_0m": {
+   "fil": "mitre_6_0m.mp3",
+   "hash": "1670346f539d",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 4.0
+  },
+  "mitre_6_1d": {
+   "fil": "mitre_6_1d.mp3",
+   "hash": "dbdc853974bd",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 2.8
+  },
+  "mitre_6_1m": {
+   "fil": "mitre_6_1m.mp3",
+   "hash": "f4bd9b9dc6fd",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "mitre_6_1m_e": {
+   "fil": "mitre_6_1m_e.mp3",
+   "hash": "e7ed4394fb0e",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.0
+  },
+  "mitre_6_2d": {
+   "fil": "mitre_6_2d.mp3",
+   "hash": "b2e9713690a2",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 3.7
+  },
+  "mitre_6_2m": {
+   "fil": "mitre_6_2m.mp3",
+   "hash": "a08055686a69",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 3.5
+  },
+  "mitre_7_0b": {
+   "fil": "mitre_7_0b.mp3",
+   "hash": "52f8935a4e01",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.8
+  },
+  "mitre_7_1b": {
+   "fil": "mitre_7_1b.mp3",
+   "hash": "70398f6dbfeb",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.8
+  },
+  "mitre_7_2m": {
+   "fil": "mitre_7_2m.mp3",
+   "hash": "8c5372eb202d",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 2.8
+  },
+  "mitre_7_2m_e": {
+   "fil": "mitre_7_2m_e.mp3",
+   "hash": "7b703588c765",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 0.9
+  },
+  "mitre_7_2m_f": {
+   "fil": "mitre_7_2m_f.mp3",
+   "hash": "b200cfeb7e16",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 1.4
+  },
+  "mitre_intro1": {
+   "fil": "mitre_intro1.mp3",
+   "hash": "89015f8cc194",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 16.8
+  },
+  "mitre_intro2": {
+   "fil": "mitre_intro2.mp3",
+   "hash": "cd95b9e89ad2",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.1
+  },
+  "mitre_l2": {
+   "fil": "mitre_l2.mp3",
+   "hash": "9eca8353d6b1",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 11.2
+  },
+  "mitre_l2_e": {
+   "fil": "mitre_l2_e.mp3",
+   "hash": "342b7360867e",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.8
+  },
+  "mitre_l5": {
+   "fil": "mitre_l5.mp3",
+   "hash": "3bf65c1aae26",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 5.0
+  },
+  "mitre_l5_f": {
+   "fil": "mitre_l5_f.mp3",
+   "hash": "809bab3bdf23",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.3
+  },
+  "mitre_lage0": {
+   "fil": "mitre_lage0.mp3",
+   "hash": "9930bc21b11b",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.8
+  },
+  "mitre_lage1": {
+   "fil": "mitre_lage1.mp3",
+   "hash": "bae3e0a415af",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.7
+  },
+  "mitre_lage3": {
+   "fil": "mitre_lage3.mp3",
+   "hash": "f91444260f14",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.0
+  },
+  "mitre_lage4": {
+   "fil": "mitre_lage4.mp3",
+   "hash": "1b457bb3d253",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.0
+  },
+  "mitre_lage6": {
+   "fil": "mitre_lage6.mp3",
+   "hash": "31c4c7e62af1",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.2
+  },
+  "mitre_lage7": {
+   "fil": "mitre_lage7.mp3",
+   "hash": "5bc5dfeea063",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.8
+  },
+  "mitre_oppning": {
+   "fil": "mitre_oppning.mp3",
+   "hash": "9ad622f15f7b",
+   "rost": "Sadaltager",
+   "satt": "voicestudio-batch",
+   "sek": 4.0
+  },
+  "mitre_oppning_f": {
+   "fil": "mitre_oppning_f.mp3",
+   "hash": "d42ae41e9360",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.6
+  },
+  "mitre_slut_inget1": {
+   "fil": "mitre_slut_inget1.mp3",
+   "hash": "453fa1ebac6f",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.5
+  },
+  "mitre_slut_inget2": {
+   "fil": "mitre_slut_inget2.mp3",
+   "hash": "3c198621b1c0",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.6
+  },
+  "mitre_slut_lofte1": {
+   "fil": "mitre_slut_lofte1.mp3",
+   "hash": "638a7f37f4db",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.2
+  },
+  "mitre_slut_lofte2": {
+   "fil": "mitre_slut_lofte2.mp3",
+   "hash": "e2ccdba3e332",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 18.0
+  },
+  "mitre_slut_lofte3": {
+   "fil": "mitre_slut_lofte3.mp3",
+   "hash": "3e68f85eed2a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.7
+  },
+  "mitre_slut_vill1": {
+   "fil": "mitre_slut_vill1.mp3",
+   "hash": "5599f0618d33",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.5
+  },
+  "mitre_slut_vill2": {
+   "fil": "mitre_slut_vill2.mp3",
+   "hash": "6706e644a596",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.2
+  },
+  "resa_grund": {
+   "fil": "resa_grund.mp3",
+   "hash": "1d059a3fd2d6",
+   "rost": "Zubenelgenubi",
+   "satt": "voicestudio-batch",
+   "sek": 3.1
+  },
+  "resa_kanon": {
+   "fil": "resa_kanon.mp3",
+   "hash": "5ff24f9fefcb",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 3.6
+  },
+  "resa_krock": {
+   "fil": "resa_krock.mp3",
+   "hash": "e1a931c90f8b",
+   "rost": "Zubenelgenubi",
+   "satt": "voicestudio-batch",
+   "sek": 4.2
+  },
+  "resa_samtal_01": {
+   "fil": "resa_samtal_01.mp3",
+   "hash": "73cdabb14f26",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 45.5
+  },
+  "resa_samtal_02": {
+   "fil": "resa_samtal_02.mp3",
+   "hash": "856e3c3df6fd",
+   "rost": "Algenib",
+   "satt": "voicestudio-batch",
+   "sek": 52.4
+  },
+  "resa_samtal_03": {
+   "fil": "resa_samtal_03.mp3",
+   "hash": "6b814a2cc7c9",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 22.7
+  },
+  "resa_samtal_04": {
+   "fil": "resa_samtal_04.mp3",
+   "hash": "0118213a5ddd",
+   "rost": "Algenib",
+   "satt": "voicestudio-batch",
+   "sek": 47.6
+  },
+  "resa_tyst": {
+   "fil": "resa_tyst.mp3",
+   "hash": "427184d02b15",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 2.4
+  },
+  "resa_vand": {
+   "fil": "resa_vand.mp3",
+   "hash": "c26850e7f8e3",
+   "rost": "Achird",
+   "satt": "voicestudio-batch",
+   "sek": 2.3
+  },
+  "sjh_alto": {
+   "fil": "sjh_alto.mp3",
+   "hash": "d7fe06a23638",
+   "rost": "Rasalgethi",
+   "satt": "voicestudio-batch",
+   "sek": 1.6
+  },
+  "sjh_as1": {
+   "fil": "sjh_as1.mp3",
+   "hash": "32f7655ebfa4",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.7
+  },
+  "sjh_as2": {
+   "fil": "sjh_as2.mp3",
+   "hash": "cf4c793f42ca",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.7
+  },
+  "sjh_blek1": {
+   "fil": "sjh_blek1.mp3",
+   "hash": "0154d3720999",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.1
+  },
+  "sjh_blek2": {
+   "fil": "sjh_blek2.mp3",
+   "hash": "f187581db58b",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 5.5
+  },
+  "sjh_efter": {
+   "fil": "sjh_efter.mp3",
+   "hash": "df9360ec08d3",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.9
+  },
+  "sjh_famn1": {
+   "fil": "sjh_famn1.mp3",
+   "hash": "3240da9ab03d",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.6
+  },
+  "sjh_famn2": {
+   "fil": "sjh_famn2.mp3",
+   "hash": "8bd2e746487f",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.2
+  },
+  "sjh_famn3": {
+   "fil": "sjh_famn3.mp3",
+   "hash": "0c5242c6b293",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.2
+  },
+  "sjh_fange1": {
+   "fil": "sjh_fange1.mp3",
+   "hash": "0f8f8e3837ee",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.7
+  },
+  "sjh_fange2": {
+   "fil": "sjh_fange2.mp3",
+   "hash": "d6790d4b1504",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.8
+  },
+  "sjh_fange3": {
+   "fil": "sjh_fange3.mp3",
+   "hash": "20dda32d4e45",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 0.9
+  },
+  "sjh_fange4": {
+   "fil": "sjh_fange4.mp3",
+   "hash": "7d99aeb5e052",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.6
+  },
+  "sjh_fangen": {
+   "fil": "sjh_fangen.mp3",
+   "hash": "e1e8edc0e450",
+   "rost": "Algieba",
+   "satt": "voicestudio-batch",
+   "sek": 5.3
+  },
+  "sjh_hand": {
+   "fil": "sjh_hand.mp3",
+   "hash": "daafa1f50f82",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.6
+  },
+  "sjh_in1": {
+   "fil": "sjh_in1.mp3",
+   "hash": "dfd07e1c7c41",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 18.5
+  },
+  "sjh_in2": {
+   "fil": "sjh_in2.mp3",
+   "hash": "57f13e704eb8",
+   "rost": "Vindemiatrix",
+   "satt": "voicestudio-batch",
+   "sek": 7.0
+  },
+  "sjh_in3": {
+   "fil": "sjh_in3.mp3",
+   "hash": "a176e50fd4d7",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.9
+  },
+  "sjh_kast": {
+   "fil": "sjh_kast.mp3",
+   "hash": "d404a67c745f",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.8
+  },
+  "sjh_kok1": {
+   "fil": "sjh_kok1.mp3",
+   "hash": "fea690b7a430",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.7
+  },
+  "sjh_kok2": {
+   "fil": "sjh_kok2.mp3",
+   "hash": "d0f17f7820ca",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.3
+  },
+  "sjh_kok3": {
+   "fil": "sjh_kok3.mp3",
+   "hash": "2e9a95931b92",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "sjh_kok4": {
+   "fil": "sjh_kok4.mp3",
+   "hash": "62076e4b34e9",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 6.1
+  },
+  "sjh_kok5": {
+   "fil": "sjh_kok5.mp3",
+   "hash": "d86260257428",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.9
+  },
+  "sjh_lager1": {
+   "fil": "sjh_lager1.mp3",
+   "hash": "f8a9e2b2a9b5",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.5
+  },
+  "sjh_lager2": {
+   "fil": "sjh_lager2.mp3",
+   "hash": "bd0f9776121a",
+   "rost": "Rasalgethi",
+   "satt": "voicestudio-batch",
+   "sek": 7.9
+  },
+  "sjh_lager3": {
+   "fil": "sjh_lager3.mp3",
+   "hash": "c1d6ab7cc7e8",
+   "rost": "Rasalgethi",
+   "satt": "voicestudio-batch",
+   "sek": 10.9
+  },
+  "sjh_lager4": {
+   "fil": "sjh_lager4.mp3",
+   "hash": "4e65575c024e",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 1.8
+  },
+  "sjh_liten": {
+   "fil": "sjh_liten.mp3",
+   "hash": "5762220fc0a9",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 7.0
+  },
+  "sjh_lofte1": {
+   "fil": "sjh_lofte1.mp3",
+   "hash": "4b6ddd4422a9",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 4.2
+  },
+  "sjh_lofte2": {
+   "fil": "sjh_lofte2.mp3",
+   "hash": "1ccafb0c988b",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.3
+  },
+  "sjh_lofte3": {
+   "fil": "sjh_lofte3.mp3",
+   "hash": "b46e031df45e",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.8
+  },
+  "sjh_lyft1": {
+   "fil": "sjh_lyft1.mp3",
+   "hash": "48780790ef01",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "sjh_lyft2": {
+   "fil": "sjh_lyft2.mp3",
+   "hash": "036efe1daf07",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.1
+  },
+  "sjh_ogon": {
+   "fil": "sjh_ogon.mp3",
+   "hash": "87fc4e0f76f4",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.2
+  },
+  "sjh_ont1": {
+   "fil": "sjh_ont1.mp3",
+   "hash": "887c0f89651a",
+   "rost": "Achernar",
+   "satt": "voicestudio-batch",
+   "sek": 1.4
+  },
+  "sjh_ont2": {
+   "fil": "sjh_ont2.mp3",
+   "hash": "182944d4bbbd",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 2.5
+  },
+  "sjh_ont3": {
+   "fil": "sjh_ont3.mp3",
+   "hash": "93fcd40872a7",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.3
+  },
+  "sjh_port1": {
+   "fil": "sjh_port1.mp3",
+   "hash": "f5ec09a838eb",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.6
+  },
+  "sjh_port2": {
+   "fil": "sjh_port2.mp3",
+   "hash": "575201c140f6",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.1
+  },
+  "sjh_port3": {
+   "fil": "sjh_port3.mp3",
+   "hash": "405f38a3e04f",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 14.3
+  },
+  "sjh_port4": {
+   "fil": "sjh_port4.mp3",
+   "hash": "28f599c9712a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.6
+  },
+  "sjh_port5": {
+   "fil": "sjh_port5.mp3",
+   "hash": "dea9a059ed5e",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.6
+  },
+  "sjh_reser": {
+   "fil": "sjh_reser.mp3",
+   "hash": "6d1983be3749",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.2
+  },
+  "sjh_rojas1": {
+   "fil": "sjh_rojas1.mp3",
+   "hash": "da911cf404bf",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 1.1
+  },
+  "sjh_rojas2": {
+   "fil": "sjh_rojas2.mp3",
+   "hash": "8adcb72057e3",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 6.8
+  },
+  "sjh_rojas3": {
+   "fil": "sjh_rojas3.mp3",
+   "hash": "fcf1523dc27d",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 9.3
+  },
+  "sjh_tom": {
+   "fil": "sjh_tom.mp3",
+   "hash": "63c07aa1db7a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.5
+  },
+  "sjh_tystforst": {
+   "fil": "sjh_tystforst.mp3",
+   "hash": "2b1c9e101338",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 5.9
+  },
+  "sjh_ut1": {
+   "fil": "sjh_ut1.mp3",
+   "hash": "0dec677a38fb",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.4
+  },
+  "sjh_ut2": {
+   "fil": "sjh_ut2.mp3",
+   "hash": "1d945825cacb",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.3
+  },
+  "sjh_ut3": {
+   "fil": "sjh_ut3.mp3",
+   "hash": "707c86334f00",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.6
+  },
+  "sjh_ut4": {
+   "fil": "sjh_ut4.mp3",
+   "hash": "f379a3ba6303",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 2.4
+  },
+  "sjh_vag1": {
+   "fil": "sjh_vag1.mp3",
+   "hash": "c01dab40234e",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.8
+  },
+  "sjh_vag2": {
+   "fil": "sjh_vag2.mp3",
+   "hash": "95ecbd7ee540",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.7
+  },
+  "sjh_vag3": {
+   "fil": "sjh_vag3.mp3",
+   "hash": "eb05a89d3f4e",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.8
+  },
+  "sjh_vag4": {
+   "fil": "sjh_vag4.mp3",
+   "hash": "a83eaa7f1f58",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.9
+  },
+  "sjh_vag5": {
+   "fil": "sjh_vag5.mp3",
+   "hash": "3cf99770cecc",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.4
+  },
+  "sjh_vag6": {
+   "fil": "sjh_vag6.mp3",
+   "hash": "fb92b06bcb73",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.3
+  },
+  "sjh_vag7": {
+   "fil": "sjh_vag7.mp3",
+   "hash": "f37400fc7cb4",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.5
+  },
+  "sjh_vagg": {
+   "fil": "sjh_vagg.mp3",
+   "hash": "04ab32799391",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.0
+  },
+  "sjo_aentring": {
+   "fil": "sjo_aentring.mp3",
+   "hash": "4e0c6595f366",
+   "rost": "Fenrir",
+   "satt": "voicestudio-batch",
+   "sek": 2.7
+  },
+  "sjo_anfall": {
+   "fil": "sjo_anfall.mp3",
+   "hash": "4980769b5b25",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 3.3
+  },
+  "sjo_barroso": {
+   "fil": "sjo_barroso.mp3",
+   "hash": "cbd754d4813e",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 5.3
+  },
+  "sjo_eld": {
+   "fil": "sjo_eld.mp3",
+   "hash": "2d1ad146c9b6",
+   "rost": "Fenrir",
+   "satt": "voicestudio-batch",
+   "sek": 0.8
+  },
+  "sjo_erovrad": {
+   "fil": "sjo_erovrad.mp3",
+   "hash": "0e777821a008",
+   "rost": "Zubenelgenubi",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "sjo_grund": {
+   "fil": "sjo_grund.mp3",
+   "hash": "1a043c51f4a4",
+   "rost": "Zubenelgenubi",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "sjo_loss": {
+   "fil": "sjo_loss.mp3",
+   "hash": "58abeba40c15",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 2.0
+  },
+  "sjo_sjunker": {
+   "fil": "sjo_sjunker.mp3",
+   "hash": "70a509766c21",
+   "rost": "Zubenelgenubi",
+   "satt": "voicestudio-batch",
+   "sek": 2.5
+  },
+  "sjo_slut": {
+   "fil": "sjo_slut.mp3",
+   "hash": "11d7ee918e61",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 8.3
+  },
+  "sjo_traff": {
+   "fil": "sjo_traff.mp3",
+   "hash": "f248c6a341f0",
+   "rost": "Zubenelgenubi",
+   "satt": "voicestudio-batch",
+   "sek": 1.8
+  },
+  "slut_demokrati": {
+   "fil": "slut_demokrati.mp3",
+   "hash": "e0f1f73db466",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 46.1
+  },
+  "slut_diplomati": {
+   "fil": "slut_diplomati.mp3",
+   "hash": "e3590cba5b8a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 51.0
+  },
+  "slut_dolt": {
+   "fil": "slut_dolt.mp3",
+   "hash": "36bbb25645e4",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 34.0
+  },
+  "slut_exil": {
+   "fil": "slut_exil.mp3",
+   "hash": "717b7207a416",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 35.4
+  },
+  "slut_fred_1866": {
+   "fil": "slut_fred_1866.mp3",
+   "hash": "5e77787be29e",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 34.4
+  },
+  "slut_fred_land": {
+   "fil": "slut_fred_land.mp3",
+   "hash": "23c90e72a14e",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 19.9
+  },
+  "slut_fred_lopez": {
+   "fil": "slut_fred_lopez.mp3",
+   "hash": "69a36344c90a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 20.4
+  },
+  "slut_historia": {
+   "fil": "slut_historia.mp3",
+   "hash": "2e99bd74a718",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 43.8
+  },
+  "slut_mildare": {
+   "fil": "slut_mildare.mp3",
+   "hash": "1eb248b93716",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 40.9
+  },
+  "slut_militar": {
+   "fil": "slut_militar.mp3",
+   "hash": "6cd9372f9737",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 53.4
+  },
+  "slut_sjukhus": {
+   "fil": "slut_sjukhus.mp3",
+   "hash": "7b21f72ad2ea",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 19.8
+  },
+  "slut_station_bordet": {
+   "fil": "slut_station_bordet.mp3",
+   "hash": "61fcabce8892",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.8
+  },
+  "slut_station_flickan": {
+   "fil": "slut_station_flickan.mp3",
+   "hash": "f2cca2ecf7c7",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.1
+  },
+  "slut_station_folket": {
+   "fil": "slut_station_folket.mp3",
+   "hash": "b246f1a384a7",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.7
+  },
+  "slut_station_historia": {
+   "fil": "slut_station_historia.mp3",
+   "hash": "1ba1b4e598c0",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.1
+  },
+  "slut_station_mildare": {
+   "fil": "slut_station_mildare.mp3",
+   "hash": "a6962fc781b7",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.2
+  },
+  "slut_station_svard": {
+   "fil": "slut_station_svard.mp3",
+   "hash": "ad840f2db090",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.8
+  },
+  "slutkort_festen_1": {
+   "fil": "slutkort_festen_1.mp3",
+   "hash": "f0613557d0d9",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 20.9
+  },
+  "slutkort_festen_2": {
+   "fil": "slutkort_festen_2.mp3",
+   "hash": "494d591f0594",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 22.3
+  },
+  "slutkort_kanoter_1": {
+   "fil": "slutkort_kanoter_1.mp3",
+   "hash": "8e00a86c1b9f",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.9
+  },
+  "slutkort_kanoter_2": {
+   "fil": "slutkort_kanoter_2.mp3",
+   "hash": "c8600a4c1dd1",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.4
+  },
+  "slutkort_kanoter_3": {
+   "fil": "slutkort_kanoter_3.mp3",
+   "hash": "d2e08332f460",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.9
+  },
+  "slutkort_kanoter_4": {
+   "fil": "slutkort_kanoter_4.mp3",
+   "hash": "4e8fe8197b3d",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "slutkort_kanoter_5": {
+   "fil": "slutkort_kanoter_5.mp3",
+   "hash": "9fb361178112",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 21.1
+  },
+  "slutkort_kolera_1": {
+   "fil": "slutkort_kolera_1.mp3",
+   "hash": "d788b0e84b9a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 17.6
+  },
+  "slutkort_passagen_1": {
+   "fil": "slutkort_passagen_1.mp3",
+   "hash": "74eab6a82fc9",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 21.0
+  },
+  "talt_arv_arg": {
+   "fil": "talt_arv_arg.mp3",
+   "hash": "e08cf7485367",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 4.6
+  },
+  "talt_arv_d": {
+   "fil": "talt_arv_d.mp3",
+   "hash": "d755ce43e1df",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 5.6
+  },
+  "talt_arv_l": {
+   "fil": "talt_arv_l.mp3",
+   "hash": "a8f645b546ac",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 14.9
+  },
+  "talt_arv_l_e": {
+   "fil": "talt_arv_l_e.mp3",
+   "hash": "a385b2db0779",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.1
+  },
+  "talt_arv_l_f": {
+   "fil": "talt_arv_l_f.mp3",
+   "hash": "dd9da2a1fafa",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.5
+  },
+  "talt_arv_mot": {
+   "fil": "talt_arv_mot.mp3",
+   "hash": "abdabfb466f3",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 2.9
+  },
+  "talt_efterat_arg": {
+   "fil": "talt_efterat_arg.mp3",
+   "hash": "27b632698ac4",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 7.0
+  },
+  "talt_efterat_d": {
+   "fil": "talt_efterat_d.mp3",
+   "hash": "d6771bcee71a",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 6.3
+  },
+  "talt_efterat_l": {
+   "fil": "talt_efterat_l.mp3",
+   "hash": "13f76fbe3ba4",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 14.1
+  },
+  "talt_efterat_l_e": {
+   "fil": "talt_efterat_l_e.mp3",
+   "hash": "daad5bfd773a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.5
+  },
+  "talt_efterat_mot": {
+   "fil": "talt_efterat_mot.mp3",
+   "hash": "ff5d38312eb9",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 4.0
+  },
+  "talt_far_l": {
+   "fil": "talt_far_l.mp3",
+   "hash": "1b5cb9ed8ae2",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 14.9
+  },
+  "talt_far_l_e": {
+   "fil": "talt_far_l_e.mp3",
+   "hash": "f4bc05fc9eb9",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.6
+  },
+  "talt_fel_arg": {
+   "fil": "talt_fel_arg.mp3",
+   "hash": "705556634f06",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 6.0
+  },
+  "talt_fel_d": {
+   "fil": "talt_fel_d.mp3",
+   "hash": "e4f226c352c5",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 6.6
+  },
+  "talt_fel_l": {
+   "fil": "talt_fel_l.mp3",
+   "hash": "16391137a96e",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 9.6
+  },
+  "talt_fel_l_e": {
+   "fil": "talt_fel_l_e.mp3",
+   "hash": "fa4f44a79c5b",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.0
+  },
+  "talt_fel_mot": {
+   "fil": "talt_fel_mot.mp3",
+   "hash": "4d9dc05846b0",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 3.9
+  },
+  "talt_folket_arg": {
+   "fil": "talt_folket_arg.mp3",
+   "hash": "a18905097a09",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 4.2
+  },
+  "talt_folket_d": {
+   "fil": "talt_folket_d.mp3",
+   "hash": "4dec3606bfea",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 6.3
+  },
+  "talt_folket_l": {
+   "fil": "talt_folket_l.mp3",
+   "hash": "7a55ae6ed1be",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 10.1
+  },
+  "talt_folket_l_e": {
+   "fil": "talt_folket_l_e.mp3",
+   "hash": "d7190d1a452a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 1.7
+  },
+  "talt_folket_l_f": {
+   "fil": "talt_folket_l_f.mp3",
+   "hash": "a83fcc5d2c58",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.5
+  },
+  "talt_folket_mot": {
+   "fil": "talt_folket_mot.mp3",
+   "hash": "dd1ed66e44de",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 3.7
+  },
+  "talt_fordraget_l": {
+   "fil": "talt_fordraget_l.mp3",
+   "hash": "060fbd7cc22e",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 10.6
+  },
+  "talt_fordraget_l_e": {
+   "fil": "talt_fordraget_l_e.mp3",
+   "hash": "9b12823e6d82",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.6
+  },
+  "talt_fordraget_l_f": {
+   "fil": "talt_fordraget_l_f.mp3",
+   "hash": "3b33652b8878",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.0
+  },
+  "talt_fortsatt": {
+   "fil": "talt_fortsatt.mp3",
+   "hash": "f477d29300cc",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 0.8
+  },
+  "talt_freden_arg": {
+   "fil": "talt_freden_arg.mp3",
+   "hash": "8900aa549702",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 4.5
+  },
+  "talt_freden_d": {
+   "fil": "talt_freden_d.mp3",
+   "hash": "bbf9300aac64",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 6.7
+  },
+  "talt_freden_l": {
+   "fil": "talt_freden_l.mp3",
+   "hash": "c4d867d5c911",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 12.1
+  },
+  "talt_freden_l_e": {
+   "fil": "talt_freden_l_e.mp3",
+   "hash": "4d9f80b1c724",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.4
+  },
+  "talt_freden_l_f": {
+   "fil": "talt_freden_l_f.mp3",
+   "hash": "6ad50351940d",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.0
+  },
+  "talt_freden_mot": {
+   "fil": "talt_freden_mot.mp3",
+   "hash": "1b711e6c68ca",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 3.2
+  },
+  "talt_intro1": {
+   "fil": "talt_intro1.mp3",
+   "hash": "abc297f9013a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 15.9
+  },
+  "talt_intro2": {
+   "fil": "talt_intro2.mp3",
+   "hash": "897c9dff2f7b",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.4
+  },
+  "talt_intro3": {
+   "fil": "talt_intro3.mp3",
+   "hash": "8908bea724cc",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.4
+  },
+  "talt_kongress_arg": {
+   "fil": "talt_kongress_arg.mp3",
+   "hash": "3c5d01186e4d",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 5.3
+  },
+  "talt_kongress_d": {
+   "fil": "talt_kongress_d.mp3",
+   "hash": "63bfbd599560",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 5.3
+  },
+  "talt_kongress_l": {
+   "fil": "talt_kongress_l.mp3",
+   "hash": "64a8a3c4b814",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 7.2
+  },
+  "talt_kongress_l_e": {
+   "fil": "talt_kongress_l_e.mp3",
+   "hash": "d7b2e6e16bac",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.5
+  },
+  "talt_kongress_mot": {
+   "fil": "talt_kongress_mot.mp3",
+   "hash": "d3878d853ea6",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "talt_nerbrunnet": {
+   "fil": "talt_nerbrunnet.mp3",
+   "hash": "43d830a7373f",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 4.9
+  },
+  "talt_nerbrunnet_f": {
+   "fil": "talt_nerbrunnet_f.mp3",
+   "hash": "87210f3afa76",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.2
+  },
+  "talt_oppning": {
+   "fil": "talt_oppning.mp3",
+   "hash": "1d5656fc0351",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 4.0
+  },
+  "talt_oppning_e": {
+   "fil": "talt_oppning_e.mp3",
+   "hash": "5e16dde66320",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 1.9
+  },
+  "talt_oppning_f": {
+   "fil": "talt_oppning_f.mp3",
+   "hash": "277521af7521",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.9
+  },
+  "talt_paris_l": {
+   "fil": "talt_paris_l.mp3",
+   "hash": "87e85d9c23a9",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 17.3
+  },
+  "talt_paris_l_e": {
+   "fil": "talt_paris_l_e.mp3",
+   "hash": "fa05f7f93d24",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 1.7
+  },
+  "talt_soldater_arg": {
+   "fil": "talt_soldater_arg.mp3",
+   "hash": "40c35c8b526e",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 4.8
+  },
+  "talt_soldater_d": {
+   "fil": "talt_soldater_d.mp3",
+   "hash": "69075641bf7d",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 5.1
+  },
+  "talt_soldater_l": {
+   "fil": "talt_soldater_l.mp3",
+   "hash": "28946d4965d9",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 7.3
+  },
+  "talt_soldater_l_e": {
+   "fil": "talt_soldater_l_e.mp3",
+   "hash": "3eac871647dc",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.8
+  },
+  "talt_soldater_mot": {
+   "fil": "talt_soldater_mot.mp3",
+   "hash": "a8afa604bb5e",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 2.2
+  },
+  "talt_tidningen_arg": {
+   "fil": "talt_tidningen_arg.mp3",
+   "hash": "89b7b6f1eca2",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 4.7
+  },
+  "talt_tidningen_d": {
+   "fil": "talt_tidningen_d.mp3",
+   "hash": "da31b67b9d6a",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 5.4
+  },
+  "talt_tidningen_l": {
+   "fil": "talt_tidningen_l.mp3",
+   "hash": "160c9e7b282b",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 17.9
+  },
+  "talt_tidningen_l_e": {
+   "fil": "talt_tidningen_l_e.mp3",
+   "hash": "a0bbba8d0d19",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 0.8
+  },
+  "talt_tidningen_mot": {
+   "fil": "talt_tidningen_mot.mp3",
+   "hash": "2ee25dcd189f",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 4.1
+  },
+  "talt_utblast": {
+   "fil": "talt_utblast.mp3",
+   "hash": "c1a2a5229e5a",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 1.8
+  },
+  "talt_utblast_e": {
+   "fil": "talt_utblast_e.mp3",
+   "hash": "9d032edf1b18",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.4
+  },
+  "talt_vakten_l": {
+   "fil": "talt_vakten_l.mp3",
+   "hash": "9de23b00c670",
+   "rost": "Alnilam",
+   "satt": "voicestudio-batch",
+   "sek": 9.8
+  },
+  "talt_vakten_l_e": {
+   "fil": "talt_vakten_l_e.mp3",
+   "hash": "03b2b16d7596",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.3
+  },
+  "talt_vakten_l_f": {
+   "fil": "talt_vakten_l_f.mp3",
+   "hash": "a787f767be98",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 1.9
+  },
+  "talt_varning": {
+   "fil": "talt_varning.mp3",
+   "hash": "b363709008cb",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.9
+  },
+  "uppdrag_brevet_lyckat": {
+   "fil": "uppdrag_brevet_lyckat.mp3",
+   "hash": "6e20483adbb9",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.8
+  },
+  "uppdrag_brevet_misslyckat": {
+   "fil": "uppdrag_brevet_misslyckat.mp3",
+   "hash": "e8d00368af80",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.7
+  },
+  "uppdrag_bron_lyckat": {
+   "fil": "uppdrag_bron_lyckat.mp3",
+   "hash": "95f09c68f447",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.0
+  },
+  "uppdrag_bron_misslyckat": {
+   "fil": "uppdrag_bron_misslyckat.mp3",
+   "hash": "310f1af12de1",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.5
+  },
+  "uppdrag_bron_spelat": {
+   "fil": "uppdrag_bron_spelat.mp3",
+   "hash": "55931a37e4c5",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.1
+  },
+  "uppdrag_krut_lyckat": {
+   "fil": "uppdrag_krut_lyckat.mp3",
+   "hash": "571806db3386",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.0
+  },
+  "uppdrag_krut_misslyckat": {
+   "fil": "uppdrag_krut_misslyckat.mp3",
+   "hash": "70aeda2f8611",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.9
+  },
+  "uppdrag_lappar_lyckat": {
+   "fil": "uppdrag_lappar_lyckat.mp3",
+   "hash": "a1d892ad13be",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 15.6
+  },
+  "uppdrag_lappar_misslyckat": {
+   "fil": "uppdrag_lappar_misslyckat.mp3",
+   "hash": "79573885fa79",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.2
+  },
+  "uppdrag_lappar_spelat": {
+   "fil": "uppdrag_lappar_spelat.mp3",
+   "hash": "e7db93c5aef7",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.0
+  },
+  "uppdrag_pampan_lyckat": {
+   "fil": "uppdrag_pampan_lyckat.mp3",
+   "hash": "12b6d64f2b93",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.4
+  },
+  "uppdrag_pampan_misslyckat": {
+   "fil": "uppdrag_pampan_misslyckat.mp3",
+   "hash": "b4fe623cbd4e",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.4
+  },
+  "uppdrag_pombero_lyckat": {
+   "fil": "uppdrag_pombero_lyckat.mp3",
+   "hash": "1754325fefec",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 16.1
+  },
+  "uppdrag_pombero_misslyckat": {
+   "fil": "uppdrag_pombero_misslyckat.mp3",
+   "hash": "e6ade34610a6",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 14.8
+  },
+  "uppdrag_sjukhuset_lyckat": {
+   "fil": "uppdrag_sjukhuset_lyckat.mp3",
+   "hash": "315866e2fc06",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 27.9
+  },
+  "uppdrag_sjukhuset_misslyckat": {
+   "fil": "uppdrag_sjukhuset_misslyckat.mp3",
+   "hash": "99ff3e493872",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.9
+  },
+  "uppdrag_sjukhuset_spelat": {
+   "fil": "uppdrag_sjukhuset_spelat.mp3",
+   "hash": "d4c9fe748be4",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.6
+  },
+  "uppdrag_templet_lyckat": {
+   "fil": "uppdrag_templet_lyckat.mp3",
+   "hash": "acbe861d66f0",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.5
+  },
+  "uppdrag_templet_misslyckat": {
+   "fil": "uppdrag_templet_misslyckat.mp3",
+   "hash": "d98b3fee8058",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.7
+  },
+  "uppdrag_typen_lyckat": {
+   "fil": "uppdrag_typen_lyckat.mp3",
+   "hash": "bd9c3dc0127a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.6
+  },
+  "uppdrag_typen_misslyckat": {
+   "fil": "uppdrag_typen_misslyckat.mp3",
+   "hash": "d2e4d3c0f4c3",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.4
+  },
+  "uppdrag_urquiza_lyckat": {
+   "fil": "uppdrag_urquiza_lyckat.mp3",
+   "hash": "e1109b9de246",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.4
+  },
+  "uppdrag_urquiza_misslyckat": {
+   "fil": "uppdrag_urquiza_misslyckat.mp3",
+   "hash": "bab4518258af",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.3
+  }
+ }
 }
