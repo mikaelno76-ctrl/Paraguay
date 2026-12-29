@@ -41,7 +41,31 @@ MK.ATGARD = {
   talg: { zon: 'cyl', namn: 'Smörj cylindern med talg', tid: 1 },
   oljaglid: { zon: 'glid', namn: 'Olja glidbanorna', tid: 1 },
   oljavev: { zon: 'vev', namn: 'Fyll smörjkoppen på vevlagret', tid: 1 },
-  kil: { zon: 'vev', namn: 'Stoppa och slå fast kilen', tid: 4, stopp: true }
+  kil: { zon: 'vev', namn: 'Stoppa och slå fast kilen', tid: 4, stopp: true },
+  aska: { zon: 'eld', namn: 'Raka ut askan framför askluckan', tid: 3, visa: function (S) { return !!S.aska; } }
+};
+// Städningen före avgång. Förra vakten lämnade maskinrummet som det stod. Varje sak som ligger kvar
+// kan ställa till det under natten. Tiden är minuter; de första tio är gratis (01.50 till 02.00).
+MK.STADFRI = 10;
+MK.STAD = {
+  nyckel: { namn: 'Skruvnyckeln', mal: 'tavla', tid: 1, text: 'Den låg på maskinbädden, en handsbredd från veven. Ett verktyg som skakar ner i en maskin i gång slår sönder den. På tavlan har nyckeln sin plats, och där hittar du den i mörker.' },
+  hammare: { namn: 'Hammaren', mal: 'tavla', tid: 1, text: 'Någon lade den på ventilkåpan när han var klar. Allt som ligger löst på en maskin som skakar hamnar till slut någon annanstans. Hänger den på tavlan vet alla var den finns.' },
+  kanna: { namn: 'Oljekannan', mal: 'tavla', tid: 1, text: 'En vält kanna rinner tom på durken. På sin hylla står den fylld den stund ett lager börjar gnissla.' },
+  trassel: { namn: 'Trasslet på glidbanan', mal: 'tunna', tid: 1, text: 'Trassel och trasor som ligger intill rörliga delar dras in i dem. En enda tuss i korshuvudet räcker för att maskinen ska behöva stå.' },
+  trasor: { namn: 'De oljiga trasorna', mal: 'tunna', tid: 2, text: 'Oljiga trasor i en hög blir varma av sig själva och kan börja brinna, och här låg de dessutom intill eldstaden. De hör hemma i plåttunnan, med locket på.' },
+  spill: { namn: 'Oljespillet på durken', mal: 'har', tid: 2, text: 'Du strör sand över oljan och sopar upp den. Eldaren går här hela natten med famnen full av ved, och en durk med olja på är hal som såpa.' },
+  krus: { namn: 'De tomma oljekrusen', mal: 'har', tid: 2, text: 'Krusen ställs på hyllan. Det som ligger i gången snubblar någon på, och det händer alltid när det är mörkt och bråttom.' },
+  aska: { namn: 'Askan framför askluckan', mal: 'har', tid: 3, text: 'Elden drar in sin luft underifrån, genom askluckan. Ligger askan kvar stryps draget, och då brinner veden dåligt hur torr den än är.' }
+};
+MK.stadTid = function (klar) { var m = 0; for (var id in MK.STAD) if (klar && klar[id]) m += MK.STAD[id].tid; return m; };
+MK.stadTal = function (klar) { var n = 0; for (var id in MK.STAD) if (klar && klar[id]) n++; return n; };
+MK.stadSen = function (klar) { return Math.max(0, MK.stadTid(klar) - MK.STADFRI); };
+MK.tidFor = function (S, id) {
+  var e = 0, k = S.stok || {};
+  if (k.nyckel && (id === 'packbox' || id === 'flans' || id === 'kil' || id === 'pump')) e += 2;
+  if (k.hammare && id === 'kil') e += 2;
+  if (k.kanna && (id === 'oljaglid' || id === 'oljavev')) e += 1.5;
+  return MK.ATGARD[id].tid + e;
 };
 MK.FEL = {
   torr_glid: { zon: 'glid', ljud: 'Gnissel, två gånger per varv, från maskinsidan', fix: 'oljaglid' },
@@ -62,9 +86,14 @@ MK.nytt = function (o) {
   for (var i = lista.length - 1; i > 1; i--) { var j = 2 + Math.floor(r() * (i - 1)); var x = lista[i]; lista[i] = lista[j]; lista[j] = x; }
   var gap = niva === 2 ? 12 : niva === 0 ? 21 : 16, t = 8, schema = [];
   lista.forEach(function (id) { schema.push({ t: t + Math.round(r() * 4), id: id }); t += gap - 3 + Math.round(r() * 6); });
-  return { niva: niva, t: 0, km: 0, P: 1.8, W: 72, fel: {}, schema: schema, torr: { glid: 0.05, vev: 0.05 }, lacka: { pack: 0, flans: 0 }, pset: 2.1, pumpOK: true, blot: false,
+  // det som inte städades undan (o.stad saknas = allt är i ordning)
+  var stok = {}, handelser = [], fonster = { spill: [18, 25], hammare: [35, 40], trassel: [30, 35], trasor: [45, 40], krus: [60, 50], nyckel: [70, 40] };
+  if (o.stad) for (var sid in MK.STAD) if (!o.stad[sid]) stok[sid] = true;
+  for (sid in fonster) if (stok[sid]) handelser.push({ t: fonster[sid][0] + Math.round(r() * fonster[sid][1]), id: sid });
+  handelser.sort(function (a, b) { return a.t - b.t; });
+  return { stok: stok, handelser: handelser, aska: !!stok.aska, stor: 0, storK: 1, snubbla: 0, sen: o.sen || 0, niva: niva, t: o.sen || 0, km: 0, P: 1.8, W: 72, fel: {}, schema: schema, torr: { glid: 0.05, vev: 0.05 }, lacka: { pack: 0, flans: 0 }, pset: 2.1, pumpOK: true, blot: false,
     knack: 0, stopp: 0, totalStopp: 0, upptagen: 0, pagaende: null, spjall: false, hard: 0, ventil: false, skada: 0, fart: 0, logg: [], over: null, r: r,
-    stat: { fel: 0, ratt: 0, fel_atgard: 0, sekunderTillFix: [] } };
+    stat: { fel: 0, ratt: 0, fel_atgard: 0, sekunderTillFix: [], stok: 0, letat: 0 } };
 };
 MK.klocka = function (min) { var m = Math.round(MK.START + min), h = Math.floor(m / 60) % 24; return (h < 10 ? '0' : '') + h + '.' + (m % 60 < 10 ? '0' : '') + (m % 60); };
 MK.eta = function (S) { var v = Math.max(0.05, S.fart); return S.t + (MK.STRACKA - S.km) / v; };
@@ -81,6 +110,17 @@ function starta(S, id) {
   if (id === 'pump') S.pumpOK = false;
   if (id === 'knack') S.knack = 0.01;
 }
+// Följderna av det som låg kvar
+function oreda(S, id) {
+  if (!S.stok[id]) return;      // redan upphittat och upphängt
+  S.stat.stok++;
+  if (id === 'spill') { S.stor = 8; S.storK = 0.6; logg(S, 'ont', 'Eldaren halkade i oljan på durken med famnen full av ved. Det dröjer innan han eldar som förut.'); }
+  else if (id === 'trassel') { S.stopp = Math.max(S.stopp, 6); S.stok.trassel = false; logg(S, 'ont', 'Trasslet på glidbanan drogs in i korshuvudet. Maskinen står medan det skärs loss.'); }
+  else if (id === 'trasor') { S.stor = 7; S.storK = 0.5; S.stok.trasor = false; logg(S, 'ont', 'Det ryker ur högen med oljiga trasor vid eldstaden. Eldarna släpper veden och trampar ut glöden.'); }
+  else if (id === 'nyckel') { S.stopp = Math.max(S.stopp, 9); S.stok.nyckel = false; logg(S, 'ont', 'Skruvnyckeln skakade ner från maskinbädden och slog i veven. Maskinen måste stoppas medan den bänds loss.'); }
+  else if (id === 'krus') { S.snubbla = 2; logg(S, 'onodig', 'Ett tomt oljekrus rullar omkring i gången varje gång båten kränger.'); }
+  else if (id === 'hammare') { S.stat.stok--; S.stok.hammare = false; logg(S, 'onodig', 'Hammaren skakade ner från ventilkåpan och slog i durken, en tum från smörjarens fot.'); }
+}
 function losa(S, id) {
   var f = S.fel[id]; if (!f) return;
   S.stat.ratt++; S.stat.sekunderTillFix.push(S.t - f.t0); delete S.fel[id];
@@ -90,6 +130,8 @@ MK.steg = function (S, dt) {
   if (S.over) return;
   S.t += dt;
   while (S.schema.length && S.schema[0].t <= S.t) starta(S, S.schema.shift().id);
+  while (S.handelser.length && S.handelser[0].t <= S.t) oreda(S, S.handelser.shift().id);
+  if (S.stor > 0) S.stor = Math.max(0, S.stor - dt);
   // pågående arbete
   if (S.pagaende) { S.pagaende.kvar -= dt; if (S.pagaende.kvar <= 0) { var p = S.pagaende; S.pagaende = null; utfor(S, p.id); } }
   // smörjning
@@ -102,7 +144,7 @@ MK.steg = function (S, dt) {
   // eld, tryck, vatten
   var gar = S.stopp <= 0 && !(S.pagaende && MK.ATGARD[S.pagaende.id].stopp);
   if (S.stopp > 0) { S.stopp = Math.max(0, S.stopp - dt); S.totalStopp += dt; }
-  var heat = (S.blot ? 0.4 : 1) * (S.spjall ? 0.45 : 1) * (S.hard > 0 ? 1.35 : 1);
+  var heat = (S.blot ? 0.4 : 1) * (S.spjall ? 0.45 : 1) * (S.hard > 0 ? 1.35 : 1) * (S.aska ? 0.85 : 1) * (S.stor > 0 ? S.storK : 1);
   if (S.hard > 0) S.hard -= dt;
   var anv = gar ? 1 : 0.15;
   S.P += dt * (0.09 * heat - 0.062 * anv - 0.09 * (S.lacka.pack + S.lacka.flans));
@@ -142,6 +184,8 @@ MK.titta = function (S, zon) {
   if (zon === 'eld') {
     r.push(S.blot ? ['-', 'Eldaren tar veden från den blöta lådan vid slagvattnet. Den fräser och ryker, och lågorna är röda och låga. "Den är bara lite fuktig, maquinista!"'] : ['+', 'Elden brinner gult och jämnt. Eldaren tar torr ved från den täckta lådan.']);
     if (S.spjall) r.push(['', 'Spjället är stängt. Elden är svag.']);
+    if (S.aska) r.push(['-', 'Askan ligger kvar i en hög framför askluckan. Elden får för lite luft underifrån.']);
+    if (S.stor > 0) r.push(['-', 'Eldarna har annat för händerna just nu. Elden sköts dåligt.']);
   } else if (zon === 'panna') {
     r.push(['', 'Manometern visar ' + S.P.toFixed(2).replace('.', ',') + ' atmosfärer. Röda strecket går vid 2,5.']);
     r.push(S.pset > 2.5 ? ['-', 'Någon har hängt en säck med kättingar på säkerhetsventilens hävstång! Ventilen kan inte lyfta.'] : ['+', 'Säkerhetsventilens vikt sitter där den ska.']);
@@ -163,7 +207,15 @@ MK.titta = function (S, zon) {
 MK.kan = function (S) { return !S.over && !S.pagaende; };
 MK.atgard = function (S, id) {
   if (!MK.kan(S)) return null;
-  var a = MK.ATGARD[id]; S.pagaende = { id: id, kvar: a.tid, tot: a.tid };
+  var a = MK.ATGARD[id], tid = MK.tidFor(S, id);
+  if (tid > a.tid) {
+    S.stat.letat++;
+    if (id === 'oljaglid' || id === 'oljavev') { S.stok.kanna = false; logg(S, 'onodig', 'Oljekannan står inte på sin hylla. Du hittar den vält under bädden, halvtom, och ställer den där den ska stå.'); }
+    else { var bada = id === 'kil' && S.stok.hammare && S.stok.nyckel, ham = id === 'kil' && S.stok.hammare && !S.stok.nyckel; if (id === 'kil') S.stok.hammare = false; S.stok.nyckel = false;
+      logg(S, 'onodig', (bada ? 'Varken skruvnyckeln eller hammaren hänger på tavlan. Du får leta efter dem' : ham ? 'Hammaren hänger inte på tavlan. Du får leta efter den' : 'Skruvnyckeln hänger inte på tavlan. Du får leta efter den') + ' i halvmörkret. Efteråt hänger du upp ' + (bada ? 'dem' : 'den') + '.'); }
+  }
+  if (S.snubbla) { tid += S.snubbla; S.snubbla = 0; S.stat.stok++; logg(S, 'ont', 'Du snubblar över oljekruset i mörkret och slår knät i durken.'); }
+  S.pagaende = { id: id, kvar: tid, tot: tid };
   return a;
 };
 function utfor(S, id) {
@@ -180,6 +232,7 @@ function utfor(S, id) {
     case 'talg': text = 'Cylindern smörjs med talg. Det skadar inte, men det var inte det som var fel.'; break;
     case 'oljaglid': if (S.torr.glid > 0.35 || S.fel.torr_glid) behov = true; if (S.fel.torr_glid) losa(S, 'torr_glid'); S.torr.glid = 0; text = behov ? 'Glidbanorna oljas. Gnisslet tystnar.' : 'Glidbanorna var redan oljade.'; break;
     case 'oljavev': if (S.torr.vev > 0.35 || S.fel.torr_vev) behov = true; if (S.fel.torr_vev) losa(S, 'torr_vev'); S.torr.vev = 0; text = behov ? 'Smörjkoppen fylls. Lagret går tyst igen.' : 'Smörjkoppen var redan full.'; break;
+    case 'aska': if (S.aska) { S.aska = false; S.stok.aska = false; behov = true; text = 'Askan rakas ut och bärs undan. Elden får luft underifrån, och lågorna reser sig.'; } else text = 'Askluckan var redan fri.'; break;
     case 'kil': if (S.knack > 0) { S.knack = 0; losa(S, 'knack'); behov = true; text = 'Maskinen stoppas en stund medan kilen slås fast. Knackandet är borta.'; } else { S.totalStopp += 4; text = 'Kilen satt fast. Fyra minuter i onödan.'; } break;
   }
   if (!behov && id !== 'talg') S.stat.fel_atgard++;
