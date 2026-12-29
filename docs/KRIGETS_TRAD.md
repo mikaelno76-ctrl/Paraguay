@@ -406,4 +406,4 @@ Frågor som har fått sitt svar. Numren ligger fast.
 
 ## Det som är oklart
 
-Här är alla 0 frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.
+Alla frågor har fått sina svar.

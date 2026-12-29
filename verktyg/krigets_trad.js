@@ -126,7 +126,7 @@ K.bestamt().forEach(function (o) { u.push(o.nr + '. **' + o.var + '.** ' + o.sva
 u.push('');
 u.push('## Det som är oklart');
 u.push('');
-u.push('Här är alla ' + ok.length + ' frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.');
+u.push(!ok.length ? 'Alla frågor har fått sina svar.' : 'Här är alla ' + ok.length + ' frågor samlade och numrerade, så att det går att svara med bara numret. Samma lista finns i spelet under Mer, Vad är oklart? Fråga 1–24 hör till en plats i trädet. De står också på tavlan Krigets träd, i kortare form och med en rad att svara på, och rutorna de gäller har röd ram.');
 ['Akt', 'Uppdrag', 'Slut', 'Hela spelet'].forEach(function (grupp) {
   var del = ok.filter(function (o) { return o.var.indexOf(grupp) === 0; });
   if (!del.length) return;
