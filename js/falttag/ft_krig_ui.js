@@ -361,7 +361,9 @@ function ritaTrad() { if ($('k-lista')) $('k-lista').innerHTML = U.trad(); }
 function ritaFritt() {
   var k = $('k-snabb'); if (!k || !FT.Mo || $('kr-mofritt')) return;
   var d = document.createElement('div'); d.id = 'kr-mofritt';
-  var L = [['kolera', 'Koleran'], ['passagen', 'Passagen vid Humaitá'], ['kanoter', 'Kanoterna'], ['festen', 'Festen som inte finns'], ['sjukhuset', 'Sjukhuset i Piribebuy'], ['mitre', 'Samtalet med Mitre'], ['fred', 'Freden med Argentina'], ['talt', 'Natten i tältet'], ['officer', 'Order till Duarte', 'duarte'], ['officer', 'Order till Estigarribia', 'estigarribia']];
+  var L = [['kolera', 'Koleran'], ['passagen', 'Passagen vid Humaitá'], ['kanoter', 'Kanoterna'], ['festen', 'Festen som inte finns'], ['sjukhuset', 'Sjukhuset i Piribebuy'], ['mitre', 'Samtalet med Mitre'], ['fred', 'Freden med Argentina'], ['talt', 'Natten i tältet'], ['officer', 'Order till Duarte', 'duarte'], ['officer', 'Order till Estigarribia', 'estigarribia'],
+    ['urquiza', 'Urquiza i Entre Ríos'], ['natten', 'Natten i Chacoskogen'], ['pampan', 'Ner till pampan'], ['lappar', 'Papperslapparna'], ['krut', 'Krutförrådet i Tuyutí'], ['bron', 'Bron vid Ytororó'], ['typen', 'Typen i hamnen'], ['brevet', 'Brevet till Caxias'],
+    ['duellen', 'Duellen i palatset'], ['kejsaren', 'Kejsaren lyssnar'], ['acosta', 'Acosta Ñu']].filter(function (x) { return FT.Mo.finns(x[0]); });
   d.innerHTML = '<div class="under" style="margin-top:10px">Moment och samtal. I fritt spel räknas resultatet inte i kriget.</div>' + L.map(function (x) { return '<button class="knapp liten" data-kr="mofritt" data-s="' + x[0] + '"' + (x[2] ? ' data-m="' + x[2] + '"' : '') + '>' + esc(x[1]) + ' ›</button>'; }).join('');
   k.parentNode.insertBefore(d, k.nextSibling);
 }
@@ -565,7 +567,7 @@ function tryck(ev) {
   else if (a === 'prolog-igen') FT.Krita.prolog({ knapp: 'Tillbaka ›' });
   else if (a === 'mo') startaMoment(n);
   else if (a === 'mo-forbi') avgor(null);
-  else if (a === 'mofritt') { var sp0 = b.getAttribute('data-s'), mt = b.getAttribute('data-m'); FT.Mo.starta(sp0, { fritt: true, krig: krigInfo(mt ? { mottagare: mt } : null, true), klar: function () { rita(); } }); }
+  else if (a === 'mofritt') { var sp0 = b.getAttribute('data-s'), mt = b.getAttribute('data-m'); FT.Mo.starta(sp0, { fritt: true, uppdrag: !!K.UPPDRAG.filter(function (u) { return u.moment === sp0; })[0], krig: krigInfo(mt ? { mottagare: mt } : null, true), klar: function () { rita(); } }); }
   else if (a === 'las') { if (FT.Tal) FT.Tal.foljd(K.tal(n)); }
   else if (a === 'slutlas') { if (FT.Tal) FT.Tal.foljd(b.getAttribute('data-ids').split(',')); }
   else if (a === 'val') {

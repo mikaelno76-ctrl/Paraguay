@@ -26,8 +26,8 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
 
 ## Vad som är byggt
 
-- **Spelbart nu (19 slag och moment, 9 uppdrag):** Ilmarschen mot Paysandú, Riachuelo, Order till major Duarte, Order till överstelöjtnant Estigarribia, Estero Bellaco, Första Tuyutí, Driv dem i floden, Yataytí Corá: samtalet med Mitre, Curupayty, Resningen, Fred med Argentina, Koleran, Natten i tältet, Passagen vid Humaitá, Kanoterna mot pansarskeppen, Humaitás fall, Duellen i palatset, Kejsaren lyssnar, Acosta Ñu, Shamanen och templet, Urquiza i Entre Ríos, Natten i Chacoskogen, Ner till pampan, Krutförrådet i Tuyutí, Bron vid Ytororó, Den skumma typen i hamnen, Brevet till Caxias, Sjukhuset i Piribebuy.
-- **Skisser (23 slag, moment och samtal, och 1 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
+- **Spelbart nu (19 slag och moment, 10 uppdrag):** Ilmarschen mot Paysandú, Riachuelo, Order till major Duarte, Order till överstelöjtnant Estigarribia, Estero Bellaco, Första Tuyutí, Driv dem i floden, Yataytí Corá: samtalet med Mitre, Curupayty, Resningen, Fred med Argentina, Koleran, Natten i tältet, Passagen vid Humaitá, Kanoterna mot pansarskeppen, Humaitás fall, Duellen i palatset, Kejsaren lyssnar, Acosta Ñu, Shamanen och templet, Urquiza i Entre Ríos, Natten i Chacoskogen, Ner till pampan, Papperslapparna, Krutförrådet i Tuyutí, Bron vid Ytororó, Den skumma typen i hamnen, Brevet till Caxias, Sjukhuset i Piribebuy.
+- **Skisser (23 slag, moment och samtal, och 0 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
 - **Utkast (2 scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.
 - Märkningen syns i spelet som SKISS, UTKAST och VAD OM, och varje oklar punkt står under sin nod.
 
@@ -247,7 +247,7 @@ Uppdrag som kan knacka på i akten: Papperslapparna, Krutförrådet i Tuyutí.
   En duell med värjor och ord mot López: varför är folkstyre den enda vägen framåt?
     - Argumenten håller → Dörr: Folket
     - López vinner ordduellen → Caxias går
-    - **Bestämt:** Duell i Monkey Island-stil. Bra argument gör ingen till en bättre fäktare, men den som håller ut så länge att alla argument blir sagda vinner över de tre som står runt omkring. Inte byggt.
+    - **Bestämt:** Duell i Monkey Island-stil. Bra argument gör ingen till en bättre fäktare, men den som håller ut så länge att alla argument blir sagda vinner över de tre som står runt omkring. Byggt.
 - **Dörr: Folket** · dörr  
   Vakterna sänker vapnen, och folket avslutar kriget.
 
@@ -286,7 +286,7 @@ Uppdrag som kan knacka på i akten: Brevet till Caxias, Sjukhuset i Piribebuy.
 
 ## Uppdragen
 
-Shamanen och templet, Urquiza i Entre Ríos, Natten i Chacoskogen, Ner till pampan, Krutförrådet i Tuyutí, Bron vid Ytororó, Den skumma typen i hamnen, Brevet till Caxias, Sjukhuset i Piribebuy går att spela. De andra uppdragen är skisser: kortet med uppdragsgivaren finns, och utfallet påverkar kriget, men själva uppdraget är inte byggt. Där väljer spelaren tills vidare om det lyckades.
+Shamanen och templet, Urquiza i Entre Ríos, Natten i Chacoskogen, Ner till pampan, Papperslapparna, Krutförrådet i Tuyutí, Bron vid Ytororó, Den skumma typen i hamnen, Brevet till Caxias, Sjukhuset i Piribebuy går att spela. De andra uppdragen är skisser: kortet med uppdragsgivaren finns, och utfallet påverkar kriget, men själva uppdraget är inte byggt. Där väljer spelaren tills vidare om det lyckades.
 
 ### Shamanen och templet
 
@@ -325,8 +325,8 @@ Shamanen och templet, Urquiza i Entre Ríos, Natten i Chacoskogen, Ner till pamp
 - **Akt III**, väg: Folket. Knackar på inför: Koleran, Medlarna, Andra Tuyutí, Passagen vid Humaitá.
 - **Uppdragsgivare:** En lapp under dörren. Billigt papper, och bläck som har runnit.
 - **Vad det gäller:** Lappar under dörrar och en tryckpress i en källare: rörelsen i Asunción tar form.
-- **Om det lyckas:** Folkets stöd +2: nätverket i Asunción tar form.
-- **Bestämt:** Peka-och-klicka i tre korta kapitel (tryckpressen i källaren, torget och porten vid palatset), fem till tio minuter var. I varje kapitel lär man känna och hjälper en människa; de tre står sedan runt omkring i duellen. Argumenten hittas här, och fler kan fås vid andra tillfällen, framför allt natten i tältet. Inte byggt.
+- **Om det lyckas:** Folkets stöd +2: nätverket i Asunción tar form. Du bär med dig 3 argument från dem du hjälpte.
+- **Byggt:** se `docs/ASKSTENEN.md`.
 
 ### Krutförrådet i Tuyutí
 
@@ -390,7 +390,7 @@ Frågor som har fått sitt svar. Numren ligger fast.
 7. **Akt III: Passagen vid Humaitá.** Ett eget moment, som strandkanonerna i resan nerför floden fast från andra hållet. Det är natt, kulorna studsar mot pansaret, och man försöker skjuta loss skeppen från varandra och hålla dem kvar framför kedjan. Betyget är hur många som kommer förbi. Se docs/HUMAITA.md. Byggt.
 8. **Akt III: Kanoterna mot pansarskeppen.** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Den som har forskat fram blockbågen får ett ljudlöst skjutmoment före äntringen. Se docs/HUMAITA.md. Byggt.
 9. **Akt III: Humaitás fall.** Ett reträttmoment: festen som inte finns. Spelaren får en nästan tom fästning att verka full, med eldar, musik och en och annan kanon, medan folket smyger ut över floden. Var och en som räddas är en mindre som håller elden vid liv. Det slutar stilla, när en brasiliansk fältpräst vädjar till de sista att ge sig. Se docs/HUMAITA.md. Byggt.
-10. **Akt IV: Duellen i palatset.** Duell i Monkey Island-stil. Bra argument gör ingen till en bättre fäktare, men den som håller ut så länge att alla argument blir sagda vinner över de tre som står runt omkring. Inte byggt.
+10. **Akt IV: Duellen i palatset.** Duell i Monkey Island-stil. Bra argument gör ingen till en bättre fäktare, men den som håller ut så länge att alla argument blir sagda vinner över de tre som står runt omkring. Byggt.
 11. **Akt V: Kejsaren lyssnar.** Ett skrivbord, inte ett hov: bordet uppifrån i lampljus och av kejsaren bara händerna. Spelaren bläddrar i listorna, som handlar om det egna kriget, och sist kommer en pojkes namn, ålder och en för stor mössa. Pennan stryker en rad i ordern: jakten genom bergen. Omkring en minut, inga val. Byggt.
 12. **Akt V: Acosta Ñu.** En enda stilla bild: slätten i gryningen, högt gräs, inga lik och inga kors. I gräset ligger en för stor mössa. Rojas och Bloom står långt borta med ryggen till och mössorna i handen, utan att säga något. Sist en rad om att barnens dag i Paraguay firas den 16 augusti till minne av dagen. Inga namn. Byggt.
 13. **Akt V: Genombrottet.** Inget eget slut. Det förblir en variant av det historiska slutet, men får en egen kritbild: klassrummet med en tom bänk och dörren på glänt. Ingen fanfar. Byggt.
@@ -398,7 +398,7 @@ Frågor som har fått sitt svar. Numren ligger fast.
 15. **Uppdrag: Urquiza i Entre Ríos.** Båda i en kedja: smyg mellan lägereldarna och tjuvlyssna vid tre av dem, sedan ett samtal med en gammal förman vid den sista, med det man har hört som argument. Upptäckt ger flykt till häst, utan strid. Färdiga svar. Det är Rojas som både lyssnar och sköter snacket: han är ful nog att sprida rykten, dra nödlögner och spela på alla psykologiska strängar. Byggt.
 16. **Uppdrag: Natten i Chacoskogen.** En kort berättelse med val och krypande skräck: visslingar, mörker, vilsenhet, så att man nästan ser sig om i rummet. Vissla tillbaka, håna eller lämna tobak, honung och caña. Offergåvan gör inte natten ofarlig, men den behöver inte bli splatter; närstriden får den som har brutit reglerna. Utgången räknas i kriget (folkets stöd). Byggt, utom närstriden för den som bryter reglerna: där slutar natten illa utan strid tills vidare.
 17. **Uppdrag: Ner till pampan.** Ritt och sedan strid, ingen förhandling. I ritten får man tänka efter: hästarna kan inte jagas hur som helst, de behöver vatten och har en begränsad ork. Striden är lansar mot gevär, i skydd av dammet och medan fienden laddar om. Byggt.
-18. **Uppdrag: Papperslapparna.** Peka-och-klicka i tre korta kapitel (tryckpressen i källaren, torget och porten vid palatset), fem till tio minuter var. I varje kapitel lär man känna och hjälper en människa; de tre står sedan runt omkring i duellen. Argumenten hittas här, och fler kan fås vid andra tillfällen, framför allt natten i tältet. Inte byggt.
+18. **Uppdrag: Papperslapparna.** Peka-och-klicka i tre korta kapitel (tryckpressen i källaren, torget och porten vid palatset), fem till tio minuter var. I varje kapitel lär man känna och hjälper en människa; de tre står sedan runt omkring i duellen. Argumenten hittas här, och fler kan fås vid andra tillfällen, framför allt natten i tältet. Byggt, men kapitlen är kortare än fem minuter var.
 19. **Uppdrag: Krutförrådet i Tuyutí.** Tidspussel med ett enda skott: spana på vakternas ronder i kikaren, ge var och en av de fyra en väg och ett klockslag, se planen rulla, och Villalba har en kula om något går snett. Det ska förklaras väl, så att ingen undrar vad man ska göra: man får tid att titta och läsa innan något sätter igång. Byggt.
 20. **Uppdrag: Bron vid Ytororó.** Ja, ett val i sista stund. Laddningarna läggs på natten; på morgonen ser man Caxias soldater komma med stubintråden i handen. Spräng i rätt ögonblick och kåren delas, eller låt bron stå så hinner fler av de egna hem (folkets stöd). Inget val är fel, och man får inte veta vad det andra hade gett. Byggt.
 21. **Uppdrag: Den skumma typen i hamnen.** Ja på båda. Ett samtal där man måste skilja lögn från sanning, med påståenden som går att pröva mot vad man själv har varit med om i kriget. Varje fråga kostar en säck yerba som annars hade gått till soldaterna. Rojas sköter snacket. Byggt.
