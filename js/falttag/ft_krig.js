@@ -399,9 +399,10 @@ K.UPPDRAG = [
       ja: 'Skicka elitstyrkan', nej: 'Inte nu' },
     lyckat: { text: 'Tre nätter senare är lägret halvtomt. Ryttarna har ridit hem i grupper om tio och tjugo, och ingen officer vågar stoppa dem.', fn: function (S, not) { S.flag.urquiza = true; poang(S, 'dipl', 1, not, 'Entre Ríos vägrar marschera'); not.push('Den kolonn du inte själv leder vid Uruguayfloden får det lättare.'); } },
     misslyckat: { text: 'Elitstyrkan blir igenkänd och får rida för livet. Urquizas ryttare marscherar, missnöjda men i ordning.' } },
-  { id: 'pombero', akt: 1, axel: 'folket', namn: 'Natten i Chacoskogen', vid: ['bellaco', 'tuyuti', 'samtal_mitre'], status: 'skiss',
+  { id: 'pombero', akt: 1, axel: 'folket', namn: 'Natten i Chacoskogen', vid: ['bellaco', 'tuyuti', 'samtal_mitre'], status: 'klar', moment: 'natten', langd: 'ungefär fem minuter', med: ['rojas'],
+    dyrt: 'Rojas fick sina män med sig hem, men han sover inte på flera nätter.',
     kort: 'En patrull går vilse och något i mörkret visslar. El Pombero har sina egna regler.',
-    svar: 'En kort berättelse med val och krypande skräck: visslingar, mörker, vilsenhet, så att man nästan ser sig om i rummet. Vissla tillbaka, håna eller lämna tobak, honung och caña. Offergåvan gör inte natten ofarlig, men den behöver inte bli splatter; närstriden får den som har brutit reglerna. Utgången räknas i kriget (folkets stöd). Inte byggt.',
+    svar: 'En kort berättelse med val och krypande skräck: visslingar, mörker, vilsenhet, så att man nästan ser sig om i rummet. Vissla tillbaka, håna eller lämna tobak, honung och caña. Offergåvan gör inte natten ofarlig, men den behöver inte bli splatter; närstriden får den som har brutit reglerna. Utgången räknas i kriget (folkets stöd). Byggt, utom närstriden för den som bryter reglerna: där slutar natten illa utan strid tills vidare.',
     besok: { titel: 'Korpral Ayala', plats: 'Blek, och han ser sig om över axeln', figur: 'kepi', halsning: 'Con permiso, señor.', halsningSv: 'Med er tillåtelse, señor.',
       text: 'Patrullen kom inte tillbaka från Chacoskogen. Vi som stod vakt hörde bara en vissling, lång och låg, och sedan ingenting. De gamla säger att man ska lägga ut tobak och caña och aldrig vissla tillbaka. Löjtnant Rojas säger att han tänker gå in och hämta dem.',
       ja: 'Låt Rojas gå in', nej: 'Inte nu' },
@@ -432,13 +433,15 @@ K.UPPDRAG = [
       ja: 'Ge henne natten', nej: 'Inte nu' },
     lyckat: { text: 'Smällen hörs ända till Humaitá. När Barrios anfaller i gryningen står halva det allierade artilleriet utan krut.', fn: function (S, not) { S.flag.krut = true; poang(S, 'teknik', 1, not, 'det allierade krutet är borta'); flyttaLage(S, 1, not, 'Lägret vid Tuyutí står utan krut.'); } },
     misslyckat: { text: 'En vakt hostar vid fel tillfälle. Villalba får med sig alla hem, men förrådet står kvar.' } },
-  { id: 'bron', akt: 3, axel: 'svard', namn: 'Bron vid Ytororó', vid: ['ytororo'], status: 'skiss',
+  { id: 'bron', akt: 3, axel: 'svard', namn: 'Bron vid Ytororó', vid: ['ytororo'], status: 'klar', moment: 'bron', langd: 'några minuter', med: ['bloom'],
+    dyrt: 'Bloom stod för nära när det small.',
     kort: 'Minera bron innan Caxias kår kommer över.',
-    svar: 'Ja, ett val i sista stund. Laddningarna läggs på natten; på morgonen ser man Caxias soldater komma med stubintråden i handen. Spräng i rätt ögonblick och kåren delas, eller låt bron stå så hinner fler av de egna hem (folkets stöd). Inget val är fel, och man får inte veta vad det andra hade gett. Inte byggt.',
+    svar: 'Ja, ett val i sista stund. Laddningarna läggs på natten; på morgonen ser man Caxias soldater komma med stubintråden i handen. Spräng i rätt ögonblick och kåren delas, eller låt bron stå så hinner fler av de egna hem (folkets stöd). Inget val är fel, och man får inte veta vad det andra hade gett. Byggt.',
     besok: { titel: 'Kapten Medina, ingenjörstrupperna', plats: 'Med lera upp till knäna och en krutkagge under armen', figur: 'kepi', halsning: 'Señor.', halsningSv: 'Señor.',
       text: 'Caxias har gått runt oss genom Chaco och kommer söderifrån. Det finns en enda bro över bäcken Ytororó. Ge mig en natt, så minerar jag den. Spränger vi i rätt ögonblick står hans kår delad på var sin sida.',
       ja: 'Minera bron', nej: 'Inte nu' },
-    lyckat: { text: 'Laddningarna ligger på plats före gryningen, torra och väl gömda.', fn: function (S, not) { S.flag.bron = true; flyttaLage(S, 1, not, 'Bron vid Ytororó är minerad.'); } },
+    lyckat: { text: 'Laddningarna ligger på plats före gryningen, torra och väl gömda.', spelat: 'Det blev som du valde vid bäcken.',
+      fn: function (S, not, data) { if (data && data.star) { S.flag.bron_star = true; poang(S, 'folk', 1, not, 'folket från byarna kom över bron'); } else { S.flag.bron = true; flyttaLage(S, 1, not, 'Bron vid Ytororó är sprängd.'); } } },
     misslyckat: { text: 'Regnet kommer före stubintråden. Krutet är blött när brasilianarna når bron.' } },
   { id: 'typen', akt: 3, axel: 'folket', namn: 'Den skumma typen i hamnen', vid: ['avay', 'lomas', 'val_lopez'], status: 'skiss',
     kort: 'Han vet var López sover och vilka vakter som tvivlar. Han vill ha betalt i yerba och ljuger om det mesta.',
@@ -658,7 +661,7 @@ K.uppdragUtfall = function (S, id, utfall, data) {
   if (utfall === true) utfall = 'lyckat'; else if (!utfall) utfall = 'misslyckat';
   t.svar = 'ja'; t.utfall = utfall; delete t.aktiv;
   var lakt = E.skadad; E.skadad = null;                      // den som var skadad har hunnit läka till nästa gång
-  if (utfall !== 'misslyckat' && u.lyckat.fn) u.lyckat.fn(S, not);
+  if (utfall !== 'misslyckat' && u.lyckat.fn) u.lyckat.fn(S, not, data);
   if (utfall !== 'misslyckat') (u.med || ['rojas']).forEach(function (v) { E.xp[v] = (E.xp[v] || 0) + (utfall === 'lyckat' ? 2 : 1) + ((data && data.xp) || 0); });
   if (utfall === 'dyrt') { var v = (data && data.skadad) || (u.med || ['rojas'])[0]; E.skadad = v; not.push(K.ELIT[v] + ' är skadad och blir inte sig själv förrän efter nästa uppdrag.'); }
   else if (lakt) not.push(K.ELIT[lakt] + ' är på benen igen.');
