@@ -509,7 +509,7 @@ K.FRAGOR = [
   { svar: 'Det äldre slagläget (slag.html) och den äldre diplomatisidan städas bort när ersättarna fungerar och har provats. Först ska hela spelet bli ett. Om någon del senare är värd att bryta ut till något eget är en senare fråga. Inte gjort.' },
   { svar: 'Ett förlorat slag vid Curupayty öppnar en egen gren med två vägar. Antingen rycker fienden fram mycket snabbt och kriget är förlorat redan 1867. Eller, om man har brytt sig om folket och samlat Folkets stöd, reser sig folket, och tillsammans med demokratirörelsen får man chansen att övertyga López att lämna ifrån sig makten. Byggt: Linjen brister, Resningen och två nya dörrar.' },
   { svar: 'Besökarna och uppdragsgivarna får röster: spanska med svensk text, och de skrivs in i röstmanuset. Shamanen talar guaraní, med svensk text och spansk text under. Byggt för uppdragsgivarna, samtalen, duellen och momentens inledningar. Pulsens besökare är inte inspelade än.' },
-  { svar: 'Omspel: spelet ska vara svårt, så ett slag får ett enda försök. Sparfunktionen tas upp senare: hård men rättvis, så att man vill spela vidare även efter en förlust och inte avinstallerar i ilska. Byggt så långt: ett försök per slag på kartan. Sparfunktionen återstår.' }
+  { svar: 'Omspel: spelet ska vara svårt, så ett slag får ett enda försök. Sparfunktionen tas upp senare: hård men rättvis, så att man vill spela vidare även efter en förlust och inte avinstallerar i ilska. Byggt så långt: ett försök per slag på kartan. Sparningen är byggd: man får spara, under vilket namn som helst och hur många gånger som helst, när ett elituppdrag har tagit slut och före ett slag om lägret är väl lagt. Annars inte.' }
 ];
 
 // ═════════ Tillståndet ═════════
@@ -631,6 +631,31 @@ K.hoppa = function (S, klarat) {
   return { far: false, kvar: K.HOPPA_EFTER - f };
 };
 
+// ═════════ Rätten att spara ═════════
+// Det finns två tillfällen då kriget får sparas, under vilket namn som helst och hur många gånger som helst:
+// när ett elituppdrag har tagit slut, och före ett slag om lägret är väl lagt. Rätten gäller tills kriget går vidare.
+K.LAGER_KRAV = 4;                 // så många av de fem måtten (feber, mässling, dysenteri, vila, säkerhet) måste hålla
+// B = bedömningen från marschens lägerplanering (FT.M.bedom), L = det som placerades
+K.lagerBetyg = function (B, L) {
+  L = L || []; function har(t) { return L.some(function (x) { return x.typ === t; }); }
+  var matt = [['Feber', B.feber <= 0.8], ['Mässling', B.mass <= 0.62], ['Dysenteri', B.dys <= 1.1], ['Vila', B.vila >= 0.6], ['Säkerhet', B.sak >= 0.5]];
+  var n = matt.filter(function (m) { return m[1]; }).length, forsok = har('lat') && har('vat') && har('kok');
+  return { n: n, av: matt.length, matt: matt, forsok: forsok, godkant: forsok && n >= K.LAGER_KRAV };
+};
+K.kanSlaLager = function (S) { var n = K.nu(S); K.laga(S); return !!n && !S.slut && n.typ === 'slag' && n.spel === 'slag' && !S.rapp[n.id]; };
+K.lagerKlart = function (S, betyg) {
+  if (!K.kanSlaLager(S)) return false;
+  S.lager = { pos: S.pos, n: betyg.n, av: betyg.av, godkant: !!betyg.godkant };
+  if (betyg.godkant) S.spar = { typ: 'lager', steg: S.steg, vad: 'Lägret före ' + K.info(S.pos).namn };
+  return !!betyg.godkant;
+};
+K.lagerNu = function (S) { return S.lager && S.lager.pos === S.pos ? S.lager : null; };
+K.farSpara = function (S) {
+  var r = S.spar; if (!r || S.slut || r.steg !== S.steg) return null;
+  if (r.typ === 'lager' && S.rapp && S.rapp[S.pos]) return null;      // slaget är redan utkämpat
+  return r;
+};
+
 // ═════════ Sparade poäng på ett slag ═════════
 // De poäng som annars räknas mot en dörr får läggas på slaget som står på tur. Varje poäng ger prestige,
 // och den räknas sedan inte längre mot dörren. Forskad teknik förbrukas inte: den finns kvar i teknikträdet.
@@ -676,6 +701,7 @@ K.uppdragUtfall = function (S, id, utfall, data) {
   var u = UPP[id], t = us(S, id), not = [], E = K.laga(S).elit;
   if (utfall === true) utfall = 'lyckat'; else if (!utfall) utfall = 'misslyckat';
   t.svar = 'ja'; t.utfall = utfall; delete t.aktiv;
+  S.spar = { typ: 'uppdrag', steg: S.steg, vad: u.namn };                 // ett avslutat elituppdrag ger rätt att spara
   var lakt = E.skadad; E.skadad = null;                      // den som var skadad har hunnit läka till nästa gång
   if (utfall !== 'misslyckat' && u.lyckat.fn) u.lyckat.fn(S, not, data);
   if (utfall !== 'misslyckat') (u.med || ['rojas']).forEach(function (v) { E.xp[v] = (E.xp[v] || 0) + (utfall === 'lyckat' ? 2 : 1) + ((data && data.xp) || 0); });

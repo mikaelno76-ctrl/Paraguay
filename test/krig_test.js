@@ -156,6 +156,18 @@ K.uppdragUtfall(R, 'typen', true); K.uppdragUtfall(R, 'urquiza', true);
 koll('färdigheten växer med uppdragen', K.elitNu(R).niva.rojas >= 2, JSON.stringify(K.elitNu(R).niva));
 Object.keys(K.SAKER).forEach(function (k) { if (!K.uppdrag(K.SAKER[k].hjalper) || !K.ELIT[K.SAKER[k].agare]) koll('föremålet ' + k + ' hör hemma någonstans', false); });
 
+console.log('\n== Sparningen');
+R = K.nytt(); R.pos = 'bellaco';
+koll('ingen sparning utan anledning', K.farSpara(R) === null);
+var svagt = K.lagerBetyg({ feber: 1.2, mass: 0.9, dys: 1.8, vila: 0.4, sak: 0.3 }, [{ typ: 'forl' }]), bra = K.lagerBetyg({ feber: 0.4, mass: 0.3, dys: 0.5, vila: 0.8, sak: 0.45 }, [{ typ: 'forl' }, { typ: 'lat' }, { typ: 'vat' }, { typ: 'kok' }]);
+koll('ett slarvigt läger godkänns inte', !svagt.godkant && K.lagerKlart(R, svagt) === false && K.farSpara(R) === null, svagt.n + ' av ' + svagt.av);
+koll('ett bra läger utan latriner godkänns inte heller', !K.lagerBetyg({ feber: 0.4, mass: 0.3, dys: 0.5, vila: 0.8, sak: 0.7 }, [{ typ: 'forl' }]).godkant);
+koll('ett väl lagt läger ger rätt att spara före slaget', bra.godkant && K.lagerKlart(R, bra) && K.farSpara(R).typ === 'lager', bra.n + ' av ' + bra.av);
+K.rapport(R, 'bellaco', 'seger'); koll('men inte när slaget är utkämpat', K.farSpara(R) === null);
+R = K.nytt(); R.pos = 'koleran'; koll('läger slås bara före slag på kartan', K.kanSlaLager(R) === false);
+K.uppdragUtfall(R, 'pampan', 'misslyckat'); koll('ett avslutat elituppdrag ger rätt att spara, hur det än gick', K.farSpara(R) && K.farSpara(R).typ === 'uppdrag');
+K.avgor(R, 'seger', {}); koll('rätten gäller tills kriget går vidare', K.farSpara(R) === null);
+
 console.log('\n== Oklart');
 var ok = K.oklart();
 console.log('    ' + ok.length + ' frågor, varav ' + ok.filter(function (o) { return o.var !== 'Hela spelet'; }).length + ' hör till en nod, ett uppdrag eller ett slut');

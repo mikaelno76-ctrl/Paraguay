@@ -13,7 +13,7 @@ var lagerL = [], valt = 'forl', bild = null, bildNyckel = '', cs = 40, ruttBild 
 
 // ═════════ Spara och spela upp ═════════
 var tekLista = [];
-function spara() { if (TEST || !S) return; try { localStorage.setItem(NYCKEL, JSON.stringify({ id: S.id, seed: S.seed, niva: S.niva, tek: tekLista, akt: akt })); } catch (e) {} }
+function spara() { if (TEST || !S || S.forSlag) return; try { localStorage.setItem(NYCKEL, JSON.stringify({ id: S.id, seed: S.seed, niva: S.niva, tek: tekLista, akt: akt })); } catch (e) {} }
 function forskat() { try { var g = JSON.parse(localStorage.getItem('PARAGUAY_CAMPAIGN_1864')); return (g && g.unlockedTechs) || []; } catch (e) { return []; } }
 function tekFor(lista) { return M.tekEffekter(lista, window.DataTeknologi && window.DataTeknologi.catalog); }
 function sparat() { try { return JSON.parse(localStorage.getItem(NYCKEL)); } catch (e) { return null; } }
@@ -209,7 +209,7 @@ function prognos() {
   $('l-prognos').innerHTML = '<div class="m-rubrik">Fältskärens magkänsla</div>' +
     risk('Feber', B.feber, 0.25, 1.3) + risk('Mässling', B.mass, 0.12, 1.1) + risk('Dysenteri', B.dys, 0.2, 2) +
     kval('Vila', B.vila, 0.35, 1) + kval('Säkerhet', B.sak, 0.25, 0.95) + kval('Bete', B.bete, 0.25, 1) + (S.blot ? '<div class="m-liten">Kläderna är blöta i kväll. ' + (antal('tork') ? 'Torkställningar finns.' : 'Inga torkställningar utplacerade.') + '</div>' : '');
-  var k = $('l-klar'); k.disabled = n < krav; k.textContent = n < krav ? 'Placera ' + (krav - n) + ' förläggning' + (krav - n > 1 ? 'ar' : '') + ' till' : 'Slå läger för natten';
+  var k = $('l-klar'); k.disabled = n < krav; k.textContent = n < krav ? 'Placera ' + (krav - n) + ' förläggning' + (krav - n > 1 ? 'ar' : '') + ' till' : foreSlag ? 'Lägret är klart' : 'Slå läger för natten';
 }
 function giltig(K, typ, x, y, L2) {
   var t = K.t[y * K.W + x];
@@ -472,8 +472,13 @@ MU.init = function () {
   $('l-palett').addEventListener('click', function (e) { var b = e.target.closest('[data-typ]'); if (b) { valt = b.dataset.typ; hint = ''; ljud('klick'); if (valt === 'tork' && !S.torkQ) { verkstad(); return; } palett(); } });
   $('l-verkstad').onclick = verkstad;
   $('l-duk').addEventListener('pointerup', lagerTryck);
-  $('l-klar').onclick = function () { if (antal('forl') < M.blockKrav(S)) return; ljud('klick'); natten('lager', lagerL.map(function (s) { return { typ: s.typ, x: s.x, y: s.y }; })); };
-  $('l-tillbaka').onclick = function () { FT.UI.visa('s-marsch'); storlek(); rendera(); };
+  $('l-klar').onclick = function () {
+    if (antal('forl') < M.blockKrav(S)) return; ljud('klick');
+    var L = lagerL.map(function (s) { return { typ: s.typ, x: s.x, y: s.y }; });
+    if (foreSlag) { var f = foreSlag, B = M.bedom(S, M.karta(S), L); foreSlag = null; S = f.gammal; $('l-tillbaka').textContent = f.tillbakaText; f.klar({ B: B, L: L }); return; }
+    natten('lager', L);
+  };
+  $('l-tillbaka').onclick = function () { if (foreSlag) { var f = foreSlag; foreSlag = null; S = f.gammal; $('l-tillbaka').textContent = f.tillbakaText; f.klar(null); return; } FT.UI.visa('s-marsch'); storlek(); rendera(); };
   $('l-rensa').onclick = function () { lagerL = []; hint = ''; lagerRendera(); };
   $('l-igar').onclick = igar;
   $('m-meny-b').onclick = function () { ruta('<h2>Marschen</h2><p class="mh-text">Marschen sparas efter varje beslut. Du kan lämna och fortsätta senare från krigsskärmen.</p><button class="knapp gron" id="mh-stang">Fortsätt</button><button class="knapp" id="mh-hjalp">Hur det fungerar</button><button class="knapp" id="mh-kampanj">Till kriget</button>'); };
@@ -483,6 +488,17 @@ MU.init = function () {
   });
   window.addEventListener('resize', function () { if (!S) return; if ($('s-lager').style.display !== 'none') { lagerStorlek(); lagerRendera(); } else storlek(); });
 };
+// Lägret före ett slag: samma planering som på marschen, men fristående. Ett godkänt läger ger rätt att spara.
+// klar({ B, L }) när lägret är slaget, klar(null) om spelaren går därifrån.
+var foreSlag = null;
+MU.lagerForeSlag = function (slagId, namn, klar) {
+  var id = Object.keys(M.SCEN)[0], fro = 0, i; for (i = 0; i < slagId.length; i++) fro = (fro * 31 + slagId.charCodeAt(i)) & 0xffff;
+  foreSlag = { gammal: S, klar: klar, tillbakaText: $('l-tillbaka').textContent };
+  S = M.nytt(id, 4000 + fro, 1); S.km = 20 + fro % 60; S.dag = 2 + fro % 9; S.regn = fro % 3 === 0; S.blot = S.regn; S.forSlag = true;
+  oppnaLager(false);
+  $('l-plats').textContent = 'Lägret före ' + namn; $('l-tillbaka').textContent = 'Strunta i lägret'; $('l-igar').disabled = true;
+};
+MU._fore = function () { return foreSlag; };
 MU._k = function () { var K = M.karta(S); return { W: K.W, H: K.H, t: K.t, flode: K.flode, cs: cs, krav: M.blockKrav(S) }; };
 MU._S = function () { return S; };
 MU._slut = function () { slut(); };

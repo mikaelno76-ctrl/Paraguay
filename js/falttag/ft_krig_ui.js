@@ -226,6 +226,9 @@ function startaMoment(n) {
   } });
 }
 function ritaNu() {
+  ritaNu2(); var e = $('kr-nu'), k = sparKnapp(); if (k && e && !S.slut) e.insertAdjacentHTML('beforeend', k);
+}
+function ritaNu2() {
   var e = $('kr-nu'), n = K.nu(S), inf = K.info(n.id), st = K.status(n), h;
   if (S.slut) {
     var sl = K.SLUT[S.slut.typ];
@@ -268,7 +271,7 @@ function ritaNu() {
   if (/^(slag|marsch|riachuelo)$/.test(n.spel || '') && !hoppar) {
     var l = U.lageRad(n.id);
     h += (l ? '<div class="kr-krav">' + esc(l) + '</div>' : '') +
-      (K.ettForsok(n) ? '<div class="kr-krav">Slaget får ett enda försök. Det som händer på fältet gäller.</div>' : '') + insatsRad(n) +
+      (K.ettForsok(n) ? '<div class="kr-krav">Slaget får ett enda försök. Det som händer på fältet gäller.</div>' : '') + insatsRad(n) + lagerRad(n) +
       '<button class="knapp gron" data-kr="spela">' + (n.spel === 'marsch' ? 'Till marschen ›' : n.spel === 'riachuelo' ? 'Till Riachuelo ›' : 'Till genomgången ›') + '</button>' +
       hoppaRad(n, 'Hoppa över: välj utfall');
   } else {
@@ -381,6 +384,60 @@ function ritaMer() {
     (HELA ? '<a class="knapp liten" href="storkarta.html">Storkartan (äldre läge)</a>' : '') +
     (FT.Krita ? '<button class="knapp liten" data-kr="prolog-igen">Se prologen igen</button>' : '') +
     '<button class="knapp liten" data-kr="om">Börja om kriget</button>';
+  var l = sparade();
+  e.innerHTML += '<div class="under" style="margin-top:12px">Sparade krig' + (l.length ? ' (' + l.length + ')' : '') + '</div>' + (l.length ? l.map(function (p) {
+    return '<div class="kr-sp" style="align-items:center"><span><b>' + esc(p.namn) + '</b></span><span>' + esc(p.var) + (p.nar ? ', ' + esc(p.nar) : '') + '</span><span>' + esc(String(p.tid).slice(0, 10)) + '</span>' +
+      '<button class="knapp liten" data-kr="ladda" data-id="' + p.id + '" data-n="' + esc(p.namn).replace(/"/g, '&quot;') + '">Ladda</button><button class="lank" data-kr="spar-bort" data-id="' + p.id + '">Ta bort</button></div>'; }).join('') + '<div id="kr-laddfraga"></div>'
+    : '<p class="kr-ej">Inga än. Du får spara när ett elituppdrag har tagit slut, och före ett slag om du har lagt lägret väl.</p>');
+}
+
+// ═════════ Sparade krig ═════════
+// Ett sparat krig är en kopia av allt som hör till kriget: trädet, Pulsen, storkartans läge och det påbörjade.
+// Rätten att spara ges av K.farSpara: efter ett elituppdrag, eller före ett slag med ett godkänt läger.
+var SPARNYCKEL = 'falttag_sparade_v1', SPARAS = [NYCKEL, GSNYCKEL, 'paraguay_pulsen_v1', 'falttag_v1', 'falttag_marsch_v1', 'falttag_askstenen_v1', 'falttag_sjukhus_v1', 'falttag_riachuelo_maskin', 'falttag_riachuelo_resa', 'falttag_riachuelo_slag'];
+function sparade() { var l = null; try { l = JSON.parse(localStorage.getItem(SPARNYCKEL)); } catch (e) {} return Array.isArray(l) ? l : []; }
+U.sparaSom = function (namn) {
+  var r = K.farSpara(S); if (!r) return { ok: false, fel: 'Det går inte att spara just nu.' };
+  spara(); var n = K.nu(S), nycklar = {};
+  SPARAS.forEach(function (k) { try { var v = localStorage.getItem(k); if (v != null) nycklar[k] = v; } catch (e) {} });
+  if (TEST) nycklar[NYCKEL] = JSON.stringify(S);
+  var l = sparade(), post = { id: Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36), namn: String(namn || '').trim().slice(0, 60) || (K.info(n.id).namn + ', ' + (K.manad(n) || '')), tid: new Date().toISOString(), var: K.info(n.id).namn, nar: K.manad(n) || '', vid: r.vad, nycklar: nycklar };
+  l.unshift(post);
+  try { localStorage.setItem(SPARNYCKEL, JSON.stringify(l)); } catch (e) { return { ok: false, fel: 'Minnet i webbläsaren är fullt. Ta bort en äldre sparning och försök igen.' }; }
+  return { ok: true, post: post };
+};
+U.ladda = function (id) {
+  var p = sparade().filter(function (x) { return x.id === id; })[0]; if (!p) return false;
+  try { SPARAS.forEach(function (k) { if (p.nycklar[k] != null) localStorage.setItem(k, p.nycklar[k]); else localStorage.removeItem(k); }); } catch (e) { return false; }
+  if (TEST) { S = K.laga(JSON.parse(p.nycklar[NYCKEL])); rita(); return true; }
+  location.reload(); return true;
+};
+U.taBortSparad = function (id) { var l = sparade().filter(function (x) { return x.id !== id; }); try { localStorage.setItem(SPARNYCKEL, JSON.stringify(l)); } catch (e) {} return l.length; };
+U.sparade = sparade;
+// Rutan där man ger sparningen ett namn. Läggs i elementet el.
+function sparRuta(el) {
+  var r = K.farSpara(S); if (!r || !el) return;
+  var n = K.nu(S), forslag = (r.typ === 'lager' ? 'Före ' : 'Efter ') + (r.typ === 'lager' ? K.info(n.id).namn : r.vad);
+  el.innerHTML = '<div class="kr-omruta"><label for="kr-sparnamn">Vad ska sparningen heta?</label><input id="kr-sparnamn" class="mo-falt" style="margin:6px 0" maxlength="60" value="' + esc(forslag).replace(/"/g, '&quot;') + '">' +
+    '<div><button class="knapp liten gron" data-kr="spara-ja">Spara</button><button class="knapp liten" data-kr="spara-nej">Avbryt</button></div></div>';
+  var i = el.querySelector('input'); if (i && !TEST) try { i.focus(); i.select(); } catch (e) {}
+}
+function sparKnapp() {
+  var r = K.farSpara(S); if (!r) return '';
+  return '<div class="kr-krav ok" id="kr-sparplats">' + esc(r.typ === 'lager' ? 'Lägret är väl lagt. Du får spara före slaget.' : 'Elituppdraget är över. Du får spara.') + ' <button class="knapp liten" data-kr="spara">Spara kriget</button><div id="kr-sparfraga"></div></div>';
+}
+function lagerRad(n) {
+  if (!K.kanSlaLager(S) || !FT.MUI || !FT.MUI.lagerForeSlag) return '';
+  var l = K.lagerNu(S);
+  if (!l) return '<details class="kr-forkl"><summary>Slå läger före slaget</summary><p>Bestäm var tälten, köken, latrinerna, vattnet och lasarettet ska ligga. Ett väl lagt läger ger dig rätt att spara före slaget. Den som hoppar över lägret får klara sig utan.</p><button class="knapp liten" data-kr="lager">Till lägerplatsen ›</button></details>';
+  return l.godkant ? '' : '<div class="kr-krav">Lägret höll inte måttet: ' + l.n + ' av ' + l.av + ' i ordning, och det krävs ' + K.LAGER_KRAV + ' samt latriner, vatten och kök. Ingen sparning. <button class="knapp liten" data-kr="lager">Lägg om lägret</button></div>';
+}
+function slaLager(n) {
+  FT.MUI.lagerForeSlag(n.id, K.info(n.id).namn, function (res) {
+    FT.UI.tillKampanj();
+    if (res && !S.slut && S.pos === n.id) { var b = K.lagerBetyg(res.B, res.L); K.lagerKlart(S, b); spara(); if (window.PulsenUI) PulsenUI.toast(b.godkant ? 'Lägret är väl lagt: ' + b.n + ' av ' + b.av + '. Du får spara före slaget.' : 'Lägret höll inte måttet: ' + b.n + ' av ' + b.av + '.'); }
+    rita();
+  });
 }
 
 // ═════════ Uppdragen knackar på ═════════
@@ -450,7 +507,8 @@ function utfall(bak, u, lyckat, spelat, data) {
   bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + esc(u.namn) + '</div><div class="kr-etik">' + SLUTORD[lyckat] + '</div><p class="pls-stycke">' + esc(lyckat !== 'misslyckat' ? (spelat && u.lyckat.spelat) || u.lyckat.text : u.misslyckat.text) + '</p>' +
     (lyckat === 'dyrt' ? '<p class="pls-stycke">' + esc(u.dyrt || 'Det gick, men inte utan pris.') + '</p>' : '') +
     (not.length ? '<div class="pls-effekt">' + not.map(esc).join(' ') + '</div>' : '') +
-    '<div class="pls-knappar"><button class="pls-knapp" data-ku="klar">Tillbaka till kriget</button></div>';
+    '<div class="pls-knappar"><button class="pls-knapp" data-ku="klar">Tillbaka till kriget</button></div>' +
+    '<p class="pls-stycke" style="font-size:14px;font-style:italic;margin-top:10px">Elituppdraget är över. Du får spara kriget, på krigsskärmen, innan du går vidare.</p>';
 }
 function kopplaUppdrag(bak, u) {
   bak.addEventListener('click', function (ev) {
@@ -598,6 +656,13 @@ function tryck(ev) {
   else if (a === 'utfall') avgor(b.getAttribute('data-g'), false);
   else if (a === 'spela') FT.UI.brief(n.id);
   else if (a === 'hoppa') { hoppar = true; ritaNu(); }
+  else if (a === 'lager') slaLager(n);
+  else if (a === 'spara') sparRuta($('kr-sparfraga'));
+  else if (a === 'spara-nej') { var sf = b.closest('.kr-omruta'); if (sf) sf.remove(); }
+  else if (a === 'spara-ja') { var inp = $('kr-sparnamn'), ut = U.sparaSom(inp ? inp.value : ''), box = b.closest('.kr-omruta'); if (box) box.outerHTML = '<div class="kr-omruta">' + esc(ut.ok ? 'Sparat som "' + ut.post.namn + '". Du hittar det under Mer.' : ut.fel) + '</div>'; ritaMer(); }
+  else if (a === 'ladda') { var lf = $('kr-laddfraga'); if (lf) lf.innerHTML = '<div class="kr-omruta">Ladda "' + esc(b.getAttribute('data-n')) + '"? Det krig du spelar nu ersätts.<div><button class="knapp liten" data-kr="ladda-ja" data-id="' + b.getAttribute('data-id') + '">Ja, ladda</button><button class="knapp liten" data-kr="spara-nej">Nej</button></div></div>'; }
+  else if (a === 'ladda-ja') U.ladda(b.getAttribute('data-id'));
+  else if (a === 'spar-bort') { U.taBortSparad(b.getAttribute('data-id')); ritaMer(); }
   else if (a === 'satsa') { if (K.satsa(S, b.getAttribute('data-s'), ext())) { spara(); rita(); } }
   else if (a === 'ohoppa') { hoppar = false; ritaNu(); }
   else if (a === 'samtal-start') { samtal.i = 0; ritaSamtal(n); }
