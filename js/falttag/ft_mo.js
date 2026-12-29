@@ -132,8 +132,11 @@ Mo.blad = function (titel, opt) {
   el.querySelector('[data-mo=stang]').addEventListener('click', function () { if (opt.lamna) opt.lamna(); else B.stang(); });
   return B;
 };
+var UPPGRAD = { lysande: 'Uppdraget lyckades', seger: 'Uppdraget lyckades', taktisk: 'Lyckat, men dyrt', nederlag: 'Uppdraget misslyckades' };
 var GRAD = { lysande: 'Lysande seger', seger: 'Seger', taktisk: 'Taktisk seger', nederlag: 'Nederlag' }, RANG = { nederlag: 0, taktisk: 1, seger: 2, lysande: 3 };
 Mo.GRAD = GRAD; Mo.RANG = RANG;
+Mo.marg = function (krig, vem) { var e = krig && krig.elit; if (!e) return 1; return 1 + 0.08 * (((e.niva || {})[vem] || 1) - 1) - (e.skadad ? 0.12 : 0); };
+Mo.harSak = function (krig, sak) { return !!(krig && krig.elit && krig.elit.saker && krig.elit.saker.indexOf(sak) >= 0); };
 Mo.lugnt = function () { return TEST || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
 
 // ═════════ Helskärmsmoment på canvas ═════════
@@ -144,7 +147,7 @@ Mo.scen = function (def, opt) {
   var el = document.createElement('div'); el.id = 'mo'; el.setAttribute('role', 'application'); el.setAttribute('aria-label', def.titel);
   el.innerHTML = '<canvas class="mo-duk"></canvas><div class="mo-topp"><b></b><span></span><button data-mo="ljud" aria-label="Ljud"></button><button data-mo="paus" aria-label="Paus och hjälp">☰</button></div><div class="mo-under"></div>' + (def.liggande ? '<div class="mo-vrid">Vrid telefonen för större bild</div>' : '');
   document.body.appendChild(el);
-  var cv = el.querySelector('canvas'), c = cv.getContext('2d'), under = el.querySelector('.mo-under'), status = el.querySelector('.mo-topp span'), raf = 0, sist = 0, stangd = false, lager = null, toastEl = null, toastT = 0, bast = null;
+  var cv = el.querySelector('canvas'), c = cv.getContext('2d'), under = el.querySelector('.mo-under'), status = el.querySelector('.mo-topp span'), raf = 0, sist = 0, stangd = false, lager = null, toastEl = null, toastT = 0, bast = null, forsok = 0, fors = 0;
   el.querySelector('.mo-topp b').textContent = def.titel;
   var M = { el: el, cv: cv, c: c, B: 0, H: 0, dpr: 1, t: 0, paus: true, test: TEST, opt: opt, krig: opt.krig || {}, under: under, ljud: Mo.Ljud(), rnd: U.rng(TEST ? 4242 : (Date.now() & 0xffffff)), slut: false, tangenter: {} };
   function matt() { M.B = el.clientWidth || innerWidth; M.H = el.clientHeight || innerHeight; M.dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(M.B * M.dpr); cv.height = Math.round(M.H * M.dpr); M.portratt = M.H > M.B; var v = el.querySelector('.mo-vrid'); if (v) v.style.display = M.portratt ? '' : 'none'; if (def.storlek) def.storlek(M); }
@@ -172,20 +175,23 @@ Mo.scen = function (def, opt) {
     if (M.slut || lager) return;
     M.kort('<h2>Paus</h2>' + hjalpHtml(), [['Fortsätt', M.fortsatt, 'gron'], ['Börja om', function () { borjaOm(); }], ['Lämna', function () { lamna(); }]]);
   }
-  function borjaOm() { stangLager(); M.t = 0; M.slut = false; M.dom(''); M.status(''); def.init(M); intro(); }
-  function lamna() { stang(); if (opt.klar) opt.klar(bast); }
+  function borjaOm() { stangLager(); forsok++; M.forsok = forsok; M.t = 0; M.slut = false; M.dom(''); M.status(''); def.init(M); intro(); }
+  function lamna() { stang(); if (bast) bast.fors = fors; if (opt.klar) opt.klar(bast || (fors ? { grad: null, fors: fors } : null)); }
   // Slutkortet. res: { grad, rubrik, rader: [text], data, igen: bool, knapp, tyst: bool (betyget räknas men visas inte, och ingen fanfar) }
   M.klar = function (res) {
     if (M.slut) return; M.slut = true; M.paus = true;
+    if (res.grad === 'nederlag') fors++;
+    // ett uppdrag får göras om, men då blir det som bäst "lyckat, men dyrt"
+    if (opt.uppdrag && forsok > 0 && res.grad && RANG[res.grad] > RANG.taktisk) { res.grad = 'taktisk'; res.rader = (res.rader || []).concat(['Ni fick göra om det, och det tar på krafterna: lyckat, men dyrt.']); }
     if (res.grad && (!bast || RANG[res.grad] > RANG[bast.grad])) bast = { grad: res.grad, data: res.data || null };
     else if (!res.grad && !bast) bast = { grad: null, data: res.data || null };
     if (res.grad && M.ljud.pa && !res.tyst) { if (RANG[res.grad] >= 2) M.ljud.bra(); }
     var kn = [[res.knapp || (opt.fritt ? 'Klar' : 'Tillbaka till kriget ›'), lamna, 'gron']];
-    if (res.igen !== false && def.igen !== false) kn.push(['Försök igen', borjaOm]);
+    if (res.igen !== false && def.igen !== false) kn.push([opt.uppdrag && !forsok && res.grad !== 'taktisk' && res.grad !== 'nederlag' ? 'Försök igen' : opt.uppdrag ? 'Gör om (som bäst lyckat, men dyrt)' : 'Försök igen', borjaOm]);
     setTimeout(function () {
       if (stangd) return;
-      M.kort('<h2>' + U.esc(res.rubrik || def.titel) + '</h2>' + (res.grad && !res.tyst ? '<div class="mo-medalj ' + res.grad + '">' + GRAD[res.grad] + '</div>' : '') + (res.rader || []).map(function (r) { return '<p>' + U.esc(r) + '</p>'; }).join('') +
-        (bast && res.grad && bast.grad !== res.grad ? '<p style="font-style:italic;color:#c9b98e">Ditt bästa försök räknas: ' + GRAD[bast.grad].toLowerCase() + '.</p>' : ''), kn, opt.fritt ? 'Fritt spel' : '');
+      M.kort('<h2>' + U.esc(res.rubrik || def.titel) + '</h2>' + (res.grad && !res.tyst ? '<div class="mo-medalj ' + res.grad + '">' + (opt.uppdrag ? UPPGRAD[res.grad] : GRAD[res.grad]) + '</div>' : '') + (res.rader || []).map(function (r) { return '<p>' + U.esc(r) + '</p>'; }).join('') +
+        (bast && res.grad && bast.grad !== res.grad ? '<p style="font-style:italic;color:#c9b98e">Ditt bästa försök räknas: ' + (opt.uppdrag ? UPPGRAD : GRAD)[bast.grad].toLowerCase() + '.</p>' : ''), kn, opt.fritt ? 'Fritt spel' : '');
     }, TEST ? 0 : (res.vanta == null ? 900 : res.vanta));
   };
   function stang() { if (stangd) return; stangd = true; cancelAnimationFrame(raf); removeEventListener('resize', matt); removeEventListener('keydown', tned, true); removeEventListener('keyup', tupp, true); document.removeEventListener('visibilitychange', syns); if (def.stang) def.stang(M); M.ljud.stang(); el.remove(); if (Mo._test && Mo._test.M === M) Mo._test = null; }

@@ -40,7 +40,7 @@ K.AKTER = [
   { nr: 'V', namn: 'Cordilleran', ar: '1869–1870' }
 ];
 // Så mycket sparat som dörrarna kräver. Siffrorna är en första gissning (se K.FRAGOR).
-K.TROSKEL = { svard1867: 3, svard1868: 5, bord1866: 3, bord1867: 6, folket: 5 };
+K.TROSKEL = { svard1867: 3, svard1868: 5, bord1866: 3, bord1867: 6, folket: 5, resning: 3 };
 var T = K.TROSKEL;
 var LAGE = { '3': 'stort övertag', '2': 'övertag', '1': 'litet övertag', '0': 'jämnt', '-1': 'pressat', '-2': 'hårt pressat', '-3': 'desperat' };
 K.lageText = function (l) { return LAGE[String(klam(l || 0, -3, 3))]; };
@@ -168,10 +168,26 @@ var N = [
     till: function () { return 'curupayty'; } },
   { id: 'curupayty', akt: 1, typ: 'slag', hist: 'seger', spel: 'slag', namn: 'Curupayty', datum: '22 september 1866', ym: [1866, 9],
     till: function (S, g, x, not) {
+      if (g === 'nederlag') return 'h_genombrott';
       if (g === 'lysande' || (S.flag.samtal_bra && sg(g))) return 'val_curupayty';
       not.push('López låter segern rinna ut i sanden, som i historien. Armén gräver ner sig.');
       return 'koleran';
     } },
+  // Vad om linjen brast: antingen är kriget förlorat redan 1867, eller så reser sig folket
+  { id: 'h_genombrott', akt: 1, typ: 'scen', hyp: true, namn: 'Linjen brister', datum: 'hösten 1866', ym: [1866, 10],
+    kort: 'Vad om Curupayty föll: de allierade går genom skansarna, och vägen till Humaitá ligger öppen.',
+    text: function () { return ['Vad om. Skansarna vid Curupayty håller inte. De allierade går över vallen i skymningen, och på en enda eftermiddag ligger vägen till Humaitá öppen.', 'Armén drar sig norrut i oordning. I Asunción läser man listorna över stupade på kyrktrapporna, och för första gången säger någon högt det som alla tänker.']; },
+    tal: function () { return []; },
+    till: function (S, g, x, not) {
+      if (x.sp.folk >= T.resning) { not.push('Folket har inte glömt vem som brydde sig om dem (Folkets stöd ' + x.sp.folk + '). På torget samlas tusentals, och de ropar inte på marskalken.'); return 'resningen'; }
+      not.push('Ingen reser sig. Folket har ingen anledning att tro att det finns något annat än marskalken (Folkets stöd ' + x.sp.folk + ' av ' + T.resning + ').'); return 'd_forlorat';
+    } },
+  { id: 'resningen', akt: 1, typ: 'samtal', hyp: true, lageFri: true, spel: 'duellen', variant: 'resning', namn: 'Resningen', datum: 'januari 1867', ym: [1867, 1],
+    kort: 'Folket står på torget, och López har kallat dig till palatset. Tillsammans med rörelsen har du en enda chans att få honom att lämna ifrån sig makten.',
+    utfall: [{ g: 'seger', t: 'López lämnar ifrån sig makten' }, { g: 'nederlag', t: 'López ger inte efter' }],
+    till: function (S, g, x, not) { if (sg(g)) return 'd_folket_1867'; not.push('López ger inte efter. Vakterna tömmer torget, och det som finns kvar av armén håller inte en månad till.'); return 'd_forlorat'; } },
+  { id: 'd_folket_1867', akt: 1, typ: 'dorr', slut: 'folket', ar: 1867, namn: 'Dörr: Folket 1867', kort: 'López lämnar ifrån sig makten, och en vald regering sluter fred.' },
+  { id: 'd_forlorat', akt: 1, typ: 'dorr', slut: 'historia', ar: 1867, tidigt: true, namn: 'Dörr: förlorat 1867', kort: 'De allierade står i Asunción redan 1867. Kriget är förlorat, tre år tidigare än i historien.' },
   { id: 'val_curupayty', akt: 1, typ: 'val', namn: 'Förfölja eller förhandla?', datum: 'september 1866', ym: [1866, 9],
     kort: 'Den allierade armén är skakad efter Curupayty. Vad gör du med segern?',
     text: ['Den allierade armén är skakad efter Curupayty, och i Buenos Aires ropar tidningarna på fred. I historien gjorde López ingenting med segern.', 'Vad gör du?'],
@@ -314,7 +330,7 @@ var N = [
     kort: 'Du rider inte efter López. I Asunción finns alla som har läst lapparna.',
     text: ['Vad om. Du rider inte efter López. I Asunción finns tryckaren, löjtnanten som tvivlar och alla som har läst lapparna under dörrarna. De har väntat på att någon ska stanna.', 'Innan López lämnar slätten rider han en sista natt till det tomma palatset för att hämta det han inte vill lämna kvar. Det är där du väntar på honom, med en värja och allt du har lärt dig.'],
     till: function () { return 'duellen'; } },
-  { id: 'duellen', akt: 3, typ: 'samtal', hyp: true, lageFri: true, status: 'skiss', namn: 'Duellen i palatset', datum: 'januari 1869', ym: [1869, 1],
+  { id: 'duellen', akt: 3, typ: 'samtal', hyp: true, lageFri: true, spel: 'duellen', namn: 'Duellen i palatset', datum: 'januari 1869', ym: [1869, 1],
     kort: 'En duell med värjor och ord mot López: varför är folkstyre den enda vägen framåt?',
     svar: 'Duell i Monkey Island-stil. Bra argument gör ingen till en bättre fäktare, men den som håller ut så länge att alla argument blir sagda vinner över de tre som står runt omkring. Inte byggt.',
     utfall: [{ g: 'seger', t: 'Argumenten håller' }, { g: 'nederlag', t: 'López vinner ordduellen' }],
@@ -326,7 +342,7 @@ var N = [
     kort: 'De allierade går in i Asunción. Marskalk Caxias anser att kriget är vunnet och reser hem. Kejsaren ser det annorlunda.',
     text: ['Januari 1869. De allierade går in i ett nästan tomt Asunción. Marskalk Caxias, sjuk och trött på kriget, anser att det är vunnet: armén är slagen och huvudstaden tagen. Han ber att få lämna befälet och reser hem.', 'I Rio de Janeiro ser kejsaren det annorlunda. Fördraget säger att López ska bort, och López lever. I april tar kejsarens svärson, greven av Eu, över armén.', 'Någonstans mellan de två männen avgörs hur kriget ska sluta.'],
     till: function (S, g, x, not) { if (S.flag.brevet) return 'h_brevet'; return 'piribebuy'; } },
-  { id: 'h_brevet', akt: 4, typ: 'scen', hyp: true, status: 'utkast', namn: 'Kejsaren lyssnar', datum: 'våren 1869', ym: [1869, 3],
+  { id: 'h_brevet', akt: 4, typ: 'scen', hyp: true, spel: 'kejsaren', namn: 'Kejsaren lyssnar', datum: 'våren 1869', ym: [1869, 3],
     kort: 'Vad om brevet nådde fram: listorna hamnar på kejsarens bord.',
     text: ['Vad om. Brevet nådde fram. I det låg listorna: stupade, sjuka, pojkar i för stora uniformer, nedtecknade av paraguayanska officerare som inte längre trodde på kriget. Caxias lade dem på kejsarens bord innan han drog sig tillbaka.', 'Kejsaren ger efter på en punkt. När López är fångad ska armén gå hem. Det blir ingen jakt genom bergen på det som finns kvar av ett folk.'],
     svar: 'Ett skrivbord, inte ett hov: bordet uppifrån i lampljus och av kejsaren bara händerna. Spelaren bläddrar i listorna, som handlar om det egna kriget, och sist kommer en pojkes namn, ålder och en för stor mössa. Pennan stryker en rad i ordern: jakten genom bergen. Omkring en minut, inga val. Inte byggt.',
@@ -449,6 +465,16 @@ K.UPPDRAG = [
     lyckat: { text: 'Ingen strid, ingen musik. Bara regnet, stegen i leran och kanonerna som kommer närmare. Rojas går först och visar vägen. Bloom bär ett litet barn i de händer som har knäckt ryggrader, sammanbiten, med en tår i ögonvrån som ingen låtsas se. När den sista båren är över åsen står han kvar en stund med tomma händer.', spelat: 'Före gryningen är den sista kärran över åsen. I Piribebuy står en lång lada med halmtak tom.', fn: function (S, not) { S.flag.sjukhus = true; poang(S, 'folk', 1, not, 'ingen blev kvar på sjukhuset'); } },
     misslyckat: { text: 'De hinner bära ut de flesta. Inte alla. Bloom säger ingenting på vägen tillbaka, och ingen frågar.' } }
 ];
+// Elitstyrkan. Alla fem är alltid med; uppdragets "med" är de som bär det och får erfarenheten.
+K.ELIT = { rojas: 'Teniente Rojas', villalba: 'Cabo Villalba', bloom: 'Sargento Bloom', gomez: 'Capitana Gómez', takeda: 'Takeda' };
+// Personliga föremål från omvägar. De hjälper i ett senare uppdrag.
+K.SAKER = {
+  kikare: { namn: 'Förmannens kikare', agare: 'villalba', hjalper: 'krut', text: 'En mässingskikare från Entre Ríos. I den syns vakternas ronder vid krutförrådet från första stund.' },
+  yerba: { namn: 'Tre säckar yerba från Cuyo', agare: 'rojas', hjalper: 'typen', text: 'Varelas folk skickade med dem. De tre första frågorna till typen i hamnen kostar inte soldaternas yerba.' },
+  stubin: { namn: 'En rulle engelsk stubintråd', agare: 'bloom', hjalper: 'bron', text: 'Tagen ur förrådet i Tuyutí. Den brinner jämnt, så ögonblicket vid bron blir lättare att träffa.' },
+  sigill: { namn: 'Tryckarens sigill', agare: 'gomez', hjalper: 'brevet', text: 'Ett litet blysigill från källaren i Asunción. Den som känner igen det är en vän: en av bärarna går att pröva.' },
+  tobak: { namn: 'En pung svart tobak', agare: 'rojas', hjalper: 'pombero', text: 'Från lägerelden i Entre Ríos. Bra att ha om man möter någon som röker i mörkret.' }
+};
 var UPP = {};
 K.UPPDRAG.forEach(function (u) { UPP[u.id] = u; });
 K.uppdrag = function (id) { return UPP[id] || null; };
@@ -456,20 +482,20 @@ K.uppdrag = function (id) { return UPP[id] || null; };
 // Frågor som gäller hela spelet och inte en enskild nod
 K.FRAGOR = [
   { svar: 'Dörrarnas svårighet: lagom svårt tills vidare. En uppmärksam spelare bör lyckas första gången ungefär: det mildare slutet 1869 en av tre, folket eller svärdet de sena åren en av tio, bordet 1866 en av tjugo, svärdet 1865 en av tjugo. Trösklarna är inte omräknade än och behöver speltestas av människor.' },
-  { svar: 'Sparade poäng i slagen: ja. De poäng som annars räknas mot en dörr får läggas på ett slag för att göra det lättare, och räknas sedan inte längre mot dörren. Forskade tekniker i teknikträdet förbrukas inte, de finns kvar. Inte byggt.' },
+  { svar: 'Sparade poäng i slagen: ja. De poäng som annars räknas mot en dörr får läggas på ett slag för att göra det lättare, och räknas sedan inte längre mot dörren. Forskade tekniker i teknikträdet förbrukas inte, de finns kvar. Byggt: varje poäng ger 10 prestige, högst tre per slag.' },
   { svar: 'Storkartan finns kvar som överblick. Chile, Bolivia, Peru och Ecuador skiftar färg efter hur de står gentemot Paraguay och gentemot alliansen, så att man snabbt ser var diplomatin behöver resurser. Varje land som allierad kan ge olika fördelar, för något kanske trupper. Inte byggt.' },
   { svar: 'Den nya diplomatin (AI-samtal i flera rundor) kommer in när Bordet får besök: man förhandlar själv med ett land och skickar sändebud till de andra, och resultatet syns som färger på storkartan. Samtalet med Mitre och Medlarna förblir egna stunder. Inte byggt.' },
-  { svar: 'Elituppdragen får början, mål och ett av tre slut: lyckat, lyckat men dyrt (någon är skadad och svagare nästa gång) eller misslyckat (kriget går vidare). Ett moment får göras om men drar ner resultatet till dyrt. Alla i styrkan är alltid med, eftersom brevet till Caxias och sjukhuset behöver dem. Omvägar, extra tält och utforskande kan ge fler strider med erfarenhetspoäng som höjer färdigheterna, och personliga föremål som hjälper i senare uppdrag. Inte byggt.' },
-  { svar: 'Knappen Hoppa över finns kvar för spelarna men måste förtjänas: den visas efter tre misslyckanden och ger det sämsta resultatet utan belöning. Ett moment man redan klarat får hoppas över fritt. Medan vi bygger finns den alltid. Inte byggt.' },
+  { svar: 'Elituppdragen får början, mål och ett av tre slut: lyckat, lyckat men dyrt (någon är skadad och svagare nästa gång) eller misslyckat (kriget går vidare). Ett moment får göras om men drar ner resultatet till dyrt. Alla i styrkan är alltid med, eftersom brevet till Caxias och sjukhuset behöver dem. Omvägar, extra tält och utforskande kan ge fler strider med erfarenhetspoäng som höjer färdigheterna, och personliga föremål som hjälper i senare uppdrag. Byggt.' },
+  { svar: 'Knappen Hoppa över finns kvar för spelarna men måste förtjänas: den visas efter tre misslyckanden och ger det sämsta resultatet utan belöning. Ett moment man redan klarat får hoppas över fritt. Medan vi bygger finns den alltid. Byggt, och styrs av K.BYGGE i ft_krig.js.' },
   { svar: 'Det äldre slagläget (slag.html) och den äldre diplomatisidan städas bort när ersättarna fungerar och har provats. Först ska hela spelet bli ett. Om någon del senare är värd att bryta ut till något eget är en senare fråga. Inte gjort.' },
-  { svar: 'Ett förlorat slag vid Curupayty öppnar en egen gren med två vägar. Antingen rycker fienden fram mycket snabbt och kriget är förlorat redan 1867. Eller, om man har brytt sig om folket och samlat Folkets stöd, reser sig folket, och tillsammans med demokratirörelsen får man chansen att övertyga López att lämna ifrån sig makten. Inte byggt.' },
+  { svar: 'Ett förlorat slag vid Curupayty öppnar en egen gren med två vägar. Antingen rycker fienden fram mycket snabbt och kriget är förlorat redan 1867. Eller, om man har brytt sig om folket och samlat Folkets stöd, reser sig folket, och tillsammans med demokratirörelsen får man chansen att övertyga López att lämna ifrån sig makten. Byggt: Linjen brister, Resningen och två nya dörrar.' },
   { svar: 'Besökarna och uppdragsgivarna får röster: spanska med svensk text, och de skrivs in i röstmanuset. Shamanen talar guaraní, med svensk text och spansk text under. Inte byggt.' },
-  { svar: 'Omspel: spelet ska vara svårt, så ett slag får ett enda försök. Sparfunktionen tas upp senare: hård men rättvis, så att man vill spela vidare även efter en förlust och inte avinstallerar i ilska. Inte byggt.' }
+  { svar: 'Omspel: spelet ska vara svårt, så ett slag får ett enda försök. Sparfunktionen tas upp senare: hård men rättvis, så att man vill spela vidare även efter en förlust och inte avinstallerar i ilska. Byggt så långt: ett försök per slag på kartan. Sparfunktionen återstår.' }
 ];
 
 // ═════════ Tillståndet ═════════
 K.nytt = function () {
-  return { v: 1, pos: 'prolog', steg: 0, logg: [], res: {}, val: {}, flag: {}, upp: {}, bonus: { teknik: 0, dipl: 0, folk: 0 }, lage: 0, slut: null, senast: [], rapp: {}, mot: { egen: 0, fiende: 0 }, arg: [], mom: {}, tunn: 0 };
+  return { v: 1, pos: 'prolog', steg: 0, logg: [], res: {}, val: {}, flag: {}, upp: {}, bonus: { teknik: 0, dipl: 0, folk: 0 }, lage: 0, slut: null, senast: [], rapp: {}, mot: { egen: 0, fiende: 0 }, arg: [], mom: {}, tunn: 0, fors: {}, insats: {}, elit: { xp: {}, saker: [], skadad: null } };
 };
 // ext = det som kommer utifrån: Pulsens steg, forskning och fördrag.
 // { svard, bordet, folket, ordning: [axlar], tekKrig, tekFolk, fordrag, bolivia }
@@ -481,7 +507,7 @@ K.sparat = function (S, ext) {
     folk: (ext.folket || 0) + S.bonus.folk + Math.min(2, Math.floor((ext.tekFolk || 0) / 2))
   };
 };
-K.laga = function (S) { if (!S.mot) S.mot = { egen: 0, fiende: 0 }; if (!S.arg) S.arg = []; if (!S.mom) S.mom = {}; if (!S.tunn) S.tunn = 0; if (!S.rapp) S.rapp = {}; return S; };
+K.laga = function (S) { if (!S.mot) S.mot = { egen: 0, fiende: 0 }; if (!S.arg) S.arg = []; if (!S.mom) S.mom = {}; if (!S.tunn) S.tunn = 0; if (!S.rapp) S.rapp = {}; if (!S.fors) S.fors = {}; if (!S.insats) S.insats = {}; if (!S.elit) S.elit = { xp: {}, saker: [], skadad: null }; return S; };
 function xav(S, ext) { ext = ext || {}; return { sp: K.sparat(S, ext), bolivia: !!ext.bolivia, allaFyra: !!ext.allaFyra, ordning: ext.ordning || [] }; }
 K.nu = function (S) { return NOD[S.pos]; };
 K.status = function (n) {
@@ -512,7 +538,7 @@ K.kravNu = function (S, ext) {
 function ga(S, id) {
   var m = NOD[id]; if (!m) throw new Error('Okänd nod: ' + id);
   S.pos = id;
-  if (m.typ === 'dorr') S.slut = { typ: m.slut, ar: m.ar, dorr: id, exil: m.slut === 'historia' && !!S.flag.exil, sjukhus: !!S.flag.sjukhus };
+  if (m.typ === 'dorr') S.slut = { typ: m.slut, ar: m.ar, dorr: id, exil: m.slut === 'historia' && !!S.flag.exil, sjukhus: !!S.flag.sjukhus, tidigt: !!m.tidigt };
 }
 // Avgör noden som står på tur. grad = betyget (slag, moment, samtal) eller null (scen).
 K.avgor = function (S, grad, ext) {
@@ -559,7 +585,45 @@ K.valj = function (S, valId, ext) {
 // Ett spelat moment rapporterar sitt betyg. Det bästa försöket räknas när spelaren går vidare.
 K.rapport = function (S, id, grad) {
   if (S.slut || S.pos !== id || !(grad in RANG)) return false;
+  K.laga(S);
+  if (K.ettForsok(NOD[id]) && S.rapp[id]) return false;        // slaget är redan utkämpat
+  if (grad === 'nederlag') S.fors[id] = (S.fors[id] || 0) + 1;
   if (!S.rapp[id] || RANG[grad] > RANG[S.rapp[id]]) S.rapp[id] = grad;
+  return true;
+};
+// Ett slag på kartan får ett enda försök i kriget. Momenten får göras om, och det bästa försöket räknas.
+K.ettForsok = function (n) { return !!n && n.spel === 'slag'; };
+K.misslyckat = function (S, id, n) { K.laga(S); S.fors[id] = (S.fors[id] || 0) + (n == null ? 1 : n); };
+
+// ═════════ Hoppa över ═════════
+// Medan spelet byggs går allt att hoppa över. Sedan måste knappen förtjänas: den visas efter tre
+// misslyckanden och ger då det sämsta resultatet. Ett moment man redan har klarat hoppas över fritt.
+K.BYGGE = true;
+K.HOPPA_EFTER = 3;
+K.samst = function (n) { var u = K.utfall(n); return u[u.length - 1].g; };
+K.hoppa = function (S, klarat) {
+  var n = K.nu(S); K.laga(S);
+  if (!n || S.slut || n.typ === 'val' || n.typ === 'dorr') return { far: false };
+  if (K.BYGGE) return { far: true, typ: 'bygge' };
+  var k = klarat && (klarat[n.spel || n.id] || klarat[n.id]);
+  if (k) return { far: true, typ: 'klarat', grad: k };
+  var f = S.fors[n.id] || 0;
+  if (f >= K.HOPPA_EFTER) return { far: true, typ: 'tre', grad: K.samst(n) };
+  return { far: false, kvar: K.HOPPA_EFTER - f };
+};
+
+// ═════════ Sparade poäng på ett slag ═════════
+// De poäng som annars räknas mot en dörr får läggas på slaget som står på tur. Varje poäng ger prestige,
+// och den räknas sedan inte längre mot dörren. Forskad teknik förbrukas inte: den finns kvar i teknikträdet.
+K.INSATS_PRESTIGE = 10; K.INSATS_MEST = 3;
+K.insatsNu = function (S) { K.laga(S); return S.insats[S.pos] || 0; };
+K.kanSatsa = function (S, slag, ext) {
+  var n = K.nu(S); K.laga(S);
+  return !!n && !S.slut && n.typ === 'slag' && n.spel === 'slag' && !S.rapp[n.id] && K.insatsNu(S) < K.INSATS_MEST && K.sparat(S, ext)[slag] >= 1;
+};
+K.satsa = function (S, slag, ext) {
+  if (!K.kanSatsa(S, slag, ext)) return false;
+  S.bonus[slag]--; S.insats[S.pos] = K.insatsNu(S) + 1;
   return true;
 };
 K.vantar = function (S) { return S.rapp[S.pos] || null; };
@@ -587,12 +651,28 @@ K.uppdragNu = function (S, ext) {
 };
 K.uppdragVisat = function (S, id) { var t = us(S, id); t.erbjuden++; t.steg = S.steg; };
 K.uppdragSvar = function (S, id, ja) { us(S, id).svar = ja ? 'ja' : 'nej'; };
-K.uppdragUtfall = function (S, id, lyckat) {
-  var u = UPP[id], t = us(S, id), not = [];
-  t.svar = 'ja'; t.utfall = lyckat ? 'lyckat' : 'misslyckat'; delete t.aktiv;
-  if (lyckat && u.lyckat.fn) u.lyckat.fn(S, not);
-  S.logg.push({ upp: id, lyckat: !!lyckat, not: not.slice() });
+// utfall: 'lyckat', 'dyrt' (lyckat, men någon är skadad och svagare nästa gång) eller 'misslyckat'.
+// true och false går också bra. data: { saker: [id], xp: n } från omvägar i uppdraget.
+K.uppdragUtfall = function (S, id, utfall, data) {
+  var u = UPP[id], t = us(S, id), not = [], E = K.laga(S).elit;
+  if (utfall === true) utfall = 'lyckat'; else if (!utfall) utfall = 'misslyckat';
+  t.svar = 'ja'; t.utfall = utfall; delete t.aktiv;
+  var lakt = E.skadad; E.skadad = null;                      // den som var skadad har hunnit läka till nästa gång
+  if (utfall !== 'misslyckat' && u.lyckat.fn) u.lyckat.fn(S, not);
+  if (utfall !== 'misslyckat') (u.med || ['rojas']).forEach(function (v) { E.xp[v] = (E.xp[v] || 0) + (utfall === 'lyckat' ? 2 : 1) + ((data && data.xp) || 0); });
+  if (utfall === 'dyrt') { var v = (data && data.skadad) || (u.med || ['rojas'])[0]; E.skadad = v; not.push(K.ELIT[v] + ' är skadad och blir inte sig själv förrän efter nästa uppdrag.'); }
+  else if (lakt) not.push(K.ELIT[lakt] + ' är på benen igen.');
+  if (data && data.saker) data.saker.forEach(function (sk) { if (K.SAKER[sk] && E.saker.indexOf(sk) < 0) { E.saker.push(sk); not.push('Ni tog med er något: ' + K.SAKER[sk].namn.toLowerCase() + '.'); } });
+  S.logg.push({ upp: id, lyckat: utfall !== 'misslyckat', utfall: utfall, not: not.slice() });
   return not;
+};
+// Betyget i ett spelat uppdrag blir ett av de tre sluten
+K.uppdragSlut = function (grad) { return grad === 'nederlag' || !grad ? 'misslyckat' : grad === 'taktisk' ? 'dyrt' : 'lyckat'; };
+// Det ett uppdrag får veta om styrkan: färdighet (1–3) för var och en, vem som är skadad och vad de bär med sig
+K.elitNu = function (S) {
+  var E = K.laga(S).elit, niva = {};
+  Object.keys(K.ELIT).forEach(function (v) { niva[v] = Math.min(3, 1 + Math.floor((E.xp[v] || 0) / 3)); });
+  return { niva: niva, skadad: E.skadad, saker: E.saker.slice(), xp: JSON.parse(JSON.stringify(E.xp)) };
 };
 K.uppdragLage = function (S, id) { return S.upp[id] || null; };
 // Ett uppdrag som har visats eller antagits men inte fått något utfall, till exempel om sidan

@@ -10,7 +10,7 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
 - **Vägval.** På 6 ställen väljer spelaren mellan två eller tre vägar.
 - **Uppdrag knackar på.** Mellan slagen kommer någon med ett uppdrag åt elitstyrkan. Spelaren tackar ja eller nej. Den som tackar nej får frågan en gång till.
 - **Sparat.** Teknik, Diplomati och Folkets stöd samlas under kriget: av Pulsens besökare, av uppdragen, av vissa segrar och (i hela spelet) av forskning och fördrag. De sena dörrarna kräver sparade poäng.
-- **Dörrar.** Kriget kan ta slut på 8 ställen, i 5 olika slut och ett dolt.
+- **Dörrar.** Kriget kan ta slut på 10 ställen, i 5 olika slut och ett dolt.
 
 | Dörr | Krav |
 |---|---|
@@ -26,9 +26,9 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
 
 ## Vad som är byggt
 
-- **Spelbart nu (15 slag och moment, 2 uppdrag):** Ilmarschen mot Paysandú, Riachuelo, Order till major Duarte, Order till överstelöjtnant Estigarribia, Estero Bellaco, Första Tuyutí, Driv dem i floden, Yataytí Corá: samtalet med Mitre, Curupayty, Fred med Argentina, Koleran, Natten i tältet, Passagen vid Humaitá, Kanoterna mot pansarskeppen, Humaitás fall, Shamanen och templet, Sjukhuset i Piribebuy.
-- **Skisser (24 slag, moment och samtal, och 8 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
-- **Utkast (3 scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.
+- **Spelbart nu (18 slag och moment, 2 uppdrag):** Ilmarschen mot Paysandú, Riachuelo, Order till major Duarte, Order till överstelöjtnant Estigarribia, Estero Bellaco, Första Tuyutí, Driv dem i floden, Yataytí Corá: samtalet med Mitre, Curupayty, Resningen, Fred med Argentina, Koleran, Natten i tältet, Passagen vid Humaitá, Kanoterna mot pansarskeppen, Humaitás fall, Duellen i palatset, Kejsaren lyssnar, Shamanen och templet, Sjukhuset i Piribebuy.
+- **Skisser (23 slag, moment och samtal, och 8 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
+- **Utkast (2 scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.
 - Märkningen syns i spelet som SKISS, UTKAST och VAD OM, och varje oklar punkt står under sin nod.
 
 ## Trädet akt för akt
@@ -127,7 +127,19 @@ Uppdrag som kan knacka på i akten: Shamanen och templet, Urquiza i Entre Ríos.
   Díaz skyttegravar mot 20 000 anfallare och flottans pansarskepp. Paraguays största seger.
     - lysande seger → Förfölja eller förhandla?
     - seger (som i historien) → Koleran (eller Förfölja eller förhandla? när villkoret är uppfyllt)
-    - taktisk seger, nederlag → Koleran
+    - taktisk seger → Koleran
+    - nederlag → Linjen brister
+- **Linjen brister** (hösten 1866) · scen · vad om  
+  Vad om Curupayty föll: de allierade går genom skansarna, och vägen till Humaitá ligger öppen.
+    - → Dörr: förlorat 1867 (eller Resningen när villkoret är uppfyllt)
+- **Resningen** (januari 1867) · samtal · **SPELBART** · vad om  
+  Folket står på torget, och López har kallat dig till palatset. Tillsammans med rörelsen har du en enda chans att få honom att lämna ifrån sig makten.
+    - López lämnar ifrån sig makten → Dörr: Folket 1867
+    - López ger inte efter → Dörr: förlorat 1867
+- **Dörr: Folket 1867** · dörr  
+  López lämnar ifrån sig makten, och en vald regering sluter fred.
+- **Dörr: förlorat 1867** · dörr  
+  De allierade står i Asunción redan 1867. Kriget är förlorat, tre år tidigare än i historien.
 - **Förfölja eller förhandla?** (september 1866) · vägval  
   Den allierade armén är skakad efter Curupayty. Vad gör du med segern?
     - *Förfölj: motanfall mot Curuzú* → Motanfallet mot Curuzú. Díaz går till anfall innan Porto Alegres kår hunnit hämta sig. Kräver lysande seger vid Curupayty.
@@ -231,7 +243,7 @@ Uppdrag som kan knacka på i akten: Papperslapparna, Krutförrådet i Tuyutí.
 - **Stanna hos folket** (januari 1869) · scen · UTKAST · vad om  
   Du rider inte efter López. I Asunción finns alla som har läst lapparna.
     - → Duellen i palatset
-- **Duellen i palatset** (januari 1869) · samtal · SKISS · vad om  
+- **Duellen i palatset** (januari 1869) · samtal · **SPELBART** · vad om  
   En duell med värjor och ord mot López: varför är folkstyre den enda vägen framåt?
     - Argumenten håller → Dörr: Folket
     - López vinner ordduellen → Caxias går
@@ -246,7 +258,7 @@ Uppdrag som kan knacka på i akten: Bron vid Ytororó, Den skumma typen i hamnen
 - **Caxias går** (januari 1869) · scen · UTKAST  
   De allierade går in i Asunción. Marskalk Caxias anser att kriget är vunnet och reser hem. Kejsaren ser det annorlunda.
     - → Piribebuy (eller Kejsaren lyssnar när villkoret är uppfyllt)
-- **Kejsaren lyssnar** (våren 1869) · scen · UTKAST · vad om  
+- **Kejsaren lyssnar** (våren 1869) · scen · vad om  
   Vad om brevet nådde fram: listorna hamnar på kejsarens bord.
     - → Piribebuy
     - **Bestämt:** Ett skrivbord, inte ett hov: bordet uppifrån i lampljus och av kejsaren bara händerna. Spelaren bläddrar i listorna, som handlar om det egna kriget, och sist kommer en pojkes namn, ålder och en för stor mössa. Pennan stryker en rad i ordern: jakten genom bergen. Omkring en minut, inga val. Inte byggt.
@@ -394,15 +406,15 @@ Frågor som har fått sitt svar. Numren ligger fast.
 23. **Uppdrag: Sjukhuset i Piribebuy.** Gómez plåstrar om barnen i ett minispel med bandage, där den som är tyst behöver hjälp först. Bloom och Takeda bär. Villalba rasar i köket och bryter ihop i Blooms famn, och sedan lyfter hon upp flickan i hörnet. Hon bär också ut en sårad brasiliansk fånge. Vid dörren ställer sig Rojas framför en brasiliansk förtrupp, som släpper förbi dem och ljuger för sitt befäl att sjukhuset var tomt. I det mildare slutet står flickan på perrongen. Styrningen på bakvägen, att spelaren håller kvar under omfamningen och fångens replik vid dörren är Claudes val och kan ändras. Se docs/SJUKHUSET.md. Byggt.
 24. **Slut: Dolt slut.** En kort spelbar scen i det tomma klassrummet: man får svampen och kritan, suddar och ritar vad man vill, och sedan läser lärarens röst talet. Nästa gång spelet startas står teckningen kvar på tavlan. Inte byggt.
 25. **Hela spelet.** Dörrarnas svårighet: lagom svårt tills vidare. En uppmärksam spelare bör lyckas första gången ungefär: det mildare slutet 1869 en av tre, folket eller svärdet de sena åren en av tio, bordet 1866 en av tjugo, svärdet 1865 en av tjugo. Trösklarna är inte omräknade än och behöver speltestas av människor.
-26. **Hela spelet.** Sparade poäng i slagen: ja. De poäng som annars räknas mot en dörr får läggas på ett slag för att göra det lättare, och räknas sedan inte längre mot dörren. Forskade tekniker i teknikträdet förbrukas inte, de finns kvar. Inte byggt.
+26. **Hela spelet.** Sparade poäng i slagen: ja. De poäng som annars räknas mot en dörr får läggas på ett slag för att göra det lättare, och räknas sedan inte längre mot dörren. Forskade tekniker i teknikträdet förbrukas inte, de finns kvar. Byggt: varje poäng ger 10 prestige, högst tre per slag.
 27. **Hela spelet.** Storkartan finns kvar som överblick. Chile, Bolivia, Peru och Ecuador skiftar färg efter hur de står gentemot Paraguay och gentemot alliansen, så att man snabbt ser var diplomatin behöver resurser. Varje land som allierad kan ge olika fördelar, för något kanske trupper. Inte byggt.
 28. **Hela spelet.** Den nya diplomatin (AI-samtal i flera rundor) kommer in när Bordet får besök: man förhandlar själv med ett land och skickar sändebud till de andra, och resultatet syns som färger på storkartan. Samtalet med Mitre och Medlarna förblir egna stunder. Inte byggt.
-29. **Hela spelet.** Elituppdragen får början, mål och ett av tre slut: lyckat, lyckat men dyrt (någon är skadad och svagare nästa gång) eller misslyckat (kriget går vidare). Ett moment får göras om men drar ner resultatet till dyrt. Alla i styrkan är alltid med, eftersom brevet till Caxias och sjukhuset behöver dem. Omvägar, extra tält och utforskande kan ge fler strider med erfarenhetspoäng som höjer färdigheterna, och personliga föremål som hjälper i senare uppdrag. Inte byggt.
-30. **Hela spelet.** Knappen Hoppa över finns kvar för spelarna men måste förtjänas: den visas efter tre misslyckanden och ger det sämsta resultatet utan belöning. Ett moment man redan klarat får hoppas över fritt. Medan vi bygger finns den alltid. Inte byggt.
+29. **Hela spelet.** Elituppdragen får början, mål och ett av tre slut: lyckat, lyckat men dyrt (någon är skadad och svagare nästa gång) eller misslyckat (kriget går vidare). Ett moment får göras om men drar ner resultatet till dyrt. Alla i styrkan är alltid med, eftersom brevet till Caxias och sjukhuset behöver dem. Omvägar, extra tält och utforskande kan ge fler strider med erfarenhetspoäng som höjer färdigheterna, och personliga föremål som hjälper i senare uppdrag. Byggt.
+30. **Hela spelet.** Knappen Hoppa över finns kvar för spelarna men måste förtjänas: den visas efter tre misslyckanden och ger det sämsta resultatet utan belöning. Ett moment man redan klarat får hoppas över fritt. Medan vi bygger finns den alltid. Byggt, och styrs av K.BYGGE i ft_krig.js.
 31. **Hela spelet.** Det äldre slagläget (slag.html) och den äldre diplomatisidan städas bort när ersättarna fungerar och har provats. Först ska hela spelet bli ett. Om någon del senare är värd att bryta ut till något eget är en senare fråga. Inte gjort.
-32. **Hela spelet.** Ett förlorat slag vid Curupayty öppnar en egen gren med två vägar. Antingen rycker fienden fram mycket snabbt och kriget är förlorat redan 1867. Eller, om man har brytt sig om folket och samlat Folkets stöd, reser sig folket, och tillsammans med demokratirörelsen får man chansen att övertyga López att lämna ifrån sig makten. Inte byggt.
+32. **Hela spelet.** Ett förlorat slag vid Curupayty öppnar en egen gren med två vägar. Antingen rycker fienden fram mycket snabbt och kriget är förlorat redan 1867. Eller, om man har brytt sig om folket och samlat Folkets stöd, reser sig folket, och tillsammans med demokratirörelsen får man chansen att övertyga López att lämna ifrån sig makten. Byggt: Linjen brister, Resningen och två nya dörrar.
 33. **Hela spelet.** Besökarna och uppdragsgivarna får röster: spanska med svensk text, och de skrivs in i röstmanuset. Shamanen talar guaraní, med svensk text och spansk text under. Inte byggt.
-34. **Hela spelet.** Omspel: spelet ska vara svårt, så ett slag får ett enda försök. Sparfunktionen tas upp senare: hård men rättvis, så att man vill spela vidare även efter en förlust och inte avinstallerar i ilska. Inte byggt.
+34. **Hela spelet.** Omspel: spelet ska vara svårt, så ett slag får ett enda försök. Sparfunktionen tas upp senare: hård men rättvis, så att man vill spela vidare även efter en förlust och inte avinstallerar i ilska. Byggt så långt: ett försök per slag på kartan. Sparfunktionen återstår.
 
 ## Det som är oklart
 

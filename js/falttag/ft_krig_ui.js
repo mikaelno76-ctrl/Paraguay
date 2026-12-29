@@ -19,7 +19,8 @@ var q = location.search, TEST = /[?&]test=1/.test(q);
 // Hela spelet (GitHub) har fler sidor: teknologi, diplomati, 3D-uppdrag. Artefakten är bara den här sidan.
 var HELA = /falttag\.html$/.test(location.pathname) && !/[?&]ensam=1/.test(q);
 var NYCKEL = 'falttag_krig_v1', SETTNYCKEL = 'falttag_krig_slut', GSNYCKEL = 'PARAGUAY_CAMPAIGN_1864';
-var S = null, sett = {}, extTest = null, samtal = null, hoppar = false, visarSlut = false;
+var S = null, sett = {}, klarat = {}, extTest = null, samtal = null, hoppar = false, visarSlut = false;
+var KLARATNYCKEL = 'falttag_klarat_v1';
 
 function las(nyckel) { if (TEST) return null; try { return JSON.parse(localStorage.getItem(nyckel)); } catch (e) { return null; } }
 function skriv(nyckel, v) { if (TEST) return; try { localStorage.setItem(nyckel, JSON.stringify(v)); } catch (e) {} }
@@ -29,6 +30,7 @@ function spara() { skriv(NYCKEL, S); }
   S = s && s.v === 1 && K.nod(s.pos) ? s : K.nytt();
   K.laga(S);
   sett = las(SETTNYCKEL) || {};
+  klarat = las(KLARATNYCKEL) || {};
 })();
 
 // Det som kommer utifrån: Pulsens steg, forskning och fördrag
@@ -87,6 +89,11 @@ function slutNatt() {
   if (window.Pulsen && !TEST) Pulsen.slut(S.slut.typ);
 }
 function upp() { var e = $('s-kampanj'); if (e) e.scrollTop = 0; try { window.scrollTo(0, 0); } catch (x) {} }
+function minns(nod, grad) {
+  if (!grad || grad === 'nederlag') return;
+  var k = nod.spel && nod.spel !== 'slag' ? nod.spel : nod.id;
+  if (!klarat[k] || K.RANG[grad] > K.RANG[klarat[k]]) { klarat[k] = grad; skriv(KLARATNYCKEL, klarat); }
+}
 function avgor(grad, spelad) {
   var nod = K.nu(S);
   K.avgor(S, grad, ext());
@@ -100,7 +107,8 @@ U.rapport = function (id, grad) { var ok = K.rapport(S, id, grad); if (ok) spara
 U.arNu = function (id) { return !S.slut && S.pos === id; };
 U.vantar = function () { return K.vantar(S); };
 // Läget ger fler eller färre prestige i slaget som står på tur
-U.bonus = function (id) { return U.arNu(id) ? K.PRESTIGE_PER_LAGE * S.lage + 4 * S.mot.egen : 0; };
+U.bonus = function (id) { return U.arNu(id) ? K.PRESTIGE_PER_LAGE * S.lage + 4 * S.mot.egen + K.INSATS_PRESTIGE * K.insatsNu(S) : 0; };
+U.ettForsok = function (id) { return U.arNu(id) && K.ettForsok(K.nod(id)); };
 U.mot = function (id) { return id == null || U.arNu(id) ? { egen: S.mot.egen, fiende: S.mot.fiende, tunn: S.tunn } : { egen: 0, fiende: 0, tunn: 0 }; };
 U.data = function (id, data) { var ok = K.momData(S, id, data); if (ok) spara(); return ok; };
 U.lageRad = function (id) {
@@ -110,6 +118,7 @@ U.lageRad = function (id) {
   if (S.mot.egen) t.push('De egnas motivation +' + S.mot.egen + ': ' + 4 * S.mot.egen + ' extra prestige.');
   if (S.mot.fiende) t.push('Fiendens motivation ' + S.mot.fiende + ': deras eld träffar sämre.');
   if (S.tunn) t.push('Koleran har tunnat ut fiendens led: de är färre i det här slaget.');
+  var ins = K.insatsNu(S); if (ins) t.push('Du har lagt ' + ins + ' sparade poäng på slaget: ' + K.INSATS_PRESTIGE * ins + ' extra prestige.');
   return t.join(' ');
 };
 
@@ -119,6 +128,7 @@ U.visa = function (besok) {
   var g = K.vantar(S);
   if (g && !S.slut) {            // ett spelat moment är klart: gå vidare åt det håll betyget pekar
     var nod = K.nu(S);
+    minns(nod, g);
     K.avgor(S, g, ext());
     efterSteg(nod, true);
   }
@@ -163,6 +173,26 @@ function utfallKnappar(n) {
   });
   return h + '</div>';
 }
+// Hoppa över: alltid medan spelet byggs, annars efter tre misslyckanden eller om momentet redan är klarat
+function hoppaRad(n, text) {
+  var hp = K.hoppa(S, klarat);
+  if (hp.far) return '<button class="lank kr-hoppa" data-kr="hoppa">' + esc(hp.typ === 'bygge' ? text : hp.typ === 'klarat' ? 'Hoppa över: du har klarat det här förut' : 'Hoppa över: det räknas som ett nederlag') + '</button>';
+  return (S.fors[n.id] ? '<p class="kr-ej">Misslyckade försök: ' + S.fors[n.id] + ' av ' + K.HOPPA_EFTER + '. Sedan går momentet att hoppa över, men då räknas det som ett nederlag.</p>' : '');
+}
+function hoppaKnappar(n) {
+  var hp = K.hoppa(S, klarat);
+  if (hp.typ === 'bygge') return utfallKnappar(n);
+  var f = K.titta(S, hp.grad, ext()), u = K.utfall(n).filter(function (x) { return x.g === hp.grad; })[0];
+  return '<div class="kr-utfall"><button class="knapp" data-kr="utfall" data-g="' + hp.grad + '"><span>' + esc(u ? u.t : K.GRAD[hp.grad]) + '</span><small>→ ' + esc(f.namn) + '</small></button></div>';
+}
+// Sparade poäng på slaget som står på tur
+function insatsRad(n) {
+  if (!n || n.typ !== 'slag' || n.spel !== 'slag' || S.rapp[n.id]) return '';
+  var e = ext(), sp = K.sparat(S, e), namn = { teknik: 'Teknik', dipl: 'Diplomati', folk: 'Folkets stöd' }, kn = '';
+  for (var k in namn) kn += '<button class="knapp liten" data-kr="satsa" data-s="' + k + '"' + (K.kanSatsa(S, k, e) ? '' : ' disabled') + '>' + namn[k] + ' (' + sp[k] + ')</button>';
+  return '<details class="kr-forkl kr-insats"' + (K.insatsNu(S) ? ' open' : '') + '><summary>Lägg sparade poäng på slaget' + (K.insatsNu(S) ? ': ' + K.insatsNu(S) + ' lagda' : '') + '</summary>' +
+    '<p>Varje poäng ger ' + K.INSATS_PRESTIGE + ' prestige i det här slaget, högst ' + K.INSATS_MEST + '. Poängen räknas sedan inte längre mot dörrarna. Det du har forskat fram finns kvar.</p><div class="kr-mellan">' + kn + '</div></details>';
+}
 function kravRad() {
   var k = K.kravNu(S, ext());
   return k ? '<div class="kr-krav' + (k.ok ? ' ok' : '') + '">' + esc(k.text) + '</div>' : '';
@@ -181,14 +211,16 @@ function tek(fritt) {
 }
 function krigInfo(n, fritt) {
   return { mot: fritt ? { egen: 0, fiende: 0 } : { egen: S.mot.egen, fiende: S.mot.fiende }, tunn: fritt ? 0 : S.tunn, sp: fritt ? { teknik: 3, dipl: 5, folk: 3 } : K.sparat(S, ext()), flag: fritt ? {} : JSON.parse(JSON.stringify(S.flag)),
-    res: fritt ? {} : JSON.parse(JSON.stringify(S.res)), lage: fritt ? 0 : S.lage, tek: tek(fritt), mottagare: n && n.mottagare, arg: fritt ? [] : S.arg.slice() };
+    res: fritt ? {} : JSON.parse(JSON.stringify(S.res)), lage: fritt ? 0 : S.lage, tek: tek(fritt), mottagare: n && n.mottagare, arg: fritt ? [] : S.arg.slice(), variant: n && n.variant,
+    elit: fritt ? { niva: { rojas: 2, villalba: 2, bloom: 2, gomez: 2, takeda: 2 }, skadad: null, saker: Object.keys(K.SAKER), xp: {} } : K.elitNu(S), upp: fritt ? {} : JSON.parse(JSON.stringify(S.upp)), val: fritt ? {} : JSON.parse(JSON.stringify(S.val)) };
 }
 function startaMoment(n) {
   FT.Mo.starta(n.spel, { nod: n.id, krig: krigInfo(n, false), klar: function (res) {
     if (!res || S.slut || S.pos !== n.id) { rita(); return; }
+    if (res.fors) { K.misslyckat(S, n.id, res.fors); spara(); }
     if (res.data) { K.momData(S, n.id, res.data); spara(); }
     if (pulsPa() && /^(mitre|fred|talt)$/.test(n.spel)) Pulsen.signal('samtal');
-    if (n.typ === 'scen') avgor(null); else if (res.grad) avgor(res.grad, false); else rita();
+    if (n.typ === 'scen') avgor(null); else if (res.grad) { minns(n, res.grad); avgor(res.grad, false); } else rita();
   } });
 }
 function ritaNu() {
@@ -203,7 +235,7 @@ function ritaNu() {
     var lr = n.typ === 'slag' ? U.lageRad(n.id) : '';
     e.innerHTML = huvud(n) + '<p>' + esc(inf.kort) + '</p>' + kravRad() + (lr ? '<div class="kr-krav">' + esc(lr) + '</div>' : '') +
       '<button class="knapp gron" data-kr="mo">' + esc(MOKNAPP[n.spel] || 'Spela ›') + '</button>' +
-      '<button class="lank kr-hoppa" data-kr="' + (n.typ === 'scen' ? 'mo-forbi' : 'hoppa') + '">' + esc(n.typ === 'scen' ? MOFORBI[n.spel] || 'Gå vidare utan att spela' : 'Hoppa över: välj utfall') + '</button>';
+      (n.typ === 'scen' ? '<button class="lank kr-hoppa" data-kr="mo-forbi">' + esc(MOFORBI[n.spel] || 'Gå vidare utan att spela') + '</button>' : hoppaRad(n, 'Hoppa över: välj utfall'));
     return;
   }
   if (n.typ === 'scen' && n.krita && FT.Krita && !TEST) {
@@ -231,14 +263,15 @@ function ritaNu() {
   if (n.typ === 'samtal' && n.samtal && !hoppar) { ritaSamtal(n); return; }
   // slag, moment och samtal utan manus
   h = huvud(n) + '<p>' + esc(inf.kort) + '</p>' + kravRad();
-  if (K.spelbar(n) && !hoppar) {
+  if (/^(slag|marsch|riachuelo)$/.test(n.spel || '') && !hoppar) {
     var l = U.lageRad(n.id);
     h += (l ? '<div class="kr-krav">' + esc(l) + '</div>' : '') +
+      (K.ettForsok(n) ? '<div class="kr-krav">Slaget får ett enda försök. Det som händer på fältet gäller.</div>' : '') + insatsRad(n) +
       '<button class="knapp gron" data-kr="spela">' + (n.spel === 'marsch' ? 'Till marschen ›' : n.spel === 'riachuelo' ? 'Till Riachuelo ›' : 'Till genomgången ›') + '</button>' +
-      '<button class="lank kr-hoppa" data-kr="hoppa">Hoppa över: välj utfall</button>';
+      hoppaRad(n, 'Hoppa över: välj utfall');
   } else {
-    h += '<p class="kr-ej">' + (K.spelbar(n) || n.samtal ? 'Du hoppar över det här momentet. Välj hur det gick, så går kriget vidare.' : 'Det här momentet är inte byggt än. Välj hur det gick, så går kriget vidare.') + '</p>' +
-      utfallKnappar(n) + (hoppar ? '<button class="lank kr-hoppa" data-kr="ohoppa">‹ Spela i stället</button>' : '') + oklartRad(n.oklart);
+    h += '<p class="kr-ej">' + (hoppar ? 'Du hoppar över det här momentet. Välj hur det gick, så går kriget vidare.' : 'Det här momentet är inte byggt än. Välj hur det gick, så går kriget vidare.') + '</p>' +
+      (hoppar ? hoppaKnappar(n) : utfallKnappar(n)) + (hoppar ? '<button class="lank kr-hoppa" data-kr="ohoppa">‹ Spela i stället</button>' : '') + oklartRad(n.oklart);
   }
   e.innerHTML = h;
 }
@@ -246,7 +279,7 @@ function ritaNu() {
 function ritaSamtal(n) {
   var d = n.samtal, e = $('kr-nu'), h = huvud(n);
   if (!samtal) samtal = { i: -1, p: 0, svar: '' };
-  if (samtal.i < 0) h += stycken(d.intro) + '<button class="knapp gron" data-kr="samtal-start">Rid ut till palmlunden ›</button><button class="lank kr-hoppa" data-kr="hoppa">Hoppa över: välj utfall</button>' + oklartRad(n.oklart);
+  if (samtal.i < 0) h += stycken(d.intro) + '<button class="knapp gron" data-kr="samtal-start">Rid ut till palmlunden ›</button>' + hoppaRad(n, 'Hoppa över: välj utfall') + oklartRad(n.oklart);
   else if (samtal.i < d.rundor.length) {
     var r = d.rundor[samtal.i];
     h += (samtal.svar ? '<p class="kr-svar">' + esc(samtal.svar) + '</p>' : '') + '<p>' + esc(r.lage) + '</p><div class="kr-val">' +
@@ -268,6 +301,12 @@ function ritaSparat() {
   if (S.mot.egen || S.mot.fiende || S.arg.length || S.tunn) {
     h += '<div class="kr-sp">' + (S.mot.egen || S.mot.fiende ? '<span>Motivation:</span><span>de egna <b>' + (S.mot.egen > 0 ? '+' : '') + S.mot.egen + '</b></span><span>fienden <b>' + (S.mot.fiende > 0 ? '+' : '') + String(S.mot.fiende).replace('-', '−') + '</b></span>' : '') +
       (S.tunn ? '<span>Fienden är uttunnad i nästa slag</span>' : '') + (S.arg.length ? '<span>Argument till palatset: <b>' + S.arg.length + '</b></span>' : '') + '</div>';
+  }
+  var E = K.elitNu(S), harXp = Object.keys(E.xp).length || E.saker.length || E.skadad;
+  if (harXp) {
+    h += '<details class="kr-forkl"><summary>Elitstyrkan' + (E.skadad ? ': ' + esc(K.ELIT[E.skadad]) + ' är skadad' : '') + '</summary><p>' + Object.keys(K.ELIT).map(function (v) { return esc(K.ELIT[v]) + ': färdighet ' + E.niva[v] + (E.skadad === v ? ' (skadad)' : ''); }).join(' · ') + '</p>' +
+      (E.saker.length ? '<ul>' + E.saker.map(function (k) { var x = K.SAKER[k]; return '<li><b>' + esc(x.namn) + '</b> (' + esc(K.ELIT[x.agare]) + '). ' + esc(x.text) + '</li>'; }).join('') + '</ul>' : '') +
+      '<p class="kr-ej">Färdigheten växer med uppdragen och gör nästa uppdrag lite lättare. Den som är skadad gör det lite svårare, tills nästa uppdrag är över.</p></details>';
   }
   if (HELA && !S.slut) {
     h += '<div class="kr-mellan"><span>Mellan slagen:</span><a class="knapp liten" href="teknologi_industri.html">Teknologi och industri' + (d ? ' (' + Math.round(d.resources.researchPoints || 0) + ' forskningspoäng)' : '') + '</a>' +
@@ -305,8 +344,8 @@ U.trad = function () {
     var upp = K.UPPDRAG.filter(function (u) { return u.akt === ai; });
     if (upp.length) h += '<div class="kr-uppr">Uppdrag som kan knacka på i den här akten</div>';
     upp.forEach(function (u) {
-      var t = K.uppdragLage(S, u.id), lage = !t ? '' : t.utfall ? (t.utfall === 'lyckat' ? 'lyckades' : 'misslyckades') : t.svar === 'nej' ? 'avböjt' : '';
-      h += '<div class="nod upp"><div class="n-huvud"><b>' + esc(u.namn) + '</b><span class="kr-marke ' + (u.status === 'klar' ? 'kr-klar">spelbart' : 'kr-skiss">skiss') + '</span>' + (lage ? '<span class="medalj m-' + (t.utfall === 'lyckat' ? 'seger' : t.utfall ? 'nederlag' : 'taktisk') + '">' + lage + '</span>' : '') + '</div>' +
+      var t = K.uppdragLage(S, u.id), lage = !t ? '' : t.utfall ? (t.utfall === 'lyckat' ? 'lyckades' : t.utfall === 'dyrt' ? 'lyckades, men dyrt' : 'misslyckades') : t.svar === 'nej' ? 'avböjt' : '';
+      h += '<div class="nod upp"><div class="n-huvud"><b>' + esc(u.namn) + '</b><span class="kr-marke ' + (u.moment ? 'kr-klar">spelbart' : 'kr-skiss">skiss') + '</span>' + (lage ? '<span class="medalj m-' + (t.utfall === 'lyckat' ? 'seger' : t.utfall ? 'nederlag' : 'taktisk') + '">' + lage + '</span>' : '') + '</div>' +
         '<div class="n-text">' + esc(u.kort) + '</div>' + oklartRad(u.oklart) + '</div>';
     });
   });
@@ -376,15 +415,16 @@ function genomfor(bak, u) {
   bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + esc(u.namn) + (spel ? '' : ' <span class="kr-marke kr-skiss">skiss</span>') + '</div>' +
     '<p class="pls-stycke">' + esc(u.kort) + '</p>' +
     '<div class="pls-effekt">' + (spel ? (sen ? 'Elitstyrkan är på väg. Senast kom de till: ' + esc(sen) + '.' : 'Tar ' + esc(u.langd) + '. Spelet sparar mellan momenten, och det syns bäst på en stor skärm.') : 'Uppdraget är inte byggt än. Välj hur det gick, så går kriget vidare.') + '</div>' +
-    '<div class="pls-knappar">' + (spel ? '<button class="pls-knapp ja" style="flex-basis:100%" data-ku="spela">' + (sen ? 'Fortsätt uppdraget' : 'Spela uppdraget') + '</button><button class="pls-knapp" data-ku="lyckat">Avgör utan att spela: det lyckades</button><button class="pls-knapp" data-ku="misslyckat">Det misslyckades</button>' :
-    '<button class="pls-knapp ja" data-ku="lyckat">Uppdraget lyckades</button><button class="pls-knapp" data-ku="misslyckat">Uppdraget misslyckades</button>') + '</div>';
+    '<div class="pls-knappar">' + (spel ? '<button class="pls-knapp ja" style="flex-basis:100%" data-ku="spela">' + (sen ? 'Fortsätt uppdraget' : 'Spela uppdraget') + '</button>' + (K.BYGGE ? '<button class="pls-knapp" data-ku="lyckat">Avgör utan att spela: det lyckades</button><button class="pls-knapp" data-ku="dyrt">Lyckat, men dyrt</button><button class="pls-knapp" data-ku="misslyckat">Det misslyckades</button>' : '') :
+    '<button class="pls-knapp ja" data-ku="lyckat">Uppdraget lyckades</button><button class="pls-knapp" data-ku="dyrt">Lyckat, men dyrt</button><button class="pls-knapp" data-ku="misslyckat">Uppdraget misslyckades</button>') + '</div>';
 }
 // Spelbart uppdrag (js/aventyr/): körs ovanpå sidan och rapporterar tillbaka hit
 function spela(bak, u) {
   if (FT.Tal) FT.Tal.tyst();
   bak.style.display = 'none';
   if (u.moment !== 'askstenen') {
-    FT.Mo.starta(u.moment, { nod: u.id, krig: krigInfo(null, false), klar: function (res) { bak.style.display = ''; if (!res || !res.grad) { genomfor(bak, u); return; } utfall(bak, u, res.grad !== 'nederlag', true); } });
+    var ki = krigInfo(null, false); ki.uppdrag = u.id;
+    FT.Mo.starta(u.moment, { nod: u.id, uppdrag: true, krig: ki, klar: function (res) { bak.style.display = ''; if (!res || !res.grad) { genomfor(bak, u); return; } utfall(bak, u, K.uppdragSlut(res.grad), true, res.data); } });
     return;
   }
   AV.starta({ klar: function (res) {
@@ -394,9 +434,13 @@ function spela(bak, u) {
     utfall(bak, u, !!res.lyckat);
   } });
 }
-function utfall(bak, u, lyckat, spelat) {
-  var not = K.uppdragUtfall(S, u.id, lyckat); spara();
-  bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + esc(u.namn) + '</div><p class="pls-stycke">' + esc(lyckat ? (spelat && u.lyckat.spelat) || u.lyckat.text : u.misslyckat.text) + '</p>' +
+var SLUTORD = { lyckat: 'Uppdraget lyckades', dyrt: 'Lyckat, men dyrt', misslyckat: 'Uppdraget misslyckades' };
+function utfall(bak, u, lyckat, spelat, data) {
+  if (lyckat === true) lyckat = 'lyckat'; else if (!lyckat) lyckat = 'misslyckat';
+  var not = K.uppdragUtfall(S, u.id, lyckat, data); spara();
+  if (FT.Tal && !TEST) FT.Tal.spela('uppdrag_' + u.id + '_' + (lyckat === 'misslyckat' ? 'misslyckat' : spelat && u.lyckat.spelat ? 'spelat' : 'lyckat'));
+  bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + esc(u.namn) + '</div><div class="kr-etik">' + SLUTORD[lyckat] + '</div><p class="pls-stycke">' + esc(lyckat !== 'misslyckat' ? (spelat && u.lyckat.spelat) || u.lyckat.text : u.misslyckat.text) + '</p>' +
+    (lyckat === 'dyrt' ? '<p class="pls-stycke">' + esc(u.dyrt || 'Det gick, men inte utan pris.') + '</p>' : '') +
     (not.length ? '<div class="pls-effekt">' + not.map(esc).join(' ') + '</div>' : '') +
     '<div class="pls-knappar"><button class="pls-knapp" data-ku="klar">Tillbaka till kriget</button></div>';
 }
@@ -407,7 +451,7 @@ function kopplaUppdrag(bak, u) {
     if (v === 'nej') { K.uppdragSvar(S, u.id, false); if (pulsPa()) Pulsen.axel(u.axel, -0.6, 'uppdrag_nej:' + u.id); spara(); PulsenUI.stang(bak); rita(); }
     else if (v === 'ja') { K.uppdragSvar(S, u.id, true); if (pulsPa()) Pulsen.axel(u.axel, 1.6, 'uppdrag_ja:' + u.id); spara(); genomfor(bak, u); }
     else if (v === 'spela') spela(bak, u);
-    else if (v === 'lyckat' || v === 'misslyckat') utfall(bak, u, v === 'lyckat');
+    else if (v === 'lyckat' || v === 'misslyckat' || v === 'dyrt') utfall(bak, u, v);
     else if (v === 'klar') { PulsenUI.stang(bak); rita(); }   // högst en knackning per steg
   });
 }
@@ -434,7 +478,8 @@ function ant(n, en, flera) { return n + ' ' + (n === 1 ? en : flera); }
 function talText(id) { var r = FT.TAL && FT.TAL.rad ? FT.TAL.rad(id) : null; return r ? r.text : ''; }
 function slutSkarm(typ, s) {
   var sl = K.SLUT[typ], ids = [], h, exil = s && s.exil;
-  ids.push(exil ? sl.talExil : sl.tal);
+  var tidigt = !!(s && s.tidigt);
+  if (!tidigt) ids.push(exil ? sl.talExil : sl.tal);
   if (s && s.sjukhus && (typ === 'mildare' || typ === 'historia')) ids.push('slut_sjukhus');
   var fred = s && typ === 'bordet' && s.ar === 1866 ? S.flag.fred : null, pris = '';
   if (fred) {
@@ -442,7 +487,8 @@ function slutSkarm(typ, s) {
     var pl = [fred.land === 2 ? 'Misiones och Chaco ner till Pilcomayo' : fred.land === 1 ? 'Misiones' : null, fred.flod === 2 ? 'fri sjöfart för alla flaggor och kedjan vid Humaitá borta' : fred.flod === 1 ? 'fri sjöfart för argentinska fartyg' : null, fred.lopez ? 'marskalkens avgång' : null].filter(Boolean);
     pris = '<p class="kr-slutp" style="font-style:italic">Det du lade på bordet i palmlunden: ' + esc(pl.join(', ')) + '.</p>';
   }
-  h = '<div class="under">' + (typ === 'dolt' ? 'Efter tre krig' : 'Krigets slut · ' + (s ? s.ar : '')) + '</div><h1>' + esc(exil ? 'Exilen' : sl.rubrik) + '<span class="kr-marke kr-utkast">utkast</span></h1>';
+  h = '<div class="under">' + (typ === 'dolt' ? 'Efter tre krig' : 'Krigets slut · ' + (s ? s.ar : '')) + '</div><h1>' + esc(exil ? 'Exilen' : tidigt ? 'Förlorat 1867' : sl.rubrik) + '<span class="kr-marke kr-utkast">utkast</span></h1>';
+  if (tidigt) h += ['Vad om. Vintern 1867 går de allierade in i Asunción. Kriget tog slut tre år tidigare än i historien, och det tog slut med ett nederlag.', 'Fler fick leva. Pojkarna som i historien stod på slätten vid Acosta Ñu gick aldrig dit. Men skulden, gränserna och de främmande soldaterna på gatorna kom ändå, bara tidigare.', 'Ingen vet vad landet hade blivit om någon hade frågat folket i tid.'].map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join('');
   ids.forEach(function (id) { h += styckaUpp(talText(id)).map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join(''); });
   h += pris;
   var stn = typ === 'dolt' ? null : typ, flicka = typ === 'mildare' && !!(s && s.sjukhus);          // flickan från Piribebuy står på perrongen
@@ -531,6 +577,7 @@ function tryck(ev) {
   else if (a === 'utfall') avgor(b.getAttribute('data-g'), false);
   else if (a === 'spela') FT.UI.brief(n.id);
   else if (a === 'hoppa') { hoppar = true; ritaNu(); }
+  else if (a === 'satsa') { if (K.satsa(S, b.getAttribute('data-s'), ext())) { spara(); rita(); } }
   else if (a === 'ohoppa') { hoppar = false; ritaNu(); }
   else if (a === 'samtal-start') { samtal.i = 0; ritaSamtal(n); }
   else if (a === 'samtal-val') { var val = n.samtal.rundor[samtal.i].val[+b.getAttribute('data-k')]; samtal.p += val.p; samtal.svar = val.svar; samtal.i++; ritaSamtal(n); }

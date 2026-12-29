@@ -321,7 +321,8 @@ function resultat() {
   var g = G.over.grad, sc = G.scen, gammal = spar.res[sc.id];
   if (window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal('slag_klart'); Pulsen.steg(sc.namn, 'vid'); }
   if (!gammal || RANG[g] > RANG[gammal.grad]) spar.res[sc.id] = { grad: g, niva: G.niva };
-  var ikrig = FT.KrigUI && FT.KrigUI.rapport(sc.id, g);
+  var ett = FT.KrigUI && FT.KrigUI.ettForsok(sc.id), ikrig = FT.KrigUI && FT.KrigUI.rapport(sc.id, g);
+  if ($('r-om')) $('r-om').style.display = ett ? 'none' : '';
   if (g !== 'nederlag') G.enh.forEach(function (u) { if (u.alive && u.karna) spar.karna[u.karna] = Math.max(spar.karna[u.karna] || 0, u.exp); });
   spara();
   $('r-grad').textContent = FT.GRAD[g]; $('r-grad').className = 'm-' + g;
@@ -330,7 +331,7 @@ function resultat() {
   $('r-stat').textContent = 'Paraguay förlorade ' + G.forlust.py + ' styrkepoäng av ' + G.start.py + ', alliansen ' + G.forlust.al + ' av ' + G.start.al + '. Slaget tog ' + G.over.tur + ' turer på nivån ' + NIVA[G.niva].toLowerCase() + '.';
   var nid = sc.nasta && sc.nasta[g], ns = nid && FT.SCEN[nid], nn = nid && hittaNod(nid);
   $('r-nasta').style.display = ns && g !== 'nederlag' && !FT.KrigUI ? '' : 'none'; if (ns) { $('r-nasta').textContent = 'Nästa slag: ' + ns.namn + ' ›'; $('r-nasta').dataset.id = nid; }
-  $('r-kommer').textContent = FT.KrigUI ? (ikrig ? 'Kriget går vidare med det bästa resultatet du har nått här.' : 'Fritt spel: resultatet räknas inte i kriget.') : nid && !ns && nn && g !== 'nederlag' ? 'Det här öppnar ' + nn.namn + ', som inte är byggt än.' : (ns && ns.hyp && g !== 'nederlag' ? 'Du har öppnat ett hypotetiskt slag som aldrig ägde rum.' : '');
+  $('r-kommer').textContent = FT.KrigUI ? (ikrig ? (ett ? 'I kriget får slaget ett enda försök. Det här resultatet gäller.' : 'Kriget går vidare med det bästa resultatet du har nått här.') : ett ? 'Slaget är redan utkämpat i kriget. Det här räknas inte.' : 'Fritt spel: resultatet räknas inte i kriget.') : nid && !ns && nn && g !== 'nederlag' ? 'Det här öppnar ' + nn.namn + ', som inte är byggt än.' : (ns && ns.hyp && g !== 'nederlag' ? 'Du har öppnat ett hypotetiskt slag som aldrig ägde rum.' : '');
   if (FT.KrigUI) { $('r-kampanj').textContent = ikrig ? 'Vidare i kriget ›' : 'Till kriget'; $('r-kampanj').className = ikrig ? 'knapp gron' : 'knapp'; }
   if (g === 'nederlag') L.sorg(); else L.fanfar();
   setTimeout(function () {
