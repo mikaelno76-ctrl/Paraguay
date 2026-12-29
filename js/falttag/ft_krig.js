@@ -410,9 +410,10 @@ K.UPPDRAG = [
     lyckat: { text: 'Rojas hittar patrullen i gryningen, oskadd och mycket tyst. Vad som hände i skogen berättar han aldrig, men sedan den natten ligger det alltid lite tobak på en stubbe utanför lägret.', fn: function (S, not) { poang(S, 'folk', 1, not, 'soldaterna sover lugnare'); } },
     misslyckat: { text: 'Rojas kommer ut ur skogen ensam, utan hatt och med brutna revben. Patrullen hittar hem själv två dagar senare. Ingen av dem vill tala om saken.' } },
   // Upproren i de argentinska provinserna kom efter Curupayty (Varelas proklamation är från december 1866)
-  { id: 'pampan', akt: 1, axel: 'bordet', namn: 'Ner till pampan', vid: ['val_curupayty', 'koleran', 'medlarna'], status: 'skiss',
+  { id: 'pampan', akt: 1, axel: 'bordet', namn: 'Ner till pampan', vid: ['val_curupayty', 'koleran', 'medlarna'], status: 'klar', moment: 'pampan', langd: 'fem till tio minuter', med: ['takeda', 'rojas'],
+    dyrt: 'Varela höll fältet, men det kostade för många ryttare, och Takeda kom hem med en kula i axeln.',
     kort: 'Felipe Varela reser provinserna mot Mitre och vill ha fred med Paraguay. Hjälp honom, så blir freden lättare att vinna.',
-    svar: 'Ritt och sedan strid, ingen förhandling. I ritten får man tänka efter: hästarna kan inte jagas hur som helst, de behöver vatten och har en begränsad ork. Striden är lansar mot gevär, i skydd av dammet och medan fienden laddar om. Inte byggt.',
+    svar: 'Ritt och sedan strid, ingen förhandling. I ritten får man tänka efter: hästarna kan inte jagas hur som helst, de behöver vatten och har en begränsad ork. Striden är lansar mot gevär, i skydd av dammet och medan fienden laddar om. Byggt.',
     besok: { titel: 'En montonero från Cuyo', plats: 'Dammig efter veckor över pampan, med en proklamation i bältet', figur: 'hatt', halsning: '¡Viva la Unión Americana!', halsningSv: 'Leve den amerikanska unionen!',
       text: 'Överste Felipe Varela reser provinserna mot Mitre. I hans proklamation står det fred och vänskap med Paraguay. Men lansar räcker inte mot gevär. Hjälp oss med folk som kan strid, så får Mitre annat att tänka på än er.',
       ja: 'Skicka elitstyrkan söderut', nej: 'Inte nu' },
