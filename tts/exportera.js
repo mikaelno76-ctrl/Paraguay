@@ -11,6 +11,7 @@ var ROT = path.join(__dirname, '..'), JS = path.join(ROT, 'js', 'falttag');
 var FT = globalThis.FT, TAL = FT.TAL;
 var GRAD = { lysande: 'lysande seger', seger: 'seger', taktisk: 'taktisk seger', nederlag: 'nederlag' };
 
+var KN = require('./kanslor.js');
 var rader = TAL.rader.map(function (r) { return Object.assign({ kalla: 'ft_tal_data.js' }, r); });
 function lagg(r) { rader.push(r); }
 function slag(nod, sc, kalla) {
@@ -57,19 +58,25 @@ require(path.join(JS, 'ft_sjukhus_manus.js'));
   });
 })();
 
+// Besökarna, samtalen och momenten (tts/tillagg.js)
+require(path.join(JS, 'ft_prat_data.js'));
+require('./tillagg.js')(FT, TAL.roller, lagg);
+
 // kontroller
 var sett = {};
 rader.forEach(function (r) {
   if (sett[r.id]) throw new Error('Dubbelt id: ' + r.id); sett[r.id] = 1;
   if (!TAL.roller[r.roll]) throw new Error('Okänd roll ' + r.roll + ' i ' + r.id);
   if (!r.text || /\s{2,}/.test(r.text.trim())) throw new Error('Tom eller trasig text i ' + r.id);
+  r.kansla = r.kansla || KN.kansla(r.id);
+  if (!r.kansla || !KN.K[r.kansla]) throw new Error('Saknar känsla: ' + r.id + ' (' + r.kansla + ')');
 });
 
 var tecken = rader.reduce(function (a, r) { return a + r.text.length; }, 0);
 var sek = Math.round(tecken / 14);   // ungefär 14 tecken per sekund i lugnt tal
 var ut = { skapad: new Date().toISOString().slice(0, 10), modell: 'gemini-3.8-flash-tts', roller: TAL.roller, rader: rader.map(function (r) {
   var rl = TAL.roller[r.roll];
-  return { id: r.id, scen: r.scen, roll: r.roll, rost: rl.rost, sprak: r.sprak, stil: r.stil || rl.stil, text: r.text, sv: r.sv || null, utkast: !!r.utkast };
+  return { id: r.id, scen: r.scen, roll: r.roll, kon: KN.kon(r.roll), rost: rl.rost, sprak: r.sprak, kansla: KN.K[r.kansla][0], stil: (r.stil || rl.stil) + '. Emotion: ' + KN.K[r.kansla][1], text: r.text, sv: r.sv || null, es: r.es || null, utkast: !!r.utkast };
 }) };
 fs.writeFileSync(path.join(__dirname, 'manus.json'), JSON.stringify(ut, null, 1) + '\n');
 
@@ -79,15 +86,25 @@ md.push('# Fälttåget 1864–1870: allt tal i spelet');
 md.push('');
 md.push('Det här manuset samlar varje replik och all berättarröst i fälttåget, utom närstriden (Elite Melee), som redan har egna röster i `ljud/roster/`. Filen skapas av `node tts/exportera.js` och ska inte redigeras för hand. Ändra i stället texten i källan som står vid varje replik och kör skriptet igen.');
 md.push('');
-md.push('Rollfigurerna talar spanska, och spelet visar den svenska översättningen som text. Berättaren och budbäraren talar svenska.');
+md.push('Rollfigurerna talar spanska, och spelet visar den svenska översättningen som text. Berättaren och budbäraren talar svenska, liksom figurerna i Åskstenen och på sjukhuset (brasilianarna där talar portugisiska). Shamanen Tamói talar guaraní, med svensk och spansk text.');
+md.push('');
+md.push('På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana Gómez · kvinna · ledsen`. Texten efter `>` är det som ska läsas upp. Kursiv text under är översättning och ska inte läsas upp.');
+md.push('');
+md.push('## Till den som gör rösterna (Gemini eller OpenAI)');
+md.push('');
+md.push('- En ljudfil per replik, döpt efter replikens id: `<id>.mp3` (till exempel `mitre_l2.mp3`). Spelet hittar filerna på namnet.');
+md.push('- Samma roll ska ha samma röst i hela spelet. Språket framgår av replikens stilanvisning.');
+md.push('- Gemini: röstnamnen står i tabellen. OpenAI: välj en röst med rätt kön och ålder till varje roll och håll fast vid den. Skicka stilanvisningen (fältet `stil` i `manus.json`) som instruktion, inte som text att läsa upp.');
+md.push('- Obs: OpenAI stänger de gamla tal-modellerna (`gpt-4o-mini-tts`, `tts-1`) den 6 januari 2027. Deras dokumentation hänvisar till `gpt-realtime-2.1-mini` i Realtime API.');
+md.push('- Filen `manus.json` har samma innehåll som maskinläsbar lista.');
 md.push('');
 md.push('**Omfång:** ' + rader.length + ' repliker, ' + tecken.toLocaleString('sv-SE') + ' tecken, ungefär ' + Math.round(sek / 60) + ' minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).');
 md.push('');
 md.push('## Röster');
 md.push('');
-md.push('| Roll | Röst i Gemini | Hur rösten ska låta |');
-md.push('|---|---|---|');
-Object.keys(TAL.roller).forEach(function (k) { var r = TAL.roller[k]; md.push('| ' + r.namn + ' | ' + r.rost + ' | ' + r.stil + ' |'); });
+md.push('| Roll | Kön | Röst i Gemini | Hur rösten ska låta | Repliker |');
+md.push('|---|---|---|---|---|');
+Object.keys(TAL.roller).forEach(function (k) { var r = TAL.roller[k], n = rader.filter(function (x) { return x.roll === k; }).length; if (n) md.push('| ' + r.namn + ' | ' + KN.kon(k) + ' | ' + r.rost + ' | ' + r.stil + ' | ' + n + ' |'); });
 md.push('');
 md.push('## Så gör du rösterna');
 md.push('');
@@ -102,12 +119,13 @@ var scen = null;
 rader.forEach(function (r) {
   if (r.scen !== scen) { scen = r.scen; md.push('## ' + scen); md.push(''); }
   var rl = TAL.roller[r.roll];
-  md.push('**' + rl.namn + '**' + (r.utkast ? ' *(utkast)*' : '') + (r.forfattare ? ' *(skriven av ' + r.forfattare + ')*' : '') + ' · `' + r.id + '`' + (r.nar ? ' · ' + r.nar : ''));
+  md.push('**' + rl.namn + '** · ' + KN.kon(r.roll) + ' · **' + KN.K[r.kansla][0] + '**' + (r.utkast ? ' *(utkast)*' : '') + (r.forfattare ? ' *(skriven av ' + r.forfattare + ')*' : '') + ' · `' + r.id + '`' + (r.nar ? ' · ' + r.nar : ''));
   md.push('');
   if (r.regi_es) md.push('*(' + r.regi_es + ')*');
   if (r.regi_es) md.push('');
   md.push('> ' + r.text);
   if (r.sv) { md.push('>'); md.push('> *' + r.sv + '*'); }
+  if (r.es) { md.push('>'); md.push('> *Spanska undertexten: ' + r.es + '*'); }
   md.push('');
 });
 md.push('## Ord från 1860-talet');
