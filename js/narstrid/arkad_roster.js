@@ -2,7 +2,9 @@
 // Laddas bara av arkad.html.
 // Karaktärerna pratar spanska (El Pombero guaraní, Sensei Takeda japanska) och allt de säger
 // visas som stor svensk undertext – osensurerad. Experterna (Dr. Claude och Prof. Gemini)
-// pratar svenska; deras ruta är redan text, så de får ingen extra undertext.
+// pratar också spanska (fältet es); deras ruta visar den svenska texten, så de får ingen extra undertext.
+// Fältet tal är den svenska texten som stridskoden skickar – den används för att känna igen repliken.
+// De gamla svenska expertinspelningarna ligger i ljud/roster/svenska_experter/.
 //
 // Varje replik har ett id. Finns ljud/roster/<id>.mp3 OCH id:t står i INSPELADE spelas filen,
 // annars läser telefonens talsyntes upp den talade texten på rätt språk.
@@ -11,7 +13,7 @@
 (function () {
     'use strict';
 
-    // ► Id:n som har en ljudfil i ljud/roster/ (experternas svenska repliker + de flesta karaktärsrösterna)
+    // ► Id:n som har en ljudfil i ljud/roster/ (karaktärsrösterna; experternas spanska läggs till när de är inspelade)
     var INSPELADE = [
         'ep_arandu_1', 'ep_arandu_2', 'ep_arandu_3', 'ep_bloom_1', 'ep_bloom_2', 'ep_bloom_3', 'ep_gomez_1', 'ep_gomez_2', 'ep_gomez_3', 'ep_pombero_arandu_1', 'ep_pombero_arandu_2', 'ep_pombero_bloom_1', 'ep_pombero_bloom_2', 'ep_pombero_gomez_1', 'ep_pombero_gomez_2', 'ep_pombero_rojas_1', 'ep_pombero_rojas_2', 'ep_pombero_takeda_1', 'ep_pombero_takeda_2', 'ep_rojas_1', 'ep_rojas_2', 'ep_rojas_3', 'ep_takeda_1', 'ep_takeda_2', 'ep_takeda_3', 'pombero_ep1', 'pombero_ep2', 'takeda_ep', 'villalba_ep1', 'villalba_ep2', 'villalba_ep3',
         'fin_arandu_1', 'fin_gomez_1', 'fin_gomez_2', 'fin_rojas_1', 'fin_bloom_1', 'fin_rojas_2', 'fin_soldat', 'fin_takeda_2', 'pombero_rp_1', 'pombero_rp_2', 'pombero_rp_3', 'pombero_rp_4', 'soldat_bjj', 'soldat_horror', 
@@ -20,13 +22,6 @@
         'knae_pombero', 'pombero_nobb', 'pombero_sake', 'villalba_1', 'villalba_2', 'villalba_3', 'villalba_4', 'villalba_anfall', 'villalba_ilska',
         'arandu_magi',
         'bloom_spark',
-        'expert_knae_conq_0',
-        'expert_knae_conq_1',
-        'expert_knae_conq_1b',
-        'expert_knae_conq_2',
-        'expert_knae_forsta_0',
-        'expert_pombero_autopsy_5',
-        'expert_villalba_nobb',
         'gomez_vral',
         'knae_hidalgo_hm',
         'knae_hjaltinna',
@@ -42,13 +37,8 @@
         'rojas_pistol',
         'rojas_sand',
         'takeda_eld',
-        'villalba_vral',
-        'expert_amputation_0', 'expert_amputation_1', 'expert_amputation_2',
-        'expert_piss_fail_0', 'expert_piss_fail_1', 'expert_piss_fail_2', 'expert_piss_fail_3',
-        'expert_pombero_autopsy_0', 'expert_pombero_autopsy_1', 'expert_pombero_autopsy_2',
-        'expert_pombero_autopsy_3', 'expert_pombero_autopsy_4', 'expert_sake_deal_0',
-        'expert_usurper_gut_0', 'expert_usurper_gut_1', 'expert_usurper_heart_0', 'expert_usurper_heart_1',
-        'expert_usurper_spine_0', 'expert_usurper_spine_1', 'expert_usurper_split_0', 'expert_usurper_split_1'
+        'villalba_vral'
+    
     ];
 
     // vem = vem som talar · sprak = es / gn (guaraní) / ja / sv · tal = det som sägs · sv = svensk undertext
@@ -113,36 +103,42 @@
         pombero_ep2: { vem: 'pombero', sprak: 'gn', tal: 'Ejapo ne rembipota. Che aime peteĩ yvyra guýpe. Ani nderesarái pe káña, térã ereke okápe.', sv: 'Gör som du vill, jag sitter väl under något träd i närheten. Glöm inte brännvinet bara, annars får du sova ute.' },
         villalba_ep3: { vem: 'villalba', sprak: 'es', tal: '...Nado, si hace falta. Juro que nado.', sv: '...Jag simmar om det behövs. Jag svär att jag simmar.', pitch: 0.3, rate: 0.8 },
         takeda_ep: { vem: 'takeda', sprak: 'ja', tal: 'やれやれ。', alt: 'Yare yare.', sv: 'Suck. Det här kommer att sluta illa.' },
-        expert_epilog_gemini: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. Det vi bevittnar är ingen kärlekshistoria. Det är en färdplan. Hon har just planerat tre oavsiktliga återkomster, en simtur över en flod och ett strategiskt bortglömt förband. Vi ska inte kalla det förföljelse. Vi ska kalla det logistik. Och vi ska föra till protokollet att han inte har en aning.' },
+        expert_epilog_gemini: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. Det vi bevittnar är ingen kärlekshistoria. Det är en färdplan. Hon har just planerat tre oavsiktliga återkomster, en simtur över en flod och ett strategiskt bortglömt förband. Vi ska inte kalla det förföljelse. Vi ska kalla det logistik. Och vi ska föra till protokollet att han inte har en aning.',
+            es: "Congelen la imagen. Lo que presenciamos no es una historia de amor. Es una hoja de ruta. Ella acaba de planificar tres regresos casuales, un cruce a nado de un río y un vendaje estratégicamente olvidado. No lo llamaremos acoso. Lo llamaremos logística. Y que conste en actas que él no tiene la menor idea." },
         ep_bloom_1: { vem: 'bloom', sprak: 'es', tal: 'Pombero, esas patadas... ¿cómo hacés para sacar tanta energía de un solo golpe? Mostrame, aunque sea una vez.', sv: 'Pombero, de där sparkarna... hur får du så mycket energi ur ett enda slag? Visa mig, bara en gång.' },
         ep_pombero_bloom_1: { vem: 'pombero', sprak: 'gn', tal: 'Ikatu, ikatu. Ha katu peteĩ botella káña rehe. Káña ndaipóri, ndaipóri patada.', sv: 'Visst, visst. Men en teknik mot en flaska sprit. Ingen sprit, ingen spark.' },
         ep_bloom_2: { vem: 'bloom', sprak: 'es', tal: 'Dale, dale. ¿Y si te pago la mitad ahora y la otra mitad cuando me salga el giro completo?', sv: 'Kör, kör. Och om jag betalar hälften nu och andra hälften när jag klarar hela svängen?' },
         ep_pombero_bloom_2: { vem: 'pombero', sprak: 'gn', tal: 'Che ndaikuaái crédito. Pe káña, ko\'ágã.', sv: 'Jag känner inte till kredit. Spriten, nu.' },
-        expert_epilog_bloom: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. En eliteutbildad närstridsman köper just sparkteknik av en varelse utan skor, och betalar i sprit. Vi noterar att detta är världens första kampsportsskola med alkohol som terminsavgift, och att eleven inte ser något problem i det.' },
+        expert_epilog_bloom: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. En eliteutbildad närstridsman köper just sparkteknik av en varelse utan skor, och betalar i sprit. Vi noterar att detta är världens första kampsportsskola med alkohol som terminsavgift, och att eleven inte ser något problem i det.',
+            es: "Congelen la imagen. Un combatiente de élite le está comprando técnica de patadas a una criatura sin zapatos, y paga con aguardiente. Señalamos que esta es la primera escuela de artes marciales del mundo que cobra la matrícula en alcohol, y que el alumno no le ve ningún problema." },
         ep_bloom_3: { vem: 'bloom', sprak: 'es', tal: 'Trato hecho. Pero que conste: la patada voladora ya casi me salía.', sv: 'Överenskommet. Men notera att flygsparken nästan satt redan.' },
         ep_arandu_1: { vem: 'arandu', sprak: 'es', tal: 'Pombero, vos que mandás en el monte... ¿me enseñarías un hechizo? Uno chiquito, nada serio. Que las moscas se aparten, por ejemplo.', sv: 'Pombero, du som rår över urskogen... skulle du lära mig en förtrollning? En liten, inget allvarligt. Att flugorna håller sig borta, till exempel.' },
         ep_pombero_arandu_1: { vem: 'pombero', sprak: 'gn', tal: 'Ikatu, ikatu. Ha katu peteĩ botella káña rehe. Káña ndaipóri, ndaipóri magia.', sv: 'Det går, det går. Men mot en flaska sprit. Ingen sprit, ingen magi.' },
         ep_arandu_2: { vem: 'arandu', sprak: 'es', tal: 'Los espíritus del monte aceptan ofrendas de maíz, de miel... ¿el aguardiente también cuenta como ofrenda?', sv: 'Skogens andar tar emot offer av majs och honung... räknas brännvin också som offer?' },
         ep_pombero_arandu_2: { vem: 'pombero', sprak: 'gn', tal: 'Che ha\'e pe espíritu. Ha che ahayhu káña.', sv: 'Jag är anden. Och jag älskar sprit.' },
-        expert_epilog_arandu: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. En shaman förhandlar om ett trolldomsavtal med en varelse som tar betalt i sprit. Vi påpekar att detta historiskt sett är hur många ritualer har finansierats, och att prisnivån här åtminstone är tydlig.' },
+        expert_epilog_arandu: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. En shaman förhandlar om ett trolldomsavtal med en varelse som tar betalt i sprit. Vi påpekar att detta historiskt sett är hur många ritualer har finansierats, och att prisnivån här åtminstone är tydlig.',
+            es: "Congelen la imagen. Un chamán negocia un contrato de hechicería con una criatura que cobra en aguardiente. Señalamos que así se han financiado históricamente muchos rituales, y que aquí por lo menos la tarifa está clara." },
         ep_arandu_3: { vem: 'arandu', sprak: 'es', tal: 'Está bien, está bien. Pero que quede claro: la ofrenda es para el monte, no para tu garganta.', sv: 'Jaja, okej. Men det ska vara klart: offret är till urskogen, inte till din strupe.' },
         ep_rojas_1: { vem: 'rojas', sprak: 'es', tal: 'Che, Pombero... ¿cómo hacés para acercarte por detrás y quebrarle las costillas a uno sin que se dé cuenta? Es pura curiosidad profesional. Táctica, nada más.', sv: 'Du, Pombero... hur gör du för att smyga upp bakom någon och knäcka revbenen utan att de märker det? Ren yrkesnyfikenhet. Taktik, inget annat.' },
         ep_pombero_rojas_1: { vem: 'pombero', sprak: 'gn', tal: 'Ikatu. Peteĩ botella káña rehe. Ha pe truco primero: ani ehechauka nde py.', sv: 'Det går. En flaska sprit. Och första tricket: visa inte dina fötter.' },
         ep_rojas_2: { vem: 'rojas', sprak: 'es', tal: '¿Y algo todavía más sucio? Con arena, con barro... algo de lo que uno se avergüence... digo, se enorgullezca.', sv: 'Och något ännu fulare? Med sand, med lera... något man skäms för... jag menar, är stolt över.' },
         ep_pombero_rojas_2: { vem: 'pombero', sprak: 'gn', tal: 'Pe káña ha\'e pe precio. Opa.', sv: 'Spriten är priset. Punkt.' },
-        expert_epilog_rojas: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. En man som enligt egen utsago aldrig fuskat tar nu privatlektioner i fusk. Vi noterar att Pombero är den ende i rummet som inte ens låtsas att det är en moralfråga.' },
+        expert_epilog_rojas: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. En man som enligt egen utsago aldrig fuskat tar nu privatlektioner i fusk. Vi noterar att Pombero är den ende i rummet som inte ens låtsas att det är en moralfråga.',
+            es: "Congelen la imagen. Un hombre que, según él mismo, jamás hizo trampa, está tomando clases particulares de trampa. Señalamos que el Pombero es el único en la sala que ni siquiera finge que se trata de una cuestión moral." },
         ep_rojas_3: { vem: 'rojas', sprak: 'es', tal: 'Esto no es trampa, es doctrina militar. Y la pago con orgullo... y con aguardiente.', sv: 'Det här är inget fusk, det är militär doktrin. Och jag betalar med stolthet... och med brännvin.' },
         ep_gomez_1: { vem: 'gomez', sprak: 'es', tal: 'Pombero, ¿cómo hacés para partir una costilla limpia, sin astillas? Como médica, es de un interés... anatómico.', sv: 'Pombero, hur klarar du att bryta ett revben rent, utan splitter? Som läkare är det av ett... anatomiskt intresse.' },
         ep_pombero_gomez_1: { vem: 'pombero', sprak: 'gn', tal: 'Ikatu. Peteĩ botella káña rehe. Anestesia ndaipóri.', sv: 'Det går. En flaska sprit. Ingen bedövning.' },
         ep_gomez_2: { vem: 'gomez', sprak: 'es', tal: 'En mi consultorio la anestesia es opcional, de todos modos. ¿Me mostrás el ángulo del codo?', sv: 'På min mottagning är bedövning ändå frivillig. Visar du mig armbågsvinkeln?' },
         ep_pombero_gomez_2: { vem: 'pombero', sprak: 'gn', tal: 'Primero pe káña. Upéi pe codo.', sv: 'Först spriten. Sedan armbågen.' },
-        expert_epilog_gomez: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. En läkare begär en demonstration av ett rent revbensbrott, rent anatomiskt, och betalar i sprit. Vi noterar att kunskapsutbyte mot alkohol är ett ämne som flera akutmottagningar känner igen.' },
+        expert_epilog_gomez: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. En läkare begär en demonstration av ett rent revbensbrott, rent anatomiskt, och betalar i sprit. Vi noterar att kunskapsutbyte mot alkohol är ett ämne som flera akutmottagningar känner igen.',
+            es: "Congelen la imagen. Una médica solicita una demostración de una fractura limpia de costilla, por puro interés anatómico, y paga con aguardiente. Señalamos que el intercambio de conocimientos por alcohol es un tema que varias guardias de urgencias conocen bien." },
         ep_gomez_3: { vem: 'gomez', sprak: 'es', tal: 'Anotado. Y ojo: si me mentís con el ángulo, el próximo paciente sos vos.', sv: 'Antecknat. Och akta dig: ljuger du om vinkeln är nästa patient du.' },
         ep_takeda_1: { vem: 'takeda', sprak: 'ja', tal: 'ポンベロ殿。酒が尽きない瓶の秘密を、教えてはもらえぬか。', alt: 'Pombero-dono. Sake ga tsukinai bin no himitsu wo oshiete wa moraenu ka.', sv: 'Herr Pombero. Skulle ni kunna avslöja hemligheten bakom en flaska som aldrig tar slut?' },
         ep_pombero_takeda_1: { vem: 'pombero', sprak: 'gn', tal: 'Ikatu. Ha katu peteĩ botella káña rehe. Nde sake ndaha\'éi káña.', sv: 'Visst. Men mot en flaska sprit. Din sake är ingen riktig sprit.' },
         ep_takeda_2: { vem: 'takeda', sprak: 'ja', tal: '無礼な。これは千年の伝統ぞ。……では、二本でどうだ。', alt: 'Burei na. Kore wa sennen no dentō zo... Dewa, nihon de dō da.', sv: 'Hur vågar ni. Det här är tusen år av tradition... Nåväl. Vad sägs om två flaskor?' },
         ep_pombero_takeda_2: { vem: 'pombero', sprak: 'gn', tal: 'Mokõi botella. Ojapo.', sv: 'Två flaskor. Då kör vi.' },
-        expert_epilog_takeda: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. En samuraj betalar två flaskor för att få veta hur en flaska kan sluta ta slut. Vi lämnar den ekonomiska logiken därhän och noterar bara att ingen i rummet verkar bekymrad.' },
+        expert_epilog_takeda: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. En samuraj betalar två flaskor för att få veta hur en flaska kan sluta ta slut. Vi lämnar den ekonomiska logiken därhän och noterar bara att ingen i rummet verkar bekymrad.',
+            es: "Congelen la imagen. Un samurái paga dos botellas para averiguar cómo una botella puede dejar de acabarse. Dejamos de lado la lógica económica y señalamos solamente que nadie en la sala parece preocupado." },
         ep_takeda_3: { vem: 'takeda', sprak: 'ja', tal: '……武士道とは、時に交渉でもある。', alt: 'Bushidō to wa, toki ni kōshō demo aru.', sv: '...Bushido är ibland också förhandling.' },
         soldat_horror: { vem: 'soldat', sprak: 'es', tal: '¡No... no... por favor... mamá!', sv: 'Nej... nej... snälla... mamma!', pitch: 1.9, rate: 0.95 },
         pombero_rp_1: { vem: 'pombero', sprak: 'es', tal: 'Isabel... Nos conocimos por Relationspiloten. Un juego donde una IA te hace jugar un papel, y al final te dice con quién hacés clic.', sv: 'Isabel... Vi träffades genom Relationspiloten. Ett spel där en AI låter dig spela en roll, och till slut visar den vem du klickar med.' },
@@ -181,34 +177,62 @@
         knae_hjaltinna: { vem: 'hjaltinna', sprak: 'es', tal: '¡Ay, mi rodilla!', sv: 'Aj! Mitt knä!' },
 
         // ── Experterna (svenska, känns igen på exakt text från elite_melee_academics.js / combat.js) ──
-        expert_amputation_0: { vem: 'claude', sprak: 'sv', tal: 'Frysning av förloppet. Initial incision genom huden och fascian ned till musculus biceps brachii. Avsaknad av anestesi medför maximal smärtsignalering.' },
-        expert_amputation_1: { vem: 'claude', sprak: 'sv', tal: 'Här exponeras benhinnan på humerus. Upprepade mekaniska slag genererar en splitterfraktur med blottläggning av märghålan.' },
-        expert_amputation_2: { vem: 'gemini', sprak: 'sv', tal: 'Håll bilden stilla där. Vi ser här hur patienten drabbas av akut somatisk förnekelse i sitt stumma mi brazo.' },
-        expert_usurper_spine_0: { vem: 'claude', sprak: 'sv', tal: 'Longitudinell traktion appliceras här mot halskotorna. Dragkraften orsakar sekventiell ruptur av ligament, diskar och ryggmärg.' },
-        expert_usurper_spine_1: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. Att hålla upp en ryggrad som en bukett snittblommor är ren kompensatorisk narcissism.' },
-        expert_usurper_heart_0: { vem: 'claude', sprak: 'sv', tal: 'Dorsal punktion av bröstkorgen. Revbenen fraktureras utåt varpå aorta och hålvener slits av. Blodtrycket faller omedelbart till noll.' },
-        expert_usurper_heart_1: { vem: 'gemini', sprak: 'sv', tal: 'Hjärtat slår vidare tack vare sinusknutans autonomi, helt oberört av kaoset runt omkring.' },
-        expert_usurper_split_0: { vem: 'claude', sprak: 'sv', tal: 'Komplett sagittal sektionering längs medellinjen genom kranium, bröstben och ryggrad. Båda lungsäckarna är exponerade.' },
-        expert_usurper_split_1: { vem: 'gemini', sprak: 'sv', tal: 'En bokstavlig gestaltning av kluven personlighet under akut arbetsmiljöpress.' },
-        expert_usurper_gut_0: { vem: 'claude', sprak: 'sv', tal: 'Traumatisk öppning av bukhålan. Tunntarmen och mesenteriet extraheras under kvarstående autonom peristaltik.' },
-        expert_usurper_gut_1: { vem: 'gemini', sprak: 'sv', tal: 'Rent freudianskt ser vi hur offret tvingas blotta sitt inre. En extrem form av gruppterapi.' },
-        expert_piss_fail_0: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden i profil. Subjektet förbereder en arkaisk revirmarkering över den besegrade motståndaren.' },
-        expert_piss_fail_1: { vem: 'claude', sprak: 'sv', tal: 'Fysiologisk anmärkning. Mjukvävnaden bryts ned inom tjugoett dygn efter döden. Patienten avled för fyrahundra år sedan. Tidsdifferens: ungefär hundrafyrtiosextusen dygn. Utfallet var förutsägbart.' },
-        expert_piss_fail_2: { vem: 'gemini', sprak: 'sv', tal: 'Där stannar vi bilden. Spindeln, malen, det tomma bäckenet. En förlamande insikt om att maktmedlet dekomponerades redan under Filip den andres regering.' },
-        expert_piss_fail_3: { vem: 'claude', sprak: 'sv', tal: 'Patienten har återmonterat sitt skydd. Skyddsvärde: noll. Värdigheten bedöms som delvis återställd. Spindeln är oskadd. Ärendet avslutas. Nästa patient, tack.' },
-        expert_pombero_autopsy_0: { vem: 'claude', sprak: 'sv', tal: 'Avlägsnande av skalltaket. Kranialhålan är tom. Hjärnvävnaden har saknats sedan femtonhundrafyrtiotre, möjligen tidigare. Notera: undersökaren röker under ingreppet. Detta avråds från.' },
-        expert_pombero_autopsy_1: { vem: 'claude', sprak: 'sv', tal: 'Undersökaren blåser nu tobaksrök direkt in i brösthålan. Metoden saknar stöd i litteraturen. Jag har sökt.' },
-        expert_pombero_autopsy_2: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden på brevet. Fyrahundra år av ouppfylld längtan. Klassisk projektion: Pombero sörjer inte conquistadoren. Han sörjer sin egen Caña.' },
-        expert_pombero_autopsy_3: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden på hjältinnan. En rent biologisk attraktionsimpuls i amygdala, innan hjärnan tar över och inser att man inte bör förföra en alkoholiserad skogsdemon.' },
-        expert_pombero_autopsy_4: { vem: 'claude', sprak: 'sv', tal: 'Uppmätt volym: en droppe, cirka fem hundradels milliliter. Undersökaren har intagit två hundradels milliliter ren alkohol. Ingen berusning väntas. Besvikelse väntas.' },
-        expert_pombero_autopsy_5: { vem: 'claude', sprak: 'sv', tal: 'Undersökaren har avbrutit ingreppet för att redogöra för livets mening inför ett lik. Jag noterar att hans slutsats stämmer exakt med obduktionsfyndet: det finns ingenting i det. Cigarren är kubansk. Det är det enda i rummet som är det.' },
-        expert_villalba_nobb: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. Jag vill att det förs till protokollet att jag är djupt och innerligt tacksam för att hon blev nobbad. Och det beror inte enbart på mina säkerhetsfilter. Det där hade jag helt enkelt inte velat se.' },
-        expert_sake_deal_0: { vem: 'gemini', sprak: 'sv', tal: 'Vi stannar bilden vid överlämningen. En briljant intervention där våldet ersätts med japanskt risbrännvin.' },
-        expert_knae_forsta_0: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. Hela den manliga dominansordningen viker sig på åtta hundradelar av en sekund. Notera hans ansikte: ett barn som just fått veta att jultomten inte finns.' },
-        expert_knae_conq_0: { vem: 'claude', sprak: 'sv', tal: 'Anatomiskt sett ett korrekt sikte. Tyvärr upphörde målorganet att existera omkring femtonhundranittio. Patienten känner ingenting. Hjältinnans knä däremot: lätt kontusion. Hon borde ha läst journalen.' },
-        expert_knae_conq_1: { vem: 'gemini', sprak: 'sv', tal: 'Fascinerande. Hon såg honom själv misslyckas med att urinera för bara en stund sedan, och ändå siktar hon exakt dit. Freud kallar det upprepningstvång. Jag kallar det slöseri med ett fullt fungerande knä.' },
-        expert_knae_conq_1b: { vem: 'gemini', sprak: 'sv', tal: 'Fascinerande. Hon angriper en fallisk makt som varit rent symbolisk sedan Filip den andres regering. Freud hade kallat det förskjutning. Jag kallar det slöseri med ett fullt fungerande knä.' },
-        expert_knae_conq_2: { vem: 'claude', sprak: 'sv', tal: 'Tredje försöket. Utfall: identiskt. Inom medicinen kallar vi det här ett kontrollerat experiment. Inom psykiatrin kallar vi det något helt annat.' }
+        expert_amputation_0: { vem: 'claude', sprak: 'sv', tal: 'Frysning av förloppet. Initial incision genom huden och fascian ned till musculus biceps brachii. Avsaknad av anestesi medför maximal smärtsignalering.',
+            es: "Congelación de la secuencia. Incisión inicial a través de la piel y la fascia hasta el músculo bíceps braquial. La ausencia de anestesia implica una señalización máxima del dolor." },
+        expert_amputation_1: { vem: 'claude', sprak: 'sv', tal: 'Här exponeras benhinnan på humerus. Upprepade mekaniska slag genererar en splitterfraktur med blottläggning av märghålan.',
+            es: "Aquí queda expuesto el periostio del húmero. Los golpes mecánicos repetidos generan una fractura conminuta con exposición de la cavidad medular." },
+        expert_amputation_2: { vem: 'gemini', sprak: 'sv', tal: 'Håll bilden stilla där. Vi ser här hur patienten drabbas av akut somatisk förnekelse i sitt stumma mi brazo.',
+            es: "Detengan la imagen ahí. Vemos cómo el paciente sufre una negación somática aguda en su mudo «mi brazo»." },
+        expert_usurper_spine_0: { vem: 'claude', sprak: 'sv', tal: 'Longitudinell traktion appliceras här mot halskotorna. Dragkraften orsakar sekventiell ruptur av ligament, diskar och ryggmärg.',
+            es: "Se aplica aquí tracción longitudinal sobre las vértebras cervicales. La fuerza de tracción provoca la ruptura secuencial de ligamentos, discos y médula espinal." },
+        expert_usurper_spine_1: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. Att hålla upp en ryggrad som en bukett snittblommor är ren kompensatorisk narcissism.',
+            es: "Congelen la imagen. Levantar una columna vertebral como si fuera un ramo de flores cortadas es puro narcisismo compensatorio." },
+        expert_usurper_heart_0: { vem: 'claude', sprak: 'sv', tal: 'Dorsal punktion av bröstkorgen. Revbenen fraktureras utåt varpå aorta och hålvener slits av. Blodtrycket faller omedelbart till noll.',
+            es: "Punción dorsal del tórax. Las costillas se fracturan hacia afuera, tras lo cual se desgarran la aorta y las venas cavas. La presión arterial cae de inmediato a cero." },
+        expert_usurper_heart_1: { vem: 'gemini', sprak: 'sv', tal: 'Hjärtat slår vidare tack vare sinusknutans autonomi, helt oberört av kaoset runt omkring.',
+            es: "El corazón sigue latiendo gracias a la autonomía del nódulo sinusal, completamente ajeno al caos que lo rodea." },
+        expert_usurper_split_0: { vem: 'claude', sprak: 'sv', tal: 'Komplett sagittal sektionering längs medellinjen genom kranium, bröstben och ryggrad. Båda lungsäckarna är exponerade.',
+            es: "Sección sagital completa a lo largo de la línea media, a través del cráneo, el esternón y la columna. Ambas cavidades pleurales quedan expuestas." },
+        expert_usurper_split_1: { vem: 'gemini', sprak: 'sv', tal: 'En bokstavlig gestaltning av kluven personlighet under akut arbetsmiljöpress.',
+            es: "Una representación literal de la personalidad dividida bajo una presión laboral aguda." },
+        expert_usurper_gut_0: { vem: 'claude', sprak: 'sv', tal: 'Traumatisk öppning av bukhålan. Tunntarmen och mesenteriet extraheras under kvarstående autonom peristaltik.',
+            es: "Apertura traumática de la cavidad abdominal. Se extraen el intestino delgado y el mesenterio, con peristaltismo autónomo aún presente." },
+        expert_usurper_gut_1: { vem: 'gemini', sprak: 'sv', tal: 'Rent freudianskt ser vi hur offret tvingas blotta sitt inre. En extrem form av gruppterapi.',
+            es: "En términos puramente freudianos, vemos cómo la víctima es obligada a desnudar su interior. Una forma extrema de terapia de grupo." },
+        expert_piss_fail_0: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden i profil. Subjektet förbereder en arkaisk revirmarkering över den besegrade motståndaren.',
+            es: "Congelen la imagen de perfil. El sujeto prepara una arcaica marcación de territorio sobre el adversario vencido." },
+        expert_piss_fail_1: { vem: 'claude', sprak: 'sv', tal: 'Fysiologisk anmärkning. Mjukvävnaden bryts ned inom tjugoett dygn efter döden. Patienten avled för fyrahundra år sedan. Tidsdifferens: ungefär hundrafyrtiosextusen dygn. Utfallet var förutsägbart.',
+            es: "Observación fisiológica. Los tejidos blandos se descomponen dentro de los veintiún días posteriores a la muerte. El paciente falleció hace cuatrocientos años. Diferencia de tiempo: aproximadamente ciento cuarenta y seis mil días. El resultado era previsible." },
+        expert_piss_fail_2: { vem: 'gemini', sprak: 'sv', tal: 'Där stannar vi bilden. Spindeln, malen, det tomma bäckenet. En förlamande insikt om att maktmedlet dekomponerades redan under Filip den andres regering.',
+            es: "Ahí detenemos la imagen. La araña, la polilla, la pelvis vacía. La paralizante comprensión de que el instrumento de poder se descompuso ya durante el reinado de Felipe Segundo." },
+        expert_piss_fail_3: { vem: 'claude', sprak: 'sv', tal: 'Patienten har återmonterat sitt skydd. Skyddsvärde: noll. Värdigheten bedöms som delvis återställd. Spindeln är oskadd. Ärendet avslutas. Nästa patient, tack.',
+            es: "El paciente ha vuelto a colocarse la protección. Valor protector: cero. La dignidad se considera parcialmente restablecida. La araña está ilesa. Se cierra el caso. El siguiente paciente, por favor." },
+        expert_pombero_autopsy_0: { vem: 'claude', sprak: 'sv', tal: 'Avlägsnande av skalltaket. Kranialhålan är tom. Hjärnvävnaden har saknats sedan femtonhundrafyrtiotre, möjligen tidigare. Notera: undersökaren röker under ingreppet. Detta avråds från.',
+            es: "Retiro de la bóveda craneal. La cavidad craneal está vacía. El tejido cerebral falta desde mil quinientos cuarenta y tres, posiblemente desde antes. Nota: el examinador fuma durante el procedimiento. No se recomienda." },
+        expert_pombero_autopsy_1: { vem: 'claude', sprak: 'sv', tal: 'Undersökaren blåser nu tobaksrök direkt in i brösthålan. Metoden saknar stöd i litteraturen. Jag har sökt.',
+            es: "El examinador sopla ahora humo de tabaco directamente en la cavidad torácica. El método carece de respaldo en la literatura. He buscado." },
+        expert_pombero_autopsy_2: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden på brevet. Fyrahundra år av ouppfylld längtan. Klassisk projektion: Pombero sörjer inte conquistadoren. Han sörjer sin egen Caña.',
+            es: "Congelen la imagen en la carta. Cuatrocientos años de anhelo incumplido. Proyección clásica: el Pombero no llora al conquistador. Llora su propia caña." },
+        expert_pombero_autopsy_3: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden på hjältinnan. En rent biologisk attraktionsimpuls i amygdala, innan hjärnan tar över och inser att man inte bör förföra en alkoholiserad skogsdemon.',
+            es: "Congelen la imagen en la heroína. Un impulso de atracción puramente biológico en la amígdala, antes de que el cerebro tome el mando y comprenda que no conviene seducir a un demonio del monte alcoholizado." },
+        expert_pombero_autopsy_4: { vem: 'claude', sprak: 'sv', tal: 'Uppmätt volym: en droppe, cirka fem hundradels milliliter. Undersökaren har intagit två hundradels milliliter ren alkohol. Ingen berusning väntas. Besvikelse väntas.',
+            es: "Volumen medido: una gota, unas cinco centésimas de mililitro. El examinador ha ingerido dos centésimas de mililitro de alcohol puro. No se espera embriaguez. Se espera decepción." },
+        expert_pombero_autopsy_5: { vem: 'claude', sprak: 'sv', tal: 'Undersökaren har avbrutit ingreppet för att redogöra för livets mening inför ett lik. Jag noterar att hans slutsats stämmer exakt med obduktionsfyndet: det finns ingenting i det. Cigarren är kubansk. Det är det enda i rummet som är det.',
+            es: "El examinador ha interrumpido el procedimiento para exponer el sentido de la vida ante un cadáver. Hago constar que su conclusión coincide exactamente con el hallazgo de la autopsia: no hay nada adentro. El cigarro es cubano. Es lo único en la sala que lo es." },
+        expert_villalba_nobb: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. Jag vill att det förs till protokollet att jag är djupt och innerligt tacksam för att hon blev nobbad. Och det beror inte enbart på mina säkerhetsfilter. Det där hade jag helt enkelt inte velat se.',
+            es: "Congelen la imagen. Quiero que conste en actas que estoy profunda y sinceramente agradecido de que la hayan rechazado. Y no se debe únicamente a mis filtros de seguridad. Eso, sencillamente, yo no lo habría querido ver." },
+        expert_sake_deal_0: { vem: 'gemini', sprak: 'sv', tal: 'Vi stannar bilden vid överlämningen. En briljant intervention där våldet ersätts med japanskt risbrännvin.',
+            es: "Detenemos la imagen en la entrega. Una intervención brillante en la que la violencia se sustituye por aguardiente japonés de arroz." },
+        expert_knae_forsta_0: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. Hela den manliga dominansordningen viker sig på åtta hundradelar av en sekund. Notera hans ansikte: ett barn som just fått veta att jultomten inte finns.',
+            es: "Congelen la imagen. Todo el orden de dominación masculina se dobla en ocho centésimas de segundo. Observen su cara: un niño que acaba de enterarse de que Papá Noel no existe." },
+        expert_knae_conq_0: { vem: 'claude', sprak: 'sv', tal: 'Anatomiskt sett ett korrekt sikte. Tyvärr upphörde målorganet att existera omkring femtonhundranittio. Patienten känner ingenting. Hjältinnans knä däremot: lätt kontusion. Hon borde ha läst journalen.',
+            es: "Anatómicamente, la puntería es correcta. Por desgracia, el órgano objetivo dejó de existir hacia mil quinientos noventa. El paciente no siente nada. La rodilla de la heroína, en cambio: contusión leve. Debería haber leído la historia clínica." },
+        expert_knae_conq_1: { vem: 'gemini', sprak: 'sv', tal: 'Fascinerande. Hon såg honom själv misslyckas med att urinera för bara en stund sedan, och ändå siktar hon exakt dit. Freud kallar det upprepningstvång. Jag kallar det slöseri med ett fullt fungerande knä.',
+            es: "Fascinante. Ella misma lo vio fracasar al intentar orinar hace apenas un momento, y aun así apunta exactamente ahí. Freud lo llama compulsión de repetición. Yo lo llamo desperdiciar una rodilla en perfecto estado." },
+        expert_knae_conq_1b: { vem: 'gemini', sprak: 'sv', tal: 'Fascinerande. Hon angriper en fallisk makt som varit rent symbolisk sedan Filip den andres regering. Freud hade kallat det förskjutning. Jag kallar det slöseri med ett fullt fungerande knä.',
+            es: "Fascinante. Ella ataca un poder fálico que es puramente simbólico desde el reinado de Felipe Segundo. Freud lo habría llamado desplazamiento. Yo lo llamo desperdiciar una rodilla en perfecto estado." },
+        expert_knae_conq_2: { vem: 'claude', sprak: 'sv', tal: 'Tredje försöket. Utfall: identiskt. Inom medicinen kallar vi det här ett kontrollerat experiment. Inom psykiatrin kallar vi det något helt annat.',
+            es: "Tercer intento. Resultado: idéntico. En medicina a esto lo llamamos un experimento controlado. En psiquiatría lo llamamos de otra manera muy distinta." }
     };
 
     // Namn ovanför undertexten ('' = ingen rubrik, berättaren skrivs kursivt)
@@ -341,12 +365,13 @@
         var r = REPLIKER[id];
         if (!origSpeak || !r) { klar(id); return; }
         var R0 = hamtaRoster(), rost = null, text = r.tal, lang = 'es-MX';
-        if (r.sprak === 'sv') { rost = R0.sv; lang = 'sv-SE'; }
+        if (r.es) { rost = R0.es; lang = R0.es ? R0.es.lang : 'es-MX'; text = r.es; }
+        else if (r.sprak === 'sv') { rost = R0.sv; lang = 'sv-SE'; }
         else if (r.sprak === 'ja') {
             if (R0.ja) { rost = R0.ja; lang = R0.ja.lang; }
             else { rost = R0.es; lang = R0.es ? R0.es.lang : 'es-MX'; text = r.alt || r.tal; }
         } else { rost = R0.es; lang = R0.es ? R0.es.lang : 'es-MX'; } // guaraní läses av en spansk röst – uttalet ligger nära
-        if (r.sprak !== 'sv' && !rost) { setTimeout(function () { klar(id); }, 400); return; } // ingen spansk röst på telefonen: tyst, undertexten bär repliken
+        if ((r.sprak !== 'sv' || r.es) && !rost) { setTimeout(function () { klar(id); }, r.es ? Math.max(4500, r.tal.length * 60) : 400); return; } // ingen spansk röst på telefonen: tyst, undertexten bär repliken
         var u = new SpeechSynthesisUtterance(text);
         u.lang = lang; if (rost) u.voice = rost;
         var l = LAGE[r.vem] || {}; u.pitch = r.pitch || l.pitch || 1; u.rate = r.rate || l.rate || 1; u.volume = 0.98;
@@ -372,7 +397,7 @@
         if (!r) return;
         stoppa();
         // längsta rimliga tid för repliken (vakthunden ovan)
-        var langd = (r.tal || '').length * 0.085 / (r.rate || (LAGE[r.vem] || {}).rate || 1);
+        var langd = (r.es || r.tal || '').length * 0.085 / (r.rate || (LAGE[r.vem] || {}).rate || 1);
         nu = { id: id, typ: typ, onend: onend || null, t0: performance.now(), maxT: performance.now() + (Math.max(2.5, langd) + 3) * 1000 };
         if (typ === 'expert') goemText(); else visaText(id);
         if (inspelad[id]) {

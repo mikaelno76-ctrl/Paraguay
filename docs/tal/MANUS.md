@@ -14,7 +14,7 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 - Obs: OpenAI stänger de gamla tal-modellerna (`gpt-4o-mini-tts`, `tts-1`) den 6 januari 2027. Deras dokumentation hänvisar till `gpt-realtime-2.1-mini` i Realtime API.
 - Filen `manus.json` har samma innehåll som maskinläsbar lista.
 
-**Omfång:** 932 repliker, 92 705 tecken, ungefär 110 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
+**Omfång:** 966 repliker, 98 887 tecken, ungefär 118 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
 
 ## Röster
 
@@ -55,6 +55,8 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 | Kapten Genes (kanoterna) | man | Charon | in Spanish, a gruff naval boarding captain, speaking low, Paraguayan Spanish accent | 2 |
 | Cuatí (kanotledaren) | man | Algieba | in Spanish, a calm indigenous canoe leader, quiet and sure, Guaraní accent | 5 |
 | Menig soldat (kolerakompanierna) | man | Puck | in Spanish, a tired young private chatting with a doctor, Paraguayan Spanish accent | 8 |
+| Dr. Claude (överläkare, närstridens kommentator) | man | Iapetus | in Spanish, a chief physician dictating an autopsy report: flat, monotone, clinical, completely unmoved, neutral Latin American accent | 14 |
+| Prof. Gemini (psykiater, närstridens kommentator) | man | Algenib | in Spanish, a pompous professor of psychiatry lecturing over a frozen film frame: deep, slow, self-satisfied baritone, neutral Latin American accent | 20 |
 
 ## Så gör du rösterna
 
@@ -5874,6 +5876,212 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 > El cura estuvo ayer y rezó sobre las carpas.
 >
 > *Prästen var här i går och läste över tälten.*
+
+## Närstriden: kommentatorerna
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_epilog_gemini`
+
+> Congelen la imagen. Lo que presenciamos no es una historia de amor. Es una hoja de ruta. Ella acaba de planificar tres regresos casuales, un cruce a nado de un río y un vendaje estratégicamente olvidado. No lo llamaremos acoso. Lo llamaremos logística. Y que conste en actas que él no tiene la menor idea.
+>
+> *Frys bilden. Det vi bevittnar är ingen kärlekshistoria. Det är en färdplan. Hon har just planerat tre oavsiktliga återkomster, en simtur över en flod och ett strategiskt bortglömt förband. Vi ska inte kalla det förföljelse. Vi ska kalla det logistik. Och vi ska föra till protokollet att han inte har en aning.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_epilog_bloom`
+
+> Congelen la imagen. Un combatiente de élite le está comprando técnica de patadas a una criatura sin zapatos, y paga con aguardiente. Señalamos que esta es la primera escuela de artes marciales del mundo que cobra la matrícula en alcohol, y que el alumno no le ve ningún problema.
+>
+> *Frys bilden. En eliteutbildad närstridsman köper just sparkteknik av en varelse utan skor, och betalar i sprit. Vi noterar att detta är världens första kampsportsskola med alkohol som terminsavgift, och att eleven inte ser något problem i det.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_epilog_arandu`
+
+> Congelen la imagen. Un chamán negocia un contrato de hechicería con una criatura que cobra en aguardiente. Señalamos que así se han financiado históricamente muchos rituales, y que aquí por lo menos la tarifa está clara.
+>
+> *Frys bilden. En shaman förhandlar om ett trolldomsavtal med en varelse som tar betalt i sprit. Vi påpekar att detta historiskt sett är hur många ritualer har finansierats, och att prisnivån här åtminstone är tydlig.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_epilog_rojas`
+
+> Congelen la imagen. Un hombre que, según él mismo, jamás hizo trampa, está tomando clases particulares de trampa. Señalamos que el Pombero es el único en la sala que ni siquiera finge que se trata de una cuestión moral.
+>
+> *Frys bilden. En man som enligt egen utsago aldrig fuskat tar nu privatlektioner i fusk. Vi noterar att Pombero är den ende i rummet som inte ens låtsas att det är en moralfråga.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_epilog_gomez`
+
+> Congelen la imagen. Una médica solicita una demostración de una fractura limpia de costilla, por puro interés anatómico, y paga con aguardiente. Señalamos que el intercambio de conocimientos por alcohol es un tema que varias guardias de urgencias conocen bien.
+>
+> *Frys bilden. En läkare begär en demonstration av ett rent revbensbrott, rent anatomiskt, och betalar i sprit. Vi noterar att kunskapsutbyte mot alkohol är ett ämne som flera akutmottagningar känner igen.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_epilog_takeda`
+
+> Congelen la imagen. Un samurái paga dos botellas para averiguar cómo una botella puede dejar de acabarse. Dejamos de lado la lógica económica y señalamos solamente que nadie en la sala parece preocupado.
+>
+> *Frys bilden. En samuraj betalar två flaskor för att få veta hur en flaska kan sluta ta slut. Vi lämnar den ekonomiska logiken därhän och noterar bara att ingen i rummet verkar bekymrad.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_amputation_0`
+
+> Congelación de la secuencia. Incisión inicial a través de la piel y la fascia hasta el músculo bíceps braquial. La ausencia de anestesia implica una señalización máxima del dolor.
+>
+> *Frysning av förloppet. Initial incision genom huden och fascian ned till musculus biceps brachii. Avsaknad av anestesi medför maximal smärtsignalering.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_amputation_1`
+
+> Aquí queda expuesto el periostio del húmero. Los golpes mecánicos repetidos generan una fractura conminuta con exposición de la cavidad medular.
+>
+> *Här exponeras benhinnan på humerus. Upprepade mekaniska slag genererar en splitterfraktur med blottläggning av märghålan.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_amputation_2`
+
+> Detengan la imagen ahí. Vemos cómo el paciente sufre una negación somática aguda en su mudo «mi brazo».
+>
+> *Håll bilden stilla där. Vi ser här hur patienten drabbas av akut somatisk förnekelse i sitt stumma mi brazo.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_usurper_spine_0`
+
+> Se aplica aquí tracción longitudinal sobre las vértebras cervicales. La fuerza de tracción provoca la ruptura secuencial de ligamentos, discos y médula espinal.
+>
+> *Longitudinell traktion appliceras här mot halskotorna. Dragkraften orsakar sekventiell ruptur av ligament, diskar och ryggmärg.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_usurper_spine_1`
+
+> Congelen la imagen. Levantar una columna vertebral como si fuera un ramo de flores cortadas es puro narcisismo compensatorio.
+>
+> *Frys bilden. Att hålla upp en ryggrad som en bukett snittblommor är ren kompensatorisk narcissism.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_usurper_heart_0`
+
+> Punción dorsal del tórax. Las costillas se fracturan hacia afuera, tras lo cual se desgarran la aorta y las venas cavas. La presión arterial cae de inmediato a cero.
+>
+> *Dorsal punktion av bröstkorgen. Revbenen fraktureras utåt varpå aorta och hålvener slits av. Blodtrycket faller omedelbart till noll.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_usurper_heart_1`
+
+> El corazón sigue latiendo gracias a la autonomía del nódulo sinusal, completamente ajeno al caos que lo rodea.
+>
+> *Hjärtat slår vidare tack vare sinusknutans autonomi, helt oberört av kaoset runt omkring.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_usurper_split_0`
+
+> Sección sagital completa a lo largo de la línea media, a través del cráneo, el esternón y la columna. Ambas cavidades pleurales quedan expuestas.
+>
+> *Komplett sagittal sektionering längs medellinjen genom kranium, bröstben och ryggrad. Båda lungsäckarna är exponerade.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_usurper_split_1`
+
+> Una representación literal de la personalidad dividida bajo una presión laboral aguda.
+>
+> *En bokstavlig gestaltning av kluven personlighet under akut arbetsmiljöpress.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_usurper_gut_0`
+
+> Apertura traumática de la cavidad abdominal. Se extraen el intestino delgado y el mesenterio, con peristaltismo autónomo aún presente.
+>
+> *Traumatisk öppning av bukhålan. Tunntarmen och mesenteriet extraheras under kvarstående autonom peristaltik.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_usurper_gut_1`
+
+> En términos puramente freudianos, vemos cómo la víctima es obligada a desnudar su interior. Una forma extrema de terapia de grupo.
+>
+> *Rent freudianskt ser vi hur offret tvingas blotta sitt inre. En extrem form av gruppterapi.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_piss_fail_0`
+
+> Congelen la imagen de perfil. El sujeto prepara una arcaica marcación de territorio sobre el adversario vencido.
+>
+> *Frys bilden i profil. Subjektet förbereder en arkaisk revirmarkering över den besegrade motståndaren.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_piss_fail_1`
+
+> Observación fisiológica. Los tejidos blandos se descomponen dentro de los veintiún días posteriores a la muerte. El paciente falleció hace cuatrocientos años. Diferencia de tiempo: aproximadamente ciento cuarenta y seis mil días. El resultado era previsible.
+>
+> *Fysiologisk anmärkning. Mjukvävnaden bryts ned inom tjugoett dygn efter döden. Patienten avled för fyrahundra år sedan. Tidsdifferens: ungefär hundrafyrtiosextusen dygn. Utfallet var förutsägbart.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_piss_fail_2`
+
+> Ahí detenemos la imagen. La araña, la polilla, la pelvis vacía. La paralizante comprensión de que el instrumento de poder se descompuso ya durante el reinado de Felipe Segundo.
+>
+> *Där stannar vi bilden. Spindeln, malen, det tomma bäckenet. En förlamande insikt om att maktmedlet dekomponerades redan under Filip den andres regering.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_piss_fail_3`
+
+> El paciente ha vuelto a colocarse la protección. Valor protector: cero. La dignidad se considera parcialmente restablecida. La araña está ilesa. Se cierra el caso. El siguiente paciente, por favor.
+>
+> *Patienten har återmonterat sitt skydd. Skyddsvärde: noll. Värdigheten bedöms som delvis återställd. Spindeln är oskadd. Ärendet avslutas. Nästa patient, tack.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_pombero_autopsy_0`
+
+> Retiro de la bóveda craneal. La cavidad craneal está vacía. El tejido cerebral falta desde mil quinientos cuarenta y tres, posiblemente desde antes. Nota: el examinador fuma durante el procedimiento. No se recomienda.
+>
+> *Avlägsnande av skalltaket. Kranialhålan är tom. Hjärnvävnaden har saknats sedan femtonhundrafyrtiotre, möjligen tidigare. Notera: undersökaren röker under ingreppet. Detta avråds från.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_pombero_autopsy_1`
+
+> El examinador sopla ahora humo de tabaco directamente en la cavidad torácica. El método carece de respaldo en la literatura. He buscado.
+>
+> *Undersökaren blåser nu tobaksrök direkt in i brösthålan. Metoden saknar stöd i litteraturen. Jag har sökt.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_pombero_autopsy_2`
+
+> Congelen la imagen en la carta. Cuatrocientos años de anhelo incumplido. Proyección clásica: el Pombero no llora al conquistador. Llora su propia caña.
+>
+> *Frys bilden på brevet. Fyrahundra år av ouppfylld längtan. Klassisk projektion: Pombero sörjer inte conquistadoren. Han sörjer sin egen Caña.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_pombero_autopsy_3`
+
+> Congelen la imagen en la heroína. Un impulso de atracción puramente biológico en la amígdala, antes de que el cerebro tome el mando y comprenda que no conviene seducir a un demonio del monte alcoholizado.
+>
+> *Frys bilden på hjältinnan. En rent biologisk attraktionsimpuls i amygdala, innan hjärnan tar över och inser att man inte bör förföra en alkoholiserad skogsdemon.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_pombero_autopsy_4`
+
+> Volumen medido: una gota, unas cinco centésimas de mililitro. El examinador ha ingerido dos centésimas de mililitro de alcohol puro. No se espera embriaguez. Se espera decepción.
+>
+> *Uppmätt volym: en droppe, cirka fem hundradels milliliter. Undersökaren har intagit två hundradels milliliter ren alkohol. Ingen berusning väntas. Besvikelse väntas.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_pombero_autopsy_5`
+
+> El examinador ha interrumpido el procedimiento para exponer el sentido de la vida ante un cadáver. Hago constar que su conclusión coincide exactamente con el hallazgo de la autopsia: no hay nada adentro. El cigarro es cubano. Es lo único en la sala que lo es.
+>
+> *Undersökaren har avbrutit ingreppet för att redogöra för livets mening inför ett lik. Jag noterar att hans slutsats stämmer exakt med obduktionsfyndet: det finns ingenting i det. Cigarren är kubansk. Det är det enda i rummet som är det.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_villalba_nobb`
+
+> Congelen la imagen. Quiero que conste en actas que estoy profunda y sinceramente agradecido de que la hayan rechazado. Y no se debe únicamente a mis filtros de seguridad. Eso, sencillamente, yo no lo habría querido ver.
+>
+> *Frys bilden. Jag vill att det förs till protokollet att jag är djupt och innerligt tacksam för att hon blev nobbad. Och det beror inte enbart på mina säkerhetsfilter. Det där hade jag helt enkelt inte velat se.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_sake_deal_0`
+
+> Detenemos la imagen en la entrega. Una intervención brillante en la que la violencia se sustituye por aguardiente japonés de arroz.
+>
+> *Vi stannar bilden vid överlämningen. En briljant intervention där våldet ersätts med japanskt risbrännvin.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_knae_forsta_0`
+
+> Congelen la imagen. Todo el orden de dominación masculina se dobla en ocho centésimas de segundo. Observen su cara: un niño que acaba de enterarse de que Papá Noel no existe.
+>
+> *Frys bilden. Hela den manliga dominansordningen viker sig på åtta hundradelar av en sekund. Notera hans ansikte: ett barn som just fått veta att jultomten inte finns.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_knae_conq_0`
+
+> Anatómicamente, la puntería es correcta. Por desgracia, el órgano objetivo dejó de existir hacia mil quinientos noventa. El paciente no siente nada. La rodilla de la heroína, en cambio: contusión leve. Debería haber leído la historia clínica.
+>
+> *Anatomiskt sett ett korrekt sikte. Tyvärr upphörde målorganet att existera omkring femtonhundranittio. Patienten känner ingenting. Hjältinnans knä däremot: lätt kontusion. Hon borde ha läst journalen.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_knae_conq_1`
+
+> Fascinante. Ella misma lo vio fracasar al intentar orinar hace apenas un momento, y aun así apunta exactamente ahí. Freud lo llama compulsión de repetición. Yo lo llamo desperdiciar una rodilla en perfecto estado.
+>
+> *Fascinerande. Hon såg honom själv misslyckas med att urinera för bara en stund sedan, och ändå siktar hon exakt dit. Freud kallar det upprepningstvång. Jag kallar det slöseri med ett fullt fungerande knä.*
+
+**Prof. Gemini (psykiater, närstridens kommentator)** · man · **allvarlig** · `ark_expert_knae_conq_1b`
+
+> Fascinante. Ella ataca un poder fálico que es puramente simbólico desde el reinado de Felipe Segundo. Freud lo habría llamado desplazamiento. Yo lo llamo desperdiciar una rodilla en perfecto estado.
+>
+> *Fascinerande. Hon angriper en fallisk makt som varit rent symbolisk sedan Filip den andres regering. Freud hade kallat det förskjutning. Jag kallar det slöseri med ett fullt fungerande knä.*
+
+**Dr. Claude (överläkare, närstridens kommentator)** · man · **torr** · `ark_expert_knae_conq_2`
+
+> Tercer intento. Resultado: idéntico. En medicina a esto lo llamamos un experimento controlado. En psiquiatría lo llamamos de otra manera muy distinta.
+>
+> *Tredje försöket. Utfall: identiskt. Inom medicinen kallar vi det här ett kontrollerat experiment. Inom psykiatrin kallar vi det något helt annat.*
 
 ## Ord från 1860-talet
 

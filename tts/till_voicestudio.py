@@ -16,6 +16,7 @@ ROST = {
     'sjh_sergeant': 'Algenib', 'sjh_fange': 'Puck',
     'tamoi': 'Algenib', 'ryttare': 'Fenrir', 'ayala': 'Puck', 'montonero': 'Charon', 'medina': 'Iapetus', 'donnadie': 'Algenib', 'ocampos': 'Puck',
     'genes': 'Charon', 'cuati': 'Iapetus', 'soldat': 'Puck',
+    'drclaude': 'Iapetus', 'profgemini': 'Algenib',
 }
 
 def cell(s):
@@ -43,6 +44,9 @@ except Exception:
 nya = [r for r in m['rader'] if r['id'] not in klara]
 open(os.path.join(mapp, 'voicestudio_tillagg.md'), 'w', encoding='utf-8').write(bygg(nya, m['roller']))
 print('voicestudio_tillagg.md', len(nya), 'repliker,', sum(len(r['text']) for r in nya), 'tecken')
+exp = [r for r in m['rader'] if r['id'].startswith('ark_')]
+open(os.path.join(mapp, 'voicestudio_experter.md'), 'w', encoding='utf-8').write(bygg(exp, m['roller']))
+print('voicestudio_experter.md', len(exp), 'repliker,', sum(len(r['text']) for r in exp), 'tecken')
 for namn, rader in [('voicestudio_prov.md', [r for r in m['rader'] if r['id'] in prov]), ('voicestudio_allt.md', m['rader'])]:
     open(os.path.join(mapp, namn), 'w', encoding='utf-8').write(bygg(rader, m['roller']))
     print(namn, len(rader), 'repliker')

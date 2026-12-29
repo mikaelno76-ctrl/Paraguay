@@ -221,7 +221,9 @@ window.EliteMelee = window.EliteMelee || {};
 
             const self = this;
             try {
-                if ('speechSynthesis' in window && item.voice) {
+                // Experterna talar spanska. Rösterna sköts av arkad_roster.js (inspelning eller telefonens spanska röst);
+                // utan den visas bara texten.
+                if ('speechSynthesis' in window && item.voice && window.ArkadRoster && window.ArkadRoster.aktiv) {
                     window.speechSynthesis.cancel();
                     const u = new SpeechSynthesisUtterance(item.voice);
                     const isClaude = item.speaker === 'claude';

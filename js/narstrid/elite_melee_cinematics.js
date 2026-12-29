@@ -107,7 +107,7 @@ Object.assign(window.EliteMelee, {
                 self.pomberoHeroReact = true;
                 const hKey = self.hero ? self.hero.key : 'bloom';
                 if (hKey === 'gomez' || hKey === 'villalba') {
-                    self.speakLine("Okej, visst dras jag till killar som inte skäms för vilka de är, men du är inte riktigt min typ ändå.", "sv-SE", 1.05, 0.95);
+                    self.speakLine("Bueno, sí... me atraen los hombres que no se avergüenzan de lo que son. Pero vos no sos mi tipo.", "es-ES", 1.05, 0.95);
                     self.addLog('💅💬 ' + self.hero.name + ': "Okej, visst... förvisso dras jag till killar som inte skäms för vilka de är, men ärligt talat, du är inte riktigt min typ ändå!"', '#ea80fc');
                 } else {
                     self.addLog('🤨🇮🇳 [TILLÄGNAT SUNDAR PICHAI]: ' + self.hero.name + ' höjer långsamt på ENA ÖGONBRYNET i stum fascination över obduktionen.', '#80deea');
