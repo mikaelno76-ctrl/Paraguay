@@ -29,44 +29,87 @@ function kam(c, G, y, hojd, n, fro, farg, sno) {
 function figur(c, x, y, s, o) {
   o = o || {};
   var b = (o.bred || 1) * s, l = (o.lang || 1) * s, v = o.vand === -1 ? -1 : 1, ben = o.sitter ? 16 * l : 40 * l, kr = 46 * l, hy = y - ben - kr - 9 * l, gung = o.gung || 0;
-  c.save(); c.translate(x, y); c.scale(v, 1); c.translate(-x, -y);
-  // ben
-  c.fillStyle = o.byx || '#2a2622';
-  if (o.sitter) { c.fillRect(x - 9 * b, y - ben - 6 * l, 26 * b, 9 * l); c.fillRect(x + 9 * b, y - ben, 8 * b, ben); c.fillRect(x - 1 * b, y - ben, 8 * b, ben); }
-  else { c.fillRect(x - 9 * b, y - ben, 8 * b, ben); c.fillRect(x + 1 * b, y - ben, 8 * b, ben); }
-  c.fillStyle = '#17120e'; c.fillRect(x - 10 * b, y - 4 * l, 11 * b, 4 * l); c.fillRect(x + 1 * b, y - 4 * l, 11 * b, 4 * l);
+  var rock = o.rock || '#3a3f52', byx = o.byx || '#2a2622', hud = o.hud || '#b98b62', SK = 'rgba(0,0,0,0.2)';
+  // när scenen ger figuren mörk hy är den en siluett i motljus: då får den inga ljusa detaljer och inget ansikte
+  var hn = parseInt(hud.slice(1), 16), sil = /^#[0-9a-f]{6}$/i.test(hud) && ((hn >> 16) * 0.3 + ((hn >> 8) & 255) * 0.59 + (hn & 255) * 0.11) < 64, LJ = sil ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.13)', VIT = sil ? 'rgba(255,255,255,0.05)' : 'rgba(238,232,216,0.92)';
+  c.save(); c.translate(x, y); c.scale(v, 1); c.translate(-x, -y); c.lineJoin = 'round';
+  // skuggan på marken
+  ell(c, x + 2 * b, y + 1.2 * l, (o.sitter ? 21 : 15) * b, 2.6 * l, 'rgba(0,0,0,0.2)');
+  // ben: byxor som smalnar, och skor med tå
+  function sko(x0, x1) { c.fillStyle = '#17120e'; c.beginPath(); c.moveTo(x0, y); c.lineTo(x0, y - 4.4 * l); c.lineTo(x0 + (x1 - x0) * 0.55, y - 4.4 * l); c.quadraticCurveTo(x1, y - 3.6 * l, x1, y - 1 * l); c.lineTo(x1, y); c.closePath(); c.fill(); if (!sil) { c.fillStyle = 'rgba(255,255,255,0.12)'; c.fillRect(x0 + (x1 - x0) * 0.5, y - 3.6 * l, (x1 - x0) * 0.3, 1 * l); } }
+  function byxben(xa, xb, topp, bak) { c.fillStyle = byx; c.beginPath(); c.moveTo(xa - 0.6 * b, topp); c.lineTo(xb + 0.6 * b, topp); c.lineTo(xb - 0.4 * b, y - 3.6 * l); c.lineTo(xa + 0.6 * b, y - 3.6 * l); c.closePath(); c.fill(); c.fillStyle = bak ? SK : LJ; c.beginPath(); c.moveTo(bak ? xa - 0.6 * b : xb - 2.6 * b, topp); c.lineTo(bak ? xb + 0.6 * b : xb + 0.6 * b, topp); c.lineTo(xb - 0.4 * b, y - 3.6 * l); c.lineTo(bak ? xa + 0.6 * b : xb - 2.6 * b, y - 3.6 * l); c.closePath(); c.fill(); }
+  if (o.sitter) {
+    byxben(x - 1 * b, x + 7 * b, y - ben - 2 * l, true); sko(x - 2 * b, x + 11 * b);
+    c.fillStyle = byx; U.rund(c, x - 10 * b, y - ben - 7 * l, 28 * b, 10 * l, 4 * l); c.fill(); c.fillStyle = SK; c.fillRect(x - 9 * b, y - ben - 0.4 * l, 26 * b, 2.6 * l);
+    byxben(x + 9 * b, x + 17 * b, y - ben - 2 * l, false); sko(x + 8 * b, x + 21 * b);
+  } else { byxben(x - 9 * b, x - 1 * b, y - ben - 2 * l, true); sko(x - 10 * b, x + 2 * b); byxben(x + 1 * b, x + 9 * b, y - ben - 2 * l, false); sko(x + 0.4 * b, x + 13 * b); }
   // rock
-  var ty = y - ben + gung, by = ty - kr, m = (o.mage || 0) * b;
-  c.fillStyle = o.rock || '#3a3f52'; c.beginPath(); c.moveTo(x - 13 * b, by + 6 * l); c.quadraticCurveTo(x - 14 * b, by, x - 7 * b, by - 1 * l); c.lineTo(x + 7 * b, by - 1 * l); c.quadraticCurveTo(x + 14 * b, by, x + 13 * b, by + 6 * l);
+  var ty = y - ben + gung, by = ty - kr, m = (o.mage || 0) * b, hyg = hy + gung, ah = o.arm == null ? 0 : o.arm;
+  // armen på bortre sidan, bakom kroppen
+  // (hx, hyy) är handens mitt, på samma ställe som förut, så att det figuren håller i hamnar rätt
+  function arm(ax, ay, ex, ey, hx, hyy, mork) {
+    var dx = hx - ex, dy = hyy - ey, d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d; var mx = hx - dx * 4 * l, my = hyy - dy * 4 * l;
+    c.lineCap = 'round'; c.strokeStyle = rock; c.lineWidth = 7.4 * b; c.beginPath(); c.moveTo(ax, ay); c.lineTo(ex, ey); c.lineTo(mx, my); c.stroke(); if (mork) { c.strokeStyle = SK; c.stroke(); } else { c.strokeStyle = LJ; c.lineWidth = 2.2 * b; c.beginPath(); c.moveTo(ax + 1.6 * b, ay); c.lineTo(ex + 1.6 * b, ey); c.stroke(); }
+    c.lineCap = 'butt'; c.strokeStyle = o.manschett || VIT; c.lineWidth = 6.4 * b; c.beginPath(); c.moveTo(mx - dx * 0.4 * l, my - dy * 0.4 * l); c.lineTo(mx + dx * 1.6 * l, my + dy * 1.6 * l); c.stroke();
+    ell(c, hx, hyy, 3.3 * s, 3.9 * s, hud, Math.atan2(dy, dx) + Math.PI / 2); cirkel(c, hx - dx * 0.6 * l + dy * 2.8 * s, hyy - dy * 0.6 * l - dx * 2.8 * s, 1.4 * s, hud); }
+  arm(x - 11.4 * b, by + 7 * l, x - 14.8 * b, by + 19 * l, x - 14 * b, by + 32 * l, true);
+  c.fillStyle = rock; c.beginPath(); c.moveTo(x - 13 * b, by + 6 * l); c.quadraticCurveTo(x - 14 * b, by, x - 7 * b, by - 1 * l); c.lineTo(x + 7 * b, by - 1 * l); c.quadraticCurveTo(x + 14 * b, by, x + 13 * b, by + 6 * l);
   c.quadraticCurveTo(x + 15 * b + m, ty - 14 * l, x + 12 * b + m * 0.4, ty + 3 * l); c.lineTo(x - 12 * b, ty + 3 * l); c.closePath(); c.fill();
-  if (o.band) { c.fillStyle = o.band; c.fillRect(x - 12.5 * b, ty - 10 * l, 25 * b + m * 0.6, 4 * l); }
-  if (o.vast) { c.fillStyle = o.vast; poly(c, [x - 4 * b, by + 2 * l, x + 4 * b, by + 2 * l, x + 6 * b + m * 0.5, ty - 6 * l, x - 3 * b, ty - 6 * l]); c.fill(); }
-  if (o.knappar) { c.fillStyle = o.knappar; for (var k = 0; k < 4; k++) cirkel(c, x + 1 * b, by + (9 + k * 9) * l, 1.5 * s, o.knappar); }
-  // armar
-  c.strokeStyle = o.rock || '#3a3f52'; c.lineWidth = 7 * b; c.lineCap = 'round';
-  var ah = o.arm == null ? 0 : o.arm;
-  c.beginPath(); c.moveTo(x + 11 * b, by + 8 * l); c.lineTo(x + (15 + 6 * ah) * b, by + (30 - 26 * ah) * l); c.stroke();
-  c.beginPath(); c.moveTo(x - 11 * b, by + 8 * l); c.lineTo(x - 14 * b, by + 30 * l); c.stroke();
-  cirkel(c, x + (15 + 6 * ah) * b, by + (32 - 26 * ah) * l, 3.6 * s, o.hud || '#b98b62'); cirkel(c, x - 14 * b, by + 32 * l, 3.6 * s, o.hud || '#b98b62');
-  // huvud
-  cirkel(c, x, hy + gung, 9.5 * s, o.hud || '#b98b62');
-  if (o.har) { c.fillStyle = o.har; c.beginPath(); c.arc(x, hy + gung - 1 * s, 9.8 * s, Math.PI * 1.02, Math.PI * 1.98); c.fill(); }
-  if (o.polisonger) { c.fillStyle = o.polisonger; c.fillRect(x - 10 * s, hy + gung - 3 * s, 4 * s, 10 * s); c.fillRect(x + 6 * s, hy + gung - 3 * s, 4 * s, 10 * s); }
-  if (o.skagg) { c.fillStyle = o.skagg; c.beginPath(); c.arc(x, hy + gung + 2 * s, 9 * s, 0.15, Math.PI - 0.15); c.fill(); }
-  if (o.glas) { c.strokeStyle = '#d9c890'; c.lineWidth = 1.2 * s; c.beginPath(); c.arc(x + 1.5 * s, hy + gung, 3 * s, 0, TAU); c.stroke(); c.beginPath(); c.arc(x + 7 * s, hy + gung, 2.4 * s, 0, TAU); c.stroke(); }
-  if (o.mun) { c.fillStyle = '#3a1612'; c.beginPath(); c.ellipse(x + 3.5 * s, hy + gung + 5 * s, 3.2 * s, 2.4 * s * o.mun, 0, 0, TAU); c.fill(); }
-  if (o.knut) { cirkel(c, x - 1 * s, hy + gung - 11 * s, 3.4 * s, o.har || '#15110e'); }
+  c.save(); c.clip();
+  c.fillStyle = SK; c.fillRect(x - 16 * b, by - 2 * l, 8.6 * b, kr + 8 * l); c.fillStyle = 'rgba(0,0,0,0.1)'; c.fillRect(x - 7.4 * b, by - 2 * l, 3 * b, kr + 8 * l);
+  c.fillStyle = LJ; c.fillRect(x + 7 * b + m * 0.4, by + 4 * l, 3 * b, kr);
+  // skjortbröst och kragar
+  if (!o.vast) { c.fillStyle = o.skjorta || VIT; poly(c, [x - 3.4 * b, by - 1 * l, x + 4.4 * b, by - 1 * l, x + 1 * b, by + 9 * l]); c.fill(); c.fillStyle = 'rgba(0,0,0,0.24)'; poly(c, [x - 7 * b, by - 1 * l, x - 3.4 * b, by - 1 * l, x + 1 * b, by + 9 * l, x - 1.6 * b, by + 13 * l]); c.fill(); poly(c, [x + 7.4 * b, by - 1 * l, x + 4.4 * b, by - 1 * l, x + 1 * b, by + 9 * l, x + 3.6 * b, by + 13 * l]); c.fill(); }
+  else { c.fillStyle = VIT; poly(c, [x - 4.6 * b, by - 1 * l, x + 5.4 * b, by - 1 * l, x + 0.6 * b, by + 7 * l]); c.fill(); }
+  c.strokeStyle = 'rgba(0,0,0,0.22)'; c.lineWidth = Math.max(0.6, 0.9 * s); c.beginPath(); c.moveTo(x + 1 * b, by + (o.vast ? 7 : 9) * l); c.lineTo(x + 1.6 * b + m * 0.5, ty + 3 * l); c.stroke();
+  c.restore();
+  if (o.band) { c.fillStyle = o.band; c.fillRect(x - 12.5 * b, ty - 10 * l, 25 * b + m * 0.6, 4 * l); if (!sil) { c.fillStyle = '#c9a55a'; c.fillRect(x + 0.4 * b, ty - 10.6 * l, 4.6 * b, 5.2 * l); c.fillStyle = o.band; c.fillRect(x + 1.6 * b, ty - 9.4 * l, 2.2 * b, 2.8 * l); } }
+  if (o.vast) { c.fillStyle = o.vast; poly(c, [x - 4 * b, by + 2 * l, x + 4 * b, by + 2 * l, x + 6 * b + m * 0.5, ty - 6 * l, x - 3 * b, ty - 6 * l]); c.fill(); c.fillStyle = SK; poly(c, [x - 4 * b, by + 2 * l, x - 1.4 * b, by + 2 * l, x - 0.6 * b, ty - 6 * l, x - 3 * b, ty - 6 * l]); c.fill(); }
+  if (o.knappar) { for (var k = 0; k < 4; k++) { cirkel(c, x + 1 * b, by + (9 + k * 9) * l, 1.5 * s, o.knappar); cirkel(c, x + 0.6 * b, by + (8.6 + k * 9) * l, 0.6 * s, 'rgba(255,255,255,0.5)'); } }
+  // armen på hitsidan: den kan lyftas (o.arm)
+  arm(x + 11.4 * b, by + 7 * l, x + (15.6 + 1 * ah) * b, by + (19 - 1 * ah) * l, x + (15 + 6 * ah) * b, by + (32 - 26 * ah) * l, false);
+  // hals och huvud: ansiktet är vänt en aning åt det håll figuren ser
+  c.fillStyle = hud; c.fillRect(x - 3.2 * s, hyg + 6 * s, 7.4 * s, by - hyg - 5 * s); c.fillStyle = 'rgba(0,0,0,0.22)'; c.fillRect(x - 3.2 * s, hyg + 8.6 * s, 7.4 * s, 2.4 * s);
+  ell(c, x - 8.6 * s, hyg + 0.6 * s, 2 * s, 3 * s, hud); ell(c, x - 8.6 * s, hyg + 0.6 * s, 1 * s, 1.7 * s, 'rgba(0,0,0,0.18)');
+  c.fillStyle = hud; c.beginPath(); c.moveTo(x - 8.8 * s, hyg - 2 * s); c.bezierCurveTo(x - 9 * s, hyg - 11.6 * s, x + 9.2 * s, hyg - 11.6 * s, x + 9.2 * s, hyg - 2 * s); c.bezierCurveTo(x + 9.4 * s, hyg + 4 * s, x + 7 * s, hyg + 9.4 * s, x + 1.6 * s, hyg + 10 * s); c.bezierCurveTo(x - 4.6 * s, hyg + 10 * s, x - 8.6 * s, hyg + 5 * s, x - 8.8 * s, hyg - 2 * s); c.closePath(); c.fill();
+  c.save(); c.clip(); c.fillStyle = 'rgba(0,0,0,0.14)'; c.fillRect(x - 10 * s, hyg - 12 * s, 6.4 * s, 24 * s); if (!sil) { c.fillStyle = 'rgba(190,80,60,0.16)'; c.beginPath(); c.arc(x + 6 * s, hyg + 3.6 * s, 2.6 * s, 0, TAU); c.fill(); } c.restore();
+  if (o.har) { c.fillStyle = o.har; c.beginPath(); c.moveTo(x - 9.4 * s, hyg + 2 * s); c.bezierCurveTo(x - 11 * s, hyg - 13 * s, x + 10.4 * s, hyg - 13.6 * s, x + 9.6 * s, hyg - 3.4 * s); c.bezierCurveTo(x + 6 * s, hyg - 8 * s, x - 2 * s, hyg - 8.6 * s, x - 6 * s, hyg - 5 * s); c.quadraticCurveTo(x - 7 * s, hyg - 1 * s, x - 7.4 * s, hyg + 2 * s); c.closePath(); c.fill(); }
+  if (o.polisonger) { c.fillStyle = o.polisonger; c.beginPath(); c.moveTo(x - 9.4 * s, hyg - 3 * s); c.lineTo(x - 5.6 * s, hyg - 3 * s); c.quadraticCurveTo(x - 4.6 * s, hyg + 4 * s, x - 2.6 * s, hyg + 8 * s); c.lineTo(x - 6.6 * s, hyg + 7 * s); c.quadraticCurveTo(x - 9.6 * s, hyg + 3 * s, x - 9.4 * s, hyg - 3 * s); c.closePath(); c.fill(); c.beginPath(); c.moveTo(x + 9.4 * s, hyg - 3 * s); c.lineTo(x + 7.4 * s, hyg - 3 * s); c.quadraticCurveTo(x + 7.6 * s, hyg + 4 * s, x + 5.6 * s, hyg + 8.6 * s); c.lineTo(x + 7.6 * s, hyg + 7 * s); c.quadraticCurveTo(x + 9.8 * s, hyg + 3 * s, x + 9.4 * s, hyg - 3 * s); c.closePath(); c.fill(); }
+  if (o.skagg) { c.fillStyle = o.skagg; c.beginPath(); c.moveTo(x - 8.8 * s, hyg + 0.6 * s); c.quadraticCurveTo(x - 5.6 * s, hyg + 3 * s, x - 1 * s, hyg + 3.4 * s); c.lineTo(x + 6 * s, hyg + 3.4 * s); c.quadraticCurveTo(x + 8.6 * s, hyg + 2.6 * s, x + 9.2 * s, hyg + 0.6 * s); c.bezierCurveTo(x + 9.6 * s, hyg + 6 * s, x + 7 * s, hyg + 12.4 * s, x + 1.6 * s, hyg + 13 * s); c.bezierCurveTo(x - 5 * s, hyg + 12.6 * s, x - 9 * s, hyg + 6 * s, x - 8.8 * s, hyg + 0.6 * s); c.closePath(); c.fill(); }
+  if (!sil) {
+  // ögon, ögonbryn, näsa och mun
+  var og = o.har && /^#[ef]/.test(o.har) ? '#8a8478' : '#1c140e';
+  if (!o.glas) { ell(c, x + 0.8 * s, hyg - 0.6 * s, 1.15 * s, 1.5 * s, '#1c140e'); ell(c, x + 6.2 * s, hyg - 0.6 * s, 1.05 * s, 1.5 * s, '#1c140e'); }
+  else { cirkel(c, x + 1.5 * s, hyg, 1 * s, '#1c140e'); cirkel(c, x + 7 * s, hyg, 0.9 * s, '#1c140e'); }
+  c.strokeStyle = o.har && !/^#[ef]/.test(o.har) ? o.har : og; c.lineWidth = Math.max(0.7, 1.1 * s); c.lineCap = 'round'; c.beginPath(); c.moveTo(x - 1 * s, hyg - 3.4 * s); c.lineTo(x + 2.4 * s, hyg - 3.8 * s); c.moveTo(x + 4.8 * s, hyg - 3.8 * s); c.lineTo(x + 7.8 * s, hyg - 3.4 * s); c.stroke();
+  c.strokeStyle = 'rgba(70,36,20,0.5)'; c.lineWidth = Math.max(0.7, 1 * s); c.beginPath(); c.moveTo(x + 4 * s, hyg - 0.4 * s); c.quadraticCurveTo(x + 5.6 * s, hyg + 2 * s, x + 5.2 * s, hyg + 3 * s); c.lineTo(x + 3.4 * s, hyg + 3.2 * s); c.stroke();
+  if (o.glas) { c.strokeStyle = '#d9c890'; c.lineWidth = 1.2 * s; c.beginPath(); c.arc(x + 1.5 * s, hyg, 3 * s, 0, TAU); c.stroke(); c.beginPath(); c.arc(x + 7 * s, hyg, 2.4 * s, 0, TAU); c.stroke(); c.beginPath(); c.moveTo(x + 4.5 * s, hyg - 0.4 * s); c.lineTo(x + 4.7 * s, hyg - 0.4 * s); c.moveTo(x - 1.5 * s, hyg - 0.4 * s); c.lineTo(x - 8 * s, hyg - 1.4 * s); c.stroke(); c.fillStyle = 'rgba(255,255,255,0.16)'; c.beginPath(); c.arc(x + 1.5 * s, hyg, 2.6 * s, 0, TAU); c.arc(x + 7 * s, hyg, 2 * s, 0, TAU); c.fill(); }
+  if (o.mun) { c.fillStyle = '#3a1612'; c.beginPath(); c.ellipse(x + 3.5 * s, hyg + 5.6 * s, 3.2 * s, 2.4 * s * o.mun, 0, 0, TAU); c.fill(); }
+  else { c.strokeStyle = o.skagg ? 'rgba(0,0,0,0.5)' : 'rgba(90,34,24,0.7)'; c.lineWidth = Math.max(0.7, 1 * s); c.beginPath(); c.moveTo(x + 1 * s, hyg + 5.8 * s); c.quadraticCurveTo(x + 3.6 * s, hyg + 6.5 * s, x + 6 * s, hyg + 5.6 * s); c.stroke(); }
+  }
+  if (o.knut) { cirkel(c, x - 1 * s, hyg - 11.6 * s, 3.6 * s, o.har || '#15110e'); c.fillStyle = 'rgba(255,255,255,0.14)'; c.beginPath(); c.arc(x, hyg - 12.4 * s, 1.4 * s, 0, TAU); c.fill(); }
   // hatt
   var hf = o.hattf || '#1c1a18';
-  if (o.hatt === 'kepi') { c.fillStyle = hf; c.fillRect(x - 9 * s, hy + gung - 13 * s, 18 * s, 8 * s); c.fillRect(x - 9 * s, hy + gung - 6 * s, 24 * s, 2.6 * s); if (o.hattband) { c.fillStyle = o.hattband; c.fillRect(x - 9 * s, hy + gung - 8.5 * s, 18 * s, 2.6 * s); } }
-  else if (o.hatt === 'hog') { c.fillStyle = hf; c.fillRect(x - 8 * s, hy + gung - 24 * s, 16 * s, 17 * s); c.fillRect(x - 13 * s, hy + gung - 8 * s, 26 * s, 3 * s); }
-  else if (o.hatt === 'stra') { ell(c, x, hy + gung - 7 * s, 17 * s, 4 * s, hf); c.beginPath(); c.ellipse(x, hy + gung - 9 * s, 9 * s, 7 * s, 0, Math.PI, TAU); c.fillStyle = hf; c.fill(); }
-  else if (o.hatt === 'mossa') { c.fillStyle = hf; c.beginPath(); c.arc(x, hy + gung - 3 * s, 10 * s, Math.PI, TAU); c.fill(); c.fillRect(x - 10 * s, hy + gung - 4 * s, 22 * s, 2.5 * s); }
+  if (o.hatt === 'kepi') {
+    c.fillStyle = hf; c.beginPath(); c.moveTo(x - 9.6 * s, hyg - 5 * s); c.lineTo(x - 8.6 * s, hyg - 13.6 * s); c.quadraticCurveTo(x + 1 * s, hyg - 15.6 * s, x + 9.4 * s, hyg - 12.6 * s); c.lineTo(x + 9.8 * s, hyg - 5 * s); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.1)'; c.beginPath(); c.ellipse(x + 0.6 * s, hyg - 13.6 * s, 8.8 * s, 1.5 * s, 0.06, 0, TAU); c.fill();
+    if (o.hattband) { c.fillStyle = o.hattband; c.fillRect(x - 9.4 * s, hyg - 8.6 * s, 19 * s, 2.6 * s); }
+    c.fillStyle = '#0e0c0b'; c.beginPath(); c.moveTo(x + 1 * s, hyg - 5.4 * s); c.lineTo(x + 9.8 * s, hyg - 5.4 * s); c.quadraticCurveTo(x + 15.6 * s, hyg - 4.6 * s, x + 16 * s, hyg - 2.6 * s); c.quadraticCurveTo(x + 8 * s, hyg - 4 * s, x + 1 * s, hyg - 3.4 * s); c.closePath(); c.fill(); c.fillStyle = hf; c.fillRect(x - 9.6 * s, hyg - 6 * s, 19.4 * s, 1.6 * s);
+  } else if (o.hatt === 'hog') {
+    c.fillStyle = hf; c.beginPath(); c.moveTo(x - 7.6 * s, hyg - 7 * s); c.lineTo(x - 8.6 * s, hyg - 24 * s); c.quadraticCurveTo(x, hyg - 25.6 * s, x + 8.6 * s, hyg - 24 * s); c.lineTo(x + 7.6 * s, hyg - 7 * s); c.closePath(); c.fill();
+    if (!sil) { c.fillStyle = 'rgba(255,255,255,0.1)'; c.fillRect(x + 3 * s, hyg - 23 * s, 2.4 * s, 14 * s); c.fillStyle = 'rgba(120,40,40,0.7)'; c.fillRect(x - 7.8 * s, hyg - 10.6 * s, 15.6 * s, 2.6 * s); }
+    ell(c, x, hyg - 7 * s, 13.6 * s, 2.6 * s, hf);
+  } else if (o.hatt === 'stra') {
+    ell(c, x, hyg - 7 * s, 17 * s, 4 * s, hf); c.fillStyle = 'rgba(0,0,0,0.16)'; c.beginPath(); c.ellipse(x, hyg - 6.2 * s, 17 * s, 3.2 * s, 0, 0, Math.PI); c.fill();
+    c.beginPath(); c.ellipse(x, hyg - 9 * s, 9 * s, 7 * s, 0, Math.PI, TAU); c.fillStyle = hf; c.fill(); c.fillStyle = 'rgba(90,50,30,0.75)'; c.fillRect(x - 8.8 * s, hyg - 10.4 * s, 17.6 * s, 2 * s);
+  } else if (o.hatt === 'mossa') {
+    c.fillStyle = hf; c.beginPath(); c.arc(x, hyg - 3 * s, 10 * s, Math.PI, TAU); c.fill(); c.beginPath(); c.moveTo(x + 2 * s, hyg - 4 * s); c.lineTo(x + 10 * s, hyg - 4 * s); c.quadraticCurveTo(x + 14 * s, hyg - 3.4 * s, x + 14.4 * s, hyg - 1.6 * s); c.lineTo(x + 2 * s, hyg - 1.8 * s); c.closePath(); c.fill(); c.fillStyle = 'rgba(255,255,255,0.1)'; c.beginPath(); c.arc(x + 3 * s, hyg - 6 * s, 4 * s, Math.PI * 1.1, Math.PI * 1.9); c.fill();
+  }
   // det han bär
-  if (o.svard) { linje(c, x - 12 * b, ty - 6 * l, x - 30 * b, ty + 14 * l, '#20181a', 3 * s); linje(c, x - 11 * b, ty - 10 * l, x - 22 * b, ty + 6 * l, '#20181a', 2.4 * s); linje(c, x - 10 * b, ty - 9 * l, x - 6 * b, ty - 13 * l, '#c9a55a', 2.4 * s); }
-  if (o.gevar) { linje(c, x + 13 * b, y - 2 * l, x + 19 * b, hy - 22 * s, '#3a2a1c', 2.6 * s); linje(c, x + 19 * b, hy - 22 * s, x + 20 * b, hy - 32 * s, '#cfcfcf', 1.2 * s); }
-  if (o.vaska) { rekt(c, x - 20 * b, ty - 16 * l, 12 * b, 14 * l, o.vaska); linje(c, x - 14 * b, ty - 16 * l, x + 8 * b, by + 2 * l, o.vaska, 2 * s); }
-  if (o.pack) { c.fillStyle = o.pack; U.rund(c, x - 22 * b, by - 6 * l, 15 * b, 34 * l, 4 * s); c.fill(); U.rund(c, x - 26 * b, by + 2 * l, 12 * b, 26 * l, 4 * s); c.fill(); }
+  if (o.svard) { linje(c, x - 12 * b, ty - 6 * l, x - 30 * b, ty + 14 * l, '#20181a', 3 * s); linje(c, x - 11 * b, ty - 10 * l, x - 22 * b, ty + 6 * l, '#20181a', 2.4 * s); linje(c, x - 10 * b, ty - 9 * l, x - 6 * b, ty - 13 * l, '#c9a55a', 2.4 * s); linje(c, x - 28.6 * b, ty + 12.4 * l, x - 30 * b, ty + 14 * l, '#c9a55a', 3 * s); }
+  if (o.gevar) { linje(c, x + 13 * b, y - 2 * l, x + 19 * b, hy - 22 * s, '#1c140e', 3.6 * s); linje(c, x + 13 * b, y - 2 * l, x + 19 * b, hy - 22 * s, '#5a3e24', 2.4 * s); linje(c, x + 16.4 * b, (y - 2 * l + hy - 22 * s) / 2, x + 19 * b, hy - 22 * s, '#6a6e74', 1.6 * s); linje(c, x + 19 * b, hy - 22 * s, x + 20 * b, hy - 32 * s, '#cfcfcf', 1.2 * s); }
+  if (o.vaska) { linje(c, x - 14 * b, ty - 16 * l, x + 8 * b, by + 2 * l, o.vaska, 2 * s); c.fillStyle = o.vaska; U.rund(c, x - 20 * b, ty - 16 * l, 12 * b, 14 * l, 2 * s); c.fill(); c.fillStyle = SK; c.fillRect(x - 20 * b, ty - 16 * l, 12 * b, 4.6 * l); c.fillStyle = '#c9a55a'; c.fillRect(x - 15 * b, ty - 12.6 * l, 2 * b, 2.4 * l); }
+  if (o.pack) { c.fillStyle = o.pack; U.rund(c, x - 22 * b, by - 6 * l, 15 * b, 34 * l, 4 * s); c.fill(); U.rund(c, x - 26 * b, by + 2 * l, 12 * b, 26 * l, 4 * s); c.fill(); c.fillStyle = SK; U.rund(c, x - 26 * b, by + 2 * l, 5 * b, 26 * l, 3 * s); c.fill(); }
   c.restore();
 }
 var FOLK = {
