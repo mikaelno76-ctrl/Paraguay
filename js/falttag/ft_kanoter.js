@@ -58,9 +58,37 @@ Mo.spel.kanoter = function (opt) {
   function tillSkarm(V, v, u) { return por ? { x: V.e + v * V.s, y: V.f + u * V.s } : { x: V.e + u * V.s, y: V.f + v * V.s }; }
   function tillVarld(V, x, y) { return por ? { v: (x - V.e) / V.s, u: (y - V.f) / V.s } : { u: (x - V.e) / V.s, v: (y - V.f) / V.s }; }
   // ── lyktorna ──
-  function ljusPos(l, t) { if (l.typ === 'bat') return { u: l.u, v: 205 * Math.sin(t * l.w + l.fas) }; return { u: l.u, v: l.v }; }
-  function ljusRikt(l, t) { return l.a0 + l.amp * Math.sin(t * l.sw + (l.fas || 0)); }      // vinkel från uppströms, positiv mot +v
+  // Rondbåtarna ros av folk och inte av ett urverk: turen över floden blir aldrig riktigt lika lång två gånger, och båten driver lite
+  // med strömmen. Den förankrade vaktbåten svänger sakta kring sitt ankare. Allt är ändå funktioner av tiden, så att det går att se framåt.
+  function ojamn(x) { return 0.72 * Math.sin(x) + 0.19 * Math.sin(2.31 * x + 1.3) + 0.09 * Math.sin(4.07 * x + 0.5); }
+  function ljusPos(l, t) {
+    if (l.typ === 'bat') return { u: l.u + 16 * Math.sin(t * 0.29 + 2 * l.fas), v: 205 * ojamn(t * l.w + l.fas) };
+    if (l.typ === 'fast') return { u: l.u + 3 * Math.sin(t * 0.47 + l.fas), v: l.v + 2.5 * Math.sin(t * 0.33 + 2 * l.fas) };
+    return { u: l.u, v: l.v };
+  }
+  // Vinkeln från uppströms, positiv mot +v. Mannen med lyktan i en båt sveper ojämnt, hejdar sig, och kastar då och då en blick åt sidan.
+  function ljusRikt(l, t) {
+    var x = t * l.sw + (l.fas || 0);
+    if (l.typ !== 'bat' && l.typ !== 'fast') return l.a0 + l.amp * Math.sin(x);
+    var blick = Math.pow(Math.max(0, Math.sin(x * 0.21 + 1.7 * (l.fas || 0))), 14) * (Math.sin(x * 0.097 + 0.6) > 0 ? 1 : -1);
+    return l.a0 + l.amp * ojamn(x) + (l.typ === 'bat' ? 0.42 : 0.1) * blick;
+  }
   function iLjus(l, t, v, u, marg) { var p = ljusPos(l, t), dv = v - p.v, du = u - p.u, d = Math.hypot(dv, du); if (d > l.r + (marg || 0) || d < 1) return false; var a = ljusRikt(l, t), rv = Math.sin(a), ru = -Math.cos(a); return (dv * rv + du * ru) / d >= Math.cos(l.h + (marg ? 0.06 : 0)); }
+  // Var båten ligger: lyktan sitter i fören, och fören pekar mot strömmen. Den som ror över en flod håller stäven snett uppströms för att
+  // inte driva av, och därifrån ser mannen med lyktan det som kommer drivande. Bilden och krocken räknar båda härifrån.
+  var BK = 1.75;      // båtens storlek på floden
+  function batLage(l, t) {
+    var p = ljusPos(l, t), hv, hu, fart = 0;
+    if (l.typ === 'bat') { var p0 = ljusPos(l, t - 0.45), p1 = ljusPos(l, t + 0.45); hv = p1.v - p0.v; hu = -30 + (p1.u - p0.u); fart = U.klam(Math.abs(hv) / 34, 0, 1); }
+    else { hv = 0.16 * Math.sin(t * 0.4 + (l.fas || 0)); hu = -1; }
+    var hl = Math.hypot(hv, hu) || 1; hv /= hl; hu /= hl;
+    return { p: p, hv: hv, hu: hu, fart: fart, mv: p.v - hv * 20 * BK, mu: p.u - hu * 20 * BK };      // (mv, mu) är båtens mitt
+  }
+  // Avståndet i sidled och längs floden från en punkt till båtens köllinje (från akter till stäv).
+  function batAvst(l, t, v, u) {
+    var b = batLage(l, t), s = U.klam((v - b.mv) * b.hv + (u - b.mu) * b.hu, -20 * BK, 24 * BK);
+    return { dv: Math.abs(v - (b.mv + b.hv * s)), du: Math.abs(u - (b.mu + b.hu * s)) };
+  }
   // 0 = mörkt, 1 = en svepande lykta, 2 = en förankrad vaktbåt som hinner titta länge
   function belyst(t, extra) { var hit = 0; S.ljus.forEach(function (l) { [-24, 24].forEach(function (o) { if (iLjus(l, t, S.v + o, S.u + (t - S.t) * STROM, extra)) hit = Math.max(hit, l.typ === 'fast' ? 2 : 1); }); }); return hit; }
   function sag(vem, text, tid) { Mo.las(text); S.text.push({ vem: vem, s: text, t: 0, T: tid || 4.2 }); if (S.text.length > 2) S.text.shift(); }
@@ -82,7 +110,7 @@ Mo.spel.kanoter = function (opt) {
     // Ka'aguy Póra: ugglan ropar strax innan ljuset når fram
     if (tek.skog) { S.ugglaT -= dt; if (!S.lyst && S.ugglaT <= 0 && belyst(S.t + 1.1, 20) === 1) { S.ugglaT = 2.5; S.uggla = 1.2; m.ljud.ton(520, 400, 0.22, 'sine', 0.06); m.ljud.ton(400, 330, 0.3, 'sine', 0.05, 0.26); } if (S.uggla > 0) S.uggla -= dt; }
     // rondbåtarna får man inte driva in i
-    S.ljus.forEach(function (l) { if (l.typ !== 'bat' && l.typ !== 'fast') return; var p = ljusPos(l, S.t); if (Math.abs(p.u - S.u) < 26 && Math.abs(p.v - S.v) < 52) S.misst = 1; });
+    S.ljus.forEach(function (l) { if (l.typ !== 'bat' && l.typ !== 'fast') return; var a = batAvst(l, S.t, S.v, S.u); if (a.du < 19 && a.dv < 43) S.misst = 1; });
     if (S.misst >= 1 && !S.larm) { S.larm = true; sag('', 'Larm! En lykta står stilla på er, och någon ropar på portugisiska.', 5); m.ljud.illa(); m.ljud.fjarran(1); }
     // döda träd i strömfåran: den som driver på ett hörs över hela floden och tappar ett kanotpar
     SNAR.forEach(function (q, n) { if (S.snar[n]) return; if (Math.abs(q.u - S.u) < 20 && (Math.abs(q.v - (S.v - 24)) < 19 || Math.abs(q.v - (S.v + 24)) < 19)) { S.snar[n] = true; S.misst = Math.min(1, S.misst + 0.35); S.tappade++; sag('', 'Kanoten slår i ett dött träd. Det dånar över vattnet, och paret bakom er fastnar.', 4); m.ljud.brus(0.4, 260, 0.9, 0.2, 0, 'lowpass'); m.ljud.klang(0.6); } });
@@ -195,7 +223,8 @@ Mo.spel.kanoter = function (opt) {
     for (i = 0; i < Math.round(r / 3); i++) { var a2 = rr() * 6.283, q2 = rr() * r * 0.8; c.fillStyle = 'rgb(' + Math.round(24 + rr() * 22) + ',' + Math.round(58 + rr() * 34) + ',' + Math.round(34 + rr() * 16) + ')'; c.beginPath(); c.ellipse(v + Math.cos(a2) * q2, u + Math.sin(a2) * q2, 3 + rr() * 3.5, 2 + rr() * 2, rr() * 3, 0, 7); c.fill(); if (i % 5 === 0) { c.fillStyle = '#9a86c8'; c.beginPath(); c.arc(v + Math.cos(a2) * q2 + 2, u + Math.sin(a2) * q2 - 1, 1.5, 0, 7); c.fill(); } }
   }
   function kon(c, l, t, ugglan) {
-    var p = ljusPos(l, t), a = ljusRikt(l, t), b0 = a - l.h, b1 = a + l.h, g = c.createRadialGradient(p.v, p.u, 4, p.v, p.u, l.r); g.addColorStop(0, 'rgba(255,226,150,.42)'); g.addColorStop(0.7, 'rgba(255,220,140,.14)'); g.addColorStop(1, 'rgba(255,220,140,0)');
+    var p = ljusPos(l, t), a = ljusRikt(l, t), b0 = a - l.h, b1 = a + l.h, g = c.createRadialGradient(p.v, p.u, 4, p.v, p.u, l.r), fl = 0.93 + 0.07 * Math.sin(t * 11 + (l.fas || 0) * 3) * Math.sin(t * 4.3 + l.u);      // lågan fladdrar
+    g.addColorStop(0, 'rgba(255,226,150,' + 0.42 * fl + ')'); g.addColorStop(0.7, 'rgba(255,220,140,' + 0.14 * fl + ')'); g.addColorStop(1, 'rgba(255,220,140,0)');
     c.fillStyle = g; c.beginPath(); c.moveTo(p.v, p.u); for (var i = 0; i <= 10; i++) { var x = b0 + (b1 - b0) * i / 10; c.lineTo(p.v + Math.sin(x) * l.r, p.u - Math.cos(x) * l.r); } c.closePath(); c.fill();
     if (ugglan) { var a2 = ljusRikt(l, t + 1.1); c.strokeStyle = 'rgba(160,220,170,.5)'; c.lineWidth = 2; c.setLineDash([8, 8]); c.beginPath(); c.moveTo(p.v, p.u); c.lineTo(p.v + Math.sin(a2) * l.r, p.u - Math.cos(a2) * l.r); c.stroke(); c.setLineDash([]); }
     c.fillStyle = '#ffe9a8'; c.beginPath(); c.arc(p.v, p.u, 4.5, 0, 7); c.fill(); return p;
@@ -208,6 +237,46 @@ Mo.spel.kanoter = function (opt) {
     c.fillStyle = '#10141c'; c.beginPath(); c.arc(v, u + 132, 9, 0, 7); c.fill(); c.fillStyle = lyse ? '#5a6278' : '#2c3444'; c.beginPath(); c.arc(v, u + 132, 5.5, 0, 7); c.fill();
     c.fillStyle = lyse ? '#5d657c' : '#2a3140'; c.fillRect(v - 7, u + 80, 14, 10);
     c.strokeStyle = lyse ? '#4a5266' : '#222a38'; c.lineWidth = 2; c.beginPath(); c.arc(v, u + 222, 3, 0, 7); c.stroke(); c.beginPath(); c.arc(v, u + 52, 3, 0, 7); c.stroke();
+  }
+  // En roddbåt sedd uppifrån, med lyktan i fören (där ljuskäglan börjar). Rondbåten ros av två man och vänder stäven dit den ska;
+  // vaktbåten ligger för ankar med stäven mot strömmen och årorna inne. I fören står mannen med lyktan, vänd åt det håll han lyser.
+  function vaktbat(c, l, t, p) {
+    var ror = l.typ === 'bat', a = ljusRikt(l, t), b = batLage(l, t), hv = b.hv, hu = b.hu, fart = b.fart;
+    var K = BK, th = Math.atan2(hv, -hu), ox = b.mv, oy = b.mu, slag = t * (1.5 + 1.6 * fart) + l.fas * 3, dra = Math.sin(slag), i_vattnet = Math.cos(slag) < 0.1;
+    if (!ror) { c.strokeStyle = '#59607a'; c.lineWidth = 1.5; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(p.v + hv * 4 * K, p.u + hu * 4 * K); c.lineTo(l.v, l.u - 96); c.stroke(); c.setLineDash([]); }      // ankartrossen
+    U.glod(c, p.v - hv * 12, p.u - hu * 12, 62, '255,206,130', 0.34);
+    c.save(); c.translate(ox, oy); c.rotate(th); c.scale(K, K);      // härifrån pekar stäven mot −y
+    if (ror) { c.strokeStyle = 'rgba(170,196,230,' + (0.08 + 0.22 * fart) + ')'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-5, 21); c.lineTo(-11 - 9 * fart, 50); c.moveTo(5, 21); c.lineTo(11 + 9 * fart, 50); c.stroke(); }      // kölvattnet
+    c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(2.5, 2, 9.5, 23, 0, 0, 7); c.fill();
+    // skrovet: spetsig stäv, tvär akter, och det ljusa virket närmast lyktan
+    var gv = c.createLinearGradient(0, -24, 0, 20); gv.addColorStop(0, '#8a6c44'); gv.addColorStop(0.45, '#5a4228'); gv.addColorStop(1, '#3a2a1a');
+    c.fillStyle = gv; c.beginPath(); c.moveTo(0, -24); c.quadraticCurveTo(9.5, -12, 8.5, 4); c.lineTo(6.5, 20); c.lineTo(-6.5, 20); c.lineTo(-8.5, 4); c.quadraticCurveTo(-9.5, -12, 0, -24); c.closePath(); c.fill(); c.strokeStyle = '#c9a56e'; c.lineWidth = 1.3; c.stroke();
+    c.fillStyle = '#231910'; c.beginPath(); c.moveTo(0, -18.5); c.quadraticCurveTo(6.4, -10, 5.8, 4); c.lineTo(4.4, 17.5); c.lineTo(-4.4, 17.5); c.lineTo(-5.8, 4); c.quadraticCurveTo(-6.4, -10, 0, -18.5); c.closePath(); c.fill();
+    c.strokeStyle = '#7a5c3a'; c.lineWidth = 2.2; [-7, 3, 12].forEach(function (y) { c.beginPath(); c.moveTo(-5.4, y); c.lineTo(5.4, y); c.stroke(); });      // tofterna
+    // årorna: fyra som ros i takt, eller två som ligger inne längs relingen
+    c.lineCap = 'round';
+    if (ror) [-1, 1].forEach(function (sd) { [1.5, 10.5].forEach(function (y0) {
+      var bx = sd * 24, by = y0 - dra * 9.5;
+      if (i_vattnet) { c.strokeStyle = 'rgba(196,214,240,' + (0.16 + 0.3 * fart) + ')'; c.lineWidth = 1; c.beginPath(); c.arc(bx, by + 2, 3.2 + 2 * Math.abs(dra), 0, 7); c.stroke(); }
+      c.strokeStyle = '#d6bc8c'; c.lineWidth = 1.7; c.beginPath(); c.moveTo(sd * 2.5, y0 + dra * 1.2); c.lineTo(bx, by); c.stroke();
+      c.lineWidth = 3.6; c.beginPath(); c.moveTo(sd * 19, y0 - dra * 7.2); c.lineTo(bx, by); c.stroke();
+    }); });
+    else { c.strokeStyle = '#c0a67a'; c.lineWidth = 1.4; [-1, 1].forEach(function (sd) { c.beginPath(); c.moveTo(sd * 4.2, -8); c.lineTo(sd * 5.6, 15); c.stroke(); }); }
+    // roddarna (eller den som vilar i vaktbåten), sedda uppifrån: axlar, armar och mössa
+    (ror ? [3, 12] : [8]).forEach(function (y) {
+      var luta = ror ? dra * 1.6 : 0;
+      c.fillStyle = '#2f3d5e'; c.beginPath(); c.ellipse(0, y + 2.4 + luta, 5, 2.7, 0, 0, 7); c.fill();
+      if (ror) { c.strokeStyle = '#2f3d5e'; c.lineWidth = 2; c.beginPath(); c.moveTo(-4, y + 2 + luta); c.lineTo(-2.5, y - 1.5 + dra * 1.2); c.moveTo(4, y + 2 + luta); c.lineTo(2.5, y - 1.5 + dra * 1.2); c.stroke(); }
+      c.fillStyle = '#b89068'; c.beginPath(); c.arc(0, y + 1.4 + luta, 2.3, 0, 7); c.fill(); c.fillStyle = '#e9e2cf'; c.beginPath(); c.arc(0, y + 1.9 + luta, 2.3, 0.15, 2.99); c.fill();
+    });
+    c.restore();
+    // mannen med lyktan: han står i fören, vrider sig efter ljuset och håller lyktan framför sig
+    var mv = ox + hv * 13.5 * K, mu = oy + hu * 13.5 * K, lv = Math.sin(a), lu = -Math.cos(a);
+    c.fillStyle = '#3a4a70'; c.beginPath(); c.ellipse(mv, mu, 4.8 * K, 3.2 * K, a, 0, 7); c.fill();
+    c.strokeStyle = '#3a4a70'; c.lineWidth = 2.2 * K; c.beginPath(); c.moveTo(mv + lu * 3.6 * K, mu - lv * 3.6 * K); c.lineTo(p.v, p.u); c.moveTo(mv - lu * 3.6 * K, mu + lv * 3.6 * K); c.lineTo(p.v - lv * 2, p.u - lu * 2); c.stroke();
+    c.fillStyle = '#c69a70'; c.beginPath(); c.arc(mv + lv * 1.2 * K, mu + lu * 1.2 * K, 2.4 * K, 0, 7); c.fill(); c.fillStyle = '#f0e9d6'; c.beginPath(); c.arc(mv - lv * 0.2 * K, mu - lu * 0.2 * K, 2.4 * K, a + 1.72, a + 4.56); c.fill();
+    // lyktan: en mörk låda med ett glas åt det håll den lyser
+    c.fillStyle = '#17120c'; c.beginPath(); c.arc(p.v - lv * 2, p.u - lu * 2, 5.4, 0, 7); c.fill(); c.fillStyle = '#fff0b8'; c.beginPath(); c.arc(p.v + lv * 2, p.u + lu * 2, 4.2, 0, 7); c.fill();
   }
   function gubbe(c, v, u, farg, st) { c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(v + 1.5, u + 2, 4.6 * st, 3.6 * st, 0, 0, 7); c.fill(); c.fillStyle = farg; c.beginPath(); c.ellipse(v, u, 4.4 * st, 3.2 * st, 0, 0, 7); c.fill(); c.fillStyle = '#1a1410'; c.beginPath(); c.arc(v, u, 2.2 * st, 0, 7); c.fill(); }
   function kanot(c, v, u, st, paddlar, t, lov2) {
@@ -235,7 +304,7 @@ Mo.spel.kanoter = function (opt) {
     if (!D || !D.loss) { c.strokeStyle = '#59607a'; c.lineWidth = 2; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(sv, su - 4); c.lineTo(sv + 2, su - 170); c.stroke(); c.setLineDash([]); }
     // lyktornas ljus
     if (S.fas === 'drift') { SNAR.forEach(function (q) { c.strokeStyle = '#3a3226'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(q.v - 12, q.u + 8); c.lineTo(q.v + 10, q.u - 9); c.moveTo(q.v + 2, q.u - 3); c.lineTo(q.v + 14, q.u + 6); c.moveTo(q.v - 4, q.u + 2); c.lineTo(q.v - 13, q.u - 8); c.stroke(); c.strokeStyle = 'rgba(190,206,230,.3)'; c.lineWidth = 1.2; c.beginPath(); c.arc(q.v, q.u + 14, 13, 0.3, 2.84); c.stroke(); });
-      S.ljus.forEach(function (l) { var p = kon(c, l, t, tek.skog); if (l.typ === 'fast') { c.fillStyle = '#231a12'; c.beginPath(); c.ellipse(p.v, p.u, 10, 20, 0, 0, 7); c.fill(); gubbe(c, p.v, p.u, '#3a4a70', 1); c.strokeStyle = '#59607a'; c.lineWidth = 1.5; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(p.v, p.u - 18); c.lineTo(p.v, p.u - 60); c.stroke(); c.setLineDash([]); } if (l.typ === 'bat') { c.fillStyle = '#231a12'; c.beginPath(); c.ellipse(p.v, p.u + 6, 9, 22, 0, 0, 7); c.fill(); gubbe(c, p.v, p.u + 2, '#3a4a70', 1); gubbe(c, p.v, p.u + 14, '#3a4a70', 1); } }); }
+      S.ljus.forEach(function (l) { var p = kon(c, l, t, tek.skog); if (l.typ === 'fast' || l.typ === 'bat') vaktbat(c, l, t, p); }); }
     // däcket: luckor, ankarspel, vakter och de egna
     if (lyse) {
       LUCKOR.forEach(function (lk, n) { var l = D ? D.luckor[n] : null, x = sv + lk.v, y = su + lk.u; c.fillStyle = l && l.kil >= 1 ? '#5c4a2a' : '#0c1018'; U.rund(c, x - 9, y - 7, 18, 14, 2); c.fill(); c.strokeStyle = l && l.kil >= 1 ? '#f0d48a' : '#6a728a'; c.lineWidth = 1.5; c.stroke(); if (l && l.kil > 0 && l.kil < 1) { c.strokeStyle = '#f0d48a'; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, 13, -1.57, -1.57 + 6.283 * l.kil); c.stroke(); } if (l && l.kil < 0.5 && l.ut > 0) { c.strokeStyle = 'rgba(255,120,90,' + (0.3 + 0.7 * l.ut / LG.P.utfall) + ')'; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, 13, -1.57, -1.57 + 6.283 * l.ut / LG.P.utfall); c.stroke(); } });
@@ -304,7 +373,7 @@ Mo.spel.kanoter = function (opt) {
     upp: function () { if (S) S.mal = null; }
   };
   var sc = Mo.scen(def, opt);
-  if (Mo.TEST && Mo._test) { Mo._test.S = function () { return S; }; Mo._test.tryck = tryck; Mo._test.LG = LG; Mo._test.SNAR = SNAR; Mo._test.skjutPil = function (i) { skjutPil(M, S.vakter[i]); }; Mo._test.belyst = function (dt) { return belyst(S.t + (dt || 0), 20); }; Mo._test.batar = function () { return S.ljus.filter(function (l) { return l.typ === 'bat'; }).map(function (l) { return ljusPos(l, S.t); }); }; Mo._test.serNagon = function (i) { var g = S.vakter[i]; return S.vakter.some(function (o) { return o !== g && !o.nere && !o.faller && serVakt(o, g); }); }; }
+  if (Mo.TEST && Mo._test) { Mo._test.S = function () { return S; }; Mo._test.tryck = tryck; Mo._test.LG = LG; Mo._test.SNAR = SNAR; Mo._test.skjutPil = function (i) { skjutPil(M, S.vakter[i]); }; Mo._test.belyst = function (dt) { return belyst(S.t + (dt || 0), 20); }; Mo._test.batar = function () { return S.ljus.filter(function (l) { return l.typ === 'bat'; }).map(function (l) { return ljusPos(l, S.t); }); }; Mo._test.batAvst = function (i, v, u) { return batAvst(S.ljus[i], S.t, v, u); }; Mo._test.batLage = function (i, dt) { return batLage(S.ljus[i], S.t + (dt || 0)); }; Mo._test.serNagon = function (i) { var g = S.vakter[i]; return S.vakter.some(function (o) { return o !== g && !o.nere && !o.faller && serVakt(o, g); }); }; }
   return sc;
 };
 })();
