@@ -205,7 +205,7 @@ var MOKNAPP = { officer: 'Skriv ordern ›', mitre: 'Rid ut till palmlunden ›'
 var MOFORBI = { officer: 'Skicka ingen order: han står kvar som i historien', talt: 'Gå förbi tältet' };
 function nyttMoment(n) { return !!(n && n.spel && FT.Mo && FT.Mo.finns(n.spel)); }
 // Resan till Chile sparar var man står. Knappen säger om det är en ny resa eller en fortsättning.
-function chileSteg() { var p = las('falttag_chile_v1'); return p && p.v === 1 && p.steg > 0 ? p.steg : 0; }
+function chileSteg() { var p = las('falttag_chile_v2'); return p && p.v === 1 && p.steg > 0 ? p.steg : 0; }
 function moKnapp(n) { if (n.spel === 'chile') return chileSteg() ? 'Fortsätt resan ›' : 'Res till Chile ›'; return MOKNAPP[n.spel] || 'Spela ›'; }
 // Vilken teknik som finns: forskningen i hela spelet, annars det som har sparats i kriget
 function tek(fritt) {
@@ -625,7 +625,7 @@ function omFraga(el) {
 function borjaOm() {
   S = K.nytt(); samtal = null; hoppar = false; visarSlut = false; spara(); if (window.AV) AV.glom();
   if (window.Pulsen && !TEST) Pulsen.nollstall();
-  if (!TEST) try { localStorage.removeItem(GSNYCKEL); localStorage.removeItem('falttag_chile_v1'); if (window.GameState) GameState.init(); } catch (e) {}
+  if (!TEST) try { localStorage.removeItem(GSNYCKEL); localStorage.removeItem('falttag_chile_v2'); localStorage.removeItem('falttag_chile_v1'); if (window.GameState) GameState.init(); } catch (e) {}
   FT.UI.tillKampanj();
   $('s-kampanj').scrollTop = 0;
 }

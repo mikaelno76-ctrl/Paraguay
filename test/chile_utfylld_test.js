@@ -60,5 +60,10 @@ koll('källarens ord finns: mål, märken, hjälp och slut', ['in', 'ut', 'hjalp
 var ao = fs.readFileSync(path.join(__dirname, '..', 'js', 'narstrid', 'arkad_ovning.js'), 'utf8'), omslag = (ao.match(/var orig\w+ = EM\.(\w+)/g) || []).length, vakter = (ao.match(/if \(!O\.pa\) return/g) || []).length;
 koll('allt som matchen ändrar i närstriden gäller bara medan den pågår', omslag >= 6 && vakter === omslag, omslag + ' omslag, ' + vakter + ' kontroller');
 koll('matchens kort och slutord finns', C.VAKTEN.kort.rad.length === 3 && C.VAKTEN.seger.length === 2 && C.VAKTEN.forlust.length === 2 && ['vann', 'forlorade', 'hoppade'].every(function (k) { return C.VAKTEN.efterKort[k].length; }));
+
+// ── Sparpunkten ──
+var chjs = fs.readFileSync(path.join(__dirname, '..', 'js', 'falttag', 'ft_chile.js'), 'utf8'), kui = fs.readFileSync(path.join(__dirname, '..', 'js', 'falttag', 'ft_krig_ui.js'), 'utf8');
+var nyckel = (chjs.match(/var NYCKEL = '(\w+)'/) || [])[1], laser = (kui.match(/function chileSteg\(\) \{ var p = las\('(\w+)'\)/) || [])[1];
+koll('krigsskärmen läser samma sparpunkt som resan skriver, och ett nytt krig tar bort den', !!nyckel && nyckel === laser && kui.indexOf("localStorage.removeItem('" + nyckel + "')") >= 0, nyckel + ' / ' + laser);
 console.log(fel ? '\n' + fel + ' fel.' : '\nAllt gick igenom.');
 if (fel) process.exit(1);

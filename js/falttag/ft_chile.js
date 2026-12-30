@@ -9,7 +9,7 @@
      fältövningen               slagen             FT.UI.ovning('ovning', { … })
      bomullssäckarna            sjöslaget          FT.SjoUI.ovning({ … })
 
-   Ingenting går att misslyckas med. Var spelaren står sparas efter varje del (falttag_chile_v1), så att
+   Ingenting går att misslyckas med. Var spelaren står sparas efter varje del (falttag_chile_v2), så att
    den som lämnar fortsätter där den var. I fritt spel väljer man själv var resan börjar, och inget sparas.
    Texterna ligger i ft_chile_manus.js och bilderna i ft_chile_rit.js. */
 (function () {
