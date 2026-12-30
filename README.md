@@ -3,6 +3,13 @@
 Strategispel där du leder Paraguay genom kriget 1864–1870: slag och moment i tur och ordning,
 uppdrag åt elitstyrkan, diplomati, teknik/industri och närstrid (Sangre, Barro y Caña).
 
+## Verkstaden
+
+Det här repot är verkstaden för spelet. Här arbetar olika AI-agenter med ett moment i taget.
+
+- [AGENTS.md](AGENTS.md): reglerna för den som arbetar här. Läses först.
+- [MOMENT.md](MOMENT.md): varje moment med namn, vad spelaren gör, vilka filer som ritar det och adressen som startar just det momentet, till exempel `falttag.html?moment=kolera`.
+
 ## Starta spelet
 Öppna `falttag.html` (eller `index.html`, som skickar dig dit). Det är krigsskärmen: den visar var
 i kriget du står och den enda sak som ska göras härnäst. Det finns ingen öppen karta. Kriget följer
@@ -32,10 +39,10 @@ Direkt efter prologen kommer en resa till Chile i april 1864, sju månader före
 |---|---|
 | `js/state.js` | Kampanjens gemensamma speltillstånd |
 | `js/data/` | Trupper, teknologi, industri/jordbruk |
-| `js/falttag/` | Kriget och fälttåget: krigets träd (`ft_krig.js`), krigsskärmen, regler, AI, slagen, marschen, Riachuelo, ljud och tal |
+| `js/falttag/` | Kriget och fälttåget: krigets träd (`ft_krig.js`), krigsskärmen, regler, AI, slagen, marschen, Riachuelo, ljud och tal. `ft_direkt.js` startar ett enda moment från adressen |
 | `js/aventyr/` | Elituppdraget Åskstenen (texterna ligger i `av_manus.js`) |
 | `js/pulsen*.js` | Pulsen: motorn som gissar vilken väg spelaren går och skickar besökare |
-| `test/` | Provspelare som körs i Node: `node test/krig_test.js`, `node test/krig_puls_test.js`, `node test/pulsen_test.js`, `node test/askstenen_test.js`, `node test/kolera_test.js`, `node test/febrar_test.js`, `node test/bord_test.js`, `node test/fest_test.js`, `node test/sjukhus_test.js`. I `test/webb/` ligger datorspelare som körs i webbläsaren (passagen och kanoterna). |
+| `test/` | Provspelare som körs i Node: `node test/krig_test.js`, `node test/krig_puls_test.js`, `node test/pulsen_test.js`, `node test/askstenen_test.js`, `node test/kolera_test.js`, `node test/febrar_test.js`, `node test/moment_test.js`, `node test/bord_test.js`, `node test/fest_test.js`, `node test/sjukhus_test.js`. I `test/webb/` ligger datorspelare som körs i webbläsaren (passagen och kanoterna). |
 | `verktyg/` | `node verktyg/krigets_trad.js` skriver `docs/KRIGETS_TRAD.md` ur trädet i spelet |
 | `tts/` | Röstmanuset och skriptet som gör tal med Gemini TTS |
 | `js/slag/` | Slagscenernas data, geografi och grafik (äldre versionen) |
