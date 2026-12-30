@@ -20,9 +20,9 @@
 var FT = root.FT = root.FT || {};
 var C = FT.CHILE = {};
 
-C.ROLLER = { P: 'perez', T: 'tomas', R: 'ask_rojas', B: 'ask_bloom', V: 'ask_villalba', G: 'ask_gomez', K: 'ask_takeda' };
-C.ren = function (s) { return String(s).replace(/^[PTRBVGK]:\s*/, ''); };
-C.vem = function (s) { var m = /^([PTRBVGK]):/.exec(s); return m ? C.ROLLER[m[1]] : 'berattare'; };
+C.ROLLER = { P: 'perez', T: 'tomas', R: 'ask_rojas', B: 'ask_bloom', V: 'ask_villalba', G: 'ask_gomez', K: 'ask_takeda', A: 'chile_rencoret', O: 'chile_urrutia' };
+C.ren = function (s) { return String(s).replace(/^[PTRBVGKAO]:\s*/, ''); };
+C.vem = function (s) { var m = /^([PTRBVGKAO]):/.exec(s); return m ? C.ROLLER[m[1]] : 'berattare'; };
 
 C.TITEL = 'Resan till Chile';
 C.INTRO = [
@@ -336,6 +336,54 @@ C.SLUTKORT = {
 };
 
 // Delarna i tur och ordning. typ 'saga' berättas, 'ovning' spelas i det riktiga momentet.
+// ═════════ Rådgivaren: att skriva en order (ft_chile_order.js) ═════════
+// Skaparens idé: innan spelaren möter AI-officerare och sändebud i kriget ska han ha fått pröva. Presidentens
+// sekreterare tar honom åt sidan och förklarar, och sedan skriver han en instruktion till ett sändebud och en
+// order till en officer. Det som inte står i ordern bestämmer mottagaren själv.
+C.ORDER = {
+  intro: [
+    'Morgonen efter, på härbärgets gård. En liten man i grå rock dricker choklad vid brunnen och reser sig när du kommer.',
+    'A: – Evaristo Rencoret, presidentens sekreterare. Hans excellens bad mig ta er åt sidan en stund, innan trumpeterna börjar.',
+    'A: – Ni kommer att skriva order, kapten. Till officerare som står tio mil bort, och till sändebud som ni inte ser på ett halvår.',
+    'A: – Den som får ordern gör det som står i den. Det som inte står där bestämmer han själv, efter sitt eget huvud. Och hans huvud är inte ert.',
+    'A: – Fyra saker ska stå där. Vad han ska uppnå. Var och när, eller i vilken ton. Vad han inte får göra. Och vad som gäller om det går på tok.',
+    'A: – Skriv som till en klok man som aldrig har träffat er. Pröva, så får ni se.'],
+  dipl: {
+    rubrik: 'Lappen till sändebudet', vem: 'Rojas', led: ['mal', 'ton', 'grans', 'fel'],
+    namn: { mal: 'vad han ska ta reda på eller uppnå', ton: 'i vilken ton han ska tala', grans: 'vad han inte får lova', fel: 'vad han gör när han får en fråga som han inte har svar på' },
+    lage: ['A: – Perus konsul bor på Hotel Aubry vid hamnen. Sedan spanjorerna tog Chinchaöarna söker han vänner, och han har frågat efter er.',
+      'A: – Ni har inte tid. Skicka er sergeant med den raka ryggen och den lösa tungan. Vad ska han få med sig på en lapp?'],
+    uppgift: 'Skriv instruktionen till Rojas.', plats: 'Till exempel: vad han ska ta reda på, hur han ska låta, vad han inte får lova …',
+    fardiga: [['En genomtänkt lapp', 'Ta reda på vad Peru vill ha av oss och vad de kan ge. Var vänlig och lyssna mer än du talar. Lova ingenting, varken trupper eller pengar. Frågar han vad Paraguay vill ha, så säg att du ska framföra frågan, och kom tillbaka till mig i kväll.'], ['En hastig lapp', 'Gå och prata med peruanen.']],
+    ja: { mal: 'R: – Peru vill ha gevär och ett löfte om att ingen släpper spanjorerna i land söderut. De kan betala i guano och i silver.',
+      ton: 'R: – Jag lät honom tala. Han fyllde på mitt glas två gånger, och det gör man inte för den man tycker illa om.',
+      grans: 'R: – Jag lovade ingenting. Det tog emot, för han bjöd på sardiner.',
+      fel: 'R: – Han frågade vad Paraguay vill ha i gengäld. Jag sa att jag skulle framföra frågan, och gick hem.' },
+    nej: { mal: 'R: – Vi talade om hans kock, om vädret i Callao och om en häst som han har sålt. Ni skrev aldrig vad jag skulle ta reda på.',
+      ton: 'R: – Jag tog i som jag brukar. Han frågade om alla paraguayaner slår näven i bordet, eller om det bara är sergeanterna.',
+      grans: 'R: – Jag lovade två tusen man till jul. Det verkade göra honom glad.',
+      fel: 'R: – Han frågade vad Paraguay vill ha i gengäld. Det stod inte på lappen, så jag sa Bolivias kust. Han blev tyst en stund.' },
+    dom: ['A: – Ni skickade en man, inte en order. Allt det där hittade han på själv, och han gjorde det med gott humör.', 'A: – Det mesta stod där. Det som fattades fyllde han i själv, och ni hörde hur.', 'A: – Så skriver man. Han visste vad han skulle hämta, hur han skulle låta, var gränsen gick och vart han skulle ta vägen när det tog stopp.'] },
+  strid: {
+    rubrik: 'Ordern till kaptenen', vem: 'kapten Urrutia', led: ['mal', 'var', 'nar', 'fel'],
+    namn: { mal: 'vad han ska ta eller göra', 'var': 'vilken väg han ska ta', nar: 'när han ska gå', fel: 'vad han gör om det går emot honom' },
+    lage: ['A: – I dag för ni de blå på Playa Ancha. Bakom åsen till vänster står kapten Urrutia med en skvadron lansiärer, och han ser er inte därifrån.',
+      'A: – Han är modig och har bråttom. Skriv hans order. En ryttare tar den dit.'],
+    uppgift: 'Skriv ordern till kapten Urrutia.', plats: 'Till exempel: vad han ska ta, vilken väg, på vilken signal, och vad han gör om kanonerna vänds mot honom …',
+    fardiga: [['En genomtänkt order', 'Stå kvar bakom åsen tills trumpeten blåser två stötar. Rid då runt kullens vänstra sida och ta kanonerna bakifrån. Vänder de kanonerna mot dig, så dra dig tillbaka bakom åsen och skicka bud.'], ['En hastig order', 'Rid och gör nytta.']],
+    ja: { mal: 'O: – Kanonerna, som ni skrev. Vi kom bakifrån, och artilleristerna hann knappt resa sig från frukosten.',
+      'var': 'O: – Vänster om kullen, genom sänkan. Ingen såg oss förrän vi var framme.',
+      nar: 'O: – Jag väntade på signalen. Det var det svåraste jag har gjort i år.',
+      fel: 'O: – När de vände en kanon mot oss gick vi tillbaka bakom åsen, som det stod, och skickade bud.' },
+    nej: { mal: 'O: – Ni skrev inte vad jag skulle ta. Jag tog det närmaste, och det var kocken och hans vagn.',
+      'var': 'O: – Ni skrev inte vilken väg. Jag red rakt över krönet, där alla kunde räkna oss.',
+      nar: 'O: – Ni skrev inte när. Jag red genast, och när jag var framme stod ert infanteri kvar och knöt skorna.',
+      fel: 'O: – När de vände kanonerna mot oss fortsatte vi. Skiljedomarna pekade ut varenda häst.' },
+    dom: ['A: – En modig man utan order är en olycka med häst.', 'A: – Han gjorde det ni skrev. Resten gjorde han som en lansiär gör.', 'A: – Den ordern kunde ha skickats tio mil. Han behövde inte fråga om något.'] },
+  slut: ['A: – Längre fram kommer den som läser att svara er, och ni kommer att kunna skriva friare. Men han läser fortfarande bara det som står där.',
+    'A: – Nu blåser de. Hans excellens sitter redan i sin fällstol.']
+};
+
 C.DELAR = [
   { id: 'ankomst', typ: 'saga', namn: 'Över bergen, och samtalet med presidenten' },
   { id: 'slupen', typ: 'saga', namn: 'Tåget till Valparaíso' },
@@ -343,6 +391,7 @@ C.DELAR = [
   { id: 'stranden', typ: 'saga', namn: 'Stranden' },
   { id: 'tork', typ: 'ovning', namn: 'Torkställningen' },
   { id: 'krogen', typ: 'saga', namn: 'Krogen i gränden' },
+  { id: 'order', typ: 'ovning', namn: 'Rådgivaren' },
   { id: 'faltet', typ: 'saga', namn: 'Playa Ancha' },
   { id: 'slag', typ: 'ovning', namn: 'Fältövningen' },
   { id: 'bukten', typ: 'saga', namn: 'Bukten' },

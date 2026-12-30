@@ -14,13 +14,13 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 - Obs: OpenAI stänger de gamla tal-modellerna (`gpt-4o-mini-tts`, `tts-1`) den 6 januari 2027. Deras dokumentation hänvisar till `gpt-realtime-2.1-mini` i Realtime API.
 - Filen `manus.json` har samma innehåll som maskinläsbar lista.
 
-**Omfång:** 1197 repliker, 116 778 tecken, ungefär 139 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
+**Omfång:** 1231 repliker, 120 120 tecken, ungefär 143 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
 
 ## Röster
 
 | Roll | Kön | Röst i Gemini | Hur rösten ska låta | Repliker |
 |---|---|---|---|---|
-| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 777 |
+| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 778 |
 | Jefe de la Escuadra (kommendör Meza) | man | Iapetus | in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent | 5 |
 | Comandante en Jefe (generalen från López stab) | man | Algenib | in a dry, sardonic and blunt tone, unhurried and amused, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 2 |
 | Utkiken | man | Puck | shouting urgently from a ship mast at night, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 4 |
@@ -28,7 +28,7 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 | Kanonjären | man | Fenrir | shouting a sharp command over cannon noise, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 2 |
 | Matrosen | man | Zubenelgenubi | shouting in alarm, out of breath, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 6 |
 | Eldaren | man | Umbriel | defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 1 |
-| Teniente Rojas (Åskstenen) | man | Orus | in Swedish, dry and laconic officer, deadpan, a slight Spanish accent | 33 |
+| Teniente Rojas (Åskstenen) | man | Orus | in Swedish, dry and laconic officer, deadpan, a slight Spanish accent | 41 |
 | Sargento Bloom (Åskstenen) | man | Charon | in Swedish, a huge calm blacksmith, very deep voice, few words, deadpan, a slight Spanish accent | 13 |
 | Capitana Gómez (Åskstenen) | kvinna | Kore | in Swedish, a brisk and sarcastic army doctor, impatient, a slight Spanish accent | 20 |
 | Cabo Villalba (Åskstenen) | kvinna | Leda | in Swedish, a quick, alert and slightly unsettling sharpshooter, a slight Spanish accent | 25 |
@@ -59,6 +59,8 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 | Prof. Gemini (psykiater, närstridens kommentator) | man | Algenib | in Spanish, a pompous professor of psychiatry lecturing over a frozen film frame: deep, slow, self-satisfied baritone, neutral Latin American accent | 20 |
 | President José Joaquín Pérez (Chile) | man | Sadachbia | in Latin American Spanish, a jovial, warm and amused Chilean statesman in his sixties, unhurried, with a chuckle in the voice, educated Santiago accent | 54 |
 | Tomás (presidentens gudson) | man | Puck | in Latin American Spanish, an eager, slightly breathless young man of twenty, Chilean accent | 3 |
+| Evaristo Rencoret (presidentens sekreterare) | man | Sadaltager | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside | 17 |
+| Kapten Urrutia (lansiärerna) | man | Fenrir | in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent | 8 |
 | Korpral Silvestre Núñez (kanoterna) | man | Algenib | in Spanish, a hard, quiet veteran corporal of 45, few words, low and flat, Paraguayan Spanish accent | 6 |
 | Ramón Ayala, timmerman (kanoterna) | man | Orus | in Spanish, a steady, gentle carpenter of 40, soft-spoken, Paraguayan Spanish accent | 6 |
 | Ka’i (kanoterna) | man | Puck | in Spanish, a quick, eager young man of nineteen, Paraguayan Spanish accent | 6 |
@@ -6753,6 +6755,212 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 > Nada. Eso es lo bueno que tiene.
 >
 > *– Ingenting. Det är det som är så bra med honom.*
+
+## Resan till Chile: rådgivaren
+
+**Berättaren** · kvinna · **lugn** · `chile_fe45dd`
+
+> A la mañana siguiente, en el patio de la posada. Un hombre pequeño de levita gris toma chocolate junto al pozo y se levanta cuando llegas.
+>
+> *Morgonen efter, på härbärgets gård. En liten man i grå rock dricker choklad vid brunnen och reser sig när du kommer.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **allvarlig** · `chile_6aae4f`
+
+> Evaristo Rencoret, secretario del presidente. Su excelencia me pidió que lo apartara un momento, antes de que empiecen las cornetas.
+>
+> *– Evaristo Rencoret, presidentens sekreterare. Hans excellens bad mig ta er åt sidan en stund, innan trumpeterna börjar.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **allvarlig** · `chile_d59e21`
+
+> Usted va a escribir órdenes, capitán. A oficiales que están a veinte leguas, y a enviados que no verá en medio año.
+>
+> *– Ni kommer att skriva order, kapten. Till officerare som står tio mil bort, och till sändebud som ni inte ser på ett halvår.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **allvarlig** · `chile_dcd188`
+
+> El que recibe la orden hace lo que está escrito. Lo que no está escrito lo decide él, según su propia cabeza. Y su cabeza no es la de usted.
+>
+> *– Den som får ordern gör det som står i den. Det som inte står där bestämmer han själv, efter sitt eget huvud. Och hans huvud är inte ert.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **allvarlig** · `chile_842967`
+
+> Cuatro cosas deben estar ahí. Qué debe lograr. Dónde y cuándo, o en qué tono. Qué no puede hacer. Y qué vale si todo sale mal.
+>
+> *– Fyra saker ska stå där. Vad han ska uppnå. Var och när, eller i vilken ton. Vad han inte får göra. Och vad som gäller om det går på tok.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **allvarlig** · `chile_8ea2c2`
+
+> Escriba como para un hombre sensato que nunca lo ha visto. Pruebe, y verá.
+>
+> *– Skriv som till en klok man som aldrig har träffat er. Pröva, så får ni se.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **allvarlig** · `chile_5760fd`
+
+> El cónsul del Perú vive en el Hotel Aubry, junto al puerto. Desde que los españoles tomaron las islas Chincha busca amigos, y ha preguntado por usted.
+>
+> *– Perus konsul bor på Hotel Aubry vid hamnen. Sedan spanjorerna tog Chinchaöarna söker han vänner, och han har frågat efter er.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **allvarlig** · `chile_7995e1`
+
+> Usted no tiene tiempo. Mande a su sargento, el de la espalda recta y la lengua suelta. ¿Qué le va a dar escrito en un papel?
+>
+> *– Ni har inte tid. Skicka er sergeant med den raka ryggen och den lösa tungan. Vad ska han få med sig på en lapp?*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_e9db57`
+
+> El Perú quiere fusiles y la promesa de que nadie deje desembarcar a los españoles más al sur. Pueden pagar en guano y en plata.
+>
+> *– Peru vill ha gevär och ett löfte om att ingen släpper spanjorerna i land söderut. De kan betala i guano och i silver.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_4e50fb`
+
+> Hablamos de su cocinero, del tiempo en el Callao y de un caballo que vendió. Usted nunca escribió qué tenía que averiguar.
+>
+> *– Vi talade om hans kock, om vädret i Callao och om en häst som han har sålt. Ni skrev aldrig vad jag skulle ta reda på.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_695c82`
+
+> Lo dejé hablar. Me llenó el vaso dos veces, y eso no se hace con quien cae mal.
+>
+> *– Jag lät honom tala. Han fyllde på mitt glas två gånger, och det gör man inte för den man tycker illa om.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_659ac6`
+
+> Apreté como siempre. Preguntó si todos los paraguayos golpean la mesa, o solo los sargentos.
+>
+> *– Jag tog i som jag brukar. Han frågade om alla paraguayaner slår näven i bordet, eller om det bara är sergeanterna.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_e5f874`
+
+> No prometí nada. Me costó, porque convidó sardinas.
+>
+> *– Jag lovade ingenting. Det tog emot, för han bjöd på sardiner.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_db75bd`
+
+> Prometí dos mil hombres para Navidad. Pareció alegrarlo.
+>
+> *– Jag lovade två tusen man till jul. Det verkade göra honom glad.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_7b05e1`
+
+> Preguntó qué quiere el Paraguay a cambio. Le dije que iba a transmitir la pregunta, y me volví.
+>
+> *– Han frågade vad Paraguay vill ha i gengäld. Jag sa att jag skulle framföra frågan, och gick hem.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_f58f54`
+
+> Preguntó qué quiere el Paraguay a cambio. No estaba en el papel, así que dije la costa de Bolivia. Se quedó callado un rato.
+>
+> *– Han frågade vad Paraguay vill ha i gengäld. Det stod inte på lappen, så jag sa Bolivias kust. Han blev tyst en stund.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **torr** · `chile_d5a266`
+
+> Usted mandó a un hombre, no una orden. Todo eso lo inventó él solo, y lo hizo de buen humor.
+>
+> *– Ni skickade en man, inte en order. Allt det där hittade han på själv, och han gjorde det med gott humör.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **torr** · `chile_aeb223`
+
+> Casi todo estaba ahí. Lo que faltaba lo puso él, y ya oyó cómo.
+>
+> *– Det mesta stod där. Det som fattades fyllde han i själv, och ni hörde hur.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **torr** · `chile_bf6fc7`
+
+> Así se escribe. Sabía qué tenía que traer, cómo debía sonar, dónde estaba el límite y adónde ir cuando la cosa se trabara.
+>
+> *– Så skriver man. Han visste vad han skulle hämta, hur han skulle låta, var gränsen gick och vart han skulle ta vägen när det tog stopp.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **allvarlig** · `chile_ff847b`
+
+> Hoy usted manda a los azules en Playa Ancha. Detrás de la loma, a la izquierda, está el capitán Urrutia con un escuadrón de lanceros, y desde ahí no lo ve.
+>
+> *– I dag för ni de blå på Playa Ancha. Bakom åsen till vänster står kapten Urrutia med en skvadron lansiärer, och han ser er inte därifrån.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **allvarlig** · `chile_fbf3c6`
+
+> Es valiente y tiene prisa. Escriba su orden. Un jinete se la lleva.
+>
+> *– Han är modig och har bråttom. Skriv hans order. En ryttare tar den dit.*
+
+**Kapten Urrutia (lansiärerna)** · man · **stolt** · `chile_19692c`
+
+> Los cañones, como usted escribió. Llegamos por detrás, y los artilleros apenas alcanzaron a levantarse del desayuno.
+>
+> *– Kanonerna, som ni skrev. Vi kom bakifrån, och artilleristerna hann knappt resa sig från frukosten.*
+
+**Kapten Urrutia (lansiärerna)** · man · **road** · `chile_4d460c`
+
+> No escribió qué tenía que tomar. Tomé lo más cercano, y era el cocinero con su carro.
+>
+> *– Ni skrev inte vad jag skulle ta. Jag tog det närmaste, och det var kocken och hans vagn.*
+
+**Kapten Urrutia (lansiärerna)** · man · **stolt** · `chile_dd829e`
+
+> Por la izquierda del cerro, por la hondonada. Nadie nos vio hasta que estuvimos encima.
+>
+> *– Vänster om kullen, genom sänkan. Ingen såg oss förrän vi var framme.*
+
+**Kapten Urrutia (lansiärerna)** · man · **road** · `chile_c108e9`
+
+> No escribió por dónde. Pasé derecho por la cresta, donde todos podían contarnos.
+>
+> *– Ni skrev inte vilken väg. Jag red rakt över krönet, där alla kunde räkna oss.*
+
+**Kapten Urrutia (lansiärerna)** · man · **stolt** · `chile_f24573`
+
+> Esperé la señal. Fue lo más difícil que hice este año.
+>
+> *– Jag väntade på signalen. Det var det svåraste jag har gjort i år.*
+
+**Kapten Urrutia (lansiärerna)** · man · **road** · `chile_b8ddc7`
+
+> No escribió cuándo. Salí en el acto, y cuando llegué su infantería seguía atándose los zapatos.
+>
+> *– Ni skrev inte när. Jag red genast, och när jag var framme stod ert infanteri kvar och knöt skorna.*
+
+**Kapten Urrutia (lansiärerna)** · man · **stolt** · `chile_329e83`
+
+> Cuando nos volvieron un cañón nos replegamos detrás de la loma, como decía, y mandamos aviso.
+>
+> *– När de vände en kanon mot oss gick vi tillbaka bakom åsen, som det stod, och skickade bud.*
+
+**Kapten Urrutia (lansiärerna)** · man · **road** · `chile_9890e0`
+
+> Cuando nos volvieron los cañones seguimos adelante. Los árbitros señalaron hasta el último caballo.
+>
+> *– När de vände kanonerna mot oss fortsatte vi. Skiljedomarna pekade ut varenda häst.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **torr** · `chile_540371`
+
+> Un hombre valiente sin órdenes es una desgracia a caballo.
+>
+> *– En modig man utan order är en olycka med häst.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **torr** · `chile_eec0be`
+
+> Hizo lo que usted escribió. Lo demás lo hizo como lo hace un lancero.
+>
+> *– Han gjorde det ni skrev. Resten gjorde han som en lansiär gör.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **torr** · `chile_9a47fc`
+
+> Esa orden se podía mandar a veinte leguas. No tuvo que preguntar nada.
+>
+> *– Den ordern kunde ha skickats tio mil. Han behövde inte fråga om något.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **allvarlig** · `chile_f98292`
+
+> Más adelante el que lea le va a contestar, y usted podrá escribir con más libertad. Pero él sigue leyendo solo lo que está escrito.
+>
+> *– Längre fram kommer den som läser att svara er, och ni kommer att kunna skriva friare. Men han läser fortfarande bara det som står där.*
+
+**Evaristo Rencoret (presidentens sekreterare)** · man · **allvarlig** · `chile_ef2cc7`
+
+> Ya tocan. Su excelencia ya está sentado en su silla plegable.
+>
+> *– Nu blåser de. Hans excellens sitter redan i sin fällstol.*
 
 ## Resan till Chile: Playa Ancha
 

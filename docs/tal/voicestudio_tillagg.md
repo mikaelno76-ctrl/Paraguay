@@ -439,6 +439,7 @@
 | chile_6c52de | Villalba pregunta por las espadas. Takeda pone la corta sobre la mesa y la saca una pulgada de la vaina. El acero tiene un dibujo como de agua que corre. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | chile_fc0338 | Sabe veinte palabras de español y usa cuatro. Pero ha visto a Bloom levantar a Tomás del cuello, y ha visto quién le sirvió a quién. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | chile_809831 | Cuando ustedes se levantan para irse, él también se levanta, se pone la botella bajo el brazo y se para junto a Bloom, como si el asunto estuviera resuelto hace tiempo. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| chile_fe45dd | A la mañana siguiente, en el patio de la posada. Un hombre pequeño de levita gris toma chocolate junto al pozo y se levanta cuando llegas. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | chile_288383 | Playa Ancha, el llano en las alturas sobre el puerto. Dos fuerzas chilenas están formadas en la bruma de la mañana, una con cintas azules en el brazo y la otra con rojas. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | chile_c24b03 | El presidente está sentado en una silla plegable, con una manta sobre las rodillas y una canasta al lado. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | chile_ae8442 | Bloom mira la loma, después los cañones y después a ti. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
@@ -680,6 +681,14 @@
 | chile_a2983f | No se rechaza lo primero que a uno le convidan. Eso vale en Asunción, y seguro que vale allá de donde él viene. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
 | chile_73332c | Sabe a lluvia tibia. Quiero más. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
 | chile_f40fd5 | Nada. Eso es lo bueno que tiene. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_e9db57 | El Perú quiere fusiles y la promesa de que nadie deje desembarcar a los españoles más al sur. Pueden pagar en guano y en plata. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_4e50fb | Hablamos de su cocinero, del tiempo en el Callao y de un caballo que vendió. Usted nunca escribió qué tenía que averiguar. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_695c82 | Lo dejé hablar. Me llenó el vaso dos veces, y eso no se hace con quien cae mal. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_659ac6 | Apreté como siempre. Preguntó si todos los paraguayos golpean la mesa, o solo los sargentos. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_e5f874 | No prometí nada. Me costó, porque convidó sardinas. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_db75bd | Prometí dos mil hombres para Navidad. Pareció alegrarlo. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_7b05e1 | Preguntó qué quiere el Paraguay a cambio. Le dije que iba a transmitir la pregunta, y me volví. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_f58f54 | Preguntó qué quiere el Paraguay a cambio. No estaba en el papel, así que dije la costa de Bolivia. Se quedó callado un rato. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
 | chile_8ee144 | Yo me quedo en tierra a cuidar la canasta. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
 
 ## –
@@ -731,6 +740,55 @@
 ## –
 
 ## –
+
+## –
+
+## –
+
+## –
+
+## Evaristo Rencoret (presidentens sekreterare)
+
+| filnamn | replik | regi |
+|---|---|---|
+| chile_6aae4f | Evaristo Rencoret, secretario del presidente. Su excelencia me pidió que lo apartara un momento, antes de que empiecen las cornetas. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: serious and deliberate |
+| chile_d59e21 | Usted va a escribir órdenes, capitán. A oficiales que están a veinte leguas, y a enviados que no verá en medio año. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: serious and deliberate |
+| chile_dcd188 | El que recibe la orden hace lo que está escrito. Lo que no está escrito lo decide él, según su propia cabeza. Y su cabeza no es la de usted. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: serious and deliberate |
+| chile_842967 | Cuatro cosas deben estar ahí. Qué debe lograr. Dónde y cuándo, o en qué tono. Qué no puede hacer. Y qué vale si todo sale mal. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: serious and deliberate |
+| chile_8ea2c2 | Escriba como para un hombre sensato que nunca lo ha visto. Pruebe, y verá. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: serious and deliberate |
+| chile_5760fd | El cónsul del Perú vive en el Hotel Aubry, junto al puerto. Desde que los españoles tomaron las islas Chincha busca amigos, y ha preguntado por usted. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: serious and deliberate |
+| chile_7995e1 | Usted no tiene tiempo. Mande a su sargento, el de la espalda recta y la lengua suelta. ¿Qué le va a dar escrito en un papel? | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: serious and deliberate |
+| chile_d5a266 | Usted mandó a un hombre, no una orden. Todo eso lo inventó él solo, y lo hizo de buen humor. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: dry and deadpan |
+| chile_aeb223 | Casi todo estaba ahí. Lo que faltaba lo puso él, y ya oyó cómo. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: dry and deadpan |
+| chile_bf6fc7 | Así se escribe. Sabía qué tenía que traer, cómo debía sonar, dónde estaba el límite y adónde ir cuando la cosa se trabara. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: dry and deadpan |
+| chile_ff847b | Hoy usted manda a los azules en Playa Ancha. Detrás de la loma, a la izquierda, está el capitán Urrutia con un escuadrón de lanceros, y desde ahí no lo ve. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: serious and deliberate |
+| chile_fbf3c6 | Es valiente y tiene prisa. Escriba su orden. Un jinete se la lleva. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: serious and deliberate |
+| chile_540371 | Un hombre valiente sin órdenes es una desgracia a caballo. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: dry and deadpan |
+| chile_eec0be | Hizo lo que usted escribió. Lo demás lo hizo como lo hace un lancero. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: dry and deadpan |
+| chile_9a47fc | Esa orden se podía mandar a veinte leguas. No tuvo que preguntar nada. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: dry and deadpan |
+| chile_f98292 | Más adelante el que lea le va a contestar, y usted podrá escribir con más libertad. Pero él sigue leyendo solo lo que está escrito. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: serious and deliberate |
+| chile_ef2cc7 | Ya tocan. Su excelencia ya está sentado en su silla plegable. | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside. Emotion: serious and deliberate |
+
+## –
+
+## –
+
+## –
+
+## –
+
+## Kapten Urrutia (lansiärerna)
+
+| filnamn | replik | regi |
+|---|---|---|
+| chile_19692c | Los cañones, como usted escribió. Llegamos por detrás, y los artilleros apenas alcanzaron a levantarse del desayuno. | in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent. Emotion: proud, confident |
+| chile_4d460c | No escribió qué tenía que tomar. Tomé lo más cercano, y era el cocinero con su carro. | in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent. Emotion: amused, playful |
+| chile_dd829e | Por la izquierda del cerro, por la hondonada. Nadie nos vio hasta que estuvimos encima. | in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent. Emotion: proud, confident |
+| chile_c108e9 | No escribió por dónde. Pasé derecho por la cresta, donde todos podían contarnos. | in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent. Emotion: amused, playful |
+| chile_f24573 | Esperé la señal. Fue lo más difícil que hice este año. | in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent. Emotion: proud, confident |
+| chile_b8ddc7 | No escribió cuándo. Salí en el acto, y cuando llegué su infantería seguía atándose los zapatos. | in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent. Emotion: amused, playful |
+| chile_329e83 | Cuando nos volvieron un cañón nos replegamos detrás de la loma, como decía, y mandamos aviso. | in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent. Emotion: proud, confident |
+| chile_9890e0 | Cuando nos volvieron los cañones seguimos adelante. Los árbitros señalaron hasta el último caballo. | in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent. Emotion: amused, playful |
 
 ## Sargento Bloom (Åskstenen)
 

@@ -17,11 +17,14 @@ Ingenting på resan går att misslyckas med. Varje övning går att göra om, oc
 | 4 | Stranden | Berättelse | |
 | 5 | Torkställningen | Bygg en ställning steg för steg och prova den med blöt tvätt | Verkstaden i lägret |
 | 6 | Krogen i gränden | Takeda bjuder på sake. Den som ser efter hur främlingen gör häller upp åt honom först. | |
-| 7 | Playa Ancha | Berättelse | |
-| 8 | Fältövningen | Ett litet slag med lösa skott: välj förband, flytta, anfall, avsluta turen, ta kullen | Slagen |
-| 9 | Bukten | Berättelse | |
-| 10 | Bomullssäckarna | Maipú mot Esmeralda: telegraf, roder och bredsidor. Först till sex träffar. | Resan nerför floden och sjöslaget vid Riachuelo |
-| 11 | Avskedet och vägen hem | Berättelse, och ett kort med det man har lärt sig | |
+| 7 | Rådgivaren | Presidentens sekreterare tar spelaren åt sidan: en order ska säga vad, var och när (eller i vilken ton), vad som inte får göras, och vad som gäller om det går fel. Spelaren skriver en lapp till ett sändebud och en order till en officer. Det som saknas fyller mottagaren i själv, och det hörs i hans rapport. | Ordern till den andra kolonnen, sändebuden, AI-amiralen och ordern på däck vid kanoterna |
+| 8 | Playa Ancha | Berättelse | |
+| 9 | Fältövningen | Ett litet slag med lösa skott: välj förband, flytta, anfall, avsluta turen, ta kullen | Slagen |
+| 10 | Bukten | Berättelse | |
+| 11 | Bomullssäckarna | Maipú mot Esmeralda: telegraf, roder och bredsidor. Först till sex träffar. | Resan nerför floden och sjöslaget vid Riachuelo |
+| 12 | Avskedet och vägen hem | Berättelse, och ett kort med det man har lärt sig | |
+
+**Rådgivaren** (`ft_chile_order.js`, skaparens idé): fyra led per order. En AI avgör vilka led som står i texten när en sådan finns (`FT.Hjarna`), annars nyckelord. Det finns en genomtänkt och en hastig färdig order för den som inte vill skriva, och ordern går att skriva om. Övningen ger inget betyg. Sekreteraren Evaristo Rencoret och kapten Urrutia är påhittade.
 
 Var spelaren står sparas efter varje del (`falttag_chile_v1`). Den som lämnar resan ser knappen "Fortsätt resan" på krigsskärmen. När resan är gjord en gång går den att hoppa över i nästa krig. Under Spela fritt finns resan med en meny där man väljer var den börjar.
 

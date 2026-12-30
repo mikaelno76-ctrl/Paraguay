@@ -18,6 +18,7 @@ ROST = {
     'genes': 'Charon', 'cuati': 'Iapetus', 'soldat': 'Puck',
     'drclaude': 'Iapetus', 'profgemini': 'Algenib',
     'perez': 'Fenrir', 'tomas': 'Puck',
+    'chile_rencoret': 'Iapetus', 'chile_urrutia': 'Fenrir',
     'bord_silvestre': 'Algenib', 'bord_ramon': 'Orus', 'bord_kai': 'Puck', 'bord_toro': 'Fenrir', 'bord_practico': 'Charon',
 }
 

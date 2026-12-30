@@ -15,7 +15,7 @@ koll('varje val i berättelsen leder till en nod som finns', !trasiga.length, tr
 koll('ingen nod är tom', !tomma.length, tomma.join(', '));
 koll('samtalet har fyra frågor med ett bra, ett tomt och ett dåligt svar var', C.SAMTAL.length === 4 && C.SAMTAL.every(function (Q) { return Q.val.map(function (v) { return v.p; }).sort().join() === '-1,0,2' && Q.val.every(function (v) { return v.svar.length >= 2 && /^"/.test(v.t); }); }));
 koll('presidenten säger varför efter varje svar', C.SAMTAL.every(function (Q) { return Q.val.every(function (v) { return v.svar.filter(function (s) { return C.vem(s) === 'perez'; }).length >= 2; }); }));
-koll('delarna växlar mellan berättelse och övning', C.DELAR.length === 11 && C.DELAR.filter(function (d) { return d.typ === 'ovning'; }).map(function (d) { return d.id; }).join() === 'maskin,tork,slag,sjo');
+koll('delarna växlar mellan berättelse och övning', C.DELAR.length === 12 && C.DELAR.filter(function (d) { return d.typ === 'ovning'; }).map(function (d) { return d.id; }).join() === 'maskin,tork,order,slag,sjo');
 // allt som läses upp har spanska
 var rader = []; require(path.join(__dirname, '..', 'tts', 'tillagg_chile.js'))(FT, FT.TAL.roller, function (r) { rader.push(r); });
 var ES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tts', 'spanska', 'del11.json'), 'utf8')), utan = rader.filter(function (r) { return !ES[r.id]; });
@@ -67,5 +67,14 @@ koll('övningen tar alltid slut, också för den som står still', allaSlut && s
 koll('bomull skadar inga fartyg', ingenSkada && stilla.hela);
 S.byKarta(S.KARTA_RIACHUELO); var Br = S.nytt({ seed: 3 });
 koll('det riktiga sjöslaget är orört', !Br.ovning && Br.skepp.length === 17 && S.spelare(Br).id === 'tacuari' && S.KARTA.oar[0].namn === 'Ön');
+
+// ── rådgivaren: att skriva en order ──
+var OR = require('../js/falttag/ft_chile_order.js'), CO = C.ORDER;
+koll('rådgivarens två övningar har fyra led var, med rapport för både det som står och det som saknas', ['dipl', 'strid'].every(function (k) { var X = CO[k]; return X.led.length === 4 && X.led.every(function (l) { return X.ja[l] && X.nej[l] && X.namn[l]; }) && X.dom.length === 3 && X.fardiga.length === 2; }));
+koll('den genomtänkta färdiga ordern har alla fyra led, den hastiga inget', ['dipl', 'strid'].every(function (k) { return OR.utfall(k, OR.tolka(CO[k].fardiga[0][1], k)).n === 4 && OR.utfall(k, OR.tolka(CO[k].fardiga[1][1], k)).n === 0; }));
+var u1 = OR.utfall('strid', OR.tolka('Ta kanonerna när trumpeten blåser.', 'strid'));
+koll('det som saknas fyller mottagaren i själv, och det syns i rapporten', u1.n === 2 && u1.saknas.length === 2 && u1.rader.length === 4 && u1.rader[1] === CO.strid.nej['var'] && u1.rader[0] === CO.strid.ja.mal && u1.dom === CO.strid.dom[1]);
+koll('ett svar från en AI räknar bara övningens egna led', JSON.stringify(OR.fran({ mal: true, ton: 'ja', grans: false, hittepa: true }, 'dipl')) === '{"mal":true,"ton":true,"grans":false,"fel":false}');
+koll('uppdraget till AI:n nämner mottagaren och de fyra leden', /kapten Urrutia/.test(OR.aiSystem('strid')) && /"nar"/.test(OR.aiSystem('strid')) && /Rojas/.test(OR.aiSystem('dipl')));
 
 console.log(fel ? '\n' + fel + ' FEL' : '\nAllt gick igenom.'); process.exit(fel ? 1 : 0);

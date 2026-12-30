@@ -88,7 +88,7 @@ Mo.spel.chile = function (opt) {
     var r = st.res, K = C.SLUTKORT, rader = [K.ingress].concat(K.rader);
     if (!fritt && r.samtal >= 6) rader.push(K.brev);
     return { grad: null, igen: false, vanta: 400, rubrik: K.rubrik, rader: rader, knapp: fritt ? 'Klar' : K.knapp,
-      data: { klar: true, samtal: r.samtal == null ? null : r.samtal, maskin: r.maskin ? r.maskin.grad : null, tork: !!(r.tork && r.tork.holl), slag: r.slag ? r.slag.grad : null, sjo: r.sjo ? r.sjo.grad : null, sake: r.sake || null } };
+      data: { klar: true, samtal: r.samtal == null ? null : r.samtal, maskin: r.maskin ? r.maskin.grad : null, tork: !!(r.tork && r.tork.holl), slag: r.slag ? r.slag.grad : null, sjo: r.sjo ? r.sjo.grad : null, sake: r.sake || null, order: r.order ? [r.order.dipl, r.order.strid] : null } };
   }
   function saga(del) {
     var bytt = false;
@@ -121,6 +121,7 @@ Mo.spel.chile = function (opt) {
     else if (del.id === 'tork') FT.TorkUI.oppna(tillbaka('tork'), { ovning: C.OV_TORK });
     else if (del.id === 'slag') FT.UI.ovning('ovning', { klar: tillbaka('slag'), tips: C.OV_SLAG.tips, grad: C.OV_SLAG.grad, efter: C.OV_SLAG.efter });
     else if (del.id === 'sjo') FT.SjoUI.ovning(ovSjo(tillbaka('sjo')));
+    else if (del.id === 'order') FT.ChileOrder.oppna(tillbaka('order'));
   }
   function kor() { var del = C.DELAR[st.steg]; if (!del) { lamnat(); return; } if (del.typ === 'saga') saga(del); else ovning(del); }
   // fritt spel: välj var resan börjar

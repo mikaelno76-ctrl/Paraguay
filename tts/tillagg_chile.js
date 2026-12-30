@@ -11,8 +11,10 @@ module.exports = function (FT, roller, lagg) {
   function roll(k, namn, rost, stil) { if (!roller[k]) roller[k] = { namn: namn, rost: rost, stil: stil }; }
   roll('perez', 'President José Joaquín Pérez (Chile)', 'Sadachbia', 'in Latin American Spanish, a jovial, warm and amused Chilean statesman in his sixties, unhurried, with a chuckle in the voice, educated Santiago accent');
   roll('tomas', 'Tomás (presidentens gudson)', 'Puck', 'in Latin American Spanish, an eager, slightly breathless young man of twenty, Chilean accent');
+  roll('chile_rencoret', 'Evaristo Rencoret (presidentens sekreterare)', 'Sadaltager', 'in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside');
+  roll('chile_urrutia', 'Kapten Urrutia (lansiärerna)', 'Fenrir', 'in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent');
   // känslan: presidenten är road om inget annat sägs, och allvarlig när han ger sina råd
-  var KANSLA = { perez: 'road', tomas: 'angel', ask_rojas: 'torr', ask_bloom: 'torr', ask_villalba: 'forv', ask_gomez: 'ir', ask_takeda: 'lu', berattare: 'lu' };
+  var KANSLA = { perez: 'road', tomas: 'angel', ask_rojas: 'torr', ask_bloom: 'torr', ask_villalba: 'forv', ask_gomez: 'ir', ask_takeda: 'lu', berattare: 'lu', chile_rencoret: 'all', chile_urrutia: 'st' };
   var sedd = {};
   function rad(scen, s, k) {
     var sv = C.ren(s), vem = C.vem(s); if (sedd[sv]) return; sedd[sv] = 1;
@@ -30,6 +32,7 @@ module.exports = function (FT, roller, lagg) {
   alla('stranden', C.STRANDEN.plask.text); alla('stranden', C.STRANDEN.veden.text);
   var K = C.KROGEN; alla('stranden', K.rocken.holl); alla('stranden', K.rocken.inte);
   ['granden', 'ratt', 'sjalv', 'nej', 'stalet', 'foljer'].forEach(function (k) { alla('krogen', K[k].text); });
+  var OR = C.ORDER; alla('rådgivaren', OR.intro); ['dipl', 'strid'].forEach(function (k) { var X = OR[k]; alla('rådgivaren', X.lage); X.led.forEach(function (l) { rad('rådgivaren', X.ja[l], k === 'dipl' ? 'torr' : 'st'); rad('rådgivaren', X.nej[l], k === 'dipl' ? 'torr' : 'road'); }); alla('rådgivaren', X.dom, 'torr'); }); alla('rådgivaren', OR.slut);
   alla('Playa Ancha', C.FALTET.angen.text); alla('Playa Ancha', C.FALTET.kullen.text);
   var B = C.BUKTEN; alla('lunchen', B.lunchen.text); ['lysande', 'taktisk', 'nederlag'].forEach(function (g) { rad('lunchen', B.lunchen.grad[g]); }); rad('lunchen', B.lunchen.sist);
   alla('bukten', B.redden.text); alla('bukten', B.ombord.text);
