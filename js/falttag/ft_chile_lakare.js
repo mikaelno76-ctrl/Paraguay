@@ -42,16 +42,22 @@ L.oppna = function (klar) {
     }
     B.inne.innerHTML = '<div class="cl">' + h + '</div>'; B.inne.scrollTop = 0;
   }
+  // läs upp det nya som står på bladet: den sjuke och det man ser, eller stället, och till sist doktorns ord
+  function las() {
+    if (!Mo.lasFlera) return; var q = Q[nr];
+    if (skede === 'barare') Mo.lasFlera(O.barare); else if (skede === 'slut') Mo.lasFlera(O.slut.map(C.ren));
+    else Mo.lasFlera(q.typ === 'sang' ? [q.d.sager, q.d.ser] : [q.d.text]);
+  }
   function tryck(a, v) {
-    if (a === 'svar') { sagt = L.svar(Q[nr].d, v); forsok++; if (sagt.ratt) { if (forsok === 1) ratt++; B.ljud.bra(); } else { provat[v] = true; B.ljud.klick(); } if (Mo.las) Mo.las(sagt.text); visa(); }
-    else if (a === 'nasta') { nr++; sagt = null; forsok = 0; provat = {}; if (nr >= Q.length) { nr = Q.length - 1; skede = 'barare'; } visa(); }
-    else if (a === 'slut') { skede = 'slut'; visa(); }
+    if (a === 'svar') { sagt = L.svar(Q[nr].d, v); forsok++; if (sagt.ratt) { if (forsok === 1) ratt++; B.ljud.bra(); } else { provat[v] = true; B.ljud.klick(); } if (FT.Tal && FT.Tal.tyst && !Mo.TEST) FT.Tal.tyst(); if (Mo.las) Mo.las(sagt.text); visa(); }      // den som har svarat har läst färdigt: doktorn avbryter uppläsningen
+    else if (a === 'nasta') { nr++; sagt = null; forsok = 0; provat = {}; if (nr >= Q.length) { nr = Q.length - 1; skede = 'barare'; } visa(); las(); }
+    else if (a === 'slut') { skede = 'slut'; visa(); las(); }
     else if (a === 'klar') sluta({ ratt: ratt, av: Q.length });
   }
   B = Mo.blad('Resan till Chile · Tre sängar', { lamna: function () { sluta(null); } });
   B.inne.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-a]'); if (!b || b.disabled) return; B.ljud.start(); tryck(b.getAttribute('data-a'), b.getAttribute('data-v')); });
   if (Mo.TEST) Mo._test = { tryck: tryck, Q: Q, lage: function () { return { nr: nr, skede: skede, ratt: ratt, sagt: sagt }; }, M: { stang: function () { B.stang(); } } };
-  visa();
+  visa(); las();
   return B;
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = L;

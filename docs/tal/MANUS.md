@@ -14,13 +14,13 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 - Obs: OpenAI stänger de gamla tal-modellerna (`gpt-4o-mini-tts`, `tts-1`) den 6 januari 2027. Deras dokumentation hänvisar till `gpt-realtime-2.1-mini` i Realtime API.
 - Filen `manus.json` har samma innehåll som maskinläsbar lista.
 
-**Omfång:** 1258 repliker, 123 641 tecken, ungefär 147 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
+**Omfång:** 1442 repliker, 141 035 tecken, ungefär 168 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
 
 ## Röster
 
 | Roll | Kön | Röst i Gemini | Hur rösten ska låta | Repliker |
 |---|---|---|---|---|
-| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 789 |
+| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 837 |
 | Jefe de la Escuadra (kommendör Meza) | man | Iapetus | in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent | 5 |
 | Comandante en Jefe (generalen från López stab) | man | Algenib | in a dry, sardonic and blunt tone, unhurried and amused, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 2 |
 | Utkiken | man | Puck | shouting urgently from a ship mast at night, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 4 |
@@ -28,12 +28,12 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 | Kanonjären | man | Fenrir | shouting a sharp command over cannon noise, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 2 |
 | Matrosen | man | Zubenelgenubi | shouting in alarm, out of breath, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 6 |
 | Eldaren | man | Umbriel | defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 1 |
-| Teniente Rojas (Åskstenen) | man | Orus | in Swedish, dry and laconic officer, deadpan, a slight Spanish accent | 43 |
-| Sargento Bloom (Åskstenen) | man | Charon | in Swedish, a huge calm blacksmith, very deep voice, few words, deadpan, a slight Spanish accent | 14 |
-| Capitana Gómez (Åskstenen) | kvinna | Kore | in Swedish, a brisk and sarcastic army doctor, impatient, a slight Spanish accent | 25 |
-| Cabo Villalba (Åskstenen) | kvinna | Leda | in Swedish, a quick, alert and slightly unsettling sharpshooter, a slight Spanish accent | 27 |
-| Payé Arandú (Åskstenen) | man | Enceladus | in Swedish, an old healer, slow, breathy and mysterious, with dry humour, a slight Spanish accent | 17 |
-| Sensei Takeda (Åskstenen) | man | Schedar | in Swedish, a composed old samurai, precise and unhurried, a slight Japanese accent | 6 |
+| Teniente Rojas (Åskstenen) | man | Orus | in Swedish, dry and laconic officer, deadpan, a slight Spanish accent | 56 |
+| Sargento Bloom (Åskstenen) | man | Charon | in Swedish, a huge calm blacksmith, very deep voice, few words, deadpan, a slight Spanish accent | 20 |
+| Capitana Gómez (Åskstenen) | kvinna | Kore | in Swedish, a brisk and sarcastic army doctor, impatient, a slight Spanish accent | 39 |
+| Cabo Villalba (Åskstenen) | kvinna | Leda | in Swedish, a quick, alert and slightly unsettling sharpshooter, a slight Spanish accent | 37 |
+| Payé Arandú (Åskstenen) | man | Enceladus | in Swedish, an old healer, slow, breathy and mysterious, with dry humour, a slight Spanish accent | 22 |
+| Sensei Takeda (Åskstenen) | man | Schedar | in Swedish, a composed old samurai, precise and unhurried, a slight Japanese accent | 10 |
 | Capitão Duarte (Åskstenen) | man | Alnilam | in Swedish, a wounded and tired Brazilian officer, dignified, a slight Portuguese accent | 3 |
 | Brasiliansk jägare (Åskstenen) | man | Puck | in Brazilian Portuguese, whispering in disbelief | 1 |
 | Budbäraren | man | Sadachbia | in Swedish, out of breath and urgent, like a military messenger reporting to his commander | 4 |
@@ -57,10 +57,15 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 | Menig soldat (kolerakompanierna) | man | Puck | in Spanish, a tired young private chatting with a doctor, Paraguayan Spanish accent | 8 |
 | Dr. Claude (överläkare, närstridens kommentator) | man | Iapetus | in Spanish, a chief physician dictating an autopsy report: flat, monotone, clinical, completely unmoved, neutral Latin American accent | 14 |
 | Prof. Gemini (psykiater, närstridens kommentator) | man | Algenib | in Spanish, a pompous professor of psychiatry lecturing over a frozen film frame: deep, slow, self-satisfied baritone, neutral Latin American accent | 20 |
-| President José Joaquín Pérez (Chile) | man | Sadachbia | in Latin American Spanish, a jovial, warm and amused Chilean statesman in his sixties, unhurried, with a chuckle in the voice, educated Santiago accent | 54 |
+| President José Joaquín Pérez (Chile) | man | Sadachbia | in Latin American Spanish, a jovial, warm and amused Chilean statesman in his sixties, unhurried, with a chuckle in the voice, educated Santiago accent | 76 |
 | Tomás (presidentens gudson) | man | Puck | in Latin American Spanish, an eager, slightly breathless young man of twenty, Chilean accent | 3 |
 | Evaristo Rencoret (presidentens sekreterare) | man | Sadaltager | in Latin American Spanish, a small, precise, dry and kindly civil servant of 55, Chilean accent, speaking low as if taking someone aside | 17 |
 | Kapten Urrutia (lansiärerna) | man | Fenrir | in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent | 8 |
+| Lagos (rådgivare, före detta ficktjuv) | man | Puck | in Latin American Spanish, a smooth, smiling former pickpocket of 35 from Valparaíso, unhurried and charming, Chilean accent | 11 |
+| Machuca (rådgivare, sålde samma gruva fyra gånger) | man | Charon | in Latin American Spanish, a heavy, sweating swindler of 50 who stumbles when he is honest and is fluent when he lies, Chilean accent | 10 |
+| Señora Recabarren (rådgivare, förde tullens böcker i två exemplar) | man | Kore | in Latin American Spanish, a precise, dignified bookkeeper of 55, cool and faintly offended, Chilean accent | 10 |
+| Doktor Fuenzalida (presidentens läkare) | man | Iapetus | in Latin American Spanish, a lean, tired and kindly physician of 60 who teaches at the bedside, quiet and exact, Chilean accent | 29 |
+| En sjuk man på San Juan de Dios | man | Fenrir | in Latin American Spanish, a sick working man in a hospital bed, weak and short of breath, Chilean accent | 2 |
 | Korpral Silvestre Núñez (kanoterna) | man | Algenib | in Spanish, a hard, quiet veteran corporal of 45, few words, low and flat, Paraguayan Spanish accent | 6 |
 | Ramón Ayala, timmerman (kanoterna) | man | Orus | in Spanish, a steady, gentle carpenter of 40, soft-spoken, Paraguayan Spanish accent | 6 |
 | Ka’i (kanoterna) | man | Puck | in Spanish, a quick, eager young man of nineteen, Paraguayan Spanish accent | 6 |
@@ -1343,6 +1348,274 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 > Se abre.
 >
 > *Den öppnar sig.*
+
+## Åskstenen: Lägerelden
+
+**Cabo Villalba (Åskstenen)** · kvinna · **lugn** · `ask_eld_intro_1` · samtal
+
+> La piedra está caliente. Está ahí en el poncho, ronroneando como un gato.
+>
+> *Stenen är varm. Den ligger i ponchon och spinner som en katt.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **allvarlig** · `ask_eld_intro_2` · samtal
+
+> Mañana uno de nosotros tiene que informar cómo la conseguimos. Más vale que nos pongamos de acuerdo sobre lo que pasó.
+>
+> *I morgon ska en av oss rapportera hur vi fick den. Det är bäst att vi kommer överens om vad som hände.*
+
+**Teniente Rojas (Åskstenen)** · man · **stolt** · `ask_eld_intro_3` · samtal
+
+> Es simple. Cuento yo.
+>
+> *Det är enkelt. Jag berättar.*
+
+**Payé Arandú (Åskstenen)** · man · **hemlighetsfull** · `ask_eld_intro_4` · samtal
+
+> Cuentan todos. Después elegimos al que menos miente.
+>
+> *Alla berättar. Sedan väljer vi den som ljuger minst.*
+
+**Sargento Bloom (Åskstenen)** · man · **torr** · `ask_eld_intro_5` · samtal
+
+> Yo estuve ahí.
+>
+> *Jag var där.*
+
+**Sensei Takeda (Åskstenen)** · man · **torr** · `ask_eld_intro_6` · samtal
+
+> Sake.
+>
+> *Sake.*
+
+## Åskstenen: Lägerelden, rojas berättar
+
+**Teniente Rojas (Åskstenen)** · man · **stolt** · `ask_eld_rojas_b1` · samtal
+
+> El altar estaba vacío, y por la puerta entraron cuarenta cazadores. Les pedí a los demás que cuidaran la puerta. No hizo falta.
+>
+> *Altaret var tomt, och in genom dörren kom fyrtio jägare. Jag bad de andra hålla dörren. Det behövdes inte.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **torr** · `ask_eld_rojas_b2` · samtal
+
+> Cuarenta.
+>
+> *Fyrtio.*
+
+**Teniente Rojas (Åskstenen)** · man · **stolt** · `ask_eld_rojas_b3` · samtal
+
+> Los conté después. Me llevó un rato.
+>
+> *Jag räknade dem efteråt. Det tog en stund.*
+
+## Åskstenen: Lägerelden, efter rojas
+
+**Capitana Gómez (Åskstenen)** · kvinna · **misstänksam** · `ask_eld_rojas_s1` · samtal
+
+> Eran dos cazadores, Rojas.
+>
+> *Det var två jägare, Rojas.*
+
+**Teniente Rojas (Åskstenen)** · man · **stolt** · `ask_eld_rojas_s2` · samtal
+
+> Dos que peleaban como cuarenta. Así se cuenta.
+>
+> *Två som slogs som fyrtio. Det är så man räknar.*
+
+**Cabo Villalba (Åskstenen)** · kvinna · **misstänksam** · `ask_eld_rojas_s3` · samtal
+
+> ¿Y el cañón? ¿Adentro de un templo?
+>
+> *Och kanonen? Inne i ett tempel?*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `ask_eld_rojas_s4` · samtal
+
+> Estaba ahí.
+>
+> *Den stod där.*
+
+## Åskstenen: Lägerelden, bloom berättar
+
+**Sargento Bloom (Åskstenen)** · man · **torr** · `ask_eld_bloom_b1` · samtal
+
+> Vinieron. Pegué.
+>
+> *De kom. Jag slog.*
+
+**Teniente Rojas (Åskstenen)** · man · **road** · `ask_eld_bloom_b2` · samtal
+
+> Podés explayarte un poco, si querés.
+>
+> *Du får gärna breda ut dig lite.*
+
+**Sargento Bloom (Åskstenen)** · man · **torr** · `ask_eld_bloom_b3` · samtal
+
+> Vinieron los muertos. A esos también les pegué.
+>
+> *De döda kom. Jag slog dem också.*
+
+## Åskstenen: Lägerelden, efter bloom
+
+**Cabo Villalba (Åskstenen)** · kvinna · **förvånad** · `ask_eld_bloom_s1` · samtal
+
+> ¿Y el chiquito peludo?
+>
+> *Och den lille ludne?*
+
+**Sargento Bloom (Åskstenen)** · man · **torr** · `ask_eld_bloom_s2` · samtal
+
+> A ese le pegué último.
+>
+> *Honom slog jag sist.*
+
+## Åskstenen: Lägerelden, gomez berättar
+
+**Capitana Gómez (Åskstenen)** · kvinna · **stolt** · `ask_eld_gomez_b1` · samtal
+
+> Me adelanté sola, porque soy la única acá que sabe dónde duele. El primero recibió un diagnóstico. El segundo, una derivación.
+>
+> *Jag gick fram ensam, eftersom jag är den enda här som vet var det gör ont. Den förste fick en diagnos. Den andre fick en remiss.*
+
+**Teniente Rojas (Åskstenen)** · man · **road** · `ask_eld_gomez_b2` · samtal
+
+> ¿Y los conquistadores?
+>
+> *Och conquistadorerna?*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **torr** · `ask_eld_gomez_b3` · samtal
+
+> Fallecidos al llegar. Los hice fallecer una vez más, por las dudas.
+>
+> *Avlidna vid ankomsten. Jag lät dem avlida en gång till, för säkerhets skull.*
+
+## Åskstenen: Lägerelden, efter gomez
+
+**Sargento Bloom (Åskstenen)** · man · **torr** · `ask_eld_gomez_s1` · samtal
+
+> La jeringa.
+>
+> *Sprutan.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **torr** · `ask_eld_gomez_s2` · samtal
+
+> La jeringa era exactamente de ese tamaño. Soy médica. Yo no exagero las medidas.
+>
+> *Sprutan var precis så stor. Jag är läkare. Jag överdriver inte mått.*
+
+## Åskstenen: Lägerelden, villalba berättar
+
+**Cabo Villalba (Åskstenen)** · kvinna · **stolt** · `ask_eld_villalba_b1` · samtal
+
+> Soy la más chica, así que nunca me vieron venir. Lo último que vio el primer cazador fue mi rodilla.
+>
+> *Jag är minst, så de såg mig aldrig komma. Det sista den förste jägaren såg var mitt knä.*
+
+**Teniente Rojas (Åskstenen)** · man · **road** · `ask_eld_villalba_b2` · samtal
+
+> Y después lo viste al Pombero.
+>
+> *Och sedan fick du syn på El Pombero.*
+
+**Cabo Villalba (Åskstenen)** · kvinna · **irriterad** · `ask_eld_villalba_b3` · samtal
+
+> Después peleé con el Pombero. Esa es toda la historia, Rojas.
+>
+> *Sedan slogs jag med El Pombero. Det är hela historien, Rojas.*
+
+## Åskstenen: Lägerelden, efter villalba
+
+**Teniente Rojas (Åskstenen)** · man · **road** · `ask_eld_villalba_s1` · samtal
+
+> Fue un poema hermoso, Villalba.
+>
+> *Det var en vacker dikt, Villalba.*
+
+**Cabo Villalba (Åskstenen)** · kvinna · **hotfull** · `ask_eld_villalba_s2` · samtal
+
+> Dormí con un ojo abierto esta noche.
+>
+> *Sov med ett öga öppet i natt.*
+
+## Åskstenen: Lägerelden, arandu berättar
+
+**Payé Arandú (Åskstenen)** · man · **hemlighetsfull** · `ask_eld_arandu_b1` · samtal
+
+> Les pedí ayuda a los espíritus, y mandaron un jaguar. El resto lo hizo él.
+>
+> *Jag bad andarna om hjälp, och de skickade en jaguar. Resten gjorde den.*
+
+**Cabo Villalba (Åskstenen)** · kvinna · **misstänksam** · `ask_eld_arandu_b2` · samtal
+
+> Yo no vi ningún jaguar.
+>
+> *Jag såg ingen jaguar.*
+
+**Payé Arandú (Åskstenen)** · man · **hemlighetsfull** · `ask_eld_arandu_b3` · samtal
+
+> Él te vio a vos. Le pareció que tenías cara de hambre, y te dejó tranquila.
+>
+> *Den såg dig. Den tyckte att du såg hungrig ut, och lät dig vara.*
+
+## Åskstenen: Lägerelden, efter arandu
+
+**Capitana Gómez (Åskstenen)** · kvinna · **misstänksam** · `ask_eld_arandu_s1` · samtal
+
+> Llevo veinte años remendando gente. Esas heridas no las hace ningún jaguar.
+>
+> *Jag har lappat ihop folk i tjugo år. Sådana sår gör ingen jaguar.*
+
+**Payé Arandú (Åskstenen)** · man · **hemlighetsfull** · `ask_eld_arandu_s2` · samtal
+
+> No. Fue un espíritu.
+>
+> *Nej. Det var en ande.*
+
+## Åskstenen: Lägerelden, takeda berättar
+
+**Sensei Takeda (Åskstenen)** · man · **lugn** · `ask_eld_takeda_b1` · samtal
+
+> Me adelanté. Un tajo. Después tomamos té.
+>
+> *Jag gick fram. Ett hugg. Sedan drack vi te.*
+
+**Teniente Rojas (Åskstenen)** · man · **förvånad** · `ask_eld_takeda_b2` · samtal
+
+> No tomamos ningún té.
+>
+> *Vi drack inget te.*
+
+**Sensei Takeda (Åskstenen)** · man · **lugn** · `ask_eld_takeda_b3` · samtal
+
+> Ustedes no tomaron té.
+>
+> *Ni drack inget te.*
+
+## Åskstenen: Lägerelden, efter takeda
+
+**Teniente Rojas (Åskstenen)** · man · **förvånad** · `ask_eld_takeda_s1` · samtal
+
+> ¿Y la piedra? ¿Cómo conseguimos la piedra, al final?
+>
+> *Och stenen? Hur fick vi själva stenen?*
+
+## Åskstenen: Lägerelden
+
+**Payé Arandú (Åskstenen)** · man · **hemlighetsfull** · `ask_eld_sist_1` · samtal
+
+> La piedra la cambiamos por el sake de Takeda. Es lo único cierto que se dijo esta noche.
+>
+> *Stenen bytte vi mot Takedas sake. Det är det enda sanna som har sagts i kväll.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **allvarlig** · `ask_eld_sist_2` · samtal
+
+> En el informe voy a poner que nos la regalaron.
+>
+> *I rapporten skriver jag att vi fick den i gåva.*
+
+**Teniente Rojas (Åskstenen)** · man · **stolt** · `ask_eld_sist_3` · samtal
+
+> Poné cuarenta cazadores.
+>
+> *Skriv fyrtio jägare.*
 
 ## Uppdraget: sjukhuset i Piribebuy
 
@@ -7357,6 +7630,934 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 > El presidente en Santiago recuerda la conversación. Eso pesa cuando lleguen los enviados: Diplomacia +1.
 >
 > *Presidenten i Santiago minns samtalet. Det väger när sändebuden kommer: Diplomati +1.*
+
+## Resan till Chile: rådgivarna
+
+**Berättaren** · kvinna · **lugn** · `chile_c0ae72`
+
+> El tren no sale hasta mañana. El presidente mira el reloj y después lo mira a usted, como un hombre al que se le acaba de ocurrir una idea.
+>
+> *Tåget går först i morgon. Presidenten ser på klockan och sedan på dig, som en man som just har fått en idé.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_f094f0`
+
+> – Contestó bien mis preguntas. Pero yo dije la verdad todo el tiempo, y eso no lo hace casi nadie de los que va a encontrar.
+>
+> *– Ni svarade bra på mina frågor. Men jag talade sanning hela tiden, och det gör nästan ingen ni kommer att möta.*
+
+**Berättaren** · kvinna · **lugn** · `chile_fb3878`
+
+> Abre la puerta de una sala contigua. Tres personas están sentadas a una mesa, con una baraja.
+>
+> *Han öppnar dörren till ett sidorum. Tre personer sitter vid ett bord med en kortlek.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_c42423`
+
+> – Mis consejeros. Lagos fue carterista en Valparaíso. Machuca vendió la misma mina de plata cuatro veces. La señora Recabarren llevaba los libros de la aduana por duplicado. Los contraté porque saben cómo miente la gente.
+>
+> *– Mina rådgivare. Lagos var ficktjuv i Valparaíso. Machuca sålde samma silvergruva fyra gånger. Señora Recabarren förde tullens böcker i två exemplar. Jag anställde dem för att de vet hur folk ljuger.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_c55e46`
+
+> – Ayer desapareció mi tabaquera del escritorio, y hoy estaba otra vez en su lugar. Uno de ellos se la llevó, porque yo se lo pedí. Los tres van a decir dónde estuvieron. Dos dicen la verdad.
+>
+> *– I går försvann min snusdosa från skrivbordet, och i dag låg den där igen. En av dem tog den, för att jag bad om det. Alla tre ska säga var de var. Två talar sanning.*
+
+## Resan till Chile: rådgivarna, varv 1
+
+**Berättaren** · kvinna · **lugn** · `chile_2f1e5c`
+
+> Primera vuelta. No puede preguntar nada. Escuche, y mírelos.
+>
+> *Första varvet. Du får inte fråga något. Lyssna, och se på dem.*
+
+**Lagos (rådgivare, före detta ficktjuv)** · man · **slug** · `chile_97f0c2`
+
+> – Estuve sentado en la escalinata de la catedral, leyendo el diario al sol. El guardia de ahí me vio, así que pueden preguntarle a él.
+>
+> *– Jag satt på trappan till katedralen och läste tidningen i solen. Vakten där såg mig, så honom kan ni fråga.*
+
+**Berättaren** · kvinna · **lugn** · `chile_a8ac33`
+
+> Lagos lo mira derecho a los ojos mientras habla, y sonríe un poco.
+>
+> *Lagos ser dig rakt i ögonen medan han talar, och han ler lite.*
+
+**Machuca (rådgivare, sålde samma gruva fyra gånger)** · man · **nervös** · `chile_b29502`
+
+> – Yo estuve... en el Café del Comercio. O no, primero donde el sastre. No, eso fue anteayer. En el café estuve.
+>
+> *– Jag var ... på Café del Comercio. Eller, först hos skräddaren. Nej, det var i förrgår. På kaféet var jag.*
+
+**Berättaren** · kvinna · **lugn** · `chile_5c79dc`
+
+> Machuca se seca la frente y baja la vista a la mesa.
+>
+> *Machuca torkar sig i pannan och ser ner i bordet.*
+
+**Señora Recabarren (rådgivare, förde tullens böcker i två exemplar)** · man · **torr** · `chile_744f4e`
+
+> – Estuve en el archivo de la aduana con dos escribientes. Revisamos el mes de marzo.
+>
+> *– Jag var i tullkammarens arkiv med två skrivare. Vi gick igenom mars månad.*
+
+**Berättaren** · kvinna · **lugn** · `chile_fc4af9`
+
+> Esto usted lo sabe con certeza: ayer llovió todo el día sobre Santiago.
+>
+> *Det här vet du säkert: det regnade över Santiago hela gårdagen.*
+
+**Lagos (rådgivare, före detta ficktjuv)** · man · **slug** · `chile_345dc2`
+
+> – Correcto. Y no se dejó llevar por los ojos. Todos creen que el que miente desvía la mirada, y por eso todo ladrón aprendió a mirar a la gente a los ojos y sonreír.
+>
+> *– Rätt. Och ni gick inte på ögonen. Alla tror att den som ljuger tittar bort, och därför har varje tjuv lärt sig att se folk i ögonen och le.*
+
+**Lagos (rådgivare, före detta ficktjuv)** · man · **slug** · `chile_8626e3`
+
+> – Machuca suda cuando pide un café. No significa nada. Yo caí por el sol. Llovió todo el día, y eso usted lo podía averiguar.
+>
+> *– Machuca svettas när han beställer kaffe. Det betyder ingenting. Jag föll på solen. Det regnade hela dagen, och det hade ni kunnat slå upp.*
+
+**Machuca (rådgivare, sålde samma gruva fyra gånger)** · man · **nervös** · `chile_5b69af`
+
+> – ¿Yo? Yo sudo siempre. Sudo cuando pido un café.
+>
+> *– Jag? Jag svettas alltid. Jag svettas när jag beställer kaffe.*
+
+**Lagos (rådgivare, före detta ficktjuv)** · man · **slug** · `chile_7d3d9a`
+
+> – Fui yo. Usted se guió porque él parecía culpable, y porque yo lo miré a los ojos. Eso lo aprende todo ladrón el primer año.
+>
+> *– Det var jag. Ni gick på att han såg skyldig ut, och på att jag såg er i ögonen. Det lär sig varje tjuv första året.*
+
+**Lagos (rådgivare, före detta ficktjuv)** · man · **slug** · `chile_1f9c92`
+
+> – Escuche, en cambio, lo que se puede averiguar. Dije que estuve sentado al sol. Llovió todo el día.
+>
+> *– Lyssna i stället efter det som går att slå upp. Jag satt i solen, sade jag. Det regnade hela dagen.*
+
+**Señora Recabarren (rådgivare, förde tullens böcker i två exemplar)** · man · **torr** · `chile_1615f5`
+
+> – Dos escribientes me vieron toda la tarde. Vaya y pregúnteles.
+>
+> *– Två skrivare såg mig hela eftermiddagen. Gå och fråga dem.*
+
+**Lagos (rådgivare, före detta ficktjuv)** · man · **slug** · `chile_280d72`
+
+> – Fui yo. Ella sonó fría, pero le dio algo que se puede comprobar. Yo le di un guardia, una sonrisa y sol. Llovió todo el día.
+>
+> *– Det var jag. Hon lät kall, men hon gav er något som går att kontrollera. Jag gav er en vakt, ett leende och solsken. Det regnade hela dagen.*
+
+## Resan till Chile: rådgivarna, varv 2
+
+**Berättaren** · kvinna · **lugn** · `chile_44a36f`
+
+> Segunda vuelta, y ahora miente otro. Se trata de esta mañana, y esta vez puede hacerles una pregunta a los tres.
+>
+> *Andra varvet, och nu ljuger någon annan. Det gäller i morse, och den här gången får du ställa en fråga till alla tre.*
+
+**Lagos (rådgivare, före detta ficktjuv)** · man · **slug** · `chile_12de51`
+
+> – Desayuné y vine para acá. Paré en algún lado por el camino. En la barbería, creo. Había cola.
+>
+> *– Jag åt frukost och gick hit. Jag stannade någonstans på vägen. Hos barberaren, tror jag. Det var kö.*
+
+**Machuca (rådgivare, sålde samma gruva fyra gånger)** · man · **nervös** · `chile_58b0bf`
+
+> – Me levanté a las seis, tomé una taza de chocolate con dos galletas, bajé por la calle Ahumada por la vereda izquierda, saludé a un cura de sotana marrón y llegué acá a las ocho menos diez.
+>
+> *– Jag steg upp klockan sex, drack en kopp choklad med två skorpor, gick nedför Calle Ahumada på vänster sida, hälsade på en präst i brun kåpa och var här tio minuter i åtta.*
+
+**Señora Recabarren (rådgivare, förde tullens böcker i två exemplar)** · man · **torr** · `chile_415e17`
+
+> – Llegué tarde. Mi hermana está enferma. Por qué calle vine, no me acuerdo.
+>
+> *– Jag kom sent. Min syster är sjuk. Vilken väg jag gick minns jag inte.*
+
+**Lagos (rådgivare, före detta ficktjuv)** · man · **slug** · `chile_9c9f0b`
+
+> – ¿Desde el final? Llegué acá. Antes de eso la barbería, y había cola. Antes de eso el desayuno. Huevos, creo.
+>
+> *– Från slutet? Jag kom hit. Före det barberaren, och det var kö. Före det frukost. Ägg, tror jag.*
+
+**Machuca (rådgivare, sålde samma gruva fyra gånger)** · man · **nervös** · `chile_8b7418`
+
+> – Me levanté a las seis, tomé una taza de chocolate con... Desde el final, sí. A las ocho menos diez estaba acá. Y antes de eso... me levanté a las seis.
+>
+> *– Jag steg upp klockan sex, drack en kopp choklad med ... Från slutet, ja. Tio i åtta var jag här. Och före det ... steg jag upp klockan sex.*
+
+**Señora Recabarren (rådgivare, förde tullens böcker i två exemplar)** · man · **torr** · `chile_490a9f`
+
+> – Llegué tarde. Antes de eso estuve con mi hermana. No hubo más.
+>
+> *– Jag kom sent. Före det satt jag hos min syster. Mer var det inte.*
+
+**Machuca (rådgivare, sålde samma gruva fyra gånger)** · man · **nervös** · `chile_94d319`
+
+> – Correcto, y fue el camino de vuelta lo que me perdió. El que vivió algo tiene un recuerdo por donde caminar, para cualquier lado. Yo tenía una retahíla, y esa solo va para adelante.
+>
+> *– Rätt, och det var bakvägen som fällde mig. Den som har varit med om något har ett minne att gå omkring i, åt vilket håll som helst. Jag hade en ramsa, och den går bara framåt.*
+
+**Machuca (rådgivare, sålde samma gruva fyra gånger)** · man · **nervös** · `chile_6d875a`
+
+> – Y dos galletas. El que dice la verdad no se acuerda de las galletas. La verdad tiene agujeros. Una mentira viene ensayada.
+>
+> *– Och två skorpor. Den som talar sanning minns inte skorporna. Sanningen har hål i sig. En lögn är färdigövad.*
+
+**Lagos (rådgivare, före detta ficktjuv)** · man · **slug** · `chile_deeaef`
+
+> – Ni siquiera sé si eran huevos. Así es un recuerdo.
+>
+> *– Jag vet inte ens om det var ägg. Det är så ett minne ser ut.*
+
+**Machuca (rådgivare, sålde samma gruva fyra gånger)** · man · **nervös** · `chile_d33468`
+
+> – Fui yo. El relato de él tenía agujeros, y la verdad siempre los tiene. El mío estaba ensayado: horas, galletas y un cura de sotana marrón. Y al revés no me lo sabía.
+>
+> *– Det var jag. Hans berättelse hade hål, och det har sanningen alltid. Min var färdigövad: klockslag, skorpor och en präst i brun kåpa. Och baklänges kunde jag den inte.*
+
+**Señora Recabarren (rådgivare, förde tullens böcker i två exemplar)** · man · **torr** · `chile_605b4f`
+
+> – Yo no dije casi nada. Eso hace el que no tiene nada que esconder.
+>
+> *– Jag sade nästan ingenting. Det gör den som inte har något att dölja.*
+
+**Machuca (rådgivare, sålde samma gruva fyra gånger)** · man · **nervös** · `chile_c2ad1a`
+
+> – Fui yo. Ella recordaba poco y se hizo cargo. Yo recordaba todo, en orden, y al revés no me lo sabía.
+>
+> *– Det var jag. Hon mindes lite och stod för det. Jag mindes allt, i ordning, och baklänges kunde jag det inte.*
+
+## Resan till Chile: rådgivarna, varv 3
+
+**Berättaren** · kvinna · **lugn** · `chile_2bebcf`
+
+> Tercera vuelta. Una sola pregunta, de frente: ¿se llevó usted la tabaquera del presidente?
+>
+> *Tredje varvet. En enda fråga, rakt ut: tog ni presidentens snusdosa?*
+
+**Lagos (rådgivare, före detta ficktjuv)** · man · **slug** · `chile_f10705`
+
+> – No. Y si lo hubiera hecho, nadie habría notado que faltaba.
+>
+> *– Nej. Och hade jag gjort det hade ingen märkt att den var borta.*
+
+**Machuca (rådgivare, sålde samma gruva fyra gånger)** · man · **nervös** · `chile_90576c`
+
+> – ¡No! No, no. Yo acá adentro no toco nada. Apenas me animo a pedir prestada una pluma.
+>
+> *– Nej! Nej, nej. Jag rör ingenting här inne. Jag vågar knappt låna en penna.*
+
+**Señora Recabarren (rådgivare, förde tullens böcker i två exemplar)** · man · **torr** · `chile_c178ce`
+
+> – Llevo seis años con los libros de esta república sin una sola observación. ¿De verdad me pregunta eso a mí?
+>
+> *– Jag har fört den här republikens böcker i sex år utan en anmärkning. Frågar ni verkligen mig det?*
+
+**Berättaren** · kvinna · **lugn** · `chile_f20c3f`
+
+> La señora Recabarren empuja la tabaquera por encima de la mesa.
+>
+> *Señora Recabarren skjuter snusdosan över bordet.*
+
+**Señora Recabarren (rådgivare, förde tullens böcker i två exemplar)** · man · **torr** · `chile_e895fd`
+
+> – Correcto. Nunca dije que no. Me ofendí, en cambio, y entonces la gente suele pedir disculpas y seguir de largo.
+>
+> *– Rätt. Jag sade aldrig nej. Jag blev förnärmad i stället, och då brukar folk be om ursäkt och gå vidare.*
+
+**Señora Recabarren (rådgivare, förde tullens böcker i två exemplar)** · man · **torr** · `chile_2fc9d9`
+
+> – El que no lo hizo dice primero que no. Ofenderse, se ofende después.
+>
+> *– Den som inte har gjort det säger nej först. Förnärmad blir han sedan.*
+
+**Lagos (rådgivare, före detta ficktjuv)** · man · **slug** · `chile_0a2a79`
+
+> – Yo fanfarroneé, pero primero dije que no.
+>
+> *– Jag skröt, men jag sade nej först.*
+
+**Señora Recabarren (rådgivare, förde tullens böcker i två exemplar)** · man · **torr** · `chile_fa5e70`
+
+> – Fui yo. ¿Oyó que nunca contesté? Me ofendí, en cambio, y entonces la gente suele pedir disculpas y seguir de largo.
+>
+> *– Det var jag. Hörde ni att jag aldrig svarade? Jag blev förnärmad i stället, och då brukar folk be om ursäkt och gå vidare.*
+
+**Machuca (rådgivare, sålde samma gruva fyra gånger)** · man · **nervös** · `chile_8f3d57`
+
+> – ¡Yo dije que no tres veces!
+>
+> *– Jag sade nej tre gånger!*
+
+**Señora Recabarren (rådgivare, förde tullens böcker i två exemplar)** · man · **torr** · `chile_f17d94`
+
+> – Fui yo. Él tenía miedo, pero contestó. Yo no contesté nada. Devolví la pregunta.
+>
+> *– Det var jag. Han var rädd, men han svarade. Jag svarade inte alls. Jag frågade tillbaka.*
+
+## Resan till Chile: rådgivarna, omdömet
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_bdc022`
+
+> – Tres de tres. A estos suele llevar una semana descubrirlos, y para entonces ya me vendieron algo.
+>
+> *– Tre av tre. Dem brukar det ta en vecka att genomskåda, och då har de redan sålt mig något.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_425a90`
+
+> – Nada mal. A mí me engañaron medio año, y eso que fui enviado en tres países.
+>
+> *– Inte illa. Mig lurade de i ett halvår, och då har jag ändå varit sändebud i tre länder.*
+
+**Berättaren** · kvinna · **lugn** · `chile_0f57e7`
+
+> El presidente se ríe tanto que tiene que sentarse.
+>
+> *Presidenten skrattar så att han får sätta sig.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_e201a8`
+
+> – Usted es una persona honesta, y es el único defecto que le he encontrado. Menos mal que lo explicaron después.
+>
+> *– Ni är en ärlig människa, och det är det enda fel jag har hittat hos er. Tur att de förklarade efteråt.*
+
+**President José Joaquín Pérez (Chile)** · man · **allvarlig** · `chile_4ae621`
+
+> – Tres cosas para llevarse. No se fíe de los ojos: escuche lo que se puede averiguar. La verdad tiene agujeros, y una mentira viene ensayada. Y el que no contesta que no, ya contestó.
+>
+> *– Tre saker att ta med sig. Lita inte på ögonen, lyssna efter det som går att slå upp. Sanningen har hål, och en lögn är färdigövad. Och den som inte svarar nej har redan svarat.*
+
+**President José Joaquín Pérez (Chile)** · man · **allvarlig** · `chile_51e119`
+
+> – Nada de eso es seguro. Solo es mejor que clavarle la vista a la gente. Y los que usted va a encontrar no explican nada después.
+>
+> *– Inget av det är säkert. Det är bara bättre än att stirra folk i ögonen. Och de ni möter förklarar ingenting efteråt.*
+
+## Resan till Chile: källaren
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_a6b056`
+
+> – Una cosa más, mientras haya luz. La Moneda se construyó para acuñar monedas. Debajo de nosotros están las bóvedas donde se fundía la plata, y ahí no limpia nadie desde que se fueron los españoles.
+>
+> *– En sak till, medan det är ljust. La Moneda byggdes för att slå mynt. Under oss ligger valven där silvret smältes, och där har ingen städat sedan spanjorerna gav sig av.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_7a3024`
+
+> – Al fondo hay un arcón con mi mejor vino. Tráigame una botella. Una sola. Tengo los ojos del médico encima.
+>
+> *– Längst in står en kista med mitt bästa vin. Hämta en flaska åt mig. Bara en. Jag har läkarens ögon på mig.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_7c63a8`
+
+> – No se trata del vino. Ustedes van a hacer cosas detrás de las líneas enemigas, en lugares que no se parecen a su pueblo. Entonces tienen que poder entrar en lo oscuro y encontrar la salida.
+>
+> *– Det är inte vinet det gäller. Ni ska göra saker bakom fiendens linjer, på ställen som inte liknar er hemby. Då måste ni kunna gå in någonstans i mörker och hitta ut igen.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_dfcd41`
+
+> – Dese vuelta en cada encrucijada y mire cómo se ve desde el otro lado. Esa es la imagen que va a necesitar a la vuelta. Y fíjese en lo que hay en un solo lugar.
+>
+> *– Vänd er om vid varje vägskäl och se hur det ser ut från andra hållet. Det är den bilden ni behöver på hemvägen. Och lägg märke till det som bara finns på ett ställe.*
+
+**Berättaren** · kvinna · **lugn** · `chile_a2d6f0`
+
+> Le alcanza una linterna y un pedazo de tiza.
+>
+> *Han räcker dig en lykta och en bit krita.*
+
+**Cabo Villalba (Åskstenen)** · kvinna · **förvånad** · `chile_209ce5`
+
+> Cuento hasta mil. Después mando a Bloom a buscarlos.
+>
+> *Jag räknar till tusen. Sedan skickar jag ner Bloom efter er.*
+
+**Sargento Bloom (Åskstenen)** · man · **torr** · `chile_ebbfc0`
+
+> Yo quepo.
+>
+> *Jag får plats.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_c993e7`
+
+> No cabés. Medí la escalera.
+>
+> *Det får du inte. Jag har mätt trappan.*
+
+**Cabo Villalba (Åskstenen)** · kvinna · **förvånad** · `chile_8bc385`
+
+> Llegaste. Yo iba por ochocientos cuarenta.
+>
+> *Du hann. Jag hade kommit till åttahundrafyrtio.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_50df1d`
+
+> ¿Olía a vino ahí abajo?
+>
+> *Luktade det vin där nere?*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_bb4587`
+
+> Olía a trescientos años. Lo siento desde acá.
+>
+> *Det luktade trehundra år. Jag känner det härifrån.*
+
+**Berättaren** · kvinna · **allvarlig** · `chile_4692e1`
+
+> Una corriente de aire recorre las bóvedas. Las antorchas se apagan, una tras otra.
+>
+> *Ett drag går genom valven. Facklorna slocknar, en efter en.*
+
+**Cabo Villalba (Åskstenen)** · kvinna · **ropar** · `chile_d293de`
+
+> ¡Novecientos! ¡Acá arriba! ¡Vení hacia la voz!
+>
+> *Niohundra! Här uppe! Gå mot rösten!*
+
+## Resan till Chile: källaren, efteråt
+
+**Berättaren** · kvinna · **lugn** · `chile_bc97af`
+
+> El presidente levanta la botella a contraluz y parece satisfecho, sobre todo con usted.
+>
+> *Presidenten håller flaskan mot ljuset och ser nöjd ut, mest med dig.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_26ff4b`
+
+> – Volvió sin equivocarse una sola vez. Eso no lo hace casi nadie la primera vez.
+>
+> *– Ni gick rätt hela vägen hem. Det gör nästan ingen första gången.*
+
+**Berättaren** · kvinna · **lugn** · `chile_70b18d`
+
+> El presidente levanta la botella a contraluz y parece satisfecho.
+>
+> *Presidenten håller flaskan mot ljuset och ser nöjd ut.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_ef7daf`
+
+> – Subió, y eso es lo principal. ¿Se equivocó alguna vez? Bien. Entonces ya sabe cómo se siente, y la próxima se da vuelta en la encrucijada.
+>
+> *– Ni kom upp, och det är huvudsaken. Gick ni fel någon gång? Bra. Då vet ni hur det känns, och nästa gång vänder ni er om vid vägskälet.*
+
+**Berättaren** · kvinna · **lugn** · `chile_8e9b03`
+
+> El presidente recibe la botella y hace como que no oyó gritar a Villalba.
+>
+> *Presidenten tar emot flaskan och låtsas inte om att Villalba fick ropa.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_86ec80`
+
+> – Eso estaba más oscuro de lo que pensaba. Siempre es así. La próxima vez mire hacia atrás a la ida, mientras todavía hay luz.
+>
+> *– Det där var mörkare än ni trodde. Så är det alltid. Nästa gång ser ni er om på vägen in, medan det ännu finns ljus.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_3accc1`
+
+> – El vino se queda donde está. Así no hace más que mejorar.
+>
+> *– Vinet får stå kvar. Det blir bara bättre av det.*
+
+## Resan till Chile: sjukhuset
+
+**Berättaren** · kvinna · **lugn** · `chile_2977c2`
+
+> Por la noche, el médico del presidente lleva a la capitana Gómez al hospital San Juan de Dios. Usted los acompaña y se queda junto a la puerta.
+>
+> *På kvällen tar presidentens läkare med sig Capitana Gómez till sjukhuset San Juan de Dios. Du följer med och håller dig vid dörren.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_61a87d`
+
+> – Capitana. Me han dicho que usted saca una bala en cuatro minutos. Yo no puedo. Pero una bala se ve. Entra por un lugar y ahí se queda.
+>
+> *– Capitana. Jag har hört att ni tar ut en kula på fyra minuter. Det kan inte jag. Men en kula ser man. Den går in på ett ställe och stannar där.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_e8b826`
+
+> – Una enfermedad es más traicionera. No se la ve llegar, se parece a otra, y el que la trae suele ser el que mejor se siente de todos.
+>
+> *– En sjukdom är lömskare. Den syns inte när den kommer, den liknar en annan, och den som bär den dit mår ofta bäst av alla.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_61b0c2`
+
+> – He visto gangrena y fiebre de heridas.
+>
+> *– Jag har sett kallbrand och sårfeber.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_81006d`
+
+> – Sin duda. En un campamento de treinta mil hombres va a ver otra cosa. Empezamos con tres camas.
+>
+> *– Det har ni. I ett läger med trettiotusen man får ni se annat. Vi börjar med tre sängar.*
+
+## Resan till Chile: sjukhuset, säng 4
+
+**En sjuk man på San Juan de Dios** · man · **trött** · `chile_039039`
+
+> «Se me va todo como agua, doctor. Tengo calambres en las pantorrillas que me hacen gritar. Pero calor no tengo. Tengo frío.»
+>
+> *”Det rinner ur mig som vatten, doktor. Jag har kramp i vaderna så att jag skriker. Men varm är jag inte. Jag fryser.”*
+
+**Berättaren** · kvinna · **lugn** · `chile_c54011`
+
+> Los ojos están hundidos. La piel del dorso de la mano se queda levantada cuando usted la pellizca.
+>
+> *Ögonen ligger djupt. Huden på handryggen står kvar när du nyper i den.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_b6abb3`
+
+> Cólera. Sin fiebre, y en un día toda el agua abandonó el cuerpo. A este le damos de beber. Después le preguntamos de dónde saca el agua.
+>
+> *Kolera. Ingen feber, och på ett dygn har allt vatten lämnat kroppen. Honom ger vi att dricka. Sedan frågar vi var han hämtar sitt vatten.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_c41025`
+
+> La terciana viene con calor en medio, y él no tiene nada de fiebre. Lea otra vez lo que dice el libro sobre las deposiciones.
+>
+> *Frossan kommer med hetta emellan, och han har ingen feber alls. Läs en gång till vad boken säger om tömningarna.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_30385c`
+
+> Mírele el pecho: ni una mancha, y nada de fiebre. Esto está en el vientre.
+>
+> *Se på bröstet: inga prickar, och ingen feber. Det här sitter i magen.*
+
+## Resan till Chile: sjukhuset, säng 7
+
+**En sjuk man på San Juan de Dios** · man · **trött** · `chile_be3006`
+
+> «Anteayer temblaba tanto que se movía la cama. Después me dio un calor y empapé la sábana. Ayer estaba sano y quería irme a casa. Ahora empieza otra vez.»
+>
+> *”I förrgår skakade jag så att sängen gick. Sedan blev jag het och svettades igenom lakanet. I går var jag frisk och ville gå hem. Nu börjar det igen.”*
+
+**Berättaren** · kvinna · **lugn** · `chile_243cdc`
+
+> Debajo de las costillas, del lado izquierdo, está hinchado y dolorido.
+>
+> *Under revbenen på vänster sida är han svullen och öm.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_78e294`
+
+> Terciana. Viene y se va cada tres días, y entre los ataques creen que están sanos. A este lo ayuda la quina. Después le preguntamos dónde ha dormido.
+>
+> *Frossa. Den kommer och går i tredagarstakt, och mellan anfallen tror de att de är friska. Kinabark hjälper honom. Sedan frågar vi var han har sovit.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_8228ce`
+
+> No dijo una palabra del vientre. Escuche lo que le pasa cada tres días.
+>
+> *Han har inte sagt ett ord om magen. Lyssna på vad som händer var tredje dag.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_809033`
+
+> El tabardillo no suelta nunca. Él estaba sano ayer. ¿Cuál de las tres viene y se va?
+>
+> *Fläckfebern släpper aldrig taget. Han var frisk i går. Vilken av de tre kommer och går?*
+
+## Resan till Chile: sjukhuset, säng 12
+
+**Berättaren** · kvinna · **trött** · `chile_f6f281`
+
+> La enfermera contesta por ella: «Hace cuatro días que no dice nada con sentido. Cree que está en un barco.»
+>
+> *Sköterskan svarar i hennes ställe: ”Hon har inte sagt något vettigt på fyra dagar. Hon tror att hon är på en båt.”*
+
+**Berättaren** · kvinna · **lugn** · `chile_ff5461`
+
+> La fiebre no ha cedido ni una hora. Sobre el pecho y la espalda tiene pequeñas manchas rojas.
+>
+> *Febern har inte släppt en timme. Över bröstet och ryggen sitter små röda prickar.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_1788b8`
+
+> Tabardillo. Fiebre pareja, manchas y delirio. Acá lo llaman fiebre de cárcel, y eso dice algo de dónde se encuentra a gusto. Después preguntamos con qué se ha tapado para dormir.
+>
+> *Fläckfeber. Jämn feber, prickar och yrsel. Här kallas den häktesfeber, och det säger något om var den trivs. Sedan frågar vi vad hon har sovit under.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_3a0bd6`
+
+> El cólera no da fiebre. Ella arde, y tiene manchas en el pecho.
+>
+> *Koleran ger ingen feber. Hon brinner, och hon har prickar över bröstet.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_676524`
+
+> La terciana les deja un día sano en medio. Ella no ha tenido una hora sana en cuatro días.
+>
+> *Frossan ger dem en frisk dag emellan. Hon har inte haft en frisk timme på fyra dagar.*
+
+## Resan till Chile: sjukhuset, smittvägarna
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_676f9a`
+
+> Nueve de doce tienen deposiciones como agua. Los tres sanos son los aprendices. Viven en su casa y solo toman el té que les hierve la mujer del maestro. Los doce duermen en seco y tienen frazadas propias.
+>
+> *Nio av tolv har vattentunna tömningar. De tre friska är lärlingarna. De bor hemma och dricker bara det te som mästarens hustru kokar åt dem. Alla tolv sover torrt och har egna filtar.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_5b2d95`
+
+> El pozo. Los sanos toman té hervido, y los enfermos toman del pozo del patio. Fíjese que fueron los sanos los que mostraron el camino.
+>
+> *Brunnen. De friska dricker kokt te, och de sjuka dricker ur brunnen på gården. Lägg märke till att det var de friska som visade vägen.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_3206b7`
+
+> Ya duermen en seco, los doce. Mire qué hacen los tres sanos que los nueve enfermos no hacen.
+>
+> *De sover redan torrt, alla tolv. Se efter vad de tre friska gör som de nio sjuka inte gör.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_3e9e96`
+
+> Tienen frazadas propias, y los tres sanos tienen las mismas. ¿Qué es lo que toman los aprendices?
+>
+> *De har egna filtar, och de tre friska har likadana. Vad är det lärlingarna dricker?*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_7fccd1`
+
+> Seis enfermos en la misma celda, todos con manchas y fiebre pareja. Comparten tres frazadas que nunca se lavaron. El agua sale del mismo barril que la de los guardias, y los guardias están sanos.
+>
+> *Sex sjuka i samma cell, alla med prickar och jämn feber. De delar på tre filtar som aldrig har tvättats. Vattnet kommer ur samma tunna som vakternas, och vakterna är friska.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_e6fc8e`
+
+> Hervir las frazadas, y la ropa también. El agua la comparten con los guardias, así que no es el agua. Las frazadas solo las comparten entre ellos.
+>
+> *Koka filtarna, och kläderna med. Vattnet delar de med vakterna, så det är inte vattnet. Filtarna delar de bara med varandra.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_efb6ad`
+
+> Los guardias toman del mismo barril y están sanos. Entonces no es el agua. ¿Qué tienen los presos que los guardias no tienen?
+>
+> *Vakterna dricker ur samma tunna och är friska. Då är det inte vattnet. Vad har fångarna som vakterna inte har?*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_619bc0`
+
+> La celda está seca. Lo único que comparten los seis, y nadie más, son las tres frazadas.
+>
+> *Cellen är torr. Det enda de sex delar, och ingen annan, är de tre filtarna.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_05380d`
+
+> Una hacienda azucarera. Cuatro peones tienen terciana cada tres días. Duermen abajo, junto al estanque de riego, donde de noche se asienta la niebla. Los que duermen arriba, en la casa de la loma, están sanos. Todos comen lo mismo y toman la misma agua.
+>
+> *En sockerplantage. Fyra arbetare har frossa var tredje dag. De sover nere vid bevattningsdammen, där dimman står om natten. De som sover uppe i huset på kullen är friska. Alla äter samma mat och dricker samma vatten.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_65b4d9`
+
+> Mudarlos a la loma. La misma comida y la misma agua, pero solo se enferman los que duermen junto al estanque. Por qué la niebla hace eso, nadie lo sabe. Basta con saber que lo hace.
+>
+> *Flytta dem upp på kullen. Samma mat och samma vatten, men bara de som sover vid dammen blir sjuka. Varför dimman gör det vet ingen. Det räcker att veta att den gör det.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_d28cf0`
+
+> Los de la loma toman la misma agua y están sanos. ¿Qué es lo que los distingue de noche?
+>
+> *De på kullen dricker samma vatten och är friska. Vad är det som skiljer dem åt om natten?*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_25ec1f`
+
+> No se dice nada de frazadas, y la terciana nunca pasó de una cama a otra. ¿Dónde duermen los enfermos?
+>
+> *Ingenting sägs om filtar, och frossa har aldrig gått från säng till säng. Var sover de sjuka?*
+
+## Resan till Chile: sjukhuset, till sist
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **allvarlig** · `chile_24e94c`
+
+> Una cosa más, y esa no está en el libro. En la curtiembre había una que nunca se enfermó: la cocinera. Era ella la que les llevaba el agua a los nueve.
+>
+> *En sak till, och den står inte i boken. I garveriet fanns en som aldrig blev sjuk: kokerskan. Det var hon som bar vattnet till de nio.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **allvarlig** · `chile_56d82e`
+
+> No puedo probar nada. Pero lo he visto demasiadas veces. El que lleva el contagio de una casa a otra no siempre es uno de los que están en cama.
+>
+> *Jag kan inte bevisa något. Men jag har sett det för ofta. Den som bär smittan mellan husen är inte alltid en av dem som ligger.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_f1d164`
+
+> – Acá yo estuve al lado y dije lo que estaba mal. En su campamento no hay nadie al lado, y ahí tiene doce compañías en lugar de tres camas.
+>
+> *– Här stod jag bredvid och sade vad som var fel. I ert läger står ingen bredvid, och där har ni tolv kompanier i stället för tre sängar.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_8fdcbc`
+
+> – Entonces llevo un cuaderno.
+>
+> *– Då för jag bok.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_810e76`
+
+> – Hágalo. Anote lo que los enfermos tienen en común. Y anote lo que los sanos hacen distinto.
+>
+> *– Gör det. Skriv upp vad de sjuka har gemensamt. Och skriv upp vad de friska gör annorlunda.*
+
+## Resan till Chile: presidentens vakt
+
+**Berättaren** · kvinna · **lugn** · `chile_1fecba`
+
+> El ejercicio terminó. El guardaespaldas del presidente ha estado firme toda la mañana, viendo cómo se divertían los demás.
+>
+> *Övningen är över. Presidentens livvakt har stått i givakt hela förmiddagen och sett andra ha roligt.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_f9d537`
+
+> – El sargento Mardones no pierde una lucha desde los quince años. Me ha pedido un favor, y yo soy demasiado cortés para decir que no en nombre de ustedes.
+>
+> *– Sargento Mardones har inte förlorat en brottningsmatch sedan han var femton. Han har bett mig om en tjänst, och jag är för artig för att säga nej å era vägnar.*
+
+**Berättaren** · kvinna · **lugn** · `chile_a606df`
+
+> Mardones se quita la casaca, la dobla y la deja en el pasto. Mira a Bloom como un carpintero mira un árbol.
+>
+> *Mardones tar av sig vapenrocken, viker den och lägger den i gräset. Han ser på Bloom som en snickare ser på ett träd.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_ea7d75`
+
+> – Sin cuchillos, sin mordiscos, y nadie a quien haya que coser. Ya guardé las agujas.
+>
+> *– Inga knivar, inga bett, och ingen som behöver sys. Jag har packat ner nålarna.*
+
+**Berättaren** · kvinna · **lugn** · `chile_6cfbcb`
+
+> Takeda deja el cántaro en el suelo. Eso nadie se lo había visto hacer.
+>
+> *Takeda ställer ifrån sig kruset. Det har ingen sett honom göra förut.*
+
+**Sensei Takeda (Åskstenen)** · man · **lugn** · `chile_e93d36`
+
+> – Los pies. Primero.
+>
+> *– Fötterna. Först.*
+
+## Resan till Chile: presidentens vakt, efter matchen
+
+**Berättaren** · kvinna · **lugn** · `chile_a90ced`
+
+> Mardones está sentado en el pasto, agarrándose la mandíbula. Se lo ve más contento que en todo el día.
+>
+> *Mardones sitter i gräset och håller sig om käken. Han ser gladare ut än han har gjort på hela dagen.*
+
+**Berättaren** · kvinna · **lugn** · `chile_a5c1bb`
+
+> Takeda asiente, una vez.
+>
+> *Takeda nickar, en gång.*
+
+**Berättaren** · kvinna · **lugn** · `chile_d76f46`
+
+> Bloom está sentado en el pasto, tanteándose la nariz para ver si sigue en su lugar. Mardones ya le tendió la mano dos veces.
+>
+> *Bloom sitter i gräset och känner efter om näsan sitter kvar. Mardones har räckt honom handen två gånger.*
+
+**Berättaren** · kvinna · **lugn** · `chile_20e721`
+
+> Takeda no dice nada. No es el mismo silencio que ayer.
+>
+> *Takeda säger ingenting. Det är inte samma tystnad som i går.*
+
+**Berättaren** · kvinna · **lugn** · `chile_5a99c9`
+
+> Bloom niega con la cabeza, y Mardones hace una reverencia y vuelve a ponerse la casaca. Será otro día.
+>
+> *Bloom skakar på huvudet, och Mardones bugar och tar på sig rocken igen. Det blir en annan dag.*
+
+## Resan till Chile: lunchen
+
+**Berättaren** · kvinna · **lugn** · `chile_27b7fa`
+
+> Mardones come con la mano izquierda y levanta el vaso hacia Bloom cada vez que bebe.
+>
+> *Mardones äter med vänster hand och höjer glaset mot Bloom varje gång han dricker.*
+
+**Berättaren** · kvinna · **lugn** · `chile_f55a46`
+
+> Bloom come con un trapo mojado contra la nariz. Mardones le ha puesto en el plato el mejor pedazo de carne.
+>
+> *Bloom äter med en våt trasa mot näsan. Mardones har lagt den bästa köttbiten på hans tallrik.*
+
+## Resan till Chile: inbjudan: rådgivarna som var tjuvar
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_6f1655`
+
+> – En la sala de al lado hay tres que pueden enseñarle la diferencia. ¿Tiene media hora?
+>
+> *– I rummet bredvid sitter tre som kan lära er skillnaden. Har ni en halvtimme?*
+
+## Resan till Chile: minnet: rådgivarna som var tjuvar
+
+**Berättaren** · kvinna · **varm** · `chile_340479`
+
+> Santiago, abril de 1864. Usted recuerda la sala contigua a la del presidente, y a los tres que estaban sentados ahí con una baraja.
+>
+> *Santiago, april 1864. Du minns rummet bredvid presidentens, och de tre som satt där med en kortlek.*
+
+## Resan till Chile: minnet: källaren under la moneda
+
+**Berättaren** · kvinna · **varm** · `chile_4fb2de`
+
+> Santiago, abril de 1864. Usted recuerda la escalera que baja por debajo de La Moneda, y al presidente, que quería una botella de su mejor vino.
+>
+> *Santiago, april 1864. Du minns trappan ner under La Moneda, och presidenten som ville ha en flaska av sitt bästa vin.*
+
+## Resan till Chile: inbjudan: tre sängar
+
+**Berättaren** · kvinna · **lugn** · `chile_761f0a`
+
+> Esa misma noche hay un hombre flaco en la puerta, con el sombrero en la mano. No lo mira a usted. Mira a la capitana Gómez.
+>
+> *Samma kväll står en mager man i dörren med hatten i handen. Han ser inte på dig. Han ser på Capitana Gómez.*
+
+**Doktor Fuenzalida (presidentens läkare)** · man · **lugn** · `chile_4ee14d`
+
+> – Fuenzalida, médico del presidente. Tengo tres camas en San Juan de Dios que quiero mostrarle, capitana. Es una hora, y lo que va a ver ahí no se puede cortar con bisturí.
+>
+> *– Fuenzalida, presidentens läkare. Jag har tre sängar på San Juan de Dios som jag vill visa er, capitana. Det tar en timme, och det ni får se där går inte att skära bort.*
+
+## Resan till Chile: minnet: tre sängar
+
+**Berättaren** · kvinna · **varm** · `chile_cdeda8`
+
+> Santiago, abril de 1864. Usted recuerda la noche en que el médico del presidente quiso mostrarle tres camas a la capitana Gómez.
+>
+> *Santiago, april 1864. Du minns kvällen då presidentens läkare ville visa Capitana Gómez tre sängar.*
+
+## Resan till Chile: efter ett nej: ångslupen copihue
+
+**Berättaren** · kvinna · **lugn** · `chile_f087c0`
+
+> Tomás baja solo, con el libro bajo el brazo. Se oyen golpes un buen rato. Al final sale un soplido de la chimenea, y el presidente aplaude desde el muelle, tranquilo, como en el teatro.
+>
+> *Tomás går ner själv, med boken under armen. Det skramlar länge. Till slut pyser det ur skorstenen, och presidenten applåderar från kajen, lugnt, som på teatern.*
+
+## Resan till Chile: minnet: ångslupen copihue
+
+**Berättaren** · kvinna · **varm** · `chile_2e12a4`
+
+> Valparaíso, abril de 1864. Usted recuerda la lancha a vapor Copihue, y al ahijado que había leído un libro sobre máquinas de vapor. Uno.
+>
+> *Valparaíso, april 1864. Du minns ångslupen Copihue, och gudsonen som hade läst en bok om ångmaskiner. En.*
+
+## Resan till Chile: efter ett nej: torkställningen
+
+**Berättaren** · kvinna · **lugn** · `chile_3e0b9e`
+
+> Gómez arma el tendedero ella sola. Le lleva lo mismo que al presidente encender un cigarro, y después la casaca cuelga al viento, goteando.
+>
+> *Gómez bygger ställningen själv. Det tar henne lika lång tid som det tar presidenten att tända en cigarr, och sedan hänger rocken i vinden och droppar.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_c0b28b`
+
+> – Fijate cómo queda parado. La próxima lo armás vos.
+>
+> *– Se efter hur den står. Nästa gång är det du som bygger.*
+
+## Resan till Chile: minnet: torkställningen
+
+**Berättaren** · kvinna · **varm** · `chile_ebc485`
+
+> Valparaíso, abril de 1864. Usted recuerda la playa, la madera que trae el mar y una casaca empapada que tenía que estar seca antes de la noche.
+>
+> *Valparaíso, april 1864. Du minns stranden, drivveden och en genomblöt rock som skulle bli torr före kvällen.*
+
+## Resan till Chile: minnet: rådgivaren
+
+**Berättaren** · kvinna · **varm** · `chile_5c6b4c`
+
+> Valparaíso, abril de 1864. Usted recuerda la mañana después de la taberna, y lo que el secretario del presidente tenía para decir sobre las órdenes.
+>
+> *Valparaíso, april 1864. Du minns morgonen efter krogen, och vad presidentens sekreterare hade att säga om order.*
+
+## Resan till Chile: efter ett nej: fältövningen
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_fad21d`
+
+> – El coronel mandó a los azules él mismo. Al final tomó la loma, de frente, al tercer intento. No digo nada. Está casado con mi prima.
+>
+> *– Översten förde de blå själv. Han tog kullen till slut, framifrån, på tredje försöket. Jag säger ingenting. Han är gift med min kusin.*
+
+## Resan till Chile: minnet: fältövningen
+
+**Berättaren** · kvinna · **varm** · `chile_2b9295`
+
+> Valparaíso, abril de 1864. Usted recuerda el llano de Playa Ancha: los azules, los rojos y una loma con una bandera encima.
+>
+> *Valparaíso, april 1864. Du minns slätten på Playa Ancha: de blå, de röda och en kulle med en flagga på.*
+
+## Resan till Chile: minnet: bloom mot mardones
+
+**Berättaren** · kvinna · **varm** · `chile_c7b938`
+
+> Valparaíso, abril de 1864. Usted recuerda el pasto de Playa Ancha y al guardaespaldas del presidente, que no perdía una lucha desde los quince años.
+>
+> *Valparaíso, april 1864. Du minns gräset på Playa Ancha och presidentens livvakt, som inte hade förlorat en match sedan han var femton.*
+
+## Resan till Chile: minnet: bomullssäckarna
+
+**Berättaren** · kvinna · **varm** · `chile_bf5a23`
+
+> Valparaíso, abril de 1864. Usted recuerda la bahía, el vapor Maipú y los sacos de algodón cuyas manchas contaban los cadetes.
+>
+> *Valparaíso, april 1864. Du minns bukten, ångaren Maipú och bomullssäckarna som kadetterna räknade fläckarna efter.*
+
+## Resan till Chile: avskedet
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_a3dd4a`
+
+> – Usted habló con un presidente y le dijo que no a todo lo demás que él propuso. También es una manera de viajar, y se llega antes.
+>
+> *– Ni har talat med en president och tackat nej till allt annat han föreslog. Det är också ett sätt att resa, och det går fortare.*
+
+**President José Joaquín Pérez (Chile)** · man · **varm** · `chile_25a8fc`
+
+> – Lo que no alcanzó a hacer acá lo va a recordar cuando de veras haga falta. Así suele pasar con los buenos consejos.
+>
+> *– Det ni inte hann med här kommer ni att tänka på när det väl gäller. Så brukar det vara med goda råd.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_4a900b`
+
+> – Usted habló con un presidente, descubrió a un carterista, encontró la salida de mi sótano, estuvo junto a tres camas de enfermos, arregló una máquina, armó algo que tenía que aguantar el viento, escribió una orden, atacó una loma, vio a su sargento luchar con mi guardaespaldas y le tiró algodón a la escuadra de Chile. Todo en tres días.
+>
+> *– Ni har talat med en president, genomskådat en ficktjuv, hittat ut ur min källare, stått vid tre sjuksängar, lagat en maskin, byggt något som skulle stå i vinden, skrivit en order, anfallit en kulle, sett er sergeant brottas med min livvakt och skjutit bomull på Chiles flotta. Allt på tre dagar.*
+
+## Resan till Chile: hemma
+
+**Berättaren** · kvinna · **lugn** · `chile_56423d`
+
+> La mentira: escuche lo que se puede averiguar. El que nunca contesta que no, ya contestó.
+>
+> *Lögnen: lyssna efter det som går att slå upp. Den som aldrig svarar nej har redan svarat.*
+
+**Berättaren** · kvinna · **lugn** · `chile_c1e836`
+
+> La oscuridad: dese vuelta en cada encrucijada, y fíjese en lo que hay en un solo lugar.
+>
+> *Mörkret: vänd dig om vid varje vägskäl, och lägg märke till det som bara finns på ett ställe.*
+
+**Berättaren** · kvinna · **lugn** · `chile_44f03e`
+
+> Las enfermedades: mire qué hacen distinto los sanos.
+>
+> *Sjukdomarna: se efter vad de friska gör annorlunda.*
+
+**Berättaren** · kvinna · **lugn** · `chile_e5f534`
+
+> La orden: qué hay que lograr, dónde y cuándo, qué no se debe hacer, y qué vale si todo sale mal.
+>
+> *Ordern: vad som ska uppnås, var och när, vad som inte får göras, och vad som gäller om det går på tok.*
+
+**Berättaren** · kvinna · **lugn** · `chile_80870d`
+
+> El cuerpo a cuerpo: mantenga la distancia, bloquee, y pegue cuando el otro acaba de pegar.
+>
+> *Närstriden: håll avståndet, blockera, och slå när den andre just har slagit.*
+
+**Berättaren** · kvinna · **lugn** · `chile_ffad06`
+
+> Lo que usted rechazó vuelve como un recuerdo de Chile, cuando haga falta en la guerra.
+>
+> *Det du tackade nej till kommer tillbaka som ett minne från Chile, när det behövs i kriget.*
 
 ## Kanoterna: ombord
 

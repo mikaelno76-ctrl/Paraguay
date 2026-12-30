@@ -358,7 +358,12 @@ AV.pil = function (v) { var h = $('av-hot'), p = document.createElement('div'); 
 
 // Samtal mellan momenten. lista: [[vem, text], …]
 var pratar = null;
-function tala(text, avbryt) { var id = AV.MANUS && AV.MANUS.tal && AV.MANUS.tal(text); if (id && L_pa() && window.FT && FT.Tal && !AV.TEST) FT.Tal.spela(id, { avbryt: avbryt }); }   // spelas bara om rösterna är gjorda
+function tala(text, avbryt) {
+  var id = AV.MANUS && AV.MANUS.tal && AV.MANUS.tal(text); if (!L_pa() || !window.FT || !FT.Tal || AV.TEST) return;
+  if (id) FT.Tal.spela(id, { avbryt: avbryt }); else if (FT.Tal.sagText) { if (avbryt && FT.Tal.tyst) FT.Tal.tyst(); FT.Tal.sagText(text); }      // övningarna på Chileresan har sina repliker i resans manus: de slås upp på texten
+}
+// läs upp stycken som står på ett kort eller mitt i bilden, om de finns inspelade
+AV.sag = function (texter) { if (!L_pa() || !window.FT || !FT.Tal || !FT.Tal.sagFlera || AV.TEST) return; FT.Tal.sagFlera([].concat(texter)); };   // spelas bara om rösterna är gjorda
 function L_pa() { return !AV.Ljud || AV.Ljud.pa; }
 AV.prat = function (lista, klar) {
   AV.nollaIn(); if (document.exitPointerLock && document.pointerLockElement) document.exitPointerLock();

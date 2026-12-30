@@ -19,14 +19,15 @@ ROST = {
     'drclaude': 'Iapetus', 'profgemini': 'Algenib',
     'perez': 'Fenrir', 'tomas': 'Puck',
     'chile_rencoret': 'Iapetus', 'chile_urrutia': 'Fenrir',
+    'chile_lagos': 'Puck', 'chile_machuca': 'Charon', 'chile_recabarren': 'Kore', 'chile_fuenzalida': 'Iapetus', 'chile_sjuk': 'Fenrir', 'chile_sjuk_kvinna': 'Aoede',
     'bord_silvestre': 'Algenib', 'bord_ramon': 'Orus', 'bord_kai': 'Puck', 'bord_toro': 'Fenrir', 'bord_practico': 'Charon',
 }
 
 def cell(s):
     return re.sub(r'\s+', ' ', s).replace('|', '/').strip()
 
-def bygg(rader, roller):
-    ut, nr = ['# Fälttåget 1864–1870, för AI Voice Studio', ''], 0
+def bygg(rader, roller, rubrik='Fälttåget 1864–1870, för AI Voice Studio'):
+    ut, nr = ['# ' + rubrik, ''], 0
     for roll in dict.fromkeys(r['roll'] for r in rader):
         mal = APP.index(ROST[roll])
         while nr % len(APP) != mal:
@@ -47,6 +48,21 @@ except Exception:
 nya = [r for r in m['rader'] if r['id'] not in klara]
 open(os.path.join(mapp, 'voicestudio_tillagg.md'), 'w', encoding='utf-8').write(bygg(nya, m['roller']))
 print('voicestudio_tillagg.md', len(nya), 'repliker,', sum(len(r['text']) for r in nya), 'tecken')
+# Uppgraderingen i december 2026: de nya delarna av Chileresan och lägerelden (tts/spanska/del14.json),
+# och sist de fem avbrotten vid elden mitt i närstriden. De fem hör till arkadens röster och ska ligga i ljud/roster/.
+RO = 'in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: '
+VI = 'in Latin American Spanish, a quick, alert and slightly unsettling sharpshooter, Paraguayan accent. Emotion: '
+ELD = [
+    ('eld_rojas_1', 'ask_rojas', 'Esperá, esperá. No nos olvidemos de lo que pasó cuando ella lo vio.', RO + 'amused, enjoying himself, interrupting'),
+    ('eld_rojas_2', 'ask_rojas', 'Se quedó clavada en el lugar. Y dijo, con una voz que nunca le había oído:', RO + 'amused, drawing it out like a storyteller'),
+    ('eld_villalba_1', 'ask_villalba', 'Rojas. Cuidá muy bien esa lengua, carajo.', VI + 'quietly threatening, low and slow, a look that could kill'),
+    ('eld_villalba_2', 'ask_villalba', 'Está bien. Pero andá sabiendo, Rojas: tarde o temprano te voy a dar una trompada.', VI + 'cold and matter-of-fact, a promise rather than a threat'),
+    ('eld_villalba_3', 'ask_villalba', 'Y ahora cuento yo. Lo que pasó después fue esto.', VI + 'firm, taking the story back'),
+]
+del14 = set(json.load(open(os.path.join(ROT, 'tts', 'spanska', 'del14.json'), encoding='utf-8')))
+upp = [r for r in m['rader'] if r['id'] in del14] + [{'id': i, 'roll': ro, 'text': t, 'stil': s} for i, ro, t, s in ELD]
+open(os.path.join(mapp, 'voicestudio_uppgradering.md'), 'w', encoding='utf-8').write(bygg(upp, m['roller'], 'Fälttåget 1864–1870: uppgraderingen (Chileresans nya delar och lägerelden), för AI Voice Studio'))
+print('voicestudio_uppgradering.md', len(upp), 'repliker,', sum(len(r['text']) for r in upp), 'tecken')
 exp = [r for r in m['rader'] if r['id'].startswith('ark_')]
 open(os.path.join(mapp, 'voicestudio_experter.md'), 'w', encoding='utf-8').write(bygg(exp, m['roller']))
 print('voicestudio_experter.md', len(exp), 'repliker,', sum(len(r['text']) for r in exp), 'tecken')

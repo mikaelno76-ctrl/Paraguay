@@ -21,14 +21,14 @@ function st(l) { return (l || []).map(function (t) { return '<p>' + t + '</p>'; 
 function ovKort() {
   var V = AV.lage().ovning, K = V.kort;
   AV.kort('<h2>' + K.rubrik + '</h2>' + st(K.text) + '<ul>' + K.rad.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><p>' + (AV.PEK ? K.pek : K.tang) + '</p>',
-    [{ t: K.start, ja: 1, f: ovSlass }, { t: K.hoppa, f: function () { AV.stat().ovning = { spelad: false, vann: false }; AV.kort('<h2>' + K.rubrik + '</h2>' + st(V.efterKort.hoppade), [{ t: V.vidare, ja: 1, f: AV.vunnet }]); } }]);
+    [{ t: K.start, ja: 1, f: ovSlass }, { t: K.hoppa, f: function () { AV.stat().ovning = { spelad: false, vann: false }; AV.kort('<h2>' + K.rubrik + '</h2>' + st(V.efterKort.hoppade), [{ t: V.vidare, ja: 1, f: AV.vunnet }]); AV.sag(V.efterKort.hoppade); } }]);
 }
 function ovSlass() {
   var EM = window.EliteMelee, A = window.Arkad, V = AV.lage().ovning; AV.stangKort(); AV.Ljud.tyst(); AV.iFinal = true; AV.finalHjalte = 'bloom'; AV.helskarm();
   EM.webglEnabled = !!window.THREE; EM.webglMode = window.THREE ? 'full3d' : 'classic2d';
   window.ArkadOvning.start(V, function (res) {
     stang(); ArkadOvning.stopp(); AV.stat().ovning = res;
-    AV.kort('<h2>' + V.kort.rubrik + '</h2>' + st(V.efterKort[res.vann ? 'vann' : 'forlorade']), [{ t: V.vidare, ja: 1, f: AV.vunnet }, { t: V.igen, f: ovSlass }]);
+    AV.kort('<h2>' + V.kort.rubrik + '</h2>' + st(V.efterKort[res.vann ? 'vann' : 'forlorade']), [{ t: V.vidare, ja: 1, f: AV.vunnet }, { t: V.igen, f: ovSlass }]); AV.sag(V.efterKort[res.vann ? 'vann' : 'forlorade']);
   });
   A.onMenu = function () { stang(); ArkadOvning.stopp(); AV.kort('<h2>' + V.kort.rubrik + '</h2><p>Paus.</p>', [{ t: 'Börja om matchen', ja: 1, f: ovSlass }, { t: V.kort.hoppa, f: function () { AV.stat().ovning = { spelad: false, vann: false }; AV.vunnet(); } }]); };
 }

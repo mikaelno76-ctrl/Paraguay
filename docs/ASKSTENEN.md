@@ -19,6 +19,7 @@ El Pombero har Tupãs åsksten och byter den mot Takedas sake. Det är samma ste
 - **När Villalba berättar avbryter Rojas** precis innan hon ska bekänna sin åtrå till El Pombero. Hon säger åt honom att passa tungan, han fortsätter ändå, och monologen blir hans version av vad hon sade. När El Pombero har nobbat henne lovar hon Rojas en smäll och tar tillbaka berättelsen. Under avbrottet står stridens bild stilla, och elden syns i en liten ruta.
 - **Före berättelsen** står det att den är grov, och man kan hoppa över skrytet och bara få veta hur det gick.
 - Ramen gäller uppdraget Åskstenen. Arkaden (`arkad.html`) och den fria närstriden under Spela fritt är som förut.
+- **Rösterna vid elden** är inte inspelade än. De fyrtio replikerna runt elden står i `docs/tal/voicestudio_uppgradering.md` (filerna `ask_eld_*`, till `ljud/tal/`). De fem replikerna i avbrottet mitt i striden står sist i samma manus och i `docs/ROSTMANUS_arkad.md` (filerna `eld_*`, till `ljud/roster/`). Tills de finns visas texten, och avbrottet läses av telefonens talsyntes som resten av arkaden.
 - **Efter två förluster** på samma moment går det att hoppa vidare.
 - Uppdraget sparas mellan momenten i webbläsaren.
 

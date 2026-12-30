@@ -90,7 +90,7 @@ Var spelaren står sparas efter varje del (`falttag_chile_v1`, med versionen 2 i
 | `js/narstrid/arkad_ovning.js` | Vänskapsmatchen. Allt den ändrar i närstriden gäller bara medan den pågår. |
 | `js/falttag/ft_chile.js` | Gången: kärnan, inbjudningarna, efterorden och minnena (`opt.minne`) |
 | `js/falttag/ft_krig_ui.js` | Minnena på krigsskärmen och i uppdragskortet (`CHM`) |
-| `tts/tillagg_chile.js`, `tts/spanska/del11.json`, `del13.json` | Röstmanuset: de gamla delarna och presentationen på spanska |
+| `tts/tillagg_chile.js`, `tts/spanska/del11.json`, `del13.json`, `del14.json` | Röstmanuset: de gamla delarna, presentationen och de nya delarna på spanska |
 | `test/chile_test.js`, `test/chile_utfylld_test.js` | Att manuset hänger ihop, att övningarna alltid tar slut, att de riktiga momenten är orörda, att varje inbjudan tål ett nej, och att minnena pekar på moment som finns |
 
 En övning öppnas ensam med `falttag.html?moment=chile&minne=lakare` (också `logn`, `kallare`, `maskin`, `tork`, `order`, `slag`, `vakten`, `sjo`).
@@ -114,7 +114,9 @@ De tre knepen mot lögner är förenklade. Presidenten säger själv att inget a
 
 ## Inte gjort
 
-- Rösterna till det nya är inte inspelade. Presentationens arton repliker ligger i röstmanuset (`docs/tal/voicestudio_tillagg.md`). Replikerna i rådgivarnas rum, källaren, sjukhuset och matchen, och de nya raderna i inbjudningarna, minnena och avskedet, finns inte i röstmanuset än.
+- Rösterna till det nya är inte inspelade, men allt står i röstmanuset. `docs/tal/voicestudio_uppgradering.md` har bara det nya (189 repliker: rådgivarna, källaren, sjukhuset, matchen, inbjudningarna, minnena, avskedet, och lägerelden i Åskstenen). `docs/tal/voicestudio_tillagg.md` har allt som ännu inte är inspelat, det nya inräknat. Spanskan till det nya ligger i `tts/spanska/del14.json`.
+- Spelet läser upp raderna så snart filerna finns: sagans stycken som förut, källarens repliker och rop, den sjukes ord och det man ser vid sängen, doktorns ord och raderna efter matchen. Den som svarar vid en säng avbryter uppläsningen av fallet.
+- Avskedsrepliken som räknar upp vad man har gjort har röst i tre fall: allt, inget, och de fyra gamla övningarna. Andra blandningar visas som text utan röst, eftersom meningen sätts ihop efter vad spelaren valde.
 - Ljudet har ingen lyssnat på, och ingen riktig telefon är provad.
 - Orderövningen är inte provad med en riktig AI-modell, bara med nyckelorden.
 - Ingen människa har spelat den nya resan.

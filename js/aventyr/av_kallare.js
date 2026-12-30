@@ -121,7 +121,7 @@ function malet() { AV.mal((hjalp ? TX.mal.hjalp : fas === 'in' ? TX.mal.in : TX.
 function slack(fran) { var ord = facklor.slice().sort(function (a, b) { return Math.hypot(a.x - W.sp.x, a.z - W.sp.z) - Math.hypot(b.x - W.sp.x, b.z - W.sp.z); }); ord.forEach(function (f, n) { W.om(fran + .5 + n * .22, function () { f.pa = 0; f.e.visible = false; if (n % 3 === 0) L.steg(1.4, 'sten'); }); }); }
 function tog() {
   fas = 'ut'; ft = 0; scen.remove(flaska); if (L.hitta) L.hitta(); AV.stor(TX.flaskan, 2.2);
-  W.om(2.6, function () { AV.stor(TX.draget, 3.2); if (L.port) L.port(); W.skak = .5; }); slack(2.6);
+  W.om(2.6, function () { AV.stor(TX.draget, 3.2); AV.sag(TX.draget); if (L.port) L.port(); W.skak = .5; }); slack(2.6);
   W.om(4.4, function () { malet(); });
 }
 M.steg = function (dt, prat) {

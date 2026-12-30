@@ -53,6 +53,11 @@ satt('lt', 'ask_rop_fri_1 ask_rop_fri_2 ask_lager_rop_bom ask_tempel_rop_dorr');
 satt('torr', 'ask_djungel_rop_avadod ask_tempel_rop_forsta ask_tempel_rop_spjut ask_tempel_rop_bossa ask_tempel_rop_fyllt ask_tempel_rop_kapten');
 satt('lu', 'ask_djungel_rop_marke ask_tempel_rop_sol ask_tempel_rop_mane ask_tempel_rop_bada ask_tempel_rop_last');
 satt('mi', 'ask_tempel_rop_hopp');
+// lägerelden: torrt skryt, och var och en på sitt sätt
+satt('torr', 'ask_eld_*');
+satt('lu', 'ask_eld_intro_1 ask_eld_takeda_b1 ask_eld_takeda_b3'); satt('all', 'ask_eld_intro_2 ask_eld_sist_2'); satt('myst', 'ask_eld_intro_4 ask_eld_arandu_b1 ask_eld_arandu_b3 ask_eld_arandu_s2 ask_eld_sist_1');
+satt('st', 'ask_eld_intro_3 ask_eld_rojas_b1 ask_eld_rojas_b3 ask_eld_rojas_s2 ask_eld_villalba_b1 ask_eld_gomez_b1 ask_eld_sist_3'); satt('road', 'ask_eld_rojas_b2_x ask_eld_bloom_b2 ask_eld_villalba_b2 ask_eld_villalba_s1 ask_eld_gomez_b2');
+satt('ir', 'ask_eld_villalba_b3'); satt('hot', 'ask_eld_villalba_s2'); satt('mi', 'ask_eld_rojas_s1 ask_eld_rojas_s3 ask_eld_arandu_b2 ask_eld_arandu_s1'); satt('forv', 'ask_eld_takeda_b2 ask_eld_takeda_s1 ask_eld_bloom_s1');
 // sjukhuset
 satt('all', 'sjh_*');
 satt('tt', 'sjh_in2 sjh_lager2'); satt('va', 'sjh_liten sjh_ut2 sjh_vag3 sjh_vag5 sjh_kast sjh_lyft1 sjh_lyft2');
