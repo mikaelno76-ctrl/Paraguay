@@ -651,7 +651,7 @@ function tryck(ev) {
   else if (a === 'mo2' && n.svarBana) startaMoment(n, n.svarBana.spel);
   else if (a === 'mo-forbi') avgor(null);
   else if (a === 'strid') { if (FT.Tal) FT.Tal.tyst(); AV.starta({ fritt: true, strid: true, klar: function () { rita(); } }); }
-  else if (a === 'mofritt') { var sp0 = b.getAttribute('data-s'), mt = b.getAttribute('data-m'); FT.Mo.starta(sp0, { fritt: true, uppdrag: !!K.UPPDRAG.filter(function (u) { return u.moment === sp0; })[0], krig: krigInfo(mt ? { mottagare: mt } : null, true), klar: function () { rita(); } }); }
+  else if (a === 'mofritt') U.spelaFritt(b.getAttribute('data-s'), b.getAttribute('data-m'));
   else if (a === 'las') { if (FT.Tal) FT.Tal.foljd(K.tal(n)); }
   else if (a === 'slutlas') { if (FT.Tal) FT.Tal.foljd(b.getAttribute('data-ids').split(',')); }
   else if (a === 'val') {
@@ -690,6 +690,19 @@ function tryck(ev) {
   else if (a === 'om-ja') { borjaOm(); if (FT.Krita && !TEST) FT.Krita.prolog({ knapp: 'Vidare ›', klar: function () { if (!S.slut && K.nu(S).krita) avgor(null); } }); }
 }
 document.addEventListener('click', tryck);
+
+// Fritt spel utan knapp: samma start som knapparna under Spela fritt. Används av direktlänkarna (ft_direkt.js).
+U.spelaFritt = function (spel, mottagare, extra) {
+  var o = { fritt: true, uppdrag: !!K.UPPDRAG.filter(function (u) { return u.moment === spel; })[0], krig: krigInfo(mottagare ? { mottagare: mottagare } : null, true), klar: function () { rita(); } };
+  if (extra) for (var k in extra) o[k] = extra[k];
+  return FT.Mo.starta(spel, o);
+};
+// Ett slut utan att ha spelat dit. Ingenting sparas, och raden om "ditt krig" räknas på det sparade kriget.
+U.slutFritt = function (typ) {
+  if (!K.SLUT[typ]) return false;
+  slutSkarm(typ, typ === 'dolt' ? null : { typ: typ, ar: { svard: 1868, bordet: 1867, folket: 1869, mildare: 1869, historia: 1870 }[typ] });
+  return true;
+};
 
 U.hela = HELA;
 U._test = {
