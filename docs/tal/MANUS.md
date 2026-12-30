@@ -14,13 +14,13 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 - Obs: OpenAI stänger de gamla tal-modellerna (`gpt-4o-mini-tts`, `tts-1`) den 6 januari 2027. Deras dokumentation hänvisar till `gpt-realtime-2.1-mini` i Realtime API.
 - Filen `manus.json` har samma innehåll som maskinläsbar lista.
 
-**Omfång:** 1231 repliker, 120 120 tecken, ungefär 143 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
+**Omfång:** 1240 repliker, 121 622 tecken, ungefär 145 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
 
 ## Röster
 
 | Roll | Kön | Röst i Gemini | Hur rösten ska låta | Repliker |
 |---|---|---|---|---|
-| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 778 |
+| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 784 |
 | Jefe de la Escuadra (kommendör Meza) | man | Iapetus | in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent | 5 |
 | Comandante en Jefe (generalen från López stab) | man | Algenib | in a dry, sardonic and blunt tone, unhurried and amused, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 2 |
 | Utkiken | man | Puck | shouting urgently from a ship mast at night, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 4 |
@@ -30,7 +30,7 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 | Eldaren | man | Umbriel | defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 1 |
 | Teniente Rojas (Åskstenen) | man | Orus | in Swedish, dry and laconic officer, deadpan, a slight Spanish accent | 41 |
 | Sargento Bloom (Åskstenen) | man | Charon | in Swedish, a huge calm blacksmith, very deep voice, few words, deadpan, a slight Spanish accent | 13 |
-| Capitana Gómez (Åskstenen) | kvinna | Kore | in Swedish, a brisk and sarcastic army doctor, impatient, a slight Spanish accent | 20 |
+| Capitana Gómez (Åskstenen) | kvinna | Kore | in Swedish, a brisk and sarcastic army doctor, impatient, a slight Spanish accent | 23 |
 | Cabo Villalba (Åskstenen) | kvinna | Leda | in Swedish, a quick, alert and slightly unsettling sharpshooter, a slight Spanish accent | 25 |
 | Payé Arandú (Åskstenen) | man | Enceladus | in Swedish, an old healer, slow, breathy and mysterious, with dry humour, a slight Spanish accent | 14 |
 | Sensei Takeda (Åskstenen) | man | Schedar | in Swedish, a composed old samurai, precise and unhurried, a slight Japanese accent | 6 |
@@ -3206,6 +3206,44 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 >
 > *I verkligheten kom koleran till båda sidors läger våren 1867. Att den sprids med vattnet hade John Snow visat i London 1854, men få läkare trodde honom ännu.*
 
+## Febrarna
+
+**Berättaren** · kvinna · **allvarlig** · `inl_febrar_1`
+
+> Primavera de mil ochocientos sesenta y siete. El cólera llegó primero al campamento de Paso Pucú, pero no está solo. La gente se enferma de tres maneras distintas, y los practicantes a todo le dicen fiebre.
+>
+> *Våren 1867. Koleran kom först till lägret vid Paso Pucú, men den är inte ensam. Folk insjuknar på tre olika sätt, och fältskärerna säger feber om allt.*
+
+**Berättaren** · kvinna · **allvarlig** · `inl_febrar_2`
+
+> La capitana Gómez tiene un libro de medicina, doce compañías y dos cuadrillas de trabajo por día. Cada enfermedad tiene su propio camino para entrar al campamento, y quien cura la enfermedad equivocada en la compañía equivocada ha perdido un día.
+>
+> *Capitana Gómez har en läkarbok, tolv kompanier och två arbetslag om dagen. Varje sjukdom har sin egen väg in i lägret, och den som botar fel sjukdom i fel kompani har slösat en dag.*
+
+**Berättaren** · kvinna · **allvarlig** · `inl_febrar_3`
+
+> Quien salga de esta le habrá enseñado al campamento a cargar a sus enfermos. En las batallas que vienen, la primera tropa que se quiebre será llevada al hospital de campaña, y volverá.
+>
+> *Den som klarar det här har lärt lägret att bära sina sjuka. I slagen efteråt bärs den första trupp som bryts till fältsjukhuset, och den kommer tillbaka.*
+
+**Berättaren** · kvinna · **lugn** · `slutkort_febrar_1`
+
+> Las cuadrillas de camilleros que cargaron enfermos entre las carpas toda la primavera salen a campaña con el ejército. En cada batalla, la primera tropa que se quiebre será llevada al hospital de campaña, y a los tres turnos, tres de cada diez vuelven a la fila.
+>
+> *Bärarlagen som bar sjuka mellan tälten hela våren följer med i fält. I varje slag bärs den första trupp som bryts till fältsjukhuset, och efter tre rundor går tre av tio i ledet igen.*
+
+**Berättaren** · kvinna · **lugn** · `slutkort_febrar_2`
+
+> Los camilleros nunca llegaron a ser cuadrillas. La evacuación tendrá que esperar.
+>
+> *Bärarlagen hann aldrig bli några lag. Evakueringen får vänta.*
+
+**Berättaren** · kvinna · **lugn** · `slutkort_febrar_3`
+
+> En la realidad, en esta guerra murieron más de enfermedad que de bala. Nadie sabía entonces que el chucho venía con los mosquitos y el tifus con los piojos. Pero quien sacó las carpas del estero e hirvió la ropa salvó vidas igual.
+>
+> *I verkligheten dog fler i det här kriget av sjukdom än av kulor. Ingen visste då att frossan kom med myggen och fläckfebern med lössen. Men den som flyttade tälten från sumpen och kokade kläderna räddade liv ändå.*
+
 ## Passagen
 
 **Berättaren** · kvinna · **allvarlig** · `inl_passagen_1`
@@ -3295,6 +3333,26 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 > En la realidad, los últimos cruzaron el río el veinticuatro de julio sin que los sitiadores notaran nada. El cinco de agosto, el coronel Martínez se rindió en Laguna Verá con algo más de mil trescientos hombres, mujeres y niños. El mariscal lo llamó traición, y fue la esposa del coronel quien pagó por ello.
 >
 > *I verkligheten var de sista över floden den 24 juli utan att belägrarna hade märkt något. Den 5 augusti gav sig överste Martínez vid Laguna Verá med drygt 1 300 man, kvinnor och barn. Marskalken kallade det förräderi, och det var överstens hustru som fick betala för det.*
+
+## Febrarna
+
+**Capitana Gómez (Åskstenen)** · kvinna · **allvarlig** · `febrar_symtom_kolera`
+
+> Evacuaciones como agua, sin parar, calambres en las pantorrillas y los ojos hundidos. Sin fiebre.
+>
+> *Vattentunna tömningar utan uppehåll, kramper i vaderna och insjunkna ögon. Ingen feber.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **allvarlig** · `febrar_symtom_frossa`
+
+> Escalofríos que hacen castañetear los dientes, después calor y sudor. Se pasa, y vuelve al tercer día.
+>
+> *Frossa så att tänderna skallrar, sedan hetta och svett. Det går över, och kommer igen på tredje dagen.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **allvarlig** · `febrar_symtom_flack`
+
+> Fiebre alta y pareja durante días. Manchas rojas en el pecho y la espalda, y de noche deliran.
+>
+> *Jämn, hög feber i dagar. Röda prickar över bröst och rygg, och de yrar om nätterna.*
 
 ## Natten i Chacoskogen
 

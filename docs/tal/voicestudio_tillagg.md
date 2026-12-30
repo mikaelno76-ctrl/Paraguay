@@ -14,6 +14,12 @@
 |---|---|---|
 | krig_chile_1 | Siete meses antes de que el vapor fuera llevado a Asunción todavía había paz, y cruzaste los Andes a caballo con cuatro soldados para hablar con el presidente de Chile. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
 | krig_chile_2 | Fueron tres días en Santiago y Valparaíso: una conversación, una lancha a vapor que no quería andar, un tendedero en una playa, un ejercicio con tiros de fogueo y otro con sacos de algodón. Y en una taberna del puerto había un hombre con dos espadas. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| inl_febrar_1 | Primavera de mil ochocientos sesenta y siete. El cólera llegó primero al campamento de Paso Pucú, pero no está solo. La gente se enferma de tres maneras distintas, y los practicantes a todo le dicen fiebre. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| inl_febrar_2 | La capitana Gómez tiene un libro de medicina, doce compañías y dos cuadrillas de trabajo por día. Cada enfermedad tiene su propio camino para entrar al campamento, y quien cura la enfermedad equivocada en la compañía equivocada ha perdido un día. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| inl_febrar_3 | Quien salga de esta le habrá enseñado al campamento a cargar a sus enfermos. En las batallas que vienen, la primera tropa que se quiebre será llevada al hospital de campaña, y volverá. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| slutkort_febrar_1 | Las cuadrillas de camilleros que cargaron enfermos entre las carpas toda la primavera salen a campaña con el ejército. En cada batalla, la primera tropa que se quiebre será llevada al hospital de campaña, y a los tres turnos, tres de cada diez vuelven a la fila. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| slutkort_febrar_2 | Los camilleros nunca llegaron a ser cuadrillas. La evacuación tendrá que esperar. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| slutkort_febrar_3 | En la realidad, en esta guerra murieron más de enfermedad que de bala. Nadie sabía entonces que el chucho venía con los mosquitos y el tifus con los piojos. Pero quien sacó las carpas del estero e hirvió la ropa salvó vidas igual. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | mo_natten_ed639b | El monte empieza donde deja de alumbrar el último fuego del campamento. El cabo Ayala se detiene en la orilla. No piensa dar un paso más, y no le da vergüenza. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | mo_natten_7e9bf1 | La patrulla era de cuatro hombres, dice. El sargento Benítez y tres muchachos de Caazapá. Iban a buscar leña. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | mo_natten_7cafd6 | Un soldado viejo te alcanza el farol. Tres cosas, teniente. Nunca conteste cuando silben. Nunca diga su nombre después de que oscurece. Y el que saca algo del monte, algo deja. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
@@ -516,7 +522,20 @@
 | bord_n_practico_sarad | Práctico está herido. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
 | bord_n_practico_faller | Práctico cae. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: grieving, very slow and quiet, long pauses |
 
-## –
+## Capitana Gómez (Åskstenen)
+
+| filnamn | replik | regi |
+|---|---|---|
+| febrar_symtom_kolera | Evacuaciones como agua, sin parar, calambres en las pantorrillas y los ojos hundidos. Sin fiebre. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: serious and deliberate |
+| febrar_symtom_frossa | Escalofríos que hacen castañetear los dientes, después calor y sudor. Se pasa, y vuelve al tercer día. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: serious and deliberate |
+| febrar_symtom_flack | Fiebre alta y pareja durante días. Manchas rojas en el pecho y la espalda, y de noche deliran. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: serious and deliberate |
+| chile_b578be | Tenemos uno igual en casa. Usted ya viajó en él. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
+| chile_7073ad | Fuera la levita. El que anda mojado con este viento mañana está con fiebre, y entonces soy yo la que no duerme. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
+| chile_c69b11 | En campaña mueren más de humedad y de mugre que de balas. Un soldado con la ropa seca se mantiene sano. Por eso una compañía levanta sus tendederos antes que cualquier otra cosa. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
+| chile_efabf6 | Dos postes con horqueta, un travesaño entre ellos, y los pies clavados para que el viento no se lo lleve. Después colgamos lo mojado y vemos si aguanta. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
+| chile_26e605 | Dibújelo. En casa cada compañía tiene que poder levantar uno igual. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
+| chile_3650f0 | En campaña tendrá más intentos. Acuérdese de qué cedió primero. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
+| chile_4664e0 | La botella estaba en el medio de la mesa. Esperaba que usted le sirviera a él. El presidente lo habría visto en dos segundos. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
 
 ## –
 
@@ -695,17 +714,7 @@
 
 ## –
 
-## Capitana Gómez (Åskstenen)
-
-| filnamn | replik | regi |
-|---|---|---|
-| chile_b578be | Tenemos uno igual en casa. Usted ya viajó en él. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
-| chile_7073ad | Fuera la levita. El que anda mojado con este viento mañana está con fiebre, y entonces soy yo la que no duerme. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
-| chile_c69b11 | En campaña mueren más de humedad y de mugre que de balas. Un soldado con la ropa seca se mantiene sano. Por eso una compañía levanta sus tendederos antes que cualquier otra cosa. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
-| chile_efabf6 | Dos postes con horqueta, un travesaño entre ellos, y los pies clavados para que el viento no se lo lleve. Después colgamos lo mojado y vemos si aguanta. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
-| chile_26e605 | Dibújelo. En casa cada compañía tiene que poder levantar uno igual. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
-| chile_3650f0 | En campaña tendrá más intentos. Acuérdese de qué cedió primero. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
-| chile_4664e0 | La botella estaba en el medio de la mesa. Esperaba que usted le sirviera a él. El presidente lo habría visto en dos segundos. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
+## –
 
 ## –
 

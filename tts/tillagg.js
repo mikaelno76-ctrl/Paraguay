@@ -124,7 +124,7 @@ module.exports = function (FT, roller, lagg) {
 
   // ── Momentens inledningar och slutkort ──
   var fs = require('fs'), path = require('path');
-  [['ft_kolera_ui.js', 'Koleran'], ['ft_passagen.js', 'Passagen'], ['ft_kanoter.js', 'Kanoterna'], ['ft_festen.js', 'Befästningen']].forEach(function (x) {
+  [['ft_kolera_ui.js', 'Koleran'], ['ft_febrar_ui.js', 'Febrarna'], ['ft_passagen.js', 'Passagen'], ['ft_kanoter.js', 'Kanoterna'], ['ft_festen.js', 'Befästningen']].forEach(function (x) {
     var k = fs.readFileSync(path.join(__dirname, '..', 'js', 'falttag', x[0]), 'utf8'), m = k.match(/\n\s*intro: (\[.*\]),?\s*\n/);
     if (!m) throw new Error('Ingen inledning i ' + x[0]);
     var intro = new Function('ensam', 'MALNAMN', 'return ' + m[1])(false, 'pansarskeppet'), mn = x[0].slice(3, -3).replace('_ui', '');
@@ -132,6 +132,10 @@ module.exports = function (FT, roller, lagg) {
     var n = 0, re = /rader(?:\.push\(|: \[)'((?:[^'\\]|\\.)*)'(?=\)|\]|, ')/g, t;
     while ((t = re.exec(k))) S('slutkort_' + mn + '_' + (++n), x[1], 'berattare', 'lu', t[1].replace(/\\'/g, "'"), x[0]);
   });
+
+  // ── Febrarna: Capitana Gómez läser symtomen när hon har undersökt ett kompani ──
+  var Fb = require('../js/falttag/ft_febrar.js');
+  Fb.SLAG.forEach(function (d) { S('febrar_symtom_' + d, 'Febrarna', 'ask_gomez', 'all', Fb.SJUK[d].symtom, 'ft_febrar.js'); });
 
   // ── De nya uppdragens texter (tilläggsbatchen) ──
   // Meningarna plockas ur momentens källkod och får ett id efter sin egen text, så att id:t står sig

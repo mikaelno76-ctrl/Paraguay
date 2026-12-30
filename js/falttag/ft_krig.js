@@ -239,12 +239,14 @@ var N = [
 
   // ── Akt III: Humaitá ──
   { id: 'koleran', akt: 2, typ: 'moment', hist: 'taktisk', spel: 'kolera', namn: 'Koleran', datum: 'våren 1867', ym: [1867, 4],
+    svarBana: { spel: 'febrar', knapp: 'Den svåra banan: febrarna ›', text: 'Tre sjukdomar på en gång. Den som klarar den lär lägret att bära sina sjuka, och det blir evakuering i slagen.' },
     kort: 'Koleran kommer till lägren på båda sidor om linjerna. Ingen vet varför folk dör. Hitta mönstret innan lägret töms.',
-    svar: 'En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna får högre motivation, eftersom de känner att de är de goda, och fiendens soldater förlorar 5, så att de träffar sämre. Den som tiger möter en uttunnad fiende i nästa slag. Se docs/KOLERAN.md. Byggt.',
+    svar: 'En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna får högre motivation, eftersom de känner att de är de goda, och fiendens soldater förlorar 5, så att de träffar sämre. Den som tiger möter en uttunnad fiende i nästa slag. Vid sidan av finns en svår bana, febrarna: kolera, frossa och fläckfeber på en gång, som följer vattnet, marken och filtarna. Den som klarar den lär sig evakuering: i varje slag bärs den första trupp som bryts till fältsjukhuset och kommer tillbaka efter tre rundor med tre tiondelar av styrkan. Se docs/KOLERAN.md. Byggt.',
     efter: function (S, g, x, not) {
       var d = S.mom.koleran;
       if (sg(g)) poang(S, 'folk', 1, not, 'lägren höll sig friska');
       S.flag.vattnet = d ? !!d.lost : sg(g);
+      if (d && d.evak) { S.flag.evak = 1; not.push('Bärarlagen från febrarna följer med i fält. I varje slag bärs den första trupp som bryts till fältsjukhuset, och efter tre rundor går tre av tio i ledet igen.'); }
       if (S.flag.vattnet) not.push('Capitana Gómez hade rätt: det var vattnet. På andra sidan linjerna dör de fortfarande, och ingen där vet varför.');
     },
     till: function (S, g, x, not) { return S.flag.vattnet ? 'val_budet' : efterKoleran(S, x, not); } },

@@ -93,7 +93,7 @@ UI.starta = function (id) {
   var sc = FT.SCEN[id]; aktuell = id; if (ov && !sc.ovning) ov = null; if (ov) { ov.steg = {}; ov.res = null; }
   var dk = puls();
   var kb = FT.KrigUI ? FT.KrigUI.bonus(id) : 0;   // läget i kriget ger fler eller färre prestige
-  G = FT.nytt(sc, { niva: ov ? 0 : spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null });
+  G = FT.nytt(sc, { niva: ov ? 0 : spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, evak: !ov && !!(FT.KrigUI && FT.KrigUI.evak && FT.KrigUI.evak()), bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null });
   if (!ov && window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal(spar.res[id] ? 'slag_omspel' : 'slag_start'); if (spar.niva === 2) Pulsen.signal('niva_svar'); }
   sel = null; rv = null; mal = []; sikte = null; info = null; fx = []; las = false; slutTryck = 0;
   G.enh.forEach(synka);
@@ -219,18 +219,19 @@ var HAND = {
     var doda = []; if (e.dDod) doda.push(D); if (e.aDod) doda.push(A);
     for (i = 0; i < doda.length; i++) {
       var u = doda[i]; rokMoln(u.vx, u.vy, 8, 26);
-      toast(u.namn + (e.kapitulerar && u === D ? (u.T.tung ? ': batteriet är taget' : ' ger sig') : ' är utslaget'), 2200);
+      toast(u.namn + (e.evak === u.id ? ' bryts. Bärarna tar de sårade till fältsjukhuset' + (G.evak && G.evak.pa ? ', och i tur ' + G.evak.pa.tur + ' är de som kan gå tillbaka.' : '.') : e.kapitulerar && u === D ? (u.T.tung ? ': batteriet är taget' : ' ger sig') : ' är utslaget'), e.evak === u.id ? 3400 : 2200);
       await tween(420, function (k) { u.va = 1 - k; }); u._dor = false;
     }
     A._visa = D._visa = false; await vanta(120);
   },
   forst: async function (e) {
-    toast(e.text, 3600); L.signal();
+    if (e.evak) baner('');      // motståndarens drag är över, och skylten skulle täcka texten
+    toast(e.text, e.evak ? 4200 : 3600); L.signal();
     if (FT.Tal) { var ft = (G.scen.forst_trupper || []).filter(function (f) { return f.text === e.text; })[0]; if (ft) FT.Tal.spela('forst_' + G.scen.id + '_' + ft.tur, { avbryt: true }); }
     var forsta = FT.enhet(G, e.ids[0]); e.ids.forEach(function (id) { var u = FT.enhet(G, id); synka(u); u.va = 0; });
     if (forsta.sida === G.spelare || forsta.synlig) await kameraTill(forsta.vx, forsta.vy);
     await tween(600, function (k) { e.ids.forEach(function (id) { FT.enhet(G, id).va = k; }); });
-    await vanta(500);
+    await vanta(e.evak ? 2200 : 500);      // de som kommer från fältsjukhuset har ingen röst som läser: texten får stå kvar
   },
   fyll: async function (e) { var u = FT.enhet(G, e.id); if (u.sida === G.spelare) { tal(u, 'ammunition +' + e.n, '#bfe8ff'); L.klick(); await vanta(160); } },
   forstark: async function (e) { var u = FT.enhet(G, e.id); u.vs = u.str; if (u.sida === G.spelare || u.synlig) { tal(u, 'förstärkt +' + e.n, '#b6ffb0'); L.klick(); await vanta(160); } },

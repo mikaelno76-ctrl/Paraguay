@@ -98,6 +98,7 @@ FT.nytt = function (scen, opt) {
     prestige: { py: (scen.prestige && scen.prestige.py) || 0, al: (scen.prestige && scen.prestige.al) || 0 },
     rnd: FT.rng(opt.seed == null ? (Date.now() & 0xffffff) : opt.seed), prnd: FT.rng(777), forlust: { py: 0, al: 0 }, start: { py: 0, al: 0 } };
   G.sida = G.forst;
+  if (opt.evak) G.evak = { kvar: 1, pa: null, nyss: null };      // evakueringen, lärd i lägret med febrarna: högst en trupp per slag
   for (r = 0; r < H; r++) {
     if (scen.karta[r].length !== W) throw new Error(scen.id + ': kartrad ' + r + ' har fel längd (' + scen.karta[r].length + ' i stället för ' + W + ')');
     for (q = 0; q < W; q++) { var ch = scen.karta[r][q]; if (!FT.TERR[ch]) throw new Error(scen.id + ': okänt terrängtecken "' + ch + '" på ' + q + ',' + r); G.terr.push(ch); G.vag.push(0); G.at.push(null); }
@@ -125,7 +126,7 @@ FT.nyEnhet = function (G, s) {
   var T = FT.TYP[s[0]], o = s[4] || {};
   if (!T) throw new Error('Okänd förbandstyp ' + s[0]);
   var u = { id: G.nid++, typ: s[0], T: T, nat: T.nat, sida: FT.NAT[T.nat].sida, namn: s[1], q: s[2], r: s[3], str: o.str || 10, exp: o.exp || 0, ent: 0,
-    ammo: T.ammo, moved: false, fired: false, supp: 0, alive: true, face: FT.NAT[T.nat].sida === 'py' ? 1 : -1, res: !!o.res, kol: o.kol || '', karna: o.karna || null, synlig: false };
+    str0: o.str || 10, ammo: T.ammo, moved: false, fired: false, supp: 0, alive: true, face: FT.NAT[T.nat].sida === 'py' ? 1 : -1, res: !!o.res, kol: o.kol || '', karna: o.karna || null, synlig: false };
   if (u.sida !== G.spelare) { if (G.niva === 0) u.str = Math.max(3, u.str - 2); if (G.niva === 2) u.exp += 100; }
   var p = narmastFri(G, u, u.q, u.r); u.q = p[0]; u.r = p[1]; u.post = [u.q, u.r];
   u.ent = Math.min(FT.maxEnt(G, u), (FT.terr(G, u.q, u.r).ent || 0) + (o.grav || 0));
@@ -357,7 +358,15 @@ FT.uppskatta = function (G, A, D, n, o) {
   s.aF /= n; s.dF /= n; s.dS /= n; s.dod /= n; s.adod /= n; return s;
 };
 
-function doda(G, u) {
+// Evakuering: spelarens första utplånade trupp i slaget bärs i stället till fältsjukhuset och kommer tillbaka efter tre rundor
+// med tre tiondelar av sin styrka. Den som har gett sig (kapit) går i fångenskap och kommer inte tillbaka.
+FT.EVAK = { rundor: 3, andel: 0.3 };
+FT._doda = function (G, u, kapit) { doda(G, u, kapit); };      // för provspelarna
+function doda(G, u, kapit) {
+  if (G.evak && G.evak.kvar > 0 && u.sida === G.spelare && !kapit && !u.aterkom) {
+    G.evak.kvar--; G.evak.nyss = u.id;
+    G.evak.pa = { tur: G.tur + FT.EVAK.rundor, namn: u.namn, s: [u.typ, u.namn, u.post ? u.post[0] : u.q, u.post ? u.post[1] : u.r, { str: Math.max(1, Math.round(FT.EVAK.andel * (u.str0 || 10))), exp: u.exp, kol: u.kol, karna: u.karna }] };
+  }
   u.alive = false; u.str = 0; G.at[u.r * G.W + u.q] = null;
   G.prestige[andra(u.sida)] += Math.round(u.T.kost / 2);
 }
@@ -388,9 +397,10 @@ FT.strid = function (G, A, D, o) {
       G.at[D.r * W + D.q] = null; D.q = bast[0]; D.r = bast[1]; G.at[D.r * W + D.q] = D; D.ent = Math.min(FT.maxEnt(G, D), FT.terr(G, D.q, D.r).ent || 0);
       ev.retratt = bast;
     } else if (D.T.tenaz && D.T.mov > 0) { D.str -= 1; G.forlust[D.sida]++; ev.fast = true; if (D.str <= 0) { doda(G, D); ev.dDod = true; } }
-    else { G.forlust[D.sida] += D.str; doda(G, D); ev.dDod = true; ev.kapitulerar = true; }
+    else { G.forlust[D.sida] += D.str; doda(G, D, true); ev.dDod = true; ev.kapitulerar = true; }
   }
   ev.aEfter = A.str; ev.dEfter = D.str;
+  if (G.evak && G.evak.nyss != null) { ev.evak = G.evak.nyss; G.evak.nyss = null; }      // den som föll bärs till fältsjukhuset
   G.angra = null;
   FT.synfalt(G);
   return ev;
@@ -438,6 +448,11 @@ FT.slutaTur = function (G) {
   if (helTur) { G.tur++; if (G.scen.vader && G.scen.vader[G.tur]) { G.vader = G.scen.vader[G.tur]; ev.push({ t: 'vader', vader: G.vader }); } }
   G.sida = nasta;
   G.enh.forEach(function (u) { if (u.sida === nasta) { u.moved = false; u.fired = false; } });
+  if (G.evak && G.evak.pa && nasta === G.spelare && G.tur >= G.evak.pa.tur) {      // tillbaka från fältsjukhuset, till platsen där truppen stod när slaget började
+    var ev0 = G.evak.pa, ny = FT.nyEnhet(G, ev0.s); ny.aterkom = true; ny.str0 = ny.str; G.evak.pa = null;
+    G.start[ny.sida] -= ny.str; G.forlust[ny.sida] = Math.max(0, G.forlust[ny.sida] - ny.str);      // de räknades som förlorade när truppen bröts
+    ev.push({ t: 'forst', sida: nasta, text: ev0.namn + ' kommer tillbaka från fältsjukhuset: tre av tio går i ledet igen.', ids: [ny.id], evak: true });
+  }
   (G.scen.forst_trupper || []).forEach(function (f, i) {
     if (f.tur !== G.tur || f.sida !== nasta || G.forstKlar[i]) return;
     G.forstKlar[i] = true;

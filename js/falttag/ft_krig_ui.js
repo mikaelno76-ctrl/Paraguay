@@ -109,6 +109,7 @@ U.vantar = function () { return K.vantar(S); };
 // Läget ger fler eller färre prestige i slaget som står på tur
 U.bonus = function (id) { return U.arNu(id) ? K.PRESTIGE_PER_LAGE * S.lage + 4 * S.mot.egen + K.INSATS_PRESTIGE * K.insatsNu(S) + ((ext().allierade || {}).chile ? K.CHILE_PRESTIGE : 0) : 0; };
 U.ettForsok = function (id) { return U.arNu(id) && K.ettForsok(K.nod(id)); };
+U.evak = function () { return !!(S && S.flag && S.flag.evak); };      // evakueringen, lärd i lägret med febrarna
 U.mot = function (id) { return id == null || U.arNu(id) ? { egen: S.mot.egen, fiende: S.mot.fiende, tunn: S.tunn } : { egen: 0, fiende: 0, tunn: 0 }; };
 U.data = function (id, data) { var ok = K.momData(S, id, data); if (ok) spara(); return ok; };
 U.lageRad = function (id) {
@@ -219,8 +220,8 @@ function krigInfo(n, fritt) {
     res: fritt ? {} : JSON.parse(JSON.stringify(S.res)), lage: fritt ? 0 : S.lage, tek: tek(fritt), mottagare: n && n.mottagare, arg: fritt ? [] : S.arg.slice(), variant: n && n.variant,
     elit: fritt ? { niva: { rojas: 2, villalba: 2, bloom: 2, gomez: 2, takeda: 2 }, skadad: null, saker: Object.keys(K.SAKER), xp: {} } : K.elitNu(S), upp: fritt ? {} : JSON.parse(JSON.stringify(S.upp)), val: fritt ? {} : JSON.parse(JSON.stringify(S.val)) };
 }
-function startaMoment(n) {
-  FT.Mo.starta(n.spel, { nod: n.id, krig: krigInfo(n, false), klar: function (res) {
+function startaMoment(n, spel) {
+  FT.Mo.starta(spel || n.spel, { nod: n.id, krig: krigInfo(n, false), klar: function (res) {
     if (!res || S.slut || S.pos !== n.id) { rita(); return; }
     if (res.fors) { K.misslyckat(S, n.id, res.fors); spara(); }
     if (res.data) { K.momData(S, n.id, res.data); spara(); }
@@ -243,7 +244,7 @@ function ritaNu2() {
   if (nyttMoment(n) && !hoppar) {
     var lr = n.typ === 'slag' ? U.lageRad(n.id) : '';
     e.innerHTML = huvud(n) + '<p>' + esc(inf.kort) + '</p>' + kravRad() + (lr ? '<div class="kr-krav">' + esc(lr) + '</div>' : '') +
-      '<button class="knapp gron" data-kr="mo">' + esc(moKnapp(n)) + '</button>' +
+      '<button class="knapp gron" data-kr="mo">' + esc(moKnapp(n)) + '</button>' + (n.svarBana ? '<button class="knapp" data-kr="mo2" style="margin-top:8px">' + esc(n.svarBana.knapp) + '</button><div class="under">' + esc(n.svarBana.text) + '</div>' : '') +
       (n.minne || (n.maste && !klarat[n.spel] && !TEST) ? '' : n.typ === 'scen' ? '<button class="lank kr-hoppa" data-kr="mo-forbi">' + esc(n.maste ? 'Du har gjort resan förut: hoppa över den' : MOFORBI[n.spel] || 'Gå vidare utan att spela') + '</button>' : hoppaRad(n, 'Hoppa över: välj utfall'));
     return;
   }
@@ -372,7 +373,7 @@ function ritaTrad() { if ($('k-lista')) $('k-lista').innerHTML = U.trad(); }
 function ritaFritt() {
   var k = $('k-snabb'); if (!k || !FT.Mo || $('kr-mofritt')) return;
   var d = document.createElement('div'); d.id = 'kr-mofritt';
-  var L = [['kolera', 'Koleran'], ['passagen', 'Passagen vid Humaitá'], ['kanoter', 'Kanoterna'], ['festen', 'Festen som inte finns'], ['sjukhuset', 'Sjukhuset i Piribebuy'], ['mitre', 'Samtalet med Mitre'], ['fred', 'Freden med Argentina'], ['talt', 'Natten i tältet'], ['officer', 'Order till Duarte', 'duarte'], ['officer', 'Order till Estigarribia', 'estigarribia'],
+  var L = [['kolera', 'Koleran'], ['febrar', 'Febrarna (den svåra banan)'], ['passagen', 'Passagen vid Humaitá'], ['kanoter', 'Kanoterna'], ['festen', 'Festen som inte finns'], ['sjukhuset', 'Sjukhuset i Piribebuy'], ['mitre', 'Samtalet med Mitre'], ['fred', 'Freden med Argentina'], ['talt', 'Natten i tältet'], ['officer', 'Order till Duarte', 'duarte'], ['officer', 'Order till Estigarribia', 'estigarribia'],
     ['urquiza', 'Urquiza i Entre Ríos'], ['natten', 'Natten i Chacoskogen'], ['pampan', 'Ner till pampan'], ['lappar', 'Papperslapparna'], ['krut', 'Krutförrådet i Tuyutí'], ['bron', 'Bron vid Ytororó'], ['typen', 'Typen i hamnen'], ['brevet', 'Brevet till Caxias'],
     ['duellen', 'Duellen i palatset'], ['kejsaren', 'Kejsaren lyssnar'], ['acosta', 'Acosta Ñu'], ['chile', 'Resan till Chile (övningen)'],
     ['sandebud', 'Sändebudet från Peru', 'peru'], ['sandebud', 'Sändebudet från Bolivia', 'bolivia'], ['sandebud', 'Sändebudet från Chile', 'chile'], ['sandebud', 'Sändebudet från Ecuador', 'ecuador']].filter(function (x) { return FT.Mo.finns(x[0]); });
@@ -647,6 +648,7 @@ function tryck(ev) {
   else if (a === 'prolog') FT.Krita.prolog({ knapp: 'Vidare ›', klar: function () { if (!S.slut && K.nu(S).krita) avgor(null); } });
   else if (a === 'prolog-igen') FT.Krita.prolog({ knapp: 'Tillbaka ›' });
   else if (a === 'mo') startaMoment(n);
+  else if (a === 'mo2' && n.svarBana) startaMoment(n, n.svarBana.spel);
   else if (a === 'mo-forbi') avgor(null);
   else if (a === 'strid') { if (FT.Tal) FT.Tal.tyst(); AV.starta({ fritt: true, strid: true, klar: function () { rita(); } }); }
   else if (a === 'mofritt') { var sp0 = b.getAttribute('data-s'), mt = b.getAttribute('data-m'); FT.Mo.starta(sp0, { fritt: true, uppdrag: !!K.UPPDRAG.filter(function (u) { return u.moment === sp0; })[0], krig: krigInfo(mt ? { mottagare: mt } : null, true), klar: function () { rita(); } }); }
