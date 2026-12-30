@@ -21,8 +21,8 @@ var FT = root.FT = root.FT || {};
 var C = FT.CHILE = {};
 
 C.ROLLER = { P: 'perez', T: 'tomas', R: 'ask_rojas', B: 'ask_bloom', V: 'ask_villalba', G: 'ask_gomez', K: 'ask_takeda', A: 'chile_rencoret', O: 'chile_urrutia' };
-C.ren = function (s) { return String(s).replace(/^[PTRBVGKAO]:\s*/, ''); };
-C.vem = function (s) { var m = /^([PTRBVGKAO]):/.exec(s); return m ? C.ROLLER[m[1]] : 'berattare'; };
+C.ren = function (s) { return String(s).replace(/^([A-Z]):\s*/, function (a, b) { return C.ROLLER[b] ? '' : a; }); };
+C.vem = function (s) { var m = /^([A-Z]):/.exec(s); return (m && C.ROLLER[m[1]]) || 'berattare'; };
 
 C.TITEL = 'Resan till Chile';
 C.INTRO = [

@@ -50,7 +50,8 @@ AV.ladda = function (vid) {
     l = l.concat(window.EliteMelee && window.EliteMelee.advanceGauntlet ? [] : window.NARSTRID_FILER);
     if (!window.ArkadRoster) l.push(ROT + 'js/narstrid/arkad_roster.js');
     if (!window.Arkad) l.push(ROT + 'js/narstrid/arkad_lage.js');
-    ['av_ljud', 'av_manus', 'av_figur', 'av_natur', 'av_flod_logik', 'av_flod', 'av_skytte', 'av_djungel', 'av_tempel', 'av_final'].forEach(function (f) { l.push(BAS + f + '.js'); });
+    if (!window.ArkadOvning) l.push(ROT + 'js/narstrid/arkad_ovning.js');      // vänskapsmatchen på resan till Chile
+    ['av_ljud', 'av_manus', 'av_figur', 'av_natur', 'av_flod_logik', 'av_flod', 'av_skytte', 'av_djungel', 'av_tempel', 'av_kallare', 'av_final'].forEach(function (f) { l.push(BAS + f + '.js'); });
     return iFoljd(l, vid);
   });
   laddat.catch(function () { laddat = null; });
@@ -434,9 +435,10 @@ AV.harSparat = function () { NYCKEL = KRIG; var s = sparat(); return s ? AV.NAMN
 AV.glom = function () { try { localStorage.removeItem(KRIG); } catch (e) {} };
 function nystat() { return { tid: 0, forsok: {}, hopp: [], hugg: 0, bett: 0, traffar: 0, skott: 0 }; }
 AV.starta = function (o) {
-  opt = o || {}; if (opt.strid) opt.fran = 'final'; NYCKEL = opt.fritt || opt.fristaende || opt.strid ? KRIG + '_fri' : KRIG; bygg(); AV.aktiv = true; AV.iFinal = false; AV.tid = AV.tid || 0;
+  opt = o || {}; if (opt.strid) opt.fran = 'final'; if (opt.bara) opt.fran = opt.bara;      // bara: ett enda moment, till exempel källaren på resan till Chile
+  NYCKEL = opt.bara || opt.ovning ? KRIG + '_ovn' : opt.fritt || opt.fristaende || opt.strid ? KRIG + '_fri' : KRIG; bygg(); AV.aktiv = true; AV.iFinal = false; AV.tid = AV.tid || 0;
   document.body.classList.add('av-pa'); rot.style.display = '';
-  AV.kort('<h2>' + (opt.strid ? 'Närstriden' : 'Åskstenen') + '</h2><p id="av-ladd">Laddar uppdraget.</p>');
+  AV.kort('<h2>' + (opt.titel || (opt.strid ? 'Närstriden' : 'Åskstenen')) + '</h2><p id="av-ladd">Laddar uppdraget.</p>');
   return AV.ladda(function (i, n) { var e = $('av-ladd'); if (e) e.textContent = 'Laddar uppdraget, ' + Math.round(100 * i / n) + ' procent.'; }).then(function () {
     if (!AV.aktiv) return;
     dolj(true); AV.stangKort();
@@ -481,7 +483,7 @@ AV.starteMoment = function (id) {
 AV.overgang = function (id) { AV.momentId = id; stat.forsok[id] = (stat.forsok[id] || 0) + 1; spara(id); malText = ''; };
 AV.vunnet = function () {
   var i = AV.ORDNING.indexOf(AV.momentId);
-  if (i >= AV.ORDNING.length - 1) { slut(true); return; }
+  if (opt.bara || i < 0 || i >= AV.ORDNING.length - 1) { slut(true); return; }
   AV.starteMoment(AV.ORDNING[i + 1]);
 };
 AV.forlorat = function (text) {
@@ -496,7 +498,7 @@ AV.avbryt = function () { AV.kort('<h2>Avbryta uppdraget?</h2><p>Du kan fortsät
 function slut(lyckat) {
   spara(null); var s = stat; s.lyckat = lyckat; AV.senasteStat = s;
   if (AV.nu && AV.nu.riv) AV.nu.riv(); AV.nu = null; AV.iFinal = false;
-  if (!lyckat) { stang({ lyckat: false, stat: s }); return; }
+  if (!lyckat || opt.bara || opt.ovning) { stang({ lyckat: !!lyckat, stat: s }); return; }      // övningarna har sina egna slutkort
   if (opt.strid) { AV.hud(false); AV.kort('<h2>Striden är över</h2>' + (opt.stridSlut || ['El Pombero fick till slut sin sake. Det är tyst mellan träden. Nästan.']).map(function (t) { return '<p>' + t + '</p>'; }).join(''), [{ t: opt.fritt ? 'Klart' : 'Vidare', ja: 1, f: function () { stang({ lyckat: true, stat: s }); } }]); return; }
   AV.hud(false); AV.tona(false);
   var m = Math.max(1, Math.round(s.tid / 60));

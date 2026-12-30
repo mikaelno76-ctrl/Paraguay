@@ -358,6 +358,7 @@ window.EliteMelee = window.EliteMelee || {};
     const NATION = {
         bra: { tunic: '#2b3a22', trim: '#c09a32', trousers: '#cdc6b2', kepi: '#2b3a22', skin: '#9a6a46' },
         arg: { tunic: '#4c6f96', trim: '#e3ddd0', trousers: '#d6d0c0', kepi: '#3a587a', skin: '#c49270' },
+        chi: { tunic: '#1f2a4a', trim: '#c9a55a', trousers: '#8a2a26', kepi: '#1f2a4a', skin: '#b98b62' },      // presidentens vakt i Santiago (vänskapsmatchen)
         def: { tunic: '#3d3b33', trim: '#9a8a5a', trousers: '#b8ae98', kepi: '#3d3b33', skin: '#b07c58' }
     };
 

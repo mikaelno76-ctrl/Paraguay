@@ -419,4 +419,6 @@ R.rita = function (M, c, S) {
   c.fillStyle = grad(c, M.H * 0.5, M.H, [[0, 'rgba(8,6,4,0)'], [1, 'rgba(8,6,4,0.55)']]); c.fillRect(0, M.H * 0.5, M.B, M.H * 0.5);
 };
 R.PLATSER = Object.keys(PLATS);
+// för de platser som läggs till i andra filer (ft_chile_rit2.js)
+R.PLATS = PLATS; R.FOLK = FOLK; R.h = { grad: grad, poly: poly, rekt: rekt, cirkel: cirkel, ell: ell, linje: linje, figur: figur, person: person };
 })();

@@ -756,7 +756,7 @@ window.EliteMelee = window.EliteMelee || {};
                 ctx.font = 'bold 54px Georgia';
                 ctx.fillStyle = this.victory ? '#ffd54f' : '#ff1744';
                 ctx.lineWidth = 6; ctx.strokeStyle = '#000';
-                const title = this.victory ? 'VICTORIA' : 'DERROTA';
+                const title = (window.ArkadOvning && window.ArkadOvning.rubrik()) || (this.victory ? 'VICTORIA' : 'DERROTA');
                 ctx.strokeText(title, w / 2, h / 2); ctx.fillText(title, w / 2, h / 2);
                 ctx.font = 'italic 18px Georgia'; ctx.fillStyle = '#f5e6d3';
                 ctx.fillText('Tryck R för revansch', w / 2, h / 2 + 40);
