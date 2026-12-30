@@ -198,28 +198,101 @@ C.VAKTEN = {
 };
 
 // ═════════ Ordningen i den utfyllda resan ═════════
+// ═════════ Inbjudningarna ═════════
+// Resans kärna är kort: elitstyrkan, presidenten, Takeda och hemresan. Allt annat är en inbjudan från värden,
+// och den går att tacka nej till. Den som tackar nej får frågan en gång till i kriget, som ett minne från Chile,
+// precis före det första momentet av samma slag (ft_krig_ui.js).
+//   text    frågan, när den ställs i en egen bild. De flesta raderna är lånade ur delen som följer,
+//           så att den som tackar ja inte får höra dem två gånger.
+//   iForra  frågan ställs med två knappar i slutet av delen före, utan egen bild
+//   avbojt  det som sägs i nästa del om man tackade nej
+//   minne   ramen när övningen spelas senare, som ett minne
+C.BJUD = {
+  logn: { namn: 'Rådgivarna som var tjuvar', plats: 'moneda',
+    text: C.LOGN.rummet.text.slice(0, 2).concat(['P: – I rummet bredvid sitter tre som kan lära er skillnaden. Har ni en halvtimme?']),
+    ja: 'Ja, visa mig dem ›', nej: 'Tack, men inte i dag',
+    minne: ['Santiago, april 1864. Du minns rummet bredvid presidentens, och de tre som satt där med en kortlek.'] },
+  kallare: { namn: 'Källaren under La Moneda', plats: 'moneda',
+    text: C.KALLARE.trappan.text.slice(0, 3), ja: 'Jag hämtar flaskan ›', nej: 'Tacka nej: vinet får stå',
+    minne: ['Santiago, april 1864. Du minns trappan ner under La Moneda, och presidenten som ville ha en flaska av sitt bästa vin.'] },
+  lakare: { namn: 'Tre sängar', plats: 'moneda',
+    text: ['Samma kväll står en mager man i dörren med hatten i handen. Han ser inte på dig. Han ser på Capitana Gómez.',
+      'D: – Fuenzalida, presidentens läkare. Jag har tre sängar på San Juan de Dios som jag vill visa er, capitana. Det tar en timme, och det ni får se där går inte att skära bort.'],
+    ja: 'Följ med till sjukhuset ›', nej: 'Tacka nej: det är sent',
+    minne: ['Santiago, april 1864. Du minns kvällen då presidentens läkare ville visa Capitana Gómez tre sängar.'] },
+  maskin: { namn: 'Ångslupen Copihue', plats: 'hamn', iForra: true, ja: 'Gå ner i maskinrummet ›', nej: 'Låt Tomás försöka själv',
+    avbojt: ['Tomás går ner själv, med boken under armen. Det skramlar länge. Till slut pyser det ur skorstenen, och presidenten applåderar från kajen, lugnt, som på teatern.'],
+    minne: ['Valparaíso, april 1864. Du minns ångslupen Copihue, och gudsonen som hade läst en bok om ångmaskiner. En.'] },
+  tork: { namn: 'Torkställningen', plats: 'strand', iForra: true, ja: 'Bygg en torkställning på stranden ›', nej: 'Låt Gómez bygga den',
+    avbojt: ['Gómez bygger ställningen själv. Det tar henne lika lång tid som det tar presidenten att tända en cigarr, och sedan hänger rocken i vinden och droppar.',
+      'G: – Se efter hur den står. Nästa gång är det du som bygger.'],
+    minne: ['Valparaíso, april 1864. Du minns stranden, drivveden och en genomblöt rock som skulle bli torr före kvällen.'] },
+  order: { namn: 'Rådgivaren', plats: 'hamn', blad: true, text: C.ORDER.intro.slice(0, 2), ja: 'Slå dig ner vid brunnen ›', nej: 'Be om ursäkt: trumpeterna väntar inte',
+    minne: ['Valparaíso, april 1864. Du minns morgonen efter krogen, och vad presidentens sekreterare hade att säga om order.'] },
+  slag: { namn: 'Fältövningen', plats: 'falt', iForra: true, ja: 'Ta befälet över de blå ›', nej: 'Låt översten föra de blå',
+    avbojt: 'P: – Översten förde de blå själv. Han tog kullen till slut, framifrån, på tredje försöket. Jag säger ingenting. Han är gift med min kusin.',
+    minne: ['Valparaíso, april 1864. Du minns slätten på Playa Ancha: de blå, de röda och en kulle med en flagga på.'] },
+  vakten: { namn: 'Bloom mot Mardones', plats: 'falt', text: C.VAKTEN.angen.text.slice(0, 2), ja: 'Låt Bloom ställa upp ›', nej: 'Säg nej åt Bloom',
+    minne: ['Valparaíso, april 1864. Du minns gräset på Playa Ancha och presidentens livvakt, som inte hade förlorat en match sedan han var femton.'] },
+  sjo: { namn: 'Bomullssäckarna', plats: 'bukt', iForra: true, ja: 'Gå ombord på Maipú ›', nej: 'Låt Bloom föra Maipú',
+    minne: ['Valparaíso, april 1864. Du minns bukten, ångaren Maipú och bomullssäckarna som kadetterna räknade fläckarna efter.'] }
+};
+// Källaren har ett efterord: presidenten tar emot flaskan, eller blir utan
+C.BJUD.kallare.efter = function (res) { var k = res.kallare, E = C.KALLARE.efter; return !k || !k.flaska ? E.ingen : k.hjalp ? E.hjalp : k.fel ? E.fel : E.bra; };
+C.MINNE = { rubrik: 'Ett minne från Chile', knapp: 'Tillbaka till kriget ›' };
+
+// Avskedet räknar upp det man faktiskt gjorde. Har man gjort de fyra gamla övningarna och inget annat blir
+// meningen ordagrant den som stod där förut.
+C.HEM2 = {
+  gjort: { logn: 'genomskådat en ficktjuv', kallare: 'hittat ut ur min källare', lakare: 'stått vid tre sjuksängar', maskin: 'lagat en maskin', tork: 'byggt något som skulle stå i vinden',
+    order: 'skrivit en order', slag: 'anfallit en kulle', vakten: 'sett er sergeant brottas med min livvakt', sjo: 'skjutit bomull på Chiles flotta' },
+  inget: 'P: – Ni har talat med en president och tackat nej till allt annat han föreslog. Det är också ett sätt att resa, och det går fortare.',
+  rest: 'P: – Det ni inte hann med här kommer ni att tänka på när det väl gäller. Så brukar det vara med goda råd.'
+};
+C.hemRad = function (gjorda) {
+  var l = C.ORDNING.filter(function (id) { return gjorda[id]; }).map(function (id) { return C.HEM2.gjort[id]; });
+  if (!l.length) return C.HEM2.inget;
+  l.unshift('talat med en president');
+  return 'P: – Ni har ' + l.slice(0, -1).join(', ') + ' och ' + l[l.length - 1] + '. Allt på tre dagar.';
+};
+// Kortet hemma i Asunción: en rad per sak man gjorde
+C.SLUTKORT2 = {
+  rad: { maskin: C.SLUTKORT.rader[1], tork: C.SLUTKORT.rader[2], slag: C.SLUTKORT.rader[3], sjo: C.SLUTKORT.rader[4],
+    logn: 'Lögnen: lyssna efter det som går att slå upp. Den som aldrig svarar nej har redan svarat.',
+    kallare: 'Mörkret: vänd dig om vid varje vägskäl, och lägg märke till det som bara finns på ett ställe.',
+    lakare: 'Sjukdomarna: se efter vad de friska gör annorlunda.',
+    order: 'Ordern: vad som ska uppnås, var och när, vad som inte får göras, och vad som gäller om det går på tok.',
+    vakten: 'Närstriden: håll avståndet, blockera, och slå när den andre just har slagit.' },
+  rest: 'Det du tackade nej till kommer tillbaka som ett minne från Chile, när det behövs i kriget.'
+};
+C.HJALP = C.HJALP.concat(['Övningarna på resan är inbjudningar. Den som vill vidare tackar nej, och får frågan en gång till när det behövs i kriget.']);
+
+// ═════════ Delarna ═════════
+// bjud: delen hör till en inbjudan (C.BJUD). Delar utan bjud är resans kärna och spelas alltid.
 C.DELAR = [
   { id: 'styrkan', typ: 'saga', namn: 'Elitstyrkan', ny: true },
   { id: 'ankomst', typ: 'saga', namn: 'Över bergen, och samtalet med presidenten' },
-  { id: 'logn', typ: 'saga', namn: 'Rådgivarna som var tjuvar', ny: true },
-  { id: 'trappan', typ: 'saga', namn: 'Myntvalven', ny: true },
-  { id: 'kallare', typ: 'ovning', namn: 'Källaren under La Moneda', ny: true },
-  { id: 'salen', typ: 'saga', namn: 'Sjukhuset San Juan de Dios', ny: true },
-  { id: 'lakare', typ: 'ovning', namn: 'Tre sängar', ny: true },
+  { id: 'logn', typ: 'saga', namn: 'Rådgivarna som var tjuvar', ny: true, bjud: 'logn' },
+  { id: 'trappan', typ: 'saga', namn: 'Myntvalven', ny: true, bjud: 'kallare' },
+  { id: 'kallare', typ: 'ovning', namn: 'Källaren under La Moneda', ny: true, bjud: 'kallare' },
+  { id: 'salen', typ: 'saga', namn: 'Sjukhuset San Juan de Dios', ny: true, bjud: 'lakare' },
+  { id: 'lakare', typ: 'ovning', namn: 'Tre sängar', ny: true, bjud: 'lakare' },
   { id: 'slupen', typ: 'saga', namn: 'Tåget till Valparaíso' },
-  { id: 'maskin', typ: 'ovning', namn: 'Ångslupen Copihue' },
+  { id: 'maskin', typ: 'ovning', namn: 'Ångslupen Copihue', bjud: 'maskin' },
   { id: 'stranden', typ: 'saga', namn: 'Stranden' },
-  { id: 'tork', typ: 'ovning', namn: 'Torkställningen' },
+  { id: 'tork', typ: 'ovning', namn: 'Torkställningen', bjud: 'tork' },
   { id: 'krogen', typ: 'saga', namn: 'Krogen i gränden' },
-  { id: 'order', typ: 'ovning', namn: 'Rådgivaren' },
+  { id: 'order', typ: 'ovning', namn: 'Rådgivaren', bjud: 'order' },
   { id: 'faltet', typ: 'saga', namn: 'Playa Ancha' },
-  { id: 'slag', typ: 'ovning', namn: 'Fältövningen' },
-  { id: 'mardones', typ: 'saga', namn: 'Presidentens vakt', ny: true },
-  { id: 'vakten', typ: 'ovning', namn: 'Bloom mot Mardones', ny: true },
+  { id: 'slag', typ: 'ovning', namn: 'Fältövningen', bjud: 'slag' },
+  { id: 'mardones', typ: 'saga', namn: 'Presidentens vakt', ny: true, bjud: 'vakten' },
+  { id: 'vakten', typ: 'ovning', namn: 'Bloom mot Mardones', ny: true, bjud: 'vakten' },
   { id: 'bukten', typ: 'saga', namn: 'Bukten' },
-  { id: 'sjo', typ: 'ovning', namn: 'Bomullssäckarna' },
+  { id: 'sjo', typ: 'ovning', namn: 'Bomullssäckarna', bjud: 'sjo' },
   { id: 'hem', typ: 'saga', namn: 'Avskedet och vägen hem' }
 ];
+// Inbjudningarna i den ordning de kommer på resan
+C.ORDNING = C.DELAR.filter(function (d) { return d.bjud; }).map(function (d) { return d.bjud; }).filter(function (g, i, l) { return l.indexOf(g) === i; });
 
 if (typeof module !== 'undefined' && module.exports) module.exports = FT;
 })(typeof window !== 'undefined' ? window : globalThis);

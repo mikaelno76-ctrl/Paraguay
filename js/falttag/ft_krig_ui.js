@@ -205,7 +205,7 @@ var MOKNAPP = { officer: 'Skriv ordern ›', mitre: 'Rid ut till palmlunden ›'
 var MOFORBI = { officer: 'Skicka ingen order: han står kvar som i historien', talt: 'Gå förbi tältet' };
 function nyttMoment(n) { return !!(n && n.spel && FT.Mo && FT.Mo.finns(n.spel)); }
 // Resan till Chile sparar var man står. Knappen säger om det är en ny resa eller en fortsättning.
-function chileSteg() { var p = las('falttag_chile_v2'); return p && p.v === 1 && p.steg > 0 ? p.steg : 0; }
+function chileSteg() { var p = las('falttag_chile_v1'); return p && p.v === 2 && p.steg > 0 ? p.steg : 0; }      // v 2: resan med inbjudningar (ft_chile.js)
 function moKnapp(n) { if (n.spel === 'chile') return chileSteg() ? 'Fortsätt resan ›' : 'Res till Chile ›'; return MOKNAPP[n.spel] || 'Spela ›'; }
 // Vilken teknik som finns: forskningen i hela spelet, annars det som har sparats i kriget
 function tek(fritt) {
@@ -232,6 +232,43 @@ function startaMoment(n, spel) {
 }
 function ritaNu() {
   ritaNu2(); var e = $('kr-nu'), k = sparKnapp(); if (k && e && !S.slut) e.insertAdjacentHTML('beforeend', k);
+  if (e && !S.slut) { var n = K.nu(S), m = n ? chmRad(chmFor('nod', n.id), 'kr') : ''; if (m) e.insertAdjacentHTML('beforeend', m); }
+}
+
+// ═════════ Minnen från Chile ═════════
+// Övningarna på resan till Chile är inbjudningar (ft_chile.js). En övning som spelaren aldrig har gjort erbjuds en
+// gång till i kriget, som ett minne, vid det första momentet av samma slag. nod: krigets noder. upp: uppdrag.
+// Minnet spelas i fritt läge och räknas inte i kriget. S.flag.chm minns var varje minne erbjöds, så att det
+// inte kommer tillbaka vid nästa moment av samma slag.
+var CHM = [
+  { id: 'order', namn: 'Sekreteraren i Valparaíso: att skriva en order', nod: ['order_yatay', 'order_uruguaiana'] },
+  { id: 'maskin', namn: 'Ångslupen Copihue', nod: ['riachuelo'] },
+  { id: 'sjo', namn: 'Bomullssäckarna i bukten', nod: ['riachuelo'] },
+  { id: 'tork', namn: 'Torkställningen på stranden', nod: ['h_paysandu'] },
+  { id: 'slag', namn: 'Fältövningen på Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty'] },
+  { id: 'lakare', namn: 'Tre sängar på San Juan de Dios', nod: ['koleran'] },
+  { id: 'kallare', namn: 'Källaren under La Moneda', upp: ['templet'] },
+  { id: 'vakten', namn: 'Bloom mot Mardones', upp: ['templet'] },
+  { id: 'logn', namn: 'Rådgivarna som var tjuvar', upp: ['typen'] }
+];
+U.CHM = CHM;
+function chileOvat() { return FT.CHILE_OVAT || las('falttag_chile_ovat') || {}; }
+function chmFor(typ, id) {
+  if (!FT.Mo || !FT.Mo.finns('chile')) return [];
+  var gj = chileOvat(), var0 = S.flag.chm || {}, har = typ + ':' + id, nya = false;
+  var l = CHM.filter(function (m) { return (m[typ] || []).indexOf(id) >= 0 && !gj[m.id] && (!var0[m.id] || var0[m.id] === har); });
+  l.forEach(function (m) { if (!var0[m.id]) { var0[m.id] = har; nya = true; } });
+  if (nya) { S.flag.chm = var0; spara(); }
+  return l;
+}
+function chmRad(l, stil) {
+  if (!l.length) return '';
+  return '<div class="kr-chm"><div class="under">Ett minne från Chile. Det här hann du aldrig pröva där, och det kan vara värt att minnas nu. Det räknas inte i kriget.</div>' +
+    l.map(function (m) { return stil === 'kr' ? '<button class="knapp liten" data-kr="chm" data-m="' + m.id + '">' + esc(m.namn) + ' ›</button>' : '<button class="pls-knapp" style="flex-basis:100%" data-ku="chm" data-m="' + m.id + '">Minns: ' + esc(m.namn) + '</button>'; }).join('') + '</div>';
+}
+function spelaChm(id, klar) {
+  if (FT.Tal) FT.Tal.tyst();
+  FT.Mo.starta('chile', { minne: id, fritt: true, krig: krigInfo(null, true), klar: function () { if (FT.UI && FT.UI.visa) FT.UI.visa('s-kampanj'); klar(); } });
 }
 function ritaNu2() {
   var e = $('kr-nu'), n = K.nu(S), inf = K.info(n.id), st = K.status(n), h;
@@ -486,6 +523,7 @@ function genomfor(bak, u) {
   bak.querySelector('.pls-kort').innerHTML = '<div class="pls-rubrik">' + esc(u.namn) + (spel ? '' : ' <span class="kr-marke kr-skiss">skiss</span>') + '</div>' +
     '<p class="pls-stycke">' + esc(u.kort) + '</p>' +
     '<div class="pls-effekt">' + (spel ? (sen ? 'Elitstyrkan är på väg. Senast kom de till: ' + esc(sen) + '.' : 'Tar ' + esc(u.langd) + '. Spelet sparar mellan momenten, och det syns bäst på en stor skärm.') : 'Uppdraget är inte byggt än. Välj hur det gick, så går kriget vidare.') + '</div>' +
+    (spel ? chmRad(chmFor('upp', u.id), 'ku') : '') +
     '<div class="pls-knappar">' + (spel ? '<button class="pls-knapp ja" style="flex-basis:100%" data-ku="spela">' + (sen ? 'Fortsätt uppdraget' : 'Spela uppdraget') + '</button>' + (K.BYGGE ? '<button class="pls-knapp" data-ku="lyckat">Avgör utan att spela: det lyckades</button><button class="pls-knapp" data-ku="dyrt">Lyckat, men dyrt</button><button class="pls-knapp" data-ku="misslyckat">Det misslyckades</button>' : '') :
     '<button class="pls-knapp ja" data-ku="lyckat">Uppdraget lyckades</button><button class="pls-knapp" data-ku="dyrt">Lyckat, men dyrt</button><button class="pls-knapp" data-ku="misslyckat">Uppdraget misslyckades</button>') + '</div>';
 }
@@ -524,6 +562,7 @@ function kopplaUppdrag(bak, u) {
     if (v === 'nej') { K.uppdragSvar(S, u.id, false); if (pulsPa()) Pulsen.axel(u.axel, -0.6, 'uppdrag_nej:' + u.id); spara(); PulsenUI.stang(bak); rita(); }
     else if (v === 'ja') { K.uppdragSvar(S, u.id, true); if (pulsPa()) Pulsen.axel(u.axel, 1.6, 'uppdrag_ja:' + u.id); spara(); genomfor(bak, u); }
     else if (v === 'spela') spela(bak, u);
+    else if (v === 'chm') { bak.style.display = 'none'; spelaChm(k.getAttribute('data-m'), function () { bak.style.display = ''; genomfor(bak, u); }); }
     else if (v === 'lyckat' || v === 'misslyckat' || v === 'dyrt') utfall(bak, u, v);
     else if (v === 'klar') { PulsenUI.stang(bak); rita(); }   // högst en knackning per steg
   });
@@ -625,7 +664,7 @@ function omFraga(el) {
 function borjaOm() {
   S = K.nytt(); samtal = null; hoppar = false; visarSlut = false; spara(); if (window.AV) AV.glom();
   if (window.Pulsen && !TEST) Pulsen.nollstall();
-  if (!TEST) try { localStorage.removeItem(GSNYCKEL); localStorage.removeItem('falttag_chile_v2'); localStorage.removeItem('falttag_chile_v1'); if (window.GameState) GameState.init(); } catch (e) {}
+  if (!TEST) try { localStorage.removeItem(GSNYCKEL); localStorage.removeItem('falttag_chile_v1'); if (window.GameState) GameState.init(); } catch (e) {}
   FT.UI.tillKampanj();
   $('s-kampanj').scrollTop = 0;
 }
@@ -652,6 +691,7 @@ function tryck(ev) {
   else if (a === 'mo-forbi') avgor(null);
   else if (a === 'strid') { if (FT.Tal) FT.Tal.tyst(); AV.starta({ fritt: true, strid: true, klar: function () { rita(); } }); }
   else if (a === 'mofritt') U.spelaFritt(b.getAttribute('data-s'), b.getAttribute('data-m'));
+  else if (a === 'chm') spelaChm(b.getAttribute('data-m'), function () { rita(); });
   else if (a === 'las') { if (FT.Tal) FT.Tal.foljd(K.tal(n)); }
   else if (a === 'slutlas') { if (FT.Tal) FT.Tal.foljd(b.getAttribute('data-ids').split(',')); }
   else if (a === 'val') {

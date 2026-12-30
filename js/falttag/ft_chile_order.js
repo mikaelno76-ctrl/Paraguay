@@ -43,8 +43,9 @@ O.aiSystem = function (ovn) {
 };
 
 // ── skärmen ──
-O.oppna = function (klar) {
-  var Mo = FT.Mo, U = Mo.U, H = FT.Hjarna, M = FT.CHILE, e = U.esc, steg = 0, res = { dipl: null, strid: null }, sista = {}, vantar = false, rost = null, B;
+// opt.fran: hoppa över de första raderna i inledningen, när de redan har sagts i inbjudan (ft_chile.js)
+O.oppna = function (klar, opt) {
+  var Mo = FT.Mo, U = Mo.U, H = FT.Hjarna, M = FT.CHILE, e = U.esc, fran = (opt && opt.fran) || 0, steg = 0, res = { dipl: null, strid: null }, sista = {}, vantar = false, rost = null, B;
   if (!document.getElementById('co-stil')) { var s = document.createElement('style'); s.id = 'co-stil';
     s.textContent = '.co{max-width:640px;margin:0 auto;padding:6px 4px 30px}.co p{margin:9px 0;line-height:1.45;font-size:17px}.co p.rost{color:#f0d48a;font-style:italic}.co p.rep{color:#e9e4d2;font-style:italic;border-left:3px solid #6b5330;padding-left:10px}.co h2{font-weight:normal;color:#f0d48a;font-size:21px;margin:4px 0 8px}' +
       '.co textarea{width:100%;box-sizing:border-box;min-height:120px;border-radius:8px;border:1px solid #6b5330;background:#17130c;color:#f2ead4;font:16.5px/1.4 Georgia,serif;padding:10px;margin-top:6px}.co .co-led{margin:10px 0;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.25);font-size:15.5px;line-height:1.4}.co .co-led b{font-weight:normal;color:#f0d48a}.co .ja{color:#a9d6a0}.co .nej{color:#e6a08a}';
@@ -54,7 +55,7 @@ O.oppna = function (klar) {
   function sluta(r) { if (rost) { try { rost.stopp(); } catch (x) {} } B.stang(); klar(r); }
   function visa() {
     var X, h, ovn = steg === 1 || steg === 2 ? 'dipl' : 'strid';
-    if (steg === 0) { h = '<h2>Rådgivaren</h2>' + stycken(C().intro) + '<div class="mo-kn"><button class="mo-b gron" data-a="fram">Pröva med ett sändebud ›</button></div>'; las(C().intro); }
+    if (steg === 0) { h = '<h2>Rådgivaren</h2>' + stycken(C().intro.slice(fran)) + '<div class="mo-kn"><button class="mo-b gron" data-a="fram">Pröva med ett sändebud ›</button></div>'; las(C().intro.slice(fran)); }
     else if (steg === 1 || steg === 3) {
       X = C()[ovn]; h = '<h2>' + e(X.rubrik) + '</h2>' + stycken(X.lage) + '<p>' + e(X.uppgift) + '</p><textarea id="co-text" maxlength="600" placeholder="' + e(X.plats) + '">' + e(sista[ovn] || '') + '</textarea>' +
         '<div class="mo-kn">' + (H && H.kanRost && H.kanRost() ? '<button class="mo-b liten" data-a="mik">🎤 Prata in</button>' : '') + '<button class="mo-b gron" data-a="skicka">' + (ovn === 'dipl' ? 'Ge lappen till Rojas ›' : 'Skicka ryttaren ›') + '</button></div><div id="co-status" class="mo-liten" aria-live="polite"></div>' +
