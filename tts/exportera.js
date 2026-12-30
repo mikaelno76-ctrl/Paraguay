@@ -63,6 +63,8 @@ require(path.join(JS, 'ft_prat_data.js'));
 require('./tillagg.js')(FT, TAL.roller, lagg);
 // Resan till Chile (tts/tillagg_chile.js)
 require('./tillagg_chile.js')(FT, TAL.roller, lagg);
+// Äntringen av pansarskeppet (tts/tillagg_bord.js)
+require('./tillagg_bord.js')(FT, TAL.roller, lagg);
 
 // kontroller
 var sett = {};

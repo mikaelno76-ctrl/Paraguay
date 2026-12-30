@@ -13,14 +13,20 @@ window.kanBot = function (seed, o) {
   }
   return { fas: S.fas, misst: +S.misst.toFixed(2), larm: S.larm, fangst: S.fangst, man: S.man, par: S.par, v: Math.round(S.v), t: Math.round(S.t) };
 };
-// Ombord: sköter posterna som den kloka i test/kanot_test.js
-window.kanOmbord = function () {
-  var T = FT.Mo._test, S = T.S(), L = T.LG, vakt = 0;
-  while (S.fas === 'ombord' && vakt++ < 4000) {
-    var D = S.D; L.POSTER.forEach(function (p) { L.satt(D, p, 0); }); var n = D.man, luck = Math.min(3, n); L.satt(D, 'lucka', luck); n -= luck;
-    if (D.vakter > 0) { var v = Math.min(n, Math.ceil(D.vakter * 2 / (D.stal ? 1.6 : 1))); L.satt(D, 'vakt', v); n -= v; }
-    if (!D.loss) { var a = Math.min(4, n); L.satt(D, 'ankare', a); n -= a; if (D.vakter > 0) L.satt(D, 'vakt', D.post.vakt + n); } else L.satt(D, 'paddel', n);
-    T.steg(10, 1 / 20); S = T.S();
+// Ombord: en klok spelare. Egna knivmöten avgörs utan att spelas (skick 0–1 är chansen att hugget blir tyst).
+// Kör momentet i testläge (falttag.html?test=1) och låt först kanBot ta er till stäven och tryck sedan på "Upp för repstegen".
+window.kanDack = function (skick) {
+  var T = FT.Mo._test, S = T.S(), B = FT.Bord, D = S.D, n = 0, slump = FT.Mo.U.rng(7), logg = [];
+  function kniv() { var tyst = D.vantar && D.vantar.ovetande && slump() < (skick == null ? 0.7 : skick); T.kniv({ nere: true, tyst: !!tyst, sar: tyst || slump() < 0.6 ? 0 : 1 }); logg.push(Math.round(D.t) + ' s kniv' + (tyst ? ', tyst' : '')); }
+  if (S.fas === 'kniv') kniv();
+  T.tryck('plan', 'tyst');
+  while (!D.slut && n++ < 8000) {
+    if (S.fas === 'kniv') { kniv(); continue; }
+    var vk = B.vakterKvar(D).length, kil = B.kilade(D);
+    if (!D.veva && !D.loss && ((!vk && kil === 3) || D.larm > 0.7)) { T.tryck('veva'); ['du', 'silvestre', 'kai'].forEach(function (id) { B.order(D, id, 'ankare'); }); logg.push(Math.round(D.t) + ' s lätta ankar'); }
+    if (D.larm > 0.55 && B.kanSvara(D)) T.tryck('svara');
+    if (D.loss && !D.man.some(function (m) { return B.kan(m) && m.order.typ === 'roder'; })) { var r = ['practico', 'kai', 'silvestre', 'toro', 'ramon', 'du'].filter(function (id) { return B.kan(B.mannen(D, id)); })[0]; if (r) B.order(D, r, 'roder'); }
+    T.steg(2, 1 / 30);
   }
-  var D2 = S.D; return { slut: D2.slut, man: D2.man, n0: D2.n0, salvor: D2.salvor, t: Math.round(D2.t), larmat: D2.larmat };
+  return { slut: D.slut, grad: B.betyg(D).grad, t: Math.round(D.t), salvor: D.salvor, kvar: B.uppe(D).length, n0: D.n0, logg: logg };
 };

@@ -14,13 +14,13 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 - Obs: OpenAI stänger de gamla tal-modellerna (`gpt-4o-mini-tts`, `tts-1`) den 6 januari 2027. Deras dokumentation hänvisar till `gpt-realtime-2.1-mini` i Realtime API.
 - Filen `manus.json` har samma innehåll som maskinläsbar lista.
 
-**Omfång:** 1108 repliker, 114 031 tecken, ungefär 136 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
+**Omfång:** 1197 repliker, 116 778 tecken, ungefär 139 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
 
 ## Röster
 
 | Roll | Kön | Röst i Gemini | Hur rösten ska låta | Repliker |
 |---|---|---|---|---|
-| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 724 |
+| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 777 |
 | Jefe de la Escuadra (kommendör Meza) | man | Iapetus | in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent | 5 |
 | Comandante en Jefe (generalen från López stab) | man | Algenib | in a dry, sardonic and blunt tone, unhurried and amused, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 2 |
 | Utkiken | man | Puck | shouting urgently from a ship mast at night, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 4 |
@@ -53,12 +53,17 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 | Don Nadie | man | Umbriel | in Spanish, a sly, smooth harbour swindler, Paraguayan Spanish accent | 2 |
 | Löjtnant Ocampos | man | Orus | in Spanish, an exhausted, earnest young lieutenant, Paraguayan Spanish accent | 2 |
 | Kapten Genes (kanoterna) | man | Charon | in Spanish, a gruff naval boarding captain, speaking low, Paraguayan Spanish accent | 2 |
-| Cuatí (kanotledaren) | man | Algieba | in Spanish, a calm indigenous canoe leader, quiet and sure, Guaraní accent | 5 |
+| Cuatí (kanotledaren) | man | Algieba | in Spanish, a calm indigenous canoe leader, quiet and sure, Guaraní accent | 6 |
 | Menig soldat (kolerakompanierna) | man | Puck | in Spanish, a tired young private chatting with a doctor, Paraguayan Spanish accent | 8 |
 | Dr. Claude (överläkare, närstridens kommentator) | man | Iapetus | in Spanish, a chief physician dictating an autopsy report: flat, monotone, clinical, completely unmoved, neutral Latin American accent | 14 |
 | Prof. Gemini (psykiater, närstridens kommentator) | man | Algenib | in Spanish, a pompous professor of psychiatry lecturing over a frozen film frame: deep, slow, self-satisfied baritone, neutral Latin American accent | 20 |
 | President José Joaquín Pérez (Chile) | man | Sadachbia | in Latin American Spanish, a jovial, warm and amused Chilean statesman in his sixties, unhurried, with a chuckle in the voice, educated Santiago accent | 54 |
 | Tomás (presidentens gudson) | man | Puck | in Latin American Spanish, an eager, slightly breathless young man of twenty, Chilean accent | 3 |
+| Korpral Silvestre Núñez (kanoterna) | man | Algenib | in Spanish, a hard, quiet veteran corporal of 45, few words, low and flat, Paraguayan Spanish accent | 6 |
+| Ramón Ayala, timmerman (kanoterna) | man | Orus | in Spanish, a steady, gentle carpenter of 40, soft-spoken, Paraguayan Spanish accent | 6 |
+| Ka’i (kanoterna) | man | Puck | in Spanish, a quick, eager young man of nineteen, Paraguayan Spanish accent | 6 |
+| Vicente Benítez, Toro (kanoterna) | man | Fenrir | in Spanish, a big, hearty labourer of 35 with a rumbling voice, easily amused, Paraguayan Spanish accent | 10 |
+| José Cardozo, Práctico (kanoterna) | man | Charon | in Spanish, a dry, weathered river pilot of 50 who has seen the world, Paraguayan Spanish accent | 7 |
 
 ## Så gör du rösterna
 
@@ -3247,9 +3252,9 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 
 **Berättaren** · kvinna · **lugn** · `slutkort_kanoter_3`
 
-> El ancla se soltó, pero nadie remó para llevar el buque a tierra. Derivó aguas abajo y encalló en un banco de arena en medio del río, bajo los cañones de los otros.
+> El ancla se soltó, pero nadie llevó el buque hacia tierra. Derivó aguas abajo y encalló en un banco de arena en medio del río, bajo los cañones de los otros.
 >
-> *Ankaret gick, men ingen paddlade skeppet mot land. Det drev rakt nedströms och satte sig på en sandbank mitt i floden, under de andras kanoner.*
+> *Ankaret gick, men ingen fick skeppet mot land. Det drev rakt nedströms och satte sig på en sandbank mitt i floden, under de andras kanoner.*
 
 **Berättaren** · kvinna · **lugn** · `slutkort_kanoter_4`
 
@@ -6976,6 +6981,550 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 > El presidente en Santiago recuerda la conversación. Eso pesa cuando lleguen los enviados: Diplomacia +1.
 >
 > *Presidenten i Santiago minns samtalet. Det väger när sändebuden kommer: Diplomati +1.*
+
+## Kanoterna: ombord
+
+**Korpral Silvestre Núñez (kanoterna)** · man · **viskar** · `bord_silvestre_vakt`
+
+> No me va a oír.
+>
+> *Han hör mig inte.*
+
+**Korpral Silvestre Núñez (kanoterna)** · man · **viskar** · `bord_silvestre_lucka`
+
+> Yo acuño.
+>
+> *Jag kilar.*
+
+**Korpral Silvestre Núñez (kanoterna)** · man · **viskar** · `bord_silvestre_ankare`
+
+> Al cabrestante.
+>
+> *Till spelet.*
+
+**Korpral Silvestre Núñez (kanoterna)** · man · **viskar** · `bord_silvestre_roder`
+
+> Yo tomo el timón.
+>
+> *Jag tar ratten.*
+
+**Korpral Silvestre Núñez (kanoterna)** · man · **viskar** · `bord_silvestre_folj`
+
+> Detrás de usted.
+>
+> *Bakom dig.*
+
+**Korpral Silvestre Núñez (kanoterna)** · man · **viskar** · `bord_silvestre_vanta`
+
+> Me quedo echado.
+>
+> *Jag ligger kvar.*
+
+**Ramón Ayala, timmerman (kanoterna)** · man · **viskar** · `bord_ramon_vakt`
+
+> Si hay que hacerlo.
+>
+> *Om det måste göras.*
+
+**Ramón Ayala, timmerman (kanoterna)** · man · **viskar** · `bord_ramon_lucka`
+
+> Las escotillas son mías.
+>
+> *Luckorna är mina.*
+
+**Ramón Ayala, timmerman (kanoterna)** · man · **viskar** · `bord_ramon_ankare`
+
+> Ayudo en las barras.
+>
+> *Jag hjälper till vid spakarna.*
+
+**Ramón Ayala, timmerman (kanoterna)** · man · **viskar** · `bord_ramon_roder`
+
+> Yo sostengo el timón.
+>
+> *Jag håller ratten.*
+
+**Ramón Ayala, timmerman (kanoterna)** · man · **viskar** · `bord_ramon_folj`
+
+> Voy con usted.
+>
+> *Jag är med.*
+
+**Ramón Ayala, timmerman (kanoterna)** · man · **viskar** · `bord_ramon_vanta`
+
+> Espero.
+>
+> *Jag väntar.*
+
+**Ka’i (kanoterna)** · man · **viskar** · `bord_kai_vakt`
+
+> Ni me va a ver.
+>
+> *Han ser mig aldrig.*
+
+**Ka’i (kanoterna)** · man · **viskar** · `bord_kai_lucka`
+
+> Voy corriendo.
+>
+> *Jag springer.*
+
+**Ka’i (kanoterna)** · man · **viskar** · `bord_kai_ankare`
+
+> Ya estoy allá.
+>
+> *Jag är redan där.*
+
+**Ka’i (kanoterna)** · man · **viskar** · `bord_kai_roder`
+
+> A popa, en dos respiros.
+>
+> *Aktern, på två andetag.*
+
+**Ka’i (kanoterna)** · man · **viskar** · `bord_kai_folj`
+
+> Como una sombra.
+>
+> *Som en skugga.*
+
+**Ka’i (kanoterna)** · man · **viskar** · `bord_kai_vanta`
+
+> Quieto como una isla.
+>
+> *Stilla som en ö.*
+
+**Vicente Benítez, Toro (kanoterna)** · man · **viskar** · `bord_toro_vakt`
+
+> A ese lo levanto por la borda.
+>
+> *Honom lyfter jag över relingen.*
+
+**Vicente Benítez, Toro (kanoterna)** · man · **viskar** · `bord_toro_lucka`
+
+> Me le siento encima.
+>
+> *Jag sätter mig på den.*
+
+**Vicente Benítez, Toro (kanoterna)** · man · **viskar** · `bord_toro_ankare`
+
+> Denme las barras.
+>
+> *Ge mig spakarna.*
+
+**Vicente Benítez, Toro (kanoterna)** · man · **viskar** · `bord_toro_roder`
+
+> El timón. Nunca agarré uno.
+>
+> *Ratten. Den har jag aldrig hållit i.*
+
+**Vicente Benítez, Toro (kanoterna)** · man · **viskar** · `bord_toro_folj`
+
+> Vaya adelante, usted.
+>
+> *Gå före, du.*
+
+**Vicente Benítez, Toro (kanoterna)** · man · **viskar** · `bord_toro_vanta`
+
+> Puedo esperar. No mucho.
+>
+> *Jag kan vänta. Inte länge.*
+
+**José Cardozo, Práctico (kanoterna)** · man · **viskar** · `bord_practico_vakt`
+
+> Soy práctico, no matarife. Pero sí.
+>
+> *Jag är lots, inte slaktare. Men ja.*
+
+**José Cardozo, Práctico (kanoterna)** · man · **viskar** · `bord_practico_lucka`
+
+> Yo la sostengo.
+>
+> *Jag håller den.*
+
+**José Cardozo, Práctico (kanoterna)** · man · **viskar** · `bord_practico_ankare`
+
+> Sé dónde está el linguete.
+>
+> *Jag vet hur spärren sitter.*
+
+**José Cardozo, Práctico (kanoterna)** · man · **viskar** · `bord_practico_roder`
+
+> El timón es mío.
+>
+> *Rodret är mitt.*
+
+**José Cardozo, Práctico (kanoterna)** · man · **viskar** · `bord_practico_folj`
+
+> Voy detrás suyo.
+>
+> *Efter dig.*
+
+**José Cardozo, Práctico (kanoterna)** · man · **viskar** · `bord_practico_vanta`
+
+> Aguardo.
+>
+> *Jag avvaktar.*
+
+**José Cardozo, Práctico (kanoterna)** · man · **lugn** · `bord_practico_svara`
+
+> Tudo bem! Foi só o gato.
+>
+> *Tudo bem! Foi só o gato. (Allt väl. Det var bara katten.)*
+
+**Berättaren** · kvinna · **lugn** · `bord_b1`
+
+> Están echados en el castillo de proa, a oscuras. Nadie oyó nada.
+>
+> *Ni ligger på backen i mörkret. Ingen har hört något.*
+
+**Berättaren** · kvinna · **lugn** · `bord_b2`
+
+> La cubierta está vacía. Bajo las escotillas duerme la tripulación.
+>
+> *Däcket är tomt. Under luckorna sover besättningen.*
+
+**Berättaren** · kvinna · **angelägen** · `bord_b3`
+
+> El buque despierta. Golpean bajo las escotillas.
+>
+> *Skeppet vaknar. Det bultar under luckorna.*
+
+**Berättaren** · kvinna · **lugn** · `bord_b4`
+
+> La escotilla de proa quedó acuñada.
+>
+> *Luckan i fören är kilad.*
+
+**Berättaren** · kvinna · **angelägen** · `bord_b5`
+
+> Las cuñas de proa ceden. Alguien tiene que ir.
+>
+> *Kilarna i fören släpper. Någon måste dit.*
+
+**Berättaren** · kvinna · **ropar** · `bord_b6`
+
+> ¡Revienta la escotilla de proa! La tripulación sube a cubierta.
+>
+> *Luckan i fören slås upp! Besättningen kommer upp på däck.*
+
+**Berättaren** · kvinna · **lugn** · `bord_b7`
+
+> La escotilla del medio quedó acuñada.
+>
+> *Luckan i mitten är kilad.*
+
+**Berättaren** · kvinna · **angelägen** · `bord_b8`
+
+> Las cuñas del medio ceden. Alguien tiene que ir.
+>
+> *Kilarna i mitten släpper. Någon måste dit.*
+
+**Berättaren** · kvinna · **ropar** · `bord_b9`
+
+> ¡Revienta la escotilla del medio! La tripulación sube a cubierta.
+>
+> *Luckan i mitten slås upp! Besättningen kommer upp på däck.*
+
+**Berättaren** · kvinna · **lugn** · `bord_b10`
+
+> La escotilla de popa quedó acuñada.
+>
+> *Luckan i aktern är kilad.*
+
+**Berättaren** · kvinna · **angelägen** · `bord_b11`
+
+> Las cuñas de popa ceden. Alguien tiene que ir.
+>
+> *Kilarna i aktern släpper. Någon måste dit.*
+
+**Berättaren** · kvinna · **ropar** · `bord_b12`
+
+> ¡Revienta la escotilla de popa! La tripulación sube a cubierta.
+>
+> *Luckan i aktern slås upp! Besättningen kommer upp på däck.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_b13`
+
+> El cabrestante gira. La cadena suena en el escobén.
+>
+> *Ankarspelet går. Kättingen skramlar genom klyset.*
+
+**Berättaren** · kvinna · **angelägen** · `bord_b14`
+
+> No hay nadie en el cabrestante. Manda a alguien.
+>
+> *Ingen står vid ankarspelet. Skicka dit någon.*
+
+**Berättaren** · kvinna · **angelägen** · `bord_b15`
+
+> ¡Ahora! ¡Leven anclas!
+>
+> *Nu. Lätta ankar!*
+
+**Berättaren** · kvinna · **ropar** · `bord_b16`
+
+> ¡Un tiro! Se oye en todo el río.
+>
+> *Ett skott! Det hörs över hela floden.*
+
+**Berättaren** · kvinna · **lugn** · `bord_b17`
+
+> Abajo se hace silencio un rato.
+>
+> *Det blir tyst där nere en stund.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_b18`
+
+> Te ve un centinela.
+>
+> *En vakt har fått syn på dig.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_b19`
+
+> Estás herido.
+>
+> *Du är sårad.*
+
+**Berättaren** · kvinna · **sorgsen och långsam** · `bord_b20`
+
+> Caes.
+>
+> *Du faller.*
+
+## Kanoterna: bågen
+
+**Berättaren** · kvinna · **lugn** · `bord_b21`
+
+> La flecha pega en el hierro.
+>
+> *Pilen slår i järnet.*
+
+**Berättaren** · kvinna · **lugn** · `bord_b22`
+
+> La flecha se pierde en la noche.
+>
+> *Pilen försvinner i natten.*
+
+**Berättaren** · kvinna · **lugn** · `bord_b23`
+
+> El brazo no da más. Baja el arco.
+>
+> *Armen orkar inte längre. Bågen sänks.*
+
+## Kanoterna: ombord
+
+**Berättaren** · kvinna · **lugn** · `bord_n_silvestre_tyst`
+
+> Silvestre derriba a un centinela. No se oye nada.
+>
+> *Silvestre fäller en vakt. Inget hörs.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_silvestre_vakt`
+
+> Silvestre tumba a su centinela.
+>
+> *Silvestre får ner sin vakt.*
+
+**Berättaren** · kvinna · **angelägen** · `bord_n_silvestre_rop`
+
+> El centinela alcanza a gritar antes de que Silvestre lo calle.
+>
+> *Vakten hinner ropa innan Silvestre får tyst på honom.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_silvestre_sedd`
+
+> Un centinela vio a Silvestre.
+>
+> *En vakt har fått syn på Silvestre.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_silvestre_sarad`
+
+> Silvestre está herido.
+>
+> *Silvestre är sårad.*
+
+**Berättaren** · kvinna · **sorgsen och långsam** · `bord_n_silvestre_faller`
+
+> Silvestre cae.
+>
+> *Silvestre faller.*
+
+**Berättaren** · kvinna · **lugn** · `bord_n_ramon_tyst`
+
+> Ramón derriba a un centinela. No se oye nada.
+>
+> *Ramón fäller en vakt. Inget hörs.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_ramon_vakt`
+
+> Ramón tumba a su centinela.
+>
+> *Ramón får ner sin vakt.*
+
+**Berättaren** · kvinna · **angelägen** · `bord_n_ramon_rop`
+
+> El centinela alcanza a gritar antes de que Ramón lo calle.
+>
+> *Vakten hinner ropa innan Ramón får tyst på honom.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_ramon_sedd`
+
+> Un centinela vio a Ramón.
+>
+> *En vakt har fått syn på Ramón.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_ramon_sarad`
+
+> Ramón está herido.
+>
+> *Ramón är sårad.*
+
+**Berättaren** · kvinna · **sorgsen och långsam** · `bord_n_ramon_faller`
+
+> Ramón cae.
+>
+> *Ramón faller.*
+
+**Berättaren** · kvinna · **lugn** · `bord_n_kai_tyst`
+
+> Ka’i derriba a un centinela. No se oye nada.
+>
+> *Ka’i fäller en vakt. Inget hörs.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_kai_vakt`
+
+> Ka’i tumba a su centinela.
+>
+> *Ka’i får ner sin vakt.*
+
+**Berättaren** · kvinna · **angelägen** · `bord_n_kai_rop`
+
+> El centinela alcanza a gritar antes de que Ka’i lo calle.
+>
+> *Vakten hinner ropa innan Ka’i får tyst på honom.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_kai_sedd`
+
+> Un centinela vio a Ka’i.
+>
+> *En vakt har fått syn på Ka’i.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_kai_sarad`
+
+> Ka’i está herido.
+>
+> *Ka’i är sårad.*
+
+**Berättaren** · kvinna · **sorgsen och långsam** · `bord_n_kai_faller`
+
+> Ka’i cae.
+>
+> *Ka’i faller.*
+
+**Berättaren** · kvinna · **lugn** · `bord_n_toro_tyst`
+
+> Toro derriba a un centinela. No se oye nada.
+>
+> *Toro fäller en vakt. Inget hörs.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_toro_vakt`
+
+> Toro tumba a su centinela.
+>
+> *Toro får ner sin vakt.*
+
+**Berättaren** · kvinna · **angelägen** · `bord_n_toro_rop`
+
+> El centinela alcanza a gritar antes de que Toro lo calle.
+>
+> *Vakten hinner ropa innan Toro får tyst på honom.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_toro_sedd`
+
+> Un centinela vio a Toro.
+>
+> *En vakt har fått syn på Toro.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_toro_sarad`
+
+> Toro está herido.
+>
+> *Toro är sårad.*
+
+**Berättaren** · kvinna · **sorgsen och långsam** · `bord_n_toro_faller`
+
+> Toro cae.
+>
+> *Toro faller.*
+
+**Berättaren** · kvinna · **lugn** · `bord_n_practico_tyst`
+
+> Práctico derriba a un centinela. No se oye nada.
+>
+> *Práctico fäller en vakt. Inget hörs.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_practico_vakt`
+
+> Práctico tumba a su centinela.
+>
+> *Práctico får ner sin vakt.*
+
+**Berättaren** · kvinna · **angelägen** · `bord_n_practico_rop`
+
+> El centinela alcanza a gritar antes de que Práctico lo calle.
+>
+> *Vakten hinner ropa innan Práctico får tyst på honom.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_practico_sedd`
+
+> Un centinela vio a Práctico.
+>
+> *En vakt har fått syn på Práctico.*
+
+**Berättaren** · kvinna · **allvarlig** · `bord_n_practico_sarad`
+
+> Práctico está herido.
+>
+> *Práctico är sårad.*
+
+**Berättaren** · kvinna · **sorgsen och långsam** · `bord_n_practico_faller`
+
+> Práctico cae.
+>
+> *Práctico faller.*
+
+## Kanoterna
+
+**Cuatí (kanotledaren)** · man · **angelägen** · `kanot_8`
+
+> Solo agarró su canoa. A Silvestre se lo lleva la corriente, en lo oscuro.
+>
+> *Bara din kanot tog. Silvestre driver förbi i mörkret.*
+
+## Kanoterna: efteråt
+
+**Vicente Benítez, Toro (kanoterna)** · man · **glad** · `bord_efter_1`
+
+> Vamos. Ven a festejar un poco con nosotros.
+>
+> *Kom igen. Fira lite med oss.*
+
+**Vicente Benítez, Toro (kanoterna)** · man · **stolt** · `bord_efter_2`
+
+> ¡Si tomamos un maldito acorazado entero!
+>
+> *Vi har ju tagit ett helt jävla pansarskepp.*
+
+**Vicente Benítez, Toro (kanoterna)** · man · **glad** · `bord_efter_3`
+
+> Imagínate cuando entremos con él en Asunción y se lo mostremos a López. Carajo, las medallas que nos van a dar.
+>
+> *Fatta när vi åker in med det i Asunción och visar López. Fan vilka medaljer vi kommer att få.*
+
+**Vicente Benítez, Toro (kanoterna)** · man · **varm** · `bord_efter_4`
+
+> Vamos, hombre. Toma un poco de caña.
+>
+> *Kom igen nu. Ta lite rom, vet jag.*
 
 ## Ord från 1860-talet
 

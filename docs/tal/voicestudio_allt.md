@@ -257,7 +257,7 @@
 | inl_kanoter_2 | A los remos van los payaguá, el viejo pueblo canoero del río. Los que van a abordar son los soldados del capitán Genes. Los dos pueblos han sido enemigos durante doscientos años, y esta noche van en el mismo bote. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
 | slutkort_kanoter_1 | No fue el buque de ustedes. Pero no dispara nunca más, y todo el río está despierto. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | slutkort_kanoter_2 | Los hombres peor armados de toda la guerra, en troncos ahuecados, han tomado lo más moderno que flota en el río. Lo hicieron con el río mismo. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
-| slutkort_kanoter_3 | El ancla se soltó, pero nadie remó para llevar el buque a tierra. Derivó aguas abajo y encalló en un banco de arena en medio del río, bajo los cañones de los otros. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| slutkort_kanoter_3 | El ancla se soltó, pero nadie llevó el buque hacia tierra. Derivó aguas abajo y encalló en un banco de arena en medio del río, bajo los cañones de los otros. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | slutkort_kanoter_4 | Así ocurrió también en la realidad. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | slutkort_kanoter_5 | En la realidad, los hombres subieron esa noche a las cubiertas del Lima Barros y del Cabral. Las tripulaciones cerraron las escotillas, y otros dos acorazados barrieron las cubiertas a cañonazos. El pueblo canoero payaguá dominaba el río desde hacía más de doscientos años. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | inl_festen_1 | Veinticuatro de julio de mil ochocientos sesenta y ocho, cumpleaños del mariscal. Humaitá lleva meses pasando hambre. Esta noche hay que evacuar la fortaleza cruzando el río, canoa por canoa, y los sitiadores no deben notar nada. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
@@ -736,6 +736,59 @@
 | chile_baa4f6 | La batalla: primero los cañones. Al que está en una altura es difícil moverlo. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | chile_cd62f8 | El combate naval: un buque dispara hacia los costados. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | chile_4cc837 | El presidente en Santiago recuerda la conversación. Eso pesa cuando lleguen los enviados: Diplomacia +1. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_b1 | Están echados en el castillo de proa, a oscuras. Nadie oyó nada. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_b2 | La cubierta está vacía. Bajo las escotillas duerme la tripulación. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_b3 | El buque despierta. Golpean bajo las escotillas. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: urgent and earnest |
+| bord_b4 | La escotilla de proa quedó acuñada. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_b5 | Las cuñas de proa ceden. Alguien tiene que ir. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: urgent and earnest |
+| bord_b6 | ¡Revienta la escotilla de proa! La tripulación sube a cubierta. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: shouting urgently |
+| bord_b7 | La escotilla del medio quedó acuñada. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_b8 | Las cuñas del medio ceden. Alguien tiene que ir. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: urgent and earnest |
+| bord_b9 | ¡Revienta la escotilla del medio! La tripulación sube a cubierta. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: shouting urgently |
+| bord_b10 | La escotilla de popa quedó acuñada. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_b11 | Las cuñas de popa ceden. Alguien tiene que ir. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: urgent and earnest |
+| bord_b12 | ¡Revienta la escotilla de popa! La tripulación sube a cubierta. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: shouting urgently |
+| bord_b13 | El cabrestante gira. La cadena suena en el escobén. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_b14 | No hay nadie en el cabrestante. Manda a alguien. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: urgent and earnest |
+| bord_b15 | ¡Ahora! ¡Leven anclas! | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: urgent and earnest |
+| bord_b16 | ¡Un tiro! Se oye en todo el río. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: shouting urgently |
+| bord_b17 | Abajo se hace silencio un rato. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_b18 | Te ve un centinela. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_b19 | Estás herido. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_b20 | Caes. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: grieving, very slow and quiet, long pauses |
+| bord_b21 | La flecha pega en el hierro. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_b22 | La flecha se pierde en la noche. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_b23 | El brazo no da más. Baja el arco. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_n_silvestre_tyst | Silvestre derriba a un centinela. No se oye nada. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_n_silvestre_vakt | Silvestre tumba a su centinela. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_silvestre_rop | El centinela alcanza a gritar antes de que Silvestre lo calle. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: urgent and earnest |
+| bord_n_silvestre_sedd | Un centinela vio a Silvestre. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_silvestre_sarad | Silvestre está herido. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_silvestre_faller | Silvestre cae. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: grieving, very slow and quiet, long pauses |
+| bord_n_ramon_tyst | Ramón derriba a un centinela. No se oye nada. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_n_ramon_vakt | Ramón tumba a su centinela. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_ramon_rop | El centinela alcanza a gritar antes de que Ramón lo calle. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: urgent and earnest |
+| bord_n_ramon_sedd | Un centinela vio a Ramón. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_ramon_sarad | Ramón está herido. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_ramon_faller | Ramón cae. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: grieving, very slow and quiet, long pauses |
+| bord_n_kai_tyst | Ka’i derriba a un centinela. No se oye nada. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_n_kai_vakt | Ka’i tumba a su centinela. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_kai_rop | El centinela alcanza a gritar antes de que Ka’i lo calle. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: urgent and earnest |
+| bord_n_kai_sedd | Un centinela vio a Ka’i. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_kai_sarad | Ka’i está herido. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_kai_faller | Ka’i cae. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: grieving, very slow and quiet, long pauses |
+| bord_n_toro_tyst | Toro derriba a un centinela. No se oye nada. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_n_toro_vakt | Toro tumba a su centinela. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_toro_rop | El centinela alcanza a gritar antes de que Toro lo calle. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: urgent and earnest |
+| bord_n_toro_sedd | Un centinela vio a Toro. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_toro_sarad | Toro está herido. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_toro_faller | Toro cae. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: grieving, very slow and quiet, long pauses |
+| bord_n_practico_tyst | Práctico derriba a un centinela. No se oye nada. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| bord_n_practico_vakt | Práctico tumba a su centinela. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_practico_rop | El centinela alcanza a gritar antes de que Práctico lo calle. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: urgent and earnest |
+| bord_n_practico_sedd | Un centinela vio a Práctico. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_practico_sarad | Práctico está herido. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: serious and deliberate |
+| bord_n_practico_faller | Práctico cae. | in Swedish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: grieving, very slow and quiet, long pauses |
 
 ## –
 
@@ -1442,6 +1495,7 @@
 | kanot_4 | Ahora. La cuerda agarra, y el río nos acuesta contra los costados. | in Spanish, a calm indigenous canoe leader, quiet and sure, Guaraní accent. Emotion: urgent and earnest |
 | kanot_5 | Solo agarró una canoa. Sujétense. | in Spanish, a calm indigenous canoe leader, quiet and sure, Guaraní accent. Emotion: urgent and earnest |
 | kanot_7 | Se soltó la cadena. Ahora la lleva el río. | in Spanish, a calm indigenous canoe leader, quiet and sure, Guaraní accent. Emotion: warm and tender |
+| kanot_8 | Solo agarró su canoa. A Silvestre se lo lleva la corriente, en lo oscuro. | in Spanish, a calm indigenous canoe leader, quiet and sure, Guaraní accent. Emotion: urgent and earnest |
 
 ## –
 
@@ -1600,3 +1654,75 @@
 | chile_f49761 | ¡Padrino! No anda. He hecho todo lo que dice el libro. | in Latin American Spanish, an eager, slightly breathless young man of twenty, Chilean accent. Emotion: urgent and earnest |
 | chile_db7328 | Llegó cruzando el Pacífico en un barco mercante, hace un año. Se llama Takeda. Nunca ha dicho por qué se fue, y nadie se ha atrevido a preguntar dos veces. | in Latin American Spanish, an eager, slightly breathless young man of twenty, Chilean accent. Emotion: urgent and earnest |
 | chile_92e050 | ¿Qué dijo? | in Latin American Spanish, an eager, slightly breathless young man of twenty, Chilean accent. Emotion: urgent and earnest |
+
+## –
+
+## –
+
+## Korpral Silvestre Núñez (kanoterna)
+
+| filnamn | replik | regi |
+|---|---|---|
+| bord_silvestre_vakt | No me va a oír. | in Spanish, a hard, quiet veteran corporal of 45, few words, low and flat, Paraguayan Spanish accent. Emotion: whispering |
+| bord_silvestre_lucka | Yo acuño. | in Spanish, a hard, quiet veteran corporal of 45, few words, low and flat, Paraguayan Spanish accent. Emotion: whispering |
+| bord_silvestre_ankare | Al cabrestante. | in Spanish, a hard, quiet veteran corporal of 45, few words, low and flat, Paraguayan Spanish accent. Emotion: whispering |
+| bord_silvestre_roder | Yo tomo el timón. | in Spanish, a hard, quiet veteran corporal of 45, few words, low and flat, Paraguayan Spanish accent. Emotion: whispering |
+| bord_silvestre_folj | Detrás de usted. | in Spanish, a hard, quiet veteran corporal of 45, few words, low and flat, Paraguayan Spanish accent. Emotion: whispering |
+| bord_silvestre_vanta | Me quedo echado. | in Spanish, a hard, quiet veteran corporal of 45, few words, low and flat, Paraguayan Spanish accent. Emotion: whispering |
+
+## Ramón Ayala, timmerman (kanoterna)
+
+| filnamn | replik | regi |
+|---|---|---|
+| bord_ramon_vakt | Si hay que hacerlo. | in Spanish, a steady, gentle carpenter of 40, soft-spoken, Paraguayan Spanish accent. Emotion: whispering |
+| bord_ramon_lucka | Las escotillas son mías. | in Spanish, a steady, gentle carpenter of 40, soft-spoken, Paraguayan Spanish accent. Emotion: whispering |
+| bord_ramon_ankare | Ayudo en las barras. | in Spanish, a steady, gentle carpenter of 40, soft-spoken, Paraguayan Spanish accent. Emotion: whispering |
+| bord_ramon_roder | Yo sostengo el timón. | in Spanish, a steady, gentle carpenter of 40, soft-spoken, Paraguayan Spanish accent. Emotion: whispering |
+| bord_ramon_folj | Voy con usted. | in Spanish, a steady, gentle carpenter of 40, soft-spoken, Paraguayan Spanish accent. Emotion: whispering |
+| bord_ramon_vanta | Espero. | in Spanish, a steady, gentle carpenter of 40, soft-spoken, Paraguayan Spanish accent. Emotion: whispering |
+
+## –
+
+## –
+
+## –
+
+## –
+
+## Ka’i (kanoterna)
+
+| filnamn | replik | regi |
+|---|---|---|
+| bord_kai_vakt | Ni me va a ver. | in Spanish, a quick, eager young man of nineteen, Paraguayan Spanish accent. Emotion: whispering |
+| bord_kai_lucka | Voy corriendo. | in Spanish, a quick, eager young man of nineteen, Paraguayan Spanish accent. Emotion: whispering |
+| bord_kai_ankare | Ya estoy allá. | in Spanish, a quick, eager young man of nineteen, Paraguayan Spanish accent. Emotion: whispering |
+| bord_kai_roder | A popa, en dos respiros. | in Spanish, a quick, eager young man of nineteen, Paraguayan Spanish accent. Emotion: whispering |
+| bord_kai_folj | Como una sombra. | in Spanish, a quick, eager young man of nineteen, Paraguayan Spanish accent. Emotion: whispering |
+| bord_kai_vanta | Quieto como una isla. | in Spanish, a quick, eager young man of nineteen, Paraguayan Spanish accent. Emotion: whispering |
+
+## Vicente Benítez, Toro (kanoterna)
+
+| filnamn | replik | regi |
+|---|---|---|
+| bord_toro_vakt | A ese lo levanto por la borda. | in Spanish, a big, hearty labourer of 35 with a rumbling voice, easily amused, Paraguayan Spanish accent. Emotion: whispering |
+| bord_toro_lucka | Me le siento encima. | in Spanish, a big, hearty labourer of 35 with a rumbling voice, easily amused, Paraguayan Spanish accent. Emotion: whispering |
+| bord_toro_ankare | Denme las barras. | in Spanish, a big, hearty labourer of 35 with a rumbling voice, easily amused, Paraguayan Spanish accent. Emotion: whispering |
+| bord_toro_roder | El timón. Nunca agarré uno. | in Spanish, a big, hearty labourer of 35 with a rumbling voice, easily amused, Paraguayan Spanish accent. Emotion: whispering |
+| bord_toro_folj | Vaya adelante, usted. | in Spanish, a big, hearty labourer of 35 with a rumbling voice, easily amused, Paraguayan Spanish accent. Emotion: whispering |
+| bord_toro_vanta | Puedo esperar. No mucho. | in Spanish, a big, hearty labourer of 35 with a rumbling voice, easily amused, Paraguayan Spanish accent. Emotion: whispering |
+| bord_efter_1 | Vamos. Ven a festejar un poco con nosotros. | in Spanish, a big, hearty labourer of 35 with a rumbling voice, easily amused, Paraguayan Spanish accent. Emotion: glad, smiling |
+| bord_efter_2 | ¡Si tomamos un maldito acorazado entero! | in Spanish, a big, hearty labourer of 35 with a rumbling voice, easily amused, Paraguayan Spanish accent. Emotion: proud, confident |
+| bord_efter_3 | Imagínate cuando entremos con él en Asunción y se lo mostremos a López. Carajo, las medallas que nos van a dar. | in Spanish, a big, hearty labourer of 35 with a rumbling voice, easily amused, Paraguayan Spanish accent. Emotion: glad, smiling |
+| bord_efter_4 | Vamos, hombre. Toma un poco de caña. | in Spanish, a big, hearty labourer of 35 with a rumbling voice, easily amused, Paraguayan Spanish accent. Emotion: warm and tender |
+
+## José Cardozo, Práctico (kanoterna)
+
+| filnamn | replik | regi |
+|---|---|---|
+| bord_practico_vakt | Soy práctico, no matarife. Pero sí. | in Spanish, a dry, weathered river pilot of 50 who has seen the world, Paraguayan Spanish accent. Emotion: whispering |
+| bord_practico_lucka | Yo la sostengo. | in Spanish, a dry, weathered river pilot of 50 who has seen the world, Paraguayan Spanish accent. Emotion: whispering |
+| bord_practico_ankare | Sé dónde está el linguete. | in Spanish, a dry, weathered river pilot of 50 who has seen the world, Paraguayan Spanish accent. Emotion: whispering |
+| bord_practico_roder | El timón es mío. | in Spanish, a dry, weathered river pilot of 50 who has seen the world, Paraguayan Spanish accent. Emotion: whispering |
+| bord_practico_folj | Voy detrás suyo. | in Spanish, a dry, weathered river pilot of 50 who has seen the world, Paraguayan Spanish accent. Emotion: whispering |
+| bord_practico_vanta | Aguardo. | in Spanish, a dry, weathered river pilot of 50 who has seen the world, Paraguayan Spanish accent. Emotion: whispering |
+| bord_practico_svara | Tudo bem! Foi só o gato. | in Brazilian Portuguese, calling out casually and a little sleepily across a dark deck, as if he belonged on the ship. Emotion: calm and even |
