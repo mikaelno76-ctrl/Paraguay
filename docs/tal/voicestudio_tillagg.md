@@ -399,6 +399,11 @@
 | uppdrag_bron_dyrt | Bloom estaba demasiado cerca cuando estalló. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | uppdrag_typen_dyrt | Uno de los nombres era falso, y a Rojas le atravesaron la manga de un balazo al salir de ahí. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | uppdrag_brevet_dyrt | La carta llegó, pero la habían leído en el camino, y Gómez tuvo que responder por ello. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| chile_f76084 | Cerro León, marzo de mil ochocientos sesenta y cuatro. Treinta mil hombres hacen ejercicios en el campamento, y el polvo cuelga como humo sobre el llano desde el amanecer hasta la noche. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| chile_98f67e | Cinco de ellos no se ejercitan con los demás. Francisco Solano López los eligió él mismo, uno por uno, y los hizo adiestrar en cosas que no figuran en ningún reglamento. En las listas constan como ordenanzas. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| chile_8c4737 | No dice más. Por qué le dicen Bloom no lo sabe nadie, y el último que preguntó ya olvidó qué le contestaron. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| chile_0f4db7 | Van adonde un ejército no puede ir: a cruzar un río de noche, a meterse en un campamento donde nadie los espera, a sentarse a una mesa donde se habla bajo. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
+| chile_ea385b | Son muy pocos para ganar una batalla. Están para lo que decide la batalla antes de que empiece. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
 | chile_1a7f14 | Abril de 1864. Siete meses antes de que el vapor fuera llevado a Asunción todavía había paz, y te enviaron a cruzar los Andes con cuatro soldados para hablar con el presidente de Chile. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: warm and tender |
 | chile_1a37c2 | Fueron tres días en Santiago y Valparaíso. Casi todo lo que después necesitaste saber en la guerra lo probaste primero allí, con calma. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: warm and tender |
 | chile_0c7a07 | Las mulas suben en fila hacia el paso de Uspallata. El aire es tan delgado que Rojas ha dejado de hablar, y eso ninguno de ustedes lo había visto nunca. | in Latin American Spanish, as a calm, warm and serious documentary storyteller, unhurried. Emotion: calm and even |
@@ -529,6 +534,8 @@
 | febrar_symtom_kolera | Evacuaciones como agua, sin parar, calambres en las pantorrillas y los ojos hundidos. Sin fiebre. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: serious and deliberate |
 | febrar_symtom_frossa | Escalofríos que hacen castañetear los dientes, después calor y sudor. Se pasa, y vuelve al tercer día. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: serious and deliberate |
 | febrar_symtom_flack | Fiebre alta y pareja durante días. Manchas rojas en el pecho y la espalda, y de noche deliran. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: serious and deliberate |
+| chile_1316aa | Capitana Gómez, médica. Yo coso lo que los demás rompen. Tengo el grado más alto aquí, y eso ninguno de ellos suele recordarlo. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
+| chile_7d9a7d | El que me mienta sobre dónde le duele se va a enterar de otra manera. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
 | chile_b578be | Tenemos uno igual en casa. Usted ya viajó en él. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
 | chile_7073ad | Fuera la levita. El que anda mojado con este viento mañana está con fiebre, y entonces soy yo la que no duerme. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
 | chile_c69b11 | En campaña mueren más de humedad y de mugre que de balas. Un soldado con la ropa seca se mantiene sano. Por eso una compañía levanta sus tendederos antes que cualquier otra cosa. | in Latin American Spanish, a brisk and sarcastic army doctor, impatient, Paraguayan accent. Emotion: irritated, curt |
@@ -557,6 +564,9 @@
 | mo_duellen_95e9ec | ¡Las mujeres donan sus joyas por su propia voluntad! | in Spanish, a proud, intense, intelligent man of 40 used to being obeyed, Paraguayan Spanish accent. Emotion: calm and even |
 | mo_duellen_9d316b | ¡Sin mí, se reparten el país en una semana! | in Spanish, a proud, intense, intelligent man of 40 used to being obeyed, Paraguayan Spanish accent. Emotion: calm and even |
 | mo_duellen_d64b46 | Las leyes son papel. ¡Lo que vale son las bayonetas! | in Spanish, a proud, intense, intelligent man of 40 used to being obeyed, Paraguayan Spanish accent. Emotion: calm and even |
+| chile_a7452a | Treinta mil hombres hacen lo mismo al mismo tiempo. Eso es un ejército. Estos cinco hacen lo que nadie más hace, y para eso no tengo nombre. | in Spanish, a proud, intense, intelligent man of 40 used to being obeyed, Paraguayan Spanish accent. Emotion: serious and deliberate |
+| chile_3cda8f | Usted los manda. Que digan ellos mismos quiénes son. | in Spanish, a proud, intense, intelligent man of 40 used to being obeyed, Paraguayan Spanish accent. Emotion: serious and deliberate |
+| chile_a967f9 | Su primera misión no es una guerra. Cruce la cordillera hasta Chile y hable con su presidente. Vuelva con todos. | in Spanish, a proud, intense, intelligent man of 40 used to being obeyed, Paraguayan Spanish accent. Emotion: serious and deliberate |
 
 ## –
 
@@ -619,6 +629,96 @@
 | ark_expert_pombero_autopsy_5 | El examinador ha interrumpido el procedimiento para exponer el sentido de la vida ante un cadáver. Hago constar que su conclusión coincide exactamente con el hallazgo de la autopsia: no hay nada adentro. El cigarro es cubano. Es lo único en la sala que lo es. | in Spanish, a chief physician dictating an autopsy report: flat, monotone, clinical, completely unmoved, neutral Latin American accent. Emotion: dry and deadpan |
 | ark_expert_knae_conq_0 | Anatómicamente, la puntería es correcta. Por desgracia, el órgano objetivo dejó de existir hacia mil quinientos noventa. El paciente no siente nada. La rodilla de la heroína, en cambio: contusión leve. Debería haber leído la historia clínica. | in Spanish, a chief physician dictating an autopsy report: flat, monotone, clinical, completely unmoved, neutral Latin American accent. Emotion: dry and deadpan |
 | ark_expert_knae_conq_2 | Tercer intento. Resultado: idéntico. En medicina a esto lo llamamos un experimento controlado. En psiquiatría lo llamamos de otra manera muy distinta. | in Spanish, a chief physician dictating an autopsy report: flat, monotone, clinical, completely unmoved, neutral Latin American accent. Emotion: dry and deadpan |
+
+## –
+
+## –
+
+## –
+
+## –
+
+## –
+
+## –
+
+## –
+
+## Teniente Rojas (Åskstenen)
+
+| filnamn | replik | regi |
+|---|---|---|
+| chile_fc297b | Teniente Rojas. Yo voy primero, y hablo. Casi todo se arregla con una conversación, si uno no es demasiado escrupuloso con la verdad. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_cf7cb9 | Para lo demás tengo el sable. Nadar no sé, y hasta ahora me ha ido bien. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_73aa2f | Va demasiado rápido. Nada tan pesado debería ir tan rápido. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_f20fde | Ese va más despacio. Tiene la decencia de avergonzarse. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_a2983f | No se rechaza lo primero que a uno le convidan. Eso vale en Asunción, y seguro que vale allá de donde él viene. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_73332c | Sabe a lluvia tibia. Quiero más. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_f40fd5 | Nada. Eso es lo bueno que tiene. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_e9db57 | El Perú quiere fusiles y la promesa de que nadie deje desembarcar a los españoles más al sur. Pueden pagar en guano y en plata. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_4e50fb | Hablamos de su cocinero, del tiempo en el Callao y de un caballo que vendió. Usted nunca escribió qué tenía que averiguar. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_695c82 | Lo dejé hablar. Me llenó el vaso dos veces, y eso no se hace con quien cae mal. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_659ac6 | Apreté como siempre. Preguntó si todos los paraguayos golpean la mesa, o solo los sargentos. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_e5f874 | No prometí nada. Me costó, porque convidó sardinas. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_db75bd | Prometí dos mil hombres para Navidad. Pareció alegrarlo. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_7b05e1 | Preguntó qué quiere el Paraguay a cambio. Le dije que iba a transmitir la pregunta, y me volví. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_f58f54 | Preguntó qué quiere el Paraguay a cambio. No estaba en el papel, así que dije la costa de Bolivia. Se quedó callado un rato. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_8ee144 | Yo me quedo en tierra a cuidar la canasta. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+
+## –
+
+## –
+
+## –
+
+## –
+
+## –
+
+## –
+
+## Sargento Bloom (Åskstenen)
+
+| filnamn | replik | regi |
+|---|---|---|
+| chile_afe35f | Bloom. Cargo lo que pesa, y me quedo parado donde truena. | in Latin American Spanish, a huge calm blacksmith, very deep voice, few words, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+| chile_e2935f | Primero los cañones. | in Latin American Spanish, a huge calm blacksmith, very deep voice, few words, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+
+## –
+
+## –
+
+## –
+
+## –
+
+## –
+
+## Cabo Villalba (Åskstenen)
+
+| filnamn | replik | regi |
+|---|---|---|
+| chile_ca1472 | Cabo Villalba. Yo veo lo que a ustedes se les escapa, y después le acierto. | in Latin American Spanish, a quick, alert and slightly unsettling sharpshooter, Paraguayan accent. Emotion: surprised |
+| chile_3eff3d | Soy la más chica aquí. Por eso siempre me toca a mí meterme donde no cabe nadie más, y sobre eso tengo mis opiniones. | in Latin American Spanish, a quick, alert and slightly unsettling sharpshooter, Paraguayan accent. Emotion: surprised |
+| chile_f2a912 | Acero así no tenemos en casa. | in Latin American Spanish, a quick, alert and slightly unsettling sharpshooter, Paraguayan accent. Emotion: surprised |
+
+## –
+
+## –
+
+## –
+
+## Payé Arandú (Åskstenen)
+
+| filnamn | replik | regi |
+|---|---|---|
+| chile_b51a8b | Arandú. Yo leo lo que no está escrito: huellas, humo, y gente que dice una cosa y piensa otra. | in Latin American Spanish, an old healer, slow, breathy and mysterious, with dry humour, Paraguayan accent. Emotion: calm and even |
+| chile_02ee56 | Los espíritus vienen conmigo. No comen nada, así que no les cuesta. | in Latin American Spanish, an old healer, slow, breathy and mysterious, with dry humour, Paraguayan accent. Emotion: calm and even |
+| chile_91bb22 | Pero al otro lado de la cordillera no voy. Esos espíritus no me conocen, y a esa altura no pienso presentarme. Yo cuido el campamento hasta que vuelvan. | in Latin American Spanish, an old healer, slow, breathy and mysterious, with dry humour, Paraguayan accent. Emotion: calm and even |
+
+## –
+
+## –
 
 ## –
 
@@ -691,24 +791,7 @@
 
 ## –
 
-## Teniente Rojas (Åskstenen)
-
-| filnamn | replik | regi |
-|---|---|---|
-| chile_73aa2f | Va demasiado rápido. Nada tan pesado debería ir tan rápido. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_f20fde | Ese va más despacio. Tiene la decencia de avergonzarse. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_a2983f | No se rechaza lo primero que a uno le convidan. Eso vale en Asunción, y seguro que vale allá de donde él viene. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_73332c | Sabe a lluvia tibia. Quiero más. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_f40fd5 | Nada. Eso es lo bueno que tiene. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_e9db57 | El Perú quiere fusiles y la promesa de que nadie deje desembarcar a los españoles más al sur. Pueden pagar en guano y en plata. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_4e50fb | Hablamos de su cocinero, del tiempo en el Callao y de un caballo que vendió. Usted nunca escribió qué tenía que averiguar. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_695c82 | Lo dejé hablar. Me llenó el vaso dos veces, y eso no se hace con quien cae mal. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_659ac6 | Apreté como siempre. Preguntó si todos los paraguayos golpean la mesa, o solo los sargentos. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_e5f874 | No prometí nada. Me costó, porque convidó sardinas. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_db75bd | Prometí dos mil hombres para Navidad. Pareció alegrarlo. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_7b05e1 | Preguntó qué quiere el Paraguay a cambio. Le dije que iba a transmitir la pregunta, y me volví. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_f58f54 | Preguntó qué quiere el Paraguay a cambio. No estaba en el papel, así que dije la costa de Bolivia. Se quedó callado un rato. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
-| chile_8ee144 | Yo me quedo en tierra a cuidar la canasta. | in Latin American Spanish, dry and laconic officer, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+## –
 
 ## –
 
@@ -725,28 +808,6 @@
 | chile_f49761 | ¡Padrino! No anda. He hecho todo lo que dice el libro. | in Latin American Spanish, an eager, slightly breathless young man of twenty, Chilean accent. Emotion: urgent and earnest |
 | chile_db7328 | Llegó cruzando el Pacífico en un barco mercante, hace un año. Se llama Takeda. Nunca ha dicho por qué se fue, y nadie se ha atrevido a preguntar dos veces. | in Latin American Spanish, an eager, slightly breathless young man of twenty, Chilean accent. Emotion: urgent and earnest |
 | chile_92e050 | ¿Qué dijo? | in Latin American Spanish, an eager, slightly breathless young man of twenty, Chilean accent. Emotion: urgent and earnest |
-
-## –
-
-## –
-
-## –
-
-## –
-
-## –
-
-## –
-
-## –
-
-## Cabo Villalba (Åskstenen)
-
-| filnamn | replik | regi |
-|---|---|---|
-| chile_f2a912 | Acero así no tenemos en casa. | in Latin American Spanish, a quick, alert and slightly unsettling sharpshooter, Paraguayan accent. Emotion: surprised |
-
-## –
 
 ## –
 
@@ -799,11 +860,7 @@
 | chile_329e83 | Cuando nos volvieron un cañón nos replegamos detrás de la loma, como decía, y mandamos aviso. | in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent. Emotion: proud, confident |
 | chile_9890e0 | Cuando nos volvieron los cañones seguimos adelante. Los árbitros señalaron hasta el último caballo. | in Latin American Spanish, a brave, hasty cavalry captain of 30 reporting cheerfully, Chilean accent. Emotion: amused, playful |
 
-## Sargento Bloom (Åskstenen)
-
-| filnamn | replik | regi |
-|---|---|---|
-| chile_e2935f | Primero los cañones. | in Latin American Spanish, a huge calm blacksmith, very deep voice, few words, deadpan, Paraguayan accent. Emotion: dry and deadpan |
+## –
 
 ## Korpral Silvestre Núñez (kanoterna)
 

@@ -14,13 +14,13 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 - Obs: OpenAI stänger de gamla tal-modellerna (`gpt-4o-mini-tts`, `tts-1`) den 6 januari 2027. Deras dokumentation hänvisar till `gpt-realtime-2.1-mini` i Realtime API.
 - Filen `manus.json` har samma innehåll som maskinläsbar lista.
 
-**Omfång:** 1240 repliker, 121 622 tecken, ungefär 145 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
+**Omfång:** 1258 repliker, 123 641 tecken, ungefär 147 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
 
 ## Röster
 
 | Roll | Kön | Röst i Gemini | Hur rösten ska låta | Repliker |
 |---|---|---|---|---|
-| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 784 |
+| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 789 |
 | Jefe de la Escuadra (kommendör Meza) | man | Iapetus | in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent | 5 |
 | Comandante en Jefe (generalen från López stab) | man | Algenib | in a dry, sardonic and blunt tone, unhurried and amused, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 2 |
 | Utkiken | man | Puck | shouting urgently from a ship mast at night, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 4 |
@@ -28,11 +28,11 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 | Kanonjären | man | Fenrir | shouting a sharp command over cannon noise, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 2 |
 | Matrosen | man | Zubenelgenubi | shouting in alarm, out of breath, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 6 |
 | Eldaren | man | Umbriel | defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 1 |
-| Teniente Rojas (Åskstenen) | man | Orus | in Swedish, dry and laconic officer, deadpan, a slight Spanish accent | 41 |
-| Sargento Bloom (Åskstenen) | man | Charon | in Swedish, a huge calm blacksmith, very deep voice, few words, deadpan, a slight Spanish accent | 13 |
-| Capitana Gómez (Åskstenen) | kvinna | Kore | in Swedish, a brisk and sarcastic army doctor, impatient, a slight Spanish accent | 23 |
-| Cabo Villalba (Åskstenen) | kvinna | Leda | in Swedish, a quick, alert and slightly unsettling sharpshooter, a slight Spanish accent | 25 |
-| Payé Arandú (Åskstenen) | man | Enceladus | in Swedish, an old healer, slow, breathy and mysterious, with dry humour, a slight Spanish accent | 14 |
+| Teniente Rojas (Åskstenen) | man | Orus | in Swedish, dry and laconic officer, deadpan, a slight Spanish accent | 43 |
+| Sargento Bloom (Åskstenen) | man | Charon | in Swedish, a huge calm blacksmith, very deep voice, few words, deadpan, a slight Spanish accent | 14 |
+| Capitana Gómez (Åskstenen) | kvinna | Kore | in Swedish, a brisk and sarcastic army doctor, impatient, a slight Spanish accent | 25 |
+| Cabo Villalba (Åskstenen) | kvinna | Leda | in Swedish, a quick, alert and slightly unsettling sharpshooter, a slight Spanish accent | 27 |
+| Payé Arandú (Åskstenen) | man | Enceladus | in Swedish, an old healer, slow, breathy and mysterious, with dry humour, a slight Spanish accent | 17 |
 | Sensei Takeda (Åskstenen) | man | Schedar | in Swedish, a composed old samurai, precise and unhurried, a slight Japanese accent | 6 |
 | Capitão Duarte (Åskstenen) | man | Alnilam | in Swedish, a wounded and tired Brazilian officer, dignified, a slight Portuguese accent | 3 |
 | Brasiliansk jägare (Åskstenen) | man | Puck | in Brazilian Portuguese, whispering in disbelief | 1 |
@@ -42,7 +42,7 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 | Den brasilianske sergeanten (sjukhuset) | man | Rasalgethi | in Swedish, a tired Brazilian sergeant reporting to his captain, matter-of-fact, a man hiding something, a slight Portuguese accent | 3 |
 | Den brasilianske fången (sjukhuset) | man | Algieba | in Brazilian Portuguese, a wounded soldier, weak but clear, speaking up to his sergeant | 1 |
 | Bartolomé Mitre (Argentinas president) | man | Sadaltager | in Spanish, an educated, courteous, dry and slightly weary man of 45, Buenos Aires accent | 44 |
-| Francisco Solano López (marskalken) | man | Alnilam | in Spanish, a proud, intense, intelligent man of 40 used to being obeyed, Paraguayan Spanish accent | 42 |
+| Francisco Solano López (marskalken) | man | Alnilam | in Spanish, a proud, intense, intelligent man of 40 used to being obeyed, Paraguayan Spanish accent | 45 |
 | Officeren (spelaren) | man | Iapetus | in Spanish, a composed Paraguayan officer choosing the words carefully, Paraguayan Spanish accent | 28 |
 | Tamói, gammal payé (shamanen) | man | Enceladus | in Paraguayan Guaraní, a very old healer, slow, breathy and mysterious, with dry humour | 2 |
 | Ryttaren från Entre Ríos | man | Fenrir | in Spanish, a weathered gaucho, low voice, rural Argentine accent | 2 |
@@ -6163,6 +6163,116 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 > Tercer intento. Resultado: idéntico. En medicina a esto lo llamamos un experimento controlado. En psiquiatría lo llamamos de otra manera muy distinta.
 >
 > *Tredje försöket. Utfall: identiskt. Inom medicinen kallar vi det här ett kontrollerat experiment. Inom psykiatrin kallar vi det något helt annat.*
+
+## Resan till Chile: elitstyrkan
+
+**Berättaren** · kvinna · **lugn** · `chile_f76084`
+
+> Cerro León, marzo de mil ochocientos sesenta y cuatro. Treinta mil hombres hacen ejercicios en el campamento, y el polvo cuelga como humo sobre el llano desde el amanecer hasta la noche.
+>
+> *Cerro León, mars 1864. Trettiotusen man övar i lägret, och dammet står som rök över slätten från gryningen till kvällen.*
+
+**Berättaren** · kvinna · **lugn** · `chile_98f67e`
+
+> Cinco de ellos no se ejercitan con los demás. Francisco Solano López los eligió él mismo, uno por uno, y los hizo adiestrar en cosas que no figuran en ningún reglamento. En las listas constan como ordenanzas.
+>
+> *Fem av dem övar inte med de andra. Francisco Solano López har valt ut dem själv, en i taget, och låtit öva dem i sådant som inte står i något reglemente. I rullorna står de som ordonnanser.*
+
+**Francisco Solano López (marskalken)** · man · **allvarlig** · `chile_a7452a`
+
+> Treinta mil hombres hacen lo mismo al mismo tiempo. Eso es un ejército. Estos cinco hacen lo que nadie más hace, y para eso no tengo nombre.
+>
+> *– Trettiotusen man gör samma sak på en gång. Det är en armé. De här fem gör det som ingen annan gör, och det har jag inget namn på.*
+
+**Francisco Solano López (marskalken)** · man · **allvarlig** · `chile_3cda8f`
+
+> Usted los manda. Que digan ellos mismos quiénes son.
+>
+> *– Ni för befälet över dem. Låt dem säga själva vilka de är.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_fc297b`
+
+> Teniente Rojas. Yo voy primero, y hablo. Casi todo se arregla con una conversación, si uno no es demasiado escrupuloso con la verdad.
+>
+> *– Teniente Rojas. Jag går först, och jag pratar. Det mesta går att lösa med ett samtal, om man inte är för noga med sanningen.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_cf7cb9`
+
+> Para lo demás tengo el sable. Nadar no sé, y hasta ahora me ha ido bien.
+>
+> *– Resten har jag värjan till. Simma kan jag inte, och det har gått bra hittills.*
+
+**Sargento Bloom (Åskstenen)** · man · **torr** · `chile_afe35f`
+
+> Bloom. Cargo lo que pesa, y me quedo parado donde truena.
+>
+> *– Bloom. Jag bär det som är tungt, och jag står kvar när det smäller.*
+
+**Berättaren** · kvinna · **lugn** · `chile_8c4737`
+
+> No dice más. Por qué le dicen Bloom no lo sabe nadie, y el último que preguntó ya olvidó qué le contestaron.
+>
+> *Mer säger han inte. Varför han kallas Bloom vet ingen, och den som frågade sist har glömt vad han fick för svar.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_1316aa`
+
+> Capitana Gómez, médica. Yo coso lo que los demás rompen. Tengo el grado más alto aquí, y eso ninguno de ellos suele recordarlo.
+>
+> *– Capitana Gómez, läkare. Jag syr ihop det de andra har sönder. Jag har högst grad här, och det brukar ingen av dem minnas.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_7d9a7d`
+
+> El que me mienta sobre dónde le duele se va a enterar de otra manera.
+>
+> *– Den som ljuger för mig om var det gör ont får veta det på annat sätt.*
+
+**Cabo Villalba (Åskstenen)** · kvinna · **förvånad** · `chile_ca1472`
+
+> Cabo Villalba. Yo veo lo que a ustedes se les escapa, y después le acierto.
+>
+> *– Cabo Villalba. Jag ser det ni andra missar, och sedan träffar jag det.*
+
+**Cabo Villalba (Åskstenen)** · kvinna · **förvånad** · `chile_3eff3d`
+
+> Soy la más chica aquí. Por eso siempre me toca a mí meterme donde no cabe nadie más, y sobre eso tengo mis opiniones.
+>
+> *– Jag är minst här. Därför är det alltid jag som får krypa in där ingen annan får plats, och det har jag synpunkter på.*
+
+**Payé Arandú (Åskstenen)** · man · **lugn** · `chile_b51a8b`
+
+> Arandú. Yo leo lo que no está escrito: huellas, humo, y gente que dice una cosa y piensa otra.
+>
+> *– Arandú. Jag läser det som inte står skrivet: spår, rök, och folk som säger en sak och menar en annan.*
+
+**Payé Arandú (Åskstenen)** · man · **lugn** · `chile_02ee56`
+
+> Los espíritus vienen conmigo. No comen nada, así que no les cuesta.
+>
+> *– Andarna går med mig. De äter ingenting, så det kostar er inget.*
+
+**Payé Arandú (Åskstenen)** · man · **lugn** · `chile_91bb22`
+
+> Pero al otro lado de la cordillera no voy. Esos espíritus no me conocen, y a esa altura no pienso presentarme. Yo cuido el campamento hasta que vuelvan.
+>
+> *– Men över bergen följer jag inte med. De andarna känner mig inte, och på den höjden tänker jag inte presentera mig. Jag vaktar lägret tills ni kommer hem.*
+
+**Berättaren** · kvinna · **lugn** · `chile_0f4db7`
+
+> Van adonde un ejército no puede ir: a cruzar un río de noche, a meterse en un campamento donde nadie los espera, a sentarse a una mesa donde se habla bajo.
+>
+> *De går dit en armé inte kan gå: över en flod om natten, in i ett läger där ingen väntar dem, fram till ett bord där det talas tyst.*
+
+**Berättaren** · kvinna · **lugn** · `chile_ea385b`
+
+> Son muy pocos para ganar una batalla. Están para lo que decide la batalla antes de que empiece.
+>
+> *De är för få för att vinna ett slag. De är till för det som avgör slaget innan det börjar.*
+
+**Francisco Solano López (marskalken)** · man · **allvarlig** · `chile_a967f9`
+
+> Su primera misión no es una guerra. Cruce la cordillera hasta Chile y hable con su presidente. Vuelva con todos.
+>
+> *– Ert första uppdrag är inget krig. Rid över bergen till Chile och tala med deras president. Kom hem med allihop.*
 
 ## Resan till Chile: inledningen
 
