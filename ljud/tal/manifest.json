@@ -77,6 +77,286 @@
    "satt": "voicestudio-batch",
    "sek": 2.6
   },
+  "ask_eld_arandu_b1": {
+   "fil": "ask_eld_arandu_b1.mp3",
+   "hash": "6feadc9121ac",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 9.7
+  },
+  "ask_eld_arandu_b2": {
+   "fil": "ask_eld_arandu_b2.mp3",
+   "hash": "836cbad3c9df",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 1.2
+  },
+  "ask_eld_arandu_b3": {
+   "fil": "ask_eld_arandu_b3.mp3",
+   "hash": "a50cd929b124",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 7.4
+  },
+  "ask_eld_arandu_s1": {
+   "fil": "ask_eld_arandu_s1.mp3",
+   "hash": "dae50e682187",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 4.8
+  },
+  "ask_eld_arandu_s2": {
+   "fil": "ask_eld_arandu_s2.mp3",
+   "hash": "418d45853177",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 4.0
+  },
+  "ask_eld_bloom_b1": {
+   "fil": "ask_eld_bloom_b1.mp3",
+   "hash": "24934cc267fe",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 2.3
+  },
+  "ask_eld_bloom_b2": {
+   "fil": "ask_eld_bloom_b2.mp3",
+   "hash": "b7adf2cd90af",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 3.4
+  },
+  "ask_eld_bloom_b3": {
+   "fil": "ask_eld_bloom_b3.mp3",
+   "hash": "2b022214abee",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 5.2
+  },
+  "ask_eld_bloom_s1": {
+   "fil": "ask_eld_bloom_s1.mp3",
+   "hash": "cd89c8ed22cb",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 1.4
+  },
+  "ask_eld_bloom_s2": {
+   "fil": "ask_eld_bloom_s2.mp3",
+   "hash": "41532b073fc5",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 2.0
+  },
+  "ask_eld_gomez_b1": {
+   "fil": "ask_eld_gomez_b1.mp3",
+   "hash": "3e65f8b0f0d4",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 8.3
+  },
+  "ask_eld_gomez_b2": {
+   "fil": "ask_eld_gomez_b2.mp3",
+   "hash": "f38a7c29c70a",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 1.5
+  },
+  "ask_eld_gomez_b3": {
+   "fil": "ask_eld_gomez_b3.mp3",
+   "hash": "ee8348b08697",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 4.6
+  },
+  "ask_eld_gomez_s1": {
+   "fil": "ask_eld_gomez_s1.mp3",
+   "hash": "e24b3148fcc9",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 1.9
+  },
+  "ask_eld_gomez_s2": {
+   "fil": "ask_eld_gomez_s2.mp3",
+   "hash": "d38001ca6a42",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 4.8
+  },
+  "ask_eld_intro_1": {
+   "fil": "ask_eld_intro_1.mp3",
+   "hash": "32c2a65bf59e",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 4.3
+  },
+  "ask_eld_intro_2": {
+   "fil": "ask_eld_intro_2.mp3",
+   "hash": "74db7c0280b0",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 6.1
+  },
+  "ask_eld_intro_3": {
+   "fil": "ask_eld_intro_3.mp3",
+   "hash": "9390ce0f6446",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 1.9
+  },
+  "ask_eld_intro_4": {
+   "fil": "ask_eld_intro_4.mp3",
+   "hash": "b88646a57cb3",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 5.6
+  },
+  "ask_eld_intro_5": {
+   "fil": "ask_eld_intro_5.mp3",
+   "hash": "5e994cad26c1",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 1.3
+  },
+  "ask_eld_intro_6": {
+   "fil": "ask_eld_intro_6.mp3",
+   "hash": "f7dd2a0b88db",
+   "rost": "Schedar",
+   "satt": "voicestudio-batch",
+   "sek": 1.2
+  },
+  "ask_eld_rojas_b1": {
+   "fil": "ask_eld_rojas_b1.mp3",
+   "hash": "1d58d231150f",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 8.6
+  },
+  "ask_eld_rojas_b2": {
+   "fil": "ask_eld_rojas_b2.mp3",
+   "hash": "d2839bfd9c82",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 0.8
+  },
+  "ask_eld_rojas_b3": {
+   "fil": "ask_eld_rojas_b3.mp3",
+   "hash": "c28cc932deb2",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.8
+  },
+  "ask_eld_rojas_s1": {
+   "fil": "ask_eld_rojas_s1.mp3",
+   "hash": "6c155e8fa57b",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 1.6
+  },
+  "ask_eld_rojas_s2": {
+   "fil": "ask_eld_rojas_s2.mp3",
+   "hash": "16eb2105bfb5",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 3.7
+  },
+  "ask_eld_rojas_s3": {
+   "fil": "ask_eld_rojas_s3.mp3",
+   "hash": "e2cfbba0eeee",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.8
+  },
+  "ask_eld_rojas_s4": {
+   "fil": "ask_eld_rojas_s4.mp3",
+   "hash": "d2605dd734d1",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 0.8
+  },
+  "ask_eld_sist_1": {
+   "fil": "ask_eld_sist_1.mp3",
+   "hash": "db316290c7f5",
+   "rost": "Enceladus",
+   "satt": "voicestudio-batch",
+   "sek": 10.3
+  },
+  "ask_eld_sist_2": {
+   "fil": "ask_eld_sist_2.mp3",
+   "hash": "86b2cb712953",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 2.3
+  },
+  "ask_eld_sist_3": {
+   "fil": "ask_eld_sist_3.mp3",
+   "hash": "c4a553a9d887",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.8
+  },
+  "ask_eld_takeda_b1": {
+   "fil": "ask_eld_takeda_b1.mp3",
+   "hash": "194a9a69d3eb",
+   "rost": "Schedar",
+   "satt": "voicestudio-batch",
+   "sek": 6.0
+  },
+  "ask_eld_takeda_b2": {
+   "fil": "ask_eld_takeda_b2.mp3",
+   "hash": "e182ed8db3de",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.0
+  },
+  "ask_eld_takeda_b3": {
+   "fil": "ask_eld_takeda_b3.mp3",
+   "hash": "878ba881f991",
+   "rost": "Schedar",
+   "satt": "voicestudio-batch",
+   "sek": 3.1
+  },
+  "ask_eld_takeda_s1": {
+   "fil": "ask_eld_takeda_s1.mp3",
+   "hash": "75ce27c736e9",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 3.6
+  },
+  "ask_eld_villalba_b1": {
+   "fil": "ask_eld_villalba_b1.mp3",
+   "hash": "74a1d94561d2",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 5.8
+  },
+  "ask_eld_villalba_b2": {
+   "fil": "ask_eld_villalba_b2.mp3",
+   "hash": "44e0a3fc438c",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.1
+  },
+  "ask_eld_villalba_b3": {
+   "fil": "ask_eld_villalba_b3.mp3",
+   "hash": "3096611e2274",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.9
+  },
+  "ask_eld_villalba_s1": {
+   "fil": "ask_eld_villalba_s1.mp3",
+   "hash": "e5cb23499940",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 2.5
+  },
+  "ask_eld_villalba_s2": {
+   "fil": "ask_eld_villalba_s2.mp3",
+   "hash": "c85a556622a2",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.4
+  },
   "ask_final_01": {
    "fil": "ask_final_01.mp3",
    "hash": "34175867db27",
@@ -811,6 +1091,1014 @@
    "rost": "Sadaltager",
    "satt": "voicestudio-batch",
    "sek": 2.1
+  },
+  "chile_039039": {
+   "fil": "chile_039039.mp3",
+   "hash": "219dafdf2d2f",
+   "rost": "Fenrir",
+   "satt": "voicestudio-batch",
+   "sek": 12.9
+  },
+  "chile_05380d": {
+   "fil": "chile_05380d.mp3",
+   "hash": "17e7eaa332bd",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 17.7
+  },
+  "chile_0a2a79": {
+   "fil": "chile_0a2a79.mp3",
+   "hash": "1b1fabf7cbb5",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 3.2
+  },
+  "chile_0f57e7": {
+   "fil": "chile_0f57e7.mp3",
+   "hash": "90f354e1ce14",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.0
+  },
+  "chile_12de51": {
+   "fil": "chile_12de51.mp3",
+   "hash": "3b6acf67ef4f",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 7.7
+  },
+  "chile_1615f5": {
+   "fil": "chile_1615f5.mp3",
+   "hash": "deb9e218b78b",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 4.9
+  },
+  "chile_1788b8": {
+   "fil": "chile_1788b8.mp3",
+   "hash": "c459ab1a3c25",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 14.8
+  },
+  "chile_1f9c92": {
+   "fil": "chile_1f9c92.mp3",
+   "hash": "d5e8e84f0f62",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 6.3
+  },
+  "chile_1fecba": {
+   "fil": "chile_1fecba.mp3",
+   "hash": "35b0d9ae63ce",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.2
+  },
+  "chile_209ce5": {
+   "fil": "chile_209ce5.mp3",
+   "hash": "5a522dd6e6af",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.7
+  },
+  "chile_20e721": {
+   "fil": "chile_20e721.mp3",
+   "hash": "a8ab262813a2",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.0
+  },
+  "chile_243cdc": {
+   "fil": "chile_243cdc.mp3",
+   "hash": "8261f2b77d6d",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.2
+  },
+  "chile_24e94c": {
+   "fil": "chile_24e94c.mp3",
+   "hash": "4788e4d07c08",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 11.4
+  },
+  "chile_25a8fc": {
+   "fil": "chile_25a8fc.mp3",
+   "hash": "4bf6bc10c7c2",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 8.5
+  },
+  "chile_25ec1f": {
+   "fil": "chile_25ec1f.mp3",
+   "hash": "dad5144e1ab6",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 8.7
+  },
+  "chile_26ff4b": {
+   "fil": "chile_26ff4b.mp3",
+   "hash": "b2d3497971f9",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 6.6
+  },
+  "chile_27b7fa": {
+   "fil": "chile_27b7fa.mp3",
+   "hash": "23ed4d177492",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.2
+  },
+  "chile_280d72": {
+   "fil": "chile_280d72.mp3",
+   "hash": "ab9eb1fd3f74",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 13.9
+  },
+  "chile_2977c2": {
+   "fil": "chile_2977c2.mp3",
+   "hash": "369b64c417fb",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.3
+  },
+  "chile_2b9295": {
+   "fil": "chile_2b9295.mp3",
+   "hash": "8225b501b034",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 13.9
+  },
+  "chile_2bebcf": {
+   "fil": "chile_2bebcf.mp3",
+   "hash": "28fa9eb4a53a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.3
+  },
+  "chile_2e12a4": {
+   "fil": "chile_2e12a4.mp3",
+   "hash": "0a06f7860397",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.2
+  },
+  "chile_2f1e5c": {
+   "fil": "chile_2f1e5c.mp3",
+   "hash": "2a8d09dc5ed7",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.3
+  },
+  "chile_2fc9d9": {
+   "fil": "chile_2fc9d9.mp3",
+   "hash": "1738f90647f0",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 4.9
+  },
+  "chile_30385c": {
+   "fil": "chile_30385c.mp3",
+   "hash": "371b370646be",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 6.6
+  },
+  "chile_3206b7": {
+   "fil": "chile_3206b7.mp3",
+   "hash": "566f829d6035",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 7.9
+  },
+  "chile_340479": {
+   "fil": "chile_340479.mp3",
+   "hash": "8278a0f56544",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 11.7
+  },
+  "chile_345dc2": {
+   "fil": "chile_345dc2.mp3",
+   "hash": "ef570680b2cc",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 12.1
+  },
+  "chile_3a0bd6": {
+   "fil": "chile_3a0bd6.mp3",
+   "hash": "6ec4a5e64638",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 6.2
+  },
+  "chile_3accc1": {
+   "fil": "chile_3accc1.mp3",
+   "hash": "40df3d1260e5",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 6.1
+  },
+  "chile_3e0b9e": {
+   "fil": "chile_3e0b9e.mp3",
+   "hash": "94f9e813078f",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.6
+  },
+  "chile_3e9e96": {
+   "fil": "chile_3e9e96.mp3",
+   "hash": "abf3e24de064",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 7.9
+  },
+  "chile_415e17": {
+   "fil": "chile_415e17.mp3",
+   "hash": "f4b87fcedfdc",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 5.2
+  },
+  "chile_425a90": {
+   "fil": "chile_425a90.mp3",
+   "hash": "e012b08f3821",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 6.6
+  },
+  "chile_44a36f": {
+   "fil": "chile_44a36f.mp3",
+   "hash": "0f8dc13c24b4",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.3
+  },
+  "chile_44f03e": {
+   "fil": "chile_44f03e.mp3",
+   "hash": "00dafd7ccac9",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.4
+  },
+  "chile_4692e1": {
+   "fil": "chile_4692e1.mp3",
+   "hash": "831ce7919201",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.2
+  },
+  "chile_490a9f": {
+   "fil": "chile_490a9f.mp3",
+   "hash": "71f114b2a461",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 4.3
+  },
+  "chile_4a900b": {
+   "fil": "chile_4a900b.mp3",
+   "hash": "4045ac4ae98d",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 24.5
+  },
+  "chile_4ae621": {
+   "fil": "chile_4ae621.mp3",
+   "hash": "07e476e78249",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 16.1
+  },
+  "chile_4ee14d": {
+   "fil": "chile_4ee14d.mp3",
+   "hash": "e94217a1d5e2",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 10.6
+  },
+  "chile_4fb2de": {
+   "fil": "chile_4fb2de.mp3",
+   "hash": "3c8eb6c9d0fe",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.5
+  },
+  "chile_50df1d": {
+   "fil": "chile_50df1d.mp3",
+   "hash": "2817aa6e9f2f",
+   "rost": "Orus",
+   "satt": "voicestudio-batch",
+   "sek": 1.9
+  },
+  "chile_51e119": {
+   "fil": "chile_51e119.mp3",
+   "hash": "26cd8bd9ecac",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 9.6
+  },
+  "chile_56423d": {
+   "fil": "chile_56423d.mp3",
+   "hash": "66ff4a0dd6bf",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.9
+  },
+  "chile_56d82e": {
+   "fil": "chile_56d82e.mp3",
+   "hash": "61d2ccd22f2f",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 10.8
+  },
+  "chile_58b0bf": {
+   "fil": "chile_58b0bf.mp3",
+   "hash": "c1cb542d2a3a",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 13.0
+  },
+  "chile_5a99c9": {
+   "fil": "chile_5a99c9.mp3",
+   "hash": "1658ddda3442",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.9
+  },
+  "chile_5b2d95": {
+   "fil": "chile_5b2d95.mp3",
+   "hash": "cda5b09a3813",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 11.0
+  },
+  "chile_5b69af": {
+   "fil": "chile_5b69af.mp3",
+   "hash": "ab3f472f2620",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 4.7
+  },
+  "chile_5c6b4c": {
+   "fil": "chile_5c6b4c.mp3",
+   "hash": "359a0be1b6ff",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.9
+  },
+  "chile_5c79dc": {
+   "fil": "chile_5c79dc.mp3",
+   "hash": "87957a1fc8a5",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.9
+  },
+  "chile_605b4f": {
+   "fil": "chile_605b4f.mp3",
+   "hash": "aa1b3b562379",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 5.2
+  },
+  "chile_619bc0": {
+   "fil": "chile_619bc0.mp3",
+   "hash": "b96970b8db0f",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 8.0
+  },
+  "chile_61a87d": {
+   "fil": "chile_61a87d.mp3",
+   "hash": "489cbf36b651",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 12.5
+  },
+  "chile_61b0c2": {
+   "fil": "chile_61b0c2.mp3",
+   "hash": "e62937ef647c",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "chile_65b4d9": {
+   "fil": "chile_65b4d9.mp3",
+   "hash": "58773b80218c",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 14.8
+  },
+  "chile_676524": {
+   "fil": "chile_676524.mp3",
+   "hash": "3b4f4ea3272b",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 7.0
+  },
+  "chile_676f9a": {
+   "fil": "chile_676f9a.mp3",
+   "hash": "6864fefa2d65",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 16.1
+  },
+  "chile_6cfbcb": {
+   "fil": "chile_6cfbcb.mp3",
+   "hash": "12c713e8fe77",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.8
+  },
+  "chile_6d875a": {
+   "fil": "chile_6d875a.mp3",
+   "hash": "e69f2a7219ad",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 10.9
+  },
+  "chile_6f1655": {
+   "fil": "chile_6f1655.mp3",
+   "hash": "90acac96a46d",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 7.1
+  },
+  "chile_70b18d": {
+   "fil": "chile_70b18d.mp3",
+   "hash": "2459fdab7b19",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 4.9
+  },
+  "chile_744f4e": {
+   "fil": "chile_744f4e.mp3",
+   "hash": "7d79c5ce7699",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 5.5
+  },
+  "chile_761f0a": {
+   "fil": "chile_761f0a.mp3",
+   "hash": "1dcdb7838d68",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.1
+  },
+  "chile_78e294": {
+   "fil": "chile_78e294.mp3",
+   "hash": "45a32655e6c4",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 11.5
+  },
+  "chile_7a3024": {
+   "fil": "chile_7a3024.mp3",
+   "hash": "481c94da868c",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 9.3
+  },
+  "chile_7c63a8": {
+   "fil": "chile_7c63a8.mp3",
+   "hash": "6aeba6e81303",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 13.0
+  },
+  "chile_7d3d9a": {
+   "fil": "chile_7d3d9a.mp3",
+   "hash": "50f2b348e183",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 9.4
+  },
+  "chile_7fccd1": {
+   "fil": "chile_7fccd1.mp3",
+   "hash": "b63c98792d7b",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 15.4
+  },
+  "chile_80870d": {
+   "fil": "chile_80870d.mp3",
+   "hash": "797759551938",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.8
+  },
+  "chile_809033": {
+   "fil": "chile_809033.mp3",
+   "hash": "e004029662f1",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 8.0
+  },
+  "chile_81006d": {
+   "fil": "chile_81006d.mp3",
+   "hash": "a79efad506d1",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 7.5
+  },
+  "chile_810e76": {
+   "fil": "chile_810e76.mp3",
+   "hash": "b5b2078dcd0c",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 6.7
+  },
+  "chile_8228ce": {
+   "fil": "chile_8228ce.mp3",
+   "hash": "5a57e9d8b99b",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 4.7
+  },
+  "chile_8626e3": {
+   "fil": "chile_8626e3.mp3",
+   "hash": "7d6128209eb0",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 10.5
+  },
+  "chile_86ec80": {
+   "fil": "chile_86ec80.mp3",
+   "hash": "5c2b1e270a6e",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 9.9
+  },
+  "chile_8b7418": {
+   "fil": "chile_8b7418.mp3",
+   "hash": "46f6a04f9592",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 11.9
+  },
+  "chile_8bc385": {
+   "fil": "chile_8bc385.mp3",
+   "hash": "c1477247e943",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "chile_8e9b03": {
+   "fil": "chile_8e9b03.mp3",
+   "hash": "213020623376",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.4
+  },
+  "chile_8f3d57": {
+   "fil": "chile_8f3d57.mp3",
+   "hash": "62dc95204032",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 2.1
+  },
+  "chile_8fdcbc": {
+   "fil": "chile_8fdcbc.mp3",
+   "hash": "ea7bbff74739",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 1.4
+  },
+  "chile_90576c": {
+   "fil": "chile_90576c.mp3",
+   "hash": "c38bc6e9066e",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 6.0
+  },
+  "chile_94d319": {
+   "fil": "chile_94d319.mp3",
+   "hash": "3562d7399407",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 14.1
+  },
+  "chile_97f0c2": {
+   "fil": "chile_97f0c2.mp3",
+   "hash": "9496f0f4ac5c",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 7.9
+  },
+  "chile_9c9f0b": {
+   "fil": "chile_9c9f0b.mp3",
+   "hash": "6c62239e2d12",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 10.2
+  },
+  "chile_a2d6f0": {
+   "fil": "chile_a2d6f0.mp3",
+   "hash": "f9d60b6fc17a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 3.7
+  },
+  "chile_a3dd4a": {
+   "fil": "chile_a3dd4a.mp3",
+   "hash": "b119dafd5f1a",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 10.6
+  },
+  "chile_a5c1bb": {
+   "fil": "chile_a5c1bb.mp3",
+   "hash": "07278e4dd3b1",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "chile_a606df": {
+   "fil": "chile_a606df.mp3",
+   "hash": "0559ff5b7f65",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.8
+  },
+  "chile_a6b056": {
+   "fil": "chile_a6b056.mp3",
+   "hash": "f32fdba885f0",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 16.2
+  },
+  "chile_a8ac33": {
+   "fil": "chile_a8ac33.mp3",
+   "hash": "deee2cae2e97",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.7
+  },
+  "chile_a90ced": {
+   "fil": "chile_a90ced.mp3",
+   "hash": "e628ae803b84",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.3
+  },
+  "chile_b29502": {
+   "fil": "chile_b29502.mp3",
+   "hash": "f9dba3003517",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 10.6
+  },
+  "chile_b6abb3": {
+   "fil": "chile_b6abb3.mp3",
+   "hash": "c5c82a9d4bc2",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 10.5
+  },
+  "chile_bb4587": {
+   "fil": "chile_bb4587.mp3",
+   "hash": "2438d3cfa7f6",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 3.6
+  },
+  "chile_bc97af": {
+   "fil": "chile_bc97af.mp3",
+   "hash": "018127fa9c92",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.8
+  },
+  "chile_bdc022": {
+   "fil": "chile_bdc022.mp3",
+   "hash": "a15f787bc223",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 8.9
+  },
+  "chile_be3006": {
+   "fil": "chile_be3006.mp3",
+   "hash": "e553e709fda6",
+   "rost": "Fenrir",
+   "satt": "voicestudio-batch",
+   "sek": 15.7
+  },
+  "chile_bf5a23": {
+   "fil": "chile_bf5a23.mp3",
+   "hash": "da766bf275c0",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.9
+  },
+  "chile_c0ae72": {
+   "fil": "chile_c0ae72.mp3",
+   "hash": "3caaf5538c40",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.8
+  },
+  "chile_c0b28b": {
+   "fil": "chile_c0b28b.mp3",
+   "hash": "54e76cba8ba4",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 3.1
+  },
+  "chile_c178ce": {
+   "fil": "chile_c178ce.mp3",
+   "hash": "aed2631c419d",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 7.4
+  },
+  "chile_c1e836": {
+   "fil": "chile_c1e836.mp3",
+   "hash": "25a4bc0b2750",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.7
+  },
+  "chile_c2ad1a": {
+   "fil": "chile_c2ad1a.mp3",
+   "hash": "3a82a46f3f73",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 8.9
+  },
+  "chile_c41025": {
+   "fil": "chile_c41025.mp3",
+   "hash": "9adb13e6ca20",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 8.2
+  },
+  "chile_c42423": {
+   "fil": "chile_c42423.mp3",
+   "hash": "b72c968216d4",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 16.9
+  },
+  "chile_c54011": {
+   "fil": "chile_c54011.mp3",
+   "hash": "ddbedb1efdcd",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.6
+  },
+  "chile_c55e46": {
+   "fil": "chile_c55e46.mp3",
+   "hash": "7741c4736522",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 14.4
+  },
+  "chile_c7b938": {
+   "fil": "chile_c7b938.mp3",
+   "hash": "ca518106655b",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 12.9
+  },
+  "chile_c993e7": {
+   "fil": "chile_c993e7.mp3",
+   "hash": "7c15ad36161a",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 2.2
+  },
+  "chile_cdeda8": {
+   "fil": "chile_cdeda8.mp3",
+   "hash": "50a82f30d763",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 10.7
+  },
+  "chile_d28cf0": {
+   "fil": "chile_d28cf0.mp3",
+   "hash": "a33c5630cd5f",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 7.3
+  },
+  "chile_d293de": {
+   "fil": "chile_d293de.mp3",
+   "hash": "c00f85be72f8",
+   "rost": "Leda",
+   "satt": "voicestudio-batch",
+   "sek": 3.0
+  },
+  "chile_d33468": {
+   "fil": "chile_d33468.mp3",
+   "hash": "1be82550d93d",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 14.4
+  },
+  "chile_d76f46": {
+   "fil": "chile_d76f46.mp3",
+   "hash": "fb29ff33eb30",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.2
+  },
+  "chile_deeaef": {
+   "fil": "chile_deeaef.mp3",
+   "hash": "9e4be7aa0c90",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 3.7
+  },
+  "chile_dfcd41": {
+   "fil": "chile_dfcd41.mp3",
+   "hash": "ac5a67b1e653",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 12.9
+  },
+  "chile_e201a8": {
+   "fil": "chile_e201a8.mp3",
+   "hash": "ee037b2a5347",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 9.7
+  },
+  "chile_e5f534": {
+   "fil": "chile_e5f534.mp3",
+   "hash": "df5dce685a35",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.2
+  },
+  "chile_e6fc8e": {
+   "fil": "chile_e6fc8e.mp3",
+   "hash": "5e1a8801354a",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 11.3
+  },
+  "chile_e895fd": {
+   "fil": "chile_e895fd.mp3",
+   "hash": "613c41f0ebe4",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 8.5
+  },
+  "chile_e8b826": {
+   "fil": "chile_e8b826.mp3",
+   "hash": "92dca2eeab78",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 10.8
+  },
+  "chile_e93d36": {
+   "fil": "chile_e93d36.mp3",
+   "hash": "19ff6ebe5280",
+   "rost": "Schedar",
+   "satt": "voicestudio-batch",
+   "sek": 2.6
+  },
+  "chile_ea7d75": {
+   "fil": "chile_ea7d75.mp3",
+   "hash": "8351d6a30ca7",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 4.9
+  },
+  "chile_ebbfc0": {
+   "fil": "chile_ebbfc0.mp3",
+   "hash": "52bc053efa75",
+   "rost": "Charon",
+   "satt": "voicestudio-batch",
+   "sek": 1.6
+  },
+  "chile_ebc485": {
+   "fil": "chile_ebc485.mp3",
+   "hash": "90198b3f217a",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 14.6
+  },
+  "chile_ef7daf": {
+   "fil": "chile_ef7daf.mp3",
+   "hash": "e8ed803b8927",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 10.9
+  },
+  "chile_efb6ad": {
+   "fil": "chile_efb6ad.mp3",
+   "hash": "a80c0bcb9c19",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 9.6
+  },
+  "chile_f087c0": {
+   "fil": "chile_f087c0.mp3",
+   "hash": "1301158ec1e6",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 15.5
+  },
+  "chile_f094f0": {
+   "fil": "chile_f094f0.mp3",
+   "hash": "13de1db9f65d",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 9.6
+  },
+  "chile_f10705": {
+   "fil": "chile_f10705.mp3",
+   "hash": "acee708c347d",
+   "rost": "Puck",
+   "satt": "voicestudio-batch",
+   "sek": 4.6
+  },
+  "chile_f17d94": {
+   "fil": "chile_f17d94.mp3",
+   "hash": "0ac856ef3e12",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 7.0
+  },
+  "chile_f1d164": {
+   "fil": "chile_f1d164.mp3",
+   "hash": "dd9946d5f64b",
+   "rost": "Iapetus",
+   "satt": "voicestudio-batch",
+   "sek": 9.7
+  },
+  "chile_f20c3f": {
+   "fil": "chile_f20c3f.mp3",
+   "hash": "fac3ce45584f",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 5.0
+  },
+  "chile_f55a46": {
+   "fil": "chile_f55a46.mp3",
+   "hash": "90e7a4421eac",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 8.5
+  },
+  "chile_f6f281": {
+   "fil": "chile_f6f281.mp3",
+   "hash": "4efe1d42cfe7",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 9.6
+  },
+  "chile_f9d537": {
+   "fil": "chile_f9d537.mp3",
+   "hash": "0139e637f228",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 12.2
+  },
+  "chile_fa5e70": {
+   "fil": "chile_fa5e70.mp3",
+   "hash": "0588bd898a1d",
+   "rost": "Kore",
+   "satt": "voicestudio-batch",
+   "sek": 9.4
+  },
+  "chile_fad21d": {
+   "fil": "chile_fad21d.mp3",
+   "hash": "71af242704e3",
+   "rost": "Sadachbia",
+   "satt": "voicestudio-batch",
+   "sek": 13.1
+  },
+  "chile_fb3878": {
+   "fil": "chile_fb3878.mp3",
+   "hash": "1a9869a98391",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.7
+  },
+  "chile_fc4af9": {
+   "fil": "chile_fc4af9.mp3",
+   "hash": "290db0de9549",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.4
+  },
+  "chile_ff5461": {
+   "fil": "chile_ff5461.mp3",
+   "hash": "3d667f702cd5",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 7.1
+  },
+  "chile_ffad06": {
+   "fil": "chile_ffad06.mp3",
+   "hash": "9581d8fccfcc",
+   "rost": "Gacrux",
+   "satt": "voicestudio-batch",
+   "sek": 6.8
   },
   "efter_bellaco_lysande": {
    "fil": "efter_bellaco_lysande.mp3",

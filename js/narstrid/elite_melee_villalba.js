@@ -62,6 +62,9 @@ window.EliteMelee = window.EliteMelee || {};
     }
     function eldSteg(S, dt) {
         const e = S._eld; if (!e || S.academicFreezeActive) return;
+        // Den som talar får tala till punkt, precis som i resten av scenen (elite_melee_pombero_paus.js), och sedan ett andetag.
+        const R = window.ArkadRoster, nasta = e.steg < e.rader.length ? e.rader[e.steg].t : e.langd;
+        if (e.tid + dt >= nasta && R && R.aktiv && R.karaktarPratarSedan && R.karaktarPratarSedan(0)) { e.tid = Math.min(e.tid, nasta - 0.35); return; }
         e.tid += dt;
         while (e.steg < e.rader.length && e.tid >= e.rader[e.steg].t) { const r = e.rader[e.steg++]; e.vem = r.vem; S.pomberoLine = r.rad; if (S.speakLine) S.speakLine(r.text, 'es-ES', r.pitch, r.rate); }
         if (e.tid >= e.langd) { S._eld = null; S.cinemaBanner = ''; e.klar(); }

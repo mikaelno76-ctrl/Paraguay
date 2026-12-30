@@ -37,7 +37,9 @@
         'rojas_pistol',
         'rojas_sand',
         'takeda_eld',
-        'villalba_vral'
+        'villalba_vral',
+        // vid lägerelden: Rojas avbryter Villalba
+        'eld_rojas_1', 'eld_rojas_2', 'eld_villalba_1', 'eld_villalba_2', 'eld_villalba_3'
     
     ];
 

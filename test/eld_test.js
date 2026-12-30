@@ -35,6 +35,8 @@ koll('de fem replikerna står likadant i stridskoden och i röstlistan', Object.
 koll('undertextraderna 60 till 64 pekar på dem', [60, 61, 62, 63, 64].every(function (n, i) { return ros.indexOf('POMB_IDS[' + n + "] = '" + par[Object.keys(par)[i]] + "'") > 0; }) && /60: \{ g: '', e: '«' \+ ELD\.r1/.test(vil));
 koll('avbrottet kommer före monologen och hotet före hennes utbrott', /t: 41\.0, run: \(\) => medEld\(S, 'fore'/.test(vil) && /t: 74\.4, run: \(\) => medEld\(S, 'efter'/.test(vil));
 koll('utan lägereld går scenen som förut', /if \(!S\.lagereld\) \{ fn\(\); return; \}/.test(vil) && /if \(this\._eld\) \{ eldSteg/.test(vil));
+koll('avbrottet väntar tills den som talar är klar', /function eldSteg[\s\S]*?karaktarPratarSedan\(0\)[\s\S]*?return; \}\s*e\.tid \+= dt/.test(vil));
+koll('de fem inspelade replikerna finns som filer och är påslagna', Object.keys(par).every(function (k) { return fs.existsSync(path.join(ROT, 'ljud/roster/' + par[k] + '.mp3')) && new RegExp("INSPELADE = \\[[\\s\\S]*?'" + par[k] + "'[\\s\\S]*?\\];").test(ros); }));
 koll('Rojas säger två saker och Villalba tre, i rätt ordning', /fore: \{[^}]*rad: 60[^}]*vem: 'rojas'[\s\S]*?rad: 61[^}]*vem: 'villalba'[\s\S]*?rad: 62[^}]*vem: 'rojas'/.test(vil) && /efter: \{[^}]*rad: 63[^}]*vem: 'villalba'[\s\S]*?rad: 64[^}]*vem: 'villalba'/.test(vil));
 koll('arkadens röstmanus har de fem nya filerna', ['eld_rojas_1', 'eld_villalba_1', 'eld_rojas_2', 'eld_villalba_2', 'eld_villalba_3'].every(function (id) { return las('docs/ROSTMANUS_arkad.md').indexOf('`' + id + '.mp3`') > 0; }));
 
