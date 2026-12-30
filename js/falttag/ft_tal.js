@@ -55,6 +55,7 @@ T.foljd = function (ids, vid) {
   var i = 0;
   function nasta() {
     if (f.stopp || i >= ids.length) { if (foljdNu === f) foljdNu = null; return Promise.resolve(!f.stopp); }
+    if (f.senast && f.senast[ids[i]] < Date.now()) { delete f.senast[ids[i]]; i++; return nasta(); }      // väntade för länge i kön: spelet har gått vidare
     if (vid) vid(i, ids[i]);
     return T.spela(ids[i]).then(function (ok) { if (!ok) f.stopp = true; i++; return new Promise(function (r) { setTimeout(r, 380); }); }).then(nasta);
   }
@@ -63,9 +64,10 @@ T.foljd = function (ids, vid) {
 };
 // En kö: repliker som läggs till medan något ur kön spelas kommer efteråt i stället för att avbryta.
 var ko = null;
-T.ko = function (ids) {
+// farsk = så många sekunder en replik får vänta i kön innan den hoppas över (för moment som går i realtid).
+T.ko = function (ids, farsk) {
   ids = (ids || []).filter(function (id) { return !!fil(id); }); if (!ids.length) return;
-  if (ko && foljdNu === ko.f && !ko.f.stopp) { ids.forEach(function (id) { ko.ids.push(id); }); return; }
+  if (ko && foljdNu === ko.f && !ko.f.stopp) { ids.forEach(function (id) { ko.ids.push(id); if (farsk) (ko.f.senast = ko.f.senast || {})[id] = Date.now() + farsk * 1000; }); return; }
   var lista = ids.slice(); ko = { ids: lista, f: T.foljd(lista) };
 };
 // Läs upp en rad som spelet visar, om den finns inspelad. Texten slås upp i ljud/tal/textindex.json.
@@ -87,7 +89,7 @@ T.idsFor = function (text) {
 T.sagText = function (text, opt) {
   if (!text || !ljudPa()) return;
   var t = String(text); if (opt && opt.citat) { var c = (t.match(/"([^"]*)"/g) || []).map(function (x) { return x.slice(1, -1); }).join(' '); if (!c) return; t = c; }
-  Promise.all([laddat, T.index()]).then(function () { T.ko(T.idsFor(t).filter(fil)); });
+  Promise.all([laddat, T.index()]).then(function () { T.ko(T.idsFor(t).filter(fil), opt && opt.farsk); });
 };
 // Flera stycken i följd. Bara de som finns inspelade läses, och det som redan spelas avbryts.
 T.sagFlera = function (texter) {

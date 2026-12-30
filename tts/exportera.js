@@ -86,6 +86,8 @@ rader.forEach(function (r) {
   if (!ES[r.id]) { saknar.push(r.id); return; }
   r.sv = r.text; r.text = ES[r.id]; r.sprak = 'es'; r.stil = stilEs(r.stil || TAL.roller[r.roll].stil);
 });
+// En replik som redan står på spanska (tillagg_bord.js) får inte behålla en rollregi som ber om svenska: då läser rösten på svenska.
+rader.forEach(function (r) { if (r.sprak === 'es') r.stil = stilEs(r.stil || TAL.roller[r.roll].stil); });
 if (saknar.length) console.warn('Saknar spansk översättning (läses på svenska): ' + saknar.join(', '));
 
 var tecken = rader.reduce(function (a, r) { return a + r.text.length; }, 0);

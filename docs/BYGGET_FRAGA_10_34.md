@@ -43,5 +43,5 @@ Berättelserna med val delar motorn `ft_saga.js`.
 - Fråga 34: sparfunktionen.
 - Fråga 16: den som bryter reglerna i Chacoskogen får ett dåligt slut i text. Närstriden mot El Pombero är inte kopplad dit.
 - Fråga 18: kapitlen i Papperslapparna tar några minuter var, inte fem till tio.
-- Fråga 33: Pulsens besökare (studenterna, sändebuden och de andra) är inte inspelade. Texterna i de nya uppdragen står inte heller i röstmanuset än.
+- Fråga 33: Pulsens besökare (studenterna, sändebuden och de andra) är inte inspelade.
 - Allt är provkört av skript i en webbläsare. Ingen människa har spelat det, och svårigheten är inte avvägd mot riktiga spelare.

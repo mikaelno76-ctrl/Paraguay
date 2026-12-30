@@ -27,7 +27,7 @@ BU.Sikte = function (x) {
   var sc = st;
   function G() { return { B: m.B, H: m.H }; }
   function skala() { return R.siktSkala({ B: m.B, H: m.H }); }
-  function sag(t, tid) { st.text = t; st.textT = tid || 3; Mo.las(t); }
+  function sag(t, tid) { st.text = t; st.textT = tid || 3; Mo.las(t, { farsk: 3.5 }); }      // hinner rösten inte före är raden redan inaktuell
   function lage(g) { var p = x.vaktPos(g), w = R.vaktISikte(p, x.sida); w.p = p; return w; }
   function traffad(wx, wy) {
     var b = null; S.vakter.forEach(function (g) { if (g.nere || g.faller) return; var w = lage(g); if (w.bakom) return; var topp = w.bort ? -42 : -47, bott = w.bort ? -13 : -2, bredd = w.bort ? 6 : 7.5; if (Math.abs(wx - w.x) < bredd && wy > topp && wy < bott) b = g; });
@@ -197,7 +197,7 @@ BU.Tyg = function (x) {
   var m = x.m, st = { t: 0, klar: false, res: null, bild: 'vid', gang: 0, blick: 0, gar: 0, klapp: 0, talar: 0, tumme: 0, in: 1, rad: -1 }, sangT = 0, takt = 0, vol = 0, malVol = 1, stegT = 0, hopp = 0;
   var namn = x.rom === 'soldat' ? 'En soldat' : B.FOLK[x.rom].kort;
   // tidslinjen: [från, till, bild]. Replikerna ligger i den första tvåbilden.
-  var REP = [[10.0, 13.8], [14.2, 18.4], [18.8, 25.6], [26.2, 30.2]], T = { ga: [5.2, 9.2], tva: 9.4, hand: [31.0, 38.6], blick: [39.4, 41.0], gar: [44.2, 45.4], vid2: 45.4, slut: 52.5 };
+  var REP = [[10.0, 13.8], [14.2, 18.4], [18.8, 28.4], [28.9, 32.9]], T = { ga: [5.2, 9.2], tva: 9.4, hand: [33.8, 41.4], blick: [42.2, 43.8], gar: [47.0, 48.2], vid2: 48.2, slut: 55.3 };      // luckorna rymmer Toros inspelade repliker (den tredje är 9,5 s)
   var NOTER = [392, 0, 494, 440, 392, 0, 330, 0, 392, 440, 494, 0, 587, 0, 494, 440, 392, 0, 440, 0, 370, 392, 440, 0, 392, 0, 0, 0, 294, 0, 330, 370];
   function sang(dt) {
     vol += (malVol - vol) * Math.min(1, dt * 1.5); sangT -= dt; if (sangT > 0 || vol < 0.02) return; sangT = 0.21; var n = NOTER[takt % NOTER.length], v = 0.05 * vol;

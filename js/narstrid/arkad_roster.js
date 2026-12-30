@@ -13,7 +13,7 @@
 (function () {
     'use strict';
 
-    // ► Id:n som har en ljudfil i ljud/roster/ (karaktärsrösterna; experternas spanska läggs till när de är inspelade)
+    // ► Id:n som har en ljudfil i ljud/roster/ (karaktärsrösterna och kommentatorernas spanska)
     var INSPELADE = [
         'ep_arandu_1', 'ep_arandu_2', 'ep_arandu_3', 'ep_bloom_1', 'ep_bloom_2', 'ep_bloom_3', 'ep_gomez_1', 'ep_gomez_2', 'ep_gomez_3', 'ep_pombero_arandu_1', 'ep_pombero_arandu_2', 'ep_pombero_bloom_1', 'ep_pombero_bloom_2', 'ep_pombero_gomez_1', 'ep_pombero_gomez_2', 'ep_pombero_rojas_1', 'ep_pombero_rojas_2', 'ep_pombero_takeda_1', 'ep_pombero_takeda_2', 'ep_rojas_1', 'ep_rojas_2', 'ep_rojas_3', 'ep_takeda_1', 'ep_takeda_2', 'ep_takeda_3', 'pombero_ep1', 'pombero_ep2', 'takeda_ep', 'villalba_ep1', 'villalba_ep2', 'villalba_ep3',
         'fin_arandu_1', 'fin_gomez_1', 'fin_gomez_2', 'fin_rojas_1', 'fin_bloom_1', 'fin_rojas_2', 'fin_soldat', 'fin_takeda_2', 'pombero_rp_1', 'pombero_rp_2', 'pombero_rp_3', 'pombero_rp_4', 'soldat_bjj', 'soldat_horror', 
@@ -39,7 +39,9 @@
         'takeda_eld',
         'villalba_vral',
         // vid lägerelden: Rojas avbryter Villalba
-        'eld_rojas_1', 'eld_rojas_2', 'eld_villalba_1', 'eld_villalba_2', 'eld_villalba_3'
+        'eld_rojas_1', 'eld_rojas_2', 'eld_villalba_1', 'eld_villalba_2', 'eld_villalba_3',
+        // kommentatorerna Dr. Claude och Prof. Gemini, på spanska
+        'expert_amputation_0', 'expert_amputation_1', 'expert_amputation_2', 'expert_epilog_arandu', 'expert_epilog_bloom', 'expert_epilog_gemini', 'expert_epilog_gomez', 'expert_epilog_rojas', 'expert_epilog_takeda', 'expert_knae_conq_0', 'expert_knae_conq_1', 'expert_knae_conq_1b', 'expert_knae_conq_2', 'expert_knae_forsta_0', 'expert_piss_fail_0', 'expert_piss_fail_1', 'expert_piss_fail_2', 'expert_piss_fail_3', 'expert_pombero_autopsy_0', 'expert_pombero_autopsy_1', 'expert_pombero_autopsy_2', 'expert_pombero_autopsy_3', 'expert_pombero_autopsy_4', 'expert_pombero_autopsy_5', 'expert_sake_deal_0', 'expert_usurper_gut_0', 'expert_usurper_gut_1', 'expert_usurper_heart_0', 'expert_usurper_heart_1', 'expert_usurper_spine_0', 'expert_usurper_spine_1', 'expert_usurper_split_0', 'expert_usurper_split_1', 'expert_villalba_nobb'
     
     ];
 
@@ -434,8 +436,8 @@
         pombId: function (line) { return POMB_IDS[line] || null; },
         // Har en karaktär pratat längre än ms millisekunder och pratar fortfarande?
         karaktarPratarSedan: function (ms) { return !!(nu && nu.typ === 'karaktar' && performance.now() - nu.t0 > ms); },
-        // (max 25 s, ifall en telefon aldrig rapporterar att talet är klart)
-        expertPratar: function () { return !!(expertKö || (nu && nu.typ === 'expert' && performance.now() - nu.t0 < 25000)); }
+        // (max 25 s med telefonens talsyntes och 40 s med ljudfil, ifall telefonen aldrig rapporterar att talet är klart)
+        expertPratar: function () { return !!(expertKö || (nu && nu.typ === 'expert' && performance.now() - nu.t0 < (nu.audio ? 40000 : 25000))); }
     };
 
     // Expertkommentarerna går direkt till speechSynthesis.speak – vi fångar dem här

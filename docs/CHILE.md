@@ -114,7 +114,7 @@ De tre knepen mot lögner är förenklade. Presidenten säger själv att inget a
 
 ## Inte gjort
 
-- Rösterna till det nya är inte inspelade, men allt står i röstmanuset. `docs/tal/voicestudio_uppgradering.md` har bara det nya (189 repliker: rådgivarna, källaren, sjukhuset, matchen, inbjudningarna, minnena, avskedet, och lägerelden i Åskstenen). `docs/tal/voicestudio_tillagg.md` har allt som ännu inte är inspelat, det nya inräknat. Spanskan till det nya ligger i `tts/spanska/del14.json`.
+- Alla röster på resan är inspelade (december 2026). Spanskan till de senaste delarna ligger i `tts/spanska/del14.json`. Det som är kvar att spela in i hela spelet står alltid i `docs/tal/voicestudio_tillagg.md`.
 - Spelet läser upp raderna så snart filerna finns: sagans stycken som förut, källarens repliker och rop, den sjukes ord och det man ser vid sängen, doktorns ord och raderna efter matchen. Den som svarar vid en säng avbryter uppläsningen av fallet.
 - Avskedsrepliken som räknar upp vad man har gjort har röst i tre fall: allt, inget, och de fyra gamla övningarna. Andra blandningar visas som text utan röst, eftersom meningen sätts ihop efter vad spelaren valde.
 - Ljudet har ingen lyssnat på, och ingen riktig telefon är provad.
