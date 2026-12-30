@@ -8,14 +8,17 @@ Elituppdraget som Tamói, den gamla payén, ger inför Corrientes eller Riachuel
 | Djungeln | Tamóis märken, två lianridåer och Jaguareté-avá, människojaguaren. | Hugg, håll avstånd, skjut. |
 | Lägret | Ett ras kastar ner patrullen mitt i ett brasilianskt jägarläger. Ingen väg runt. | Ta skydd, slå ut officeren, täck Bloom, spräng krutvagnen vid grinden. |
 | Templet | Rojas är ensam. Solen och månen öppnar den stora dörren. | Tajma spjuten, ta bössan, håll hallen. |
-| Närstriden | Altaret är tomt. De sista jägarna, conquistadorerna och El Pombero. | Samma strid som i arkaden, med valfri kämpe. |
+| Närstriden | Samma natt, vid en lägereld. Alla sex vill berätta hur de fick stenen, och spelaren väljer vem. Striden mot de sista jägarna, conquistadorerna och El Pombero är berättarens skryt. | Samma strid som i arkaden, med den som berättar som kämpe. |
 
 El Pombero har Tupãs åsksten och byter den mot Takedas sake. Det är samma sten som Tamói berättar om, och den ger kriget ett steg i Teknik (och artilleribonusen i det äldre slagläget).
 
 ## Val som är gjorda
 - **Gómez simmar.** Rojas kan inte simma, Bloom sjunker, Arandú är ovän med floden och Takeda bär saken.
 - **Lägret slutar i att jägarna ger upp**, inte i att alla dör. Gómez förbinder båda sidor.
-- **Före närstriden** står det att den är grov, och man kan välja att få slutet berättat i stället.
+- **Närstriden är en skrytberättelse vid en lägereld** (skaparens idé, december 2026). Den spelas inte som om den händer. De sex sitter runt elden med stenen i Rojas poncho, spelaren väljer vem som får berätta, och efteråt säger de andra vad de tycker om saken. Det som ser överdrivet ut i striden är överdrivet: det är elitsoldater som berättar.
+- **När Villalba berättar avbryter Rojas** precis innan hon ska bekänna sin åtrå till El Pombero. Hon säger åt honom att passa tungan, han fortsätter ändå, och monologen blir hans version av vad hon sade. När El Pombero har nobbat henne lovar hon Rojas en smäll och tar tillbaka berättelsen. Under avbrottet står stridens bild stilla, och elden syns i en liten ruta.
+- **Före berättelsen** står det att den är grov, och man kan hoppa över skrytet och bara få veta hur det gick.
+- Ramen gäller uppdraget Åskstenen. Arkaden (`arkad.html`) och den fria närstriden under Spela fritt är som förut.
 - **Efter två förluster** på samma moment går det att hoppa vidare.
 - Uppdraget sparas mellan momenten i webbläsaren.
 
@@ -28,6 +31,8 @@ El Pombero har Tupãs åsksten och byter den mot Takedas sake. Det är samma ste
 | `av_figur.js` | Närstridens figurer omgjorda så att många får plats i bild, och deras rörelser |
 | `av_natur.js` | Växter, träd, mark, sten, himmel, eld, regn, partiklar |
 | `av_flod_logik.js`, `av_flod.js` | Flodens regler och flodens bild |
+| `av_eld.js` | Lägerelden: natten, elden och de sex som sitter runt den. Målad i 2D |
+| `av_final.js` | Närstridens ram: vem som berättar, striden, och vad de andra säger efteråt |
 | `av_skytte.js` | Förstapersonsmotorn: vapen, fiender, vänner |
 | `av_djungel.js`, `av_tempel.js`, `av_final.js` | Banorna och närstriden |
 

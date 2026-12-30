@@ -29,6 +29,44 @@ window.EliteMelee = window.EliteMelee || {};
     };
     EM._VILLALBA_TEXT = T;
 
+    // ── Vid lägerelden (Åskstenen i kriget, EM.lagereld) ──
+    // Skaparens idé: striden är det Villalba berättar vid elden. Just här tar Rojas över berättelsen, och hon tar
+    // tillbaka den. Monologen blir då hans version av vad hon sade. Scenens klocka står stilla medan de talar.
+    // I arkaden finns ingen eld, och där går scenen som förut. Samma texter står i arkad_roster.js.
+    const ELD = {
+        r1: 'Esperá, esperá. No nos olvidemos de lo que pasó cuando ella lo vio.',
+        v1: 'Rojas. Cuidá muy bien esa lengua, carajo.',
+        r2: 'Se quedó clavada en el lugar. Y dijo, con una voz que nunca le había oído:',
+        v2: 'Está bien. Pero andá sabiendo, Rojas: tarde o temprano te voy a dar una trompada.',
+        v3: 'Y ahora cuento yo. Lo que pasó después fue esto.'
+    };
+    EM._ELD_TEXT = ELD;
+    const ELD_RAD = {
+        60: { g: '', e: '«' + ELD.r1 + '»', s: 'Vänta, vänta. Vi får inte glömma det som hände när hon fick syn på honom.' },
+        61: { g: '', e: '«' + ELD.v1 + '»', s: 'Rojas. Passa tungan jävligt noga nu.' },
+        62: { g: '', e: '«' + ELD.r2 + '»', s: 'Hon blev stående mitt i steget. Och så sade hon, med en röst jag aldrig hade hört förut:' },
+        63: { g: '', e: '«' + ELD.v2 + '»', s: 'Visst. Men var beredd, Rojas. Förr eller senare klipper jag till dig.' },
+        64: { g: '', e: '«' + ELD.v3 + '»', s: 'Och nu berättar jag. Det som hände sedan var det här.' }
+    };
+    const ELD_SCEN = {
+        fore: { langd: 12.4, rader: [{ t: 0.2, rad: 60, text: ELD.r1, vem: 'rojas', pitch: 0.95, rate: 1 }, { t: 5.0, rad: 61, text: ELD.v1, vem: 'villalba', pitch: 1.25, rate: 0.95 }, { t: 8.0, rad: 62, text: ELD.r2, vem: 'rojas', pitch: 0.95, rate: 1 }] },
+        efter: { langd: 8.6, rader: [{ t: 0.2, rad: 63, text: ELD.v2, vem: 'villalba', pitch: 1.25, rate: 0.95 }, { t: 5.3, rad: 64, text: ELD.v3, vem: 'villalba', pitch: 1.25, rate: 1 }] }
+    };
+    function eldRader() { let d = EM.pomberoLinesData || []; if (d[64] === ELD_RAD[64]) return; d = d.slice(0); while (d.length < 65) d.push({ g: '', e: '', s: '' }); Object.keys(ELD_RAD).forEach(k => { d[+k] = ELD_RAD[k]; }); EM.pomberoLinesData = d; }
+    // Utan lägereld körs fn direkt. Med eld står scenen stilla tills de vid elden har sagt sitt, och sedan körs fn.
+    function medEld(S, vilken, fn) {
+        if (!S.lagereld) { fn(); return; }
+        const sc = ELD_SCEN[vilken];
+        S._eld = { rader: sc.rader, langd: sc.langd, tid: 0, steg: 0, klar: fn, vem: null };
+        S.cinemaBanner = '🔥 VID LÄGERELDEN';
+    }
+    function eldSteg(S, dt) {
+        const e = S._eld; if (!e || S.academicFreezeActive) return;
+        e.tid += dt;
+        while (e.steg < e.rader.length && e.tid >= e.rader[e.steg].t) { const r = e.rader[e.steg++]; e.vem = r.vem; S.pomberoLine = r.rad; if (S.speakLine) S.speakLine(r.text, 'es-ES', r.pitch, r.rate); }
+        if (e.tid >= e.langd) { S._eld = null; S.cinemaBanner = ''; e.klar(); }
+    }
+
     // Undertextrader för det stora spelet (rad 22–27 i Pombero-scenen)
     const LINES = [
         /*22*/ { g: '', e: '«' + T.v1 + '»', s: 'Herregud... se på de där axlarna... som vilda rötter i bördig jord. Jag har aldrig sett en man sänka händerna i ett lik med sådan övertygelse. Något rör sig inuti mig, något mycket djupt.' },
@@ -51,14 +89,14 @@ window.EliteMelee = window.EliteMelee || {};
         const gräv = (k) => () => { const st = ps(); if (!st) return; st.dig = k; if (SFX && SFX.squelch) SFX.squelch(S); };
         return [
             // Hon ser honom. Allt annat försvinner.
-            { t: 41.0, run: () => {
+            { t: 41.0, run: () => medEld(S, 'fore', () => {
                 V().pip = true; V().mood = 'love'; V().line = 1;
                 S.pomberoHeroReact = false;            // han märker ingenting – han letar
                 S.cinemaBanner = '💘 ¡AMOR A PRIMERA VISTA!';
                 say(22, T.v1, 0.25, 0.76);
                 ps().dig = 1.3;
                 S.addLog('💘 [VILLALBA]: Cabo Juana Villalba har slutat blinka.', '#ff80ab');
-            } },
+            }) },
             { t: 44.2, run: gräv(1.4) },
             { t: 47.6, run: () => { V().line = 2; S.cinemaBanner = ''; say(23, T.v2, 0.2, 0.8); ps().dig = 1.1; } },
             { t: 50.8, run: gräv(1.4) },
@@ -74,7 +112,7 @@ window.EliteMelee = window.EliteMelee || {};
             { t: 67.8, run: () => { S.pomberoHeroReact = true; S.pomberoPauseUntil = 74.5 + SH; } },
             { t: 69.4, run: () => { S.pomberoLine = 26; if (S.speakLine) S.speakLine(T.nobb, 'es-PY', 0.3, 0.8); } },
             // (74.0: Prof. Gemini fryser bilden – se elite_melee_academics.js)
-            { t: 74.4, run: () => {
+            { t: 74.4, run: () => medEld(S, 'efter', () => {
                 V().mood = 'rage';
                 say(27, T.ilska, 1.3, 1.12);
                 const st = ps(); if (st) st.sad = true;    // cigarren sjunker
@@ -82,7 +120,7 @@ window.EliteMelee = window.EliteMelee || {};
                 if (S.playCensorBeep) S.playCensorBeep(0.25);
                 S.cinemaBanner = '💔🔥 ¡SE ACABÓ LA POESÍA!';
                 S.addLog('💔🔥 [VILLALBA]: Poesin är slut.', '#ff5252');
-            } },
+            }) },
             { t: 80.4, run: () => { S.camShake = 10; } }
         ];
     }
@@ -91,7 +129,7 @@ window.EliteMelee = window.EliteMelee || {};
     EM.startPomberoCanaSearchCutscene = function () {
         const r = origStart.apply(this, arguments);
         this.pomberoDuration = 60 + SH;
-        this._villa = null;
+        this._villa = null; this._eld = null; eldRader();
         if (this.hero && this.hero.key === 'villalba' && Array.isArray(this._pomberoEv)) {
             this._villa = { pip: false, mood: null, line: 0, leap: true };
             this._pomberoEv = this._pomberoEv.filter(e => e.t < 41.0 + SH).concat(villalbaEvents(this).map(e => ({ t: e.t + SH, run: e.run })));
@@ -102,9 +140,10 @@ window.EliteMelee = window.EliteMelee || {};
 
     // När scenen tar slut börjar striden – med HENNES anfall
     const origUpdate = EM.updatePomberoCanaSearch;
-    EM.updatePomberoCanaSearch = function () {
+    EM.updatePomberoCanaSearch = function (rawDt) {
         const villa = this._villa;
-        const r = origUpdate.apply(this, arguments);
+        if (this._eld) { eldSteg(this, rawDt || 0); if (this._eld) rawDt = 0; }      // de vid elden talar: scenens klocka står stilla
+        const r = origUpdate.call(this, rawDt);
         if (villa && villa.leap && this.phase === 'fighting') {
             villa.leap = false;
             this._villa = null;

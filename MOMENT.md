@@ -106,7 +106,7 @@ Elituppdraget som shamanen ger. Fem moment i följd i three.js, ungefär en kvar
 | **Djungeln** | `askstenen.html?fran=djungel` | Första person: hugg dig fram, håll avstånd, skjut. | `av_djungel.js`, `av_skytte.js` |
 | **Lägret** | `askstenen.html?fran=lager` | Första person i ett jägarläger: ta skydd, slå ut officeren, spräng krutvagnen. | `av_djungel.js`, `av_skytte.js` |
 | **Templet** | `askstenen.html?fran=tempel` | Rojas ensam i ett tempel: tajma spjuten ur golvet, öppna den stora dörren med sol och måne. | `av_tempel.js`, `av_skytte.js` |
-| **Närstriden vid altaret** | `askstenen.html?fran=final` | Samma strid som i avsnitt 8, med valfri kämpe. | se avsnitt 8 |
+| **Lägerelden och närstriden** | `askstenen.html?fran=final` | Väljer vem av de sex som får berätta hur de fick stenen. Striden är berättarens skryt: samma strid som i avsnitt 8, med berättaren som kämpe. Efteråt säger de andra sitt vid elden. | `av_eld.js` (lägerelden, 2D), i övrigt se avsnitt 8 |
 
 ## 8. Närstriden (3D)
 

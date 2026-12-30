@@ -81,6 +81,42 @@ var MA = AV.MANUS = {
     'När dammet lägger sig sitter en liten luden man på altaret med hatten i nacken och en cigarr i mungipan. Runt halsen hänger Tupãs åsksten. Han letar efter sin caña, och han är inte på humör.',
     'Då harklar sig Takeda. ”Saken”, säger han, och räcker fram flaskan. El Pombero dricker, blundar länge och tar av sig stenen. Den mullrar ändå bara och väcker honom.'
   ],
+  // Lägerelden. Närstriden vid altaret spelas inte som om den händer: den är det som elitstyrkan berättar
+  // om kvällen, och elitsoldater skryter. Skaparens idé. skryt står under porträttet när man väljer berättare,
+  // borjan sägs innan striden börjar, slut när den är över, och sist avslutar oavsett vem som berättade.
+  eld: {
+    rubrik: 'Vem får berätta?',
+    text: ['Samma natt, en halv dagsmarsch från templet. Åskstenen ligger inlindad i Rojas poncho, och alla sex vill berätta hur de fick den.', 'Det som följer är skryt vid en lägereld: tecknat splatter, svordomar och svart humor. Ingenting av det behöver ha hänt. Det är inget för barn.'],
+    intro: [
+      ['villalba', 'Stenen är varm. Den ligger i ponchon och spinner som en katt.'],
+      ['gomez', 'I morgon ska en av oss rapportera hur vi fick den. Det är bäst att vi kommer överens om vad som hände.'],
+      ['rojas', 'Det är enkelt. Jag berättar.'],
+      ['arandu', 'Alla berättar. Sedan väljer vi den som ljuger minst.'],
+      ['bloom', 'Jag var där.'],
+      ['takeda', 'Sake.']
+    ],
+    skryt: { rojas: 'Det var fyrtio. Minst.', bloom: 'Tre ord. Resten med nävarna.', gomez: 'Berättar det som en obduktion.', villalba: 'Minst av alla, och värst.', arandu: 'Andarna gjorde det mesta.', takeda: 'Ett hugg. Sedan te.' },
+    borjan: {
+      rojas: [['rojas', 'Altaret var tomt, och in genom dörren kom fyrtio jägare. Jag bad de andra hålla dörren. Det behövdes inte.'], ['gomez', 'Fyrtio.'], ['rojas', 'Jag räknade dem efteråt. Det tog en stund.']],
+      bloom: [['bloom', 'De kom. Jag slog.'], ['rojas', 'Du får gärna breda ut dig lite.'], ['bloom', 'De döda kom. Jag slog dem också.']],
+      gomez: [['gomez', 'Jag gick fram ensam, eftersom jag är den enda här som vet var det gör ont. Den förste fick en diagnos. Den andre fick en remiss.'], ['rojas', 'Och conquistadorerna?'], ['gomez', 'Avlidna vid ankomsten. Jag lät dem avlida en gång till, för säkerhets skull.']],
+      villalba: [['villalba', 'Jag är minst, så de såg mig aldrig komma. Det sista den förste jägaren såg var mitt knä.'], ['rojas', 'Och sedan fick du syn på El Pombero.'], ['villalba', 'Sedan slogs jag med El Pombero. Det är hela historien, Rojas.']],
+      arandu: [['arandu', 'Jag bad andarna om hjälp, och de skickade en jaguar. Resten gjorde den.'], ['villalba', 'Jag såg ingen jaguar.'], ['arandu', 'Den såg dig. Den tyckte att du såg hungrig ut, och lät dig vara.']],
+      takeda: [['takeda', 'Jag gick fram. Ett hugg. Sedan drack vi te.'], ['rojas', 'Vi drack inget te.'], ['takeda', 'Ni drack inget te.']]
+    },
+    slut: {
+      rojas: [['gomez', 'Det var två jägare, Rojas.'], ['rojas', 'Två som slogs som fyrtio. Det är så man räknar.'], ['villalba', 'Och kanonen? Inne i ett tempel?'], ['rojas', 'Den stod där.']],
+      bloom: [['villalba', 'Och den lille ludne?'], ['bloom', 'Honom slog jag sist.']],
+      gomez: [['bloom', 'Sprutan.'], ['gomez', 'Sprutan var precis så stor. Jag är läkare. Jag överdriver inte mått.']],
+      villalba: [['rojas', 'Det var en vacker dikt, Villalba.'], ['villalba', 'Sov med ett öga öppet i natt.']],
+      arandu: [['gomez', 'Jag har lappat ihop folk i tjugo år. Sådana sår gör ingen jaguar.'], ['arandu', 'Nej. Det var en ande.']],
+      takeda: [['rojas', 'Och stenen? Hur fick vi själva stenen?'], ['takeda', 'Sake.']]
+    },
+    sist: [['arandu', 'Stenen bytte vi mot Takedas sake. Det är det enda sanna som har sagts i kväll.'], ['gomez', 'I rapporten skriver jag att vi fick den i gåva.'], ['rojas', 'Skriv fyrtio jägare.']],
+    rad: 'Vid lägerelden: {namn} berättar',
+    sant: 'Hoppa över skrytet: säg bara hur det gick',
+    paus: 'Paus i berättelsen', om: 'Börja om berättelsen', byt: 'Låt någon annan berätta'
+  },
   slutRubrik: 'Åskstenen är er',
   slut: [
     'El Pombero sitter kvar på altaret med sakeflaskan mellan knäna och nynnar. Han vinkar inte, men han kastar inget efter er heller.',
@@ -94,6 +130,10 @@ MA.allaRepliker = function () {
   [['flod', 'Floden'], ['over', 'Floden'], ['djungel', 'Djungeln'], ['lager', 'Lägret'], ['lagerEfter', 'Lägret'], ['tempel', 'Templet'], ['final', 'Vid altaret']].forEach(function (g) { MA[g[0]].forEach(function (r, i) { lagg(g[1], g[0].toLowerCase() + '_' + (i < 9 ? '0' : '') + (i + 1), r[0], r[1]); }); });
   Object.keys(MA.flodRop).forEach(function (k) { MA.flodRop[k].forEach(function (t, i) { lagg('Floden, rop', 'rop_' + k.toLowerCase() + '_' + (i + 1), MA.flodVem(k), t); }); });
   [['djungelRop', 'Djungeln, rop'], ['lagerRop', 'Lägret, rop'], ['tempelRop', 'Templet, rop']].forEach(function (g) { Object.keys(MA[g[0]]).forEach(function (k) { lagg(g[1], g[0].replace('Rop', '').toLowerCase() + '_rop_' + k.toLowerCase(), MA[g[0]][k][0], MA[g[0]][k][1]); }); });
+  // lägerelden
+  var E = MA.eld; E.intro.forEach(function (r, i) { lagg('Lägerelden', 'eld_intro_' + (i + 1), r[0], r[1]); });
+  Object.keys(E.borjan).forEach(function (k) { E.borjan[k].forEach(function (r, i) { lagg('Lägerelden, ' + k + ' berättar', 'eld_' + k + '_b' + (i + 1), r[0], r[1]); }); E.slut[k].forEach(function (r, i) { lagg('Lägerelden, efter ' + k, 'eld_' + k + '_s' + (i + 1), r[0], r[1]); }); });
+  E.sist.forEach(function (r, i) { lagg('Lägerelden', 'eld_sist_' + (i + 1), r[0], r[1]); });
   return ut;
 };
 MA.flodVem = function (k) { return /^fri/.test(k) || k === 'luft' ? 'bloom' : /^pir|blod/.test(k) ? 'arandu' : k === 'sten' || k === 'nara' ? 'rojas' : k === 'halv' ? 'takeda' : 'villalba'; };

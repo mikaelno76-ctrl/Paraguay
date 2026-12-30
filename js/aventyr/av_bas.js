@@ -51,7 +51,7 @@ AV.ladda = function (vid) {
     if (!window.ArkadRoster) l.push(ROT + 'js/narstrid/arkad_roster.js');
     if (!window.Arkad) l.push(ROT + 'js/narstrid/arkad_lage.js');
     if (!window.ArkadOvning) l.push(ROT + 'js/narstrid/arkad_ovning.js');      // vänskapsmatchen på resan till Chile
-    ['av_ljud', 'av_manus', 'av_figur', 'av_natur', 'av_flod_logik', 'av_flod', 'av_skytte', 'av_djungel', 'av_tempel', 'av_kallare', 'av_final'].forEach(function (f) { l.push(BAS + f + '.js'); });
+    ['av_ljud', 'av_manus', 'av_figur', 'av_natur', 'av_flod_logik', 'av_flod', 'av_skytte', 'av_djungel', 'av_tempel', 'av_kallare', 'av_eld', 'av_final'].forEach(function (f) { l.push(BAS + f + '.js'); });
     return iFoljd(l, vid);
   });
   laddat.catch(function () { laddat = null; });

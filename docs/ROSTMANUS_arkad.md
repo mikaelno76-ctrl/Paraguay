@@ -193,3 +193,17 @@ Pombero tar alltid betalt i sprit.
 | ep_takeda_2 | ja | 無礼な。これは千年の伝統ぞ。……では、二本でどうだ。 | Hur vågar ni. Det här är tusen år av tradition... Nåväl. Vad sägs om två flaskor? |
 | ep_pombero_takeda_2 | gn | Mokõi botella. Ojapo. | Två flaskor. Då kör vi. |
 | ep_takeda_3 | ja | ……武士道とは、時に交渉でもある。 | ...Bushido är ibland också förhandling. |
+
+## Nytt: vid lägerelden avbryter Rojas Villalba (5 repliker, spanska)
+
+Spelas bara i uppdraget Åskstenen inne i kriget, där närstriden är det som berättas vid lägerelden. När Villalba berättar och kommer fram till El Pombero tar Rojas över just före hennes monolog. Monologen (`villalba_1`–`villalba_4`) blir då hans version av vad hon sade. Efter att El Pombero har nobbat henne tar hon tillbaka berättelsen.
+
+*Regi:* Rojas är road och obekymrad, som en som vet att han kommer att få stryk för det här och tycker att det är värt det. Villalba talar lågt och långsamt, med sammanbitna tänder. Hon höjer aldrig rösten.
+
+| Fil | Det som sägs (spanska) | Svensk undertext |
+|---|---|---|
+| `eld_rojas_1.mp3` | Esperá, esperá. No nos olvidemos de lo que pasó cuando ella lo vio. | Vänta, vänta. Vi får inte glömma det som hände när hon fick syn på honom. |
+| `eld_villalba_1.mp3` | Rojas. Cuidá muy bien esa lengua, carajo. | Rojas. Passa tungan jävligt noga nu. |
+| `eld_rojas_2.mp3` | Se quedó clavada en el lugar. Y dijo, con una voz que nunca le había oído: | Hon blev stående mitt i steget. Och så sade hon, med en röst jag aldrig hade hört förut: |
+| `eld_villalba_2.mp3` | Está bien. Pero andá sabiendo, Rojas: tarde o temprano te voy a dar una trompada. | Visst. Men var beredd, Rojas. Förr eller senare klipper jag till dig. |
+| `eld_villalba_3.mp3` | Y ahora cuento yo. Lo que pasó después fue esto. | Och nu berättar jag. Det som hände sedan var det här. |

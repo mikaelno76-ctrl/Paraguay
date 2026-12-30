@@ -82,6 +82,12 @@
         villalba_4: { vem: 'villalba', sprak: 'es', tal: 'Quiero que nos abracemos hasta desmayarnos, hasta que el corazón se pare. Y cuando despierte, quiero empezar otra vez desde el principio. Y otra vez. Y otra vez. Hasta que el mundo entero se haya quemado hasta las cenizas.', sv: 'Jag vill att vi omfamnar varandra tills vi svimmar, tills hjärtat stannar. Och när jag vaknar vill jag börja om från början. Och igen. Och igen. Tills hela världen har brunnit ner till aska.', pitch: 0.12, rate: 0.9 },
         pombero_nobb: { vem: 'pombero', sprak: 'gn', tal: "...¿Ndaikatúipa chepytyvõ aheka hag̃ua che káña, reñe'ẽ rangue?", sv: '...Kan du inte hjälpa mig att leta efter spriten i stället för att prata?' },
         villalba_ilska: { vem: 'villalba', sprak: 'es', tal: '¿Que te ayude a buscar tu caña? ¿Te abro el alma de par en par y vos me pedís eso? ¡Se acabó la poesía, peludo de mierda! ¡Ahora vas a ver!', sv: 'Att jag ska hjälpa dig leta efter ditt brännvin?! Jag öppnar hela min själ för dig, och det är vad du ber om? Slut med poesin, din lurviga jävel! Nu jävlar ska du få se!', pitch: 1.3, rate: 1.12 },
+        // vid lägerelden (Åskstenen i kriget): Rojas avbryter Villalbas berättelse, och hon tar tillbaka den
+        eld_rojas_1: { vem: 'rojas', sprak: 'es', tal: 'Esperá, esperá. No nos olvidemos de lo que pasó cuando ella lo vio.', sv: 'Vänta, vänta. Vi får inte glömma det som hände när hon fick syn på honom.' },
+        eld_villalba_1: { vem: 'villalba', sprak: 'es', tal: 'Rojas. Cuidá muy bien esa lengua, carajo.', sv: 'Rojas. Passa tungan jävligt noga nu.', pitch: 1.25, rate: 0.95 },
+        eld_rojas_2: { vem: 'rojas', sprak: 'es', tal: 'Se quedó clavada en el lugar. Y dijo, con una voz que nunca le había oído:', sv: 'Hon blev stående mitt i steget. Och så sade hon, med en röst jag aldrig hade hört förut:' },
+        eld_villalba_2: { vem: 'villalba', sprak: 'es', tal: 'Está bien. Pero andá sabiendo, Rojas: tarde o temprano te voy a dar una trompada.', sv: 'Visst. Men var beredd, Rojas. Förr eller senare klipper jag till dig.', pitch: 1.25, rate: 0.95 },
+        eld_villalba_3: { vem: 'villalba', sprak: 'es', tal: 'Y ahora cuento yo. Lo que pasó después fue esto.', sv: 'Och nu berättar jag. Det som hände sedan var det här.', pitch: 1.25, rate: 1 },
         villalba_anfall: { vem: 'villalba', sprak: 'es', tal: '¡Vení acá, mi amor!', sv: 'Kom hit, min älskling!', pitch: 1.35, rate: 1.1 },
 
         // ── Conquistadorens misslyckade urinering ──
@@ -266,6 +272,7 @@
     POMB_IDS[22] = 'villalba_1'; POMB_IDS[23] = 'villalba_2'; POMB_IDS[24] = 'villalba_3'; POMB_IDS[25] = 'villalba_4';
     POMB_IDS[26] = 'pombero_nobb'; POMB_IDS[27] = 'villalba_ilska';
     for (var pi = 28; pi <= 34; pi++) POMB_IDS[pi] = 'pombero_' + pi;
+    POMB_IDS[60] = 'eld_rojas_1'; POMB_IDS[61] = 'eld_villalba_1'; POMB_IDS[62] = 'eld_rojas_2'; POMB_IDS[63] = 'eld_villalba_2'; POMB_IDS[64] = 'eld_villalba_3';      // vid lägerelden
 
     var MAPP = 'ljud/roster/';
     var inspelad = {}; INSPELADE.forEach(function (id) { inspelad[id] = true; });
@@ -474,5 +481,5 @@
         '¡¡AAAAAH!! ¡Ahora vas a conocer mi furia, hijo de puta!': 'villalba_vral'
     };
     // Villalba-scenens repliker och Pomberos nobb är tysta här – de spelas via undertextraden
-    ['villalba_1', 'villalba_2', 'villalba_3', 'villalba_4', 'pombero_nobb', 'villalba_ilska'].forEach(function (id) { R.SPEAK_MAP[REPLIKER[id].tal] = null; });
+    ['villalba_1', 'villalba_2', 'villalba_3', 'villalba_4', 'pombero_nobb', 'villalba_ilska', 'eld_rojas_1', 'eld_villalba_1', 'eld_rojas_2', 'eld_villalba_2', 'eld_villalba_3'].forEach(function (id) { R.SPEAK_MAP[REPLIKER[id].tal] = null; });
 })();
