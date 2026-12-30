@@ -18,7 +18,9 @@ koll('presidenten säger varför efter varje svar', C.SAMTAL.every(function (Q) 
 koll('delarna växlar mellan berättelse och övning', C.DELAR.length === 12 && C.DELAR.filter(function (d) { return d.typ === 'ovning'; }).map(function (d) { return d.id; }).join() === 'maskin,tork,order,slag,sjo');
 // allt som läses upp har spanska
 var rader = []; require(path.join(__dirname, '..', 'tts', 'tillagg_chile.js'))(FT, FT.TAL.roller, function (r) { rader.push(r); });
-var ES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tts', 'spanska', 'del11.json'), 'utf8')), utan = rader.filter(function (r) { return !ES[r.id]; });
+var ES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tts', 'spanska', 'del11.json'), 'utf8')), ES13 = path.join(__dirname, '..', 'tts', 'spanska', 'del13.json');
+if (fs.existsSync(ES13)) { var e13 = JSON.parse(fs.readFileSync(ES13, 'utf8')); Object.keys(e13).forEach(function (k) { ES[k] = e13[k]; }); }      // elitstyrkans presentation (grenen utfylld-tutorial)
+var utan = rader.filter(function (r) { return !ES[r.id]; });
 koll('varje stycke som läses upp har en spansk översättning', rader.length > 130 && !utan.length, rader.length + ' stycken' + (utan.length ? ', saknas: ' + utan.map(function (r) { return r.id; }).join(' ') : ''));
 koll('rösterna finns: presidenten, Tomás och elitstyrkan', ['perez', 'tomas', 'ask_rojas', 'ask_bloom', 'ask_villalba', 'ask_gomez'].every(function (k) { return FT.TAL.roller[k] && rader.some(function (r) { return r.roll === k; }); }));
 
