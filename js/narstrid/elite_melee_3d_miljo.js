@@ -391,9 +391,9 @@ window.EliteMelee = window.EliteMelee || {};
         // ── PAMPAS ──
         const P = env.pampas = new T.Group(); P.visible = false; scene.add(P);
         const sky = new T.Mesh(new T.PlaneGeometry(160, 80), new T.MeshBasicMaterial({ map: texFrom(paintPampasSky()), fog: false, depthWrite: false }));
-        sky.position.set(0, 14, -45); P.add(sky);
+        sky.position.set(0, 14, -45); P.add(sky); env.pSky = sky;
         const hor = new T.Mesh(new T.PlaneGeometry(110, 13.75), new T.MeshBasicMaterial({ map: texFrom(paintPampasHorizon()), transparent: true, fog: false, depthWrite: false }));
-        hor.position.set(0, 1.9, -28); P.add(hor);
+        hor.position.set(0, 1.9, -28); P.add(hor); env.pHor = hor;
         const gTex = texFrom(paintPampasGround(), true, [10, 5]);
         const ground = new T.Mesh(new T.PlaneGeometry(90, 40), new T.MeshStandardMaterial({ map: gTex, bumpMap: gTex, bumpScale: 0.04, roughness: 0.95 }));
         ground.rotation.x = -Math.PI / 2; ground.position.set(0, FLOOR_Y, -8); ground.receiveShadow = true; P.add(ground);
@@ -445,7 +445,7 @@ window.EliteMelee = window.EliteMelee || {};
         pg.add(G(new T.SphereGeometry(0.6, 10, 6, 0, TAU, 0, Math.PI / 2)).sc(1.4, 0.35, 0.8).tr(-6.6, FLOOR_Y, -3.0), new T.MeshStandardMaterial({ color: F().C('#3a2a1c'), roughness: 1 }));
         pg.add(G(sph(0.16, 10, 8)).sc(1.4, 0.8, 1).tr(5.0, FLOOR_Y + 0.08, -2.0), M.bone());
         [-1, 1].forEach(s => pg.add(G(new T.ConeGeometry(0.035, 0.3, 6)).rz(s * 1.1).tr(4.85, FLOOR_Y + 0.15, -2.0 + s * 0.12), M.bone()));
-        pg.build(P);
+        env.pGrav = pg.build(P);            // graven och koskallen: vänskapsmatchen i Chile (arkad_ovning.js) gömmer dem
         // flygande frön/aska i vinden
         const seedN = 120, spos = new Float32Array(seedN * 3);
         for (let i = 0; i < seedN; i++) { spos[i * 3] = (rr() - 0.5) * 16; spos[i * 3 + 1] = FLOOR_Y + rr() * 4; spos[i * 3 + 2] = -3 + rr() * 5; }

@@ -101,7 +101,7 @@ C.LOGN = {
   namn: { X: 'Lagos', Y: 'Machuca', Z: 'Señora Recabarren' },
   slut: {
     alla: ['P: – Tre av tre. Dem brukar det ta en vecka att genomskåda, och då har de redan sålt mig något.'],
-    nagon: ['P: – Inte illa. Mig lurade de i ett halvår, och då satt jag ändå som domare en gång i tiden.'],
+    nagon: ['P: – Inte illa. Mig lurade de i ett halvår, och då har jag ändå varit sändebud i tre länder.'],
     ingen: ['Presidenten skrattar så att han får sätta sig.', 'P: – Ni är en ärlig människa, och det är det enda fel jag har hittat hos er. Tur att de förklarade efteråt.'],
     rad: 'P: – Tre saker att ta med sig. Lita inte på ögonen, lyssna efter det som går att slå upp. Sanningen har hål, och en lögn är färdigövad. Och den som inte svarar nej har redan svarat.',
     sist: 'P: – Inget av det är säkert. Det är bara bättre än att stirra folk i ögonen. Och de ni möter förklarar ingenting efteråt.' }
