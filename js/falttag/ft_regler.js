@@ -24,7 +24,9 @@ FT.TERR = {
 
 FT.NAT = {
   py: { namn: 'Paraguay', sida: 'py' }, br: { namn: 'Brasilien', sida: 'al' },
-  ar: { namn: 'Argentina', sida: 'al' }, uy: { namn: 'Uruguay', sida: 'al' }
+  ar: { namn: 'Argentina', sida: 'al' }, uy: { namn: 'Uruguay', sida: 'al' },
+  // Fältövningen i Chile (resan till Chile): två chilenska sidor med blå och röda band
+  cl: { namn: 'Blå sidan', sida: 'py' }, cr: { namn: 'Röda sidan', sida: 'al' }
 };
 FT.SIDA = { py: 'Paraguay', al: 'Trippelalliansen' };
 FT.GRAD = { lysande: 'Lysande seger', seger: 'Seger', taktisk: 'Taktisk seger', nederlag: 'Nederlag' };
@@ -54,6 +56,12 @@ typ('cav_ar', 'ar', 'Kavalleri',               'cav', 'cav',    1, 6,  5,  1,  3
 typ('art_ar', 'ar', 'Fältbatteri',             'art', 'art',    2, 2,  2,  2,  2,   7,  5,  3,  2,  6, 15, { stilla: true, text: 'Argentinskt fältartilleri.' });
 typ('cav_uy', 'uy', 'Kavalleri',               'cav', 'cav',    1, 6,  6,  1,  3,   7,  1,  4,  5,  5, 12, { text: 'Flores eskort, vana ryttare från inbördeskriget.' });
 typ('inf_uy', 'uy', 'Infanteri',               'inf', 'inf',    0, 3,  4,  1,  2,   7,  2,  6,  7,  6, 12, { text: 'Flores veteraner från inbördeskriget.' });
+typ('inf_cl', 'cl', 'Infanteri',               'inf', 'inf',    0, 3,  4,  1,  2,   7,  2,  6,  7,  6, 12, { text: 'Chilenskt linjeinfanteri med blått band om armen. Går tre rutor, anfaller rutan intill.' });
+typ('cav_cl', 'cl', 'Kavalleri',               'cav', 'cav',    1, 6,  6,  1,  3,   7,  1,  4,  5,  5, 12, { text: 'Ryttare. Snabba över öppet fält, svaga mot den som står på en höjd.' });
+typ('art_cl', 'cl', 'Fältbatteri',             'art', 'art',    2, 2,  2,  2,  2,   7,  5,  3,  2,  6, 15, { stilla: true, text: 'Kanoner. Skjuter två rutor bort, och kan flytta eller skjuta men inte båda.' });
+typ('inf_cr', 'cr', 'Infanteri',               'inf', 'inf',    0, 3,  3,  1,  2,   6,  2,  6,  6,  6, 10, { text: 'Chilenskt linjeinfanteri med rött band om armen.' });
+typ('cav_cr', 'cr', 'Kavalleri',               'cav', 'cav',    1, 6,  5,  1,  3,   6,  1,  4,  5,  5, 11, { text: 'Ryttare med rött band om armen.' });
+typ('art_cr', 'cr', 'Fältbatteri',             'art', 'art',    2, 2,  2,  2,  2,   6,  4,  3,  2,  6, 15, { stilla: true, text: 'Röda sidans kanoner. Skjuter två rutor bort.' });
 
 // ── Slump (mulberry32) ──
 FT.rng = function (seed) {
@@ -117,7 +125,7 @@ FT.nyEnhet = function (G, s) {
   var T = FT.TYP[s[0]], o = s[4] || {};
   if (!T) throw new Error('Okänd förbandstyp ' + s[0]);
   var u = { id: G.nid++, typ: s[0], T: T, nat: T.nat, sida: FT.NAT[T.nat].sida, namn: s[1], q: s[2], r: s[3], str: o.str || 10, exp: o.exp || 0, ent: 0,
-    ammo: T.ammo, moved: false, fired: false, supp: 0, alive: true, face: T.nat === 'py' ? 1 : -1, res: !!o.res, kol: o.kol || '', karna: o.karna || null, synlig: false };
+    ammo: T.ammo, moved: false, fired: false, supp: 0, alive: true, face: FT.NAT[T.nat].sida === 'py' ? 1 : -1, res: !!o.res, kol: o.kol || '', karna: o.karna || null, synlig: false };
   if (u.sida !== G.spelare) { if (G.niva === 0) u.str = Math.max(3, u.str - 2); if (G.niva === 2) u.exp += 100; }
   var p = narmastFri(G, u, u.q, u.r); u.q = p[0]; u.r = p[1]; u.post = [u.q, u.r];
   u.ent = Math.min(FT.maxEnt(G, u), (FT.terr(G, u.q, u.r).ent || 0) + (o.grav || 0));

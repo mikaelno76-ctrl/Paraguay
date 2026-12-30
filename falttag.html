@@ -18,6 +18,9 @@
   #b-meny { background: none; border: 1px solid #6b5330; color: #f0d48a; border-radius: 6px; font-size: 17px; padding: 3px 10px; }
   #toast { position: absolute; left: 50%; top: 48px; transform: translateX(-50%) translateY(-8px); background: rgba(24,17,8,.94); border: 1px solid #b8975a; color: #ffe9b0; padding: 7px 16px; border-radius: 8px; font-size: 15px; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; max-width: 92vw; text-align: center; }
   #toast.pa { opacity: 1; transform: translateX(-50%); }
+  .ov-tips { background: rgba(28,44,30,.94); border: 1px solid #8fbf73; color: #eaf6dc; border-radius: 10px; padding: 7px 12px; font-size: 14.5px; line-height: 1.4; margin: 0 0 8px; }
+  #sj-tips { position: absolute; right: 8px; top: 8px; width: min(64%, 440px); box-sizing: border-box; margin: 0; pointer-events: none; z-index: 5; box-shadow: 0 4px 16px rgba(0,0,0,.45); }
+  #ov-tips { position: absolute; left: 50%; top: 46px; transform: translateX(-50%); width: min(92%, 560px); box-sizing: border-box; margin: 0; pointer-events: none; z-index: 5; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,.45); }
   #baner { position: absolute; left: 50%; top: 88px; transform: translateX(-50%); background: rgba(96,22,16,.92); border: 1px solid #c98a6a; color: #ffe3d0; padding: 4px 14px; border-radius: 14px; font-size: 13px; pointer-events: none; white-space: nowrap; }
   #panel { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 6px 10px; padding-bottom: max(6px, env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(28,20,10,.97), rgba(28,20,10,.86)); border-top: 1px solid #6b5330; }
   #p-bild { width: 56px; height: 48px; flex: none; }
@@ -356,6 +359,7 @@
   <div id="topp"><button id="b-meny" aria-label="Meny">☰</button><b id="t-namn"></b><span id="t-tur"></span><span id="t-mal"></span><span id="t-pre"></span></div>
   <div id="toast"></div>
   <div id="baner" style="display:none"></div>
+  <div id="ov-tips" class="ov-tips" style="display:none" aria-live="polite"></div>
   <div id="panel">
     <canvas id="p-bild" width="112" height="96"></canvas>
     <div id="p-text"><b id="p-namn"></b><div id="p-rad"></div><div id="p-status"></div></div>
@@ -423,7 +427,7 @@
 <div id="s-sjo" style="display:none">
   <div id="sj-topp"><button id="sj-ut" aria-label="Lämna">‹</button><b id="sj-titel">Sjöslaget vid Riachuelo</b><span id="sj-klocka"></span><span id="sj-lage"></span><span class="rs-fyll"></span><button id="sj-paus" class="rs-k">❚❚</button><button id="sj-snabb" class="rs-k">×2</button><button id="sj-ljud" class="rs-k">Ljud på</button></div>
   <div id="sj-kropp">
-    <div id="sj-box"><canvas id="sj-duk"></canvas><div id="sj-toast"></div></div>
+    <div id="sj-box"><canvas id="sj-duk"></canvas><div id="sj-toast"></div><div id="sj-tips" class="ov-tips" style="display:none" aria-live="polite"></div></div>
     <div id="sj-panel">
       <div class="sj-rad1"><b>Tacuarí</b><span class="sj-hpbar"><i id="sj-hp"></i></span></div>
       <div id="sj-tac" class="m-liten"></div>

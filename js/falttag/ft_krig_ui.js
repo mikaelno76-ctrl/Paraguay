@@ -203,6 +203,9 @@ function kravRad() {
 var MOKNAPP = { officer: 'Skriv ordern ›', mitre: 'Rid ut till palmlunden ›', fred: 'Till förhandlingsbordet ›', kolera: 'Till lägret ›', talt: 'Gå in i tältet ›', passagen: 'Till strandbatterierna ›', kanoter: 'Ner till kanoterna ›', festen: 'Till fästningen ›', acosta: 'Stanna en stund', kejsaren: 'Till skrivbordet ›', duellen: 'Gå in i palatset ›' };
 var MOFORBI = { officer: 'Skicka ingen order: han står kvar som i historien', talt: 'Gå förbi tältet' };
 function nyttMoment(n) { return !!(n && n.spel && FT.Mo && FT.Mo.finns(n.spel)); }
+// Resan till Chile sparar var man står. Knappen säger om det är en ny resa eller en fortsättning.
+function chileSteg() { var p = las('falttag_chile_v1'); return p && p.v === 1 && p.steg > 0 ? p.steg : 0; }
+function moKnapp(n) { if (n.spel === 'chile') return chileSteg() ? 'Fortsätt resan ›' : 'Res till Chile ›'; return MOKNAPP[n.spel] || 'Spela ›'; }
 // Vilken teknik som finns: forskningen i hela spelet, annars det som har sparats i kriget
 function tek(fritt) {
   var d = gs(), har = {}, sp = K.sparat(S, ext()), hela = !!(d && d.unlockedTechs);
@@ -221,6 +224,7 @@ function startaMoment(n) {
     if (!res || S.slut || S.pos !== n.id) { rita(); return; }
     if (res.fors) { K.misslyckat(S, n.id, res.fors); spara(); }
     if (res.data) { K.momData(S, n.id, res.data); spara(); }
+    if (n.maste && res.data && res.data.klar && !klarat[n.spel]) { klarat[n.spel] = 'seger'; skriv(KLARATNYCKEL, klarat); }
     if (pulsPa() && /^(mitre|fred|talt)$/.test(n.spel)) Pulsen.signal('samtal');
     if (n.typ === 'scen') avgor(null); else if (res.grad) { minns(n, res.grad); avgor(res.grad, false); } else rita();
   } });
@@ -239,8 +243,8 @@ function ritaNu2() {
   if (nyttMoment(n) && !hoppar) {
     var lr = n.typ === 'slag' ? U.lageRad(n.id) : '';
     e.innerHTML = huvud(n) + '<p>' + esc(inf.kort) + '</p>' + kravRad() + (lr ? '<div class="kr-krav">' + esc(lr) + '</div>' : '') +
-      '<button class="knapp gron" data-kr="mo">' + esc(MOKNAPP[n.spel] || 'Spela ›') + '</button>' +
-      (n.minne ? '' : n.typ === 'scen' ? '<button class="lank kr-hoppa" data-kr="mo-forbi">' + esc(MOFORBI[n.spel] || 'Gå vidare utan att spela') + '</button>' : hoppaRad(n, 'Hoppa över: välj utfall'));
+      '<button class="knapp gron" data-kr="mo">' + esc(moKnapp(n)) + '</button>' +
+      (n.minne || (n.maste && !klarat[n.spel] && !TEST) ? '' : n.typ === 'scen' ? '<button class="lank kr-hoppa" data-kr="mo-forbi">' + esc(n.maste ? 'Du har gjort resan förut: hoppa över den' : MOFORBI[n.spel] || 'Gå vidare utan att spela') + '</button>' : hoppaRad(n, 'Hoppa över: välj utfall'));
     return;
   }
   if (n.typ === 'scen' && n.krita && FT.Krita && !TEST) {
@@ -370,7 +374,7 @@ function ritaFritt() {
   var d = document.createElement('div'); d.id = 'kr-mofritt';
   var L = [['kolera', 'Koleran'], ['passagen', 'Passagen vid Humaitá'], ['kanoter', 'Kanoterna'], ['festen', 'Festen som inte finns'], ['sjukhuset', 'Sjukhuset i Piribebuy'], ['mitre', 'Samtalet med Mitre'], ['fred', 'Freden med Argentina'], ['talt', 'Natten i tältet'], ['officer', 'Order till Duarte', 'duarte'], ['officer', 'Order till Estigarribia', 'estigarribia'],
     ['urquiza', 'Urquiza i Entre Ríos'], ['natten', 'Natten i Chacoskogen'], ['pampan', 'Ner till pampan'], ['lappar', 'Papperslapparna'], ['krut', 'Krutförrådet i Tuyutí'], ['bron', 'Bron vid Ytororó'], ['typen', 'Typen i hamnen'], ['brevet', 'Brevet till Caxias'],
-    ['duellen', 'Duellen i palatset'], ['kejsaren', 'Kejsaren lyssnar'], ['acosta', 'Acosta Ñu'],
+    ['duellen', 'Duellen i palatset'], ['kejsaren', 'Kejsaren lyssnar'], ['acosta', 'Acosta Ñu'], ['chile', 'Resan till Chile (övningen)'],
     ['sandebud', 'Sändebudet från Peru', 'peru'], ['sandebud', 'Sändebudet från Bolivia', 'bolivia'], ['sandebud', 'Sändebudet från Chile', 'chile'], ['sandebud', 'Sändebudet från Ecuador', 'ecuador']].filter(function (x) { return FT.Mo.finns(x[0]); });
   d.innerHTML = '<div class="under" style="margin-top:10px">Moment och samtal. I fritt spel räknas resultatet inte i kriget.</div>' + L.map(function (x) { return '<button class="knapp liten" data-kr="mofritt" data-s="' + x[0] + '"' + (x[2] ? ' data-m="' + x[2] + '"' : '') + '>' + esc(x[1]) + ' ›</button>'; }).join('') +
     (window.AV ? '<button class="knapp liten" data-kr="strid">Närstriden: soldater, odöda och El Pombero ›</button>' : '');
@@ -620,7 +624,7 @@ function omFraga(el) {
 function borjaOm() {
   S = K.nytt(); samtal = null; hoppar = false; visarSlut = false; spara(); if (window.AV) AV.glom();
   if (window.Pulsen && !TEST) Pulsen.nollstall();
-  if (!TEST) try { localStorage.removeItem(GSNYCKEL); if (window.GameState) GameState.init(); } catch (e) {}
+  if (!TEST) try { localStorage.removeItem(GSNYCKEL); localStorage.removeItem('falttag_chile_v1'); if (window.GameState) GameState.init(); } catch (e) {}
   FT.UI.tillKampanj();
   $('s-kampanj').scrollTop = 0;
 }
@@ -640,7 +644,7 @@ function tryck(ev) {
   var a = b.getAttribute('data-kr'), n = K.nu(S);
   if (FT.Ljud) { try { FT.Ljud.vack(); FT.Ljud.klick(); } catch (e) {} }
   if (a === 'fortsatt') { if (n.minne) minnesstund(n, function () { avgor(null); }); else avgor(null); }
-  else if (a === 'prolog') FT.Krita.prolog({ klar: function () { if (!S.slut && K.nu(S).krita) avgor(null); } });
+  else if (a === 'prolog') FT.Krita.prolog({ knapp: 'Vidare ›', klar: function () { if (!S.slut && K.nu(S).krita) avgor(null); } });
   else if (a === 'prolog-igen') FT.Krita.prolog({ knapp: 'Tillbaka ›' });
   else if (a === 'mo') startaMoment(n);
   else if (a === 'mo-forbi') avgor(null);
@@ -681,7 +685,7 @@ function tryck(ev) {
     try { of.scrollIntoView({ block: 'center' }); } catch (x) {}
   }
   else if (a === 'om-nej') { if ($('kr-omfraga')) $('kr-omfraga').innerHTML = ''; if ($('sl-omfraga')) $('sl-omfraga').innerHTML = ''; }
-  else if (a === 'om-ja') { borjaOm(); if (FT.Krita && !TEST) FT.Krita.prolog({ klar: function () { if (!S.slut && K.nu(S).krita) avgor(null); } }); }
+  else if (a === 'om-ja') { borjaOm(); if (FT.Krita && !TEST) FT.Krita.prolog({ knapp: 'Vidare ›', klar: function () { if (!S.slut && K.nu(S).krita) avgor(null); } }); }
 }
 document.addEventListener('click', tryck);
 

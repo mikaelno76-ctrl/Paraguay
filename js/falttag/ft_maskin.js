@@ -17,6 +17,7 @@ MK.MOMENT = {
 };
 MK.STRACKA = 150;           // fullfart hela vägen = framme 04.30
 MK.START = 120;             // klockan 02.00 i minuter efter midnatt
+MK.OVSTRACKA = 40;          // provturen i övningen: fyrtio minuter i full fart
 MK.LAMNAS = 75;             // så många minuters försening innan Meza går vidare utan Yberá
 MK.GRADER = [[180, 'lysande'], [240, 'seger'], [315, 'taktisk']];   // ankomst senast 05.00, 06.00, 07.15
 
@@ -91,12 +92,15 @@ MK.nytt = function (o) {
   if (o.stad) for (var sid in MK.STAD) if (!o.stad[sid]) stok[sid] = true;
   for (sid in fonster) if (stok[sid]) handelser.push({ t: fonster[sid][0] + Math.round(r() * fonster[sid][1]), id: sid });
   handelser.sort(function (a, b) { return a.t - b.t; });
-  return { stok: stok, handelser: handelser, aska: !!stok.aska, stor: 0, storK: 1, snubbla: 0, sen: o.sen || 0, niva: niva, t: o.sen || 0, km: 0, P: 1.8, W: 72, fel: {}, schema: schema, torr: { glid: 0.05, vev: 0.05 }, lacka: { pack: 0, flans: 0 }, pset: 2.1, pumpOK: true, blot: false,
+  // Övningen i Valparaíso (resan till Chile): en kort provtur med tre fel i fast ordning, och ingenting kan gå riktigt illa
+  var ov = !!o.ovning;
+  if (ov) { schema = [{ t: 5, id: 'torr_glid' }, { t: 16, id: 'blot_ved' }, { t: 27, id: 'pump' }]; handelser = []; var of = { spill: 9, trasor: 21, nyckel: 32 }; for (sid in of) if (stok[sid]) handelser.push({ t: of[sid], id: sid }); }
+  return { ovning: ov, stracka: ov ? MK.OVSTRACKA : MK.STRACKA, bas: ov ? 600 : MK.START, stok: stok, handelser: handelser, aska: !!stok.aska, stor: 0, storK: 1, snubbla: 0, sen: o.sen || 0, niva: niva, t: o.sen || 0, km: 0, P: 1.8, W: 72, fel: {}, schema: schema, torr: { glid: 0.05, vev: 0.05 }, lacka: { pack: 0, flans: 0 }, pset: 2.1, pumpOK: true, blot: false,
     knack: 0, stopp: 0, totalStopp: 0, upptagen: 0, pagaende: null, spjall: false, hard: 0, ventil: false, skada: 0, fart: 0, logg: [], over: null, r: r,
     stat: { fel: 0, ratt: 0, fel_atgard: 0, sekunderTillFix: [], stok: 0, letat: 0 } };
 };
-MK.klocka = function (min) { var m = Math.round(MK.START + min), h = Math.floor(m / 60) % 24; return (h < 10 ? '0' : '') + h + '.' + (m % 60 < 10 ? '0' : '') + (m % 60); };
-MK.eta = function (S) { var v = Math.max(0.05, S.fart); return S.t + (MK.STRACKA - S.km) / v; };
+MK.klocka = function (min, bas) { var m = Math.round((bas == null ? MK.START : bas) + min), h = Math.floor(m / 60) % 24; return (h < 10 ? '0' : '') + h + '.' + (m % 60 < 10 ? '0' : '') + (m % 60); };
+MK.eta = function (S) { var v = Math.max(0.05, S.fart); return S.t + ((S.stracka || MK.STRACKA) - S.km) / v; };
 MK.forsening = function (S) { return S.t - S.km; };
 
 function logg(S, typ, text) { S.logg.push({ t: S.t, typ: typ, text: text }); }
@@ -132,13 +136,15 @@ MK.steg = function (S, dt) {
   while (S.schema.length && S.schema[0].t <= S.t) starta(S, S.schema.shift().id);
   while (S.handelser.length && S.handelser[0].t <= S.t) oreda(S, S.handelser.shift().id);
   if (S.stor > 0) S.stor = Math.max(0, S.stor - dt);
+  if (S.ovning && S.fel.blot_ved && S.t - S.fel.blot_ved.t0 > 12) { S.blot = false; delete S.fel.blot_ved; S.stat.raddad = (S.stat.raddad || 0) + 1; logg(S, 'ont', 'Tomás pekar på vedlådan vid slagvattnet. ”Han tar ju den blöta veden! Hör hur det fräser.” Eldaren byter låda.'); }
   // pågående arbete
   if (S.pagaende) { S.pagaende.kvar -= dt; if (S.pagaende.kvar <= 0) { var p = S.pagaende; S.pagaende = null; utfor(S, p.id); } }
   // smörjning
   S.torr.glid = Math.min(1.05, S.torr.glid + dt * (S.fel.torr_glid ? 0.04 : 0.0022));
   S.torr.vev = Math.min(1.05, S.torr.vev + dt * (S.fel.torr_vev ? 0.04 : 0.0022));
   ['glid', 'vev'].forEach(function (k) {
-    if (S.torr[k] >= 1) { S.stopp = Math.max(S.stopp, 10); S.torr[k] = 0.75; logg(S, 'ont', (k === 'glid' ? 'Korshuvudet' : 'Vevlagret') + ' skar ihop av värmen. Maskinen måste stå och svalna.'); }
+    if (S.torr[k] >= 1 && S.ovning) { S.stopp = Math.max(S.stopp, 5); S.torr[k] = 0; delete S.fel[k === 'glid' ? 'torr_glid' : 'torr_vev']; S.stat.raddad = (S.stat.raddad || 0) + 1; logg(S, 'ont', (k === 'glid' ? 'Korshuvudet' : 'Vevlagret') + ' skar ihop av värmen. Tomás häller olja över det medan det svalnar. ”Det gnisslade ju. Det är så en maskin ber om olja.”'); }
+    else if (S.torr[k] >= 1) { S.stopp = Math.max(S.stopp, 10); S.torr[k] = 0.75; logg(S, 'ont', (k === 'glid' ? 'Korshuvudet' : 'Vevlagret') + ' skar ihop av värmen. Maskinen måste stå och svalna.'); }
   });
   if (S.knack > 0) { S.knack += dt / 30; if (S.knack >= 1) { S.knack = 0; delete S.fel.knack; S.stopp = Math.max(S.stopp, 28); logg(S, 'ont', 'Vevtappen gick av! Det tar en halvtimme att byta den med reservdelen.'); } }
   // eld, tryck, vatten
@@ -151,10 +157,11 @@ MK.steg = function (S, dt) {
   S.ventil = false;
   if (S.P > S.pset) { S.P = S.pset; S.ventil = true; }
   if (S.P < 0.2) S.P = 0.2;
-  var avd = 1.6 * heat * (0.5 + 0.5 * anv);
+  var avd = 1.6 * heat * (0.5 + 0.5 * anv) * (S.ovning && !S.pumpOK ? 3 : 1);
   S.W += dt * ((S.pumpOK ? avd + klamp((72 - S.W) * 0.2, -1.5, 1.5) : 0) - avd);
   S.W = klamp(S.W, 0, 100);
   if (S.W < 20) S.skada += dt * (20 - S.W) / 20 * 0.04;
+  if (S.ovning && S.W < 26 && !S.pumpOK) { S.pumpOK = true; delete S.fel.pump; S.W = 46; S.skada = 0; S.stopp = Math.max(S.stopp, 6); S.stat.raddad = (S.stat.raddad || 0) + 1; logg(S, 'ont', 'Tomás river ut elden och rensar pumpen själv. ”Vattnet! Pumpen hade tystnat, och ingen av oss hörde det.”'); }
   if (S.W < 5 || S.skada >= 1) { S.over = { typ: 'explosion', orsak: 'torr', t: S.t }; logg(S, 'ont', 'Pannan kokade torr. Plåtarna glödde, och när vattnet till slut kom tillbaka exploderade den.'); return; }
   if (S.P >= 3.05) { S.over = { typ: 'explosion', orsak: 'tryck', t: S.t }; logg(S, 'ont', 'Trycket blev för högt. Pannan sprängdes.'); return; }
   // fart och sträcka
@@ -163,10 +170,12 @@ MK.steg = function (S, dt) {
   if (S.knack > 0) f *= 0.92;
   if (S.pagaende && (S.pagaende.id === 'packbox' || S.pagaende.id === 'flans')) f *= 0.5;
   S.fart = f; S.km += f * dt;
-  if (S.km >= MK.STRACKA) {
-    var g = 'nederlag'; for (var i = 0; i < MK.GRADER.length; i++) if (S.t <= MK.GRADER[i][0]) { g = MK.GRADER[i][1]; break; }
+  if (S.km >= (S.stracka || MK.STRACKA)) {
+    var g = 'nederlag', ex = S.t - S.stracka;
+    if (S.ovning) { var rd = S.stat.raddad || 0; g = rd >= 2 ? 'nederlag' : rd === 1 ? 'taktisk' : ex <= 4 && S.stat.fel_atgard <= 1 && !S.stat.stok && !S.stat.letat ? 'lysande' : 'seger'; }
+    else for (var i = 0; i < MK.GRADER.length; i++) if (S.t <= MK.GRADER[i][0]) { g = MK.GRADER[i][1]; break; }
     S.over = { typ: 'framme', grad: g, t: S.t };
-  } else if (MK.forsening(S) > MK.LAMNAS) { S.over = { typ: 'lamnad', grad: 'nederlag', t: S.t }; logg(S, 'ont', 'Kommendör Meza väntar inte längre. Flottan fortsätter utan Yberá, precis som i verkligheten.'); }
+  } else if (!S.ovning && MK.forsening(S) > MK.LAMNAS) { S.over = { typ: 'lamnad', grad: 'nederlag', t: S.t }; logg(S, 'ont', 'Kommendör Meza väntar inte längre. Flottan fortsätter utan Yberá, precis som i verkligheten.'); }
 };
 
 // Vad syns och hörs just nu (för ljud och ljudtexter)
@@ -192,7 +201,7 @@ MK.titta = function (S, zon) {
     r.push(S.W < 35 ? ['-', 'Vattenståndsglaset visar bara ' + Math.round(S.W) + ' procent. Vattnet sjunker!'] : ['+', 'Vattenståndsglaset visar ' + Math.round(S.W) + ' procent.']);
     r.push(S.lacka.flans ? ['-', 'Det sprutar ånga ur flänsen på ångröret. Bultarna har lossnat av skakningarna.'] : ['+', 'Ångröret är tätt.']);
   } else if (zon === 'pump') {
-    r.push(S.pumpOK ? ['+', 'Pumpkolven går upp och ner, och backventilen klickar i takt.'] : ['-', 'Pumpkolven står still. Backventilen har fastnat av slam från flodvattnet.']);
+    r.push(S.pumpOK ? ['+', 'Pumpkolven går upp och ner, och backventilen klickar i takt.'] : ['-', 'Pumpkolven står still. Backventilen har fastnat av slam från ' + (S.ovning ? 'hamnvattnet' : 'flodvattnet') + '.']);
   } else if (zon === 'cyl') {
     r.push(S.lacka.pack ? ['-', 'Ånga pyser ut runt kolvstången vid packboxen. Hampan har torkat och krympt.'] : ['+', 'Packboxen är tät. Kolvstången glänser av talg.']);
   } else if (zon === 'glid') {
@@ -241,7 +250,7 @@ function utfor(S, id) {
 }
 MK.betyg = function (S) {
   var o = S.over; if (!o) return null;
-  var g = o.grad || 'nederlag', ank = o.typ === 'framme' ? MK.klocka(o.t) : null;
+  var g = o.grad || 'nederlag', ank = o.typ === 'framme' ? MK.klocka(o.t, S.bas) : null;
   var overr = o.typ !== 'framme' ? 0 : o.t <= 180 ? 3 : o.t <= 240 ? 2 : o.t <= 315 ? 1 : 0;
   return { grad: g, ankomst: ank, overraskning: overr, stat: S.stat, typ: o.typ, orsak: o.orsak };
 };

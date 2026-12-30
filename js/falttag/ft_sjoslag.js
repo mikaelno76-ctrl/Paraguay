@@ -80,6 +80,17 @@ S.KARTA = {
   batteri: { x: 2230 },
   box: { x0: -150, y0: -150, x1: 2750, y1: 1080 }
 };
+// Övningen i Valparaísos bukt (resan till Chile): staden längs den övre stranden, två uddar, och en rad bojar mot öppna havet.
+S.KARTA_RIACHUELO = S.KARTA;
+S.KARTA_BUKT = { bukt: true, ymax: 1010,
+  pts: [[-500, 500], [0, 500], [900, 500], [1800, 500], [2300, 500]], wp: [420, 420, 425, 420, 420], ws: [900, 900, 900, 900, 900],
+  oar: [{ x: -60, y: 330, rx: 215, ry: 340, rot: 0.1, namn: 'Udden' }, { x: 1860, y: 330, rx: 215, ry: 340, rot: -0.1, namn: 'Udden' }], sand: [],
+  riachuelo: { x: -9999 }, batteri: { x: 900 }, box: { x0: -150, y0: -150, x1: 1950, y1: 1150 } };
+S.byKarta = function (K) { if (S.KARTA === K) return; S.KARTA = K; S._G = null; };
+S.OV = {
+  maipu: { namn: 'Maipú', L: 50, B: 15, ton: 450, vmax: 4.6, kan: [32, 32, 32, 32, 32, 32], trupp: 0 },
+  esmeralda: { namn: 'Esmeralda', L: 64, B: 18, ton: 850, vmax: 4.1, kan: [32, 32, 32, 32, 32, 32, 32, 32], trupp: 0 }
+};
 function catmull(pts, per) {
   var ut = [];
   for (var i = 0; i < pts.length - 1; i++) {
@@ -129,6 +140,7 @@ function frihet(x, y, hint) {
 }
 S.frihet = frihet;
 function vatten(x, y, k) {
+  if (S.KARTA.bukt) return { x: 0, y: 0 };      // ingen ström i bukten
   var G = geo(); if (k == null) k = narmast(G, x, y);
   var lat = (x - G.x[k]) * G.nx[k] + (y - G.y[k]) * G.ny[k], w = lat < 0 ? G.wp[k] : G.ws[k], c = G.c[k] * (1.12 - 0.42 * klamp(lat / w, -1, 1) * klamp(lat / w, -1, 1)), wx = G.tx[k] * c, wy = G.ty[k] * c;
   // vattnet delar sig runt ön och sandbanken i stället för att rinna rakt in i dem
@@ -241,7 +253,7 @@ function grund(B, sk, fart) {
   sk.ut = B.t + 25;
   sk.status = 'grund'; sk.fast = hard ? 40 : 15;
   if (hard && sk.id === B.felnavigerar) sk.permanent = true;
-  skada(B, sk, 'fart', 0.05 + 0.1 * klamp(fart / 4, 0, 1), 0.04);
+  if (!B.ovning) skada(B, sk, 'fart', 0.05 + 0.1 * klamp(fart / 4, 0, 1), 0.04);
   B.hand.push({ typ: 'grund', t: B.t, x: sk.x, y: sk.y, a: sk.id, hard: hard, permanent: !!sk.permanent });
 }
 S.backaLoss = function (B, sk) { if (sk.status === 'grund' && !sk.permanent && sk.fast < 8) { sk.status = 'ok'; sk.fast = 0; loss(B, sk); sk.h = vinkel(sk.h + Math.PI * 0.5); } };
@@ -314,6 +326,10 @@ function kulTraff(B, k) {
   B.skepp.forEach(function (sk) { if (!aktiv(sk) || sk.id === k.fran) return; if (Math.abs(sk.x - k.x1) > 50 || Math.abs(sk.y - k.y1) > 50) return; var kb = kropp(sk), q = segDist(kb.ax, kb.ay, kb.bx, kb.by, k.x1, k.y1, k.x1, k.y1); if (q.d < kb.r + 1.5 && q.d < best) { best = q.d; hit = { sk: sk, s: q.s }; } });
   B.chator.forEach(function (c) { if (c.status !== 'ok') return; if (Math.abs(c.x - k.x1) > 20 || Math.abs(c.y - k.y1) > 20) return; var kb = kropp(c), q = segDist(kb.ax, kb.ay, kb.bx, kb.by, k.x1, k.y1, k.x1, k.y1); if (q.d < kb.r + 0.5 && q.d < best) { best = q.d; hit = { c: c }; } });
   var verkan = 0.009 * Math.sqrt(k.cal);
+  if (B.ovning && hit && hit.sk) {      // bomullssäckar: ingen skada, bara en träff att räkna
+    B.ovning.traff[k.sida]++; B.stat[k.sida === 'py' ? 'traffPy' : 'traffBr']++;
+    B.hand.push({ typ: 'traff', t: B.t, x: k.x1, y: k.y1, a: hit.sk.id, sack: true, sida: k.sida, fran: k.fran }); return;
+  }
   if (hit && hit.sk) {
     var sk = hit.sk, cat = zon(hit.s), skal = Math.sqrt(650 / sk.f.ton);
     skada(B, sk, cat, verkan * 0.9 * skal, verkan * skal);
@@ -353,6 +369,7 @@ function kollisioner(B, dt) {
 }
 function flyttaIsar(b, dx, dy) { if (b.o.ankrad && b.skepp) { dx *= 0.3; dy *= 0.3; } b.o.x += dx; b.o.y += dy; }
 function ramning(B, A, C, q, stang) {
+  if (B.ovning) { if (A.skepp) A.o.v *= 0.4; if (C.skepp) C.o.v *= 0.4; B.ovning.stotar++; B.hand.push({ typ: 'stot', t: B.t, x: (q.px + q.qx) / 2, y: (q.py + q.qy) / 2 }); return; }
   // den som träffar med bogen är rammaren; skadan växer med stängningsfart och massa
   var x = (q.px + q.qx) / 2, y = (q.py + q.qy) / 2;
   [[A, q.s, C, q.t], [C, q.t, A, q.s]].forEach(function (p) {
@@ -368,6 +385,7 @@ function ramning(B, A, C, q, stang) {
 function aentringKoll(B, a, b, dt) {}
 // Kan fartyget kasta änterhakar på ett brasilianskt fartyg just nu?
 S.kanAentra = function (B, py) {
+  if (B.ovning) return null;
   if (!aktiv(py) || py.aentring || py.trupp < 0.2) return null;
   var kp = kropp(py), best = null, bd = 40;
   B.skepp.forEach(function (br) {
@@ -492,7 +510,16 @@ function pyAI(B, sk, idx, dt) {
   }
   bredsidaStyr(B, sk, mal, 280 * kap.avst); aiSkjut(B, sk);
 }
+// Övningen: Esmeralda lägger sig tvärs om spelaren på lagom håll och kastar säckar. Hon rammar aldrig.
+function ovAI(B, sk) {
+  if (!aktiv(sk)) return;
+  if (sk.status === 'grund') { aiSkjut(B, sk); return; }
+  if (sk.ut > B.t || sk.y > B.ovning.ymax - 110) { styrMot(B, sk, 900, 520, 3, true); aiSkjut(B, sk); return; }
+  var m = narmasteFiende(B, sk); if (!m) return;
+  bredsidaStyr(B, sk, m, 300); aiSkjut(B, sk);
+}
 function brAI(B, sk, idx, dt) {
+  if (B.ovning) { ovAI(B, sk); return; }
   if (!aktiv(sk) || sk.erovrad) return;
   // besättningen ror ut från lägret och fyller på fartygen
   sk.besattning = Math.min(1, sk.besattning + dt * 0.0012);
@@ -544,12 +571,15 @@ S.steg = function (B, dt) {
   var pyI = 0, brI = 0;
   B.skepp.forEach(function (sk) { if (sk.sida === 'py') pyAI(B, sk, pyI++, dt); else brAI(B, sk, brI++, dt); });
   B.skepp.forEach(function (sk) { if (!sk.aentring) rorelse(B, sk, dt); else { sk.x += (sk.vx || 0) * dt; sk.y += (sk.vy || 0) * dt; } });
+  // övningen: en rad bojar håller fartygen kvar i bukten
+  if (B.ovning) B.skepp.forEach(function (sk) { if (sk.y <= B.ovning.ymax) return; sk.y = B.ovning.ymax; if (Math.sin(sk.h) > 0) sk.h = vinkel(sk.h + (Math.cos(sk.h) >= 0 ? -1 : 1) * 0.6 * dt); if (sk.spelare && !(sk.gransT > B.t - 40)) { sk.gransT = B.t; B.hand.push({ typ: 'grans', t: B.t, x: sk.x, y: sk.y }); } });
   kollisioner(B, dt); aentringSteg(B, dt); pramSteg(B, dt);
   for (var i = B.kulor.length - 1; i >= 0; i--) { if (B.t >= B.kulor[i].t1) { kulTraff(B, B.kulor[i]); B.kulor.splice(i, 1); } }
   B.skepp.forEach(function (sk) { if (sk.status === 'sjunker') { sk.sjunkT += dt; if (sk.sjunkT > 25) sk.status = 'sjunken'; } });
   slutKoll(B);
 };
 function slutKoll(B) {
+  if (B.ovning) { var o = B.ovning; if (o.traff.py >= o.mal || o.traff.br >= o.mal || B.t >= o.langd) { B.fas = 'slut'; B.slut = S.resultatOvning(B); } return; }
   var pyAkt = B.skepp.filter(function (s) { return s.sida === 'py' && aktiv(s); }), brAkt = B.skepp.filter(function (s) { return s.sida === 'br' && aktiv(s) && !s.erovrad && !s.permanent; });
   var tac = hitta(B, 'tacuari'), orsak = null;
   if (B.t >= S.LANGD) orsak = 'tid';
@@ -559,7 +589,24 @@ function slutKoll(B) {
   if (orsak) { B.fas = 'slut'; B.slut = S.resultat(B, orsak); }
 }
 S.starta = function (B) { if (B.fas === 'plan') B.fas = 'strid'; };
-S.spelare = function (B) { return hitta(B, 'tacuari'); };
+S.spelare = function (B) { return hitta(B, B.spelareId || 'tacuari'); };
+
+// ═════════ Övningen: Maipú mot Esmeralda med bomullssäckar ═════════
+// Kartan ska vara S.KARTA_BUKT (S.byKarta) innan övningen skapas. Först till B.ovning.mal träffar, eller flest när tiden är ute.
+S.nyOvning = function (opt) {
+  opt = opt || {};
+  var r = rng(opt.seed != null ? opt.seed : (Date.now() & 0x7fffffff));
+  var B = { t: 0, r: r, overr: 0, ankomst: 0, fas: 'plan', skepp: [], chator: [], kulor: [], hand: [], kontakt: {}, batteri: [], doktrin: 'fritt', aiOrder: {}, slut: null, logg: [], stat: { traffPy: 0, traffBr: 0, skottPy: 0, skottBr: 0 },
+    klocka0: 11 * 60, ljus: 0.85, dimma: 0, kaptener: {}, styrkaBr0: 1, pramarFran2: 0, spelareId: 'maipu', ovning: { mal: opt.mal || 6, langd: opt.langd || 720, traff: { py: 0, br: 0 }, stotar: 0, ymax: S.KARTA.ymax || 1010 } };
+  var m = nyttSkepp(B, 'maipu', 'py', S.OV.maipu, 520, 720, 0, { fart: 0, eld: 0, man: 0 }, true); m.v = 0; m.ord = 1; B.skepp.push(m);
+  var e = nyttSkepp(B, 'esmeralda', 'br', S.OV.esmeralda, 1280, 380, Math.PI, { fart: 0, eld: 0, man: 0 }); e.besattning = 0.5; e.ord = 2; e.v = 1; B.skepp.push(e);
+  return B;
+};
+S.resultatOvning = function (B) {
+  var o = B.ovning, py = o.traff.py, br = o.traff.br;
+  var g = py >= o.mal && py - br >= 3 ? 'lysande' : py > br ? 'seger' : py === br ? 'taktisk' : 'nederlag';
+  return { orsak: 'ovning', grad: g, py: py, br: br, mal: o.mal, stotar: o.stotar, tid: B.t >= o.langd, t: B.t, stat: B.stat };
+};
 
 // ═════════ Resultat ═════════
 S.resultat = function (B, orsak) {

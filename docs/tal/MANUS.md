@@ -14,13 +14,13 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 - Obs: OpenAI stänger de gamla tal-modellerna (`gpt-4o-mini-tts`, `tts-1`) den 6 januari 2027. Deras dokumentation hänvisar till `gpt-realtime-2.1-mini` i Realtime API.
 - Filen `manus.json` har samma innehåll som maskinläsbar lista.
 
-**Omfång:** 966 repliker, 98 887 tecken, ungefär 118 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
+**Omfång:** 1108 repliker, 114 031 tecken, ungefär 136 minuter tal. Repliker märkta *utkast* hör till delar som inte är färdiga än (som sluten).
 
 ## Röster
 
 | Roll | Kön | Röst i Gemini | Hur rösten ska låta | Repliker |
 |---|---|---|---|---|
-| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 654 |
+| Berättaren | kvinna | Gacrux | in Swedish, as a calm, warm and serious documentary storyteller, unhurried | 724 |
 | Jefe de la Escuadra (kommendör Meza) | man | Iapetus | in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent | 5 |
 | Comandante en Jefe (generalen från López stab) | man | Algenib | in a dry, sardonic and blunt tone, unhurried and amused, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 2 |
 | Utkiken | man | Puck | shouting urgently from a ship mast at night, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 4 |
@@ -28,10 +28,10 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 | Kanonjären | man | Fenrir | shouting a sharp command over cannon noise, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 2 |
 | Matrosen | man | Zubenelgenubi | shouting in alarm, out of breath, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 6 |
 | Eldaren | man | Umbriel | defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way | 1 |
-| Teniente Rojas (Åskstenen) | man | Orus | in Swedish, dry and laconic officer, deadpan, a slight Spanish accent | 27 |
-| Sargento Bloom (Åskstenen) | man | Charon | in Swedish, a huge calm blacksmith, very deep voice, few words, deadpan, a slight Spanish accent | 12 |
-| Capitana Gómez (Åskstenen) | kvinna | Kore | in Swedish, a brisk and sarcastic army doctor, impatient, a slight Spanish accent | 13 |
-| Cabo Villalba (Åskstenen) | kvinna | Leda | in Swedish, a quick, alert and slightly unsettling sharpshooter, a slight Spanish accent | 24 |
+| Teniente Rojas (Åskstenen) | man | Orus | in Swedish, dry and laconic officer, deadpan, a slight Spanish accent | 33 |
+| Sargento Bloom (Åskstenen) | man | Charon | in Swedish, a huge calm blacksmith, very deep voice, few words, deadpan, a slight Spanish accent | 13 |
+| Capitana Gómez (Åskstenen) | kvinna | Kore | in Swedish, a brisk and sarcastic army doctor, impatient, a slight Spanish accent | 20 |
+| Cabo Villalba (Åskstenen) | kvinna | Leda | in Swedish, a quick, alert and slightly unsettling sharpshooter, a slight Spanish accent | 25 |
 | Payé Arandú (Åskstenen) | man | Enceladus | in Swedish, an old healer, slow, breathy and mysterious, with dry humour, a slight Spanish accent | 14 |
 | Sensei Takeda (Åskstenen) | man | Schedar | in Swedish, a composed old samurai, precise and unhurried, a slight Japanese accent | 6 |
 | Capitão Duarte (Åskstenen) | man | Alnilam | in Swedish, a wounded and tired Brazilian officer, dignified, a slight Portuguese accent | 3 |
@@ -57,6 +57,8 @@ På varje replik står **vem**, **kön** och **känsla**, till exempel `Capitana
 | Menig soldat (kolerakompanierna) | man | Puck | in Spanish, a tired young private chatting with a doctor, Paraguayan Spanish accent | 8 |
 | Dr. Claude (överläkare, närstridens kommentator) | man | Iapetus | in Spanish, a chief physician dictating an autopsy report: flat, monotone, clinical, completely unmoved, neutral Latin American accent | 14 |
 | Prof. Gemini (psykiater, närstridens kommentator) | man | Algenib | in Spanish, a pompous professor of psychiatry lecturing over a frozen film frame: deep, slow, self-satisfied baritone, neutral Latin American accent | 20 |
+| President José Joaquín Pérez (Chile) | man | Sadachbia | in Latin American Spanish, a jovial, warm and amused Chilean statesman in his sixties, unhurried, with a chuckle in the voice, educated Santiago accent | 54 |
+| Tomás (presidentens gudson) | man | Puck | in Latin American Spanish, an eager, slightly breathless young man of twenty, Chilean accent | 3 |
 
 ## Så gör du rösterna
 
@@ -598,6 +600,20 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 > Noviembre de mil ochocientos sesenta y cuatro. El vapor brasileño Marquês de Olinda remonta el río Paraguay con el nuevo gobernador de Mato Grosso a bordo. López manda tras él a la cañonera Tacuarí. Cuando el vapor es llevado de vuelta a Asunción, ya no hay camino de regreso.
 >
 > *November 1864. Den brasilianska ångaren Marquês de Olinda går uppför Paraguayfloden med Mato Grossos nye guvernör ombord. López skickar kanonbåten Tacuarí efter den. När ångaren förs tillbaka till Asunción finns det ingen väg tillbaka.*
+
+## Kriget: Resan till Chile
+
+**Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_chile_1` · scen
+
+> Siete meses antes de que el vapor fuera llevado a Asunción todavía había paz, y cruzaste los Andes a caballo con cuatro soldados para hablar con el presidente de Chile.
+>
+> *Sju månader innan ångaren fördes in till Asunción var det ännu fred, och du red över Anderna med fyra soldater för att tala med Chiles president.*
+
+**Berättaren** · kvinna · **allvarlig** *(utkast)* · `krig_chile_2` · scen
+
+> Fueron tres días en Santiago y Valparaíso: una conversación, una lancha a vapor que no quería andar, un tendedero en una playa, un ejercicio con tiros de fogueo y otro con sacos de algodón. Y en una taberna del puerto había un hombre con dos espadas.
+>
+> *Det blev tre dagar i Santiago och Valparaíso: ett samtal, en ångslup som inte ville gå, en torkställning på en strand, en övning med lösa skott och en med bomullssäckar. Och på en krog i hamnen satt en man med två svärd.*
 
 ## Kriget: Norr eller söder?
 
@@ -6082,6 +6098,884 @@ Skriptet gör bara om repliker vars text, röst eller stil har ändrats sedan f�
 > Tercer intento. Resultado: idéntico. En medicina a esto lo llamamos un experimento controlado. En psiquiatría lo llamamos de otra manera muy distinta.
 >
 > *Tredje försöket. Utfall: identiskt. Inom medicinen kallar vi det här ett kontrollerat experiment. Inom psykiatrin kallar vi det något helt annat.*
+
+## Resan till Chile: inledningen
+
+**Berättaren** · kvinna · **varm** · `chile_1a7f14`
+
+> Abril de 1864. Siete meses antes de que el vapor fuera llevado a Asunción todavía había paz, y te enviaron a cruzar los Andes con cuatro soldados para hablar con el presidente de Chile.
+>
+> *April 1864. Sju månader innan ångaren fördes in till Asunción var det ännu fred, och du skickades över Anderna med fyra soldater för att tala med Chiles president.*
+
+**Berättaren** · kvinna · **varm** · `chile_1a37c2`
+
+> Fueron tres días en Santiago y Valparaíso. Casi todo lo que después necesitaste saber en la guerra lo probaste primero allí, con calma.
+>
+> *Det blev tre dagar i Santiago och Valparaíso. Nästan allt du senare behövde kunna i kriget fick du pröva där först, i lugn och ro.*
+
+## Resan till Chile: över bergen
+
+**Berättaren** · kvinna · **lugn** · `chile_0c7a07`
+
+> Las mulas suben en fila hacia el paso de Uspallata. El aire es tan delgado que Rojas ha dejado de hablar, y eso ninguno de ustedes lo había visto nunca.
+>
+> *Mulorna går i rad uppför passet vid Uspallata. Luften är så tunn att Rojas har slutat prata, och det har ingen av er varit med om förut.*
+
+**Berättaren** · kvinna · **lugn** · `chile_4c447f`
+
+> Bloom lleva dos bultos. Uno es el de Villalba, y todos hacen como que no lo ven.
+>
+> *Bloom bär två packningar. Den ena är Villalbas, och det låtsas ingen om.*
+
+**Berättaren** · kvinna · **lugn** · `chile_756bf9`
+
+> La capitana Gómez les cuenta la respiración a todos y la anota en una libreta. Es lo más cerca que llega de la ternura.
+>
+> *Capitana Gómez räknar allas andetag och skriver upp dem i en liten bok. Det är så nära ömhet hon kommer.*
+
+## Resan till Chile: La Moneda
+
+**Berättaren** · kvinna · **lugn** · `chile_bb885d`
+
+> Santiago, una semana después. La Moneda se construyó para acuñar monedas, y ahora desde allí se gobierna el país.
+>
+> *Santiago, en vecka senare. La Moneda byggdes en gång för att slå mynt i, och nu styrs landet därifrån.*
+
+**Berättaren** · kvinna · **lugn** · `chile_1a544e`
+
+> El presidente José Joaquín Pérez tiene algo más de sesenta años y ha sido diplomático en los Estados Unidos, en Francia y en Buenos Aires. Los periódicos se burlan de él cada semana, y dicen que él es quien más se ríe.
+>
+> *President José Joaquín Pérez är drygt sextio år och har varit diplomat i Förenta staterna, Frankrike och Buenos Aires. Tidningarna gör narr av honom varje vecka, och det sägs att han är den som skrattar mest.*
+
+**Berättaren** · kvinna · **lugn** · `chile_3c04c0`
+
+> No se queda sentado detrás del escritorio. Lo rodea, te toma la mano entre las dos suyas y parece haber esperado toda la semana justamente a ti.
+>
+> *Han blir inte sittande bakom skrivbordet. Han kommer runt det, tar din hand i båda sina och ser ut som om han hade väntat hela veckan på just dig.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_023680`
+
+> ¡Paraguay! El país sin deudas. Siéntese, siéntese. He oído que ustedes tienen un ferrocarril. Nosotros también, desde septiembre. Costó más de lo debido, pero ahora puedo desayunar aquí y cenar junto al mar.
+>
+> *– Paraguay! Landet utan skulder. Sätt er, sätt er. Jag har hört att ni har en järnväg. Vi har också en, sedan i september. Den kostade mer än den borde, men nu kan jag äta frukost här och middag vid havet.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_aea05c`
+
+> Bueno. Usted ha cruzado una montaña para decir algo, así que dígalo. Y no se preocupe si me entrometo. Yo me he sentado en su silla en tres capitales, y sé lo dura que es.
+>
+> *– Nå. Ni har ridit över ett berg för att säga något, så säg det. Och bry er inte om att jag lägger mig i. Jag har suttit på er stol i tre huvudstäder, och jag vet hur hård den är.*
+
+## Resan till Chile: samtalet, fråga 1
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_fb9938`
+
+> Empecemos por lo más difícil. ¿Por qué habría de importarle a Chile lo que pasa en un río al otro lado de la cordillera?
+>
+> *– Vi börjar med det svåraste. Varför ska Chile bry sig om vad som händer vid en flod på andra sidan bergen?*
+
+**President José Joaquín Pérez (Chile)** · man · **varm** · `chile_06a545`
+
+> Eso estuvo dicho con diplomacia. ¿Sabe por qué?
+>
+> *– Det där var diplomatiskt sagt. Vet ni varför?*
+
+**President José Joaquín Pérez (Chile)** · man · **varm** · `chile_20f464`
+
+> No habló de usted. Habló de mí. Hay una escuadra española frente al Perú en este momento, y yo duermo mal. Al que empieza por la preocupación del otro siempre lo dejan terminar.
+>
+> *– Ni talade inte om er själv. Ni talade om mig. Det ligger en spansk eskader utanför Peru just nu, och jag sover illa. Den som börjar med den andres bekymmer får alltid tala till punkt.*
+
+**Berättaren** · kvinna · **lugn** · `chile_875352`
+
+> El presidente se ríe hasta que se le tensa el chaleco.
+>
+> *Presidenten skrattar så att västen spänner.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_9cee3a`
+
+> Eso no fue del todo óptimo. Bien puede ser verdad, pero nadie ha conseguido jamás un amigo pidiendo admiración.
+>
+> *– Det var inte helt optimalt. Det kan mycket väl vara sant, men ingen har någonsin fått en vän genom att be om beundran.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_3201d9`
+
+> Dígame mejor qué tenemos en común usted y yo. Las alabanzas, que las hagan otros por usted. Suenan mejor en boca ajena.
+>
+> *– Säg i stället vad ni och jag har gemensamt. Skrytet får andra sköta åt er. Det låter bättre i deras mun.*
+
+**Berättaren** · kvinna · **lugn** · `chile_7f78df`
+
+> Se ríe, pero poco.
+>
+> *Han skrattar, men kort.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_d45767`
+
+> Ay. Eso fue una amenaza, y usted ni siquiera ha terminado su té.
+>
+> *– Aj. Det där var ett hot, och ni har inte ens hunnit dricka ur ert te.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_c9f93f`
+
+> Una amenaza sirve una vez, y solo si uno tiene con qué amenazar. Usted ha cabalgado seis semanas para llegar aquí. Yo lo sé, y usted sabe que lo sé.
+>
+> *– Ett hot fungerar en gång, och bara om man har något att hota med. Ni har ridit i sex veckor för att komma hit. Det vet jag, och ni vet att jag vet det.*
+
+## Resan till Chile: samtalet, fråga 2
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_e6386b`
+
+> Bien. La siguiente pregunta es la que hacen todos, aunque casi todos son demasiado corteses para decirla en voz alta. ¿Qué gana Chile por la molestia?
+>
+> *– Bra. Nästa fråga är den som alla ställer, fast de flesta är för artiga för att säga den högt. Vad får Chile för besväret?*
+
+**President José Joaquín Pérez (Chile)** · man · **varm** · `chile_bdfea5`
+
+> Eso estuvo dicho con diplomacia, y le diré por qué. Me dio tres cosas que se pueden contar, y ninguna era un regalo.
+>
+> *– Det där var diplomatiskt sagt, och jag ska säga varför. Ni gav mig tre saker som går att räkna på, och ingen av dem var en gåva.*
+
+**President José Joaquín Pérez (Chile)** · man · **varm** · `chile_c87241`
+
+> Un regalo vuelve desconfiado al que lo recibe. Un negocio lo tranquiliza. Recuérdelo cuando le pregunten qué tiene para ofrecer.
+>
+> *– En gåva gör mottagaren misstänksam. En affär gör honom lugn. Kom ihåg det när folk frågar vad ni har att erbjuda.*
+
+**Berättaren** · kvinna · **lugn** · `chile_8e0062`
+
+> El presidente se ríe de buena gana y sirve más té para los dos.
+>
+> *Presidenten skrattar gott och häller upp mer te åt er båda.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_1fd018`
+
+> ¡Amistad eterna! Me la han dado cuatro países, y con dos de ellos hemos estado en guerra desde entonces.
+>
+> *– Evig vänskap! Den har jag fått av fyra länder, och två av dem har vi varit i krig med sedan dess.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_9654bc`
+
+> No estuvo mal, solo vacío. El que pregunta qué gana quiere algo que mostrarle a su ministro de Hacienda.
+>
+> *– Det var inte fel, bara tomt. Den som frågar vad han får vill ha något att visa för sin finansminister.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_a091c1`
+
+> No, no, no. Nunca diga «todo lo que pida» a alguien sentado detrás de un escritorio.
+>
+> *– Nej, nej, nej. Säg aldrig "så mycket ni begär" till någon som sitter bakom ett skrivbord.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_d68cee`
+
+> Primero, porque entonces pedirá más de lo que usted tiene. Segundo, porque se preguntará por qué está usted tan ansioso. El que tiene prisa siempre paga más.
+>
+> *– För det första begär han då mer än ni har. För det andra undrar han varför ni är så angelägen. Den som har bråttom betalar alltid mest.*
+
+## Resan till Chile: samtalet, fråga 3
+
+**Berättaren** · kvinna · **lugn** · `chile_1c18ae`
+
+> Se echa hacia atrás y cruza las manos sobre el vientre.
+>
+> *Han lutar sig bakåt och knäpper händerna över magen.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_1be47e`
+
+> Ahora una pregunta maliciosa. Su presidente, López. Dicen que es un hombre duro. ¿Qué dice usted de eso?
+>
+> *– Nu en elak fråga. Er president, López. Det sägs att han är en hård man. Vad säger ni om det?*
+
+**Berättaren** · kvinna · **varm** · `chile_8b4d5d`
+
+> El presidente asiente largo rato.
+>
+> *Presidenten nickar länge.*
+
+**President José Joaquín Pérez (Chile)** · man · **varm** · `chile_584e7b`
+
+> Eso fue lo mejor que ha dicho hoy. No mintió, y aun así no dejó a nadie en la estacada.
+>
+> *– Det där var det bästa ni har sagt i dag. Ni ljög inte, och ni lämnade ändå ingen i sticket.*
+
+**President José Joaquín Pérez (Chile)** · man · **varm** · `chile_ed3312`
+
+> Un diplomático que miente sobre lo que todos ya saben ha gastado su palabra. Después nadie le cree lo demás.
+>
+> *– En diplomat som ljuger om det alla redan vet har gjort slut på sitt ord. Sedan tror ingen på resten heller.*
+
+**Berättaren** · kvinna · **lugn** · `chile_f37366`
+
+> Se ríe tanto que tiene que quitarse los anteojos.
+>
+> *Han skrattar så att han får ta av sig glasögonen.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_49ba20`
+
+> ¡Todo! Ni siquiera mi esposa me quiere entero.
+>
+> *– Hela! Inte ens min hustru älskar hela mig.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_c4c0fc`
+
+> Eso no fue óptimo. Tengo gente en Asunción, y escriben cartas. Nunca diga algo que el otro pueda comprobar.
+>
+> *– Det var inte optimalt. Jag har folk i Asunción, och de skriver brev. Säg aldrig något som den andre kan slå upp.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_0d283e`
+
+> Sí que lo era. Por algo lo pregunté.
+>
+> *– Jo, det var det. Jag frågade ju.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_a45fd4`
+
+> Esquivar sirve una vez. Pero al que esquiva demasiado al final solo le quedan las preguntas que no quiere. Responda breve y con verdad, y después cambie de tema. En ese orden.
+>
+> *– Att vika undan går bra en gång. Men den som viker undan för ofta får till slut bara de frågor han inte vill ha. Svara kort och ärligt, och byt ämne sedan. I den ordningen.*
+
+## Resan till Chile: samtalet, fråga 4
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_684ae1`
+
+> La última pregunta, y la más importante. ¿Qué me pide? Dígalo en una sola frase.
+>
+> *– Sista frågan, och den är den viktigaste. Vad ber ni mig om? Säg det i en enda mening.*
+
+**President José Joaquín Pérez (Chile)** · man · **varm** · `chile_7be82e`
+
+> A eso puedo decirle que sí antes de la cena. ¿Sabe por qué?
+>
+> *– Det där kan jag säga ja till redan före middagen. Vet ni varför?*
+
+**President José Joaquín Pérez (Chile)** · man · **varm** · `chile_c3f64a`
+
+> Fue poco, fue claro, y hoy no me cuesta nada. Al que pide poco suelen darle más. Al que lo pide todo le dan una taza de té y una disculpa.
+>
+> *– Det var litet, det var tydligt, och det kostar mig ingenting i dag. Den som ber om lite får ofta mer. Den som ber om allt får en kopp te och en ursäkt.*
+
+**Berättaren** · kvinna · **lugn** · `chile_e7ec9c`
+
+> El presidente se ríe hasta que tiene que secarse los ojos.
+>
+> *Presidenten skrattar tills han måste torka ögonen.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_a2566b`
+
+> ¡Mi ejército! Cabe en un potrero, y ese potrero lo va a ver usted pasado mañana.
+>
+> *– Min armé! Den får plats på en äng, och den ängen ska ni få se i övermorgon.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_3b7a0b`
+
+> Eso no fue óptimo. Nunca pida lo que el otro no puede dar. Entonces tiene que decir que no, y después de un no es difícil decir que sí a otra cosa.
+>
+> *– Det var inte optimalt. Be aldrig om det som den andre inte kan ge. Då måste han säga nej, och efter ett nej är det svårt att säga ja till något annat.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_a363d7`
+
+> La tiene. La tiene desde que entró por esa puerta.
+>
+> *– Den har ni. Den har ni haft sedan ni kom in genom dörren.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_eafedd`
+
+> Pero la buena voluntad no se puede firmar. Dígame qué quiere que yo haga el lunes por la mañana. Si no, solo recordaré que usted fue simpático.
+>
+> *– Men välvilja går inte att skriva under. Säg vad ni vill att jag ska göra på måndag morgon. Annars minns jag bara att ni var trevlig.*
+
+## Resan till Chile: samtalets slut
+
+**Berättaren** · kvinna · **lugn** · `chile_e1c0be`
+
+> El presidente se levanta y toca una campanilla para pedir más té.
+>
+> *Presidenten reser sig och ringer i en liten klocka efter mer te.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_2faaec`
+
+> Usted tiene talento, y no se lo he dado yo. Yo solo le he dicho lo que hizo.
+>
+> *– Ni har talang, och den har ni inte fått av mig. Jag har bara talat om för er vad ni gjorde.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_9f0d8d`
+
+> Una cosa más, y es la única difícil. Aquí yo le dije qué estaba bien y qué estaba mal. Nadie más lo hará. Mitre sonríe con la misma amabilidad ante una mala respuesta que ante una buena.
+>
+> *– En sak till, och den är den enda som är svår. Här sade jag vad som var rätt och fel. Det kommer ingen annan att göra. Mitre ler lika vänligt åt ett dåligt svar som åt ett bra.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_8b21d9`
+
+> Nada mal. Dio un par de pasos en falso, y cada vez lo notó en mi cara. Eso es la mitad del arte.
+>
+> *– Inte illa. Ni trampade snett ett par gånger, och ni såg det på mig varje gång. Det är halva konsten.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_a7e002`
+
+> La otra mitad es más difícil. Aquí yo le dije qué estaba mal. Nadie más lo hará. Mitre sonríe con la misma amabilidad ante una mala respuesta que ante una buena.
+>
+> *– Den andra halvan är svårare. Här sade jag vad som var fel. Det kommer ingen annan att göra. Mitre ler lika vänligt åt ett dåligt svar som åt ett bra.*
+
+**Berättaren** · kvinna · **lugn** · `chile_7a74ce`
+
+> El presidente limpia los anteojos y parece casi conmovido.
+>
+> *Presidenten torkar glasögonen och ser nästan rörd ut.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_178c53`
+
+> No me divertía tanto desde que mi cuñado quiso venderme una mina. Usted dijo casi todo lo que no se debe decir, y lo hizo con buen humor.
+>
+> *– Jag har inte haft så roligt sedan min svåger försökte sälja mig en gruva. Ni sade nästan allt man inte ska säga, och ni gjorde det med gott humör.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_4c33f5`
+
+> Pero escuche ahora. Aquí yo me reí y le expliqué. Nadie más lo hará. Mitre sonríe con la misma amabilidad ante una mala respuesta que ante una buena, y después le escribe a Río.
+>
+> *– Men lyssna nu. Här skrattade jag och förklarade. Det kommer ingen annan att göra. Mitre ler lika vänligt åt ett dåligt svar som åt ett bra, och sedan skriver han till Rio.*
+
+**President José Joaquín Pérez (Chile)** · man · **allvarlig** · `chile_20be3e`
+
+> Tres cosas para llevarse a casa. Empiece por la preocupación del otro. Nunca mienta sobre lo que él puede comprobar. Pida poco, y dígalo claro.
+>
+> *– Tre saker att ta med sig hem. Börja med den andres bekymmer. Ljug aldrig om det han kan slå upp. Be om lite, och säg det tydligt.*
+
+## Resan till Chile: gudsonen
+
+**Berättaren** · kvinna · **lugn** · `chile_dae892`
+
+> Los acompaña hasta la puerta, y allí se queda con la mano en el picaporte.
+>
+> *Han följer er till dörren, och där blir han stående med handen på vredet.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_f9cb23`
+
+> Ahora dejamos la política. Tengo una preocupación peor. Mi ahijado Tomás se ha comprado una lancha a vapor.
+>
+> *– Nu slutar vi med politiken. Jag har ett bekymmer som är värre. Min gudson Tomás har köpt en ångslup.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_00126e`
+
+> Ha leído un libro sobre máquinas de vapor. Uno. La lancha está en Valparaíso y no quiere andar, y he oído que ustedes en el Paraguay construyen sus propios vapores.
+>
+> *– Han har läst en bok om ångmaskiner. En. Slupen ligger i Valparaíso och vill inte gå, och jag har hört att ni i Paraguay bygger era egna ångare.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_653acc`
+
+> El tren sale mañana a las siete. Venga conmigo, y verá el mar. Suele impresionar a la gente de tierra adentro.
+>
+> *– Tåget går klockan sju i morgon. Följ med, så får ni se havet. Det brukar göra intryck på folk från inlandet.*
+
+## Resan till Chile: tåget
+
+**Berättaren** · kvinna · **lugn** · `chile_11e710`
+
+> El tren a Valparaíso cruza más puentes de los que has visto en toda tu vida. El presidente duerme todo el camino, con el sombrero sobre la cara.
+>
+> *Tåget till Valparaíso går över fler broar än du har sett i hela ditt liv. Presidenten sover hela vägen, med hatten över ansiktet.*
+
+**Berättaren** · kvinna · **lugn** · `chile_6ca518`
+
+> Rojas se agarra del banco con las dos manos.
+>
+> *Rojas håller i bänken med båda händerna.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_73aa2f`
+
+> Va demasiado rápido. Nada tan pesado debería ir tan rápido.
+>
+> *– Det går för fort. Ingenting som är så här tungt ska gå så här fort.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_b578be`
+
+> Tenemos uno igual en casa. Usted ya viajó en él.
+>
+> *– Vi har en likadan hemma. Du har åkt med den.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_f20fde`
+
+> Ese va más despacio. Tiene la decencia de avergonzarse.
+>
+> *– Den går långsammare. Den har vett att skämmas.*
+
+## Resan till Chile: hamnen
+
+**Berättaren** · kvinna · **lugn** · `chile_d38f4b`
+
+> Valparaíso rodea la bahía como un anfiteatro, con las casas trepando por los cerros. En la rada está fondeada la corbeta Esmeralda, que es casi toda la armada de Chile.
+>
+> *Valparaíso ligger som en amfiteater runt bukten, med husen klättrande uppför kullarna. Ute på redden ligger korvetten Esmeralda, som är nästan hela Chiles flotta.*
+
+**Berättaren** · kvinna · **lugn** · `chile_c53342`
+
+> En un muelle bajo la aduana hay una pequeña lancha a vapor con el nombre Copihue pintado en oro. De la escotilla asoma un par de botas.
+>
+> *Vid en brygga nedanför tullhuset ligger en liten ångslup med namnet Copihue målat i guld. Ur luckan sticker det upp ett par stövlar.*
+
+**Tomás (presidentens gudson)** · man · **angelägen** · `chile_f49761`
+
+> ¡Padrino! No anda. He hecho todo lo que dice el libro.
+>
+> *– Gudfar! Hon går inte. Jag har gjort allt som står i boken.*
+
+**Berättaren** · kvinna · **lugn** · `chile_1850dc`
+
+> Tomás tiene veinte años y está negro de hollín hasta los codos. Te hace una reverencia con una llave inglesa en la mano y después la deja sobre la máquina, a un palmo de la manivela.
+>
+> *Tomás är tjugo år och svart av sot upp till armbågarna. Han bugar för dig med en skruvnyckel i handen och lägger den sedan ifrån sig på maskinen, en handsbredd från veven.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_cc1bd7`
+
+> Yo me siento aquí en el muelle a mirar. Es lo que mejor hago.
+>
+> *– Jag sätter mig här på kajen och ser på. Det är det jag är bäst på.*
+
+## Resan till Chile: stranden
+
+**Berättaren** · kvinna · **lugn** · `chile_9bcdef`
+
+> El presidente aplaude desde el muelle, con calma, como en el teatro.
+>
+> *Presidenten applåderar från kajen, lugnt, som på teatern.*
+
+**Berättaren** · kvinna · **lugn** · `chile_edbe75`
+
+> Tomás baja a tierra para recibir las felicitaciones y en cambio se va derecho al agua, entre la lancha y el muelle.
+>
+> *Tomás kliver i land för att ta emot gratulationerna och kliver i stället rakt ner mellan slupen och bryggan.*
+
+**Berättaren** · kvinna · **lugn** · `chile_52dd29`
+
+> Bloom lo saca del cuello con una mano y lo para sobre el muelle. Chorrea.
+>
+> *Bloom lyfter upp honom i kragen med en hand och ställer honom på kajen. Det rinner om honom.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_7073ad`
+
+> Fuera la levita. El que anda mojado con este viento mañana está con fiebre, y entonces soy yo la que no duerme.
+>
+> *– Av med rocken. Den som går blöt i den här vinden ligger i feber i morgon, och då är det jag som får sitta uppe.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_82acce`
+
+> Hay madera de deriva por toda la playa. Ustedes que han estado en campaña sabrán cómo se seca algo, ¿no?
+>
+> *– Det ligger drivved längs hela stranden. Ni som har varit i fält vet väl hur man får något torrt?*
+
+**Berättaren** · kvinna · **lugn** · `chile_3a32fd`
+
+> La capitana Gómez lo mira como a un paciente que ha hecho una buena pregunta.
+>
+> *Capitana Gómez ser på honom som på en patient som har ställt en bra fråga.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_c69b11`
+
+> En campaña mueren más de humedad y de mugre que de balas. Un soldado con la ropa seca se mantiene sano. Por eso una compañía levanta sus tendederos antes que cualquier otra cosa.
+>
+> *– I fält dör fler av väta och smuts än av kulor. En soldat med torra kläder håller sig frisk. Därför bygger ett kompani sina torkställningar innan det bygger något annat.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_efabf6`
+
+> Dos postes con horqueta, un travesaño entre ellos, y los pies clavados para que el viento no se lo lleve. Después colgamos lo mojado y vemos si aguanta.
+>
+> *– Två stolpar med klyka, en slå emellan, och fötterna nedslagna så att vinden inte tar den. Sedan hänger vi på det blöta och ser om den står kvar.*
+
+**Berättaren** · kvinna · **lugn** · `chile_a3416c`
+
+> La levita cuelga al viento y gotea. Gómez palpa el travesaño, sacude un poste y no dice nada, y más fino que eso no dice ella del trabajo de nadie.
+>
+> *Rocken hänger i vinden och droppar. Gómez känner på slån, rycker i en stolpe och säger ingenting, och finare än så säger hon inget om någons arbete.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_26e605`
+
+> Dibújelo. En casa cada compañía tiene que poder levantar uno igual.
+>
+> *– Rita av den. Hemma ska varje kompani kunna bygga en likadan.*
+
+**Berättaren** · kvinna · **lugn** · `chile_c5e15d`
+
+> La levita está en la arena. Gómez la cuelga del brazo de Bloom, ya que él de todos modos está quieto.
+>
+> *Rocken ligger i sanden. Gómez hänger den över Blooms arm i stället, eftersom han ändå står stilla.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_3650f0`
+
+> En campaña tendrá más intentos. Acuérdese de qué cedió primero.
+>
+> *– Du får fler försök i fält. Kom ihåg vad som gav sig först.*
+
+## Resan till Chile: krogen
+
+**Berättaren** · kvinna · **lugn** · `chile_9b5395`
+
+> El presidente toma el tren de la tarde a casa y promete volver para el ejercicio. Tomás quiere invitar a cenar, y conoce un lugar.
+>
+> *Presidenten tar kvällståget hem och lovar att komma tillbaka till övningen. Tomás vill bjuda på middag, och han känner till ett ställe.*
+
+**Berättaren** · kvinna · **lugn** · `chile_3933ec`
+
+> El lugar está en un callejón sobre el puerto y no tiene letrero. Adentro hay balleneros, aduaneros y un inglés dormido.
+>
+> *Stället ligger i en gränd ovanför hamnen och har ingen skylt. Därinne sitter valfångare, tullare och en engelsman som sover.*
+
+**Berättaren** · kvinna · **lugn** · `chile_53ac1e`
+
+> Junto a la pared hay un hombre solo, con la espalda recta, con una botellita de barro y una copa no más grande que un dedal. Lleva dos espadas en el cinto, y nadie ocupa las mesas vecinas.
+>
+> *Vid väggen sitter en man ensam, rak i ryggen, med ett litet lerkrus och en kopp som inte är större än en fingerborg. Han har två svärd i bältet, och ingen sitter vid borden närmast.*
+
+**Tomás (presidentens gudson)** · man · **angelägen** · `chile_db7328`
+
+> Llegó cruzando el Pacífico en un barco mercante, hace un año. Se llama Takeda. Nunca ha dicho por qué se fue, y nadie se ha atrevido a preguntar dos veces.
+>
+> *– Han kom över Stilla havet med ett handelsskepp för ett år sedan. Han heter Takeda. Varför han reste har han aldrig sagt, och ingen har vågat fråga två gånger.*
+
+**Berättaren** · kvinna · **lugn** · `chile_74ee6b`
+
+> El hombre los mira, largamente. Después empuja una copa vacía sobre la mesa y pone la botella justo entre ustedes.
+>
+> *Mannen ser på er, länge. Sedan skjuter han fram en tom kopp över bordet och ställer kruset mitt emellan er.*
+
+**Berättaren** · kvinna · **lugn** · `chile_c5825b`
+
+> Le llenas la copa. Él espera a que dejes la botella, la toma y llena la tuya.
+>
+> *Du fyller hans kopp. Han väntar tills du har ställt ner kruset, tar det sedan och fyller din.*
+
+**Berättaren** · kvinna · **lugn** · `chile_fe1a58`
+
+> Hace una reverencia, breve. Es la primera vez en un año que alguien en Valparaíso entiende que uno no se sirve a sí mismo.
+>
+> *Han bugar, kort. Det är första gången på ett år som någon i Valparaíso har förstått att man inte häller upp åt sig själv.*
+
+**Berättaren** · kvinna · **lugn** · `chile_72fadc`
+
+> Es toda su primera frase, y parece satisfecho con ella.
+>
+> *Det är hela hans första mening, och han ser nöjd ut med den.*
+
+**Berättaren** · kvinna · **lugn** · `chile_d0f7ac`
+
+> Te sirves a ti mismo. El hombre mira la copa y después te mira a ti, con la cara de cuando alguien entra con las botas puestas.
+>
+> *Du häller upp åt dig själv. Mannen ser på koppen och sedan på dig, med samma min som när någon kliver in med stövlarna på.*
+
+**Berättaren** · kvinna · **lugn** · `chile_1dfab5`
+
+> Después llena su propia copa, despacio, para que alcances a ver lo solitario que se ve.
+>
+> *Sedan fyller han sin egen kopp, långsamt, så att du ska hinna se hur ensamt det ser ut.*
+
+**Berättaren** · kvinna · **lugn** · `chile_7d9e0c`
+
+> Gómez se inclina hacia ti.
+>
+> *Gómez lutar sig fram.*
+
+**Capitana Gómez (Åskstenen)** · kvinna · **irriterad** · `chile_4664e0`
+
+> La botella estaba en el medio de la mesa. Esperaba que usted le sirviera a él. El presidente lo habría visto en dos segundos.
+>
+> *– Kruset stod mitt på bordet. Han väntade på att du skulle hälla upp åt honom. Det hade presidenten sett på två sekunder.*
+
+**Berättaren** · kvinna · **lugn** · `chile_ac7620`
+
+> Le llenas la copa. Hace una reverencia, breve, y llena la tuya.
+>
+> *Du fyller på hans kopp. Han bugar, kort, och fyller din.*
+
+**Berättaren** · kvinna · **lugn** · `chile_616f39`
+
+> Niegas con la cabeza. El hombre retira la copa sin mover un músculo, y el cuarto se pone más frío.
+>
+> *Du skakar på huvudet. Mannen drar tillbaka koppen utan att röra en min, och det blir kallare i rummet.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_a2983f`
+
+> No se rechaza lo primero que a uno le convidan. Eso vale en Asunción, y seguro que vale allá de donde él viene.
+>
+> *– Man tackar inte nej till det första någon bjuder på. Det gäller i Asunción, och det gäller säkert där han kommer ifrån.*
+
+**Berättaren** · kvinna · **lugn** · `chile_340c0f`
+
+> Rojas toma la botella, llena primero la copa del hombre y después la tuya. El hombre hace una reverencia, breve. Hacia Rojas.
+>
+> *Rojas tar kruset, fyller mannens kopp först och sedan din. Mannen bugar, kort. Mot Rojas.*
+
+**Berättaren** · kvinna · **lugn** · `chile_f33832`
+
+> Rojas prueba, y su cara hace algo que ninguno de ustedes le había visto hacer.
+>
+> *Rojas smakar, och hans ansikte gör något som ingen av er har sett det göra förut.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_73332c`
+
+> Sabe a lluvia tibia. Quiero más.
+>
+> *– Det smakar som varmt regn. Jag vill ha mer.*
+
+**Berättaren** · kvinna · **lugn** · `chile_6c52de`
+
+> Villalba pregunta por las espadas. Takeda pone la corta sobre la mesa y la saca una pulgada de la vaina. El acero tiene un dibujo como de agua que corre.
+>
+> *Villalba frågar om svärden. Takeda lägger det korta på bordet och drar det en tum ur skidan. Stålet har ett mönster som rinnande vatten.*
+
+**Cabo Villalba (Åskstenen)** · kvinna · **förvånad** · `chile_f2a912`
+
+> Acero así no tenemos en casa.
+>
+> *– Sådant stål har vi inte hemma.*
+
+**Berättaren** · kvinna · **lugn** · `chile_fc0338`
+
+> Sabe veinte palabras de español y usa cuatro. Pero ha visto a Bloom levantar a Tomás del cuello, y ha visto quién le sirvió a quién.
+>
+> *Han kan tjugo ord spanska och använder fyra av dem. Men han har sett Bloom bära Tomás i kragen, och han har sett vem som hällde upp åt vem.*
+
+**Berättaren** · kvinna · **lugn** · `chile_809831`
+
+> Cuando ustedes se levantan para irse, él también se levanta, se pone la botella bajo el brazo y se para junto a Bloom, como si el asunto estuviera resuelto hace tiempo.
+>
+> *När ni reser er för att gå reser han sig också, tar kruset under armen och ställer sig bredvid Bloom, som om saken hade varit avgjord länge.*
+
+**Tomás (presidentens gudson)** · man · **angelägen** · `chile_92e050`
+
+> ¿Qué dijo?
+>
+> *– Vad sade han?*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_f40fd5`
+
+> Nada. Eso es lo bueno que tiene.
+>
+> *– Ingenting. Det är det som är så bra med honom.*
+
+## Resan till Chile: Playa Ancha
+
+**Berättaren** · kvinna · **lugn** · `chile_288383`
+
+> Playa Ancha, el llano en las alturas sobre el puerto. Dos fuerzas chilenas están formadas en la bruma de la mañana, una con cintas azules en el brazo y la otra con rojas.
+>
+> *Playa Ancha, slätten på höjderna ovanför hamnen. Två chilenska styrkor står uppställda i morgondiset, den ena med blå band om armen och den andra med röda.*
+
+**Berättaren** · kvinna · **lugn** · `chile_c24b03`
+
+> El presidente está sentado en una silla plegable, con una manta sobre las rodillas y una canasta al lado.
+>
+> *Presidenten sitter på en fällstol med en filt över knäna och en korg bredvid sig.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_14e935`
+
+> Los españoles le han tomado las islas Chincha al Perú. La noticia llegó anoche con el vapor. Ahora el Congreso quiere que yo tenga un ejército, de preferencia antes del viernes.
+>
+> *– Spanjorerna har tagit Chinchaöarna från Peru. Budet kom med ångaren i natt. Nu vill kongressen att jag ska ha en armé, helst före fredag.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_63a9d9`
+
+> Así que hacemos ejercicios. Tiros de fogueo, y árbitros con banderas blancas que señalan a los heridos. Los heridos pueden ir a sentarse a la sombra, y eso suele gustar.
+>
+> *– Så vi övar. Lösa skott, och skiljedomare med vita flaggor som pekar ut dem som är träffade. De träffade får gå och sätta sig i skuggan, och det brukar vara omtyckt.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_30115d`
+
+> El coronel ha prometido que usted mandará a los azules. Los rojos están en la loma con una bandera. Tómela antes de que toque la corneta.
+>
+> *– Översten har lovat att ni får föra de blå. De röda står på kullen med en flagga. Ta den innan trumpeten blåser av.*
+
+**Berättaren** · kvinna · **lugn** · `chile_ae8442`
+
+> Bloom mira la loma, después los cañones y después a ti.
+>
+> *Bloom ser på kullen, sedan på kanonerna och sedan på dig.*
+
+**Sargento Bloom (Åskstenen)** · man · **torr** · `chile_e2935f`
+
+> Primero los cañones.
+>
+> *– Kanonerna först.*
+
+**Berättaren** · kvinna · **lugn** · `chile_4a856b`
+
+> Es lo más largo que ha dicho en todo el viaje.
+>
+> *Det är det längsta han har sagt på hela resan.*
+
+## Resan till Chile: lunchen
+
+**Berättaren** · kvinna · **lugn** · `chile_36c6e2`
+
+> El presidente reparte pollo frío de la canasta, también a los rojos.
+>
+> *Presidenten delar ut kall kyckling ur korgen, också till de röda.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_8eeef8`
+
+> Usted tomó la loma, y dejó que los cañones trabajaran primero. Mis coroneles suelen hacerlo al revés y después le echan la culpa al terreno.
+>
+> *– Ni tog kullen, och ni lät kanonerna arbeta först. Mina överstar brukar göra tvärtom och sedan skylla på terrängen.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_5dbdf4`
+
+> La tomó, en el último minuto. En una guerra de verdad el último minuto suele ser un minuto tarde, pero hoy alcanza para el almuerzo.
+>
+> *– Ni tog den, i sista minuten. I ett riktigt krig är sista minuten oftast en minut för sent, men i dag räcker det till lunch.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_c3bc2f`
+
+> La bandera sigue ahí. No importa. Esa loma lleva mil años ahí y se ha acostumbrado a ganar.
+>
+> *– Flaggan står kvar. Det gör ingenting. Den kullen har stått där i tusen år och har vant sig vid att vinna.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_19fd32`
+
+> Coma ahora. Esta tarde sale al agua, y eso no se hace con el estómago vacío.
+>
+> *– Ät nu. I eftermiddag ska ni ut på vattnet, och det gör man inte på tom mage.*
+
+## Resan till Chile: bukten
+
+**Berättaren** · kvinna · **lugn** · `chile_bb1d05`
+
+> Abajo en la bahía está la Esmeralda con el vapor levantado. Es el único buque de guerra de verdad que tiene Chile, y el capitán de fragata Williams la maneja como a un violín.
+>
+> *Nere i bukten ligger Esmeralda med ångan uppe. Hon är Chiles enda riktiga krigsfartyg, och fregattkapten Williams sköter henne som en fiol.*
+
+**Berättaren** · kvinna · **lugn** · `chile_ab88db`
+
+> A su lado está el vapor Maipú. En las dos cubiertas hay marineros cosiendo sacos.
+>
+> *Bredvid henne ligger ångaren Maipú. På båda däcken sitter sjömän och syr igen säckar.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_8e2365`
+
+> La pólvora cuesta dinero, y el Congreso no ha aprobado nada. Así que tiramos con algodón. Un saco que acierta deja una mancha blanca, y los guardiamarinas cuentan las manchas.
+>
+> *– Krut kostar pengar, och kongressen har inte beviljat några. Så vi skjuter med bomull. En säck som träffar lämnar en vit fläck, och kadetterna räknar fläckarna.*
+
+**Berättaren** · kvinna · **lugn** · `chile_34329a`
+
+> Uno de los guardiamarinas de la Esmeralda tiene dieciséis años y ya está con la pizarra en la mano. Se llama Prat, y cuenta con cuidado.
+>
+> *En av kadetterna på Esmeralda är sexton år och står redan med griffeltavlan i handen. Han heter Prat, och han räknar noga.*
+
+**Berättaren** · kvinna · **lugn** · `chile_a4e888`
+
+> Rojas mira el agua largo rato.
+>
+> *Rojas ser länge på vattnet.*
+
+**Teniente Rojas (Åskstenen)** · man · **torr** · `chile_8ee144`
+
+> Yo me quedo en tierra a cuidar la canasta.
+>
+> *– Jag stannar i land och bevakar korgen.*
+
+**Berättaren** · kvinna · **lugn** · `chile_9621a3`
+
+> Bloom sube a bordo. Se para en medio de la cubierta, lo más lejos posible de las dos bordas, y se agarra del mástil.
+>
+> *Bloom följer med ombord. Han ställer sig mitt på däck, så långt från båda relingarna som det går, och håller i masten.*
+
+**President José Joaquín Pérez (Chile)** · man · **road** · `chile_272e92`
+
+> Usted toma el Maipú. El timón gobierna, el telégrafo manda la velocidad, y los cañones están a los costados. Esto último lo olvidan todos. Un buque no dispara hacia adelante. Tiene que ponerse de costado.
+>
+> *– Ni tar Maipú. Rodret styr, telegrafen bestämmer farten, och kanonerna sitter på sidorna. Det sista glömmer alla. Ett fartyg skjuter inte framåt. Det måste lägga sig med sidan till.*
+
+## Resan till Chile: avskedet
+
+**Berättaren** · kvinna · **varm** · `chile_2262c7`
+
+> La noche antes de partir, el presidente te lleva al muelle. La bahía está lisa, y la Esmeralda ha encendido sus faroles.
+>
+> *Kvällen innan ni rider tar presidenten med dig ut på kajen. Bukten ligger blank, och Esmeralda har tänt sina lanternor.*
+
+**President José Joaquín Pérez (Chile)** · man · **varm** · `chile_831ff1`
+
+> Usted ha hablado con un presidente, ha arreglado una máquina, ha levantado algo que debía aguantar el viento, ha atacado una loma y le ha tirado algodón a la armada de Chile. Todo en tres días.
+>
+> *– Ni har talat med en president, lagat en maskin, byggt något som skulle stå i vinden, anfallit en kulle och skjutit bomull på Chiles flotta. Allt på tre dagar.*
+
+**President José Joaquín Pérez (Chile)** · man · **varm** · `chile_9b8c3b`
+
+> He oído lo que se dice en Buenos Aires y en Río, y creo que va a necesitarlo todo. Ojalá me equivoque.
+>
+> *– Jag har hört vad som sägs i Buenos Aires och i Rio, och jag tror att ni kommer att behöva alltihop. Jag hoppas att jag har fel.*
+
+**President José Joaquín Pérez (Chile)** · man · **varm** · `chile_6893d9`
+
+> Escríbame. Un presidente al que nadie le escribe se vuelve como un faro tierra adentro.
+>
+> *– Skriv till mig. En president som ingen skriver till blir som en fyr mitt inne i landet.*
+
+## Resan till Chile: vägen hem
+
+**Berättaren** · kvinna · **allvarlig** · `chile_80fb3b`
+
+> Vuelven por el paso con un hombre más de los que vinieron. Takeda lleva él mismo su botella.
+>
+> *Ni rider hem över passet med en man mer än ni kom med. Takeda bär sitt krus själv.*
+
+**Berättaren** · kvinna · **allvarlig** · `chile_7b6fa3`
+
+> En el equipaje va el dibujo de un tendedero, con la letra de Gómez, y una carta del presidente que empieza con las palabras «Mi buen amigo».
+>
+> *I packningen ligger ritningen till en torkställning, i Gómez handstil, och ett brev från presidenten som börjar med orden "Min gode vän".*
+
+**Berättaren** · kvinna · **allvarlig** · `chile_335fbd`
+
+> Son seis semanas hasta casa. Después pasan el invierno y la primavera, y en noviembre hay un vapor brasileño en el puerto de Asunción, bajo vigilancia.
+>
+> *Det tar sex veckor hem. Sedan går vintern och våren, och i november ligger en brasiliansk ångare i hamnen i Asunción, under bevakning.*
+
+**Berättaren** · kvinna · **allvarlig** · `chile_bfca1f`
+
+> El resto ya lo sabes.
+>
+> *Resten vet du.*
+
+## Resan till Chile: hemma
+
+**Berättaren** · kvinna · **lugn** · `chile_3a4517`
+
+> Esto es lo que te llevas de Chile:
+>
+> *Det här har du med dig från Chile:*
+
+**Berättaren** · kvinna · **lugn** · `chile_76e84d`
+
+> Las conversaciones: empieza por la preocupación del otro, nunca mientas sobre lo que se puede comprobar, y pide poco.
+>
+> *Samtal: börja med den andres bekymmer, ljug aldrig om det som går att slå upp, och be om lite.*
+
+**Berättaren** · kvinna · **lugn** · `chile_5087d1`
+
+> La sala de máquinas: ordena antes de arrancar, y escucha lo que cambia.
+>
+> *Maskinrummet: städa innan du startar, och lyssna efter det som ändras.*
+
+**Berättaren** · kvinna · **lugn** · `chile_1d24b4`
+
+> El campamento: la ropa seca mantiene sanos a los soldados.
+>
+> *Lägret: torra kläder håller soldater friska.*
+
+**Berättaren** · kvinna · **lugn** · `chile_baa4f6`
+
+> La batalla: primero los cañones. Al que está en una altura es difícil moverlo.
+>
+> *Slaget: kanonerna först. Den som står på en höjd är svår att flytta på.*
+
+**Berättaren** · kvinna · **lugn** · `chile_cd62f8`
+
+> El combate naval: un buque dispara hacia los costados.
+>
+> *Sjöslaget: ett fartyg skjuter åt sidorna.*
+
+**Berättaren** · kvinna · **lugn** · `chile_4cc837`
+
+> El presidente en Santiago recuerda la conversación. Eso pesa cuando lleguen los enviados: Diplomacia +1.
+>
+> *Presidenten i Santiago minns samtalet. Det väger när sändebuden kommer: Diplomati +1.*
 
 ## Ord från 1860-talet
 

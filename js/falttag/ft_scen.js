@@ -299,5 +299,39 @@ FT.KAMPANJ = [
     { id: 'h_cerro', hyp: true, efter: 'cerro', krav: 'Seger vid Cerro Corá', namn: 'Genombrottet', text: 'Resterna av armén bryter sig ut norrut, mot Bolivia och en exilregering.' }] }
 ];
 
+// ═══════════════ FÄLTÖVNINGEN PÅ PLAYA ANCHA, april 1864 (resan till Chile) ═══════════════
+// Ett litet övningsslag med lösa skott. Två chilenska sidor, blå och röd. Spelaren för blå sidan och ska ta flaggan på kullen.
+// Startas av FT.UI.ovning('ovning', …) från ft_chile.js, syns inte bland slagen och räknas inte i kriget.
+FT.SCEN.ovning = {
+  id: 'ovning', ovning: true, namn: 'Fältövning på Playa Ancha', datum: 'april 1864', plats: 'höjderna ovanför Valparaíso', befal: 'lopez', befalNamn: '',
+  kort: 'En övning med lösa skott. Blå sidan ska ta flaggan på kullen innan sjätte turen är slut.',
+  uppdrag: 'Ta flaggan på kullen innan sjätte turen är slut.',
+  turer: 6, forst: 'py', prestige: { py: 0, al: 0 },
+  sidor: { py: 'Blå sidan', al: 'Röda sidan' }, flaggor: { py: 'cl', al: 'cr' },
+  karta: [
+    '..p.......m.',
+    '.....p...mm.',
+    '...p....l...',
+    '.......ll.c.',
+    '..p.....l...',
+    '.....p......',
+    '.m.......p..',
+    'mm...p......'],
+  mal: [{ id: 'kulle', q: 8, r: 3, namn: 'Flaggan på kullen', agare: 'al', v: 0 }],
+  etiketter: [[8, 2, 'Kullen'], [2, 7, 'Blå sidan börjar här', 1]],
+  enheter: [
+    ['inf_cl', 'Buin 1º de Línea', 1, 3, { exp: 100 }], ['inf_cl', '2º de Línea', 1, 2], ['inf_cl', '3º de Línea', 1, 5],
+    ['cav_cl', 'Cazadores a Caballo', 0, 6], ['art_cl', 'Blå batteriet', 0, 4],
+    ['inf_cr', '4º de Línea', 8, 3, { grav: 1 }], ['inf_cr', 'Cívicos de Valparaíso', 7, 4, { str: 8 }], ['art_cr', 'Röda batteriet', 9, 3, { str: 6 }], ['cav_cr', 'Granaderos a Caballo', 10, 5, { str: 7 }]],
+  ai: { al: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'ta', lysande: 4, seger: 5, slut: [[1, 'taktisk']] },
+  malText: function (G) { return G.mal[0].agare === 'py' ? '⚑ Kullen är er' : '⚑ Ta kullen'; },
+  efter: {
+    lysande: 'Blå flaggan står på kullen innan röda sidan har hunnit ladda om. Översten på röda sidan tar av sig mössan och bugar, och skiljedomarna antecknar utan att se upp.',
+    seger: 'Kullen är tagen i god tid. Kanonerna tryckte ner dem som stod där, och sedan gick fotfolket fram. Det är hela konsten.',
+    taktisk: 'Kullen är tagen, i sista stund. På ett riktigt fält hade det kostat mer än en eftermiddag.',
+    nederlag: 'Röda flaggan står kvar på kullen när trumpeten blåser av. Skiljedomarna säger vänligt att kanonerna borde ha skjutit först, och att den som står på en höjd är svår att flytta på.' }
+};
+
 if (typeof module !== 'undefined' && module.exports) module.exports = FT;
 })(typeof window !== 'undefined' ? window : globalThis);

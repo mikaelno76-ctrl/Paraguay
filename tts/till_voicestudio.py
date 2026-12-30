@@ -17,6 +17,7 @@ ROST = {
     'tamoi': 'Algenib', 'ryttare': 'Fenrir', 'ayala': 'Puck', 'montonero': 'Charon', 'medina': 'Iapetus', 'donnadie': 'Algenib', 'ocampos': 'Puck',
     'genes': 'Charon', 'cuati': 'Iapetus', 'soldat': 'Puck',
     'drclaude': 'Iapetus', 'profgemini': 'Algenib',
+    'perez': 'Fenrir', 'tomas': 'Puck',
 }
 
 def cell(s):

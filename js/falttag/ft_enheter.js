@@ -8,7 +8,9 @@ E.FARG = {
   py: { rock: '#c2302c', byx: '#efe8d6', hatt: '#1d1a17', hud: '#b98b62', rem: '#f4efe0', platta: '#a81f27', ptext: '#ffffff', band: '#2a4fa3', shako: true, hast: '#6b4423' },
   br: { rock: '#26406f', byx: '#e9e3d0', hatt: '#26406f', hud: '#a47a52', rem: '#f1ecdd', platta: '#1d7a3a', ptext: '#ffe14a', band: '#e2c044', hast: '#3d2a1a' },
   ar: { rock: '#3d68a8', byx: '#b83a33', hatt: '#b83a33', hud: '#c49a74', rem: '#f1ecdd', platta: '#6fb3e6', ptext: '#0f2c4a', band: '#f1ecdd', hast: '#8a8272' },
-  uy: { rock: '#39424f', byx: '#e9e3d0', hatt: '#39424f', hud: '#c49a74', rem: '#f1ecdd', platta: '#f2f2ee', ptext: '#1c4a9c', band: '#6fb3e6', hast: '#59391f' }
+  uy: { rock: '#39424f', byx: '#e9e3d0', hatt: '#39424f', hud: '#c49a74', rem: '#f1ecdd', platta: '#f2f2ee', ptext: '#1c4a9c', band: '#6fb3e6', hast: '#59391f' },
+  cl: { rock: '#22346a', byx: '#e9e3d0', hatt: '#22346a', hud: '#c49a74', rem: '#f1ecdd', platta: '#2a4fa3', ptext: '#ffffff', band: '#f1ecdd', hast: '#5a3a20' },
+  cr: { rock: '#22346a', byx: '#b3372f', hatt: '#b3372f', hud: '#c49a74', rem: '#f1ecdd', platta: '#b3261e', ptext: '#ffffff', band: '#f1ecdd', hast: '#3d2a1a' }
 };
 function duk(w, h) { var cv = document.createElement('canvas'); cv.width = w; cv.height = h; return cv; }
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); }
@@ -22,6 +24,8 @@ E.flaggBild = function (nat) {
   if (nat === 'py') { c.fillStyle = '#d52b1e'; c.fillRect(0, 0, 48, 11); c.fillStyle = '#fff'; c.fillRect(0, 11, 48, 10); c.fillStyle = '#0038a8'; c.fillRect(0, 21, 48, 11); c.fillStyle = '#c9a54b'; cirkel(c, 24, 16, 3); }
   else if (nat === 'br') { c.fillStyle = '#1f8a3b'; c.fillRect(0, 0, 48, 32); c.fillStyle = '#f4d23c'; c.beginPath(); c.moveTo(24, 4); c.lineTo(43, 16); c.lineTo(24, 28); c.lineTo(5, 16); c.fill(); c.fillStyle = '#2a4fa3'; cirkel(c, 24, 16, 5.5); }
   else if (nat === 'ar') { c.fillStyle = '#74acdf'; c.fillRect(0, 0, 48, 32); c.fillStyle = '#fff'; c.fillRect(0, 11, 48, 10); c.fillStyle = '#f0b429'; cirkel(c, 24, 16, 3.4); }
+  else if (nat === 'cl') { c.fillStyle = '#fff'; c.fillRect(0, 0, 48, 16); c.fillStyle = '#d52b1e'; c.fillRect(0, 16, 48, 16); c.fillStyle = '#0039a6'; c.fillRect(0, 0, 16, 16); c.fillStyle = '#fff'; c.beginPath(); for (var si = 0; si < 5; si++) { var sa = -Math.PI / 2 + si * 4 * Math.PI / 5; c.lineTo(8 + Math.cos(sa) * 5.2, 8 + Math.sin(sa) * 5.2); } c.closePath(); c.fill(); }
+  else if (nat === 'cr') { c.fillStyle = '#b3261e'; c.fillRect(0, 0, 48, 32); c.fillStyle = '#fff'; c.fillRect(17, 9, 14, 14); }      // röda sidans övningsflagga
   else { c.fillStyle = '#fff'; c.fillRect(0, 0, 48, 32); c.fillStyle = '#2a4fa3'; for (var i = 0; i < 4; i++) c.fillRect(i === 0 ? 20 : 0, 4 + i * 7.4, 48, 3.6); c.fillStyle = '#fff'; c.fillRect(0, 0, 20, 17); c.fillStyle = '#f0b429'; cirkel(c, 10, 8.5, 5); }
   c.strokeStyle = 'rgba(0,0,0,0.45)'; c.lineWidth = 2; c.strokeRect(0, 0, 48, 32);
   return (flaggor[nat] = cv);
@@ -73,7 +77,7 @@ function ryttare(c, x, y, f, nat) {
   c.fillStyle = f.hud; cirkel(c, x, b - 12.7, 2.1); hatt(c, x, b - 12.7, f);
   c.strokeStyle = '#4a3622'; c.lineWidth = 0.8; linje(c, x + 2.8, b - 1.6, x + 8.2, b - 26.8);
   c.strokeStyle = '#e2e2e2'; c.lineWidth = 0.7; linje(c, x + 8.2, b - 26.8, x + 8.8, b - 29.6);
-  var k = nat === 'py' ? ['#d52b1e', '#0038a8'] : nat === 'br' ? ['#1f8a3b', '#f4d23c'] : nat === 'ar' ? ['#74acdf', '#fff'] : ['#fff', '#2a4fa3'];
+  var k = nat === 'py' ? ['#d52b1e', '#0038a8'] : nat === 'br' ? ['#1f8a3b', '#f4d23c'] : nat === 'ar' ? ['#74acdf', '#fff'] : nat === 'cr' ? ['#b3261e', '#fff'] : ['#fff', '#2a4fa3'];
   c.fillStyle = k[0]; c.beginPath(); c.moveTo(x + 8, b - 26); c.lineTo(x + 1.6, b - 26.6); c.lineTo(x + 7.6, b - 24); c.fill();
   c.fillStyle = k[1]; c.beginPath(); c.moveTo(x + 7.6, b - 24); c.lineTo(x + 1.8, b - 23); c.lineTo(x + 7.2, b - 22); c.fill();
 }

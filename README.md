@@ -9,6 +9,10 @@ i kriget du står och den enda sak som ska göras härnäst. Det finns ingen öp
 trädet i [docs/KRIGETS_TRAD.md](docs/KRIGETS_TRAD.md), där det också står vad som är byggt, vad som
 är skiss och vilka frågor som är öppna.
 
+## Första uppdraget: resan till Chile
+
+Direkt efter prologen kommer en resa till Chile i april 1864, sju månader före kriget. Den är spelets övning: ett samtal där Chiles president förklarar varje svar, en ångslup, en torkställning, en fältövning med lösa skott och en sjöövning med bomullssäckar. Den går inte att hoppa över första gången, men ingenting i den går att misslyckas med. Se `docs/CHILE.md`.
+
 ## Sidorna (ligger i rotmappen)
 | Fil | Vad |
 |---|---|

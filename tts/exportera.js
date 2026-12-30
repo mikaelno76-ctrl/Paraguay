@@ -24,7 +24,7 @@ function slag(nod, sc, kalla) {
     if (sc.efter[g]) lagg({ id: 'efter_' + nod + '_' + g, scen: scen, roll: 'berattare', sprak: 'sv', text: sc.efter[g], kalla: kalla, nar: 'efter slaget, ' + GRAD[g] });
   });
 }
-Object.keys(FT.SCEN).forEach(function (id) { slag(id, FT.SCEN[id], 'ft_scen.js'); });
+Object.keys(FT.SCEN).forEach(function (id) { if (!FT.SCEN[id].ovning) slag(id, FT.SCEN[id], 'ft_scen.js'); });      // övningsslaget i Chile läses inte upp
 if (FT.M) Object.keys(FT.M.SCEN).forEach(function (k) { var sc = FT.M.SCEN[k]; slag(sc.nod || k, sc, 'ft_marsch.js'); });
 if (FT.Maskin) { var mo = FT.Maskin.MOMENT; slag(mo.nod, mo, 'ft_maskin.js'); }
 // Krigets scener och vägval (ft_krig.js): berättarröst. Introts rader finns redan i ft_tal_data.js.
@@ -61,6 +61,8 @@ require(path.join(JS, 'ft_sjukhus_manus.js'));
 // Besökarna, samtalen och momenten (tts/tillagg.js)
 require(path.join(JS, 'ft_prat_data.js'));
 require('./tillagg.js')(FT, TAL.roller, lagg);
+// Resan till Chile (tts/tillagg_chile.js)
+require('./tillagg_chile.js')(FT, TAL.roller, lagg);
 
 // kontroller
 var sett = {};

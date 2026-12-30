@@ -38,8 +38,74 @@ function hurra(x, y) { if (!A) return; var t = A.ac.currentTime; for (var i = 0;
 
 // ═════════ Start ═════════
 function las(n) { try { return JSON.parse(localStorage.getItem(n)); } catch (e) { return null; } }
+// Övningen (resan till Chile): ov = { klar(res), dag, rubrik, text: [], punkter: [], startText, tips: { fart, bage, eldB, eldS, eldNu, ladda, grund, fritt },
+//   traff(py, br), mot(py, br), stot, grans, slut(r) → { titel, text: [] } }
+var ov = null, ovS = {};
+function namnskylt() {
+  var tac = B && S.spelare(B), b = document.querySelector('#sj-panel .sj-rad1 b');
+  $('sj-titel').textContent = ov ? 'Sjöövning i Valparaísos bukt' : 'Sjöslaget vid Riachuelo'; if (b) b.textContent = tac ? tac.namn : 'Tacuarí';
+  if ($('sj-tips') && !ov) $('sj-tips').style.display = 'none';
+}
+SU.ovning = function (o) {
+  ov = o; ovS = {}; S.byKarta(S.KARTA_BUKT);
+  B = S.nyOvning({ seed: TEST ? 4242 : undefined }); B.kalla = 'ovning';
+  spar = {}; rok = []; fx = []; prat = []; aiLogg = []; aiForra = ''; aiTimer = 0; folj = true; manuell = -100; paus = false; snabb = false; resultatVisat = false;
+  B.skepp.forEach(function (s) { spar[s.id] = []; });
+  if (FT.UI && FT.UI.visa) FT.UI.visa('s-sjo'); else $('s-sjo').style.display = '';
+  storlek(); terr = byggTerrang(); byggStrom(); kameraTac(true); namnskylt();
+  if (!loop) { loop = 1; requestAnimationFrame(ram); }
+  ruta('<div class="mh-dag">' + esc(ov.dag) + '</div><h2 style="border:0;margin:6px 0">' + esc(ov.rubrik) + '</h2>' + ov.text.map(function (t) { return '<p class="mh-text">' + esc(t) + '</p>'; }).join('') +
+    '<ul>' + ov.punkter.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><button class="knapp gron" data-sj="ovstart">Hissa signalen ›</button><button class="knapp" data-sj="ut">Lämna övningen</button>');
+};
+function lamnaOvning(res) { var o = ov; stangRuta(); B = null; ov = null; S.byKarta(S.KARTA_RIACHUELO); namnskylt(); if (o && o.klar) o.klar(res); else if (FT.UI && FT.UI.tillKampanj) FT.UI.tillKampanj(); }
+function ovKlick(akt) {
+  if (akt === 'ovstart') { stangRuta(); S.starta(B); resultatVisat = false; klocka(3, 0); toast(ov.startText); return true; }
+  if (akt === 'igen') { stangRuta(); SU.ovning(ov); return true; }
+  if (akt === 'ovklar') { var r = B.slut; lamnaOvning({ grad: r.grad, py: r.py, br: r.br }); return true; }
+  if (akt === 'ut') { lamnaOvning(null); return true; }
+  return false;
+}
+function ovTips(tac) {
+  var e = $('sj-tips'); if (!e) return;
+  if (!ov || !B || !B.ovning || B.fas !== 'strid') { e.style.display = 'none'; return; }
+  var t = ov.tips, iB = S.ibagen(B, tac, 'bab').length && tac.laddB <= 0, iS = S.ibagen(B, tac, 'sty').length && tac.laddS <= 0, x;
+  if (tac.ord >= 3) ovS.fart = 1; if (B.stat.skottPy > 0) ovS.skott = 1;
+  if (tac.status === 'grund') x = t.grund;
+  else if (!ovS.fart) x = t.fart;
+  else if (!ovS.skott) x = iB ? t.eldB : iS ? t.eldS : t.bage;
+  else if (B.ovning.traff.py < 2) x = iB || iS ? t.eldNu : t.ladda;
+  else x = t.fritt;
+  if (e.textContent !== x) e.textContent = x; e.style.display = '';
+}
+function visaResultatOv() {
+  var r = B.slut, x = ov.slut(r), tac = S.spelare(B);
+  ruta('<div class="mh-dag">' + esc(ov.dag) + '</div><h2 style="border:0;font-size:26px;margin:6px 0">' + esc(x.titel) + '</h2>' + x.text.map(function (t) { return '<p class="mh-text">' + esc(t) + '</p>'; }).join('') +
+    '<p class="m-liten">' + esc(tac.namn) + ' kastade ' + r.stat.skottPy + ' säckar och träffade med ' + r.py + '. Esmeralda kastade ' + r.stat.skottBr + ' och träffade med ' + r.br + '.' + (r.stotar ? ' Fartygen gick ihop ' + r.stotar + (r.stotar === 1 ? ' gång.' : ' gånger.') : '') + '</p>' +
+    '<button class="knapp gron" data-sj="ovklar">Vidare ›</button><button class="knapp" data-sj="igen">Öva en gång till</button>');
+  if (FT.Ljud && !TEST) try { FT.Ljud.fanfar(); } catch (e) {}
+}
+// Valparaíso längs den övre stranden: hus i sluttningen, kyrka, tullhus, brygga och bojarna mot öppna havet
+function stadBukt(g, r, K) {
+  var i, y0 = 500 - 425, farger = ['#e9dcc0', '#d9c8a2', '#e6d2b0', '#cdb894', '#efe6d0', '#c9a37a', '#b9c4c9'];
+  for (i = 0; i < 12; i++) { var kx = 150 + i * 150 + r() * 60, ky = -60 - r() * 60; g.fillStyle = 'rgba(' + (96 + r() * 30 | 0) + ',' + (84 + r() * 24 | 0) + ',' + (52 + r() * 16 | 0) + ',0.5)'; g.beginPath(); g.ellipse(kx, ky, 150 + r() * 80, 70 + r() * 40, 0, 0, 7); g.fill(); }
+  for (i = 0; i < 230; i++) {
+    var rad = Math.floor(r() * 5), hx = 240 + r() * 1320, hy = y0 - 16 - rad * 22 - r() * 10, hb = 12 + r() * 10, hh = 9 + r() * 6;
+    g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(hx + 2, hy + 2, hb, hh);
+    g.fillStyle = farger[Math.floor(r() * farger.length)]; g.fillRect(hx, hy, hb, hh);
+    g.fillStyle = r() < 0.75 ? '#9a4a34' : '#6e6a62'; g.fillRect(hx - 1, hy - 1, hb + 2, hh * 0.42);
+  }
+  // kyrkan och tullhuset vid kajen
+  g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(703, y0 - 50, 34, 30); g.fillStyle = '#efe6d0'; g.fillRect(700, y0 - 53, 34, 30); g.fillStyle = '#8a3a2a'; g.fillRect(699, y0 - 55, 36, 10); g.fillStyle = '#efe6d0'; g.fillRect(710, y0 - 74, 12, 22); g.fillStyle = '#5a4a3a'; g.beginPath(); g.moveTo(708, y0 - 74); g.lineTo(716, y0 - 90); g.lineTo(724, y0 - 74); g.fill();
+  g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(923, y0 - 30, 110, 22); g.fillStyle = '#d6c7a4'; g.fillRect(920, y0 - 33, 110, 22); g.fillStyle = '#7d3c2c'; g.fillRect(918, y0 - 35, 114, 8);
+  // kajen, bryggan och småbåtarna
+  g.fillStyle = '#8f8063'; g.fillRect(380, y0 - 7, 1040, 9); g.fillStyle = '#5e4a30'; g.fillRect(968, y0, 14, 120); g.fillStyle = '#463522'; for (i = 0; i < 6; i++) g.fillRect(966, y0 + 8 + i * 20, 18, 3);
+  for (i = 0; i < 16; i++) { var bx = 420 + r() * 960, by = y0 + 14 + r() * 40; if (Math.abs(bx - 975) < 30) continue; g.save(); g.translate(bx, by); g.rotate((r() - 0.5) * 1.2); g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.ellipse(1, 2, 9, 3, 0, 0, 7); g.fill(); g.fillStyle = r() < 0.5 ? '#e8dfc8' : '#6a4a2c'; g.beginPath(); g.ellipse(0, 0, 9, 3, 0, 0, 7); g.fill(); g.restore(); }
+  // bojarna
+  for (i = 0; i < 20; i++) { var ox = 170 + i * 80; g.fillStyle = 'rgba(10,30,40,0.35)'; g.beginPath(); g.ellipse(ox + 2, K.ymax + 3, 6, 3, 0, 0, 7); g.fill(); g.fillStyle = i % 2 ? '#d9d2bd' : '#c23a2a'; g.beginPath(); g.arc(ox, K.ymax, 4.5, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.arc(ox - 1.3, K.ymax - 1.3, 1.5, 0, 7); g.fill(); }
+}
 SU.starta = function (opt) {
   opt = opt || {};
+  ov = null; S.byKarta(S.KARTA_RIACHUELO);
   var resa = opt.resa !== undefined ? opt.resa : las('falttag_riachuelo_resa'), del1 = opt.del1 !== undefined ? opt.del1 : las('falttag_riachuelo_maskin');
   B = S.nytt({ seed: opt.seed != null ? opt.seed : (TEST ? 4242 : undefined), resa: resa, del1: del1 });
   B.kalla = resa ? 'resa' : del1 ? 'del1' : 'ingen';
@@ -48,6 +114,7 @@ SU.starta = function (opt) {
   if (FT.UI && FT.UI.visa) FT.UI.visa('s-sjo'); else $('s-sjo').style.display = '';
   storlek(); terr = byggTerrang(); byggStrom(); kameraTac(true);
   if (!loop) { loop = 1; requestAnimationFrame(ram); }
+  namnskylt();
   visaGenomgang();
 };
 function overrText(o) {
@@ -150,29 +217,31 @@ function byggTerrang() {
   var g = cv.getContext('2d'), r = FT.Resa ? FT.Resa.rng(1865) : Math.random; g.setTransform(PX, 0, 0, PX, -b.x0 * PX, -b.y0 * PX); g.lineJoin = 'round'; g.lineCap = 'round';
   g.fillStyle = '#3e4a28'; g.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0);
   for (var i = 0; i < 2600; i++) { var x = b.x0 + r() * (b.x1 - b.x0), y = b.y0 + r() * (b.y1 - b.y0); g.fillStyle = 'rgba(' + (44 + r() * 40 | 0) + ',' + (54 + r() * 34 | 0) + ',' + (26 + r() * 22 | 0) + ',0.35)'; g.beginPath(); g.arc(x, y, 6 + r() * 30, 0, 7); g.fill(); }
+  if (K.bukt) { g.fillStyle = 'rgba(132,112,70,0.6)'; g.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); }      // torra kullar vid Stilla havet
   // bäcken Riachuelo
-  var rx = K.riachuelo.x, top = S.stranden(rx, -1, 0); g.beginPath(); g.moveTo(top.x, top.y); for (var yy = top.y; yy > b.y0 - 20; yy -= 20) g.lineTo(rx + Math.sin(yy * 0.03) * 25 - (top.y - yy) * 0.2, yy); g.strokeStyle = '#6a5a3c'; g.lineWidth = 40; g.stroke(); g.strokeStyle = '#2f525a'; g.lineWidth = 26; g.stroke();
+  var rx = K.riachuelo.x, top = S.stranden(rx, -1, 0); if (!K.bukt) { g.beginPath(); g.moveTo(top.x, top.y); for (var yy = top.y; yy > b.y0 - 20; yy -= 20) g.lineTo(rx + Math.sin(yy * 0.03) * 25 - (top.y - yy) * 0.2, yy); g.strokeStyle = '#6a5a3c'; g.lineWidth = 40; g.stroke(); g.strokeStyle = '#2f525a'; g.lineWidth = 26; g.stroke(); }
   // floden
   function vag() { g.beginPath(); for (var k = 0; k < G.n; k += 2) { var px = G.x[k] - G.nx[k] * G.wp[k], py = G.y[k] - G.ny[k] * G.wp[k]; k ? g.lineTo(px, py) : g.moveTo(px, py); } for (k = G.n - 1; k >= 0; k -= 2) g.lineTo(G.x[k] + G.nx[k] * G.ws[k], G.y[k] + G.ny[k] * G.ws[k]); g.closePath(); }
   vag(); g.strokeStyle = '#6a5a3c'; g.lineWidth = 22; g.stroke(); g.strokeStyle = '#857250'; g.lineWidth = 10; g.stroke();
-  vag(); g.fillStyle = '#3a5a62'; g.fill();
+  vag(); g.fillStyle = K.bukt ? '#2b5d76' : '#3a5a62'; g.fill();
   g.save(); vag(); g.clip();
-  g.strokeStyle = 'rgba(25,45,55,0.35)'; g.beginPath(); for (var k2 = 0; k2 < G.n; k2 += 3) { k2 ? g.lineTo(G.x[k2], G.y[k2]) : g.moveTo(G.x[k2], G.y[k2]); } g.lineWidth = 520; g.stroke();
-  g.strokeStyle = 'rgba(120,90,60,0.12)'; g.lineWidth = 900; g.stroke();     // Paranás slamfärg
+  g.strokeStyle = K.bukt ? 'rgba(25,45,55,0)' : 'rgba(25,45,55,0.35)'; g.beginPath(); for (var k2 = 0; k2 < G.n; k2 += 3) { k2 ? g.lineTo(G.x[k2], G.y[k2]) : g.moveTo(G.x[k2], G.y[k2]); } g.lineWidth = 520; g.stroke();
+  if (!K.bukt) { g.strokeStyle = 'rgba(120,90,60,0.12)'; g.lineWidth = 900; g.stroke(); }     // Paranás slamfärg
   vag(); g.strokeStyle = 'rgba(110,140,120,0.35)'; g.lineWidth = 30; g.stroke();
   g.restore();
   // ön och sandbanken
   K.oar.forEach(function (o) { g.save(); g.translate(o.x, o.y); g.rotate(o.rot); g.fillStyle = 'rgba(120,160,140,0.35)'; g.beginPath(); g.ellipse(0, 0, o.rx + 26, o.ry + 18, 0, 0, 7); g.fill(); g.fillStyle = '#b39e70'; g.beginPath(); g.ellipse(0, 0, o.rx + 6, o.ry + 5, 0, 0, 7); g.fill(); g.fillStyle = '#44582c'; g.beginPath(); g.ellipse(0, 0, o.rx - 6, o.ry - 6, 0, 0, 7); g.fill(); g.restore(); for (var t = 0; t < 520; t++) { var a = r() * 6.283, rr = Math.sqrt(r()) * 0.9, tx = o.x + Math.cos(a) * o.rx * rr, ty = o.y + Math.sin(a) * o.ry * rr; g.fillStyle = 'rgba(15,20,8,0.4)'; g.beginPath(); g.arc(tx + 2, ty + 2, 4 + r() * 5, 0, 7); g.fill(); g.fillStyle = 'rgb(' + (34 + r() * 16 | 0) + ',' + (54 + r() * 30 | 0) + ',' + (24 + r() * 10 | 0) + ')'; g.beginPath(); g.arc(tx, ty, 4 + r() * 5, 0, 7); g.fill(); } });
   K.sand.forEach(function (o) { g.save(); g.translate(o.x, o.y); g.rotate(o.rot); g.fillStyle = 'rgba(140,170,140,0.38)'; g.beginPath(); g.ellipse(0, 0, o.rx + 24, o.ry + 16, 0, 0, 7); g.fill(); g.fillStyle = '#c3ad7c'; g.beginPath(); g.ellipse(0, 0, o.rx, o.ry, 0, 0, 7); g.fill(); g.restore(); });
   // vass längs kanterna
-  for (var k3 = 0; k3 < G.n; k3 += 1) for (var sd = -1; sd <= 1; sd += 2) { if (r() > 0.45) continue; var w = sd < 0 ? G.wp[k3] : G.ws[k3], o2 = sd * (w - 3 - r() * 12); g.fillStyle = r() < 0.5 ? '#3f5e2c' : '#55753a'; g.beginPath(); g.arc(G.x[k3] + G.nx[k3] * o2, G.y[k3] + G.ny[k3] * o2, 2 + r() * 4, 0, 7); g.fill(); }
+  for (var k3 = 0; k3 < G.n; k3 += 1) for (var sd = -1; sd <= 1; sd += 2) { if (K.bukt || r() > 0.45) continue; var w = sd < 0 ? G.wp[k3] : G.ws[k3], o2 = sd * (w - 3 - r() * 12); g.fillStyle = r() < 0.5 ? '#3f5e2c' : '#55753a'; g.beginPath(); g.arc(G.x[k3] + G.nx[k3] * o2, G.y[k3] + G.ny[k3] * o2, 2 + r() * 4, 0, 7); g.fill(); }
   // träd på land
   var trad = [];
-  for (i = 0; i < 4200; i++) { var x2 = b.x0 + r() * (b.x1 - b.x0), y2 = b.y0 + r() * (b.y1 - b.y0); var fr = S.frihet(x2, y2); if (fr.d > -14) continue; if (Math.abs(x2 - rx) < 60 && y2 < top.y) continue; trad.push([x2, y2, 4 + r() * 7, r()]); }
+  for (i = 0; i < (K.bukt ? 900 : 4200); i++) { var x2 = b.x0 + r() * (b.x1 - b.x0), y2 = b.y0 + r() * (b.y1 - b.y0); var fr = S.frihet(x2, y2); if (fr.d > -14) continue; if (Math.abs(x2 - rx) < 60 && y2 < top.y) continue; trad.push([x2, y2, 4 + r() * 7, r()]); }
   trad.forEach(function (t) { g.fillStyle = 'rgba(15,20,8,0.45)'; g.beginPath(); g.arc(t[0] + 3, t[1] + 3, t[2], 0, 7); g.fill(); });
   trad.forEach(function (t) { if (t[3] < 0.1) { g.strokeStyle = '#4f6a2c'; g.lineWidth = 1.5; for (var a3 = 0; a3 < 7; a3++) { var an = a3 * 0.9 + t[0]; g.beginPath(); g.moveTo(t[0], t[1]); g.lineTo(t[0] + Math.cos(an) * t[2] * 1.3, t[1] + Math.sin(an) * t[2] * 1.3); g.stroke(); } return; } g.fillStyle = 'rgb(' + (32 + (t[3] * 18 | 0)) + ',' + (50 + (t[3] * 40 | 0)) + ',' + (22 + (t[3] * 10 | 0)) + ')'; g.beginPath(); g.arc(t[0], t[1], t[2], 0, 7); g.fill(); g.fillStyle = 'rgba(140,170,90,0.18)'; g.beginPath(); g.arc(t[0] - t[2] * 0.3, t[1] - t[2] * 0.3, t[2] * 0.55, 0, 7); g.fill(); });
   var ljus = [];
   // brasilianska lägret: tält och lägereldar på östra stranden
+  if (K.bukt) { stadBukt(g, r, K); return { cv: cv, PX: PX, ljus: ljus }; }
   for (i = 0; i < 70; i++) { var lx = 1200 + r() * 620, sp = S.stranden(lx, -1, 25 + r() * 80); if (S.frihet(sp.x, sp.y).d > -10) continue; g.save(); g.translate(sp.x, sp.y); g.rotate((r() - 0.5) * 0.4); g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(-4, -3, 10, 8); g.fillStyle = '#d9d2bd'; g.beginPath(); g.moveTo(-5, 3); g.lineTo(0, -5); g.lineTo(5, 3); g.closePath(); g.fill(); g.fillStyle = '#b8b09a'; g.fillRect(-0.5, -5, 1, 8); g.restore(); if (r() < 0.18) ljus.push([sp.x, sp.y + 8, 0.7, 'eld']); }
   for (i = 0; i < 10; i++) { var bx = 1240 + i * 55, bs = S.stranden(bx, -1, -6); g.save(); g.translate(bs.x, bs.y); g.rotate(0.2); g.fillStyle = '#5b4126'; g.beginPath(); g.ellipse(0, 0, 6, 2, 0, 0, 7); g.fill(); g.restore(); }
   // strandtrupperna vid udden
@@ -256,7 +325,7 @@ function rita() {
   // äntring: linor mellan fartygen
   B.skepp.forEach(function (sk) { if (!sk.aentring) return; var m = S.hitta(B, sk.aentring.mal); if (!m) return; var a = W(sk.x, sk.y), bb = W(m.x, m.y); g.strokeStyle = 'rgba(255,230,170,0.8)'; g.lineWidth = 1.2; for (var i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(a[0] + i * 6 * Math.cos(sk.h), a[1] + i * 6 * Math.sin(sk.h)); g.lineTo(bb[0] + i * 6 * Math.cos(m.h), bb[1] + i * 6 * Math.sin(m.h)); g.stroke(); } var mid = [(a[0] + bb[0]) / 2, (a[1] + bb[1]) / 2], p = klamp(sk.aentring.p, 0, 1); g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(mid[0] - 20, mid[1] - 18, 40, 5); g.fillStyle = '#f0c040'; g.fillRect(mid[0] - 20, mid[1] - 18, 40 * p, 5); });
   // kulor i luften
-  B.kulor.forEach(function (k) { if (B.t < k.t0) return; var f = klamp((B.t - k.t0) / (k.t1 - k.t0), 0, 1), x = k.x0 + (k.x1 - k.x0) * f, y = k.y0 + (k.y1 - k.y0) * f, hojd = Math.sin(Math.PI * f) * 14, s = W(x, y); g.fillStyle = 'rgba(0,0,0,0.3)'; g.beginPath(); g.arc(s[0], s[1], Math.max(1, 1.1 * z), 0, 7); g.fill(); g.fillStyle = '#151515'; g.beginPath(); g.arc(s[0], s[1] - hojd * z, Math.max(1.2, 1.3 * z), 0, 7); g.fill(); });
+  B.kulor.forEach(function (k) { if (B.t < k.t0) return; var f = klamp((B.t - k.t0) / (k.t1 - k.t0), 0, 1), x = k.x0 + (k.x1 - k.x0) * f, y = k.y0 + (k.y1 - k.y0) * f, hojd = Math.sin(Math.PI * f) * 14, s = W(x, y); g.fillStyle = 'rgba(0,0,0,0.3)'; g.beginPath(); g.arc(s[0], s[1], Math.max(1, 1.1 * z), 0, 7); g.fill(); g.fillStyle = B.ovning ? '#f1ead6' : '#151515'; g.beginPath(); g.arc(s[0], s[1] - hojd * z, Math.max(1.2, (B.ovning ? 2.2 : 1.3) * z), 0, 7); g.fill(); });
   // rök
   rok.forEach(function (p) { var s = W(p.x, p.y); if (s[0] < -80 || s[0] > cw + 80 || s[1] < -80 || s[1] > ch + 80) return; if (p.gnista) { g.fillStyle = 'rgba(255,170,70,' + (1 - p.age / p.liv) + ')'; g.fillRect(s[0], s[1], 1.6, 1.6); return; } var a = p.a * (1 - p.age / p.liv); g.fillStyle = 'rgba(' + p.col + ',' + a + ')'; g.beginPath(); g.arc(s[0], s[1], p.r * z, 0, 7); g.fill(); });
   // effekter
@@ -272,7 +341,7 @@ function rita() {
   if (B.dimma > 0) { var dsp = sprite('205,210,215'); g.globalAlpha = 0.5 * B.dimma; for (var di = 0; di < 30; di++) { var fx0 = b.x0 + ((di * 233.3 + tid * (5 + di % 3)) % (b.x1 - b.x0 + 400)) - 200, fy0 = b.y0 + (di * 137.7 % (b.y1 - b.y0)), rr2 = (160 + (di * 37 % 120)) * z, s3 = W(fx0, fy0); g.drawImage(dsp, s3[0] - rr2, s3[1] - rr2, rr2 * 2, rr2 * 2); } g.globalAlpha = 1; g.fillStyle = 'rgba(190,195,200,' + (0.15 * B.dimma) + ')'; g.fillRect(-10, -10, cw + 20, ch + 20); }
   // namn och kaptenernas svar
   upptagna = [];
-  if (tac && S.aktiv(tac)) { var ts = W(tac.x, tac.y); etikett('Tacuarí · ' + S.ORD[tac.ord], ts[0], ts[1] + tac.f.B * 0.7 * z + 12, '#f2c94c', true); }
+  if (tac && S.aktiv(tac)) { var ts = W(tac.x, tac.y); etikett(tac.namn + ' · ' + S.ORD[tac.ord], ts[0], ts[1] + tac.f.B * 0.7 * z + 12, '#f2c94c', true); }
   B.skepp.forEach(function (sk) { if (sk.spelare || sk.status === 'flytt' || sk.status === 'sjunken') return; var s = W(sk.x, sk.y); if (s[0] < -30 || s[0] > cw + 30 || s[1] < -30 || s[1] > ch + 30) return; var br = sk.sida === 'br'; var txt = sk.kort + (sk.erovrad ? ' (erövrad)' : sk.status === 'sjunker' ? ' (sjunker)' : sk.status === 'grund' ? ' (grund)' : sk.ankrad ? ' ⚓' : ''); etikett(txt, s[0], s[1] + sk.f.B * 0.7 * z + 12, br && !sk.erovrad ? '#7fd08a' : '#e8c070', false); });
   prat = prat.filter(function (p) { return tid - p.t < 7; });
   prat.forEach(function (p, i) { var sk = S.hitta(B, p.id); if (!sk) return; var s = W(sk.x, sk.y); bubbla(p.text, s[0], s[1] - sk.f.B * 0.6 * z - 18 - i * 4); });
@@ -298,8 +367,9 @@ function panelRam() {
   var bs = $('sj-tel').querySelectorAll('button'); for (var k = 0; k < bs.length; k++) bs[k].classList.toggle('pa', k === tac.ord);
   $('sj-nal').style.left = nalPos(tac) + '%';
   var d = tac.dmg, st = !S.aktiv(tac) ? 'Tacuarí är förlorad' : tac.aentring ? 'Äntrar ' + (S.hitta(B, tac.aentring.mal) || {}).namn + ' …' : tac.status === 'grund' ? 'På grund!' : 'Skrov ' + Math.round(tac.hp * 100) + ' %' + (d.fart > 0.04 ? ' · hjul −' + Math.round(d.fart * 45) + ' %' : '') + (d.man > 0.04 ? ' · roder skadat' : '') + (d.eld > 0.04 ? ' · kanoner skadade' : '') + ' · ' + tac.v.toFixed(1).replace('.', ',') + ' m/s';
+  if (B.ovning) st = tac.status === 'grund' ? 'På grund!' : 'Träffar: ' + tac.namn + ' ' + B.ovning.traff.py + ' · Esmeralda ' + B.ovning.traff.br + ' · först till ' + B.ovning.mal + ' · ' + tac.v.toFixed(1).replace('.', ',') + ' m/s';
   var el = $('sj-tac'); if (el.textContent !== st) el.textContent = st;
-  $('sj-hp').style.width = Math.round(tac.hp * 100) + '%';
+  $('sj-hp').style.width = Math.round((B.ovning ? Math.min(1, B.ovning.traff.py / B.ovning.mal) : tac.hp) * 100) + '%';
   [['bab', 'sj-eldB', 'laddB'], ['sty', 'sj-eldS', 'laddS']].forEach(function (x) {
     var btn = $(x[1]), ladd = tac[x[2]], max = S.LADDTID * (1 + 0.8 * tac.dmg.eld), p = ladd > 0 ? 1 - ladd / max : 1, mal = S.ibagen(B, tac, x[0]).length;
     btn.style.setProperty('--p', Math.round(p * 100) + '%'); btn.classList.toggle('redo', p >= 1); btn.classList.toggle('mal', p >= 1 && mal > 0);
@@ -311,10 +381,11 @@ function panelRam() {
   $('sj-rodvis').style.left = (50 + tac.rod * 50) + '%';
   var br = B.skepp.filter(function (s) { return s.sida === 'br'; }), brS = br.filter(function (s) { return s.status === 'sjunker' || s.status === 'sjunken'; }).length, brE = br.filter(function (s) { return s.erovrad; }).length, brG = br.filter(function (s) { return s.permanent; }).length;
   var pyF = B.skepp.filter(function (s) { return s.sida === 'py' && (s.status === 'sjunker' || s.status === 'sjunken'); }).length;
-  $('sj-lage').textContent = 'Brasilien: ' + brS + ' sänkta' + (brE ? ', ' + brE + ' erövrade' : '') + (brG ? ', ' + brG + ' på grund' : '') + ' · Paraguay: ' + pyF + ' förlorade';
+  $('sj-lage').textContent = B.ovning ? 'Bomullssäckar: ' + B.ovning.traff.py + '–' + B.ovning.traff.br + ' · ' + Math.max(0, Math.ceil((B.ovning.langd - B.t) / 60 / S.TIDSSKALA * 10) / 10).toFixed(1).replace('.', ',') + ' min kvar' : 'Brasilien: ' + brS + ' sänkta' + (brE ? ', ' + brE + ' erövrade' : '') + (brG ? ', ' + brG + ' på grund' : '') + ' · Paraguay: ' + pyF + ' förlorade';
   var m = Math.round(B.klocka0 + B.t / 60); $('sj-klocka').textContent = Math.floor(m / 60) + '.' + ('0' + (m % 60)).slice(-2);
   $('sj-paus').textContent = paus ? '▶' : '❚❚'; $('sj-snabb').textContent = snabb ? '×2 på' : '×2'; $('sj-snabb').classList.toggle('pa', snabb); $('sj-ljud').textContent = ljudPa ? 'Ljud på' : 'Ljud av';
-  var dok = S.DOKTRIN.filter(function (x) { return x.id === B.doktrin; })[0]; $('sj-flottan').textContent = 'Flottan: ' + (dok ? dok.namn : '') + ' ▾';
+  var dok = S.DOKTRIN.filter(function (x) { return x.id === B.doktrin; })[0]; $('sj-flottan').textContent = 'Flottan: ' + (dok ? dok.namn : '') + ' ▾'; $('sj-flottan').style.display = B.ovning ? 'none' : '';
+  ovTips(tac);
 }
 
 // ═════════ Huvudslingan ═════════
@@ -361,7 +432,7 @@ function namn(id) { var s = S.hitta(B, id); return s ? (s.namn || 'en pråm') : 
 function synlig(x, y) { var s = W(x, y); return s[0] > -60 && s[0] < cw + 60 && s[1] > -60 && s[1] < ch + 60; }
 // Rop från besättningen (ljudfiler i ljud/tal/, se ft_tal_data.js)
 function rop(e) {
-  if (!FT.Tal) return;
+  if (!FT.Tal || B.ovning) return;
   var t = e.typ, id = null, v = 20;
   if (t === 'bredsida' && e.spelare) id = 'sjo_eld';
   else if (t === 'traff' && e.a === 'tacuari') { id = 'sjo_traff'; v = 30; }
@@ -385,6 +456,9 @@ function hantera() {
       if (synlig(e.x, e.y)) kanonljud(e.x, e.y, Math.min(5, n), t !== 'bredsida' || n > 4);
     } else if (t === 'plask') { fx.push({ typ: 'kolumn', x: e.x, y: e.y, age: 0, liv: 1.4, stor: e.cal > 60 ? 1.3 : 1 }); fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 1.6 }); if (synlig(e.x, e.y) && Math.random() < 0.5) plaskljud(e.x, e.y); }
     else if (t === 'jord') { for (var j = 0; j < 5; j++) fx.push({ typ: 'jord', x: e.x + (Math.random() - 0.5) * 8, y: e.y + (Math.random() - 0.5) * 8, age: 0, liv: 2 }); }
+    else if (t === 'traff' && e.sack) { for (var bq = 0; bq < 7; bq++) rok.push({ x: e.x + (Math.random() - 0.5) * 10, y: e.y + (Math.random() - 0.5) * 10, vx: VIND.x * 0.5 + (Math.random() - 0.5) * 3, vy: VIND.y * 0.5 + (Math.random() - 0.5) * 3, r: 3 + Math.random() * 3, age: 0, liv: 4 + Math.random() * 3, a: 0.6, col: '244,240,228', vaxt: 0.7 }); if (synlig(e.x, e.y)) plaskljud(e.x, e.y); if (ov) toast(e.sida === 'py' ? ov.traff(B.ovning.traff.py, B.ovning.traff.br) : ov.mot(B.ovning.traff.py, B.ovning.traff.br), e.sida === 'py' ? '' : 'ont'); }
+    else if (t === 'stot') { if (ov) toast(ov.stot, 'ont'); kraschljud(e.x, e.y, 0.4); }
+    else if (t === 'grans') { if (ov) toast(ov.grans); }
     else if (t === 'traff') { for (var q = 0; q < 10; q++) fx.push({ typ: 'flisa', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 20, vy: (Math.random() - 0.5) * 20, age: 0, liv: 1 + Math.random(), rv: (Math.random() - 0.5) * 12 }); rok.push({ x: e.x, y: e.y, vx: VIND.x, vy: VIND.y, r: 3, age: 0, liv: 6, a: 0.35, col: '60,55,50', vaxt: 1 }); if (synlig(e.x, e.y)) kraschljud(e.x, e.y, 0.3); if (e.a === 'tacuari') { skak = Math.max(skak, 0.4); toast('Träff på Tacuarí, i ' + ZON[e.zon] + '!', 'ont'); } }
     else if (t === 'panna') { fx.push({ typ: 'blixt', x: e.x, y: e.y, age: 0, liv: 0.6, r: 70 }); for (var p2 = 0; p2 < 20; p2++) rok.push({ x: e.x, y: e.y, vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, r: 4, age: 0, liv: 8, a: 0.5, col: '230,235,240', vaxt: 2 }); toast('En kula slår igenom pannan på ' + namn(e.a) + '. Ångan väller ut.', 'ont'); if (A) kraschljud(e.x, e.y, 1); }
     else if (t === 'ramning') { for (var r = 0; r < 24; r++) fx.push({ typ: 'flisa', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 28, vy: (Math.random() - 0.5) * 28, age: 0, liv: 1.4 + Math.random(), rv: (Math.random() - 0.5) * 14 }); fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 1.5, str: 20 }); kraschljud(e.x, e.y, Math.min(1, e.kraft / 3)); var A2 = S.hitta(B, e.a), B2 = S.hitta(B, e.b); if (A2 && B2 && A2.sida !== B2.sida && e.kraft > 1) toast(namn(e.a) + ' och ' + namn(e.b) + ' går ihop med ett brak!', 'ont'); if (e.a === 'tacuari' || e.b === 'tacuari') skak = Math.max(skak, Math.min(1.2, e.kraft / 2)); }
@@ -392,7 +466,7 @@ function hantera() {
     else if (t === 'erovrad') { toast(namn(e.b) + ' är erövrad av ' + namn(e.a) + '! Paraguays flagga hissas.'); hurra(e.x, e.y); klocka(3, panOf(e.x, e.y)); }
     else if (t === 'aentringBryts' && e.avvisad) toast('Äntringen av ' + namn(e.b) + ' slås tillbaka.', 'ont');
     else if (t === 'sjunker') { for (var v = 0; v < 18; v++) fx.push({ typ: 'vrak', x: e.x + (Math.random() - 0.5) * 30, y: e.y + (Math.random() - 0.5) * 20, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2, age: 0, liv: 40 }); fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 3, str: 10 }); toast(e.chata ? 'En kanonpråm sjunker. Besättningen simmar mot stranden.' : namn(e.a) + ' tar in vatten och sjunker. Besättningen tar sig i land.', e.sida === 'py' ? 'ont' : ''); if (A) plaskljud(e.x, e.y); }
-    else if (t === 'grund') { for (var gj = 0; gj < 6; gj++) fx.push({ typ: 'jord', x: e.x + (Math.random() - 0.5) * 16, y: e.y + (Math.random() - 0.5) * 16, age: 0, liv: 3 }); if (e.permanent) toast(namn(e.a) + ' går på grund i full fart och sitter fast!'); else if (e.a === 'tacuari') toast('Tacuarí går på grund! Backa loss när det går.', 'ont'); }
+    else if (t === 'grund') { for (var gj = 0; gj < 6; gj++) fx.push({ typ: 'jord', x: e.x + (Math.random() - 0.5) * 16, y: e.y + (Math.random() - 0.5) * 16, age: 0, liv: 3 }); if (e.permanent) toast(namn(e.a) + ' går på grund i full fart och sitter fast!'); else if (e.a === (B.spelareId || 'tacuari')) toast(namn(e.a) + ' går på grund! Backa loss när det går.', 'ont'); }
     else if (t === 'loss') { if (synlig(e.x, e.y) || e.a === 'amazonas') toast(namn(e.a) + ' lättar ankar.'); }
     else if (t === 'barroso') { toast('Barroso på Amazonas sätter full fart. Han tänker ramma!', 'ont'); klocka(2, 0); }
     else if (t === 'flytt') { if (e.sida === 'br') toast(namn(e.a) + ' drar sig tillbaka nedströms.'); }
@@ -403,6 +477,7 @@ function hantera() {
 var resultatVisat = false;
 function visaResultat() {
   if (!B || !B.slut || resultatVisat) return; resultatVisat = true;
+  if (B.ovning) { visaResultatOv(); return; }
   var r = B.slut, g = r.grad;
   try { if (!TEST) localStorage.setItem('falttag_riachuelo_slag', JSON.stringify(r)); } catch (e) {}
   if (FT.KrigUI) FT.KrigUI.rapport('riachuelo', g);
@@ -421,6 +496,7 @@ function visaResultat() {
 }
 function klick(akt) {
   ljudStart();
+  if (ov && ovKlick(akt)) return;
   if (akt === 'strategi') visaFlottan();
   else if (akt === 'anfall') { stangRuta(); S.starta(B); resultatVisat = false; klocka(3, 0); toast('Till anfall! Kommendör Meza hissar signalen.'); if (FT.Tal) FT.Tal.spela('sjo_anfall', { avbryt: true }); if (B.doktrin === 'ai' && aiSamtycke) anropaAI(false); }
   else if (akt === 'tillbaka') { stangRuta(); if (B.doktrin === 'ai' && aiSamtycke && !aiFlyg) aiTimer = 14; }

@@ -8,6 +8,9 @@ var TEST = /[?&]test=1/.test(location.search);
 var G = null, duk, c, DPR = 1, vw = 0, vh = 0, karta = null, kSkala = 1.5, aktuell = null;
 var cam = { x: 0, y: 0, z: 1 }, sel = null, rv = null, mal = [], sikte = null, info = null, las = false, fx = [], tid = 0, dimma = null, slutTryck = 0;
 var pekare = {}, nyp = null, toastT = 0;
+// Övningen (resan till Chile): ov = { klar(res), tips: { valj, flytta, anfall, bekrafta, narmare, avsluta, fritt, bratt, vanta }, grad: { betyg: rubrik }, steg: {} }
+var ov = null;
+function sidn(s) { return (G && G.scen.sidor && G.scen.sidor[s]) || FT.SIDA[s]; }
 var RANG = { nederlag: 0, taktisk: 1, seger: 2, lysande: 3 }, NIVA = ['Lätt', 'Normal', 'Svår'];
 var spar = (function () { var d = { res: {}, karna: {}, niva: 1, ljud: true, snabb: false }; try { var s = JSON.parse(localStorage.getItem('falttag_v1')); if (s) for (var k in s) d[k] = s[k]; } catch (e) {} return d; })();
 // Riachuelos medalj ska bara komma från sjöslaget (del 3). Äldre sparningar från maskinrummet tas bort.
@@ -41,7 +44,7 @@ function byggKampanj() {
     });
   });
   $('k-lista').innerHTML = FT.KrigUI ? FT.KrigUI.trad() : h;
-  var snabb = Object.keys(FT.SCEN); if (FT.M) for (var mk in FT.M.SCEN) snabb.push(FT.M.SCEN[mk].nod); if (FT.Maskin) snabb.push(FT.Maskin.MOMENT.nod);
+  var snabb = Object.keys(FT.SCEN).filter(function (k) { return !FT.SCEN[k].ovning; }); if (FT.M) for (var mk in FT.M.SCEN) snabb.push(FT.M.SCEN[mk].nod); if (FT.Maskin) snabb.push(FT.Maskin.MOMENT.nod);
   $('k-snabb').innerHTML = snabb.map(function (id) { return '<button class="knapp liten nod spelbar" data-id="' + id + '" style="opacity:1">' + scenFor(id).namn + ' ›</button>'; }).join('') + (window.AV ? '<button class="knapp liten" data-aventyr="1">Elituppdraget Åskstenen ›</button>' : '');
   $('k-lage').textContent = 'De ' + snabb.length + ' slag och moment som är byggda. Här räknas resultatet inte i kriget, utom för det som står på tur.';
   if (TEST && $('kr-fritt')) $('kr-fritt').open = true;
@@ -73,12 +76,25 @@ function brief(id) {
 
 // ═════════ Start av slag ═════════
 function synka(u) { u.vx = K.cx(u.q); u.vy = K.cy(u.q, u.r); u.vs = u.str; if (u.va == null) u.va = 1; }
+UI.ovning = function (id, o) { ov = { klar: o.klar, tips: o.tips, grad: o.grad, efter: o.efter || '', steg: {}, res: null }; UI.starta(id); };
+function ovHud() {
+  var e = $('ov-tips'); if (!e) return;
+  if (!ov || !G || G.over) { e.style.display = 'none'; return; }
+  var t = ov.tips, s = ov.steg, x;
+  if (G.sida !== G.spelare) x = t.vanta;
+  else if (!s.flytt) x = sel ? t.flytta : t.valj;
+  else if (!s.anfall) x = sikte ? t.bekrafta : sel && mal.length ? t.anfall : t.narmare;
+  else if (!s.tur) x = t.avsluta;
+  else x = G.tur >= G.scen.turer - 1 ? t.bratt : t.fritt;
+  if (e.textContent !== x) e.textContent = x; e.style.display = '';
+}
+function lamnaOvning(res) { var o = ov; ov = null; ovHud(); G = null; if (o && o.klar) o.klar(res); else tillKampanj(true); }
 UI.starta = function (id) {
-  var sc = FT.SCEN[id]; aktuell = id;
+  var sc = FT.SCEN[id]; aktuell = id; if (ov && !sc.ovning) ov = null; if (ov) { ov.steg = {}; ov.res = null; }
   var dk = puls();
   var kb = FT.KrigUI ? FT.KrigUI.bonus(id) : 0;   // läget i kriget ger fler eller färre prestige
-  G = FT.nytt(sc, { niva: spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null });
-  if (window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal(spar.res[id] ? 'slag_omspel' : 'slag_start'); if (spar.niva === 2) Pulsen.signal('niva_svar'); }
+  G = FT.nytt(sc, { niva: ov ? 0 : spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null });
+  if (!ov && window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal(spar.res[id] ? 'slag_omspel' : 'slag_start'); if (spar.niva === 2) Pulsen.signal('niva_svar'); }
   sel = null; rv = null; mal = []; sikte = null; info = null; fx = []; las = false; slutTryck = 0;
   G.enh.forEach(synka);
   G.mal.forEach(function (m) { var u = G.at[m.r * G.W + m.q]; m.nat = u ? u.nat : (m.agare === 'py' ? 'py' : 'br'); });
@@ -244,11 +260,11 @@ function tryck(q, r) {
   if (sel && rv && rv[i] && rv[i].stopp && !sel.moved) { flytta(q, r); return; }
   sel = null; rv = null; mal = []; sikte = null; info = { q: q, r: r }; hud();
 }
-async function flytta(q, r) { las = true; var u = sel, ev = FT.flytta(G, u, q, r, rv); sikte = null; if (ev) await spela(ev); las = false; efter(u); }
-async function anfall() { if (!sel || !sikte || las) return; las = true; var u = sel, e = sikte.e; sikte = null; hud(); await spela([FT.strid(G, u, e)]); las = false; efter(u); }
+async function flytta(q, r) { las = true; var u = sel, ev = FT.flytta(G, u, q, r, rv); sikte = null; if (ev) await spela(ev); las = false; if (ov && ev) ov.steg.flytt = 1; efter(u); }
+async function anfall() { if (!sel || !sikte || las) return; las = true; var u = sel, e = sikte.e; sikte = null; hud(); await spela([FT.strid(G, u, e)]); las = false; if (ov) { ov.steg.anfall = 1; ov.steg.flytt = 1; } efter(u); }
 async function motdrag() {
   while (!G.over && G.sida !== G.spelare) {
-    baner(FT.SIDA[G.sida] + ' drar …');
+    baner(sidn(G.sida) + ' drar …');
     var n = 0;
     while (!G.over) { var ev = FT.AI.nasta(G); if (!ev) break; await spela(ev, true); if (++n > 300) break; }
     await spela(FT.slutaTur(G), true);
@@ -264,7 +280,7 @@ async function slutaTur() {
   if (las || !G || G.over || G.sida !== G.spelare) return;
   var kvar = FT.levande(G, G.spelare).filter(function (u) { return !u.moved && !u.fired; }).length;
   if (kvar && !TEST && Date.now() - slutTryck > 2600) { slutTryck = Date.now(); $('b-slut').textContent = kvar + ' orörda. Säker?'; setTimeout(hud, 2600); return; }
-  slutTryck = 0; las = true; valj(null);
+  slutTryck = 0; las = true; if (ov) ov.steg.tur = 1; valj(null);
   await spela(FT.slutaTur(G));
   await motdrag(); efterMotdrag();
 }
@@ -300,9 +316,9 @@ function hud() {
   } else if (info) {
     var t = FT.terr(G, info.q, info.r), m = G.mal.filter(function (x) { return x.q === info.q && x.r === info.r; })[0];
     $('p-namn').textContent = (m ? m.namn + ' · ' : '') + t.namn; $('p-rad').textContent = t.info + (G.vag[info.r * G.W + info.q] && !t.bro ? ' Väg.' : '');
-    $('p-status').textContent = m ? 'Mål. Hålls av ' + FT.SIDA[m.agare] + '.' : '';
+    $('p-status').textContent = m ? 'Mål. Hålls av ' + sidn(m.agare) + '.' : '';
   } else {
-    $('p-namn').textContent = minTur ? 'Ditt drag' : (G.over ? 'Slaget är över' : FT.SIDA[G.sida] + ' drar');
+    $('p-namn').textContent = minTur ? 'Ditt drag' : (G.over ? (ov ? 'Övningen är över' : 'Slaget är över') : sidn(G.sida) + ' drar');
     $('p-rad').textContent = minTur ? 'Tryck på ett av dina förband. Dra för att flytta kartan, nyp för att zooma.' : '';
     $('p-status').textContent = '';
   }
@@ -314,11 +330,20 @@ function hud() {
   knapp('b-angra', eget && G.angra && G.angra.id === sel.id, 'Ångra');
   knapp('b-nasta', minTur && !las, 'Nästa');
   knapp('b-slut', minTur && !las, 'Avsluta tur');
+  ovHud();
 }
 
 // ═════════ Resultat ═════════
 function resultat() {
   var g = G.over.grad, sc = G.scen, gammal = spar.res[sc.id];
+  if (ov) {      // övningen: inget sparas och inget rapporteras till kriget
+    ovHud(); ov.res = { grad: g, tur: G.over.tur, forlust: G.forlust.py };
+    $('r-grad').textContent = ov.grad[g]; $('r-grad').className = 'm-' + (g === 'nederlag' ? 'taktisk' : g); $('r-namn').textContent = sc.namn + ' · ' + sc.datum; $('r-text').textContent = sc.efter[g];
+    $('r-stat').textContent = 'Skiljedomarna dömde ut ' + G.forlust.py + ' av ' + G.start.py + ' på blå sidan och ' + G.forlust.al + ' av ' + G.start.al + ' på röda. Övningen tog ' + G.over.tur + ' turer.';
+    $('r-nasta').style.display = 'none'; $('r-kommer').textContent = ov.efter; $('r-om').style.display = ''; $('r-om').textContent = 'Öva en gång till'; $('r-kampanj').textContent = 'Vidare ›'; $('r-kampanj').className = 'knapp gron';
+    if ($('r-tal')) $('r-tal').style.display = 'none'; L.fanfar(); setTimeout(function () { visa('s-resultat'); }, TEST ? 0 : 900); return;
+  }
+  $('r-om').textContent = 'Spela om slaget';
   if (window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal('slag_klart'); Pulsen.steg(sc.namn, 'vid'); }
   if (!gammal || RANG[g] > RANG[gammal.grad]) spar.res[sc.id] = { grad: g, niva: G.niva };
   var ett = FT.KrigUI && FT.KrigUI.ettForsok(sc.id), ikrig = FT.KrigUI && FT.KrigUI.rapport(sc.id, g);
@@ -366,7 +391,7 @@ function rita() {
   G.mal.forEach(function (m) {
     var x = K.cx(m.q) + 15, y = K.cy(m.q, m.r) - 8;
     c.strokeStyle = '#2e2216'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 22); c.stroke();
-    E.flagga(c, m.agare === 'py' ? 'py' : (m.nat === 'py' ? 'br' : m.nat), x + 0.6, y - 22, 13, 8.6, tid / 1000 + m.q);
+    E.flagga(c, G.scen.flaggor ? G.scen.flaggor[m.agare] : m.agare === 'py' ? 'py' : (m.nat === 'py' ? 'br' : m.nat), x + 0.6, y - 22, 13, 8.6, tid / 1000 + m.q);
   });
   if (sel && !las) mal.forEach(function (e) {
     var vald = sikte && sikte.e === e; hexKant(e.q, e.r, K.R - 2.5 - puls * 1.5);
@@ -466,9 +491,9 @@ UI.init = function () {
   $('k-hjalp').onclick = function () { $('s-hjalp').style.display = ''; };
   $('k-verkstad').onclick = function () { L.vack(); FT.TorkUI.oppna(null); };
   $('h-stang').onclick = function () { $('s-hjalp').style.display = 'none'; };
-  $('m-kampanj').onclick = function () { tillKampanj(true); };
+  $('m-kampanj').onclick = function () { if (ov) { $('s-meny').style.display = 'none'; lamnaOvning(null); return; } tillKampanj(true); };
   $('r-om').onclick = function () { UI.starta(aktuell); };
-  $('r-kampanj').onclick = function () { tillKampanj(true); };
+  $('r-kampanj').onclick = function () { if (ov) { lamnaOvning(ov.res); return; } tillKampanj(true); };
   $('r-nasta').onclick = function () { brief($('r-nasta').dataset.id); };
   tillKampanj(false);
   var m = /[?&]slag=([a-z_0-9]+)/.exec(location.search); if (m && FT.SCEN[m[1]]) UI.starta(m[1]);

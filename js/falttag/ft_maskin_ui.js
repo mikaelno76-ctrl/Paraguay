@@ -9,6 +9,8 @@ var TEST = /[?&]test=1/.test(location.search), SEK_PER_MIN = 1.5;
 var S = null, lage = 'lara', zon = null, cam = { x: 0, y: 0, z: 1 }, camMal = null, dpr = 1, cw = 0, ch = 0, senast = 0, fas = 0, varv = 0, tid = 0;
 var ljudtext = false, rad = [], toastT = 0, klarCb = null, lyssnar = null;
 var stad = null, senastKlar = null, smuts = 1, glans = 0;   // städningen före avgång
+// Övningen (resan till Chile): ov = { halsning, stadRubrik, stadText, startKnapp, startText, rubrik, tips: { fel: text }, tips2: { fel: text }, slut(b, x) → { titel, text: [] } }
+var ov = null, ovSagt = {}, OVSAKER = ['nyckel', 'trasor', 'spill'];
 var VW = 1000, VH = 560;
 var ZON = { eld: { x: 0, y: 330, w: 290, h: 220 }, panna: { x: 270, y: 80, w: 240, h: 280 }, pump: { x: 400, y: 360, w: 150, h: 150 }, cyl: { x: 545, y: 235, w: 200, h: 160 }, glid: { x: 705, y: 265, w: 160, h: 130 }, vev: { x: 835, y: 225, w: 170, h: 200 } };
 var PAN = { eld: -0.8, panna: -0.4, pump: -0.15, cyl: 0.25, glid: 0.5, vev: 0.85 };
@@ -84,13 +86,16 @@ function ljudUppdatera(L, rpm) {
 function ljudTyst() { if (A) ljudUppdatera({ fart: 0, pysPack: 0, pysFlans: 0, ventil: false, knaster: 0, koka: 0, gnisselGlid: 0, gnisselVev: 0, knack: 0, pump: false, knarr: 0 }, 0); }
 
 // ═════════ Start ═════════
-MU.starta = function (klar) {
-  klarCb = klar || null; S = MK.nytt({ niva: FT.UI.niva(), seed: TEST ? 4242 : undefined }); zon = null; rad = []; ljudtext = TEST;
+MU.starta = function (klar, opt) {
+  klarCb = klar || null; ov = opt && opt.ovning ? opt.ovning : null; ovSagt = {};
+  S = MK.nytt({ niva: ov ? 0 : FT.UI.niva(), seed: TEST ? 4242 : undefined, ovning: !!ov }); zon = null; rad = []; ljudtext = TEST || !!ov;
   stad = { klar: {}, lektion: null, gjort: [], vald: null, anim: {}, sand: 0, drag: null };
-  if (senastKlar) { for (var id in senastKlar) stad.klar[id] = true; stad.gjort = Object.keys(stad.klar); lage = 'lara'; } else lage = 'stad';
+  if (ov) { for (var oid in MK.STAD) if (OVSAKER.indexOf(oid) < 0) stad.klar[oid] = true; lage = 'stad'; }
+  else if (senastKlar) { for (var id in senastKlar) stad.klar[id] = true; stad.gjort = Object.keys(stad.klar); lage = 'lara'; } else lage = 'stad';
   smuts = kvar() / 8; glans = kvar() ? 0 : 1;
   FT.UI.visa('s-maskin'); storlek(); cam = helCam(); camMal = null; panel(); hud();
-  if (lage === 'stad') toast('”Så här såg det ut när vi kom ner, maquinista. Förra vakten bara gick.”', '');
+  $('mk-res').style.display = 'none'; var tb = document.querySelector('#mk-topp b'); if (tb) tb.textContent = ov ? 'Ångslupen Copihue' : 'Yberás maskinrum';
+  if (lage === 'stad') toast(ov ? ov.halsning : '”Så här såg det ut när vi kom ner, maquinista. Förra vakten bara gick.”', '');
   senast = performance.now(); if (!TEST) requestAnimationFrame(loop);
 };
 function storlek() {
@@ -115,6 +120,7 @@ MU.steg = function (dt) {
     var n0 = S.logg.length;
     MK.steg(S, dt / SEK_PER_MIN);
     for (var i = n0; i < S.logg.length; i++) toast(S.logg[i].text, S.logg[i].typ);
+    if (ov && !S.over && S.logg.length === n0) for (var fid in S.fel) { var ald = S.t - S.fel[fid].t0, nyck = fid + (ald > 6 ? '2' : '1'), tx = ald > 6 ? ov.tips2 && ov.tips2[fid] : ald > 0.8 ? ov.tips && ov.tips[fid] : null; if (tx && !ovSagt[nyck]) { ovSagt[nyck] = 1; toast(tx, ''); break; } }
     if (S.over) slut();
     L = MK.ljud(S);
   } else if (lage === 'stad') { L = { fart: 0, pysPack: 0, pysFlans: 0, ventil: false, knaster: 0.12, koka: 0, gnisselGlid: 0, gnisselVev: 0, knack: 0, pump: false, knarr: 0 }; stadSteg(dt); }
@@ -135,14 +141,14 @@ function toast(text, typ) { var t = $('mk-toast'); t.textContent = text; t.class
 function hud() {
   if (!S) return;
   var eta = MK.eta(S), f = MK.forsening(S);
-  var st = MK.stadTid(stad.klar) - MK.STADFRI;
-  $('mk-klocka').textContent = MK.klocka(lage === 'spel' ? S.t : lage === 'stad' ? st : Math.max(0, st));
-  $('mk-eta').textContent = lage === 'spel' ? 'Framme ≈ ' + (eta > 600 ? '—' : MK.klocka(eta)) : st > 0 ? 'Flottan kastade loss 02.00' : 'Avgång 02.00';
+  var st = ov ? 0 : MK.stadTid(stad.klar) - MK.STADFRI, lang = S.stracka || MK.STRACKA;
+  $('mk-klocka').textContent = MK.klocka(lage === 'spel' ? S.t : lage === 'stad' ? st : Math.max(0, st), S.bas);
+  $('mk-eta').textContent = lage === 'spel' ? 'Framme ≈ ' + (eta > 600 ? '—' : MK.klocka(eta, S.bas)) : ov ? 'Provtur över bukten' : st > 0 ? 'Flottan kastade loss 02.00' : 'Avgång 02.00';
   if (lage !== 'spel') { $('mk-eta').className = st > 0 ? 'gul' : ''; $('mk-forsen').textContent = ''; $('mk-farg').style.width = '0%'; $('mk-ljudtext').innerHTML = ''; return; }
-  $('mk-eta').className = eta <= 180 ? 'gron' : eta <= 240 ? 'gul' : 'rod';
-  $('mk-forsen').textContent = f > 1 ? 'Försenad ' + Math.round(f) + ' min' + (f > MK.LAMNAS - 20 ? ' · Meza otålig!' : '') : 'I tid';
-  $('mk-forsen').className = f > MK.LAMNAS - 20 ? 'rod' : '';
-  $('mk-farg').style.width = Math.min(100, S.km / MK.STRACKA * 100) + '%';
+  $('mk-eta').className = ov ? (eta <= lang + 4 ? 'gron' : eta <= lang + 11 ? 'gul' : 'rod') : eta <= 180 ? 'gron' : eta <= 240 ? 'gul' : 'rod';
+  $('mk-forsen').textContent = f > 1 ? 'Försenad ' + Math.round(f) + ' min' + (!ov && f > MK.LAMNAS - 20 ? ' · Meza otålig!' : '') : 'I tid';
+  $('mk-forsen').className = !ov && f > MK.LAMNAS - 20 ? 'rod' : '';
+  $('mk-farg').style.width = Math.min(100, S.km / lang * 100) + '%';
   var l = MU._L || {}, lt = [];
   if (ljudtext && lage === 'spel') {
     if (l.gnisselGlid > 0.05) lt.push('♪ gnissel två gånger per varv, från maskinsidan');
@@ -160,14 +166,14 @@ function hud() {
 function panel() {
   var h = '';
   if (lage === 'stad') {
-    var n = 8 - kvar(), prick = '';
-    for (var i = 0; i < 8; i++) prick += i < n ? '●' : '○';
-    h += '<div class="m-rubrik">Maskinrummet, strax före avgång</div>';
+    var ant = ov ? OVSAKER.length : 8, n = ant - kvar(), prick = '';
+    for (var i = 0; i < ant; i++) prick += i < n ? '●' : '○';
+    h += '<div class="m-rubrik">' + (ov ? ov.stadRubrik : 'Maskinrummet, strax före avgång') + '</div>';
     if (stad.lektion) h += '<div class="mk-lektion"><b>' + MK.STAD[stad.lektion].namn + '</b> ' + MK.STAD[stad.lektion].text + '</div>';
-    else h += '<div class="mk-text">Flottan kastar loss 02.00, och härnere har ingen städat efter sig. Tryck på det som inte hör hemma, eller dra det dit det ska vara.</div>';
+    else h += '<div class="mk-text">' + (ov ? ov.stadText : 'Flottan kastar loss 02.00, och härnere har ingen städat efter sig. Tryck på det som inte hör hemma, eller dra det dit det ska vara.') + '</div>';
     h += '<div class="mk-prick">' + prick + '</div>';
     if (stad.gjort.length > 1) h += '<div class="mk-gjort">' + stad.gjort.slice(0, -1).reverse().map(function (x) { return '✔ ' + MK.STAD[x].namn; }).join(' · ') + '</div>';
-    h += '<button class="knapp gron" data-mk="lara">' + (n === 8 ? 'Allt är på sin plats. Visa mig maskinen ›' : n ? 'Det får räcka. Visa mig maskinen ›' : 'Vi har inte tid. Visa mig maskinen ›') + '</button>';
+    h += '<button class="knapp gron" data-mk="lara">' + (n === ant ? 'Allt är på sin plats. Visa mig maskinen ›' : n ? 'Det får räcka. Visa mig maskinen ›' : 'Vi har inte tid. Visa mig maskinen ›') + '</button>';
   } else if (lage === 'lara') {
     if (zon) {
       h += '<div class="m-rubrik">' + MK.ZON[zon].namn + '</div><div class="mk-text">' + MK.ZON[zon].text + '</div>';
@@ -175,7 +181,7 @@ function panel() {
     } else {
       h += '<div class="m-rubrik">Lär känna maskinen</div><div class="mk-text">Tryck på en del av maskinen för att se hur den fungerar. Lyssna på hur felen låter. Med hörlurar hör du också varifrån ljudet kommer.</div><div class="mk-prov">';
       [['torr_glid', 'Torra glidbanor'], ['torr_vev', 'Torrt vevlager'], ['blot_ved', 'Blöt ved'], ['lacka_pack', 'Läckande packbox'], ['knack', 'Lös kil i vevlagret'], ['pump', 'Pumpen har stannat']].forEach(function (p) { h += '<button class="knapp liten" data-prov="' + p[0] + '">▶ ' + p[1] + '</button>'; });
-      h += '</div><button class="knapp gron" data-mk="start">Kasta loss från Humaitá</button>';
+      h += '</div><button class="knapp gron" data-mk="start">' + (ov ? ov.startKnapp : 'Kasta loss från Humaitá') + '</button>';
       if (kvar()) h += '<button class="knapp liten" data-mk="stada">‹ Städa mer först</button>';
     }
   } else if (lage === 'spel') {
@@ -189,7 +195,18 @@ function panel() {
   if (h !== panel._sist) { $('mk-panel').innerHTML = h; panel._sist = h; if (lage === 'spel' && zon === 'eld' && S.blot && FT.Tal) FT.Tal.spela('maskin_eldare', { vanta: 90, inteOver: true }); }
   $('mk-lt').textContent = 'Ljudtexter: ' + (ljudtext ? 'på' : 'av');
 }
+// Övningens slut: inget sparas och inget rapporteras till kriget. Resultatet går tillbaka till den som startade övningen.
+function slutOvning() {
+  var b = MK.betyg(S), s = b.stat, x = { stadat: OVSAKER.filter(function (k) { return stad.klar[k]; }).length, av: OVSAKER.length }, r = ov.slut(b, x); zon = null; camMal = helCam();
+  MU._ovres = { grad: b.grad, ratt: s.ratt, raddad: s.raddad || 0, stadat: x.stadat, stok: s.stok + s.letat, onodiga: s.fel_atgard };
+  $('mk-res').innerHTML = '<div class="mh-dag">' + ov.rubrik + '</div><h2 style="border:0;font-size:26px">' + r.titel + '</h2>' + r.text.map(function (t) { return '<p class="mh-text">' + t + '</p>'; }).join('') +
+    '<p class="m-liten">Fel som uppstod: ' + s.fel + ' · du hittade och åtgärdade: ' + s.ratt + ' · Tomás fick gripa in: ' + (s.raddad || 0) + ' · onödiga åtgärder: ' + s.fel_atgard + ' · undanröjt före avgång: ' + x.stadat + ' av ' + x.av + '.</p>' +
+    '<button class="knapp gron" data-mk="ovklar">Vidare ›</button><button class="knapp" data-mk="igen">Kör provturen en gång till</button>';
+  $('mk-res').style.display = ''; ljudTyst(); if (FT.Ljud) FT.Ljud.fanfar();
+}
+function lamnaOvning(res) { var cb = klarCb; ljudTyst(); S = null; ov = null; klarCb = null; $('mk-res').style.display = 'none'; if (cb) cb(res); else FT.UI.tillKampanj(); }
 function slut() {
+  if (ov) { slutOvning(); return; }
   var b = MK.betyg(S), g = b.grad; zon = null; camMal = helCam();
   if (FT.UI.sparaRes) FT.UI.sparaRes('riachuelo_maskin', g);
   try { localStorage.setItem('falttag_riachuelo_maskin', JSON.stringify(b)); } catch (e) {}
@@ -315,15 +332,16 @@ MU.init = function () {
     if (b.dataset.mk === 'tillbaka') tittaPa(null);
     else if (b.dataset.mk === 'lara') { for (var aid in stad.anim) { stad.klar[aid] = true; stad.gjort.push(aid); } stad.anim = {}; stad.vald = null; stad.drag = null; lage = 'lara'; tittaPa(null); hud(); }
     else if (b.dataset.mk === 'stada') { lage = 'stad'; lyssnar = null; tittaPa(null); hud(); }
+    else if (b.dataset.mk === 'start' && ov) { lage = 'spel'; S = MK.nytt({ niva: 0, seed: TEST ? 4242 : undefined, stad: stad.klar, ovning: true }); ovSagt = {}; tittaPa(null); toast(ov.startText, 'bra'); hud(); }
     else if (b.dataset.mk === 'start') { var sen = MK.stadSen(stad.klar); senastKlar = {}; for (var kid in stad.klar) senastKlar[kid] = true; lage = 'spel'; S = MK.nytt({ niva: FT.UI.niva(), seed: TEST ? 4242 : undefined, stad: stad.klar, sen: sen }); tittaPa(null); toast(sen ? MK.klocka(sen) + '. Yberá kastar loss ' + (sen === 1 ? 'en minut' : sen + ' minuter') + ' efter de andra. Kommendör Meza vill vara framme medan det är mörkt.' : '02.00. Flottan kastar loss från Humaitá. Kommendör Meza vill vara framme medan det är mörkt.', 'bra'); hud(); }
     else if (b.dataset.prov) { var L = { fart: 0.8, pysPack: 0, pysFlans: 0, ventil: false, knaster: 0.12, koka: 0, gnisselGlid: 0, gnisselVev: 0, knack: 0, pump: true, knarr: 0 }, p = b.dataset.prov;
       if (p === 'torr_glid') L.gnisselGlid = 1; if (p === 'torr_vev') L.gnisselVev = 1; if (p === 'blot_ved') L.knaster = 1; if (p === 'lacka_pack') L.pysPack = 1; if (p === 'knack') L.knack = 1; if (p === 'pump') L.pump = false;
       lyssnar = { L: L, till: tid + 5 }; toast('Lyssna: ' + MK.FEL[p].ljud.toLowerCase() + '.', ''); }
     else if (b.dataset.atg) { if (MK.atgard(S, b.dataset.atg)) { if (FT.Ljud) FT.Ljud.klick(); panel(); var vant = setInterval(function () { if (!S || !S.pagaende) { clearInterval(vant); panel(); } }, 250); } }
   });
-  $('mk-res').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; $('mk-res').style.display = 'none'; if (b.dataset.mk === 'igen') MU.starta(klarCb); else if (b.dataset.mk === 'del2') { ljudTyst(); S = null; FT.ResaUI.starta(); } else { ljudTyst(); S = null; FT.UI.tillKampanj(); } });
+  $('mk-res').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; $('mk-res').style.display = 'none'; if (b.dataset.mk === 'ovklar') lamnaOvning(MU._ovres); else if (b.dataset.mk === 'igen' && ov) MU.starta(klarCb, { ovning: ov }); else if (b.dataset.mk === 'igen') MU.starta(klarCb); else if (b.dataset.mk === 'del2') { ljudTyst(); S = null; FT.ResaUI.starta(); } else { ljudTyst(); S = null; FT.UI.tillKampanj(); } });
   $('mk-lt').onclick = function () { ljudtext = !ljudtext; panel(); hud(); };
-  $('mk-ut').onclick = function () { ljudTyst(); S = null; $('mk-res').style.display = 'none'; FT.UI.tillKampanj(); };
+  $('mk-ut').onclick = function () { if (ov) { lamnaOvning(null); return; } ljudTyst(); S = null; $('mk-res').style.display = 'none'; FT.UI.tillKampanj(); };
   window.addEventListener('resize', function () { if ($('s-maskin').style.display !== 'none') { storlek(); camMal = zon ? zonCam(ZON[zon]) : helCam(); } });
 };
 MU._test = { S: function () { return S; }, titta: tittaPa, rita: rita, steg: function (n, dt) { for (var i = 0; i < n; i++) MU.steg(dt); }, start: function () { if (lage === 'stad') $('mk-panel').querySelector('[data-mk=lara]').click(); $('mk-panel').querySelector('[data-mk=start]').click(); }, stad: function () { return stad; }, stada: function (ids) { (ids || Object.keys(MK.STAD)).forEach(function (id) { if (!stad.klar[id]) { stad.klar[id] = true; stad.gjort.push(id); stad.lektion = id; } }); panel(); hud(); }, glom: function () { senastKlar = null; }, lage: function () { return lage; }, kamera: function () { if (camMal) { cam.x = camMal.x; cam.y = camMal.y; cam.z = camMal.z; camMal = null; } } };

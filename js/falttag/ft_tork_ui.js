@@ -12,9 +12,17 @@ var WX0 = -10, WX1 = 430, WY0 = -34, WY1 = 250;
 TU.sparad = function () { try { return JSON.parse(localStorage.getItem(NYCKEL)); } catch (e) { return null; } };
 function spara(r) { try { localStorage.setItem(NYCKEL, JSON.stringify({ D: D, q: r.q, tid: r.tid, plagg: r.plagg })); } catch (e) {} }
 
-TU.oppna = function (klar) {
-  tillbaka = klar || null;
-  var s = TU.sparad(); D = s && s.D ? TK.kopiera(s.D) : TK.ny(); hist = []; V = null; res = null; hint = '';
+// Övningen (resan till Chile): ov = { t: { klyka1, klyka2, sla, pala, prova, provar, holl, rasade, vidare } }. Ritbordet är tomt från början,
+// tipsen följer det som byggs, och efter två ras får man gå vidare ändå.
+var ov = null, ovMiss = 0;
+function ovTips() {
+  if (!ov) return '';
+  var kl = D.stanger.filter(function (s) { return TK.MAT[s.mat].klyka; }).length, pl = TK.hangPlagg(D).length, pal = D.noder.filter(function (n) { return n.pala; }).length, t = ov.t;
+  return res ? (res.holl ? t.holl : ovMiss >= 2 ? t.vidare : t.rasade) : V ? t.provar : kl < 1 ? t.klyka1 : kl < 2 ? t.klyka2 : !pl ? t.sla : pal < 2 ? t.pala : t.prova;
+}
+TU.oppna = function (klar, opt) {
+  tillbaka = klar || null; ov = opt && opt.ovning ? opt.ovning : null; ovMiss = 0;
+  var s = TU.sparad(); D = s && s.D && !ov ? TK.kopiera(s.D) : TK.ny(); hist = []; V = null; res = null; hint = '';
   FT.UI.visa('s-tork'); storlek(); panel(); rita();
 };
 
@@ -111,12 +119,14 @@ function hantera(ev) {
     if (e.t === 'knack') ljud('small'); else if (e.t !== 'lera') ljud('klang');
   });
 }
-function klart() { res = TK.bedom(D, V); ljud(res.holl ? 'flagga' : 'fel'); panel(); rita(); }
+function klart() { res = TK.bedom(D, V); if (ov && !res.holl) ovMiss++; ljud(res.holl ? 'flagga' : 'fel'); panel(); rita(); }
 function byggOm() { V = null; res = null; panel(); rita(); }
 function anvand() {
-  if (!res || !res.holl) return;
-  spara(res); var r = res, cb = tillbaka; V = null; res = null;
-  if (window.Pulsen && window.PulsenUI && PulsenUI.pa) Pulsen.signal('tork');
+  if (!res || (!res.holl && !(ov && ovMiss >= 2))) return;
+  var gammal = ov ? TU.sparad() : null;
+  if (res.holl && (!gammal || !(gammal.q > res.q))) spara(res);      // övningen skriver aldrig över en bättre ritning
+  var r = res, cb = tillbaka, ovn = !!ov; V = null; res = null; ov = null;
+  if (!ovn && window.Pulsen && window.PulsenUI && PulsenUI.pa) Pulsen.signal('tork');
   if (cb) cb(r); else FT.UI.tillKampanj();
 }
 
@@ -129,7 +139,7 @@ function panel() {
   });
   $('t-palett').innerHTML = h;
   var info = TK.MAT[verktyg] ? TK.MAT[verktyg].text + ' Dra för att lägga ut.' : verktyg === 'surra' ? 'Tryck på en knutpunkt för att surra den med rep. Surrade punkter glider inte isär. Tar ' + TK.TID.surra + ' minut per punkt.' : verktyg === 'pala' ? 'Tryck på en fot för att slå ner den i marken. En nedslagen stolpe står upprätt av sig själv, tills den belastas för hårt i sidled.' : 'Tryck på en stång för att ta bort den.';
-  $('t-info').innerHTML = hint ? '<span class="brad">' + hint + '</span>' : info;
+  $('t-info').innerHTML = (ov ? '<div class="ov-tips">' + ovTips() + '</div>' : '') + (hint ? '<span class="brad">' + hint + '</span>' : info);
   var plagg = TK.hangPlagg(D).length;
   $('t-stat').textContent = 'Byggtid för ett kompani ≈ ' + TK.byggtid(D) + ' min · plats för ' + plagg + ' plagg';
   if (res) {
@@ -137,7 +147,7 @@ function panel() {
       (res.holl ? '<div class="m-liten">Betyg för lägret: <b>' + Math.round(res.q * 100) + ' av 100</b></div>' : '');
   } else $('t-res').innerHTML = V ? '<div class="m-liten">Tvätten hängs på. Om en stund kommer en vindby …</div>' : '';
   $('t-prova').style.display = V ? 'none' : ''; $('t-bygg').style.display = V && V.klar ? '' : 'none';
-  $('t-anv').style.display = res && res.holl ? '' : 'none'; $('t-anv').textContent = tillbaka ? 'Använd i lägret' : 'Spara som ritning';
+  $('t-anv').style.display = res && (res.holl || (ov && ovMiss >= 2)) ? '' : 'none'; $('t-anv').textContent = ov ? (res && res.holl ? 'Vidare ›' : 'Vidare ändå ›') : tillbaka ? 'Använd i lägret' : 'Spara som ritning';
   $('t-angra').disabled = !!V || !hist.length; $('t-rensa').disabled = !!V;
 }
 
@@ -217,7 +227,7 @@ TU.init = function () {
   $('t-prova').onclick = prova; $('t-bygg').onclick = byggOm; $('t-anv').onclick = anvand;
   $('t-angra').onclick = function () { if (hist.length) { D = JSON.parse(hist.pop()); panel(); rita(); } };
   $('t-rensa').onclick = function () { if (D.stanger.length) { minns(); D = TK.ny(); panel(); rita(); } };
-  $('t-tillbaka').onclick = function () { var cb = tillbaka; V = null; res = null; if (cb) cb(null); else FT.UI.tillKampanj(); };
+  $('t-tillbaka').onclick = function () { var cb = tillbaka; V = null; res = null; ov = null; if (cb) cb(null); else FT.UI.tillKampanj(); };
   window.addEventListener('resize', function () { if ($('s-tork').style.display !== 'none') { storlek(); rita(); } });
 };
 TU._test = { D: function () { return D; }, satt: function (x) { D = x; panel(); rita(); }, prova: prova, res: function () { return res; }, anvand: anvand };

@@ -95,6 +95,17 @@ var N = [
     tal: function () { var t = FT.TAL && FT.TAL.scen ? FT.TAL.scen('Introt').map(function (r) { return r.id; }) : []; t.push('krig_prolog_1'); return t; },
     egenText: [PROLOG_SLUT],
     svar: 'Krita på svarta tavlan, animerat. Spelaren ska förstå vad Paraguay var före kriget och vad som gick förlorat: skuldfriheten, järnvägen, industrin och en stor del av landet. Järnvägsstationen i Asunción ska vara med, där vagnarna står kvar men spåren är borta. Det ska märkas att landet gjorde något rätt, utan att López glorifieras. Byggt.',
+    till: function () { return 'chile'; } },
+  // Första uppdraget, och spelets övning: resan till Chile sju månader före kriget (ft_chile.js). maste = går inte att gå förbi första gången.
+  { id: 'chile', akt: 0, typ: 'scen', spel: 'chile', maste: true, namn: 'Resan till Chile', datum: 'april 1864, sju månader tidigare', ym: [1864, 11],
+    kort: 'Sju månader innan ångaren fördes in till Asunción var det ännu fred, och du red över Anderna med fyra soldater för att tala med Chiles president. Det mesta du behöver kunna i kriget fick du pröva där först.',
+    text: ['Sju månader innan ångaren fördes in till Asunción var det ännu fred, och du red över Anderna med fyra soldater för att tala med Chiles president.', 'Det blev tre dagar i Santiago och Valparaíso: ett samtal, en ångslup som inte ville gå, en torkställning på en strand, en övning med lösa skott och en med bomullssäckar. Och på en krog i hamnen satt en man med två svärd.'],
+    svar: 'Spelets första uppdrag är en resa till Chile i april 1864, och den går inte att hoppa över första gången. Där prövas varje sorts moment i lugn och ro: samtalet med president Pérez, som efter varje svar säger varför det var bra eller dåligt, en ångslup (maskinrummet), en torkställning (lägret), en fältövning med lösa skott (slagen) och bomullssäckar mot Esmeralda (sjöslaget). På en krog i Valparaíso sluter sig Takeda till styrkan. Ingenting går att misslyckas med. Ett gott samtal ger en poäng i Diplomati. Presidenten, järnvägen, Chinchaöarna, Esmeralda, Williams och kadetten Prat är historia; gudsonen Tomás och övningarna är påhittade. Byggt.',
+    efter: function (S, g, x, not) {
+      K.laga(S); var d = S.mom.chile; if (!d || !d.klar) return;
+      S.flag.chile = true; not.push('Takeda rider med er hem över Anderna.');
+      if (d.samtal >= 6) poang(S, 'dipl', 1, not, 'presidenten i Santiago minns ett gott samtal');
+    },
     till: function () { return 'val_ns'; } },
   { id: 'val_ns', akt: 0, typ: 'val', namn: 'Norr eller söder?', datum: 'december 1864', ym: [1864, 12],
     kort: 'Armén står redo. Mato Grosso i norr, eller Paraguays vänner i Uruguay i söder?',
