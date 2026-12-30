@@ -1,5 +1,11 @@
 # Tutorialen: två utvecklare, två skolor
 
+> **Valet är gjort: C.** Skaparen valde den 30 december 2026 den korta resan med övningarna som inbjudningar, och minnen från Chile i kriget. Så är det byggt, och hur det fungerar står i [CHILE.md](CHILE.md). Resten av den här filen är underlaget för valet, kvar som det skrevs.
+>
+> Byggt: kärnan på åtta berättelsedelar (knappt tjugo minuter i uppläsningstakt), nio inbjudningar, berättelser som tål ett nej, och ett minne före första momentet av varje slag i kriget.
+>
+> Inte gjort av det utvecklarna föreslog: hjälpen i källaren kommer fortfarande efter två och en halv minut, matchen börjar inte med ledda steg, och de tre knepen mot lögner finns inte som ett kort att ta fram. Matchen mot Mardones erbjuds som minne när Åskstenen börjar, inte precis före närstriden.
+
 Skaparen bad om två spelutvecklare med var sin skola, som får säga vad de tycker om den utfyllda resan till Chile på grenen `utfylld-tutorial`. Därefter ska det väljas hur tutorialen ska se ut.
 
 Sixten och Mira finns inte. De är skrivna av Claude, som också har byggt det de bedömer, och det ska läsas med den vetskapen. Det de pekar på i spelet finns, och siffrorna går att kontrollera i [CHILE.md](CHILE.md). Tiderna är uppskattade ur textmängd och övningarnas längd. Ingen människa har spelat de nya delarna.

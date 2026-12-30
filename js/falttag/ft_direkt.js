@@ -4,6 +4,7 @@
      falttag.html?moment=kolera             ett av krigets moment (namnen i FT.Mo.FILER)
      falttag.html?moment=officer&m=duarte   med mottagare: ordern (duarte, estigarribia) och sändebuden (peru, bolivia, chile, ecuador)
      falttag.html?moment=chile&steg=3       resan till Chile från en viss del (1 är den första)
+     falttag.html?moment=chile&minne=lakare en enda övning ur resan, så som den spelas som ett minne i kriget
      falttag.html?moment=slut&m=svard       ett av sluten (svard, bordet, folket, mildare, historia)
      falttag.html?moment=prolog | marsch | maskin | resa | sjoslag | jakt | verkstad | lager | askstenen | narstrid
      falttag.html?slag=tuyuti               ett slag (ft_ui.js)
@@ -14,7 +15,7 @@
 'use strict';
 var FT = window.FT, q = location.search, m = /[?&]moment=([a-z_0-9]+)/.exec(q); if (!m || !FT) return;
 function par(n) { var r = new RegExp('[?&]' + n + '=([a-z_0-9]+)').exec(q); return r ? r[1] : null; }
-var id = m[1], mott = par('m'), steg = par('steg');
+var id = m[1], mott = par('m'), steg = par('steg'), minne = par('minne');
 function hem() { if (FT.UI && FT.UI.tillKampanj) FT.UI.tillKampanj(); }
 var EGNA = {
   prolog: function () { FT.Krita.prolog({ knapp: 'Tillbaka ›' }); },
@@ -41,7 +42,7 @@ function start() {
     if (EGNA[id]) { EGNA[id](); return; }
     if (!FT.Mo || !FT.Mo.finns(id) || !FT.KrigUI || !FT.KrigUI.spelaFritt) { okant(id); return; }
     var n = steg ? Math.max(0, parseInt(steg, 10) - 1) : null;
-    FT.KrigUI.spelaFritt(id, mott, n != null ? { steg: n } : null);
+    FT.KrigUI.spelaFritt(id, mott, id === 'chile' && minne ? { minne: minne } : n != null ? { steg: n } : null);
     // Resan till Chile frågar var den ska börja. Står delen i adressen väljs den åt spelaren.
     if (id === 'chile' && n != null) { var forsok = 0, t = setInterval(function () { var b = document.querySelector('.mo-blad .mo-val[data-i="' + n + '"]'); if (b) { clearInterval(t); b.click(); } else if (++forsok > 60 || document.querySelector('.sg-rad')) clearInterval(t); }, 100); }
   } catch (e) { if (window.console) console.error(e); okant(id); }

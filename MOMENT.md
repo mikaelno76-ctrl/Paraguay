@@ -28,11 +28,20 @@ Alla adresser i den här filen öppnades i en webbläsare den 30 december 2026 u
 
 ## 2. Resan till Chile (spelets övning)
 
+Resan har en kort kärna som alltid spelas (elitstyrkan, presidenten, Takeda på krogen och hemresan) och nio övningar som är inbjudningar. Den som tackar nej får frågan en gång till i kriget, som ett minne från Chile. Se `docs/CHILE.md`.
+
 | Moment | Adress | Vad spelaren gör | Ritfiler |
 |---|---|---|---|
-| **Resan till Chile** | `falttag.html?moment=chile` (meny) eller `falttag.html?moment=chile&steg=1` till `steg=12` | Tolv delar i följd. Varannan är en berättelse i text över en målad bild, varannan en övning i ett av krigets moment. Steg: 1 samtalet med presidenten, 2 tåget, 3 ångslupen, 4 stranden, 5 torkställningen, 6 krogen med Takeda, 7 rådgivaren och ordern, 8 Playa Ancha, 9 fältövningen, 10 bukten, 11 bomullssäckarna, 12 hemresan. | `ft_chile_rit.js`: nio platser (passet över Anderna, presidentens rum, tåget på viadukten, hamnen i Valparaíso, stranden, krogen, Playa Ancha, bukten, kajen om kvällen) och figurerna. Övningarna ritas av momenten de övar: maskinrummet, verkstaden, slagen och sjöslaget. |
+| **Resan till Chile** | `falttag.html?moment=chile` (meny) eller `falttag.html?moment=chile&steg=1` till `steg=20` | Läser och väljer i berättelsedelarna, över en målad bild. Vid varje inbjudan: ja eller nej. Delarna står i tabellen nedan. | `ft_chile_rit.js`: nio platser (passet över Anderna, presidentens rum, tåget på viadukten, hamnen i Valparaíso, stranden, krogen, Playa Ancha, bukten, kajen om kvällen) och figurerna. `ft_chile_rit2.js`: lägret i Cerro León, rådgivarnas rum, sjuksalen, porträtten i ram och de rörliga gestalterna i presentationen. |
+| **Elitstyrkan presenterar sig** | `falttag.html?moment=chile&steg=1` | Ser och lyssnar. López och sedan de fem, en i taget, med porträtt och en rörlig bild av det de är bäst på. | `ft_chile_rit2.js` |
+| **Rådgivarna som var tjuvar** | `falttag.html?moment=chile&minne=logn` | Lyssnar på tre rådgivare och pekar ut den som ljuger, i tre varv. | `ft_chile_rit2.js` (rummet och de tre) |
+| **Källaren under La Moneda** (3D) | `falttag.html?moment=chile&minne=kallare` | Går själv i första person med lykta och krita, hittar vinkistan och hittar ut igen sedan facklorna har slocknat. | `js/aventyr/av_kallare.js` *(regler i samma fil)*, med `av_skytte.js` och `av_natur.js` |
+| **Tre sängar** | `falttag.html?moment=chile&minne=lakare` | Läser symtom, slår i läkarboken och svarar på sex frågor om sjukdomar och smittvägar. | `ft_chile_rit2.js` (sjuksalen), `ft_chile_lakare.js` (bladet med frågorna) |
+| **Bloom mot Mardones** (3D) | `falttag.html?moment=chile&minne=vakten` | En vänskapsmatch i närstriden, utan blod och vapen, i förmiddagsljus vid bukten. | `js/narstrid/arkad_ovning.js` (dagsljuset och havet), i övrigt som närstriden i avsnitt 8 |
+| **Rådgivaren och ordern** | `falttag.html?moment=chile&minne=order` | Skriver en lapp till ett sändebud och en order till en officer, och får höra vad som fattades. | `ft_chile_order.js` (ett blad med text, ingen bild) |
+| Övningarna i krigets egna moment | `falttag.html?moment=chile&minne=maskin` (också `tork`, `slag`, `sjo`) | Ångslupen, torkställningen, fältövningen och bomullssäckarna: samma moment som i kriget, i ett övningsläge. | Ritas av momenten de övar: maskinrummet, verkstaden, slagen och sjöslaget |
 
-På grenen `utfylld-tutorial` har resan tjugo delar, med elitstyrkans presentation, en källare i 3D och en vänskapsmatch. Den är inte inslagen i `main`. Se `docs/CHILE.md` på den grenen.
+Delarna i ordning (`steg=`): 1 elitstyrkan, 2 samtalet med presidenten, 3 rådgivarna, 4 myntvalven, 5 källaren, 6 sjukhuset, 7 tre sängar, 8 tåget, 9 ångslupen, 10 stranden, 11 torkställningen, 12 krogen med Takeda, 13 rådgivaren och ordern, 14 Playa Ancha, 15 fältövningen, 16 presidentens vakt, 17 Bloom mot Mardones, 18 bukten, 19 bomullssäckarna, 20 hemresan. Kärnan är 1, 2, 8, 10, 12, 14, 18 och 20.
 
 ## 3. Slag, marsch och läger
 

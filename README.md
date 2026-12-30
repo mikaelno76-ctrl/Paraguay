@@ -18,7 +18,7 @@ trädet i [docs/KRIGETS_TRAD.md](docs/KRIGETS_TRAD.md), där det också står va
 
 ## Första uppdraget: resan till Chile
 
-Direkt efter prologen kommer en resa till Chile i april 1864, sju månader före kriget. Den är spelets övning: ett samtal där Chiles president förklarar varje svar, en ångslup, en torkställning, en fältövning med lösa skott och en sjöövning med bomullssäckar. Den går inte att hoppa över första gången, men ingenting i den går att misslyckas med. Se `docs/CHILE.md`.
+Direkt efter prologen kommer en resa till Chile i april 1864, sju månader före kriget. Den har en kort kärna som alltid spelas: elitstyrkan presenterar sig, ett samtal där Chiles president förklarar varje svar, Takeda på krogen och hemresan. Allt annat är inbjudningar som går att tacka nej till: tre rådgivare som ljuger, en källare i 3D, tre sjuksängar, en ångslup, en torkställning, en order, en fältövning, en vänskapsmatch och en sjöövning med bomullssäckar. Det man tackade nej till erbjuds en gång till i kriget, som ett minne från Chile, precis före det första momentet av samma slag. Resan går inte att hoppa över första gången, men ingenting i den går att misslyckas med. Se `docs/CHILE.md`.
 
 ## Sidorna (ligger i rotmappen)
 | Fil | Vad |

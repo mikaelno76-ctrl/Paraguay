@@ -1,5 +1,6 @@
-// node test/chile_utfylld_test.js – den utfyllda resan till Chile (grenen utfylld-tutorial):
-// de nya delarnas manus hänger ihop, lektionerna går alltid att komma igenom, och källarens karta har en väg in och ut.
+// node test/chile_utfylld_test.js – resan till Chile med inbjudningar:
+// de nya delarnas manus hänger ihop, lektionerna går alltid att komma igenom, källarens karta har en väg in och ut,
+// varje övning är en inbjudan som tål ett nej, och minnena i kriget pekar på moment som finns.
 globalThis.window = globalThis;
 var fs = require('fs'), path = require('path'), J = path.join(__dirname, '..', 'js', 'falttag'), fel = 0;
 ['ft_febrar.js', 'ft_chile_manus.js', 'ft_chile_manus2.js', 'ft_chile_lakare.js'].forEach(function (f) { require(path.join(J, f)); });
@@ -65,5 +66,36 @@ koll('matchens kort och slutord finns', C.VAKTEN.kort.rad.length === 3 && C.VAKT
 var chjs = fs.readFileSync(path.join(__dirname, '..', 'js', 'falttag', 'ft_chile.js'), 'utf8'), kui = fs.readFileSync(path.join(__dirname, '..', 'js', 'falttag', 'ft_krig_ui.js'), 'utf8');
 var nyckel = (chjs.match(/var NYCKEL = '(\w+)'/) || [])[1], laser = (kui.match(/function chileSteg\(\) \{ var p = las\('(\w+)'\)/) || [])[1];
 koll('krigsskärmen läser samma sparpunkt som resan skriver, och ett nytt krig tar bort den', !!nyckel && nyckel === laser && kui.indexOf("localStorage.removeItem('" + nyckel + "')") >= 0, nyckel + ' / ' + laser);
+
+// ── Inbjudningarna ──
+var karna = C.DELAR.filter(function (d) { return !d.bjud; }).map(function (d) { return d.id; }), B = C.BJUD, O = C.ORDNING;
+koll('kärnan är åtta delar som alltid spelas, och ingen av dem är en övning', karna.join() === 'styrkan,ankomst,slupen,stranden,krogen,faltet,bukten,hem' && C.DELAR.every(function (d) { return d.typ !== 'ovning' || d.bjud; }), karna.join());
+koll('nio inbjudningar, i resans ordning', O.join() === 'logn,kallare,lakare,maskin,tork,order,slag,vakten,sjo' && Object.keys(B).sort().join() === O.slice().sort().join(), O.join());
+var halta = O.filter(function (g) { var b = B[g]; return !(b.namn && b.ja && b.nej && b.ja !== b.nej && b.minne && b.minne.length && b.plats && (b.iForra ? !b.text : b.text && b.text.length >= 2)); });
+koll('varje inbjudan har ett ja, ett nej, en plats och en ram för minnet', !halta.length, halta.join());
+var delarna = {}; C.DELAR.forEach(function (d, i) { if (d.bjud) (delarna[d.bjud] = delarna[d.bjud] || []).push(i); });
+koll('delarna i en inbjudan ligger intill varandra och slutar i övningen', O.every(function (g) { var l = delarna[g]; return l[l.length - 1] - l[0] === l.length - 1 && (g === 'logn' || C.DELAR[l[l.length - 1]].typ === 'ovning'); }));
+var inne = O.filter(function (g) { return B[g].iForra; });
+koll('frågor som ställs i delen före har en berättelse ur kärnan före sig, och delen frågar', inne.join() === 'maskin,tork,slag,sjo' && inne.every(function (g) { var fore = C.DELAR[delarna[g][0] - 1]; return delarna[g].length === 1 && fore.typ === 'saga' && !fore.bjud && kod.indexOf("bjud('" + g + "')") > 0; }), inne.join());
+koll('det som lånas till frågan sägs inte en gång till efter ett ja', B.logn.text.length === 3 && B.logn.text[0] === C.LOGN.rummet.text[0] && /rummet\.text\.slice\(2\)/.test(kod) && B.kallare.text.length === 3 && B.kallare.text[2] === C.KALLARE.trappan.text[2] && /trappan\.text\.slice\(3\)/.test(kod) &&
+  B.vakten.text.length === 2 && B.vakten.text[1] === C.VAKTEN.angen.text[1] && /angen\.text\.slice\(2\)/.test(kod) && B.order.text.length === 2 && B.order.text[1] === C.ORDER.intro[1] && /fran: minne \? 0 : C\.BJUD\.order\.text\.length/.test(kod));
+koll('berättelsen efter ett nej förutsätter inte att övningen gjordes', ['maskin', 'tork', 'slag'].every(function (g) { return B[g].avbojt && kod.indexOf('C.BJUD.' + g + '.avbojt') > 0; }) && /st\.val\.maskin === 'nej'/.test(kod) && /st\.val\.tork === 'nej'/.test(kod) && /st\.val\.slag === 'nej'/.test(kod));
+koll('avskedet räknar upp det som gjordes: de fyra gamla övningarna ger den gamla meningen ordagrant', C.hemRad({ maskin: 1, tork: 1, slag: 1, sjo: 1 }) === C.HEM.kajen.text[1] && C.hemRad({}) === C.HEM2.inget && /president och genomskådat en ficktjuv\. Allt/.test(C.hemRad({ logn: 1 })));
+var alla = {}; O.forEach(function (g) { alla[g] = 1; });
+koll('den som gjorde allt får höra alla nio, och kortet hemma har en rad för var och en', O.every(function (g) { return C.hemRad(alla).indexOf(C.HEM2.gjort[g]) > 0 && C.SLUTKORT2.rad[g]; }) && /kommer tillbaka som ett minne/.test(C.SLUTKORT2.rest));
+koll('den gamla sparpunkten gäller inte för den nya resan, men nyckeln heter som förut', /var NYCKEL = 'falttag_chile_v1', VER = 2/.test(kod) && /p\.v === VER/.test(kod) && /las\('falttag_chile_v1'\); return p && p\.v === 2/.test(kui));
+
+// ── Minnena i kriget ──
+['ft_regler.js', 'ft_ai.js', 'ft_scen.js', 'ft_tal_data.js', 'ft_krig.js'].forEach(function (f) { require(path.join(J, f)); });
+var K = FT.Krig, CHM = eval((kui.match(/var CHM = (\[[\s\S]*?\n\]);/) || [0, '[]'])[1]), ordn = K.NODER.map(function (n) { return n.id; });
+koll('varje inbjudan har ett minne i kriget, och bara ett', CHM.map(function (m) { return m.id; }).sort().join() === O.slice().sort().join(), CHM.length + ' minnen');
+var borta = []; CHM.forEach(function (m) { (m.nod || []).forEach(function (id) { if (ordn.indexOf(id) <= ordn.indexOf('chile')) borta.push(id); }); (m.upp || []).forEach(function (id) { if (!K.UPPDRAG.some(function (u) { return u.id === id; })) borta.push(id); }); if (!(m.nod || m.upp || []).length) borta.push(m.id); });
+koll('minnena pekar på noder efter resan och på uppdrag som finns', !borta.length, borta.join());
+function nodSpel(id) { return K.nod(id).spel; } function uppMom(id) { return K.UPPDRAG.filter(function (u) { return u.id === id; })[0].moment; }
+function chm(id) { return CHM.filter(function (m) { return m.id === id; })[0]; }
+koll('varje minne ligger före ett moment av samma slag', chm('order').nod.every(function (n) { return nodSpel(n) === 'officer'; }) && nodSpel(chm('lakare').nod[0]) === 'kolera' && chm('maskin').nod[0] === 'riachuelo' && chm('sjo').nod[0] === 'riachuelo' &&
+  chm('slag').nod.every(function (n) { return FT.SCEN[n] && !FT.SCEN[n].ovning; }) && chm('slag').nod.length === Object.keys(FT.SCEN).filter(function (k) { return !FT.SCEN[k].ovning; }).length && nodSpel(chm('tork').nod[0]) === 'marsch' &&
+  uppMom(chm('kallare').upp[0]) === 'askstenen' && uppMom(chm('vakten').upp[0]) === 'askstenen' && uppMom(chm('logn').upp[0]) === 'typen');
+koll('krigsskärmen spelar minnet i fritt läge och märker ut var det erbjöds', /minne: id, fritt: true/.test(kui) && /S\.flag\.chm = var0/.test(kui) && /data-ku="chm"/.test(kui) && /data-kr="chm"/.test(kui));
 console.log(fel ? '\n' + fel + ' fel.' : '\nAllt gick igenom.');
 if (fel) process.exit(1);
