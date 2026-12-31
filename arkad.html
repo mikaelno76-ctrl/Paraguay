@@ -2,6 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
+<script src="js/sprak.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#0b0606">
 <meta name="mobile-web-app-capable" content="yes">
@@ -30,13 +31,13 @@
   .liten { font-size: 12px; color: #8d7a66; }
 </style>
 <!-- three.js för 3D-läget, lokal kopia (r128) så det funkar även med svajig mobiltäckning -->
-<script src="js/lib/three.min.js"></script>
+<script>SKRIPT('js/lib/three.min.js')</script>
 <!-- Samma närstridskod som i det stora spelet -->
-<script src="js/narstrid/ladda_narstrid.js"></script>
+<script>SKRIPT('js/narstrid/ladda_narstrid.js')</script>
 <!-- Svenska röster (ljudfiler i ljud/roster/ eller talsyntes) -->
-<script src="js/narstrid/arkad_roster.js"></script>
+<script>SKRIPT('js/narstrid/arkad_roster.js')</script>
 <!-- Arkadskalet: helskärm, pekknappar, egen HUD -->
-<script src="js/narstrid/arkad_lage.js"></script>
+<script>SKRIPT('js/narstrid/arkad_lage.js')</script>
 </head>
 <body>
 
@@ -79,65 +80,6 @@
   </div>
 </div>
 
-<script>
-  var HJALTAR = [
-    { key: 'bloom',    namn: 'Sargento "Bloom"',    bild: 'portraits/elite/bloom.jpg',    text: 'Sundar-bryn. Slår först, tänker aldrig.' },
-    { key: 'gomez',    namn: 'Capitana Gómez',      bild: 'portraits/elite/gomez.jpg',    text: '"La Residente". Dissar dig medan hon bryter ditt ben.' },
-    { key: 'villalba', namn: 'Cabo Villalba',       bild: 'portraits/elite/villalba.jpg', text: 'Liten, snabb och genuint obehaglig.' },
-    { key: 'rojas',    namn: 'Teniente Rojas',      bild: 'portraits/elite/rojas.jpg',    text: 'Officer. Har läst reglementet. Bryr sig inte.' },
-    { key: 'arandu',   namn: 'Payé Arandú',         bild: 'portraits/elite/arandu.jpg',   text: 'Schaman med kniv. Andarna är på hans sida.' },
-    { key: 'takeda',   namn: '"Sensei" Takeda',     bild: 'portraits/takeda.jpg',         text: 'Samuraj på fel kontinent. Har sake med sig.' }
-  ];
-  var vald = { hjalte: 'bloom', bana: 'jungle' };
-
-  function visa(id) {
-    document.querySelectorAll('.skarm').forEach(function (s) { s.classList.toggle('syns', s.id === id); });
-  }
-  function ritaHjaltar() {
-    var box = document.getElementById('hjaltar');
-    box.innerHTML = HJALTAR.map(function (h) {
-      return '<button class="hjalte' + (h.key === vald.hjalte ? ' vald' : '') + '" onclick="valjHjalte(\'' + h.key + '\')">' +
-             '<img src="' + h.bild + '" alt="" onerror="this.style.visibility=\'hidden\'"><div><b>' + h.namn + '</b><span>' + h.text + '</span></div></button>';
-    }).join('');
-  }
-  function valjHjalte(k) { vald.hjalte = k; ritaHjaltar(); }
-  function valjBana(b) {
-    vald.bana = b;
-    document.getElementById('b-jungle').classList.toggle('vald', b === 'jungle');
-    document.getElementById('b-pampas').classList.toggle('vald', b === 'pampas');
-  }
-
-  function helskarm() {
-    var d = document.documentElement;
-    var req = d.requestFullscreen || d.webkitRequestFullscreen;
-    if (req && !document.fullscreenElement) {
-      try {
-        var p = req.call(d, { navigationUI: 'hide' });
-        if (p && p.then) p.then(function () {
-          if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
-        }).catch(function () {});
-      } catch (e) {}
-    }
-  }
-
-  function kor() {
-    var EM = window.EliteMelee;
-    if (!document.getElementById('use3d').checked || !window.THREE) { EM.webglEnabled = false; EM.webglMode = 'classic2d'; }
-    else { EM.webglEnabled = true; EM.webglMode = 'full3d'; }
-    helskarm();
-    visa('');
-    Arkad.start(vald.hjalte, vald.bana);
-  }
-
-  Arkad.onMenu = function () { visa('s-val'); };
-  Arkad.onVictory = function () {
-    document.getElementById('seger-text').textContent = vald.bana === 'pampas'
-      ? 'El Lobizón är besegrad. Pampan är fri. Gauchona går hem och gråter.'
-      : 'El Pombero fick till slut sin sake. Katakomberna är tysta. Nästan.';
-    visa('s-seger');
-  };
-
-  ritaHjaltar();
-</script>
+<script>SKRIPT('js/sidor/arkad.js')</script>
 </body>
 </html>

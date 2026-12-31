@@ -2,6 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="UTF-8">
+<script src="js/sprak.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#060806">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,14 +13,6 @@
 </head>
 <body>
 <!-- Elituppdraget Åskstenen fristående. I kriget körs samma kod inne i falttag.html. -->
-<script src="js/state.js"></script>
-<script src="js/falttag/ft_tal.js"></script>
-<script src="js/aventyr/av_bas.js"></script>
-<script>
-(function start() {
-  var m = /[?&]fran=(\w+)/.exec(location.search);
-  AV.starta({ fristaende: true, fran: m && AV.ORDNING.indexOf(m[1]) >= 0 ? m[1] : null, klar: function (res) { AV.resultat = res; if (!AV.TEST) { if (res === null) location.href = 'falttag.html'; else start(); } } });
-})();
-</script>
+<script>SKRIPT('js/state.js', 'js/falttag/ft_tal.js', 'js/aventyr/av_bas.js', 'js/sidor/askstenen.js')</script>
 </body>
 </html>

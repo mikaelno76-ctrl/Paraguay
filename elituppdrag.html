@@ -2,34 +2,26 @@
 <html lang="sv">
 <head>
     <meta charset="UTF-8">
+<script src="js/sprak.js"></script>
     <title>Paraguay 1864 - Elituppdrag 3D (Komplett Modulär Version)</title>
     <!-- 1. Kampanjdata -->
-    <script src="js/state.js"></script>
+    <script>SKRIPT('js/state.js')</script>
 
     <!-- 2. Miljötextur-moduler -->
-    <script src="js/texturer/djungeltextur.js"></script>
-    <script src="js/texturer/bergstextur.js"></script>
-    <script src="js/texturer/stadstextur.js"></script>
+    <script>SKRIPT('js/texturer/djungeltextur.js', 'js/texturer/bergstextur.js', 'js/texturer/stadstextur.js')</script>
 
     <!-- 3. Fiende-moduler -->
-    <script src="js/uppdrag/fiende_conquistador.js"></script>
-    <script src="js/uppdrag/fiende_jaguar.js"></script>
-    <script src="js/uppdrag/fiende_lonnmordare.js"></script>
+    <script>SKRIPT('js/uppdrag/fiende_conquistador.js', 'js/uppdrag/fiende_jaguar.js', 'js/uppdrag/fiende_lonnmordare.js')</script>
 
     <!-- 4. Artefakter & Förstapersonsvapen -->
-    <script src="js/uppdrag/artefakter.js"></script>
-    <script src="js/uppdrag/vapen_sprites.js"></script>
+    <script>SKRIPT('js/uppdrag/artefakter.js', 'js/uppdrag/vapen_sprites.js')</script>
 
     <!-- 5. Spelmotor & Grupp -->
-    <script src="js/uppdrag/elite_squad.js"></script>
-    <script src="js/uppdrag/elite_map.js"></script>
+    <script>SKRIPT('js/uppdrag/elite_squad.js', 'js/uppdrag/elite_map.js')</script>
 
     <!-- 6. Närstriden (Sangre, Barro y Caña) – samma kod som i test_arena.html.
          three.js ger 3D-figurer och ligger i spelet, så att de syns även utan internet. -->
-    <script src="js/lib/three.min.js"></script>
-    <script src="js/narstrid/ladda_narstrid.js"></script>
-
-    <script src="js/uppdrag/elite_raycaster.js"></script>
+    <script>SKRIPT('js/lib/three.min.js', 'js/narstrid/ladda_narstrid.js', 'js/uppdrag/elite_raycaster.js')</script>
     <style>
         body {
             margin: 0;
@@ -220,19 +212,6 @@
     </div>
 </div>
 
-<script>
-window.onload = function() {
-    window.EliteRaycaster.init();
-};
-</script>
-<script src="js/uppdrag/elite_sniper.js"></script>
-<script src="js/pulsen.js"></script>
-<script src="js/pulsen_besok.js"></script>
-<script src="js/pulsen_ui.js"></script>
-<script>
-// Pulsen: att ge sig ut på ett elituppdrag är ett val för svärdet
-if (window.Pulsen && PulsenUI.pa) Pulsen.signal('elit');
-PulsenUI.tillampa();
-</script>
+<script>SKRIPT('js/sidor/elituppdrag.js', 'js/uppdrag/elite_sniper.js', 'js/pulsen.js', 'js/pulsen_besok.js', 'js/pulsen_ui.js', 'js/sidor/elituppdrag_2.js')</script>
 </body>
 </html>

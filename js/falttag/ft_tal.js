@@ -73,7 +73,7 @@ T.ko = function (ids, farsk) {
 // Läs upp en rad som spelet visar, om den finns inspelad. Texten slås upp i ljud/tal/textindex.json.
 var index = null, indexLaddas = null;
 function norm(t) { return String(t).toLowerCase().replace(/[^a-z0-9åäöéñáíóúü]/g, ''); }
-T.index = function () { return indexLaddas || (indexLaddas = fetch(MAPP + 'textindex.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) { index = j; return j; })); };
+T.index = function () { return indexLaddas || (indexLaddas = fetch(MAPP + (window.SPRAK === 'es' ? 'textindex_es.json' : 'textindex.json')).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) { index = j; return j; })); };
 T.idFor = function (text) { return index ? index[norm(text)] || null : null; };
 // Ett stycke som är hopsatt av flera inspelade meningar: hitta dem som ingår, i den ordning de står.
 var nycklar = null;

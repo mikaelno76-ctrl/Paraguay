@@ -16,7 +16,7 @@ while ((m = re.exec(filer))) skal.push(m[1]);
 var egnaBlock = (dir.match(/var EGNA = \{[\s\S]*?\n\};/) || [''])[0], egna = [], re2 = /\n  (\w+): function/g;
 while ((m = re2.exec(egnaBlock))) egna.push(m[1]);
 koll('momentskalet och direktstarten går att läsa', skal.length >= 20 && egna.length >= 8, skal.length + ' moment i skalet, ' + egna.length + ' egna starter');
-koll('direktstarten laddas sist på krigssidan', /ft_direkt\.js"><\/script>\s*<\/body>/.test(html));
+koll('direktstarten laddas sist på krigssidan', /ft_direkt\.js'\)<\/script>\s*<\/body>/.test(html));
 
 var adr = [], re3 = /`falttag\.html\?moment=([a-z_0-9]+)[^`]*`/g; while ((m = re3.exec(kat))) adr.push(m[1]);
 var okanda = adr.filter(function (a) { return skal.indexOf(a) < 0 && egna.indexOf(a) < 0; });

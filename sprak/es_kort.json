@@ -1,0 +1,254 @@
+{
+ "*": {
+  " av ": " de ",
+  " och ": " y ",
+  " och $1": " y $1",
+  " minut": " minuto",
+  " minuter": " minutos",
+  " kompaniet": " compañía",
+  " kompanier": " compañías",
+  " dag": " día",
+  " dagar": " días",
+  " sekunder": " segundos",
+  ", men ": ", pero ",
+  " vid ": " en ",
+  " argument": " argumentos",
+  " saknas": " falta",
+  " namn": " nombre",
+  " ryttare": " jinetes",
+  " kanoner": " cañones",
+  " tur": " turno",
+  " turer": " turnos",
+  " vakt": " guardia",
+  " vakter": " guardias",
+  " kajman": " yacaré",
+  " kajmaner": " yacarés",
+  " av 3 · ": " de 3 · ",
+  " av 3": " de 3",
+  " av 8": " de 8",
+  " av 3.</p><div class=\"pr-bord\">": " de 3.</p><div class=\"pr-bord\">",
+  ", samt ": ", además de ",
+  ", varav ": ", de ellos ",
+  "(prefers-reduced-motion: reduce)": "(prefers-reduced-motion: reduce)",
+  "top:": "top:",
+  "%;background:": "%;background:",
+  "<<<": "<<<"
+ },
+ "js/aventyr/av_skytte.js": {
+  " kvar": " restantes"
+ },
+ "js/falttag/ft_bord_logik.js": {
+  ", kallas ": ", llamado ",
+  "?sover": "duerme"
+ },
+ "js/falttag/ft_chile.js": {
+  " · inbjudan": " · invitación"
+ },
+ "js/falttag/ft_direkt.js": {
+  "slutet ": "el final "
+ },
+ "js/falttag/ft_febrar_ui.js": {
+  " <span class=\"fe-tal\">(dag ": " <span class=\"fe-tal\">(día ",
+  " sjuka · ": " enfermos · "
+ },
+ "js/falttag/ft_festen.js": {
+  "§eldarna": "los fogones",
+  "§musiken": "la música",
+  "§kanonskotten": "los cañonazos",
+  "§och": "y",
+  "§vaktposterna": "los centinelas",
+  "§storbrasor": "hogueras grandes",
+  "§halmgubbar": "muñecos de paja",
+  "§luntor": "mechas"
+ },
+ "js/falttag/ft_kanoter.js": {
+  "De ": "Los ",
+  "Du": "El sargento"
+ },
+ "js/falttag/ft_kolera_ui.js": {
+  " · dag ": " · día ",
+  " arbetslag": " cuadrillas",
+  " friska · ": " sanos · ",
+  " sjuka · ": " enfermos · ",
+  "tre": "tres",
+  "två": "dos",
+  "trä": "trä"
+ },
+ "js/falttag/ft_krig_ui.js": {
+  "<span class=\"kr-marke kr-skiss\">skiss</span>": "<span class=\"kr-marke kr-skiss\">boceto</span>",
+  "<span class=\"kr-marke kr-utkast\">utkast</span>": "<span class=\"kr-marke kr-utkast\">borrador</span>",
+  " lagda": " puestos",
+  "</b></span><span>fienden <b>": "</b></span><span>el enemigo <b>",
+  " (skadad)": " (herido)",
+  "kr-klar\">spelbart": "kr-klar\">jugable",
+  "kr-skiss\">skiss": "kr-skiss\">boceto",
+  "</b><span class=\"kr-marke kr-utkast\">utkast</span>": "</b><span class=\"kr-marke kr-utkast\">borrador</span>",
+  "<span class=\"medalj m-lysande\">sett</span>": "<span class=\"medalj m-lysande\">visto</span>",
+  " <span class=\"kr-marke kr-skiss\">skiss</span>": " <span class=\"kr-marke kr-skiss\">boceto</span>",
+  "<span class=\"kr-marke kr-utkast\">utkast</span></h1>": "<span class=\"kr-marke kr-utkast\">borrador</span></h1>",
+  "Nu": "Ahora",
+  "lyckades": "salió bien",
+  "misslyckades": "fracasó",
+  "lyckades, men dyrt": "salió bien, pero caro"
+ },
+ "js/falttag/ft_lappar.js": {
+  "<button class=\"mo-b\" data-l=\"ta\">Ta ": "<button class=\"mo-b\" data-l=\"ta\">Tomar ",
+  "\">Ta ": "\">Tomar "
+ },
+ "js/falttag/ft_marsch_ui.js": {
+  "</b> friska <span class=\"m-sjuk\">": "</b> sanos <span class=\"m-sjuk\">",
+  " sjuka</span></div>": " enfermos</span></div>",
+  "<div class=\"m-liten\">feber ": "<div class=\"m-liten\">fiebre ",
+  " · dysenteri ": " · disentería ",
+  " · silver ": " · plata ",
+  " om ": " en ",
+  " · borta ": " · perdidos ",
+  "</b><span>nya sjuka</span><i>feber ": "</b><span>enfermos nuevos</span><i>fiebre ",
+  ", moral ": ", moral ",
+  ", seger ": ", victoria ",
+  ", taktisk ": ", táctica ",
+  " · vid ": " · en ",
+  " krav": " se exige",
+  " till": " más",
+  "?lugn": "tranquilas",
+  "?orolig": "inquietas",
+  "?farlig": "peligrosas",
+  "god": "buena",
+  "godtagbar": "aceptable"
+ },
+ "js/falttag/ft_natten.js": {},
+ "js/falttag/ft_officer.js": {
+  " augusti": " de agosto",
+  " september": " de septiembre"
+ },
+ "js/falttag/ft_officer_ui.js": {
+  " stranden · ": " · ",
+  " man": " hombres"
+ },
+ "js/falttag/ft_pampan.js": {
+  " timmar</div><div class=\"sg-text\">": " horas</div><div class=\"sg-text\">",
+  " · dammet ": " · el polvo "
+ },
+ "js/falttag/ft_passagen.js": {
+  "§trossen": "el cabo",
+  "§skorstenen": "la chimenea",
+  "§styrhytten": "la timonera",
+  " pansarskepp": " acorazados",
+  "trossen": "el cabo",
+  "skorstenen": "la chimenea",
+  "styrhytten": "la timonera",
+  "luckan": "la escotilla",
+  "?det": "él",
+  "?de": "ellos"
+ },
+ "js/falttag/ft_prat.js": {},
+ "js/falttag/ft_regler.js": {
+  ": kartrad ": ": fila del mapa "
+ },
+ "js/falttag/ft_resa_ui.js": {
+  " · omkring ": " · alrededor de ",
+  " fartyg": " buques",
+  " om ": " en ",
+  " klar</div><h2 style=\"border:0;margin:6px 0\">": " lista</div><h2 style=\"border:0;margin:6px 0\">",
+  "eldkraft": "potencia de fuego",
+  "fart": "velocidad",
+  "?igenom": "pasó"
+ },
+ "js/falttag/ft_scen.js": {
+  "/2 · hemma ": "/2 · en casa ",
+  "slutet av maj 1866 (hypotetiskt)": "fines de mayo de 1866 (hipotético)",
+  "maj–jun 1867": "may–jun 1867"
+ },
+ "js/falttag/ft_sjoslag_ui.js": {
+  " kastade ": " lanzó ",
+  " · klockan ": " · hora ",
+  " (sjunker)": " (se hunde)",
+  " (grund)": " (varado)",
+  " · hjul −": " · ruedas −"
+ },
+ "js/falttag/ft_sjukhus.js": {},
+ "js/falttag/ft_tork_ui.js": {
+  " plagg": " prendas",
+  " av 100</b></div>": " de 100</b></div>",
+  " (max)": " (máx.)"
+ },
+ "js/falttag/ft_ui.js": {
+  "De ": "Los ",
+  " prestige)": " de prestigio)",
+  " nedtryckta": " aplastada",
+  " drar …": " juega…",
+  " · regn": " · lluvia",
+  " · lera": " · barro",
+  ", fienden ": ", el enemigo ",
+  " (och ": " (y ",
+  " drar": " juega",
+  ", alliansen ": ", la alianza ",
+  "på": "activado",
+  "av": "desactivado",
+  "snabbt": "rápido",
+  "normalt": "normal",
+  "hypotetiskt": "hipotético",
+  "ANFALL": "ATACAR"
+ },
+ "js/falttag/ft_maskin_ui.js": {
+  "?på": "sí",
+  "?av": "no"
+ },
+ "js/pulsen.js": {
+  "steg ": "pasos ",
+  "redan ": "ya "
+ },
+ "falttag.html": {
+  "Stäng": "Cerrar"
+ },
+ "js/falttag/ft_krig.js": {
+  "januari": "enero",
+  "februari": "febrero",
+  "mars": "marzo",
+  "april": "abril",
+  "maj": "mayo",
+  "juni": "junio",
+  "juli": "julio",
+  "augusti": "agosto",
+  "september": "septiembre",
+  "oktober": "octubre",
+  "november": "noviembre",
+  "december": "diciembre",
+  "augusti–18 september 1865": "agosto–18 de septiembre de 1865",
+  "slutet av maj 1866": "fines de mayo de 1866",
+  "juli–augusti 1868": "julio–agosto de 1868",
+  "sommaren 1867": "mediados de 1867"
+ },
+ "js/falttag/ft_marsch.js": {
+  "januari": "enero",
+  "februari": "febrero",
+  "mars": "marzo",
+  "april": "abril",
+  "maj": "mayo",
+  "juni": "junio",
+  "juli": "julio",
+  "augusti": "agosto",
+  "september": "septiembre",
+  "oktober": "octubre",
+  "november": "noviembre",
+  "december": "diciembre"
+ },
+ "js/pulsen_ui.js": {
+  "januari": "enero",
+  "februari": "febrero",
+  "mars": "marzo",
+  "april": "abril",
+  "maj": "mayo",
+  "juni": "junio",
+  "juli": "julio",
+  "augusti": "agosto",
+  "september": "septiembre",
+  "oktober": "octubre",
+  "november": "noviembre",
+  "december": "diciembre"
+ },
+ "js/falttag/ft_maskin.js": {
+  "?dem": "ambas herramientas",
+  "?den": "la herramienta"
+ }
+}

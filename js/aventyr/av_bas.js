@@ -14,7 +14,7 @@
 'use strict';
 var AV = window.AV = window.AV || {};
 var BAS = (document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, '');   // …/js/aventyr/
-var ROT = BAS.replace(/js\/aventyr\/$/, '');
+var ROT = BAS.replace(/(es\/)?js\/aventyr\/$/, ''), SPR = /es\/js\/aventyr\/$/.test(BAS) ? 'es/' : '';      // den spanska versionens skript ligger i es/js, men bilder och bibliotek är gemensamma
 AV.ROT = ROT;
 var q = location.search;
 AV.TEST = /[?&]test=1/.test(q);
@@ -44,13 +44,13 @@ AV.ladda = function (vid) {
   if (laddat) return laddat;
   fore = Array.prototype.slice.call(document.body.children).filter(function (e) { return e.id !== 'av-rot' && e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE'; });
   window.NARSTRID_LAT = true;
-  laddat = skript(ROT + 'js/narstrid/ladda_narstrid.js').then(function () {
+  laddat = skript(ROT + SPR + 'js/narstrid/ladda_narstrid.js').then(function () {
     var l = [];
     if (!window.THREE) l.push(ROT + 'js/lib/three.min.js');
     l = l.concat(window.EliteMelee && window.EliteMelee.advanceGauntlet ? [] : window.NARSTRID_FILER);
-    if (!window.ArkadRoster) l.push(ROT + 'js/narstrid/arkad_roster.js');
-    if (!window.Arkad) l.push(ROT + 'js/narstrid/arkad_lage.js');
-    if (!window.ArkadOvning) l.push(ROT + 'js/narstrid/arkad_ovning.js');      // vänskapsmatchen på resan till Chile
+    if (!window.ArkadRoster) l.push(ROT + SPR + 'js/narstrid/arkad_roster.js');
+    if (!window.Arkad) l.push(ROT + SPR + 'js/narstrid/arkad_lage.js');
+    if (!window.ArkadOvning) l.push(ROT + SPR + 'js/narstrid/arkad_ovning.js');      // vänskapsmatchen på resan till Chile
     ['av_ljud', 'av_manus', 'av_figur', 'av_natur', 'av_flod_logik', 'av_flod', 'av_skytte', 'av_djungel', 'av_tempel', 'av_kallare', 'av_eld', 'av_final'].forEach(function (f) { l.push(BAS + f + '.js'); });
     return iFoljd(l, vid);
   });

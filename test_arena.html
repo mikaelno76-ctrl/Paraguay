@@ -2,6 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
+<script src="js/sprak.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elite Melee – testarena</title>
 <style>
@@ -15,10 +16,10 @@
   label { color: #d6c2a0; }
 </style>
 <!-- three.js för 3D-läget. Ligger i spelet, så att det fungerar även utan internet. -->
-<script src="js/lib/three.min.js"></script>
+<script>SKRIPT('js/lib/three.min.js')</script>
 
 <!-- Alla närstridsfiler laddas i rätt ordning av en och samma fil (delas med elituppdrag.html). -->
-<script src="js/narstrid/ladda_narstrid.js"></script>
+<script>SKRIPT('js/narstrid/ladda_narstrid.js')</script>
 </head>
 <body>
 <div id="start">
@@ -30,15 +31,6 @@
   </div>
   <label><input type="checkbox" id="use3d" checked> 3D-figurer (kräver three.js)</label>
 </div>
-<script>
-  function go(biome) {
-    document.getElementById('start').style.display = 'none';
-    const EM = window.EliteMelee;
-    EM.campaignBiome = biome;
-    if (!document.getElementById('use3d').checked || !window.THREE) { EM.webglEnabled = false; EM.webglMode = 'classic2d'; }
-    EM.initAudio();
-    EM.startAmbush('bloom');
-  }
-</script>
+<script>SKRIPT('js/sidor/test_arena.js')</script>
 </body>
 </html>
