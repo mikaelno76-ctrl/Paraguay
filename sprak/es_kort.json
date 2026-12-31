@@ -304,7 +304,8 @@
  },
  "js/aventyr/av_bas.js": {
   "?av": "desactivado",
-  "simma": "nadar"
+  "simma": "nadar",
+  "spring": "correr"
  },
  "js/falttag/ft_kolera.js": {
   "1:a": "1.ª",

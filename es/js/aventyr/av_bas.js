@@ -426,7 +426,7 @@ AV.styrning = function (id) {
     skytte: [['Pulgar izquierdo', 'caminar; arrastra lejos para correr'], ['Pulgar derecho', 'mirar alrededor'], ['Disparar', 'arrastra el botón para apuntar al mismo tiempo'], ['Arma', 'cambiar de arma'], ['Cargar', 'recargar']]
   } : {
     flod: [['W A S D o flechas', 'nadar'], ['Barra espaciadora', 'mantén apretada para sumergirte'], ['F o clic izquierdo', 'cortar con el cuchillo; aprieta rápido cuando te agarren'], ['Mayúsculas', 'nadar con impulso, pero salpica']],
-    skytte: [['W A S D', 'caminar'], ['Mayúsculas', 'spring'], ['El ratón', 'mirar y disparar, botón derecho para apuntar'], ['1 a 4 o la rueda', 'cambiar de arma'], ['R', 'recargar']]
+    skytte: [['W A S D', 'caminar'], ['Mayúsculas', 'correr'], ['El ratón', 'mirar y disparar, botón derecho para apuntar'], ['1 a 4 o la rueda', 'cambiar de arma'], ['R', 'recargar']]
   };
   var l = t[id === 'flod' ? 'flod' : 'skytte'];
   return '<table>' + l.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>';
