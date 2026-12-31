@@ -31,31 +31,31 @@ var FT = window.FT, Mo = FT.Mo, U = Mo.U, F = FT.SjFigur, e = U.esc, GY = 520, B
 Mo.spel.sjukhuset = function (opt) {
   var M, S, slag, sk = 1, ox = 0, oy = 0, VB = 500, VY0 = 60, KX = 500, sk0 = 1, oy0 = 0, topp = 46, sh0 = 600;
   var MAN = FT.SJUKHUS.rader, PEK = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
-  var NAMN = { sergeant: 'Sergeanten' }, DELNAMN = { vag: 'bakvägen', kok: 'köket', fange: 'den sista britsen', port: 'bakdörren', lager: 'det brasilianska lägret' };
+  var NAMN = { sergeant: 'El sargento' }, DELNAMN = { vag: 'el camino de atrás', kok: 'la cocina', fange: 'el último camastro', port: 'la puerta de atrás', lager: 'el campamento brasileño' };
 
   // ═════════ Berättelsen, steg för steg. Texterna ligger i ft_sjukhus_manus.js; här står bara vad som händer. ═════════
-  var HALL = PEK ? 'Håll fingret mot skärmen' : 'Håll musknappen eller mellanslag nedtryckt', KVAR = PEK ? 'Håll kvar fingret mot skärmen' : 'Håll kvar musknappen eller mellanslag';
+  var HALL = PEK ? 'Mantén el dedo en la pantalla' : 'Mantén apretado el botón del ratón o la barra espaciadora', KVAR = PEK ? 'Sigue con el dedo en la pantalla' : 'Sigue apretando el botón del ratón o la barra espaciadora';
   var HAK = { ut3: function () { M.ljud.fjarran(1.5); S.skak = 1; S.blixt = 1; }, port5: function () { S.sida = 1; S.pt = 0; } };       // det som händer när en viss rad visas
   function manus() {
     function knaP() { return { vem: 'pojke', varv: 4, del: 'kna' }; }
     return [
       { del: 'sal', scen: 'sal', rader: ['in1', 'in2', 'in3'] },
-      { scen: 'sal', spel: 'val', instr: 'Tre barn sitter på bänken. ' + (PEK ? 'Tryck' : 'Klicka') + ' på det som Gómez ska ta hand om först.' },
+      { scen: 'sal', spel: 'val', instr: 'Tres niños están sentados en el banco. ' + (PEK ? 'Toca' : 'Haz clic en') + ' lo que Gómez debe atender primero.' },
       { scen: 'sal', om: function () { return S.tystForst; }, rader: ['tystforst'] },
-      { scen: 'band', om: function () { return !S.tystForst; }, spel: 'band', p: knaP, instr: 'Linda knät. Dra runt det, varv efter varv, inom det ljusa bandet.' },
+      { scen: 'band', om: function () { return !S.tystForst; }, spel: 'band', p: knaP, instr: 'Venda la rodilla. Arrastra alrededor, vuelta tras vuelta, dentro de la franja clara.' },
       { scen: 'sal', om: function () { return !S.tystForst; }, in: function () { S.klara.pojke = true; S.blek = 1; }, rader: ['blek1', 'blek2'] },
-      { scen: 'band', spel: 'band', p: function () { return { vem: 'tyst', varv: S.tystForst ? 5 : 7, del: 'arm', darrar: !S.tystForst }; }, instr: 'Linda armen. Dra runt den, varv efter varv, inom det ljusa bandet.' },
+      { scen: 'band', spel: 'band', p: function () { return { vem: 'tyst', varv: S.tystForst ? 5 : 7, del: 'arm', darrar: !S.tystForst }; }, instr: 'Venda el brazo. Arrastra alrededor, vuelta tras vuelta, dentro de la franja clara.' },
       { scen: 'sal', in: function () { S.klara.tyst = true; S.blek = 0; }, rader: ['ont1', 'ont2', 'ont3'] },
-      { scen: 'band', om: function () { return S.tystForst; }, spel: 'band', p: knaP, instr: 'Nu knät. Varv efter varv, inom det ljusa bandet.' },
+      { scen: 'band', om: function () { return S.tystForst; }, spel: 'band', p: knaP, instr: 'Ahora la rodilla. Vuelta tras vuelta, dentro de la franja clara.' },
       { scen: 'sal', in: function () { S.klara.pojke = true; S.klara.liten = true; }, rader: ['ut1', 'ut2', 'ut3', 'ut4'] },
-      { del: 'vag', scen: 'vag', spel: 'ga', instr: HALL + ' för att gå. Släpp där det är lera, så går Bloom försiktigt.' },
+      { del: 'vag', scen: 'vag', spel: 'ga', instr: HALL + ' para caminar. Suelta donde haya barro, y Bloom irá con cuidado.' },
       { scen: 'vag', in: function () { S.framme = 1; S.dist = 1; }, rader: ['as1', 'as2'] },
       { del: 'kok', scen: 'kok', kam: 560, in: function () { S.kok = 'kopp'; S.kt = 0; S.koppar = 8; S.koppT = 1.0; }, rader: ['kok1', 'kok2', 'kok3', 'kok4', 'kok5'] },
       { scen: 'kok', kam: 560, in: function () { S.kok = 'vagg'; S.kt = 0; S.koppar = 0; S.koppT = 0.5; }, rader: ['vagg'] },
-      { scen: 'kok', kam: 560, spel: 'hand', instr: 'Du är Bloom.', knapp: 'Lägg handen på hennes axel' },
+      { scen: 'kok', kam: 560, spel: 'hand', instr: 'Eres Bloom.', knapp: 'Pon la mano en su hombro' },
       { scen: 'kok', kam: 540, in: function () { S.kok = 'hand'; S.kt = 0; }, rader: ['hand'] },
       { scen: 'kok', kam: 500, in: function () { S.kok = 'famn'; S.kt = 0; }, rader: ['kast'] },
-      { scen: 'kok', kam: 500, spel: 'famn', instr: 'Du är Bloom. ' + KVAR + ', så länge hon behöver.' },
+      { scen: 'kok', kam: 500, spel: 'famn', instr: 'Eres Bloom. ' + KVAR + ', todo el tiempo que ella necesite.' },
       { scen: 'kok', kam: 520, in: function () { S.kok = 'efter'; S.kt = 0; }, rader: ['efter'] },
       { scen: 'ogon', rader: ['ogon'] },
       { scen: 'kok', kam: 640, in: function () { S.kok = 'reser'; S.kt = 0; }, rader: ['reser'] },
@@ -63,7 +63,7 @@ Mo.spel.sjukhuset = function (opt) {
       { del: 'fange', scen: 'sal', kam: 660, in: function () { S.fange = 1; }, rader: ['fange1', 'fange2', 'fange3'] },
       { scen: 'sal', kam: 660, in: function () { S.fange = 2; }, rader: ['fange4'] },
       { del: 'port', scen: 'port', in: function () { S.port = 0; S.rsteg = 0; S.sett = 0; S.sida = 0; }, rader: ['port1', 'alto'] },
-      { scen: 'port', spel: 'rojas', instr: 'Du är Rojas. ' + HALL + ' för att gå fram mot dem.' },
+      { scen: 'port', spel: 'rojas', instr: 'Eres Rojas. ' + HALL + ' para avanzar hacia ellos.' },
       { scen: 'port', in: function () { S.port = 1; S.rsteg = 1; }, rader: ['port2'] },
       { scen: 'port', kam: 300, rader: ['port3', 'fangen'] },
       { scen: 'port', kam: 660, in: function () { S.sett = 1; S.pt = 0; }, rader: ['port4', 'port5'] },
@@ -131,10 +131,10 @@ Mo.spel.sjukhuset = function (opt) {
   function vidare() { var B = S.B; if (!B || !B.rader || M.paus || M.slut || S.t < 0.3) return; S.r++; S.t = 0; if (S.r >= B.rader.length) nasta(); else rad(); }
   function slut() {
     if (M.slut) return; glom(); tystna(); M.dom('');
-    M.klar({ grad: 'seger', tyst: true, rubrik: 'Ingen blev kvar', igen: false, vanta: 900, data: { tystForst: S.tystForst, halkat: S.halkat }, rader: [
-      S.tystForst ? 'Capitana Gómez såg den som var tyst.' : 'Den som var tyst fick vänta. Han klarade sig ändå.',
-      'I verkligheten brann sjukhuset i Piribebuy den 12 augusti 1869, med sårade kvar därinne. I Paraguay berättas det att greven av Eu gav ordern. Brasilianska historiker menar att elden spred sig från striden.',
-      'Den här kvällen har aldrig funnits. Den är spelets önskan om hur det kunde ha gått.'] });
+    M.klar({ grad: 'seger', tyst: true, rubrik: 'Nadie se quedó atrás', igen: false, vanta: 900, data: { tystForst: S.tystForst, halkat: S.halkat }, rader: [
+      S.tystForst ? 'La capitana Gómez vio al que callaba.' : 'El que callaba tuvo que esperar. Aun así salió adelante.',
+      'En la realidad, el hospital de Piribebuy ardió el 12 de agosto de 1869, con heridos adentro. En el Paraguay se cuenta que la orden la dio el conde d\'Eu. Historiadores brasileños sostienen que el fuego se extendió desde el combate.',
+      'Esta noche nunca existió. Es el deseo del juego de cómo pudo haber sido.'] });
   }
 
   // ═════════ Ljudet: regn, kanoner långt borta, porslin, steg. Ingen musik. ═════════
@@ -170,11 +170,11 @@ Mo.spel.sjukhuset = function (opt) {
     if (b.hall && b.vinkel >= 2 * Math.PI) laggVarv(b);
   }
   function laggVarv(b) {
-    var med = b.sum / Math.max(0.001, b.vikt), typ = med < TR ? 'hart' : med > LO ? 'lost' : 'bra', del = b.p.del === 'kna' ? 'knät' : 'armen';
+    var med = b.sum / Math.max(0.001, b.vikt), typ = med < TR ? 'hart' : med > LO ? 'lost' : 'bra', del = b.p.del === 'kna' ? 'la rodilla' : 'armen';
     b.vinkel = 0; b.prov = 0; b.hall = 0; b.sum = 0; b.vikt = 0;
-    if (typ === 'lost') { b.hint = 4; b.glid = 0.7; S.undertext = 'För löst, det glider av. Håll dig närmare ' + del + '.'; M.ljud.brus(0.2, 900, 0.8, 0.03); ruta(); return; }
+    if (typ === 'lost') { b.hint = 4; b.glid = 0.7; S.undertext = 'Muy floja, se resbala. Mantente más cerca de ' + del + '.'; M.ljud.brus(0.2, 900, 0.8, 0.03); ruta(); return; }
     b.lagda.push(typ); b.varv++; M.ljud.brus(0.16, 1800, 1.2, 0.05);
-    if (typ === 'hart') { b.gnyr = 1; b.hint = 4; S.undertext = (b.p.vem === 'tyst' ? 'Han drar efter andan. ' : 'Aj! ') + 'För hårt. Ta ut svängarna lite.'; ruta(); }
+    if (typ === 'hart') { b.gnyr = 1; b.hint = 4; S.undertext = (b.p.vem === 'tyst' ? 'Contiene el aliento. ' : '¡Ay! ') + 'Muy apretada. Abre un poco las vueltas.'; ruta(); }
     else if (S.undertext) { S.undertext = ''; b.hint = 0; ruta(); }
     if (b.varv >= b.p.varv) { b.klar = 0.001; S.undertext = ''; S.doljInstr = true; ruta(); M.ljud.brus(0.25, 1400, 1, 0.04, 0.12); }
   }
@@ -185,10 +185,10 @@ Mo.spel.sjukhuset = function (opt) {
   function ga(m, dt) {
     var iLera = LERA.some(function (l) { return Math.abs(S.dist - l) < GA.lera; }), fart = S.halls ? GA.fort : GA.sakta;
     if (S.snubbel > 0) { S.snubbel -= dt; fart = 0; }
-    if (!S.vantar && S.dist - S.tak > GA.vanta) { S.vantar = 1; S.undertext = 'Bloom stannar och väntar in Takeda.'; ruta(); }
+    if (!S.vantar && S.dist - S.tak > GA.vanta) { S.vantar = 1; S.undertext = 'Bloom se detiene y espera a Takeda.'; ruta(); }
     else if (S.vantar && S.dist - S.tak < GA.igen) { S.vantar = 0; S.undertext = ''; ruta(); }
     if (S.vantar) fart = 0;
-    if (iLera && S.halls && fart > 0 && !S.nyss) { S.snubbel = 1.4; S.nyss = true; S.halkat++; fart = 0; S.undertext = 'Bloom halkar till i leran, och barnet gnyr. Släpp där det är lera.'; S.hintT = 4.5; ruta(); m.ljud.brus(0.28, 320, 0.8, 0.14, 0, 'lowpass'); m.ljud.brus(0.2, 700, 2, 0.05, 0.04); }
+    if (iLera && S.halls && fart > 0 && !S.nyss) { S.snubbel = 1.4; S.nyss = true; S.halkat++; fart = 0; S.undertext = 'Bloom resbala en el barro, y el niño gime. Suelta donde haya barro.'; S.hintT = 4.5; ruta(); m.ljud.brus(0.28, 320, 0.8, 0.14, 0, 'lowpass'); m.ljud.brus(0.2, 700, 2, 0.05, 0.04); }
     if (!iLera) S.nyss = false;
     if (S.hintT > 0) { S.hintT -= dt; if (S.hintT <= 0 && !S.vantar && S.undertext) { S.undertext = ''; ruta(); } }
     S.fart = fart; S.dist = Math.min(1, S.dist + fart * dt);
@@ -213,7 +213,7 @@ Mo.spel.sjukhuset = function (opt) {
   // ═════════ Bakdörren: Rojas går fram mot gevären ═════════
   var RREP = ['rojas1', 'rojas2', 'rojas3'], RMAL = [0.03, 0.5, 0.97], RPAUS = [3.4, 5.2, 6.5];
   function rojas(m, dt) {
-    if (S.rpaus > 0) { S.rpaus -= dt; if (S.rpaus <= 0) { if (S.rrad >= 2) return nasta(); S.undertext = 'Håll kvar för att gå närmare.'; ruta(); } return; }
+    if (S.rpaus > 0) { S.rpaus -= dt; if (S.rpaus <= 0) { if (S.rrad >= 2) return nasta(); S.undertext = 'Sigue apretando para acercarte.'; ruta(); } return; }
     if (S.halls) { var f0 = S.steg; S.rsteg = Math.min(1, S.rsteg + dt * 0.15); S.steg += dt * 0.45; if (Math.floor(S.steg * 2) !== Math.floor(f0 * 2)) m.ljud.brus(0.1, 300, 1.2, 0.06, 0, 'lowpass'); }
     for (var i = 0; i < 3; i++) if (S.rrad < i && S.rsteg >= RMAL[i]) { S.rrad = i; S.rpaus = RPAUS[i]; S.mellan = RREP[i]; S.doljInstr = true; S.undertext = ''; sag(RREP[i]); ruta(); break; }
   }
@@ -344,7 +344,7 @@ Mo.spel.sjukhuset = function (opt) {
     F.figur(c, 700, GY, H, { vem: 'isabel', vand: -1, armN: [0.5, 1.5], rim: rim(700, LX) });
     morker(c, LX, LYm, 900, 0.5);
     // skriket och snyftningen, som ord i luften
-    if (skrik && (val || S.i === 0)) { c.textAlign = 'center'; c.font = 'italic ' + (17 + Math.sin(t * 13) * 1.5) + 'px Georgia, serif'; c.fillStyle = 'rgba(255,214,170,.92)'; c.fillText('AAJ! Mitt knä!', 436, GY - 262 + Math.sin(t * 9) * 3); c.font = 'italic 13px Georgia, serif'; c.fillStyle = 'rgba(230,220,200,.6)'; c.fillText('snyft', 624, GY - 196); }
+    if (skrik && (val || S.i === 0)) { c.textAlign = 'center'; c.font = 'italic ' + (17 + Math.sin(t * 13) * 1.5) + 'px Georgia, serif'; c.fillStyle = 'rgba(255,214,170,.92)'; c.fillText('¡AAAY! ¡Mi rodilla!', 436, GY - 262 + Math.sin(t * 9) * 3); c.font = 'italic 13px Georgia, serif'; c.fillStyle = 'rgba(230,220,200,.6)'; c.fillText('snyft', 624, GY - 196); }
     if (val) { c.strokeStyle = 'rgba(240,212,138,' + (0.55 + 0.3 * Math.sin(t * 4)) + ')'; c.lineWidth = 2; c.setLineDash([6, 6]); [[462, 'pojke'], [535, 'tyst'], [604, 'liten']].forEach(function (q) { if (q[1] === 'liten' && S.liten) return; c.beginPath(); c.ellipse(q[0], GY - 150, 37, 84, 0, 0, 7); c.stroke(); }); c.setLineDash([]); }
   }
 
@@ -564,8 +564,8 @@ Mo.spel.sjukhuset = function (opt) {
 
   var def = {
     id: 'sjukhuset', titel: 'El hospital de Piribebuy', igen: false,
-    intro: ['Piribebuy, augusti 1869. Staden håller inte en dag till, och på sjukhuset ligger hundratals sårade och sjuka. Doña Isabel har bett om några som kan bära.', 'Här finns ingen strid att vinna och ingenting att räkna. Ta den tid det tar.'],
-    hjalp: [(PEK ? 'Tryck' : 'Klicka') + ' på textrutan, eller var som helst i bilden, för att gå vidare.' + (PEK ? '' : ' Mellanslag går också.'), 'När du ska göra något själv står det i guld under bilden.', 'Du kan lämna när som helst. Spelet minns vilken del du var på.'],
+    intro: ['Piribebuy, agosto de 1869. La ciudad no resiste un día más, y en el hospital hay cientos de heridos y enfermos. Doña Isabel ha pedido a algunos que puedan cargar.', 'Aquí no hay ningún combate que ganar y nada que contar. Tómate el tiempo que haga falta.'],
+    hjalp: [(PEK ? 'Toca' : 'Haz clic en') + ' el cuadro de texto, o cualquier parte de la imagen, para seguir.' + (PEK ? '' : ' También sirve la barra espaciadora.'), 'Cuando tengas que hacer algo tú, se lee en dorado debajo de la imagen.', 'Puedes salir cuando quieras. El juego recuerda en qué parte estabas.'],
     init: function (m) {
       M = m; nytt(); matt(m);
       m.under.onclick = function (ev) { m.ljud.start(); var b = ev.target.closest('[data-a]'); if (!b || m.paus) return; if (b.getAttribute('data-a') === 'vidare') vidare(); else if (b.getAttribute('data-a') === 'knapp' && S.B && S.B.spel === 'hand') { m.ljud.brus(0.18, 500, 0.8, 0.04, 0, 'lowpass'); nasta(); } };
@@ -575,7 +575,7 @@ Mo.spel.sjukhuset = function (opt) {
     stang: function () { tystna(); },
     borja: function (m) {
       var sp = S.sparaPa ? sparat() : null;
-      if (sp) m.kort('<h2>Fortsätta?</h2><p>Förra gången kom du till ' + e(DELNAMN[sp.del]) + '.</p>', [['Fortsätt där', function () { m.fortsatt(); hoppa(sp); }, 'gron'], ['Börja från början', function () { glom(); m.fortsatt(); nasta(); }]]);
+      if (sp) m.kort('<h2>¿Continuar?</h2><p>La última vez llegaste a ' + e(DELNAMN[sp.del]) + '.</p>', [['Continuar ahí', function () { m.fortsatt(); hoppa(sp); }, 'gron'], ['Empezar desde el principio', function () { glom(); m.fortsatt(); nasta(); }]]);
       else nasta();
     },
     steg: function (m, dt) { steg(m, dt); if (!m.ljud.pa && FT.Tal && FT.Tal.spelar()) tystna(); },

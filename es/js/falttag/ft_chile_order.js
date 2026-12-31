@@ -37,9 +37,9 @@ O.utfall = function (ovn, har) {
 };
 O.aiSystem = function (ovn) {
   var X = C()[ovn];
-  return 'Du bedömer en order som en befälhavare år 1864 har skrivit till ' + X.vem + '. Avgör för vart och ett av fyra led om det verkligen står i ordern, uttryckligt nog för att en klok man som aldrig har träffat avsändaren ska veta vad han ska göra. Var sträng men rättvis: ett led räknas bara om det sägs, inte om det går att gissa.\n' +
-    'Leden: ' + X.led.map(function (l) { return '"' + l + '" = ' + X.namn[l]; }).join('; ') + '.\n' +
-    'Svara med enbart JSON: {' + X.led.map(function (l) { return '"' + l + '":true'; }).join(',') + '} med true eller false för varje led.';
+  return 'Evalúas una orden que un comandante escribió en 1864 para ' + X.vem + '. Decide, para cada uno de los cuatro elementos, si de verdad está en la orden, con claridad suficiente para que un hombre sensato que nunca conoció al remitente sepa qué hacer. Sé estricto pero justo: un elemento solo cuenta si se dice, no si se puede adivinar.\n' +
+    'Los elementos: ' + X.led.map(function (l) { return '"' + l + '" = ' + X.namn[l]; }).join('; ') + '.\n' +
+    'Svara med enbart JSON: {' + X.led.map(function (l) { return '"' + l + '":true'; }).join(',') + '} con true o false para cada elemento.';
 };
 
 // ── skärmen ──
@@ -55,37 +55,37 @@ O.oppna = function (klar, opt) {
   function sluta(r) { if (rost) { try { rost.stopp(); } catch (x) {} } B.stang(); klar(r); }
   function visa() {
     var X, h, ovn = steg === 1 || steg === 2 ? 'dipl' : 'strid';
-    if (steg === 0) { h = '<h2>Rådgivaren</h2>' + stycken(C().intro.slice(fran)) + '<div class="mo-kn"><button class="mo-b gron" data-a="fram">Pröva med ett sändebud ›</button></div>'; las(C().intro.slice(fran)); }
+    if (steg === 0) { h = '<h2>El asesor</h2>' + stycken(C().intro.slice(fran)) + '<div class="mo-kn"><button class="mo-b gron" data-a="fram">Probar con un enviado ›</button></div>'; las(C().intro.slice(fran)); }
     else if (steg === 1 || steg === 3) {
       X = C()[ovn]; h = '<h2>' + e(X.rubrik) + '</h2>' + stycken(X.lage) + '<p>' + e(X.uppgift) + '</p><textarea id="co-text" maxlength="600" placeholder="' + e(X.plats) + '">' + e(sista[ovn] || '') + '</textarea>' +
-        '<div class="mo-kn">' + (H && H.kanRost && H.kanRost() ? '<button class="mo-b liten" data-a="mik">🎤 Prata in</button>' : '') + '<button class="mo-b gron" data-a="skicka">' + (ovn === 'dipl' ? 'Ge lappen till Rojas ›' : 'Skicka ryttaren ›') + '</button></div><div id="co-status" class="mo-liten" aria-live="polite"></div>' +
-        '<p class="mo-liten" style="margin-top:14px">Eller ta en färdig, och se vad som händer:</p><div class="mo-kn">' + X.fardiga.map(function (f, i) { return '<button class="mo-b liten" data-a="fardig" data-i="' + i + '">' + e(f[0]) + '</button>'; }).join('') + '</div>';
+        '<div class="mo-kn">' + (H && H.kanRost && H.kanRost() ? '<button class="mo-b liten" data-a="mik">🎤 Dictar</button>' : '') + '<button class="mo-b gron" data-a="skicka">' + (ovn === 'dipl' ? 'Darle el papel a Rojas ›' : 'Enviar al jinete ›') + '</button></div><div id="co-status" class="mo-liten" aria-live="polite"></div>' +
+        '<p class="mo-liten" style="margin-top:14px">O toma una ya escrita, y mira qué pasa:</p><div class="mo-kn">' + X.fardiga.map(function (f, i) { return '<button class="mo-b liten" data-a="fardig" data-i="' + i + '">' + e(f[0]) + '</button>'; }).join('') + '</div>';
       if (!sista[ovn + '_last']) { sista[ovn + '_last'] = 1; las(X.lage); }
     } else if (steg === 2 || steg === 4) {
       X = C()[ovn]; var u = res[ovn];
-      h = '<h2>' + (ovn === 'dipl' ? 'Rojas kommer tillbaka' : 'Kapten Urrutia rapporterar') + '</h2><div class="co-led"><b>Det du skrev:</b> ' + e(sista[ovn]) + '</div>' + stycken(u.rader, 'rep') + stycken([u.dom]) +
+      h = '<h2>' + (ovn === 'dipl' ? 'Rojas vuelve' : 'El capitán Urrutia informa') + '</h2><div class="co-led"><b>Lo que escribiste:</b> ' + e(sista[ovn]) + '</div>' + stycken(u.rader, 'rep') + stycken([u.dom]) +
         '<div class="co-led">' + X.led.map(function (l) { return '<div class="' + (u.har[l] ? 'ja' : 'nej') + '">' + (u.har[l] ? '✓' : '✗') + ' ' + e(X.namn[l].charAt(0).toUpperCase() + X.namn[l].slice(1)) + '</div>'; }).join('') + '</div>' +
-        '<div class="mo-kn">' + (u.n < X.led.length ? '<button class="mo-b" data-a="om">Skriv om den</button>' : '') + '<button class="mo-b gron" data-a="fram">' + (ovn === 'dipl' ? 'Vidare till ordern på fältet ›' : 'Seguir ›') + '</button></div>';
+        '<div class="mo-kn">' + (u.n < X.led.length ? '<button class="mo-b" data-a="om">Escribirla de nuevo</button>' : '') + '<button class="mo-b gron" data-a="fram">' + (ovn === 'dipl' ? 'Seguir a la orden en el campo ›' : 'Seguir ›') + '</button></div>';
       las(u.rader.concat([u.dom]));
-    } else { h = '<h2>Rådgivaren</h2>' + stycken(C().slut) + '<div class="mo-kn"><button class="mo-b gron" data-a="klar">Till Playa Ancha ›</button></div>'; las(C().slut); }
+    } else { h = '<h2>El asesor</h2>' + stycken(C().slut) + '<div class="mo-kn"><button class="mo-b gron" data-a="klar">A Playa Ancha ›</button></div>'; las(C().slut); }
     B.inne.innerHTML = '<div class="co">' + h + '</div>'; B.inne.scrollTop = 0;
   }
   function avgor(ovn, text) {
-    text = String(text || '').trim(); var st = B.inne.querySelector('#co-status'); if (!text) { if (st) st.textContent = 'Skriv något först, eller ta en färdig.'; return; } if (vantar) return;
+    text = String(text || '').trim(); var st = B.inne.querySelector('#co-status'); if (!text) { if (st) st.textContent = 'Primero escribe algo, o toma una ya escrita.'; return; } if (vantar) return;
     sista[ovn] = text;
     function klart(har) { vantar = false; var u = O.utfall(ovn, har); u.har = har; if (!res[ovn] || u.n > res[ovn].basta) u.basta = u.n; else u.basta = res[ovn].basta; res[ovn] = u; steg = ovn === 'dipl' ? 2 : 4; visa(); }
-    if (H && H.finns && H.finns()) { vantar = true; if (st) st.textContent = ovn === 'dipl' ? 'Rojas går ner mot hamnen …' : 'Ryttaren försvinner bakom åsen …';
-      H.fraga(O.aiSystem(ovn), [{ role: 'user', content: 'Ordern:\n<<<\n' + text.slice(0, 600) + '\n>>>' }], { tier: 'default', max: 200 }).then(function (t) { klart(O.fran(H.json(t), ovn)); }).catch(function () { klart(O.tolka(text, ovn)); }); }
+    if (H && H.finns && H.finns()) { vantar = true; if (st) st.textContent = ovn === 'dipl' ? 'Rojas baja hacia el puerto…' : 'El jinete desaparece detrás de la loma…';
+      H.fraga(O.aiSystem(ovn), [{ role: 'user', content: 'La orden:\n<<<\n' + text.slice(0, 600) + '\n>>>' }], { tier: 'default', max: 200 }).then(function (t) { klart(O.fran(H.json(t), ovn)); }).catch(function () { klart(O.tolka(text, ovn)); }); }
     else klart(O.tolka(text, ovn));
   }
-  B = Mo.blad('Resan till Chile · Rådgivaren', { lamna: function () { sluta(null); } });
+  B = Mo.blad('El viaje a Chile · El asesor', { lamna: function () { sluta(null); } });
   B.inne.addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-a]'); if (!b) return; var a = b.getAttribute('data-a'), ovn = steg <= 2 ? 'dipl' : 'strid', ta = B.inne.querySelector('#co-text'); B.ljud.start(); B.ljud.klick();
     if (a === 'fram') { steg++; visa(); }
     else if (a === 'om') { steg--; visa(); }
     else if (a === 'skicka') avgor(ovn, ta.value);
     else if (a === 'fardig') { ta.value = C()[ovn].fardiga[+b.getAttribute('data-i')][1]; avgor(ovn, ta.value); }
-    else if (a === 'mik') { if (rost) { rost.stopp(); return; } var bas = ta.value ? ta.value + ' ' : ''; b.textContent = '⏹ Listo'; rost = H.rost(function (t) { ta.value = bas + t; }, function () { rost = null; b.textContent = '🎤 Prata in'; }, function (f) { rost = null; b.textContent = '🎤 Prata in'; var st = B.inne.querySelector('#co-status'); if (st) st.textContent = f; }); }
+    else if (a === 'mik') { if (rost) { rost.stopp(); return; } var bas = ta.value ? ta.value + ' ' : ''; b.textContent = '⏹ Listo'; rost = H.rost(function (t) { ta.value = bas + t; }, function () { rost = null; b.textContent = '🎤 Dictar'; }, function (f) { rost = null; b.textContent = '🎤 Dictar'; var st = B.inne.querySelector('#co-status'); if (st) st.textContent = f; }); }
     else if (a === 'klar') sluta({ dipl: res.dipl ? res.dipl.basta : 0, strid: res.strid ? res.strid.basta : 0 });
   });
   visa();

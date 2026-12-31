@@ -294,7 +294,7 @@ FT.KAMPANJ = [
     { id: 'h_asuncion', hyp: true, efter: 'lomas', krav: 'Victoria en Lomas Valentinas', namn: 'La defensa de Asunción', text: 'En la realidad la capital cayó sin combate. Aquí el ejército aliado tiene que tomarla calle por calle.' }] },
   { ar: '1869–1870', rubrik: 'La cordillera', noder: [
     { id: 'piribebuy', namn: 'Piribebuy', datum: '12 ago 1869', text: 'El conde de Eu asalta la capital provisoria.' },
-    { id: 'acosta', namn: 'Acosta Ñu', datum: '16 ago 1869', text: 'La retaguardia de Caballero, en gran parte muchachos y ancianos, resiste al ejército aliado un día entero. En el Paraguay el 16 de agosto es el Día del Niño en memoria de ellos.' },
+    { id: 'acosta', namn: 'Acosta Ñu', datum: '16 ago 1869', text: 'La retaguardia de Caballero, en gran parte muchachos y ancianos, resiste al ejército aliado un día entero. En el Paraguay, el dieciséis de agosto es el Día del Niño. Es en memoria de ellos.' },
     { id: 'cerro', namn: 'Cerro Corá', datum: '1 mar 1870', text: 'El último combate de la guerra. López cae junto al arroyo Aquidabán-Nigüí.' },
     { id: 'h_cerro', hyp: true, efter: 'cerro', krav: 'Victoria en Cerro Corá', namn: 'La ruptura', text: 'Los restos del ejército se abren paso al norte, hacia Bolivia y un gobierno en el exilio.' }] }
 ];

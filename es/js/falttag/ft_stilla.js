@@ -45,7 +45,7 @@ function tona(t, a, b) { return U.mjuk((t - a) / (b - a)); }
 
 // ═════════ Acosta Ñu ═════════
 var ACOSTA = {
-  titel: 'Acosta Ñu', beskrivning: 'En slätt i gryningen med högt gräs. I gräset ligger en för stor mössa. Långt borta står två soldater med ryggen till och mössorna i handen.',
+  titel: 'Acosta Ñu', beskrivning: 'Una llanura al amanecer con pasto alto. En el pasto hay un quepis demasiado grande. A lo lejos, dos soldados de espaldas con el quepis en la mano.',
   init: function (M) {
     var r = U.rng(160869), i; M.stra = [];
     for (i = 0; i < 520; i++) M.stra.push({ x: r(), d: r(), h: 0.5 + r(), lut: (r() - 0.5) * 0.5, fas: r() * 6.28, ton: r() });
@@ -99,7 +99,7 @@ var ACOSTA = {
     c.font = fs + 'px Georgia, serif'; c.fillStyle = 'rgba(244,236,214,' + 0.92 * a1 + ')'; c.shadowColor = 'rgba(0,0,0,0.55)'; c.shadowBlur = 8;
     c.fillText('Dieciséis de agosto de mil ochocientos sesenta y nueve. El campo de Acosta Ñu.', B / 2, Math.max(46, H * 0.11));
     c.font = 'italic ' + (fs + 1) + 'px Georgia, serif'; c.fillStyle = 'rgba(244,236,214,' + a2 + ')';
-    U.text(c, 'I Paraguay firas barnens dag den 16 augusti, till minne av den här dagen.', B / 2, Math.max(84, H * 0.11 + fs * 2.4), Math.min(B - 40, 640), fs * 1.5);
+    U.text(c, 'En el Paraguay, el Día del Niño se celebra el 16 de agosto, en memoria de este día.', B / 2, Math.max(84, H * 0.11 + fs * 2.4), Math.min(B - 40, 640), fs * 1.5);
     c.shadowBlur = 0;
   }
 };
@@ -129,16 +129,16 @@ function bladen(M) {
   if (K) K.NODER.forEach(function (n) { if (n.typ === 'slag' && res[n.id] && rader.length < 8) rader.push({ t: K.info(n.id).namn + (n.ym ? ', ' + n.ym[0] : ''), n: { lysande: 3, seger: 5, taktisk: 8, nederlag: 12 }[res[n.id]] }); });
   if (rader.length < 3) rader = [{ t: 'Tuyutí, 1866', n: 12 }, { t: 'Curupayty, 1866', n: 3 }, { t: 'Humaitá, 1868', n: 9 }, { t: 'Ytororó, 1868', n: 10 }, { t: 'Avay, 1868', n: 12 }, { t: 'Lomas Valentinas, 1868', n: 12 }];
   return [
-    { rubrik: 'Till Hans Majestät Kejsaren', text: ['Förteckningar, upprättade av officerare i republiken Paraguays armé.', 'Överlämnade av marskalken hertigen av Caxias, januari 1869.'] },
-    { rubrik: 'Stupade', rader: rader },
-    { rubrik: 'Döda i lägren', rader: [{ t: 'Koleran, 1867', n: res.koleran === 'lysande' || res.koleran === 'seger' ? 4 : 11 }, { t: 'Svälten i Humaitá, 1868', n: 9 }, { t: 'Under reträtten, 1868', n: 7 }] },
-    { rubrik: 'Under vapen, januari 1869', rader: [{ t: 'Män, 16 till 59 år', n: 3 }, { t: '60 år och äldre', n: 8 }, { t: 'Pojkar, 13 till 15 år', n: 11 }, { t: '12 år och yngre', n: 9 }] },
-    { rubrik: 'N.º 4112', pojke: true, text: ['Ramón. 12 år. Trumslagare.', 'Anm.: uniformen för stor. Mössan stoppad med tidningspapper.'] },
-    { rubrik: 'Order till greven av Eu', order: ['1. López ska gripas eller drivas ur landet.', '2. Asunción hålls tills en regering finns på plats.', '3. Fienden förföljs genom bergen tills den siste har lagt ned vapnen.', '4. Därefter går armén hem.'] }
+    { rubrik: 'A Su Majestad el Emperador', text: ['Listas confeccionadas por oficiales del ejército de la República del Paraguay.', 'Entregadas por el mariscal duque de Caxias, enero de 1869.'] },
+    { rubrik: 'Caídos', rader: rader },
+    { rubrik: 'Muertos en los campamentos', rader: [{ t: 'El cólera, 1867', n: res.koleran === 'lysande' || res.koleran === 'seger' ? 4 : 11 }, { t: 'El hambre en Humaitá, 1868', n: 9 }, { t: 'Durante la retirada, 1868', n: 7 }] },
+    { rubrik: 'En armas, enero de 1869', rader: [{ t: 'Hombres, de 16 a 59 años', n: 3 }, { t: '60 años o más', n: 8 }, { t: 'Muchachos, de 13 a 15 años', n: 11 }, { t: '12 años o menos', n: 9 }] },
+    { rubrik: 'N.º 4112', pojke: true, text: ['Ramón. 12 años. Tambor.', 'Obs.: uniforme demasiado grande. Quepis relleno con papel de diario.'] },
+    { rubrik: 'Orden para el conde d\'Eu', order: ['1. Capturar a López o expulsarlo del país.', '2. Ocupar Asunción hasta que haya un gobierno.', '3. Perseguir al enemigo por la cordillera hasta que el último deponga las armas.', '4. Después, el ejército vuelve a casa.'] }
   ];
 }
 var KEJSAREN = {
-  titel: 'El emperador escucha', beskrivning: 'Ett skrivbord sett uppifrån i lampljus. Två händer bläddrar i listor över stupade.',
+  titel: 'El emperador escucha', beskrivning: 'Un escritorio visto desde arriba a la luz de una lámpara. Dos manos hojean listas de caídos.',
   init: function (M) {
     M.blad = bladen(M); M.i = 0; M.vand = 0; M.stilla = 0; M.streck = 0; M.strukit = false; M.tra = U.brus(160, 7, 120, 70);
     M.ljud.slinga('rum', 180, 0.4, 'lowpass'); M.ljud.styrka('rum', 0.03, 1);
@@ -181,8 +181,8 @@ var KEJSAREN = {
     if (sista && M.stilla > 2.6 && !M.strukit) { var k = U.mjuk((M.stilla - 2.6) / 1.4), ry = py + ph * 0.56; hx = U.lerp(hx, px + pb * (0.2 + 0.68 * M.streck), k) + hs * 0.26; hy = U.lerp(hy, ry, k) + hs * 0.5; }
     hand(c, hx, hy, hs, true);
     // en stilla vink om hur man bläddrar
-    if (!M.klart && !M.vand && M.i < M.blad.length - 1 && M.stilla > 3.5) { c.font = 'italic 14px Georgia, serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(234,223,196,' + 0.6 * tona(M.stilla, 3.5, 5) + ')'; c.fillText('Tryck för att vända blad', B / 2, H - 20); }
-    if (M.strukit) { c.font = 'italic ' + Math.max(16, Math.min(21, B / 24)) + 'px Georgia, serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(244,236,214,' + tona(M.stilla, 0.6, 2.4) + ')'; c.shadowColor = '#000'; c.shadowBlur = 10; c.fillText('Det blir ingen jakt genom bergen.', B / 2, Math.max(30, py - 14)); c.shadowBlur = 0; }
+    if (!M.klart && !M.vand && M.i < M.blad.length - 1 && M.stilla > 3.5) { c.font = 'italic 14px Georgia, serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(234,223,196,' + 0.6 * tona(M.stilla, 3.5, 5) + ')'; c.fillText('Toca para pasar la hoja', B / 2, H - 20); }
+    if (M.strukit) { c.font = 'italic ' + Math.max(16, Math.min(21, B / 24)) + 'px Georgia, serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(244,236,214,' + tona(M.stilla, 0.6, 2.4) + ')'; c.shadowColor = '#000'; c.shadowBlur = 10; c.fillText('No habrá persecución por la cordillera.', B / 2, Math.max(30, py - 14)); c.shadowBlur = 0; }
   }
 };
 function streck(c, x, y, n, h, fro) {                    // räknestreck i grupper om fem
@@ -224,7 +224,7 @@ function papper(c, x, y, b, h, vink, blad, M, strek) {
         }
         yy += hh + fs * 0.9;
       });
-      if (strek >= 1) { c.font = 'italic ' + fs * 1.1 + 'px ' + HANDSTIL + ', Georgia, serif'; c.fillStyle = '#141018'; c.fillText('Struken.  P.', b * 0.58, Math.min(h * 0.92, yy + fs * 1.4)); }
+      if (strek >= 1) { c.font = 'italic ' + fs * 1.1 + 'px ' + HANDSTIL + ', Georgia, serif'; c.fillStyle = '#141018'; c.fillText('Tachado.  P.', b * 0.58, Math.min(h * 0.92, yy + fs * 1.4)); }
     }
   }
   c.restore();

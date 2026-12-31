@@ -16,8 +16,8 @@ S.vinkel = vinkel;
 
 S.MOMENT = {
   nod: 'riachuelo', del: 3,
-  namn: 'Riachuelo, del 3: Sjöslaget',
-  datum: '11 de junio de 1865', plats: 'Paraná vid bäcken Riachuelo, nedanför Corrientes',
+  namn: 'Riachuelo, parte 3: la batalla naval',
+  datum: '11 de junio de 1865', plats: 'El Paraná junto al arroyo Riachuelo, aguas abajo de Corrientes',
   befal: 'lopez', befalNamn: 'Comandante Pedro Ignacio Meza, a bordo del Tacuarí'
 };
 S.TIDSSKALA = 3;
@@ -44,27 +44,27 @@ S.BR = {
   jequitinhonha: { namn: 'Jequitinhonha', typ: 'korvett', L: 55, B: 10, ton: 647, vmax: 4.4, kan: [68, 68, 32, 32, 32, 32, 32] },
   beberibe: { namn: 'Beberibe', typ: 'korvett', L: 55, B: 10, ton: 637, vmax: 4.4, kan: [68, 32, 32, 32, 32, 32, 32] },
   parnaiba: { namn: 'Parnaíba', typ: 'korvett', L: 54, B: 10, ton: 602, vmax: 4.4, kan: [70, 68, 68, 32, 32, 32, 32] },
-  ipiranga: { namn: 'Ipiranga', typ: 'kanonbåt', L: 42, B: 8, ton: 325, vmax: 4.2, kan: [30, 30, 30, 30, 30, 30, 30] },
-  araguari: { namn: 'Araguari', typ: 'kanonbåt', L: 45, B: 8, ton: 415, vmax: 4.3, kan: [68, 68, 32, 32] },
-  iguatemi: { namn: 'Iguatemi', typ: 'kanonbåt', L: 45, B: 8, ton: 406, vmax: 4.3, kan: [68, 68, 68, 32, 32] },
-  mearim: { namn: 'Mearim', typ: 'kanonbåt', L: 45, B: 8, ton: 415, vmax: 4.3, kan: [68, 68, 68, 32, 32, 32, 32] }
+  ipiranga: { namn: 'Ipiranga', typ: 'cañonera', L: 42, B: 8, ton: 325, vmax: 4.2, kan: [30, 30, 30, 30, 30, 30, 30] },
+  araguari: { namn: 'Araguari', typ: 'cañonera', L: 45, B: 8, ton: 415, vmax: 4.3, kan: [68, 68, 32, 32] },
+  iguatemi: { namn: 'Iguatemi', typ: 'cañonera', L: 45, B: 8, ton: 406, vmax: 4.3, kan: [68, 68, 68, 32, 32] },
+  mearim: { namn: 'Mearim', typ: 'cañonera', L: 45, B: 8, ton: 415, vmax: 4.3, kan: [68, 68, 68, 32, 32, 32, 32] }
 };
 S.CHATA = { L: 20, B: 8 };
 S.KAPTEN = [
-  { id: 'fegis', namn: 'Fegis', avst: 1.7, reträtt: 0.65, ram: 0, aentra: 0 },
-  { id: 'forsiktig', namn: 'Försiktig', avst: 1.3, reträtt: 0.45, ram: 0.1, aentra: 0.3 },
+  { id: 'fegis', namn: 'Cobarde', avst: 1.7, reträtt: 0.65, ram: 0, aentra: 0 },
+  { id: 'forsiktig', namn: 'Prudente', avst: 1.3, reträtt: 0.45, ram: 0.1, aentra: 0.3 },
   { id: 'normal', namn: 'Normal', avst: 1.0, reträtt: 0.3, ram: 0.35, aentra: 0.7 },
-  { id: 'djarv', namn: 'Djärv', avst: 0.75, reträtt: 0.15, ram: 0.7, aentra: 1 },
-  { id: 'hansynslos', namn: 'Hänsynslös', avst: 0.5, reträtt: 0, ram: 1, aentra: 1 }
+  { id: 'djarv', namn: 'Audaz', avst: 0.75, reträtt: 0.15, ram: 0.7, aentra: 1 },
+  { id: 'hansynslos', namn: 'Temerario', avst: 0.5, reträtt: 0, ram: 1, aentra: 1 }
 ];
 S.DOKTRIN = [
-  { id: 'aentring', namn: 'Äntra de ankrade', text: 'López plan: de stora fartygen lägger sig bredvid de ankrade brasilianska fartygen och äntrar. De små skjuter.' },
-  { id: 'linje', namn: 'Linje efter Tacuarí', text: 'Alla följer flaggskeppet i kölvattnet och skjuter bredsidor åt det håll Tacuarí går.' },
-  { id: 'avstand', namn: 'Skjut på avstånd', text: 'Håll 450–550 m till närmaste fiende och skjut. Säkert men långsamt.' },
-  { id: 'skydda', namn: 'Skydda pråmarna', text: 'Stanna nära de ankrade kanonpråmarna och skjut på allt som kommer nära.' },
-  { id: 'fritt', namn: 'Fritt anfall', text: 'Varje kapten väljer närmaste fiende och slåss efter sitt eget lynne.' },
-  { id: 'retirera', namn: 'Dra er tillbaka', text: 'Alla utom Tacuarí går uppströms mot Humaitá.' },
-  { id: 'ai', namn: 'Almirante IA (texto libre)', text: 'Du skriver eller pratar in vad flottan ska göra. AI-amiralen gör om det till order ungefär var 15:e sekund.' }
+  { id: 'aentring', namn: 'Abordar a los fondeados', text: 'El plan de López: los buques grandes se ponen al costado de los brasileños fondeados y los abordan. Los pequeños tiran.' },
+  { id: 'linje', namn: 'En línea tras el Tacuarí', text: 'Todos siguen la estela del buque insignia y tiran andanadas hacia el lado al que va el Tacuarí.' },
+  { id: 'avstand', namn: 'Tirar a distancia', text: 'Mantener 450–550 m con el enemigo más cercano y tirar. Seguro, pero lento.' },
+  { id: 'skydda', namn: 'Proteger las chatas', text: 'Quedarse cerca de las chatas cañoneras fondeadas y tirar contra todo lo que se acerque.' },
+  { id: 'fritt', namn: 'Ataque libre', text: 'Cada capitán elige al enemigo más cercano y pelea según su carácter.' },
+  { id: 'retirera', namn: 'Retirarse', text: 'Todos menos el Tacuarí van río arriba, hacia Humaitá.' },
+  { id: 'ai', namn: 'Almirante IA (texto libre)', text: 'Escribes o dictas lo que debe hacer la escuadra. El almirante IA lo convierte en órdenes más o menos cada 15 segundos.' }
 ];
 S.BETEENDE = ['bredsida', 'ramma', 'aentra', 'folj', 'skydda', 'avstand', 'retirera', 'fritt'];
 
@@ -74,7 +74,7 @@ S.KARTA = {
   pts: [[-500, 470], [0, 470], [600, 458], [1200, 452], [1700, 468], [2200, 505], [2800, 545], [3300, 560]],
   wp: [430, 430, 420, 400, 335, 300, 380, 400],      // avstånd till övre (östra) stranden
   ws: [430, 430, 440, 450, 470, 480, 450, 440],      // avstånd till nedre (västra) stranden
-  oar: [{ x: 1960, y: 650, rx: 285, ry: 118, rot: 0.05, namn: 'Ön' }],
+  oar: [{ x: 1960, y: 650, rx: 285, ry: 118, rot: 0.05, namn: 'La isla' }],
   sand: [{ x: 2140, y: 262, rx: 72, ry: 20, rot: 0.12 }],
   riachuelo: { x: 1540 },
   batteri: { x: 2230 },
@@ -84,7 +84,7 @@ S.KARTA = {
 S.KARTA_RIACHUELO = S.KARTA;
 S.KARTA_BUKT = { bukt: true, ymax: 1010,
   pts: [[-500, 500], [0, 500], [900, 500], [1800, 500], [2300, 500]], wp: [420, 420, 425, 420, 420], ws: [900, 900, 900, 900, 900],
-  oar: [{ x: -60, y: 330, rx: 215, ry: 340, rot: 0.1, namn: 'Udden' }, { x: 1860, y: 330, rx: 215, ry: 340, rot: -0.1, namn: 'Udden' }], sand: [],
+  oar: [{ x: -60, y: 330, rx: 215, ry: 340, rot: 0.1, namn: 'La punta' }, { x: 1860, y: 330, rx: 215, ry: 340, rot: -0.1, namn: 'La punta' }], sand: [],
   riachuelo: { x: -9999 }, batteri: { x: 900 }, box: { x0: -150, y0: -150, x1: 1950, y1: 1150 } };
 S.byKarta = function (K) { if (S.KARTA === K) return; S.KARTA = K; S._G = null; };
 S.OV = {

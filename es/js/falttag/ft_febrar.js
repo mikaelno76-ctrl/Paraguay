@@ -20,12 +20,12 @@ F.VATTEN = { vadet: { namn: 'El vado de arriba', kort: 'el vado de arriba' }, br
 F.KALLOR = ['vadet', 'brunnen', 'lagunen'];
 // smitta: andel av de friska som insjuknar per natt hos den som är utsatt. dod och bra: andel av de sjuka per natt.
 F.SJUK = {
-  kolera: { namn: 'Kolera', smitta: 0.1, dod: 0.3, bra: 0.35, symtom: 'Evacuaciones como agua, sin parar, calambres en las pantorrillas y los ojos hundidos. Sin fiebre.',
-    bok: 'Tömningar som risvatten, kramper, ingen feber. Den dödar på ett dygn. Boken säger dålig luft, men doktor Snow i London har visat att den följer vattnet.' },
-  frossa: { namn: 'Frossa', smitta: 0.075, dod: 0.06, bra: 0.08, symtom: 'Escalofríos que hacen castañetear los dientes, después calor y sudor. Se pasa, y vuelve al tercer día.',
-    bok: 'Frossa och hetta som kommer och går i tredagarstakt. Boken säger sumpluft om natten, och råder till torr mark och kinabark.' },
-  flack: { namn: 'Fläckfeber', smitta: 0.065, dod: 0.16, bra: 0.1, symtom: 'Fiebre alta y pareja durante días. Manchas rojas en el pecho y la espalda, y de noche deliran.',
-    bok: 'Jämn feber utan uppehåll, röda prickar på bålen, yrsel. Boken kallar den lägerfeber och säger att den följer trängsel och orena kläder. Varför vet ingen.' }
+  kolera: { namn: 'Cólera', smitta: 0.1, dod: 0.3, bra: 0.35, symtom: 'Evacuaciones como agua, sin parar, calambres en las pantorrillas y los ojos hundidos. Sin fiebre.',
+    bok: 'Deposiciones como agua de arroz, calambres, sin fiebre. Mata en un día. El libro dice mal aire, pero el doctor Snow, en Londres, demostró que sigue al agua.' },
+  frossa: { namn: 'Paludismo', smitta: 0.075, dod: 0.06, bra: 0.08, symtom: 'Escalofríos que hacen castañetear los dientes, después calor y sudor. Se pasa, y vuelve al tercer día.',
+    bok: 'Escalofríos y calor que vienen y van cada tres días. El libro dice aire de pantano por la noche, y aconseja terreno seco y corteza de quina.' },
+  flack: { namn: 'Tifus', smitta: 0.065, dod: 0.16, bra: 0.1, symtom: 'Fiebre alta y pareja durante días. Manchas rojas en el pecho y la espalda, y de noche deliran.',
+    bok: 'Fiebre pareja sin pausa, puntos rojos en el tronco, mareo. El libro la llama fiebre de los campamentos y dice que sigue al hacinamiento y a la ropa sucia. Por qué, nadie lo sabe.' }
 };
 F.SLAG = ['kolera', 'frossa', 'flack'];
 F.ORDNING = ['1:a', '2:a', '3:e', '4:e', '5:e', '6:e', '7:e', '8:e', '9:e', '10:e', '11:e', '12:e'];
@@ -65,17 +65,17 @@ F.undersok = function (G, id) {
 };
 F.rapport = function (G, id) {
   var c = F.komp(G, id), s = c.sett; if (!s) return null;
-  var rader = s.symtom.length ? s.symtom.map(function (d) { return F.SJUK[d].symtom; }) : ['Ingen är sjuk här ännu.'];
+  var rader = s.symtom.length ? s.symtom.map(function (d) { return F.SJUK[d].symtom; }) : ['Aquí todavía no hay ningún enfermo.'];
   // vattnet, marken och det kokta är sådant som spelaren själv har ändrat och ser: det visas som det är nu
-  var vanor = (G.stangd[c.vatten] ? 'De hämtade vatten vid ' + F.VATTEN[c.vatten].kort + ', och går nu till vadet. ' : 'De hämtar vatten vid ' + F.VATTEN[c.vatten].kort + '. ') + (c.mark === 'sanka' ? 'Tälten står i sänkan vid esteron, där dimman ligger om natten.' : c.flyttad && c.mark0 === 'sanka' ? 'Tälten står på höjden nu.' : 'Tälten står på höjden.') + ' ' + (c.kokad ? 'Kläder och filtar är kokta.' : s.filt ? 'De har fått filtar ur bytet från Curupayty.' : (s.lan || c.lan) ? 'De har lånat filtar av grannkompaniet.' : 'De sover under sina egna ponchos.');
+  var vanor = (G.stangd[c.vatten] ? 'Sacaban agua en ' + F.VATTEN[c.vatten].kort + ', y ahora van al vado. ' : 'Sacan agua en ' + F.VATTEN[c.vatten].kort + '. ') + (c.mark === 'sanka' ? 'Las carpas están en el bajo, junto al estero, donde se queda la niebla por la noche.' : c.flyttad && c.mark0 === 'sanka' ? 'Las carpas ahora están en el alto.' : 'Las carpas están en el alto.') + ' ' + (c.kokad ? 'La ropa y las mantas están hervidas.' : s.filt ? 'Recibieron mantas del botín de Curupayty.' : (s.lan || c.lan) ? 'Pidieron mantas prestadas a la compañía vecina.' : 'Duermen bajo sus propios ponchos.');
   return { symtom: rader, vanor: vanor, dag: s.dag };
 };
 // ── arbetslagen ──
 F.ATGARD = {
-  vakt: { namn: 'Sätt vakt vid vattnet', mal: 'kalla', text: 'Ingen får hämta där. De som brukar göra det går till vadet uppströms.' },
-  flytta: { namn: 'Flytta tälten till höjden', mal: 'komp', text: 'Bort från sänkan och dimman.' },
-  koka: { namn: 'Koka kläder och filtar', mal: 'komp', text: 'Allt tyg i kokande vatten, och torkat i solen.' },
-  kina: { namn: 'Ge kinabark', mal: 'komp', text: 'Hjälper mot frossan, och bara mot den. Det finns inte mycket.' }
+  vakt: { namn: 'Poner guardia en el agua', mal: 'kalla', text: 'Nadie puede sacar agua ahí. Los que suelen hacerlo van al vado de arriba.' },
+  flytta: { namn: 'Mudar las carpas al alto', mal: 'komp', text: 'Lejos del bajo y de la niebla.' },
+  koka: { namn: 'Hervir ropa y mantas', mal: 'komp', text: 'Toda la tela en agua hirviendo, y secada al sol.' },
+  kina: { namn: 'Dar quina', mal: 'komp', text: 'Ayuda contra el paludismo, y solo contra él. No hay mucha.' }
 };
 F.kan = function (G, a, mal) {
   if (G.slut || !F.ATGARD[a]) return false; if (a === 'kina') return G.kina > 0 && !!F.komp(G, mal) && !F.komp(G, mal).kina;
@@ -86,11 +86,11 @@ F.kan = function (G, a, mal) {
 // Ger tillbaka vad som hände: { ok, nytta (åtgärden träffade något), text }
 F.gor = function (G, a, mal) {
   if (!F.kan(G, a, mal)) return { ok: false }; var c = a === 'vakt' ? null : F.komp(G, mal), nytta, text;
-  if (a === 'kina') { G.kina--; c.kina = true; nytta = c.sjuk.frossa >= 1; text = nytta ? 'Kinabarken delas ut i ' + F.kompNamn(mal) + '. I morgon skakar färre.' : 'Kinabarken delas ut i ' + F.kompNamn(mal) + '. Ingen där har frossa, så den gör ingen nytta.'; }
+  if (a === 'kina') { G.kina--; c.kina = true; nytta = c.sjuk.frossa >= 1; text = nytta ? 'Se reparte la quina en ' + F.kompNamn(mal) + '. Mañana tiemblan menos.' : 'Se reparte la quina en ' + F.kompNamn(mal) + '. Allí nadie tiene paludismo, así que no sirve de nada.'; }
   else { G.arbete--;
-    if (a === 'vakt') { G.stangd[mal] = true; nytta = mal === G.kalla; text = 'En vakt står vid ' + F.VATTEN[mal].kort + '. De som hämtade där går till vadet.'; }
-    else if (a === 'flytta') { nytta = c.mark === 'sanka'; c.mark = 'hojd'; c.flyttad = true; text = nytta ? F.kompNamn(mal) + ' bär upp tälten ur sänkan.' : F.kompNamn(mal) + ' flyttar tälten femtio steg. De stod redan på torr mark.'; }
-    else { nytta = (c.filt || c.lan) && !c.kokad; c.kokad = true; text = nytta ? F.kompNamn(mal) + ' kokar allt tyg. Vattnet blir grått.' : F.kompNamn(mal) + ' kokar sina ponchos. Det fanns inget i dem.'; } }
+    if (a === 'vakt') { G.stangd[mal] = true; nytta = mal === G.kalla; text = 'Hay un guardia en ' + F.VATTEN[mal].kort + '. Los que sacaban agua ahí van al vado.'; }
+    else if (a === 'flytta') { nytta = c.mark === 'sanka'; c.mark = 'hojd'; c.flyttad = true; text = nytta ? F.kompNamn(mal) + ' sube las carpas desde el bajo.' : F.kompNamn(mal) + ' muda las carpas cincuenta pasos. Ya estaban en terreno seco.'; }
+    else { nytta = (c.filt || c.lan) && !c.kokad; c.kokad = true; text = nytta ? F.kompNamn(mal) + ' hierve toda la tela. El agua queda gris.' : F.kompNamn(mal) + ' hierve sus ponchos. No había nada en ellos.'; } }
   if (!nytta) G.fel++; G.logg.push({ dag: G.dag, a: a, mal: mal, nytta: !!nytta }); return { ok: true, nytta: !!nytta, text: text };
 };
 // ── natten ──

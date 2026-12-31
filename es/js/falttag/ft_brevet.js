@@ -10,18 +10,18 @@ var FT = window.FT, Mo = FT.Mo, U = Mo.U;
 
 // ratt = vem som går att lita på. Varje bärare har tre iakttagelser: den första bedrar, den andra och tredje säger sanningen.
 var LED = [
-  { plats: 'Tvättplatsen vid bäcken', bild: 'back',
+  { plats: 'El lavadero del arroyo', bild: 'back',
     intro: 'En el arroyo, abajo del campamento aliado, las mujeres lavan camisas para tres ejércitos. Dos de ellas suben ropa limpia hasta el hospital todas las tardes.',
-    a: { namn: 'Ña Petrona', kort: 'den tystlåtna', ser: ['No habla con nadie, y cuando pasa un cabo brasileño baja la vista al agua. Parece miedo.', 'Cuenta las camisas dos veces. Aparta una, y cuando nadie mira se la da a un muchacho que tiene frío.', 'El cabo vuelve y le pregunta algo. Ella niega con la cabeza sin levantar la vista. No le saca nada.'] },
-    b: { namn: 'Ña Ramona', kort: 'den glada', ser: ['Se ríe fuerte y tiene una palabra amable para todos. Los soldados la quieren, y ella a ellos.', 'Un furriel se detiene a su lado y le da una moneda. Ella no le da nada a cambio, salvo unas palabras al oído.', 'Cuando el furriel se ha ido, ella le señala a un centinela una de las otras mujeres. A la mujer se la llevan.'] }, ratt: 'a' },
-  { plats: 'Lasarettet', bild: 'talt',
+    a: { namn: 'Ña Petrona', kort: 'la callada', ser: ['No habla con nadie, y cuando pasa un cabo brasileño baja la vista al agua. Parece miedo.', 'Cuenta las camisas dos veces. Aparta una, y cuando nadie mira se la da a un muchacho que tiene frío.', 'El cabo vuelve y le pregunta algo. Ella niega con la cabeza sin levantar la vista. No le saca nada.'] },
+    b: { namn: 'Ña Ramona', kort: 'la alegre', ser: ['Se ríe fuerte y tiene una palabra amable para todos. Los soldados la quieren, y ella a ellos.', 'Un furriel se detiene a su lado y le da una moneda. Ella no le da nada a cambio, salvo unas palabras al oído.', 'Cuando el furriel se ha ido, ella le señala a un centinela una de las otras mujeres. A la mujer se la llevan.'] }, ratt: 'a' },
+  { plats: 'El lazareto', bild: 'talt',
     intro: 'En la carpa del hospital hay heridos de todos los bandos. Dos hombres van y vienen libremente entre el hospital y el cuartel general: un capellán y un enfermero.',
-    a: { namn: 'Sjukvårdaren Lima', kort: 'den hjälpsamme', ser: ['Está en todas partes a la vez, lleva agua, cambia vendas y les sonríe a todos. Se ofrece a llevar lo que sea.', 'Cuando un moribundo le pide que le mande un anillo a su esposa, se lo promete. El anillo se lo guarda en su propio bolsillo.', 'Lee por encima del hombro de un oficial que escribe una carta, y después va derecho al jefe de la guardia.'] },
-    b: { namn: 'Padre Esmerata', kort: 'den stränge', ser: ['El capellán es seco al hablar y se lo ve cansado y severo. Reta a un soldado que blasfema.', 'Se sienta una hora junto a un prisionero paraguayo y le sostiene la mano. Cuando el guardia le dice que se vaya, contesta que no oyó.', 'Recibe una carta de un herido y se la guarda bajo la sotana sin leer la dirección. No pregunta para quién es.'] }, ratt: 'b' },
-  { plats: 'Marskalkens högkvarter', bild: 'hus',
+    a: { namn: 'El enfermero Lima', kort: 'el servicial', ser: ['Está en todas partes a la vez, lleva agua, cambia vendas y les sonríe a todos. Se ofrece a llevar lo que sea.', 'Cuando un moribundo le pide que le mande un anillo a su esposa, se lo promete. El anillo se lo guarda en su propio bolsillo.', 'Lee por encima del hombro de un oficial que escribe una carta, y después va derecho al jefe de la guardia.'] },
+    b: { namn: 'Padre Esmerata', kort: 'el severo', ser: ['El capellán es seco al hablar y se lo ve cansado y severo. Reta a un soldado que blasfema.', 'Se sienta una hora junto a un prisionero paraguayo y le sostiene la mano. Cuando el guardia le dice que se vaya, contesta que no oyó.', 'Recibe una carta de un herido y se la guarda bajo la sotana sin leer la dirección. No pregunta para quién es.'] }, ratt: 'b' },
+  { plats: 'El cuartel general del mariscal', bild: 'hus',
     intro: 'Frente a la casa donde vive el mariscal duque de Caxias está su estado mayor. Dos hombres llevan papeles hasta su mesa: un ayudante y un ordenanza viejo.',
-    a: { namn: 'Adjutanten Pinheiro', kort: 'den korrekte', ser: ['El ayudante es joven, de botas lustradas y espalda tiesa. Saluda a todo lo que se mueve. Cuesta imaginarlo rompiendo una regla.', 'Un periodista francés le pregunta si la guerra termina pronto. No contesta. Pero mira largo rato hacia el hospital, y no se lo ve contento.', 'Cuando un coronel se jacta de perseguir a López por las sierras, el ayudante se va en mitad de la frase. Finge que tiene un mandado.'] },
-    b: { namn: 'Ordonnansen Tomás', kort: 'den gamle', ser: ['El ordenanza es viejo y lleva veinte años sirviendo al mariscal. Parece bueno, como un abuelo.', 'Abre una carta con el vapor de la pava, la lee y la vuelve a cerrar. Es rápido. Ya lo ha hecho antes.', 'Lo que leyó se lo cuenta a un hombre de civil que espera detrás de la caballeriza. El hombre lo anota.'] }, ratt: 'a' }
+    a: { namn: 'El ayudante Pinheiro', kort: 'el correcto', ser: ['El ayudante es joven, de botas lustradas y espalda tiesa. Saluda a todo lo que se mueve. Cuesta imaginarlo rompiendo una regla.', 'Un periodista francés le pregunta si la guerra termina pronto. No contesta. Pero mira largo rato hacia el hospital, y no se lo ve contento.', 'Cuando un coronel se jacta de perseguir a López por las sierras, el ayudante se va en mitad de la frase. Finge que tiene un mandado.'] },
+    b: { namn: 'El ordenanza Tomás', kort: 'el viejo', ser: ['El ordenanza es viejo y lleva veinte años sirviendo al mariscal. Parece bueno, como un abuelo.', 'Abre una carta con el vapor de la pava, la lee y la vuelve a cerrar. Es rápido. Ya lo ha hecho antes.', 'Lo que leyó se lo cuenta a un hombre de civil que espera detrás de la caballeriza. El hombre lo anota.'] }, ratt: 'a' }
 ];
 var BLICKAR = 3;
 
@@ -35,9 +35,9 @@ function ledNod(i) {
     },
     val: function (S) {
       var L = LED[i], v = [];
-      ['a', 'b'].forEach(function (k) { v.push({ t: 'Iaktta ' + L[k].namn, om: function () { return S.blick > 0 && S.sett[k] < 3; }, gor: function (S, M) { var j = S.sett[k]++; S.blick--; S.tittar = k; S.obs.push((j === 0 ? L[k].namn + ', ' + L[k].kort + '. ' : L[k].namn + ' igen. ') + L[k].ser[j]); M.ljud.ton(520, 480, 0.08, 'sine', 0.04); } }); });
-      ['a', 'b'].forEach(function (k) { v.push({ t: 'Visa tryckarens sigill för ' + L[k].namn, liten: 'Går en enda gång. Den som känner igen det är en vän.', om: function () { return S.sigill; }, gor: function (S) { S.sigill = false; S.tittar = k; S.obs.push(L.ratt === k ? L[k].namn + ' ser på sigillet en kort stund och nickar, nästan omärkligt.' : L[k].namn + ' ser på sigillet utan att känna igen det, och frågar vad det är värt.'); } }); });
-      ['a', 'b'].forEach(function (k) { v.push({ t: 'Ge brevet till ' + L[k].namn, gron: S.blick === 0, om: function () { return S.sett.a + S.sett.b > 0 || S.blick === 0; }, gor: function (S, M) { S.val[i] = k; S.kvar += S.blick; S.tittar = null; M.ljud.brus(0.25, 3000, 1, 0.06); }, till: i < LED.length - 1 ? 'mellan' + i : 'bordet' }); });
+      ['a', 'b'].forEach(function (k) { v.push({ t: 'Observar a ' + L[k].namn, om: function () { return S.blick > 0 && S.sett[k] < 3; }, gor: function (S, M) { var j = S.sett[k]++; S.blick--; S.tittar = k; S.obs.push((j === 0 ? L[k].namn + ', ' + L[k].kort + '. ' : L[k].namn + ' otra vez. ') + L[k].ser[j]); M.ljud.ton(520, 480, 0.08, 'sine', 0.04); } }); });
+      ['a', 'b'].forEach(function (k) { v.push({ t: 'Mostrarle el sello del impresor a ' + L[k].namn, liten: 'Se puede una sola vez. Quien lo reconozca es un amigo.', om: function () { return S.sigill; }, gor: function (S) { S.sigill = false; S.tittar = k; S.obs.push(L.ratt === k ? L[k].namn + ' mira el sello un momento y asiente, casi sin que se note.' : L[k].namn + ' mira el sello sin reconocerlo, y pregunta cuánto vale.'); } }); });
+      ['a', 'b'].forEach(function (k) { v.push({ t: 'Darle la carta a ' + L[k].namn, gron: S.blick === 0, om: function () { return S.sett.a + S.sett.b > 0 || S.blick === 0; }, gor: function (S, M) { S.val[i] = k; S.kvar += S.blick; S.tittar = null; M.ljud.brus(0.25, 3000, 1, 0.06); }, till: i < LED.length - 1 ? 'mellan' + i : 'bordet' }); });
       return v;
     }
   };
@@ -49,19 +49,19 @@ var NODER = {
       'La capitana Gómez lleva la carta a través de las líneas propias. En el último puesto, un sargento le pregunta adónde va.',
       'A ver a los heridos del otro lado, dice ella. Soy médica. Llevo una carta que puede terminar con todo esto, y no pienso mentirle sobre eso.',
       'El sargento la mira largo rato. Después se da vuelta y empieza a cargar su pipa, con mucho cuidado, de espaldas al camino.'],
-    val: [{ t: 'Gå ner till bäcken', till: 'led0' }]
+    val: [{ t: 'Bajar al arroyo', till: 'led0' }]
   },
   led0: ledNod(0), led1: ledNod(1), led2: ledNod(2),
-  mellan0: { vid: function (S) { S.bild = 'vag'; }, text: function (S) { return [LED[0][S.val[0]].namn + ' lägger brevet underst i korgen, under skjortorna, och går uppför backen mot lasarettet. Hon ser sig inte om.', 'La sigues de lejos. No hay manera de saber si salió bien. Todavía no.']; }, val: [{ t: 'Till lasarettet', till: 'led1' }] },
-  mellan1: { vid: function (S) { S.bild = 'vag'; }, text: function (S) { var fel0 = S.val[0] !== LED[0].ratt; return [LED[1][S.val[1]].namn + ' tar emot brevet.' + (fel0 ? ' La da vuelta dos veces. El lacre tiene una rajadura que esta mañana no estaba.' : ' Lacket är helt.'), fel0 ? 'Alguien la leyó en el camino. Ya es tarde para hacer algo.' : 'Dos manos de cuatro. El cuartel general está del otro lado del campo.']; }, val: [{ t: 'Till högkvarteret', till: 'led2' }] },
+  mellan0: { vid: function (S) { S.bild = 'vag'; }, text: function (S) { return [LED[0][S.val[0]].namn + ' pone la carta en el fondo de la canasta, debajo de las camisas, y sube la cuesta hacia el lazareto. No mira hacia atrás.', 'La sigues de lejos. No hay manera de saber si salió bien. Todavía no.']; }, val: [{ t: 'Al lazareto', till: 'led1' }] },
+  mellan1: { vid: function (S) { S.bild = 'vag'; }, text: function (S) { var fel0 = S.val[0] !== LED[0].ratt; return [LED[1][S.val[1]].namn + ' recibe la carta.' + (fel0 ? ' La da vuelta dos veces. El lacre tiene una rajadura que esta mañana no estaba.' : ' El lacre está entero.'), fel0 ? 'Alguien la leyó en el camino. Ya es tarde para hacer algo.' : 'Dos manos de cuatro. El cuartel general está del otro lado del campo.']; }, val: [{ t: 'Al cuartel general', till: 'led2' }] },
   bordet: {
     vid: function (S) { S.bild = 'bord'; },
     slut: function (S) {
-      var fel = [0, 1, 2].filter(function (i) { return S.val[i] !== LED[i].ratt; }), kedja = 'Brevet gick genom ' + [0, 1, 2].map(function (i) { return LED[i][S.val[i]].namn; }).join(', ') + '.', grad, rader;
+      var fel = [0, 1, 2].filter(function (i) { return S.val[i] !== LED[i].ratt; }), kedja = 'La carta pasó por ' + [0, 1, 2].map(function (i) { return LED[i][S.val[i]].namn; }).join(', ') + '.', grad, rader;
       if (!fel.length) { grad = S.kvar >= 2 ? 'lysande' : 'seger'; rader = ['Una lavandera, un capellán, un ayudante que finge no ver. La cuarta mano es la del mariscal.', 'Caxias lee las listas de pie. Después se sienta, y las lee otra vez.']; }
-      else if (fel.length === 1) { var L = LED[fel[0]]; grad = 'taktisk'; rader = ['La carta llega a la mesa del mariscal, pero la abrieron en el camino. ' + L[S.val[fel[0]]].namn + ' var inte den du trodde.', 'Caxias llega a leer las listas. También sus enemigos en el estado mayor, y en el campamento paraguayo la capitana Gómez tiene que contestar preguntas una noche entera.']; }
+      else if (fel.length === 1) { var L = LED[fel[0]]; grad = 'taktisk'; rader = ['La carta llega a la mesa del mariscal, pero la abrieron en el camino. ' + L[S.val[fel[0]]].namn + ' no era quien creías.', 'Caxias llega a leer las listas. También sus enemigos en el estado mayor, y en el campamento paraguayo la capitana Gómez tiene que contestar preguntas una noche entera.']; }
       else { grad = 'nederlag'; rader = ['La carta no llega nunca. Esta noche está sobre otra mesa, en poder de un hombre de civil, y él la lee con mucho interés.', 'Las listas terminan en un diario de Río, como prueba de que el enemigo está vencido y de que la guerra debe llevarse hasta el final.']; }
-      return { grad: grad, rubrik: grad === 'nederlag' ? 'Brevet kom inte fram' : 'Marskalkens bord', rader: rader.concat([kedja]), data: { skadad: 'gomez' } };
+      return { grad: grad, rubrik: grad === 'nederlag' ? 'La carta no llegó' : 'La mesa del mariscal', rader: rader.concat([kedja]), data: { skadad: 'gomez' } };
     }
   }
 };
@@ -369,8 +369,8 @@ function rita(M, c, S) {
 var SAGA = {
   id: 'brevet', titel: 'La carta a Caxias', start: 'gomez', noder: NODER,
   intro: ['Hay que pasar una carta de contrabando por el campamento aliado hasta la mesa del mariscal Caxias. Tiene que cambiar de manos cuatro veces.', 'La capitana Gómez lleva el primer tramo. Después eres tú quien elige en quién se puede confiar.'],
-  hjalp: ['Vid varje led finns två möjliga bärare. Du hinner iaktta dem tre gånger sammanlagt, så du hinner inte se allt hos båda.', 'Den första anblicken bedrar. Se efter en gång till.', 'Ett fel val märks inte genast.'],
-  rad: function (S) { return S.led == null || S.val[S.led] != null ? '' : 'Led ' + (S.led + 2) + ' av 4 · du hinner se efter ' + S.blick + (S.blick === 1 ? ' gång till' : ' gånger till'); },
+  hjalp: ['En cada eslabón hay dos posibles portadores. Alcanzas a observarlos tres veces en total, así que no puedes ver todo de los dos.', 'La primera mirada engaña. Mira otra vez.', 'Una elección equivocada no se nota enseguida.'],
+  rad: function (S) { return S.led == null || S.val[S.led] != null ? '' : 'Eslabón ' + (S.led + 2) + ' de 4 · alcanzas a mirar ' + S.blick + (S.blick === 1 ? ' vez más' : ' veces más'); },
   init: function (S, M) { S.val = {}; S.led = null; S.kvar = 0; S.sigill = Mo.harSak(M.krig, 'sigill'); S.bild = 'post'; S.tittT = 0; M.ljud.slinga('natt', 300, 0.5, 'lowpass'); M.ljud.styrka('natt', 0.04, 1); },
   steg: function () {},
   rita: function (M, c, S) { rita(M, c, S); }

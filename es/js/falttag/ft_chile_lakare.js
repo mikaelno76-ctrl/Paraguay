@@ -24,19 +24,19 @@ L.oppna = function (klar) {
       '.cl .cl-dok{border-left:3px solid #7a8a9a;padding:2px 0 2px 10px;margin:10px 0;color:#e9e4d2}.cl .cl-dok.ja{border-color:#8fbf73}.cl .cl-dok.nej{border-color:#c98a76}.cl .cl-dok small{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#c9b98e}' +
       '.cl .cl-val{display:flex;flex-direction:column;gap:7px;margin:10px 0}.cl .cl-val .mo-b{text-align:left;padding:10px 13px;font-size:16px}.cl .cl-val .mo-b.fel{opacity:.45;text-decoration:line-through}.cl details{border:1px solid #4a3d22;border-radius:9px;padding:6px 12px;margin:10px 0;background:rgba(0,0,0,.2)}.cl summary{color:#f0d48a;font-size:15.5px;cursor:pointer;padding:3px 0}.cl details p{font-size:15px;margin:6px 0}';
     document.head.appendChild(s); }
-  var NAMN = { kolera: 'Kolera', frossa: 'Frossa', flack: 'Fläckfeber' }, provat = {};
+  var NAMN = { kolera: 'Cólera', frossa: 'Paludismo', flack: 'Tifus' }, provat = {};
   function sluta(r) { B.stang(); klar(r); }
   function bok() { return '<details' + (bokOppen ? ' open' : '') + '><summary>' + e(O.bok) + '</summary>' + F.SLAG.map(function (d) { return '<p><b style="color:#f0d48a;font-weight:normal">' + F.SJUK[d].namn + '.</b> ' + e(F.SJUK[d].bok) + '</p>'; }).join('') + '</details>'; }
   function visa() {
     var h, q = Q[nr], det = B.inne.querySelector('details'); if (det) bokOppen = det.open;
     if (skede === 'barare') h = '<h2>' + e(O.rubrik) + '</h2>' + O.barare.map(function (t) { return '<div class="cl-dok"><small>Doktor Fuenzalida</small>' + e(t) + '</div>'; }).join('') + '<div class="mo-kn"><button class="mo-b gron" data-a="slut">Seguir ›</button></div>';
-    else if (skede === 'slut') h = '<h2>' + e(O.rubrik) + '</h2>' + O.slut.map(function (t) { var g = /^G:/.test(t); return '<div class="cl-dok"><small>' + (g ? 'Capitana Gómez' : 'Doktor Fuenzalida') + '</small>' + e(C.ren(t)) + '</div>'; }).join('') + '<p class="cl-steg">' + (ratt === Q.length ? 'Alla sex rätt på första försöket.' : ratt + ' de ' + Q.length + ' rätt på första försöket.') + '</p><div class="mo-kn"><button class="mo-b gron" data-a="klar">Till härbärget ›</button></div>';
+    else if (skede === 'slut') h = '<h2>' + e(O.rubrik) + '</h2>' + O.slut.map(function (t) { var g = /^G:/.test(t); return '<div class="cl-dok"><small>' + (g ? 'Capitana Gómez' : 'Doktor Fuenzalida') + '</small>' + e(C.ren(t)) + '</div>'; }).join('') + '<p class="cl-steg">' + (ratt === Q.length ? 'Las seis correctas al primer intento.' : ratt + ' de ' + Q.length + ' correctas al primer intento.') + '</p><div class="mo-kn"><button class="mo-b gron" data-a="klar">Al albergue ›</button></div>';
     else {
       var d = q.d, sang = q.typ === 'sang';
       h = '<h2>' + e(O.rubrik) + '</h2><p class="cl-steg">' + e(sang ? O.steg1 : O.steg2) + ' · ' + (nr + 1) + ' de ' + Q.length + '</p>' +
         '<div class="cl-kort"><b>' + e(d.namn) + '</b>' + (sang ? '<small>' + e(d.vem) + '</small><div class="cl-sager">' + e(d.sager) + '</div><p>' + e(d.ser) + '</p>' : '<p>' + e(d.text) + '</p>') + '</div>' +
         (sagt ? '<div class="cl-dok ' + (sagt.ratt ? 'ja' : 'nej') + '" aria-live="polite"><small>Doktor Fuenzalida</small>' + e(sagt.text) + '</div>' : '') +
-        (sagt && sagt.ratt ? '<div class="mo-kn"><button class="mo-b gron" data-a="nasta">' + (nr < Q.length - 1 ? (nr === O.sangar.length - 1 ? 'Till smittvägarna ›' : 'Nästa ›') : 'Seguir ›') + '</button></div>' :
+        (sagt && sagt.ratt ? '<div class="mo-kn"><button class="mo-b gron" data-a="nasta">' + (nr < Q.length - 1 ? (nr === O.sangar.length - 1 ? 'A las vías de contagio ›' : 'Siguiente ›') : 'Seguir ›') + '</button></div>' :
           '<div class="cl-val">' + q.val.map(function (v) { return '<button class="mo-b' + (provat[v] ? ' fel' : '') + '" data-a="svar" data-v="' + v + '"' + (provat[v] ? ' disabled' : '') + '>' + e(sang ? NAMN[v] : O.val[v]) + '</button>'; }).join('') + '</div>') +
         (sang ? bok() : '');
     }
@@ -54,7 +54,7 @@ L.oppna = function (klar) {
     else if (a === 'slut') { skede = 'slut'; visa(); las(); }
     else if (a === 'klar') sluta({ ratt: ratt, av: Q.length });
   }
-  B = Mo.blad('Resan till Chile · Tre sängar', { lamna: function () { sluta(null); } });
+  B = Mo.blad('El viaje a Chile · Tres camas', { lamna: function () { sluta(null); } });
   B.inne.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-a]'); if (!b || b.disabled) return; B.ljud.start(); tryck(b.getAttribute('data-a'), b.getAttribute('data-v')); });
   if (Mo.TEST) Mo._test = { tryck: tryck, Q: Q, lage: function () { return { nr: nr, skede: skede, ratt: ratt, sagt: sagt }; }, M: { stang: function () { B.stang(); } } };
   visa(); las();

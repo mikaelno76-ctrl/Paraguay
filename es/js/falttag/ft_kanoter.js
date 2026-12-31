@@ -311,7 +311,7 @@ Mo.spel.kanoter = function (opt) {
     function klar(tolk, ai) { S.vantarAI = false; var gj = BL.utfor(D, tolk); kvittera(gj, tolk, ai); if (gj.length && ta) { ta.value = ''; ta.blur(); } }
     if (H && H.finns && H.finns()) {
       S.vantarAI = true; var sv = q('svar'); if (sv) sv.textContent = 'Los hombres escuchan…';
-      H.fraga(BL.aiSystem(D), [{ role: 'user', content: 'Ordern:\n<<<\n' + text.slice(0, 400) + '\n>>>' }], { tier: 'default', max: 400 }).then(function (t) { var tolk = BL.orderFran(H.json(t), D); if (!Object.keys(tolk.order).length && tolk.veva == null && !tolk.svara) { var nyck = BL.tolka(text, D); if (Object.keys(nyck.order).length || nyck.veva != null || nyck.svara) tolk = nyck; } klar(tolk, true); })
+      H.fraga(BL.aiSystem(D), [{ role: 'user', content: 'La orden:\n<<<\n' + text.slice(0, 400) + '\n>>>' }], { tier: 'default', max: 400 }).then(function (t) { var tolk = BL.orderFran(H.json(t), D); if (!Object.keys(tolk.order).length && tolk.veva == null && !tolk.svara) { var nyck = BL.tolka(text, D); if (Object.keys(nyck.order).length || nyck.veva != null || nyck.svara) tolk = nyck; } klar(tolk, true); })
         .catch(function () { klar(BL.tolka(text, D), false); });
     } else klar(BL.tolka(text, D), false);
   }

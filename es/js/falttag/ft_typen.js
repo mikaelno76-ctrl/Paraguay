@@ -30,12 +30,12 @@ function fakta(k) {
   return L;
 }
 var POSTER = [
-  { q: '¿Quién está en el portón del este por las noches?', sann: ['sergeant Núñez', 'En el portón del este está el sargento Núñez. A su hermano lo fusilaron por decir que la guerra estaba perdida. Núñez no dice nada, pero tampoco duerme.'], falsk: ['sergeant Vera', 'En el portón del este está el sargento Vera. Odia al mariscal, lo sabe todo el mundo. Pregúntele a cualquiera.'] },
-  { q: '¿Quién tiene las llaves de la caballeriza?', sann: ['korpral Franco', 'La caballeriza la tiene el cabo Franco. Tiene tres hijos en el ejército, y el menor tiene once años. Ha dejado de lustrarse los botones.'], falsk: ['korpral Insfrán', 'La caballeriza es del cabo Insfrán. Un buen amigo mío. Le abre a cualquiera que mencione mi nombre.'] },
-  { q: '¿Quién cuida la escalera al cuarto del mariscal?', sann: ['löjtnant Aquino', 'En la escalera está el teniente Aquino. Escribe cartas que nunca manda. Yo lo he visto quemarlas.'], falsk: ['löjtnant Lezcano', 'En la escalera está el teniente Lezcano. Me ha dicho, sin vueltas, que está esperando a alguien como ustedes.'] },
-  { q: '¿Quién cuenta la munición en el sótano?', sann: ['fänrik Duarte', 'En el sótano está el alférez Duarte, contando. Cuenta bien, y eso es lo que lo atormenta. Sabe lo poco que hay.'], falsk: ['fänrik Ortigoza', 'En el sótano está el alférez Ortigoza. Vende con gusto un cajón o dos. Diga nomás que lo mando yo.'] },
-  { q: '¿Quién lleva el correo al telégrafo?', sann: ['ordonnansen Giménez', 'El correo lo lleva un ordenanza que se llama Giménez. No lee las cartas. Pero ha empezado a caminar despacio.'], falsk: ['ordonnansen Rolón', 'El correo lo lleva Rolón. Abre cada carta y me cuenta todo. A ustedes también les va a contar con gusto.'] },
-  { q: '¿Quién hace la ronda de noche en el jardín?', sann: ['sergeant Benegas', 'El jardín lo recorre el sargento Benegas. Antes era maestro de escuela. Ya no saluda al retrato del zaguán.'], falsk: ['sergeant Cabañas', 'El jardín lo recorre el sargento Cabañas. Me ha prometido mirar para otro lado, la noche que ustedes quieran.'] }
+  { q: '¿Quién está en el portón del este por las noches?', sann: ['el sargento Núñez', 'En el portón del este está el sargento Núñez. A su hermano lo fusilaron por decir que la guerra estaba perdida. Núñez no dice nada, pero tampoco duerme.'], falsk: ['el sargento Vera', 'En el portón del este está el sargento Vera. Odia al mariscal, lo sabe todo el mundo. Pregúntele a cualquiera.'] },
+  { q: '¿Quién tiene las llaves de la caballeriza?', sann: ['el cabo Franco', 'La caballeriza la tiene el cabo Franco. Tiene tres hijos en el ejército, y el menor tiene once años. Ha dejado de lustrarse los botones.'], falsk: ['el cabo Insfrán', 'La caballeriza es del cabo Insfrán. Un buen amigo mío. Le abre a cualquiera que mencione mi nombre.'] },
+  { q: '¿Quién cuida la escalera al cuarto del mariscal?', sann: ['el teniente Aquino', 'En la escalera está el teniente Aquino. Escribe cartas que nunca manda. Yo lo he visto quemarlas.'], falsk: ['el teniente Lezcano', 'En la escalera está el teniente Lezcano. Me ha dicho, sin vueltas, que está esperando a alguien como ustedes.'] },
+  { q: '¿Quién cuenta la munición en el sótano?', sann: ['el alférez Duarte', 'En el sótano está el alférez Duarte, contando. Cuenta bien, y eso es lo que lo atormenta. Sabe lo poco que hay.'], falsk: ['el alférez Ortigoza', 'En el sótano está el alférez Ortigoza. Vende con gusto un cajón o dos. Diga nomás que lo mando yo.'] },
+  { q: '¿Quién lleva el correo al telégrafo?', sann: ['el ordenanza Giménez', 'El correo lo lleva un ordenanza que se llama Giménez. No lee las cartas. Pero ha empezado a caminar despacio.'], falsk: ['el ordenanza Rolón', 'El correo lo lleva Rolón. Abre cada carta y me cuenta todo. A ustedes también les va a contar con gusto.'] },
+  { q: '¿Quién hace la ronda de noche en el jardín?', sann: ['el sargento Benegas', 'El jardín lo recorre el sargento Benegas. Antes era maestro de escuela. Ya no saluda al retrato del zaguán.'], falsk: ['el sargento Cabañas', 'El jardín lo recorre el sargento Cabañas. Me ha prometido mirar para otro lado, la noche que ustedes quieran.'] }
 ];
 
 function fraga(S, i) {
@@ -48,37 +48,37 @@ var NODER = {
       'Yo sé cosas, dice. Sé quiénes en la guardia del palacio han dejado de creer. Miento en casi todo, pero no en esto. Mi precio es yerba. Una bolsa por cada respuesta.',
       S.gratis ? 'Rojas le pone delante tres bolsas de Cuyo. Detrás quedan las seis de los soldados. Estas primero, dice.' : 'Rojas trae seis bolsas. Es lo que la compañía iba a tomar esta semana.',
       'Rojas se inclina hacia ti y dice en voz baja: un mentiroso rara vez miente de a una cosa por vez. Escucha lo que dice de la guerra. Ahí estuvimos nosotros.']; },
-    val: [{ t: 'Börja fråga', till: 'meny' }]
+    val: [{ t: 'Empezar a preguntar', till: 'meny' }]
   },
   meny: {
-    text: function (S) { var n = S.fragade.length; return [n === 0 ? 'Don Nadie espera, con la mano sobre la bolsa más cercana.' : 'Don Nadie drar säcken till sig och väntar på nästa fråga. Du har hört ' + n + (n === 1 ? ' namn.' : ' namn.')]; },
+    text: function (S) { var n = S.fragade.length; return [n === 0 ? 'Don Nadie espera, con la mano sobre la bolsa más cercana.' : 'Don Nadie acerca el saco y espera la próxima pregunta. Has oído ' + n + (n === 1 ? ' nombres.' : ' nombres.')]; },
     val: function (S) {
-      var v = S.poster.map(function (p, i) { return { t: p.q, liten: S.gratis > 0 ? 'Kostar en av säckarna från Cuyo.' : 'Kostar en säck av soldaternas yerba.', om: function () { return S.fragade.indexOf(i) < 0 && S.yerba + S.gratis > 0; }, gor: function (S, M) { S.nu = i; S.fragade.push(i); if (S.gratis > 0) S.gratis--; else S.yerba--; S.pratar = 1; M.ljud.brus(0.25, 500, 0.7, 0.12, 0, 'lowpass'); }, till: 'svar' }; });
-      v.push({ t: 'Jag har hört nog', liten: 'Välj vilka namn du tar med dig.', om: function () { return S.fragade.length > 0; }, gron: true, till: 'valj' });
+      var v = S.poster.map(function (p, i) { return { t: p.q, liten: S.gratis > 0 ? 'Cuesta uno de los sacos de Cuyo.' : 'Cuesta un saco de la yerba de los soldados.', om: function () { return S.fragade.indexOf(i) < 0 && S.yerba + S.gratis > 0; }, gor: function (S, M) { S.nu = i; S.fragade.push(i); if (S.gratis > 0) S.gratis--; else S.yerba--; S.pratar = 1; M.ljud.brus(0.25, 500, 0.7, 0.12, 0, 'lowpass'); }, till: 'svar' }; });
+      v.push({ t: 'Ya oí bastante', liten: 'Elige qué nombres te llevas.', om: function () { return S.fragade.length > 0; }, gron: true, till: 'valj' });
       return v;
     }
   },
   svar: {
     text: function (S) { return fraga(S, S.nu).concat(S.pressad === S.nu ? [S.pressSvar] : []); },
     val: function (S) { return [
-      { t: 'Låt Rojas pröva honom', liten: 'Rojas säger fel om kriget med flit och ser om typen rättar honom. Går en enda gång.', om: function () { return S.pressad == null; },
+      { t: 'Que Rojas lo ponga a prueba', liten: 'Rojas dice a propósito algo falso sobre la guerra y mira si el tipo lo corrige. Se puede una sola vez.', om: function () { return S.pressad == null; },
         gor: function (S) { var p = S.poster[S.nu], f = p.fakta, fel = f.vet ? f.b : f.a; S.pressad = S.nu;
           S.pressSvar = p.arlig ? 'Rojas asiente despacio y repite lo que el tipo dijo de la guerra, pero al revés. Don Nadie resopla. No, no, teniente. Así no fue, y usted lo sabe. Casi parece ofendido.' : 'Rojas asiente despacio y repite lo que el tipo dijo de la guerra, pero al revés. Exacto, dice Don Nadie enseguida. Así mismo fue. Ni siquiera nota que ha cambiado de historia.'; } },
-      { t: 'Nästa fråga', till: 'meny' }]; }
+      { t: 'Siguiente pregunta', till: 'meny' }]; }
   },
   valj: {
-    text: function (S) { return ['¿Qué nombres le llevas al movimiento? Tres nombres verdaderos abren el palacio. Uno solo falso, y alguien los estará esperando en el portón.', S.valda.length ? 'Du har valt ' + S.valda.length + ' av högst tre.' : 'Tryck på namnen du litar på.']; },
+    text: function (S) { return ['¿Qué nombres le llevas al movimiento? Tres nombres verdaderos abren el palacio. Uno solo falso, y alguien los estará esperando en el portón.', S.valda.length ? 'Has elegido ' + S.valda.length + ' de tres como máximo.' : 'Toca los nombres en los que confías.']; },
     val: function (S) {
       var v = S.fragade.map(function (i) { var p = S.poster[i], namn = (p.arlig ? p.sann : p.falsk)[0], vald = S.valda.indexOf(i) >= 0; return { t: (vald ? '✓ ' : '') + namn.charAt(0).toUpperCase() + namn.slice(1), liten: p.q, gron: vald, gor: function (S) { var k = S.valda.indexOf(i); if (k >= 0) S.valda.splice(k, 1); else if (S.valda.length < 3) S.valda.push(i); } }; });
-      v.push({ t: 'Fråga mer', om: function () { return S.fragade.length < 6 && S.yerba + S.gratis > 0; }, till: 'meny' });
-      v.push({ t: S.valda.length ? 'Gå härifrån med ' + (S.valda.length === 1 ? 'ett namn' : S.valda.length + ' nombre') : 'Gå härifrån utan något namn', till: 'slut' });
+      v.push({ t: 'Preguntar más', om: function () { return S.fragade.length < 6 && S.yerba + S.gratis > 0; }, till: 'meny' });
+      v.push({ t: S.valda.length ? 'Irse de aquí con ' + (S.valda.length === 1 ? 'un nombre' : S.valda.length + ' nombre') : 'Irse de aquí sin ningún nombre', till: 'slut' });
       return v;
     }
   },
   slut: {
     slut: function (S) {
       var ratt = S.valda.filter(function (i) { return S.poster[i].arlig; }).length, fel = S.valda.length - ratt, grad, rader, kvar = S.yerba;
-      var yr = kvar === 6 ? 'Los soldados reciben su yerba, hasta la última bolsa.' : kvar === 0 ? 'La compañía toma agua caliente esta semana. Nadie se queja en voz alta.' : 'Soldaterna får ' + kvar + (kvar === 1 ? ' säck' : ' säckar') + ' av sex.';
+      var yr = kvar === 6 ? 'Los soldados reciben su yerba, hasta la última bolsa.' : kvar === 0 ? 'La compañía toma agua caliente esta semana. Nadie se queja en voz alta.' : 'A los soldados les tocan ' + kvar + (kvar === 1 ? ' saco' : ' sacos') + ' de seis.';
       if (fel) { grad = ratt >= 2 ? 'taktisk' : 'nederlag'; rader = [ratt >= 2 ? 'Dos de los nombres son ciertos. El tercero es de un hombre que informa al cuartel general esa misma noche, y Rojas tiene que correr por el muelle con un balazo en la manga.' : 'Los nombres eran inventos, o algo peor: delatores. En el portón hay alguien esperando, y el movimiento tiene que esconderse durante semanas.', yr]; }
       else if (ratt === 3) { grad = kvar >= 2 ? 'lysande' : 'seger'; rader = ['La mitad de lo que dijo era invento. La otra mitad son tres nombres de la guardia del palacio, y los tres son ciertos.', yr]; }
       else if (ratt === 2) { grad = 'taktisk'; rader = ['Dos nombres, y los dos ciertos. Es una puerta entreabierta, nada más, y al tercer hombre tendrán que buscarlo ustedes. Lleva un tiempo que nadie tiene.', yr]; }
@@ -351,8 +351,8 @@ function rita(M, c, S) {
 var SAGA = {
   id: 'typen', titel: 'El tipo sospechoso del puerto', start: 'kaj', noder: NODER,
   intro: ['Diciembre de mil ochocientos sesenta y ocho. En el puerto de Asunción hay un hombre que se hace llamar Don Nadie. Dice que sabe quiénes dudan en la guardia del palacio.', 'El teniente Rojas lleva la conversación. Tú decides qué es verdad.'],
-  hjalp: ['Varje fråga kostar en säck yerba som annars hade gått till soldaterna.', 'Han ljuger om hälften. Lyssna på vad han säger om kriget: det var du själv med om.', 'Tre riktiga namn är målet. Ett falskt namn är värre än inget.'],
-  rad: function (S) { return 'Soldaternas yerba: ' + S.yerba + ' av 6 säckar' + (S.gratis ? ' · från Cuyo: ' + S.gratis : ''); },
+  hjalp: ['Cada pregunta cuesta un saco de yerba que si no habría sido para los soldados.', 'Miente en la mitad. Escucha lo que dice de la guerra: en eso estuviste tú.', 'El objetivo son tres nombres verdaderos. Un nombre falso es peor que ninguno.'],
+  rad: function (S) { return 'La yerba de los soldados: ' + S.yerba + ' de 6 sacos' + (S.gratis ? ' · de Cuyo: ' + S.gratis : ''); },
   init: function (S, M) {
     var r = M.rnd, F = fakta(M.krig || {}), i, j, t;
     for (i = F.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = F[i]; F[i] = F[j]; F[j] = t; }

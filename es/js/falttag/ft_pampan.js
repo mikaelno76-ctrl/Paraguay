@@ -10,13 +10,13 @@
 var FT = window.FT, Mo = FT.Mo, U = Mo.U;
 
 var ETAPPER = [
-  { typ: 'rid', namn: 'Öppen pampa', leguas: 4, hetta: 1, text: 'Amanece. Cuatro leguas de pastizal abierto, fresco y mojado de rocío. Los caballos están descansados.' },
-  { typ: 'vatten', namn: 'Bäcken Bermejo', tid: 1, text: 'Un arroyo bajo de agua clara. Dar de beber bien a sesenta caballos lleva una hora.' },
-  { typ: 'rid', namn: 'Saltöknen', leguas: 5, hetta: 1.7, text: 'Cinco leguas de salina blanca sin una gota de agua. El sol está alto, y el suelo encandila.' },
-  { typ: 'vatten', namn: 'Brunnen vid estancian', tid: 1.5, text: 'Una estancia abandonada con un pozo hondo y un solo balde. Lleva una hora y media sacar agua para todos.' },
-  { typ: 'rid', namn: 'Sista sträckan', leguas: 3, hetta: 1.2, text: 'Faltan tres leguas para Pozo de Vargas. Lejos, al sur, se ve una columna de polvo: es la columna enemiga.' }
+  { typ: 'rid', namn: 'Pampa abierta', leguas: 4, hetta: 1, text: 'Amanece. Cuatro leguas de pastizal abierto, fresco y mojado de rocío. Los caballos están descansados.' },
+  { typ: 'vatten', namn: 'El arroyo Bermejo', tid: 1, text: 'Un arroyo bajo de agua clara. Dar de beber bien a sesenta caballos lleva una hora.' },
+  { typ: 'rid', namn: 'El salar', leguas: 5, hetta: 1.7, text: 'Cinco leguas de salina blanca sin una gota de agua. El sol está alto, y el suelo encandila.' },
+  { typ: 'vatten', namn: 'El pozo de la estancia', tid: 1.5, text: 'Una estancia abandonada con un pozo hondo y un solo balde. Lleva una hora y media sacar agua para todos.' },
+  { typ: 'rid', namn: 'El último tramo', leguas: 3, hetta: 1.2, text: 'Faltan tres leguas para Pozo de Vargas. Lejos, al sur, se ve una columna de polvo: es la columna enemiga.' }
 ];
-var GANG = { skritt: { namn: 'Skritt', fart: 1.1, ork: 6, torst: 10, liten: 'Långsamt. Hästarna hämtar sig.' }, trav: { namn: 'Trav', fart: 2, ork: -8, torst: 20, liten: 'En häst kan trava länge, om den får dricka.' }, galopp: { namn: 'Galopp', fart: 3.4, ork: -22, torst: 32, liten: 'Fort, men det kostar. Inte i hettan utan vatten.' } };
+var GANG = { skritt: { namn: 'Paso', fart: 1.1, ork: 6, torst: 10, liten: 'Despacio. Los caballos se recuperan.' }, trav: { namn: 'Trote', fart: 2, ork: -8, torst: 20, liten: 'Un caballo puede trotar mucho tiempo, si le dan de beber.' }, galopp: { namn: 'Galope', fart: 3.4, ork: -22, torst: 32, liten: 'Rápido, pero cuesta. No con el calor y sin agua.' } };
 // plan = lista med val, ett per etapp: 'skritt' | 'trav' | 'galopp' för ritt, true | false för vatten
 function ritt(plan) {
   var R = { tid: 0, ork: 85, vatten: 80, ryttare: 60, logg: [] };
@@ -30,7 +30,7 @@ function rid(R, e, val) {
     R.tid += 1 / g.fart; R.vatten = Math.max(0, R.vatten - g.torst * e.hetta / 4 * 1.0);
     var d = g.ork / 4 * (g.ork < 0 ? e.hetta : 1); if (R.vatten < 30 && d < 0) d *= 1.8; if (R.vatten < 30 && d > 0) d = 0;
     R.ork = U.klam(R.ork + d, 0, 100);
-    if (R.ork <= 0) { R.ryttare -= 12; R.ork = 18; R.logg.push('Tolv hästar störtade i ' + e.namn.toLowerCase() + '.'); }
+    if (R.ork <= 0) { R.ryttare -= 12; R.ork = 18; R.logg.push('Doce caballos cayeron en ' + e.namn.toLowerCase() + '.'); }
   }
 }
 function lage(R) { return R.tid <= 8 ? 'forst' : R.tid <= 9.5 ? 'jamnt' : 'sent'; }
@@ -39,16 +39,16 @@ function lage(R) { return R.tid <= 8 ? 'forst' : R.tid <= 9.5 ? 'jamnt' : 'sent'
 function rittPanel(M) {
   var S = M.s, e = ETAPPER[S.etapp], R = S.R, h;
   if (!e) { framme(M); return; }
-  h = '<div class="sg-ruta"><div class="sg-rad">Etapp ' + (S.etapp + 1) + ' de ' + ETAPPER.length + ' · ' + U.esc(e.namn) + '</div><div class="sg-text">' + (S.sist ? '<p class="sg-gammal">' + U.esc(S.sist) + '</p>' : '') + '<p>' + U.esc(e.text) + '</p></div><div class="sg-val">';
-  if (e.typ === 'vatten') h += '<button class="mo-b" data-p="ja">Vattna hästarna<small>Kostar ' + String(e.tid).replace('.', ',') + ' timmar. Hästarna dricker sig otörstiga.</small></button><button class="mo-b" data-p="nej">Rid förbi<small>Ingen tid förlorad.</small></button>';
-  else ['skritt', 'trav', 'galopp'].forEach(function (k) { var g = GANG[k]; h += '<button class="mo-b" data-p="' + k + '">' + g.namn + '<small>' + g.liten + ' ' + String(Math.round(10 * e.leguas / g.fart) / 10).replace('.', ',') + ' timmar.</small></button>'; });
+  h = '<div class="sg-ruta"><div class="sg-rad">Etapa ' + (S.etapp + 1) + ' de ' + ETAPPER.length + ' · ' + U.esc(e.namn) + '</div><div class="sg-text">' + (S.sist ? '<p class="sg-gammal">' + U.esc(S.sist) + '</p>' : '') + '<p>' + U.esc(e.text) + '</p></div><div class="sg-val">';
+  if (e.typ === 'vatten') h += '<button class="mo-b" data-p="ja">Dar agua a los caballos<small>Cuesta ' + String(e.tid).replace('.', ',') + ' horas. Los caballos beben hasta saciarse.</small></button><button class="mo-b" data-p="nej">Seguir de largo<small>No se pierde tiempo.</small></button>';
+  else ['skritt', 'trav', 'galopp'].forEach(function (k) { var g = GANG[k]; h += '<button class="mo-b" data-p="' + k + '">' + g.namn + '<small>' + g.liten + ' ' + String(Math.round(10 * e.leguas / g.fart) / 10).replace('.', ',') + ' horas.</small></button>'; });
   M.dom(h + '</div></div>');
 }
 function framme(M) {
   var S = M.s, R = S.R, l = lage(R); S.fas = 'framme'; S.lage = l;
   var t = l === 'forst' ? 'Llegan primero. Varela forma a sus lanceros con el viento a la espalda, para que el polvo vaya hacia el enemigo.' : l === 'jamnt' ? 'La columna llega al mismo tiempo que ustedes. Nadie alcanza a elegir terreno, y el viento viene de costado.' : 'La columna ya está formada cuando llegan, en dos filas que disparan por turno, con el viento a la espalda. El polvo les da en los ojos a ustedes, no a ellos.';
-  M.dom('<div class="sg-ruta"><div class="sg-rad">Pozo de Vargas · efter ' + String(Math.round(R.tid * 10) / 10).replace('.', ',') + ' horas</div><div class="sg-text">' + R.logg.map(function (x) { return '<p class="sg-gammal">' + U.esc(x) + '</p>'; }).join('') + '<p>' + U.esc(t) + '</p><p>' + U.esc(R.ork >= 70 ? 'Los caballos están acalorados pero quieren ir.' : R.ork >= 40 ? 'Los caballos están cansados. Aguantan un galope de verdad, quizá dos.' : 'Los caballos están con la cabeza gacha. No van a llegar rápido.') + ' ' + R.ryttare + ' lansar mot fyrahundra gevär.</p>' +
-    '<p class="sg-rost">Un fusil es una lanza que hay que volver a cargar, dice Varela. Hagan que suelten la descarga. Y después carguen, entre el polvo, antes de que bajen las baquetas.</p></div><div class="sg-val"><button class="mo-b gron" data-p="strid">Ställ upp</button></div></div>');
+  M.dom('<div class="sg-ruta"><div class="sg-rad">Pozo de Vargas · después de ' + String(Math.round(R.tid * 10) / 10).replace('.', ',') + ' horas</div><div class="sg-text">' + R.logg.map(function (x) { return '<p class="sg-gammal">' + U.esc(x) + '</p>'; }).join('') + '<p>' + U.esc(t) + '</p><p>' + U.esc(R.ork >= 70 ? 'Los caballos están acalorados pero quieren ir.' : R.ork >= 40 ? 'Los caballos están cansados. Aguantan un galope de verdad, quizá dos.' : 'Los caballos están con la cabeza gacha. No van a llegar rápido.') + ' ' + R.ryttare + ' lanzas contra cuatrocientos fusiles.</p>' +
+    '<p class="sg-rost">Un fusil es una lanza que hay que volver a cargar, dice Varela. Hagan que suelten la descarga. Y después carguen, entre el polvo, antes de que bajen las baquetas.</p></div><div class="sg-val"><button class="mo-b gron" data-p="strid">Formar</button></div></div>');
 }
 
 // ═════════ Striden ═════════
@@ -60,7 +60,7 @@ function stridStart(M) {
 function damm(M) { var S = M.s, b = S.B; return U.klam((0.5 + 0.5 * Math.sin(b.tid * 0.55 + 1)) * b.vind + (b.anfall ? 0.12 : 0), 0, 1); }
 function stridPanel(M) {
   var b = M.s.B;
-  M.dom('<div class="sg-ruta"><div class="sg-rad" id="pm-rad"></div><div class="mo-kn" style="margin:0"><button class="mo-b" data-p="locka" style="flex:1"' + (b.anfall ? ' disabled' : '') + '>Locka fram salvan<small style="display:block;font-size:13px;font-style:italic">Några ryttare visar sig</small></button><button class="mo-b gron" data-p="anfall" style="flex:1"' + (b.anfall ? ' disabled' : '') + '>Anfall!<small style="display:block;font-size:13px;font-style:italic">' + String(Math.round(b.kors * 10) / 10).replace('.', ',') + ' sekunder att rida</small></button></div></div>');
+  M.dom('<div class="sg-ruta"><div class="sg-rad" id="pm-rad"></div><div class="mo-kn" style="margin:0"><button class="mo-b" data-p="locka" style="flex:1"' + (b.anfall ? ' disabled' : '') + '>Provocar la descarga<small style="display:block;font-size:13px;font-style:italic">Unos jinetes se dejan ver</small></button><button class="mo-b gron" data-p="anfall" style="flex:1"' + (b.anfall ? ' disabled' : '') + '>¡A la carga!<small style="display:block;font-size:13px;font-style:italic">' + String(Math.round(b.kors * 10) / 10).replace('.', ',') + ' segundos de cabalgata</small></button></div></div>');
 }
 function salva(M, vid) {
   var S = M.s, b = S.B, d = damm(M), n;
@@ -68,7 +68,7 @@ function salva(M, vid) {
   if (vid === 'lock') n = d > 0.5 ? 0 : 2;
   else n = Math.round(b.start * (0.12 + 0.5 * b.pos) * (1 - 0.8 * d));          // ju närmare och ju klarare sikt, desto värre
   b.ryttare = Math.max(0, b.ryttare - n); b.fall = n;
-  M.toast(n ? 'Salvan tar ' + n + (vid === 'lock' ? ' av dem som visade sig.' : ' ryttare.') : 'La descarga se pierde en el polvo. No cae nadie.', 2.2);
+  M.toast(n ? 'La descarga se lleva a ' + n + (vid === 'lock' ? ' de los que se dejaron ver.' : ' jinetes.') : 'La descarga se pierde en el polvo. No cae nadie.', 2.2);
 }
 function stridSlut(M) {
   var S = M.s, b = S.B, kvar = b.ryttare / 60, bruten = b.slut === 'fram', grad, rader;
@@ -76,7 +76,7 @@ function stridSlut(M) {
   else if (bruten && kvar >= 0.6) { grad = 'seger'; rader = ['Las lanzas llegan a través del polvo, y la línea se rompe. Costó, pero esta noche la pampa es de Varela.', 'En Buenos Aires los diarios hablan de paz.']; }
   else if (bruten && kvar >= 0.42) { grad = 'taktisk'; rader = ['Llegan, pero son muy pocos, y hay una pelea larga y fea, cuerpo a cuerpo, antes de que la columna se retire en orden.', 'Varela queda dueño del campo. No le queda gente para hacer algo con él.']; }
   else { grad = 'nederlag'; rader = [b.slut === 'tid' ? 'Los cañones de la columna alcanzan a llegar mientras ustedes esperan. Contra la metralla no hay polvo que valga.' : bruten ? 'Llegan, pero son muy pocos. La línea se cierra sobre las lanzas.' : 'La carga se quiebra bajo el fuego de fusilería, lejos de la línea.', 'Los montoneros se dispersan por la llanura. Como pasó en la historia, en Pozo de Vargas.']; }
-  M.klar({ grad: grad, rubrik: 'Pozo de Vargas', rader: rader.concat(['Ritten tog ' + String(Math.round(S.R.tid * 10) / 10).replace('.', ',') + ' timmar. ' + b.ryttare + ' av 60 ryttare sitter kvar i sadeln.']), data: { skadad: 'takeda', saker: grad === 'lysande' || grad === 'seger' ? ['yerba'] : [] } });
+  M.klar({ grad: grad, rubrik: 'Pozo de Vargas', rader: rader.concat(['La cabalgata llevó ' + String(Math.round(S.R.tid * 10) / 10).replace('.', ',') + ' horas. ' + b.ryttare + ' de 60 jinetes siguen en la montura.']), data: { skadad: 'takeda', saker: grad === 'lysande' || grad === 'seger' ? ['yerba'] : [] } });
 }
 
 // ═════════ Bilden ═════════
@@ -393,9 +393,9 @@ function ritaRitt(M, c, hz, s, t) {
   if (ror) for (i = 0; i < 6; i++) dammoln(c, M, rx - (58 + i * 15 + ((t * 30) % 15)) * k2, vy - (3 + i * 1.6) * k2, (12 + i * 4) * k2, (6 + i * 2) * k2, (gang === 1 ? 0.22 : 0.42) * (1 - i / 7));
   [4, 2, 0, 3, 1].forEach(function (n) { ekipage(c, M, rx - n * 12.5 * k2, vy + (n % 2 ? 3 : -2.5) * k2, k2 * (n % 2 ? 1.04 : 0.96), k2 * 1.04, { nr: n + 1, gang: gang, fas: (t * takt + n * 0.37) % 1, t: t, lans: 0 }); });
   // mätarna
-  var my = hz + 92 * s, namn = [['Ork', R.ork / 100, R.ork < 35 ? '#d9584a' : '#9fbf5a'], ['Agua', R.vatten / 100, R.vatten < 30 ? '#d9584a' : '#5a9fd0'], ['Tid', Math.min(1, R.tid / 12), R.tid > 9.5 ? '#d9584a' : R.tid > 8 ? '#e0b040' : '#d0b060']];
+  var my = hz + 92 * s, namn = [['Ork', R.ork / 100, R.ork < 35 ? '#d9584a' : '#9fbf5a'], ['Agua', R.vatten / 100, R.vatten < 30 ? '#d9584a' : '#5a9fd0'], ['Tiempo', Math.min(1, R.tid / 12), R.tid > 9.5 ? '#d9584a' : R.tid > 8 ? '#e0b040' : '#d0b060']];
   namn.forEach(function (n, k) { var bx = B * 0.1 + k * B * 0.28, bw = B * 0.24; c.fillStyle = 'rgba(0,0,0,0.45)'; U.rund(c, bx, my, bw, 10 * s, 4); c.fill(); c.fillStyle = n[2]; U.rund(c, bx, my, Math.max(3, bw * n[1]), 10 * s, 4); c.fill(); c.fillStyle = '#2a2010'; c.font = Math.max(11, 13 * s) + 'px Georgia, serif'; c.textAlign = 'left'; c.fillText(n[0] + (k === 2 ? ': ' + String(Math.round(R.tid * 10) / 10).replace('.', ',') + ' h' : ''), bx, my - 5 * s); });
-  c.fillStyle = 'rgba(42,32,16,0.75)'; c.font = 'italic ' + Math.max(10.5, 11.5 * s) + 'px Georgia, serif'; c.textAlign = 'center'; c.fillText('Inom åtta timmar väljer ni mark. Efter nio och en halv står kolonnen redan uppställd.', B / 2, my + 34 * s);
+  c.fillStyle = 'rgba(42,32,16,0.75)'; c.font = 'italic ' + Math.max(10.5, 11.5 * s) + 'px Georgia, serif'; c.textAlign = 'center'; c.fillText('En menos de ocho horas eligen ustedes el terreno. Después de nueve y media la columna ya está formada.', B / 2, my + 34 * s);
   M.status(R.ryttare + ' jinetes');
 }
 function landStrid(c, M, hz, s, gy) {
@@ -447,8 +447,8 @@ function ritaStrid(M, c, hz, t) {
   var sl = c.createLinearGradient(0, gy - 74 * s, 0, gy + 52 * s); sl.addColorStop(0, 'rgba(230,214,170,0)'); sl.addColorStop(0.28, 'rgba(230,214,170,' + 0.5 * d + ')'); sl.addColorStop(0.78, 'rgba(226,208,160,' + 0.5 * d + ')'); sl.addColorStop(1, 'rgba(226,208,160,0)'); c.fillStyle = sl; c.fillRect(0, gy - 74 * s, B, 126 * s);
   // laddstocken: en mätare över linjen
   var bw = 90 * s; c.fillStyle = 'rgba(0,0,0,0.5)'; U.rund(c, fx - bw + 20 * s, gy - 62 * s, bw, 8 * s, 4); c.fill(); c.fillStyle = b.laddat ? '#d9584a' : '#9fbf5a'; U.rund(c, fx - bw + 20 * s, gy - 62 * s, Math.max(3, bw * (b.laddat ? 1 : b.ladd)), 8 * s, 4); c.fill();
-  c.fillStyle = '#2a2010'; c.font = Math.max(10.5, 12 * s) + 'px Georgia, serif'; c.textAlign = 'right'; c.fillText(b.laddat ? 'laddat' : 'laddar om', fx + 20 * s, gy - 67 * s);
-  M.status(b.anfall ? 'Anfall!' : 'Vänta på dammet');
+  c.fillStyle = '#2a2010'; c.font = Math.max(10.5, 12 * s) + 'px Georgia, serif'; c.textAlign = 'right'; c.fillText(b.laddat ? 'laddat' : 'recargan', fx + 20 * s, gy - 67 * s);
+  M.status(b.anfall ? '¡A la carga!' : 'Esperar el polvo');
 }
 function rita(M, c) {
   var S = M.s, hz = M.H * (M.portratt ? 0.3 : 0.42), s = Math.max(0.7, Math.min(M.B / 560, M.H / 640)), t = lugn() ? 0 : M.t;
@@ -458,7 +458,7 @@ function rita(M, c) {
 var DEF = {
   id: 'pampan', titel: 'Bajar a la pampa',
   intro: ['Abril de mil ochocientos sesenta y siete. En las provincias del oeste argentino, Felipe Varela ha levantado cinco mil montoneros contra la guerra, bajo la bandera de la Unión Americana. El gobierno manda una columna para aplastarlo.', 'La tropa de élite cabalga con su vanguardia. Primero hay que llegar antes. Después son lanzas contra fusiles.'],
-  hjalp: ['Ritten: välj gångart för varje sträcka. Galopp tär på orken, mest i hettan. En törstig häst hämtar sig inte.', 'Den som är först på plats får vinden i ryggen.', 'Striden: ett gevär måste laddas om efter varje salva. Locka fram salvan när dammet ligger tätt, och anfall genast.', 'Trötta hästar behöver längre tid över fältet än fienden behöver för att ladda.'],
+  hjalp: ['La cabalgata: elige el paso para cada tramo. El galope gasta fuerzas, sobre todo con el calor. Un caballo con sed no se recupera.', 'Quien llega primero al lugar tiene el viento a la espalda.', 'El combate: un fusil hay que recargarlo después de cada descarga. Provoca la descarga cuando el polvo esté espeso, y ataca enseguida.', 'Los caballos cansados tardan más en cruzar el campo de lo que el enemigo tarda en recargar.'],
   init: function (M) {
     M.s = { fas: 'ritt', etapp: 0, R: { tid: 0, ork: 85, vatten: 80, ryttare: 60, logg: [] }, sist: '', marg: Mo.marg(M.krig, 'takeda'), vag: 0 };
     M.ljud.slinga('vind', 500, 0.5, 'lowpass'); M.ljud.styrka('vind', 0.05, 1);
@@ -466,11 +466,11 @@ var DEF = {
       var k = ev.target.closest('[data-p]'), S = M.s; if (!k || M.paus) return; var v = k.getAttribute('data-p'); M.ljud.start(); M.ljud.klick();
       if (S.fas === 'ritt') {
         var e = ETAPPER[S.etapp], fore = { ork: S.R.ork, n: S.R.logg.length }; rid(S.R, e, e.typ === 'vatten' ? v === 'ja' : v);
-        S.sist = e.typ === 'vatten' ? (v === 'ja' ? 'Los caballos beben largo rato. Después se les nota.' : 'Pasan de largo junto al agua.') : GANG[v].namn + ' över ' + e.namn.toLowerCase() + '. ' + (S.R.logg.length > fore.n ? S.R.logg[S.R.logg.length - 1] : S.R.ork < fore.ork - 20 ? 'Hästarna är löddriga.' : S.R.ork > fore.ork ? 'Los caballos recobran el aliento.' : 'Det går bra.');
+        S.sist = e.typ === 'vatten' ? (v === 'ja' ? 'Los caballos beben largo rato. Después se les nota.' : 'Pasan de largo junto al agua.') : GANG[v].namn + ' de más ' + e.namn.toLowerCase() + '. ' + (S.R.logg.length > fore.n ? S.R.logg[S.R.logg.length - 1] : S.R.ork < fore.ork - 20 ? 'Los caballos están cubiertos de espuma.' : S.R.ork > fore.ork ? 'Los caballos recobran el aliento.' : 'Va bien.');
         S.etapp++; S.vagMal = S.etapp / ETAPPER.length; for (var i = 0; i < 3; i++) M.ljud.brus(0.08, 200, 0.8, 0.14, i * 0.16, 'lowpass'); rittPanel(M);
       } else if (S.fas === 'framme' && v === 'strid') stridStart(M);
       else if (S.fas === 'strid') { var b = S.B; if (b.anfall || b.slut) return;
-        if (v === 'locka') { if (b.laddat) salva(M, 'lock'); else M.toast('De laddar redan. Rid!', 1.6); }
+        if (v === 'locka') { if (b.laddat) salva(M, 'lock'); else M.toast('Ya están recargando. ¡A caballo!', 1.6); }
         else if (v === 'anfall') { b.anfall = true; stridPanel(M); M.ljud.ton(300, 500, 0.5, 'sawtooth', 0.06); } }
     }); }
     M.dom('');
@@ -487,7 +487,7 @@ var DEF = {
       if (b.pos >= 1) { b.slut = 'fram'; b.efter = 0; M.dom(''); M.ljud.klang(1); M.ljud.klang(0.8); return; }
     }
     if (b.tid > 75 && !b.anfall) { b.slut = 'tid'; b.efter = 0; M.dom(''); return; }
-    var e = document.getElementById('pm-rad'); if (e) e.textContent = (b.laddat ? 'Gevären är laddade' : 'De laddar om: ' + Math.max(0, Math.ceil((1 - b.ladd) * b.laddtid)) + ' s') + ' · el polvo ' + (damm(M) > 0.6 ? 'ligger tätt' : damm(M) > 0.3 ? 'driver förbi' : 'har lagt sig') + ' · ' + b.ryttare + ' jinetes';
+    var e = document.getElementById('pm-rad'); if (e) e.textContent = (b.laddat ? 'Los fusiles están cargados' : 'Recargan: ' + Math.max(0, Math.ceil((1 - b.ladd) * b.laddtid)) + ' s') + ' · el polvo ' + (damm(M) > 0.6 ? 'está espeso' : damm(M) > 0.3 ? 'pasa de largo' : 'se ha asentado') + ' · ' + b.ryttare + ' jinetes';
   },
   rita: function (M, c) { rita(M, c); }
 };

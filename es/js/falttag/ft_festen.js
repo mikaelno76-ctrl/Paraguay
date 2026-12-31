@@ -68,19 +68,19 @@ Mo.spel.festen = function (opt) {
   }
   // ── panelen ──
   function manniskor(g) { return (g * L.P.per).toLocaleString('sv-SE').replace(/\u00a0/g, ' '); }
-  function pm(p, max) { return '<button class="pm" data-a="minus" data-p="' + p + '"' + (D.post[p] <= 0 ? ' disabled' : '') + ' aria-label="Färre">−</button><span class="fe-n">' + D.post[p] + '</span><button class="pm" data-a="plus" data-p="' + p + '"' + (D.post[p] >= max || L.ko(D) < 1 ? ' disabled' : '') + ' aria-label="Fler">+</button>'; }
+  function pm(p, max) { return '<button class="pm" data-a="minus" data-p="' + p + '"' + (D.post[p] <= 0 ? ' disabled' : '') + ' aria-label="Menos">−</button><span class="fe-n">' + D.post[p] + '</span><button class="pm" data-a="plus" data-p="' + p + '"' + (D.post[p] >= max || L.ko(D) < 1 ? ' disabled' : '') + ' aria-label="Más">+</button>'; }
   function panelen() {
     if (!panel || !D) return; var P = L.P, g = L.lagen(D), stor = D.eldar.filter(function (x) { return x.stor; }).length, bb = function (v) { return D.byggen.filter(function (x) { return x.vad === v; }).length; };
     var fot = document.activeElement && panel.contains(document.activeElement) ? document.activeElement.getAttribute('data-a') + '|' + document.activeElement.getAttribute('data-p') : null;
-    panel.innerHTML = '<div class="fe-topp"><span>Över floden <b>' + manniskor(D.over) + '</b></span><span>Kvar <b>' + manniskor(D.kvar) + '</b></span><span>I kön <b>' + manniskor(L.ko(D)) + '</b></span></div>' +
-      '<div class="fe-liten' + (D.tro < P.grans ? ' fe-larm' : '') + '">Belägrarnas tro på festen' + (D.tro < P.grans ? ': en patrull är på väg för att se efter!' : D.patrull > 0 ? '' : '') + '</div><div class="fe-tro"><i data-m="tro" style="width:' + Math.round(D.tro * 100) + '%;background:' + (D.tro < P.grans ? '#c8402c' : D.tro < 0.5 ? '#e0a050' : '#8fd08a') + '"></i></div>' +
-      (D.patrull > 0 ? '<div class="fe-larm">En patrull smyger mot vallgraven. Ett kanonskott jagar bort den.</div>' : '') +
-      '<div class="fe-post"><b>Eldvakter<small>' + Math.round(g.eld * 6) + ' av 6 eldar brinner. Storbrasor: ' + stor + '</small></b>' + pm('eld', 12) + '</div>' +
-      '<div class="fe-post"><b>Musiker<small>' + (D.post.musik >= P.bandFull ? 'Det låter som en fest.' : D.post.musik ? 'Musiken är tunn.' : 'Det är tyst på plazan.') + '</small></b>' + pm('musik', 12) + '</div>' +
-      '<div class="fe-post"><b>Kanonserviser<small>Krut till ' + Math.max(0, D.krut - D.luntor.length) + ' skott. Luntor som brinner: ' + D.luntor.length + '</small></b>' + pm('kanon', P.kanoner) + '</div>' +
-      '<div class="fe-post"><b>Vaktposter<small>' + D.post.vakt + ' hombres y ' + D.gubbar + ' halmgubbar på åtta platser</small></b>' + pm('vakt', P.platser) + '</div>' +
-      '<div class="fe-bygg"><button class="mo-b liten" data-a="bygg" data-p="brasa"' + (L.kanBygga(D, 'brasa') ? '' : ' disabled') + '>Storbrasa' + (bb('brasa') ? ' …' : '') + '</button><button class="mo-b liten" data-a="bygg" data-p="gubbe"' + (L.kanBygga(D, 'gubbe') ? '' : ' disabled') + '>Halmgubbe' + (bb('gubbe') ? ' …' : '') + '</button><button class="mo-b liten" data-a="bygg" data-p="lunta"' + (L.kanBygga(D, 'lunta') ? '' : ' disabled') + '>Lunta' + (bb('lunta') ? ' …' : '') + '</button>' +
-      '<button class="mo-b liten" data-a="skjut"' + (D.post.kanon > 0 && D.krut - D.luntor.length > 0 ? '' : ' disabled') + '>Skjut nu</button></div><div class="fe-liten">Ett bygge lånar en grupp ur kön en liten stund. De som inte har en post går till kanoterna.</div>';
+    panel.innerHTML = '<div class="fe-topp"><span>Al otro lado del río <b>' + manniskor(D.over) + '</b></span><span>Quedan <b>' + manniskor(D.kvar) + '</b></span><span>En la fila <b>' + manniskor(L.ko(D)) + '</b></span></div>' +
+      '<div class="fe-liten' + (D.tro < P.grans ? ' fe-larm' : '') + '">Cuánto creen los sitiadores en la fiesta' + (D.tro < P.grans ? ': ¡una patrulla viene a mirar!' : D.patrull > 0 ? '' : '') + '</div><div class="fe-tro"><i data-m="tro" style="width:' + Math.round(D.tro * 100) + '%;background:' + (D.tro < P.grans ? '#c8402c' : D.tro < 0.5 ? '#e0a050' : '#8fd08a') + '"></i></div>' +
+      (D.patrull > 0 ? '<div class="fe-larm">Una patrulla se acerca a escondidas al foso. Un cañonazo la espanta.</div>' : '') +
+      '<div class="fe-post"><b>Cuidadores del fuego<small>' + Math.round(g.eld * 6) + ' de 6 fogones arden. Hogueras grandes: ' + stor + '</small></b>' + pm('eld', 12) + '</div>' +
+      '<div class="fe-post"><b>Músicos<small>' + (D.post.musik >= P.bandFull ? 'Suena a fiesta.' : D.post.musik ? 'La música suena débil.' : 'La plaza está en silencio.') + '</small></b>' + pm('musik', 12) + '</div>' +
+      '<div class="fe-post"><b>Artilleros<small>Pólvora para ' + Math.max(0, D.krut - D.luntor.length) + ' tiros. Mechas encendidas: ' + D.luntor.length + '</small></b>' + pm('kanon', P.kanoner) + '</div>' +
+      '<div class="fe-post"><b>Centinelas<small>' + D.post.vakt + ' hombres y ' + D.gubbar + ' muñecos de paja en ocho lugares</small></b>' + pm('vakt', P.platser) + '</div>' +
+      '<div class="fe-bygg"><button class="mo-b liten" data-a="bygg" data-p="brasa"' + (L.kanBygga(D, 'brasa') ? '' : ' disabled') + '>Hoguera grande' + (bb('brasa') ? ' …' : '') + '</button><button class="mo-b liten" data-a="bygg" data-p="gubbe"' + (L.kanBygga(D, 'gubbe') ? '' : ' disabled') + '>Muñeco de paja' + (bb('gubbe') ? ' …' : '') + '</button><button class="mo-b liten" data-a="bygg" data-p="lunta"' + (L.kanBygga(D, 'lunta') ? '' : ' disabled') + '>Mecha' + (bb('lunta') ? ' …' : '') + '</button>' +
+      '<button class="mo-b liten" data-a="skjut"' + (D.post.kanon > 0 && D.krut - D.luntor.length > 0 ? '' : ' disabled') + '>Disparar ya</button></div><div class="fe-liten">Cada obra toma prestado un grupo de la fila por un rato. Los que no tienen puesto van a las canoas.</div>';
     if (fot) { var q = fot.split('|'), el = panel.querySelector('[data-a="' + q[0] + '"]' + (q[1] !== 'null' ? '[data-p="' + q[1] + '"]' : '')); if (el && !el.disabled) try { el.focus({ preventScroll: true }); } catch (x) {} }
   }
   function tryck(a, p) {
@@ -109,13 +109,13 @@ Mo.spel.festen = function (opt) {
   }
   function slut() {
     if (M.slut) return; var b = L.betyg(D), rader = [];
-    rader.push(b.over.toLocaleString('sv-SE').replace(/\u00a0/g, ' ') + ' de ' + b.alla.toLocaleString('sv-SE').replace(/\u00a0/g, ' ') + ' kom över floden innan ' + (b.orsak === 'gryning' ? 'det ljusnade och belägrarna såg de tomma vallarna.' : 'bluffen sprack.'));
-    if (b.kvar > 0) rader.push(b.kvar.toLocaleString('sv-SE').replace(/\u00a0/g, ' ') + ' var kvar i fästningen när belägrarna gick över vallen. De gav sig utan strid.');
-    rader.push(b.fram >= b.over && b.over > 0 ? 'Alla som kom över hann genom Chacos träsk innan vägen stängdes.' : b.fram.toLocaleString('sv-SE').replace(/\u00a0/g, ' ') + ' av dem hann genom Chacos träsk till armén. För de andra var försprånget för kort.');
+    rader.push(b.over.toLocaleString('sv-SE').replace(/\u00a0/g, ' ') + ' de ' + b.alla.toLocaleString('sv-SE').replace(/\u00a0/g, ' ') + ' cruzaron el río antes de que ' + (b.orsak === 'gryning' ? 'aclarara y los sitiadores vieran vacías las murallas.' : 'se descubriera el engaño.'));
+    if (b.kvar > 0) rader.push(b.kvar.toLocaleString('sv-SE').replace(/\u00a0/g, ' ') + ' quedaron en la fortaleza cuando los sitiadores pasaron la muralla. Se rindieron sin combatir.');
+    rader.push(b.fram >= b.over && b.over > 0 ? 'Todos los que cruzaron atravesaron los esteros del Chaco antes de que se cerrara el camino.' : b.fram.toLocaleString('sv-SE').replace(/\u00a0/g, ' ') + ' de ellos atravesaron los esteros del Chaco hasta el ejército. Para los demás la ventaja fue demasiado corta.');
     if (b.over - b.fram > 0) rader.push('Termina en calma. En Isla Poí, una franja de tierra seca en el estero, los últimos quedan bajo el fuego de las cañoneras, sin comida y sin pólvora. Un capellán brasileño vadea hasta ellos con una cruz en la mano y les pide que se entreguen. Les dan pan, y nadie los toca.');
     rader.push('En la realidad, los últimos cruzaron el río el veinticuatro de julio sin que los sitiadores notaran nada. El cinco de agosto, el coronel Martínez se rindió en Laguna Verá con algo más de mil trescientos hombres, mujeres y niños. El mariscal lo llamó traición, y fue la esposa del coronel quien pagó por ello.');
     panel.innerHTML = '';
-    M.klar({ grad: b.grad, rubrik: b.grad === 'nederlag' ? 'Bluffen sprack' : b.over >= b.alla ? 'En tom fästning' : 'Festen som inte fanns', rader: rader, data: { over: b.over, alla: b.alla, fram: b.fram } });
+    M.klar({ grad: b.grad, rubrik: b.grad === 'nederlag' ? 'Se descubrió el engaño' : b.over >= b.alla ? 'Una fortaleza vacía' : 'La fiesta que no existió', rader: rader, data: { over: b.over, alla: b.alla, fram: b.fram } });
   }
   // ── ritandet ──
   function X(x) { return kx + x * sk; } function Y(y) { return ky + y * sk; }
@@ -162,7 +162,7 @@ Mo.spel.festen = function (opt) {
     c.restore();
     // skyltar
     var liten = sida < 500; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = 'italic ' + (liten ? 10.5 : 13) + 'px Georgia, serif';
-    [['Chaco', 120, 60], ['Humaitá', KYRKA.x, KYRKA.y - 80], ['plazan', PLAZA.x, PLAZA.y + 66], ['bryggan', BRYGGA.x + 62, BRYGGA.y + 6], ['belägrarnas torn', TORN.x - 30, TORN.y + 34]].forEach(function (s) { c.strokeStyle = 'rgba(8,8,10,.8)'; c.lineWidth = 3; c.strokeText(s[0], X(s[1]), Y(s[2])); c.fillStyle = 'rgba(240,230,205,.85)'; c.fillText(s[0], X(s[1]), Y(s[2])); });
+    [['Chaco', 120, 60], ['Humaitá', KYRKA.x, KYRKA.y - 80], ['plazan', PLAZA.x, PLAZA.y + 66], ['bryggan', BRYGGA.x + 62, BRYGGA.y + 6], ['la torre de los sitiadores', TORN.x - 30, TORN.y + 34]].forEach(function (s) { c.strokeStyle = 'rgba(8,8,10,.8)'; c.lineWidth = 3; c.strokeText(s[0], X(s[1]), Y(s[2])); c.fillStyle = 'rgba(240,230,205,.85)'; c.fillText(s[0], X(s[1]), Y(s[2])); });
     var ty = ky + sida - 12; text.forEach(function (f2, n) { var a = U.klam(Math.min(f2.t / 0.25, (f2.T - f2.t) / 0.6), 0, 1); c.globalAlpha = a; c.font = 'italic ' + (liten ? 13 : 16) + 'px Georgia, serif'; var bred = Math.min(sida - 20, 560), ord = f2.s.split(' '), rader = [], nu = ''; ord.forEach(function (o) { if (c.measureText(nu + ' ' + o).width > bred - 22 && nu) { rader.push(nu); nu = o; } else nu = nu ? nu + ' ' + o : o; }); rader.push(nu); var rh = liten ? 17 : 21, hh = rader.length * rh + 10; ty -= hh + 5; c.fillStyle = 'rgba(8,8,12,.84)'; U.rund(c, kx + sida / 2 - bred / 2, ty, bred, hh, 7); c.fill(); c.fillStyle = '#f2ead4'; rader.forEach(function (r2, q) { c.fillText(r2, kx + sida / 2, ty + rh * 0.5 + 5 + q * rh); }); c.globalAlpha = 1; void n; });
     if (gry > 0) { c.fillStyle = 'rgba(255,200,150,' + gry * 0.14 + ')'; c.fillRect(kx, ky, sida, sida); }
     c.strokeStyle = '#6b5330'; c.lineWidth = 1; c.strokeRect(kx + 0.5, ky + 0.5, sida - 1, sida - 1);
@@ -170,7 +170,7 @@ Mo.spel.festen = function (opt) {
   var def = {
     id: 'festen', titel: 'La fiesta que no existe',
     intro: ['Veinticuatro de julio de mil ochocientos sesenta y ocho, cumpleaños del mariscal. Humaitá lleva meses pasando hambre. Esta noche hay que evacuar la fortaleza cruzando el río, canoa por canoa, y los sitiadores no deben notar nada.', 'Por eso tiene que sonar como una fiesta. Deben arder las fogatas, debe tocar la música y un cañón debe tronar de vez en cuando, aunque los parapetos se vacíen con cada canoa que sale.'],
-    hjalp: ['Alla som inte har en post går till kanoterna av sig själva. Plus och minus flyttar folk till och från posterna.', 'Fyra saker håller belägrarna lugna: <b>los fogones</b>, <b>la música</b>, <b>los cañonazos</b> y <b>los centinelas</b>.', 'Bygg i tid sådant som sköter sig självt: <b>hogueras grandes</b> som brinner länge, <b>muñecos de paja</b> på vallen och <b>mechas</b> som fyrar av kanonerna senare. Då kan de sista också lämna.', 'Kikaren på belägrarnas torn sveper över vallen. En släckt eld eller en tom bit av vallen där den tittar kostar.', 'Krutet räcker till fjorton skott, och luntorna behöver också krut. Betyget är hur många som kommer över innan bluffen spricker, och hur långt försprång de får.'],
+    hjalp: ['Todos los que no tienen puesto van solos a las canoas. Más y menos mueven gente hacia los puestos y desde ellos.', 'Cuatro cosas mantienen tranquilos a los sitiadores: <b>los fogones</b>, <b>la música</b>, <b>los cañonazos</b> y <b>los centinelas</b>.', 'Construye a tiempo lo que se cuida solo: <b>hogueras grandes</b> que arden mucho tiempo, <b>muñecos de paja</b> en la muralla y <b>mechas</b> que disparan los cañones más tarde. Así también pueden irse los últimos.', 'El catalejo de la torre de los sitiadores recorre la muralla. Un fuego apagado o un tramo vacío donde mira sale caro.', 'La pólvora alcanza para catorce tiros, y las mechas también necesitan pólvora. La nota es cuántos cruzan antes de que se descubra el engaño, y cuánta ventaja consiguen.'],
     init: function (m) { M = m; if (!panel) { panel = document.createElement('div'); panel.className = 'fe-panel'; m.el.appendChild(panel);
         panel.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-a]'); if (!b || b.disabled) return; if (hall.gjort) { hall.gjort = false; return; } m.ljud.start(); tryck(b.getAttribute('data-a'), b.getAttribute('data-p')); });
         panel.addEventListener('pointerdown', function (ev) { var b = ev.target.closest('button.pm'); if (!b || b.disabled) return; var a = b.getAttribute('data-a'), p = b.getAttribute('data-p'); clearTimeout(hall.t); hall.gjort = false; hall.t = setTimeout(function rep() { hall.gjort = true; tryck(a, p); hall.t = setTimeout(rep, 130); }, 380); });
@@ -189,7 +189,7 @@ Mo.spel.festen = function (opt) {
         if (D.post.musik > 0 && Math.floor(m.t * 2.5) !== Math.floor((m.t - dt) * 2.5)) { var ton = [392, 494, 587, 494, 440, 523, 659, 523][Math.floor(m.t * 2.5) % 8]; m.ljud.ton(ton, ton, 0.22, 'triangle', 0.012 * Math.min(4, D.post.musik)); if (D.post.musik >= 3) m.ljud.ton(ton / 2, ton / 2, 0.3, 'sine', 0.02); if (m.rnd() < 0.3) noter.push({ s: m.rnd() < 0.5 ? '♪' : '♫', x: PLAZA.x - 40 + m.rnd() * 80, y: PLAZA.y - 20, t: 0 }); }
       } else { slutT += dt; if (slutT > (Mo.TEST ? 0.05 : 2.6)) slut(); }
       fx = fx.filter(function (f) { f.t += dt; return f.t < f.T; }); text = text.filter(function (f) { f.t += dt; return f.t < f.T; }); noter = noter.filter(function (f) { f.t += dt; return f.t < 3; });
-      var kvar = Math.max(0, L.P.gryning - D.t); m.status('Gryning om ' + Math.floor(kvar / 60) + '.' + ('0' + Math.floor(kvar % 60)).slice(-2) + ' · över floden: ' + manniskor(D.over));
+      var kvar = Math.max(0, L.P.gryning - D.t); m.status('Amanece en ' + Math.floor(kvar / 60) + '.' + ('0' + Math.floor(kvar % 60)).slice(-2) + ' · al otro lado del río: ' + manniskor(D.over));
     },
     rita: rita
   };

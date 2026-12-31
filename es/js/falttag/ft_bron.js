@@ -8,7 +8,7 @@
 (function () {
 'use strict';
 var FT = window.FT, Mo = FT.Mo, U = Mo.U;
-var PLATSER = [{ x: 0.2, namn: 'södra landfästet', v: 0 }, { x: 0.33, namn: 'första bocken', v: 1 }, { x: 0.44, namn: 'södra mittbocken', v: 2 }, { x: 0.56, namn: 'norra mittbocken', v: 2 }, { x: 0.67, namn: 'sista bocken', v: 1 }, { x: 0.8, namn: 'norra landfästet', v: 0 }];
+var PLATSER = [{ x: 0.2, namn: 'el estribo sur', v: 0 }, { x: 0.33, namn: 'el primer caballete', v: 1 }, { x: 0.44, namn: 'el caballete central sur', v: 2 }, { x: 0.56, namn: 'el caballete central norte', v: 2 }, { x: 0.67, namn: 'el último caballete', v: 1 }, { x: 0.8, namn: 'el estribo norte', v: 0 }];
 var ANTAL = 48;
 
 function geo(M) { var B = M.B, H = M.H, by = H * (M.portratt ? 0.34 : H < 520 ? 0.3 : 0.42); return { x0: B * 0.2, x1: B * 0.8, by: by, vy: by + Math.min(H * 0.2, 130), s: Math.max(0.7, Math.min(B / 900, H / 560)) }; }
@@ -16,11 +16,11 @@ function natt(M) {
   var S = M.s; S.fas = 'natt';
   function knappar() {
     var n = S.kaggar.length;
-    M.dom('<div class="sg-ruta" style="max-height:' + (n === 3 ? 46 : 32) + 'vh"><div class="sg-text"><p>' + U.esc(n < 3 ? 'Bloom está con el agua hasta el pecho y un barril de pólvora al hombro. Toca el puente donde debe ponerlo. ' + (3 - n) + ' kvar.' : 'Tres barriles están en su lugar, secos y bien amarrados. Falta la mecha.') + '</p>' +
+    M.dom('<div class="sg-ruta" style="max-height:' + (n === 3 ? 46 : 32) + 'vh"><div class="sg-text"><p>' + U.esc(n < 3 ? 'Bloom está con el agua hasta el pecho y un barril de pólvora al hombro. Toca el puente donde debe ponerlo. ' + (3 - n) + ' restantes.' : 'Tres barriles están en su lugar, secos y bien amarrados. Falta la mecha.') + '</p>' +
       (n === 0 ? '<p class="sg-rost">El puente se sostiene en los dos caballetes del medio, susurra el capitán Medina. Los de afuera se apoyan en piedra, y los estribos son de tierra. Ahí la pólvora no sirve de nada.</p>' : '') + '</div>' +
-      (n === 3 ? '<div class="sg-val">' + (S.stubin ? '<button class="mo-b gron" data-b="tid" data-t="6">Den engelska stubintråden<small>Den brinner jämnt: sex sekunder, varken mer eller mindre.</small></button>' :
-        '<button class="mo-b" data-b="tid" data-t="4">Kort stubin<small>Ungefär fyra sekunder. Vår egen tråd brinner ojämnt.</small></button><button class="mo-b" data-b="tid" data-t="8">Lång stubin<small>Ungefär åtta sekunder. Säkrare för Bloom, svårare att passa in.</small></button>') +
-        '<button class="mo-b liten" data-b="om">Flytta kaggarna</button></div>' : '') + '</div>');
+      (n === 3 ? '<div class="sg-val">' + (S.stubin ? '<button class="mo-b gron" data-b="tid" data-t="6">La mecha inglesa<small>Arde pareja: seis segundos, ni más ni menos.</small></button>' :
+        '<button class="mo-b" data-b="tid" data-t="4">Mecha corta<small>Unos cuatro segundos. Nuestra propia mecha arde despareja.</small></button><button class="mo-b" data-b="tid" data-t="8">Mecha larga<small>Unos ocho segundos. Más segura para Bloom, más difícil de calcular.</small></button>') +
+        '<button class="mo-b liten" data-b="om">Mover los barriles</button></div>' : '') + '</div>');
   }
   S.knappar = knappar; knappar();
 }
@@ -31,8 +31,8 @@ function morgon(M, tid) {
   M.ljud.slinga('back', 700, 0.6); M.ljud.styrka('back', 0.04, 1);
   M.dom('<div class="sg-ruta"><div class="sg-text"><p>Amanece. Tambores desde el sur, y después llegan: el cuerpo de Caxias en filas apretadas, con las banderas adelante.</p>' +
     '<p class="sg-rost">Allá atrás, en la loma, dice Medina en voz baja. Es la gente de los pueblos. No alcanzan a llegar antes que los brasileños.</p>' +
-    '<p>Stubinen brinner ' + (S.stubin ? 'sex sekunder' : 'ungefär ' + (tid === 4 ? 'fyra' : 'åtta') + ' segundos') + ' från det att du tänder.</p></div>' +
-    '<div class="sg-val"><button class="mo-b gron" data-b="tand">Tänd stubinen</button><button class="mo-b" data-b="star">Riv stubinen. Bron får stå</button></div></div>');
+    '<p>La mecha arde ' + (S.stubin ? 'seis segundos' : 'unos ' + (tid === 4 ? 'fyra' : 'ocho') + ' segundos') + ' desde que la enciendes.</p></div>' +
+    '<div class="sg-val"><button class="mo-b gron" data-b="tand">Encender la mecha</button><button class="mo-b" data-b="star">Arrancar la mecha. Que el puente quede en pie</button></div></div>');
 }
 // Vilken del av bron som rasar: mittbockarna bär, de yttre står på sten och landfästena är jord
 function ras(S) { var a = S.kaggar.indexOf(2) >= 0, b = S.kaggar.indexOf(3) >= 0; return a && b ? [0.33, 0.67] : a ? [0.33, 0.56] : b ? [0.44, 0.67] : null; }
@@ -41,8 +41,8 @@ function over(S) { return S.kolonn.filter(function (k) { return k.p > 1; }).leng
 function pa(S) { return S.kolonn.filter(function (k) { return k.p >= 0 && k.p <= 1; }).length; }
 function avgor(M) {
   var S = M.s, mitt = S.kaggar.filter(function (i) { return PLATSER[i].v === 2; }).length, f = over(S) / ANTAL, grad, rader;
-  if (S.star) return { grad: 'seger', rubrik: 'Bron står', rader: ['Arrancas la mecha y te la guardas dentro de la casaca. El cuerpo de ejército cruza, bandera tras bandera, y la batalla de Ytororó tendrá que decidirse a la bayoneta.', 'Al anochecer, cuando han callado los tambores, bajan de la loma hasta el puente: mujeres, ancianos y niños con lo que pudieron cargar. Bloom levanta él mismo la última carreta.'], data: { star: true } };
-  if (mitt === 0) return { grad: 'nederlag', rubrik: 'Bron står kvar', rader: ['El estallido levanta una columna de agua y tierra. Cuando se asienta el humo, el puente sigue ahí, tiznado pero entero, y los brasileños que están encima ya han empezado a disparar.', 'La pólvora estaba en el lugar equivocado: los caballetes de afuera se apoyan en piedra, y los estribos son de tierra. Bloom y Medina escapan siguiendo el arroyo.'], data: {} };
+  if (S.star) return { grad: 'seger', rubrik: 'El puente está en pie', rader: ['Arrancas la mecha y te la guardas dentro de la casaca. El cuerpo de ejército cruza, bandera tras bandera, y la batalla de Ytororó tendrá que decidirse a la bayoneta.', 'Al anochecer, cuando han callado los tambores, bajan de la loma hasta el puente: mujeres, ancianos y niños con lo que pudieron cargar. Bloom levanta él mismo la última carreta.'], data: { star: true } };
+  if (mitt === 0) return { grad: 'nederlag', rubrik: 'El puente sigue en pie', rader: ['El estallido levanta una columna de agua y tierra. Cuando se asienta el humo, el puente sigue ahí, tiznado pero entero, y los brasileños que están encima ya han empezado a disparar.', 'La pólvora estaba en el lugar equivocado: los caballetes de afuera se apoyan en piedra, y los estribos son de tierra. Bloom y Medina escapan siguiendo el arroyo.'], data: {} };
   S.halv = mitt < 2;
   if (f >= 0.35 && f <= 0.65 && !S.halv) { grad = 'lysande'; rader = ['El tramo central se levanta y cae. En la orilla norte queda medio cuerpo de ejército sin camino de vuelta, y en la sur el otro medio, mirando.', 'Los jinetes de Caballero no esperan órdenes.']; }
   else if (f >= 0.2 && f <= 0.8) { grad = 'seger'; rader = [S.halv ? 'Uno de los caballetes del medio cede, y el tramo queda colgando en el agua. Hoy nadie cruza ese puente.' : 'El tramo central se levanta y cae.', f < 0.5 ? 'La vanguardia queda sola en la orilla norte, con el arroyo a la espalda. No aguanta mucho.' : 'La mayor parte del cuerpo alcanzó a cruzar, pero quedó sin artillería y sin bagajes.']; }
@@ -235,14 +235,14 @@ function rita(M, c) {
       if (e < 2.4) { c.strokeStyle = tr; c.lineCap = 'butt'; for (i = 0; i < 16; i++) { var va2 = -Math.PI * (0.12 + (i * 0.61 % 1) * 0.76), fart = (90 + (i * 37 % 80)) * s, px2 = cx + Math.cos(va2) * fart * e, py2 = g.by + Math.sin(va2) * fart * e + 150 * s * e * e, ro = i + e * (3 + i % 4); if (py2 > g.vy + 4) continue; c.lineWidth = (1.6 + (i % 3)) * s; c.beginPath(); c.moveTo(px2 - Math.cos(ro) * 7 * s, py2 - Math.sin(ro) * 7 * s); c.lineTo(px2 + Math.cos(ro) * 7 * s, py2 + Math.sin(ro) * 7 * s); c.stroke(); } }
       for (i = 0; i < 7; i++) moln(c, cx + (i - 3) * 22 * s, g.by - e * (30 + i * 9) * s, (30 + e * 22 + i * 4) * s, (26 + e * 20 + i * 4) * s, U.klam(0.85 - e * 0.16, 0, 0.85), i % 2 ? '60,56,50' : '96,84,70'); }
     // räkneverket: hur många som har hunnit över
-    M.status(S.star ? 'Bron står.' : S.small ? '' : 'Över bäcken: ' + Math.round(100 * over(S) / ANTAL) + ' % av kåren' + (pa(S) ? ', och bron är full' : ''));
-  } else M.status(S.kaggar.length + ' av 3 kaggar på plats');
+    M.status(S.star ? 'El puente está en pie.' : S.small ? '' : 'Al otro lado del arroyo: ' + Math.round(100 * over(S) / ANTAL) + ' % del cuerpo de ejército' + (pa(S) ? ', y el puente está lleno' : ''));
+  } else M.status(S.kaggar.length + ' de 3 barriles en su lugar');
 }
 
 var DEF = {
   id: 'bron', titel: 'El puente de Ytororó', liggande: true,
   intro: ['Diciembre de mil ochocientos sesenta y ocho. Caxias los ha rodeado por el Chaco y viene desde el sur. Hay un solo puente sobre el arroyo Ytororó.', 'Esta noche el sargento Bloom y el capitán Medina ponen pólvora debajo. Mañana temprano estarás tú con la mecha en la mano.'],
-  hjalp: ['Natten: tryck på bron där kaggarna ska ligga. Tre kaggar.', 'Morgonen: tänd stubinen när du vill, eller riv den. Stubinen behöver några sekunder på sig.', 'Det finns inget rätt svar på morgonen. Det finns bara det du väljer.'],
+  hjalp: ['La noche: toca el puente donde deben ir los barriles. Tres barriles.', 'La mañana: enciende la mecha cuando quieras, o arráncala. La mecha necesita unos segundos.', 'A la mañana no hay una respuesta correcta. Solo está lo que tú elijas.'],
   init: function (M) {
     M.s = { kaggar: [], krig: M.krig || {}, stubin: Mo.harSak(M.krig, 'stubin'), flyktingar: 0 };
     if (!M.under._bron) { M.under._bron = true; M.under.addEventListener('click', function (ev) {
@@ -257,7 +257,7 @@ var DEF = {
   ner: function (M, p) {
     var S = M.s, g = geo(M); if (S.fas !== 'natt' || S.kaggar.length >= 3) return;
     var b = -1, bd = 46 * g.s; PLATSER.forEach(function (pl, i) { var d = Math.hypot(p.x - M.B * pl.x, p.y - (g.by + (g.vy - g.by) * 0.55)); if (d < bd && S.kaggar.indexOf(i) < 0) { bd = d; b = i; } });
-    if (b < 0) return; S.kaggar.push(b); M.ljud.plask(0.5); M.toast('En kagge vid ' + PLATSER[b].namn + '.', 1.8); S.knappar();
+    if (b < 0) return; S.kaggar.push(b); M.ljud.plask(0.5); M.toast('Un barril en ' + PLATSER[b].namn + '.', 1.8); S.knappar();
   },
   steg: function (M, dt) {
     var S = M.s; if (S.fas !== 'morgon') return;

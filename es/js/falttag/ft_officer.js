@@ -14,46 +14,46 @@ var FT = root.FT = root.FT || {}, O = FT.Officer = {};
 function rng(a) { a = a >>> 0; return function () { a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 O.VEM = {
-  duarte: { id: 'duarte', kolonn: 'yatay', nod: 'order_yatay', namn: 'Major Pedro Duarte', kort: 'Duarte', man: 3200, kanoner: 0, strand: 'västra',
-    halsning: 'A la orden.', halsningSv: 'Som ni befaller.',
-    sinne: 'Går hellre fram än tillbaka. En order om reträtt lyder han, men bara om den är tydlig. Det du inte skriver avgör han själv, och då väljer han striden.',
-    lage: 'Står vid bäcken Yatay utanför Paso de los Libres med ryggen mot Uruguayfloden. Söderifrån kommer Flores med omkring 10 500 man och 32 kanoner. Han väntas den 17 augusti.',
-    trupp: ['3 200 man: två bataljoner infanteri och två regementen kavalleri', 'Inga kanoner', 'Flintlåsmusköter, lansar och sablar', 'Ett tiotal kanoter vid stranden'],
-    styrkor: ['Snabba och uthålliga på marsch', 'Lojala intill döden', 'Kavalleriet kan skärma av och fördröja'],
-    svagheter: ['Inga kanoner mot 32', 'Musköterna når bara en fjärdedel så långt som fiendens gevär', 'Floden i ryggen: den som står kvar kan inte komma undan'] },
-  estigarribia: { id: 'estigarribia', kolonn: 'uruguaiana', nod: 'order_uruguaiana', namn: 'Överstelöjtnant Antonio Estigarribia', kort: 'Estigarribia', man: 7000, kanoner: 6, strand: 'östra',
-    halsning: 'Se hará lo posible.', halsningSv: 'Det som är möjligt ska göras.',
-    sinne: 'Försiktig och långsam. Säger du inte exakt när något ska ske väntar han på bättre väder, mer mat och säkrare besked. Skriver du "om möjligt" finner han att det inte är möjligt.',
-    lage: 'Går in i staden Uruguaiana på den brasilianska stranden. Canabarros ryttare följer honom på avstånd, och varje dag kommer fler brasilianer. Kanonbåtar är på väg uppför floden och väntas omkring den 20 augusti.',
-    trupp: ['7 000 man: fem bataljoner infanteri och tre regementen kavalleri', 'Sex lätta slätborrade kanoner', 'Flintlåsmusköter', 'Mat för tre veckor, mer om han samlar boskap'],
-    styrkor: ['Störst av de två kolonnerna', 'Har kanoner och en stad med murar av tegel', 'Kan ännu röra sig fritt, i några dagar till'],
-    svagheter: ['Blir han kvar i staden stängs han in och svälts ut', 'När kanonbåtarna kommer är floden stängd', 'Tvekar han tillräckligt länge fattar fienden besluten åt honom'] }
+  duarte: { id: 'duarte', kolonn: 'yatay', nod: 'order_yatay', namn: 'Mayor Pedro Duarte', kort: 'Duarte', man: 3200, kanoner: 0, strand: 'orilla occidental',
+    halsning: 'A la orden.', halsningSv: 'Como usted ordene.',
+    sinne: 'Prefiere avanzar a retroceder. Una orden de retirada la cumple, pero solo si es clara. Lo que no escribas lo decide él, y entonces elige el combate.',
+    lage: 'Está junto al arroyo Yatay, en las afueras de Paso de los Libres, de espaldas al río Uruguay. Desde el sur viene Flores con unos 10 500 hombres y 32 cañones. Se lo espera el 17 de agosto.',
+    trupp: ['3200 hombres: dos batallones de infantería y dos regimientos de caballería', 'Ningún cañón', 'Fusiles de chispa, lanzas y sables', 'Una decena de canoas en la orilla'],
+    styrkor: ['Rápidos y resistentes en la marcha', 'Leales hasta la muerte', 'La caballería puede cubrir y demorar'],
+    svagheter: ['Ningún cañón contra 32', 'Los fusiles alcanzan apenas un cuarto de lo que alcanzan los del enemigo', 'El río a la espalda: el que se queda no puede escapar'] },
+  estigarribia: { id: 'estigarribia', kolonn: 'uruguaiana', nod: 'order_uruguaiana', namn: 'Teniente coronel Antonio Estigarribia', kort: 'Estigarribia', man: 7000, kanoner: 6, strand: 'orilla oriental',
+    halsning: 'Se hará lo posible.', halsningSv: 'Se hará lo que sea posible.',
+    sinne: 'Prudente y lento. Si no dices exactamente cuándo debe pasar algo, espera mejor tiempo, más comida y noticias más seguras. Si escribes «si es posible», descubre que no es posible.',
+    lage: 'Entra en la ciudad de Uruguaiana, en la orilla brasileña. Los jinetes de Canabarro lo siguen a distancia, y cada día llegan más brasileños. Hay cañoneras en camino río arriba; se las espera hacia el 20 de agosto.',
+    trupp: ['7000 hombres: cinco batallones de infantería y tres regimientos de caballería', 'Seis cañones livianos de ánima lisa', 'Fusiles de chispa', 'Comida para tres semanas, más si reúne ganado'],
+    styrkor: ['La mayor de las dos columnas', 'Tiene cañones y una ciudad con muros de ladrillo', 'Todavía puede moverse libremente, unos días más'],
+    svagheter: ['Si se queda en la ciudad, lo encierran y lo rinden por hambre', 'Cuando lleguen las cañoneras, el río queda cerrado', 'Si duda lo suficiente, el enemigo decide por él'] }
 };
 // Vad tidens vapen kunde och inte kunde
 O.VAPEN = [
-  ['Flintlåsmusköt (era egna)', 'Träffar en bataljon på 80 till 100 meter. Två till tre skott i minuten. Klickar i regn.'],
-  ['Miniégevär (fiendens)', 'Räfflat. Träffar på 300 till 400 meter. Den som går fram över öppen mark mot dem blir beskjuten fyra gånger så länge.'],
-  ['Slätborrad fältkanon', 'Kartesch (hagel) sopar rent inom 300 meter. Rundkula når omkring 1 000 meter.'],
-  ['Räfflad kanon (fiendens)', 'Når två till tre kilometer och träffar det den siktar på. Skansar av jord tål den, öppna led gör det inte.'],
-  ['Kavalleri med lans', 'Farligt mot infanteri i oordning eller på marsch. Hjälplöst mot en fyrkant, en skans eller en bäckravin.'],
-  ['Cañonera', 'Behärskar floden så långt kanonerna når. Ingen kolonn går över en flod under en kanonbåts eld.'],
-  ['Skans och bäckravin', 'En natt med spadar fördubblar en trupps värde i försvar. Träsk på flankerna tvingar fienden att komma rakt framifrån.'],
-  ['Natten', 'Ingen ser en kolonn som bryter upp i mörker och lämnar eldarna brinnande. Men en nattmarsch går långsamt och tröttar.']
+  ['Fusil de chispa (el de los nuestros)', 'Le acierta a un batallón a 80 o 100 metros. Dos o tres tiros por minuto. Falla con la lluvia.'],
+  ['Fusil Minié (el del enemigo)', 'Rayado. Acierta a 300 o 400 metros. Quien avanza a campo abierto contra ellos recibe fuego durante cuatro veces más tiempo.'],
+  ['Cañón de campaña de ánima lisa', 'La metralla barre todo dentro de los 300 metros. La bala rasa alcanza unos 1000 metros.'],
+  ['Cañón rayado (el del enemigo)', 'Alcanza de dos a tres kilómetros y acierta donde apunta. Las trincheras de tierra lo aguantan; las filas al descubierto, no.'],
+  ['Caballería con lanza', 'Peligrosa contra infantería desordenada o en marcha. Impotente contra un cuadro, una trinchera o la barranca de un arroyo.'],
+  ['Cañonera', 'Domina el río hasta donde llegan sus cañones. Ninguna columna cruza un río bajo el fuego de una cañonera.'],
+  ['Trinchera y barranca de arroyo', 'Una noche de palas duplica el valor de una tropa en la defensa. Los esteros en los flancos obligan al enemigo a venir de frente.'],
+  ['La noche', 'Nadie ve una columna que parte en la oscuridad y deja las fogatas encendidas. Pero la marcha nocturna es lenta y cansa.']
 ];
-O.MOJLIGT = { duarte: ['Stå kvar på öppen mark och slåss', 'Gräva ner sig bakom bäcken, med träsken på flankerna', 'Dra sig norrut längs floden mot Santo Tomé, där ni gick över', 'Gå över floden i kanoterna och förena sig med Estigarribia', 'Anfalla Flores förtrupp innan hans kolonner har slagit ihop sig'],
-  estigarribia: ['Hålla staden Uruguaiana', 'Befästa staden och samla boskap för en lång belägring', 'Dra sig norrut mot São Borja innan ringen sluts', 'Gå över floden och förena sig med Duarte innan kanonbåtarna kommer', 'Anfalla Canabarro innan förstärkningarna når honom'] };
+O.MOJLIGT = { duarte: ['Quedarse a campo abierto y pelear', 'Atrincherarse detrás del arroyo, con los esteros en los flancos', 'Retirarse hacia el norte por el río, a Santo Tomé, donde cruzaron', 'Cruzar el río en las canoas y unirse a Estigarribia', 'Atacar a la vanguardia de Flores antes de que junte sus columnas'],
+  estigarribia: ['Defender la ciudad de Uruguaiana', 'Fortificar la ciudad y reunir ganado para un sitio largo', 'Retirarse al norte, hacia São Borja, antes de que se cierre el cerco', 'Cruzar el río y unirse a Duarte antes de que lleguen las cañoneras', 'Atacar a Canabarro antes de que le lleguen los refuerzos'] };
 // Färdiga order: enkla och tydliga, men ingen av dem är fullständig
 O.FARDIGA = {
   duarte: [
-    { id: 'sta', text: 'Stå kvar vid Yatay och slåss.', hjalp: 'Como en la historia.', plan: { hallning: 'sta' } },
-    { id: 'grav', text: 'Gräv ner dig bakom bäcken och håll ställningen.', hjalp: 'Skansar i stället för öppen mark.', plan: { hallning: 'grav' } },
-    { id: 'vik', text: 'Dra dig genast norrut längs floden. Sök inte strid.', hjalp: 'Rädda kolonnen.', plan: { hallning: 'vik', nar: 'genast', kontakt: 'undvik' } },
-    { id: 'forena', text: 'Gå genast över floden och förena dig med Estigarribia.', hjalp: 'En kolonn i stället för två.', plan: { hallning: 'forena', nar: 'genast' } }],
+    { id: 'sta', text: 'Quédese en Yatay y combata.', hjalp: 'Como en la historia.', plan: { hallning: 'sta' } },
+    { id: 'grav', text: 'Atrinchérese detrás del arroyo y defienda la posición.', hjalp: 'Trincheras en vez de campo abierto.', plan: { hallning: 'grav' } },
+    { id: 'vik', text: 'Retírese de inmediato hacia el norte por el río. No busque combate.', hjalp: 'Salvar la columna.', plan: { hallning: 'vik', nar: 'genast', kontakt: 'undvik' } },
+    { id: 'forena', text: 'Cruce el río de inmediato y únase a Estigarribia.', hjalp: 'Una columna en lugar de dos.', plan: { hallning: 'forena', nar: 'genast' } }],
   estigarribia: [
-    { id: 'sta', text: 'Gå in i Uruguaiana och håll staden.', hjalp: 'Como en la historia.', plan: { hallning: 'sta' } },
-    { id: 'grav', text: 'Befäst Uruguaiana och samla all boskap du kan.', hjalp: 'En lång belägring.', plan: { hallning: 'grav', forrad: true } },
-    { id: 'vik', text: 'Dra dig genast norrut mot São Borja. Sök inte strid.', hjalp: 'Rädda kolonnen.', plan: { hallning: 'vik', nar: 'genast', kontakt: 'undvik' } },
-    { id: 'forena', text: 'Gå genast över floden och förena dig med Duarte.', hjalp: 'En kolonn i stället för två.', plan: { hallning: 'forena', nar: 'genast' } }]
+    { id: 'sta', text: 'Entre en Uruguaiana y defienda la ciudad.', hjalp: 'Como en la historia.', plan: { hallning: 'sta' } },
+    { id: 'grav', text: 'Fortifique Uruguaiana y reúna todo el ganado que pueda.', hjalp: 'Un sitio largo.', plan: { hallning: 'grav', forrad: true } },
+    { id: 'vik', text: 'Retírese de inmediato hacia el norte, a São Borja. No busque combate.', hjalp: 'Salvar la columna.', plan: { hallning: 'vik', nar: 'genast', kontakt: 'undvik' } },
+    { id: 'forena', text: 'Cruce el río de inmediato y únase a Duarte.', hjalp: 'Una columna en lugar de dos.', plan: { hallning: 'forena', nar: 'genast' } }]
 };
 
 // ═════════ Tolka fritext med nyckelord ═════════
@@ -102,93 +102,93 @@ O.avgor = function (vemId, plan, flag, fro) {
   function d(dag, text) { dagar.push({ dag: dag, datum: DATUM(dag), text: text }); }
   if (vemId === 'duarte') {
     // det han själv bestämmer
-    if (!p.hallning) { p.hallning = 'sta'; fyllt.push('Ordern sa inte vad han skulle göra. Han stannade och slogs.'); }
-    if (p.villkor && (p.hallning === 'vik' || p.hallning === 'forena')) { p.hallning = 'sta'; fyllt.push('Ordern lät honom välja. Han fann att läget inte krävde reträtt.'); }
-    if ((p.hallning === 'vik' || p.hallning === 'forena') && !p.nar) { p.nar = 'vanta'; fyllt.push('Ordern sa inte när. Han väntade tills han såg fienden.'); }
-    if (!p.kontakt && p.hallning !== 'sta' && p.hallning !== 'anfall') { p.kontakt = 'sla'; fyllt.push('Ordern sa inget om vad han skulle göra om han blev upphunnen. Han vände och slogs.'); }
+    if (!p.hallning) { p.hallning = 'sta'; fyllt.push('La orden no decía qué debía hacer. Se quedó y combatió.'); }
+    if (p.villkor && (p.hallning === 'vik' || p.hallning === 'forena')) { p.hallning = 'sta'; fyllt.push('La orden lo dejó elegir. Consideró que la situación no exigía retirarse.'); }
+    if ((p.hallning === 'vik' || p.hallning === 'forena') && !p.nar) { p.nar = 'vanta'; fyllt.push('La orden no decía cuándo. Esperó hasta ver al enemigo.'); }
+    if (!p.kontakt && p.hallning !== 'sta' && p.hallning !== 'anfall') { p.kontakt = 'sla'; fyllt.push('La orden no decía nada de qué hacer si lo alcanzaban. Dio media vuelta y combatió.'); }
     var fi = 10500 * svag, egen = 3200;
     if (p.hallning === 'sta') {
-      d(15, 'Flores går till anfall över öppen mark med 32 kanoner. Duarte står kvar med floden i ryggen.');
+      d(15, 'Flores ataca a campo abierto con 32 cañones. Duarte resiste con el río a la espalda.');
       var kv = egen * slump / fi;
-      if (hjalp && kv > 0.5) { grad = 'seger'; d(15, 'Fienden är hälften så stor som väntat' + (flag.urquiza ? ', för Urquizas ryttare har ridit hem' : ', för Blancos binder Flores vid Paysandú') + '. Anfallet ebbar ut, och i skymningen håller Duarte fältet.'); }
-      else if (kv > 0.52) { grad = 'taktisk'; d(15, 'Fienden är färre än väntat. Kolonnen håller till mörkret och drar sig sedan norrut med halva styrkan i behåll.'); }
-      else { grad = 'nederlag'; d(15, 'Efter fyra timmar finns kolonnen inte mer. De som inte stupar drivs ut i floden eller tas till fånga.'); }
+      if (hjalp && kv > 0.5) { grad = 'seger'; d(15, 'El enemigo es la mitad de lo esperado' + (flag.urquiza ? ', porque los jinetes de Urquiza se volvieron a casa' : ', porque los blancos retienen a Flores en Paysandú') + '. El ataque se apaga, y al anochecer Duarte es dueño del campo.'); }
+      else if (kv > 0.52) { grad = 'taktisk'; d(15, 'El enemigo es menos numeroso de lo esperado. La columna resiste hasta la noche y después se retira al norte con la mitad de sus fuerzas.'); }
+      else { grad = 'nederlag'; d(15, 'A las cuatro horas la columna ya no existe. Los que no caen son empujados al río o hechos prisioneros.'); }
     } else if (p.hallning === 'grav') {
       var f = (p.spaning ? 2.15 : 1.8) * slump, kv2 = egen * f / fi;
-      d(p.spaning ? 9 : 12, p.spaning ? 'Spanarna ser Flores förtrupp på två dagsmarschers håll. Spadarna går dag och natt bakom bäcken.' : 'Kolonnen gräver sig ner bakom bäcken Yatay, med träsken på flankerna.');
-      d(15, 'Flores anfaller rakt över bäcken. Kanonerna gör mindre mot jordvallar än mot öppna led.');
-      if (kv2 >= (hjalp ? 0.85 : 1.02)) { grad = kv2 >= 1.3 ? 'lysande' : 'seger'; d(15, 'Tre anfall slås tillbaka i bäckravinen. I skymningen drar sig Flores undan för att vänta på fler kanoner.'); }
-      else if (kv2 >= 0.6 && (p.kontakt === 'undvik' || p.eftertrupp || p.nar === 'natt')) { grad = 'taktisk'; d(16, 'Skansarna håller till mörkret. Under natten lämnar kolonnen ställningen och går norrut. Den har förlorat var tredje man.'); }
-      else if (kv2 >= 0.6) { grad = 'nederlag'; d(16, 'Skansarna håller den första dagen. Ingen order säger att han får gå, så Duarte står kvar. Nästa morgon är han kringränd.'); fyllt.push('Ordern sa inget om att lämna skansarna. Han stannade.'); }
-      else { grad = 'nederlag'; d(15, 'Vallarna räcker inte mot tre gånger så många. Mot kvällen bryter Flores igenom.'); }
+      d(p.spaning ? 9 : 12, p.spaning ? 'Los exploradores ven a la vanguardia de Flores a dos días de marcha. Las palas trabajan día y noche detrás del arroyo.' : 'La columna se atrinchera detrás del arroyo Yatay, con los esteros en los flancos.');
+      d(15, 'Flores ataca de frente a través del arroyo. Los cañones hacen menos daño contra los terraplenes que contra las filas al descubierto.');
+      if (kv2 >= (hjalp ? 0.85 : 1.02)) { grad = kv2 >= 1.3 ? 'lysande' : 'seger'; d(15, 'Tres ataques son rechazados en la barranca. Al anochecer Flores se retira a esperar más cañones.'); }
+      else if (kv2 >= 0.6 && (p.kontakt === 'undvik' || p.eftertrupp || p.nar === 'natt')) { grad = 'taktisk'; d(16, 'Las trincheras resisten hasta la noche. A oscuras, la columna deja la posición y marcha al norte. Perdió a uno de cada tres hombres.'); }
+      else if (kv2 >= 0.6) { grad = 'nederlag'; d(16, 'Las trincheras resisten el primer día. Ninguna orden dice que pueda irse, así que Duarte se queda. A la mañana siguiente está rodeado.'); fyllt.push('La orden no decía nada de dejar las trincheras. Se quedó.'); }
+      else { grad = 'nederlag'; d(15, 'Los terraplenes no alcanzan contra tres veces más hombres. Hacia la tarde Flores los atraviesa.'); }
     } else if (p.hallning === 'vik') {
       var poang = (p.nar === 'natt' ? 2 : p.nar === 'genast' ? 1.4 : 0) + (p.eftertrupp ? 1.2 : 0) + (p.spaning ? 0.6 : 0) + (p.list ? 0.5 : 0) + (p.kontakt === 'undvik' ? 0.8 : 0) + (slump - 1) * 3;
       if (p.nar === 'vanta') {
-        d(14, 'Duarte bryter upp först när Flores förtrupp syns vid horisonten. Det är för sent.');
-        d(15, 'Fiendens ryttare hinner upp kolonnen på öppen slätt, i marschordning. Det blir värre än att stå kvar.'); grad = 'nederlag';
+        d(14, 'Duarte parte recién cuando la vanguardia de Flores asoma en el horizonte. Es demasiado tarde.');
+        d(15, 'Los jinetes enemigos alcanzan a la columna en campo abierto, en orden de marcha. Resulta peor que haberse quedado.'); grad = 'nederlag';
       } else {
-        d(p.nar === 'natt' ? 3 : 2, p.nar === 'natt' ? 'Kolonnen bryter upp i mörkret' + (p.list ? ' och lämnar eldarna brinnande' : '') + '. På morgonen är lägret vid Yatay tomt.' : 'Kolonnen bryter upp och går norrut längs floden.');
-        if (poang >= 2.6) { grad = 'taktisk'; d(9, 'Flores ryttare söker i fyra dagar' + (p.eftertrupp ? ' och stöter bara på eftertruppen, som drar sig undan steg för steg' : '') + '. Kolonnen når Santo Tomé med alla sina 3 000 man.'); }
-        else if (poang >= 1.9) { grad = 'taktisk'; d(8, 'Fiendens ryttare hinner upp de sista kompanierna' + (p.kontakt === 'undvik' ? '. Duarte låter dem inte dra in honom i strid' : '') + '. Kolonnen kommer undan, men lämnar trossen och fyrahundra man efter sig.'); }
-        else { grad = 'nederlag'; d(7, p.kontakt === 'sla' ? 'Fiendens ryttare hinner upp kolonnen. Duarte vänder och tar strid på öppen slätt, utan kanoner och utan skans.' : 'Utan eftertrupp hinner fiendens ryttare upp kolonnen på öppen slätt.'); d(8, 'Marschkolonnen rivs upp bit för bit. Få når Santo Tomé.'); }
+        d(p.nar === 'natt' ? 3 : 2, p.nar === 'natt' ? 'La columna parte en la oscuridad' + (p.list ? ' y deja las fogatas encendidas' : '') + '. A la mañana, el campamento de Yatay está vacío.' : 'La columna parte y marcha al norte por la orilla del río.');
+        if (poang >= 2.6) { grad = 'taktisk'; d(9, 'Los jinetes de Flores buscan durante cuatro días' + (p.eftertrupp ? ' y solo dan con la retaguardia, que se repliega paso a paso' : '') + '. La columna llega a Santo Tomé con sus 3000 hombres.'); }
+        else if (poang >= 1.9) { grad = 'taktisk'; d(8, 'Los jinetes enemigos alcanzan a las últimas compañías' + (p.kontakt === 'undvik' ? '. Duarte no se deja arrastrar al combate' : '') + '. La columna escapa, pero deja atrás los bagajes y cuatrocientos hombres.'); }
+        else { grad = 'nederlag'; d(7, p.kontakt === 'sla' ? 'Los jinetes enemigos alcanzan a la columna. Duarte da media vuelta y combate en campo abierto, sin cañones y sin trincheras.' : 'Sin retaguardia, los jinetes enemigos alcanzan a la columna en campo abierto.'); d(8, 'La columna en marcha es deshecha pedazo a pedazo. Pocos llegan a Santo Tomé.'); }
       }
     } else if (p.hallning === 'forena') {
-      if (p.nar === 'vanta') { d(14, 'Duarte börjar sätta över floden först när Flores syns. Med ett tiotal kanoter hinner han få över ett par hundra man.'); d(15, 'Resten fångas på stranden med ryggen mot vattnet.'); grad = 'nederlag'; }
+      if (p.nar === 'vanta') { d(14, 'Duarte empieza a cruzar el río recién cuando aparece Flores. Con una decena de canoas alcanza a pasar a unos doscientos hombres.'); d(15, 'Al resto lo atrapan en la orilla, de espaldas al agua.'); grad = 'nederlag'; }
       else {
         var dygn = p.batar ? 4 : 7;
-        d(2, p.batar ? 'Alla kanoter och flottar längs stranden samlas in. Överfarten börjar samma kväll.' : 'Överfarten börjar med de tio kanoter som finns. Det går långsamt.');
-        d(2 + dygn, 'Den siste mannen är över. Duarte står i Uruguaiana med hela sin kolonn, och Flores finner stranden vid Yatay tom.');
+        d(2, p.batar ? 'Se reúnen todas las canoas y balsas de la orilla. El cruce empieza esa misma tarde.' : 'El cruce empieza con las diez canoas que hay. Va despacio.');
+        d(2 + dygn, 'Pasó el último hombre. Duarte está en Uruguaiana con toda su columna, y Flores encuentra vacía la orilla de Yatay.');
         grad = 'taktisk';
-        d(15, 'Två kolonner har blivit en, tiotusen man stark. Men nu sitter den i samma stad, med samma flod bakom sig.');
+        d(15, 'Dos columnas son ahora una, de diez mil hombres. Pero está metida en la misma ciudad, con el mismo río a la espalda.');
       }
     } else {  // anfall
-      d(8, p.spaning ? 'Spanarna hittar Flores förtrupp två dagsmarscher söderut, innan argentinarna har hunnit fram.' : 'Duarte går söderut för att möta Flores. Han vet inte säkert var fienden står.');
+      d(8, p.spaning ? 'Los exploradores encuentran a la vanguardia de Flores a dos días de marcha al sur, antes de que hayan llegado los argentinos.' : 'Duarte marcha al sur al encuentro de Flores. No sabe con certeza dónde está el enemigo.');
       var kv3 = egen * slump * (p.spaning ? 1.25 : 0.95) * (p.nar === 'natt' ? 1.2 : 1) / (4800 * svag);
-      if (kv3 >= 1.02) { grad = 'seger'; d(10, 'Anfallet kommer i gryningen. Förtruppen kastas över ända innan den har fått sina kanoner i ställning, och Flores drar sig söderut för att samla sig.'); }
-      else if (kv3 >= 0.72) { grad = 'taktisk'; d(10, 'Anfallet stannar i elden från de räfflade gevären. Duarte drar sig tillbaka i god ordning, och Flores följer försiktigare än förut.'); }
-      else { grad = 'nederlag'; d(10, 'Kolonnen går rakt in i 32 kanoner. Det som blir kvar av den hinns upp vid Yatay.'); }
+      if (kv3 >= 1.02) { grad = 'seger'; d(10, 'El ataque llega al amanecer. La vanguardia queda deshecha antes de poner sus cañones en posición, y Flores se retira al sur para reagruparse.'); }
+      else if (kv3 >= 0.72) { grad = 'taktisk'; d(10, 'El ataque se detiene bajo el fuego de los fusiles rayados. Duarte se retira en buen orden, y Flores lo sigue con más cautela que antes.'); }
+      else { grad = 'nederlag'; d(10, 'La columna se mete de lleno contra 32 cañones. Lo que queda de ella es alcanzado en Yatay.'); }
     }
   } else {
-    if (!p.hallning) { p.hallning = 'sta'; fyllt.push('Ordern sa inte vad han skulle göra. Han gick in i staden och blev där.'); }
-    if (p.villkor && p.hallning !== 'sta' && p.hallning !== 'grav') { p.hallning = 'sta'; fyllt.push('Ordern lät honom välja. Han fann att det inte var möjligt.'); }
-    if ((p.hallning === 'vik' || p.hallning === 'forena' || p.hallning === 'anfall') && !p.nar) { p.nar = 'vanta'; fyllt.push('Ordern sa inte när. Han väntade på bättre besked.'); }
+    if (!p.hallning) { p.hallning = 'sta'; fyllt.push('La orden no decía qué debía hacer. Entró en la ciudad y se quedó allí.'); }
+    if (p.villkor && p.hallning !== 'sta' && p.hallning !== 'grav') { p.hallning = 'sta'; fyllt.push('La orden lo dejó elegir. Consideró que no era posible.'); }
+    if ((p.hallning === 'vik' || p.hallning === 'forena' || p.hallning === 'anfall') && !p.nar) { p.nar = 'vanta'; fyllt.push('La orden no decía cuándo. Esperó mejores noticias.'); }
     var fi2 = 17000 * svag, egen2 = 7000;
     if (p.hallning === 'sta' || p.hallning === 'grav') {
       var dagarMat = (p.forrad ? 55 : 34) + (hjalp ? 30 : 0), vall = p.hallning === 'grav' ? 2.0 : 1.7;
-      d(3, 'Estigarribia går in i Uruguaiana' + (p.hallning === 'grav' ? ' och låter gräva vallgravar runt hela staden' : '') + (p.forrad ? '. Ryttarna driver in all boskap de hittar' : '') + '.');
-      d(19, 'Kanonbåtarna kommer uppför floden. Vägen till den andra stranden är stängd.');
-      if (egen2 * vall * slump >= fi2 * 0.98 && dagarMat > 47) { grad = 'seger'; d(40, 'Belägrarna är för få för att storma vallarna, och maten räcker längre än deras tålamod. I slutet av september bryter de upp.'); }
-      else if (dagarMat > 47) { grad = 'nederlag'; d(47, 'Boskapen räcker längre än väntat, men ingen undsättning kommer. Den 18 september ger sig Estigarribia, med kejsaren av Brasilien som åskådare.'); }
-      else { grad = 'nederlag'; d(40, 'Maten är slut. Soldaterna äter hästarna och sedan sina läderremmar.'); d(47, 'Den 18 september ger sig Estigarribia utan strid, som i historien.'); }
+      d(3, 'Estigarribia entra en Uruguaiana' + (p.hallning === 'grav' ? ' y hace cavar fosos alrededor de toda la ciudad' : '') + (p.forrad ? '. Ryttarna driver in all boskap de hittar' : '') + '.');
+      d(19, 'Las cañoneras suben por el río. El camino a la otra orilla queda cerrado.');
+      if (egen2 * vall * slump >= fi2 * 0.98 && dagarMat > 47) { grad = 'seger'; d(40, 'Los sitiadores son muy pocos para asaltar los terraplenes, y la comida dura más que su paciencia. A fines de septiembre levantan el sitio.'); }
+      else if (dagarMat > 47) { grad = 'nederlag'; d(47, 'El ganado alcanza más de lo esperado, pero no llega ningún socorro. El 18 de septiembre Estigarribia se rinde, con el emperador del Brasil como espectador.'); }
+      else { grad = 'nederlag'; d(40, 'Se acabó la comida. Los soldados se comen los caballos y después sus correas de cuero.'); d(47, 'El 18 de septiembre Estigarribia se rinde sin combatir, como en la historia.'); }
     } else if (p.hallning === 'vik') {
-      if (p.nar === 'vanta') { d(10, 'Estigarribia väntar på säkrare besked. Varje dag blir Canabarros ryttare fler.'); d(19, 'När han till sist vill gå är ringen sluten och kanonbåtarna framme.'); d(47, 'Den 18 september ger han sig, som i historien.'); grad = 'nederlag'; }
+      if (p.nar === 'vanta') { d(10, 'Estigarribia espera noticias más seguras. Cada día los jinetes de Canabarro son más.'); d(19, 'Cuando al fin quiere irse, el cerco está cerrado y las cañoneras ya llegaron.'); d(47, 'El 18 de septiembre se rinde, como en la historia.'); grad = 'nederlag'; }
       else {
         var pg = (p.nar === 'natt' ? 1.6 : 1.2) + (p.eftertrupp ? 1.1 : 0) + (p.spaning ? 0.5 : 0) + (p.kontakt === 'undvik' ? 0.7 : 0) + (p.list ? 0.4 : 0) + (slump - 1) * 3;
-        d(4, 'Kolonnen lämnar Uruguaiana' + (p.nar === 'natt' ? ' i mörkret' : '') + ' och går norrut längs floden, med kanonerna i mitten.');
-        if (pg >= 2.3) { grad = 'taktisk'; d(12, 'Canabarro följer efter men vågar inte anfalla sex kanoner' + (p.eftertrupp ? ' bakom en vaken eftertrupp' : '') + '. Kolonnen når São Borja med 7 000 man och går över till den egna sidan.'); }
-        else if (pg >= 1.75) { grad = 'taktisk'; d(11, 'Brasilianska ryttare river i eftertruppen hela vägen. Kolonnen når São Borja, men två kanoner och åttahundra man blir kvar på slätten.'); }
-        else { grad = 'nederlag'; d(9, 'Kolonnen hinns upp vid Itaquí och tvingas tillbaka in i Uruguaiana. Där sluts ringen.'); d(47, 'Den 18 september ger sig Estigarribia.'); }
+        d(4, 'La columna deja Uruguaiana' + (p.nar === 'natt' ? ' en la oscuridad' : '') + ' y marcha al norte por la orilla del río, con los cañones en el centro.');
+        if (pg >= 2.3) { grad = 'taktisk'; d(12, 'Canabarro la sigue, pero no se atreve a atacar seis cañones' + (p.eftertrupp ? ' detrás de una retaguardia despierta' : '') + '. La columna llega a São Borja con 7000 hombres y cruza a la orilla propia.'); }
+        else if (pg >= 1.75) { grad = 'taktisk'; d(11, 'Los jinetes brasileños hostigan a la retaguardia todo el camino. La columna llega a São Borja, pero dos cañones y ochocientos hombres quedan en la llanura.'); }
+        else { grad = 'nederlag'; d(9, 'La columna es alcanzada en Itaquí y obligada a volver a Uruguaiana. Allí se cierra el cerco.'); d(47, 'El 18 de septiembre Estigarribia se rinde.'); }
       }
     } else if (p.hallning === 'forena') {
-      if (p.nar === 'vanta') { d(15, 'Estigarribia skjuter på överfarten. Den 17 augusti ser hans män röken från Yatay på andra stranden.'); d(19, 'Två dagar senare kommer kanonbåtarna, och sedan går ingen över den floden.'); d(47, 'Den 18 september ger han sig.'); grad = 'nederlag'; }
+      if (p.nar === 'vanta') { d(15, 'Estigarribia posterga el cruce. El 17 de agosto sus hombres ven el humo de Yatay en la otra orilla.'); d(19, 'Dos días después llegan las cañoneras, y desde entonces nadie cruza ese río.'); d(47, 'El 18 de septiembre se rinde.'); grad = 'nederlag'; }
       else {
         var dg = p.batar ? 7 : 11;
-        d(3, p.batar ? 'Varje kanot, flotte och pråm längs stranden samlas in. Överfarten börjar genast.' : 'Överfarten börjar med de båtar som finns. Kanonerna tar längst tid.');
-        if (3 + dg <= 13) { grad = 'seger'; d(3 + dg, 'Hela kolonnen står på den västra stranden, med sina sex kanoner. När Flores kommer möter han tiotusen man bakom bäcken i stället för tretusen.'); }
-        else { grad = 'taktisk'; d(15, 'Halva kolonnen är över när Flores anfaller vid Yatay. Den räcker för att täcka reträtten norrut, men inte för att vinna.'); }
+        d(3, p.batar ? 'Se reúnen todas las canoas, balsas y lanchones de la orilla. El cruce empieza de inmediato.' : 'El cruce empieza con los botes que hay. Los cañones son lo que más tarda.');
+        if (3 + dg <= 13) { grad = 'seger'; d(3 + dg, 'Toda la columna está en la orilla occidental, con sus seis cañones. Cuando llega Flores, encuentra a diez mil hombres detrás del arroyo en lugar de tres mil.'); }
+        else { grad = 'taktisk'; d(15, 'La mitad de la columna ya cruzó cuando Flores ataca en Yatay. Alcanza para cubrir la retirada al norte, pero no para vencer.'); }
       }
     } else {  // anfall
-      if (p.nar === 'vanta') { d(12, 'Estigarribia väntar på rätt tillfälle. Det kommer inte. Canabarro får förstärkningar varje dag.'); d(47, 'Den 18 september ger han sig i Uruguaiana.'); grad = 'nederlag'; }
+      if (p.nar === 'vanta') { d(12, 'Estigarribia espera el momento oportuno. No llega. Canabarro recibe refuerzos todos los días.'); d(47, 'El 18 de septiembre se rinde en Uruguaiana.'); grad = 'nederlag'; }
       else {
         var kv4 = egen2 * slump * (p.spaning ? 1.2 : 1) / (8000 * svag);
-        d(5, 'Estigarribia vänder mot Canabarro, som står ensam en dagsmarsch österut.');
-        if (kv4 >= 1.02) { grad = 'seger'; d(6, 'Canabarro har aldrig trott att paraguayanerna skulle komma till honom. Hans ryttare sprids åt alla håll, och vägen in i Rio Grande ligger öppen.'); }
-        else if (kv4 >= 0.8) { grad = 'taktisk'; d(6, 'Canabarro vägrar strid och drar sig undan. Kolonnen har vunnit en vecka och fritt fält, men ingen seger.'); }
-        else { grad = 'nederlag'; d(6, 'Canabarro lockar kolonnen långt ut på slätten och stänger vägen tillbaka.'); d(30, 'Utan mat och utan stad ger sig Estigarribia i slutet av augusti.'); }
+        d(5, 'Estigarribia se vuelve contra Canabarro, que está solo a un día de marcha al este.');
+        if (kv4 >= 1.02) { grad = 'seger'; d(6, 'Canabarro nunca creyó que los paraguayos fueran a buscarlo a él. Sus jinetes se dispersan en todas direcciones, y el camino hacia Rio Grande queda abierto.'); }
+        else if (kv4 >= 0.8) { grad = 'taktisk'; d(6, 'Canabarro se niega a combatir y se retira. La columna ganó una semana y campo libre, pero ninguna victoria.'); }
+        else { grad = 'nederlag'; d(6, 'Canabarro atrae a la columna lejos por la llanura y le cierra el camino de vuelta.'); d(30, 'Sin comida y sin ciudad, Estigarribia se rinde a fines de agosto.'); }
       }
     }
   }
-  var namn = vemId === 'duarte' ? 'Duartes kolonn' : 'Estigarribias kolonn';
+  var namn = vemId === 'duarte' ? 'La columna de Duarte' : 'La columna de Estigarribia';
   var rapport = [namn + ': ' + dagar.map(function (x) { return x.text; }).join(' ')];
   if (fyllt.length) rapport.push(fyllt.join(' '));
   return { grad: grad, plan: p, rapport: rapport, dagar: dagar, fyllt: fyllt };
@@ -196,14 +196,14 @@ O.avgor = function (vemId, plan, flag, fro) {
 // En mening om hur officeren uppfattade ordern (när ingen AI skriver svaret)
 O.svar = function (vemId, plan) {
   var p = plan, t = [];
-  var H = { sta: 'Jag står kvar och tar emot dem.', grav: 'Jag låter gräva i natt.', vik: 'Jag drar mig norrut.', forena: 'Jag går över floden.', anfall: 'Jag går dem till mötes.' };
-  if (!p.hallning) return vemId === 'duarte' ? 'Ordern säger inte vad jag ska göra. Då gör jag det en soldat gör: jag står kvar och slåss.' : 'Ordern säger inte vad jag ska göra. Jag går in i staden och avvaktar.';
+  var H = { sta: 'Me quedo y los recibo.', grav: 'Esta noche mando cavar.', vik: 'Me retiro hacia el norte.', forena: 'Cruzo el río.', anfall: 'Salgo a su encuentro.' };
+  if (!p.hallning) return vemId === 'duarte' ? 'La orden no dice qué debo hacer. Entonces hago lo que hace un soldado: me quedo y peleo.' : 'La orden no dice qué debo hacer. Entro en la ciudad y espero.';
   t.push(H[p.hallning]);
-  if (p.hallning === 'vik' || p.hallning === 'forena' || p.hallning === 'anfall') t.push(p.nar === 'natt' ? 'Vi bryter upp i mörkret.' : p.nar === 'genast' ? 'Vi bryter upp genast.' : vemId === 'duarte' ? 'När, det får fienden visa mig.' : 'När tiden är mogen.');
-  if (p.villkor) t.push(vemId === 'duarte' ? 'Ni skriver "om möjligt". Jag får alltså avgöra det själv.' : 'Ni skriver "om möjligt". Jag ska pröva saken noga.');
-  if (p.eftertrupp) t.push('Kavalleriet går sist.'); if (p.spaning) t.push('Spanare rider ut i kväll.');
-  if (p.kontakt === 'undvik') t.push(vemId === 'duarte' ? 'Ingen strid, om ni säger det. Det tar emot.' : 'Ingen strid. Det passar mig.');
-  if (p.batar) t.push('Varje kanot längs stranden ska samlas in.'); if (p.forrad) t.push('Boskapen drivs in.');
+  if (p.hallning === 'vik' || p.hallning === 'forena' || p.hallning === 'anfall') t.push(p.nar === 'natt' ? 'Partimos en la oscuridad.' : p.nar === 'genast' ? 'Partimos de inmediato.' : vemId === 'duarte' ? 'Cuándo, que me lo muestre el enemigo.' : 'Cuando sea el momento.');
+  if (p.villkor) t.push(vemId === 'duarte' ? 'Usted escribe «si es posible». Entonces lo decido yo.' : 'Usted escribe «si es posible». Voy a estudiar el asunto con cuidado.');
+  if (p.eftertrupp) t.push('La caballería va al final.'); if (p.spaning) t.push('Los exploradores salen esta noche.');
+  if (p.kontakt === 'undvik') t.push(vemId === 'duarte' ? 'Sin combate, si usted lo dice. Me cuesta.' : 'Sin combate. Eso me conviene.');
+  if (p.batar) t.push('Que se reúnan todas las canoas de la orilla.'); if (p.forrad) t.push('Se arrea el ganado.');
   return t.join(' ');
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = FT;

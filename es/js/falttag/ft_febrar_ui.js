@@ -113,33 +113,33 @@ Mo.spel.febrar = function (opt) {
   // ── panelen ──
   function prickar(n, max) { var h = ''; for (var i = 0; i < max; i++) h += '<span class="fe-prick' + (i < n ? '' : ' slut') + '"></span>'; return h; }
   function knapp(a, text, kan, m, gron) { return '<button class="mo-b liten' + (gron ? ' gron' : '') + '" data-a="' + a + '"' + (m != null ? ' data-m="' + m + '"' : '') + (kan ? '' : ' disabled') + '>' + e(text) + '</button>'; }
-  function bokHtml() { return '<h3>Läkarboken</h3>' + F.SLAG.map(function (d) { return '<div class="fe-sym">' + teckenSvg(d) + '<b style="color:#f0d48a;font-weight:normal;font-style:normal">' + F.SJUK[d].namn + '.</b> ' + e(F.SJUK[d].bok) + '</div>'; }).join('') + '<p class="fe-tal">Tre sjukdomar, tre vägar in i lägret. Ingen av dem går att bota med det som hjälper mot en annan.</p>'; }
+  function bokHtml() { return '<h3>El libro del médico</h3>' + F.SLAG.map(function (d) { return '<div class="fe-sym">' + teckenSvg(d) + '<b style="color:#f0d48a;font-weight:normal;font-style:normal">' + F.SJUK[d].namn + '.</b> ' + e(F.SJUK[d].bok) + '</div>'; }).join('') + '<p class="fe-tal">Tres enfermedades, tres caminos de entrada al campamento. Ninguna se cura con lo que sirve contra otra.</p>'; }
   function anteckningar() {
     var l = G.komp.filter(function (c) { return c.sett; });
-    if (!l.length) return '<p>Tryck på ett kompani i bilden och låt Capitana Gómez undersöka det.</p><p class="fe-tal">Siffran i färg är hur många som ligger sjuka. Var tälten står och vart vattenbärarna går ser du själv.</p>';
-    return '<h3 style="margin-top:8px">Gómez anteckningar</h3><table class="fe-bok"><tr><th>Komp.</th><th>Agua</th><th>Tälten</th><th>Filtar</th><th>Symtom</th></tr>' +
-      l.map(function (c) { var s = c.sett; return '<tr><td>' + F.ORDNING[c.id - 1] + (s.dag < G.dag ? ' <span class="fe-tal">(día ' + s.dag + ')</span>' : '') + '</td><td><i style="background:' + PF[c.vatten] + '"></i>' + e(F.VATTEN[c.vatten].kort.split(' ')[0]) + (G.stangd[c.vatten] ? '<br><span class="fe-tal">nu vadet</span>' : '') + '</td><td>' + (c.mark === 'sanka' ? 'sänkan' : 'höjden') + '</td><td>' + (c.kokad ? 'kokta' : s.filt ? 'ur bytet' : (s.lan || c.lan) ? 'lånade' : 'egna') + '</td><td>' + (s.symtom.length ? s.symtom.map(function (d) { return teckenSvg(d) + F.SJUK[d].namn.toLowerCase(); }).join('<br>') : 'inga') + '</td></tr>'; }).join('') + '</table>';
+    if (!l.length) return '<p>Toca una compañía en la imagen y deja que la capitana Gómez la examine.</p><p class="fe-tal">El número en color es cuántos están enfermos. Dónde están las carpas y adónde van los aguateros lo ves tú.</p>';
+    return '<h3 style="margin-top:8px">Las notas de Gómez</h3><table class="fe-bok"><tr><th>Comp.</th><th>Agua</th><th>Carpas</th><th>Mantas</th><th>Síntomas</th></tr>' +
+      l.map(function (c) { var s = c.sett; return '<tr><td>' + F.ORDNING[c.id - 1] + (s.dag < G.dag ? ' <span class="fe-tal">(día ' + s.dag + ')</span>' : '') + '</td><td><i style="background:' + PF[c.vatten] + '"></i>' + e(F.VATTEN[c.vatten].kort.split(' ')[0]) + (G.stangd[c.vatten] ? '<br><span class="fe-tal">ahora el vado</span>' : '') + '</td><td>' + (c.mark === 'sanka' ? 'el bajo' : 'el alto') + '</td><td>' + (c.kokad ? 'kokta' : s.filt ? 'del botín' : (s.lan || c.lan) ? 'prestadas' : 'egna') + '</td><td>' + (s.symtom.length ? s.symtom.map(function (d) { return teckenSvg(d) + F.SJUK[d].namn.toLowerCase(); }).join('<br>') : 'inga') + '</td></tr>'; }).join('') + '</table>';
   }
   function kompHtml(id) {
-    var c = F.komp(G, id), r = F.rapport(G, id), h = '<h3>' + e(F.kompNamn(id).replace(/^./, function (x) { return x.toUpperCase(); })) + '</h3><p class="fe-tal">' + Math.round(F.sjuka(c)) + ' enfermos · ' + Math.round(c.dod) + ' döda · ' + (c.mark === 'sanka' ? 'tälten står i sänkan' : 'tälten står på höjden') + (c.kina ? ' · har fått kinabark' : '') + '</p>';
-    h += '<div class="fe-kn">' + knapp('fraga', r && r.dag === G.dag ? 'Undersökt i dag' : 'Undersök (1 fråga)', F.kanUndersoka(G, id), id, true) + knapp('flytta', c.mark === 'sanka' ? 'Flytta till höjden' : 'Flytta tälten', F.kan(G, 'flytta', id), id) + knapp('koka', 'Koka kläder och filtar', F.kan(G, 'koka', id), id) + knapp('kina', 'Ge kinabark', F.kan(G, 'kina', id), id) + '</div>';
-    if (r) h += '<p class="fe-tal">' + (r.dag === G.dag ? 'Gómez har varit där i dag:' : 'Gómez var där dag ' + r.dag + ':') + '</p>' + c.sett.symtom.map(function (d) { return '<div class="fe-sym">' + teckenSvg(d) + e(F.SJUK[d].symtom) + '</div>'; }).join('') + (c.sett.symtom.length ? '' : '<div class="fe-sym">Ingen är sjuk här ännu.</div>') + '<p>' + e(r.vanor) + '</p>';
-    else h += '<p>Ingen har frågat ut dem. Du ser hur många som ligger, men inte vad de har.</p>';
-    return h + '<p class="fe-tal">Att flytta och att koka tar ett arbetslag var. Kinabarken räcker till ' + (G.kina === 1 ? 'ett kompani' : G.kina + ' compañías') + ' till.</p>';
+    var c = F.komp(G, id), r = F.rapport(G, id), h = '<h3>' + e(F.kompNamn(id).replace(/^./, function (x) { return x.toUpperCase(); })) + '</h3><p class="fe-tal">' + Math.round(F.sjuka(c)) + ' enfermos · ' + Math.round(c.dod) + ' muertos · ' + (c.mark === 'sanka' ? 'carpas en el bajo' : 'carpas en el alto') + (c.kina ? ' · recibió quina' : '') + '</p>';
+    h += '<div class="fe-kn">' + knapp('fraga', r && r.dag === G.dag ? 'Examinada hoy' : 'Examinar (1 pregunta)', F.kanUndersoka(G, id), id, true) + knapp('flytta', c.mark === 'sanka' ? 'Mudar al alto' : 'Mudar las carpas', F.kan(G, 'flytta', id), id) + knapp('koka', 'Hervir ropa y mantas', F.kan(G, 'koka', id), id) + knapp('kina', 'Dar quina', F.kan(G, 'kina', id), id) + '</div>';
+    if (r) h += '<p class="fe-tal">' + (r.dag === G.dag ? 'Gómez estuvo ahí hoy:' : 'Gómez estuvo ahí el día ' + r.dag + ':') + '</p>' + c.sett.symtom.map(function (d) { return '<div class="fe-sym">' + teckenSvg(d) + e(F.SJUK[d].symtom) + '</div>'; }).join('') + (c.sett.symtom.length ? '' : '<div class="fe-sym">Aquí todavía no hay ningún enfermo.</div>') + '<p>' + e(r.vanor) + '</p>';
+    else h += '<p>Nadie les ha preguntado. Ves cuántos están postrados, pero no qué tienen.</p>';
+    return h + '<p class="fe-tal">Mudar y hervir lleva una cuadrilla cada uno. La quina alcanza para ' + (G.kina === 1 ? 'una compañía' : G.kina + ' compañías') + ' más.</p>';
   }
   function platsHtml(v) {
     var n = G.komp.filter(function (c) { return F.hamtar(G, c) === v; }).length, h = '<h3>' + e(F.VATTEN[v].namn) + '</h3>';
-    if (v === 'vadet') return h + '<p>Bäcken kommer ner från skogen, och vid vadet är den klar. Hit går de som inte får hämta någon annanstans.</p><p class="fe-tal">' + (n === 1 ? 'Ett kompani' : n + ' compañías') + ' hämtar här.</p>';
-    if (G.stangd[v]) return h + '<p>En vakt står här med bajonetten på. De som hämtade här går till vadet uppströms.</p>';
-    return h + '<p>' + (v === 'brunnen' ? 'Brunnen är grävd mellan köket och tälten. Vattnet är kallt och ser klart ut.' : 'En brygga av två plankor ut i lagunen. Vattnet står stilla, och det är nära att gå.') + '</p><p class="fe-tal">' + n + ' kompanier hämtar här. Följ vattenbärarna, så ser du vilka.</p><div class="fe-kn">' + knapp('vakt', 'Sätt vakt här (1 arbetslag)', F.kan(G, 'vakt', v), v) + '</div>';
+    if (v === 'vadet') return h + '<p>El arroyo baja del monte, y en el vado el agua es clara. Aquí vienen los que no pueden sacar agua en otro lado.</p><p class="fe-tal">' + (n === 1 ? 'Una compañía' : n + ' compañías') + ' saca agua aquí.</p>';
+    if (G.stangd[v]) return h + '<p>Hay un guardia con la bayoneta calada. Los que sacaban agua aquí van al vado de arriba.</p>';
+    return h + '<p>' + (v === 'brunnen' ? 'El pozo está cavado entre la cocina y las carpas. El agua es fría y se ve clara.' : 'Un muelle de dos tablas sobre la laguna. El agua está quieta, y queda cerca.') + '</p><p class="fe-tal">' + n + ' compañías sacan agua aquí. Sigue a los aguateros y verás cuáles.</p><div class="fe-kn">' + knapp('vakt', 'Poner guardia aquí (1 cuadrilla)', F.kan(G, 'vakt', v), v) + '</div>';
   }
   function panelen() {
     if (!G) return; var s = F.summa(G), h;
     M.status('Día ' + Math.min(G.dag, F.DAGAR) + ' de ' + F.DAGAR + ' · ' + Math.round(s.sjuk) + ' enfermos · ' + Math.round(s.dod) + ' muertos');
     if (bok) h = bokHtml(); else if (vald && vald.typ === 'komp') h = kompHtml(+vald.id); else if (vald) h = platsHtml(vald.id); else h = anteckningar();
     rull.innerHTML = (ban ? '<div class="fe-ban' + (banIlla ? ' illa' : '') + '" role="status">' + e(ban) + '</div>' : '') + h;
-    fot.innerHTML = '<div class="fe-kvar"><span style="white-space:nowrap">Preguntas ' + prickar(G.fragor, F.fragorPerDag(G)) + '</span> &nbsp; <span style="white-space:nowrap">Cuadrillas ' + prickar(G.arbete, F.ARBETE) + '</span> &nbsp; <span style="white-space:nowrap">Kinabark ' + prickar(G.kina, F.KINA) + '</span></div>' +
-      knapp('bok', bok ? 'Stäng boken' : 'Läkarboken', true) + (vald && !bok ? knapp('avmarkera', 'Anteckningar', true) : '') + knapp('natt', G.dag >= F.DAGAR ? 'Última noche ›' : 'A la mañana siguiente ›', true, null, true);
+    fot.innerHTML = '<div class="fe-kvar"><span style="white-space:nowrap">Preguntas ' + prickar(G.fragor, F.fragorPerDag(G)) + '</span> &nbsp; <span style="white-space:nowrap">Cuadrillas ' + prickar(G.arbete, F.ARBETE) + '</span> &nbsp; <span style="white-space:nowrap">Quina ' + prickar(G.kina, F.KINA) + '</span></div>' +
+      knapp('bok', bok ? 'Cerrar el libro' : 'El libro del médico', true) + (vald && !bok ? knapp('avmarkera', 'Notas', true) : '') + knapp('natt', G.dag >= F.DAGAR ? 'Última noche ›' : 'A la mañana siguiente ›', true, null, true);
     rull.scrollTop = 0;
   }
   function gor(a, m) {
@@ -160,20 +160,20 @@ Mo.spel.febrar = function (opt) {
   function morgon() {
     var n = F.natt(G); nattFas = 2; bgSmuts = true; vald = null;
     if (G.slut) { if (Mo.TEST || Mo.lugnt()) natt = 0; return slut(); }
-    ban = 'Día ' + G.dag + '. I natt insjuknade ' + n.sjuk + ' y ' + n.dod + ' muertos.' + (n.spridd.length ? ' ' + n.spridd.map(function (id) { return F.kompNamn(id); }).join(' y ').replace(/^./, function (x) { return x.toUpperCase(); }) + ' har lånat filtar av grannarna.' : ''); banIlla = false;
+    ban = 'Día ' + G.dag + '. I natt insjuknade ' + n.sjuk + ' y ' + n.dod + ' muertos.' + (n.spridd.length ? ' ' + n.spridd.map(function (id) { return F.kompNamn(id); }).join(' y ').replace(/^./, function (x) { return x.toUpperCase(); }) + ' pidió mantas prestadas a los vecinos.' : ''); banIlla = false;
     if (n.dod) M.ljud.ton(330, 320, 1.4, 'sine', 0.05, 0.2); panelen();
     if (Mo.TEST || Mo.lugnt()) { natt = 0; nattFas = 0; }
   }
   function slut() {
     var b = F.betyg(G), st = b.stoppad, rader = [];
-    rader.push(b.dod + ' av tolvhundra dog. ' + (b.grad === 'nederlag' ? 'Lägret är halvtomt, och de som står upp orkar inte bära dem som ligger.' : b.grad === 'lysande' ? 'Så få har ingen i den här armén förlorat på en vår med tre farsoter.' : 'Lägret står kvar.'));
-    rader.push('Koleran: ' + (st.kolera ? 'vattnet vid ' + F.VATTEN[G.kalla].kort + ' stängdes.' : 'det var vattnet vid ' + F.VATTEN[G.kalla].kort + ', och det stängdes aldrig.') + ' Frossan: ' + (st.frossa ? 'ingen ligger kvar i sänkan.' : 'det står fortfarande tält i sänkan.') + ' Fläckfebern: ' + (st.flack ? 'alla filtar ur bytet är kokta.' : 'filtarna ur bytet går fortfarande från tält till tält.'));
-    if (b.fel) rader.push(b.fel === 1 ? 'En gång gick ett arbetslag eller en dos kinabark till fel ställe.' : b.fel + ' gånger gick ett arbetslag eller en dos kinabark till fel ställe.');
+    rader.push(b.dod + ' de mil doscientos murieron. ' + (b.grad === 'nederlag' ? 'El campamento está medio vacío, y los que siguen en pie no tienen fuerzas para cargar a los que están postrados.' : b.grad === 'lysande' ? 'Tan pocos no perdió nadie en este ejército en un otoño con tres pestes.' : 'El campamento sigue en pie.'));
+    rader.push('El cólera: ' + (st.kolera ? 'se cerró el agua: ' + F.VATTEN[G.kalla].kort + '.' : 'era el agua de este lugar: ' + F.VATTEN[G.kalla].kort + ', y nunca se cerró.') + ' El paludismo: ' + (st.frossa ? 'no queda nadie en el bajo.' : 'todavía hay carpas en el bajo.') + ' El tifus: ' + (st.flack ? 'todas las mantas del botín están hervidas.' : 'las mantas del botín siguen pasando de carpa en carpa.'));
+    if (b.fel) rader.push(b.fel === 1 ? 'Una vez una cuadrilla o una dosis de quina fue al lugar equivocado.' : b.fel + ' veces una cuadrilla o una dosis de quina fue al lugar equivocado.');
     if (b.evak) rader.push('Las cuadrillas de camilleros que cargaron enfermos entre las carpas toda la primavera salen a campaña con el ejército. En cada batalla, la primera tropa que se quiebre será llevada al hospital de campaña, y a los tres turnos, tres de cada diez vuelven a la fila.');
     else rader.push('Los camilleros nunca llegaron a ser cuadrillas. La evacuación tendrá que esperar.');
     rader.push('En la realidad, en esta guerra murieron más de enfermedad que de bala. Nadie sabía entonces que el chucho venía con los mosquitos y el tifus con los piojos. Pero quien sacó las carpas del estero e hirvió la ropa salvó vidas igual.');
     vald = null; bok = false; ban = ''; panelen(); rull.innerHTML = ''; fot.innerHTML = '';
-    M.klar({ grad: b.grad, rubrik: b.grad === 'nederlag' ? 'Febrarna tog lägret' : 'Tre farsoter, tre vägar', rader: rader, data: { dod: b.dod, lost: b.lost, evak: b.evak, svar: true } });
+    M.klar({ grad: b.grad, rubrik: b.grad === 'nederlag' ? 'Las fiebres se llevaron el campamento' : 'Tres pestes, tres caminos', rader: rader, data: { dod: b.dod, lost: b.lost, evak: b.evak, svar: true } });
   }
   // ── ritandet ──
   function gubbe(c, x, y) { c.fillStyle = '#d8cdb0'; c.beginPath(); c.ellipse(x, y, 3.8, 5.2, 0, 0, 7); c.fill(); c.fillStyle = '#3a2a1c'; c.beginPath(); c.arc(x + 0.9, y, 2.8, 0, 7); c.fill(); }
@@ -242,7 +242,7 @@ Mo.spel.febrar = function (opt) {
       if (G.stangd[v]) { c.fillStyle = '#ffb090'; c.font = 'bold ' + fs + 'px Georgia, serif'; c.fillText('✕', x + b / 2 - 9, y); }
     });
     c.font = 'italic ' + (liten ? 9.5 : 12) + 'px Georgia, serif'; c.fillStyle = 'rgba(244,236,214,.85)';
-    [['Hospital', SJUKHUS.x, SJUKHUS.y - 40], ['Sänkan', 915, 640], ['Höjden', 268, 318]].forEach(function (s) { c.strokeStyle = 'rgba(20,16,8,.7)'; c.lineWidth = 3; c.strokeText(s[0], X(s[1]), Y(s[2])); c.fillText(s[0], X(s[1]), Y(s[2])); });
+    [['Hospital', SJUKHUS.x, SJUKHUS.y - 40], ['El bajo', 915, 640], ['El alto', 268, 318]].forEach(function (s) { c.strokeStyle = 'rgba(20,16,8,.7)'; c.lineWidth = 3; c.strokeText(s[0], X(s[1]), Y(s[2])); c.fillText(s[0], X(s[1]), Y(s[2])); });
     G.komp.forEach(function (k) {
       var p = pos(k), x = X(p.x + 4), y = Y(p.y) - (liten ? 15 : 24), nr = String(k.id), b1 = liten ? 17 : 21, hh = liten ? 15 : 18;
       c.font = 'bold ' + (liten ? 11 : 13) + 'px Georgia, serif'; var sj = Math.round(F.sjuka(k)), b2 = sj ? c.measureText(String(sj)).width + 10 : 0, tot = b1 + (sj ? b2 + 2 : 0), x0 = x - tot / 2;
@@ -262,9 +262,9 @@ Mo.spel.febrar = function (opt) {
     c.strokeStyle = '#6b5330'; c.lineWidth = 1; c.strokeRect(kx + 0.5, ky + 0.5, sida - 1, sida - 1);
   }
   var def = {
-    id: 'febrar', titel: 'Febrarna',
+    id: 'febrar', titel: 'Las fiebres',
     intro: ['Primavera de mil ochocientos sesenta y siete. El cólera llegó primero al campamento de Paso Pucú, pero no está solo. La gente se enferma de tres maneras distintas, y los practicantes a todo le dicen fiebre.', 'La capitana Gómez tiene un libro de medicina, doce compañías y dos cuadrillas de trabajo por día. Cada enfermedad tiene su propio camino para entrar al campamento, y quien cura la enfermedad equivocada en la compañía equivocada ha perdido un día.', 'Quien salga de esta le habrá enseñado al campamento a cargar a sus enfermos. En las batallas que vienen, la primera tropa que se quiebre será llevada al hospital de campaña, y volverá.'],
-    hjalp: ['Tryck på ett kompani och låt Gómez undersöka det. Då får du veta symtomen och hur de lever. Hon hinner med ' + (tek.hygien ? 'fyra' : 'tre') + ' compañías por día.', 'Slå upp symtomen i läkarboken. Leta sedan efter det som de sjuka har gemensamt: vattnet, marken eller filtarna.', 'Du har två arbetslag om dagen: sätt vakt vid ett vatten, flytta tält eller koka kläder. Åtgärda också dem som lever likadant men inte har hunnit bli sjuka.', 'Se efter var tälten står, och vart vattenbärarna går.'],
+    hjalp: ['Toca una compañía y deja que Gómez la examine. Así conoces los síntomas y cómo viven. Alcanza a ver ' + (tek.hygien ? 'cuatro' : 'tres') + ' compañías por día.', 'Busca los síntomas en el libro del médico. Después busca lo que los enfermos tienen en común: el agua, el terreno o las mantas.', 'Tienes dos cuadrillas por día: pon guardia en un agua, muda carpas o hierve la ropa. Ocúpate también de los que viven igual pero todavía no se enfermaron.', 'Fíjate dónde están las carpas, y adónde van los aguateros.'],
     init: function (m) {
       M = m;
       if (!panel) { panel = document.createElement('div'); panel.className = 'fe-panel'; panel.innerHTML = '<div class="fe-rull"></div><div class="fe-fot"></div>'; M.el.appendChild(panel); rull = panel.firstChild; fot = panel.lastChild;

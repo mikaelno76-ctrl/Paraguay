@@ -300,7 +300,7 @@ function bord(def, opt, lamna) {
   function rad(klass, html) { var d = document.createElement('div'); d.className = 'pr-rad ' + klass; d.innerHTML = html; logg.appendChild(d); return d; }
   S.berattare = function (t) { var d = rad('pr-ber', e(t)); S.rulla(); return d; };
   function las(t) { if (FT.Tal && FT.Tal.sagText && !Mo.TEST && t) FT.Tal.sagText(t, { citat: true }); }      // rösten läser repliken, på spanska
-  S.du = function (t, vem) { var d = rad('pr-du', '<small>' + e(vem || 'Du') + '</small>' + e(t)); S.rulla(); las(t); return d; };
+  S.du = function (t, vem) { var d = rad('pr-du', '<small>' + e(vem || 'Tú') + '</small>' + e(t)); S.rulla(); las(t); return d; };
   // motpartens replik. Skrivs fram tecken för tecken. Ett tryck på repliken visar allt genast.
   S.han = function (t, klar, tyst) {
     var d = rad('pr-han', '<img alt="" src="' + (/^data:/.test(def.bild) ? def.bild : 'portraits/commanders/' + def.bild + '.jpg') + '"><div><small>' + e(def.namn) + '</small><span></span></div>'), sp = d.querySelector('span'), n = 0, fardig = false;
@@ -322,17 +322,17 @@ function bord(def, opt, lamna) {
   };
   // fritext: fn(text). o: { etikett, plats, kvar, slut: [text, fn], knapp }
   S.fritext = function (o, fn) {
-    inn.innerHTML = (o.kvar ? '<p class="mo-liten" style="margin:0 0 4px">' + e(o.kvar) + '</p>' : '') + '<textarea class="mo-falt" rows="3" maxlength="600" placeholder="' + e(o.plats || 'Skriv vad du säger') + '"></textarea>' +
-      '<div class="mo-kn">' + (H.kanRost() ? '<button class="mo-b liten" data-a="mik">🎤 Prata in</button>' : '') + '<button class="mo-b gron" data-a="sag">' + e(o.knapp || 'Säg det ›') + '</button>' + (o.slut ? '<button class="mo-b liten" data-a="slut">' + e(o.slut[0]) + '</button>' : '') + '</div><div class="mo-liten pr-status" aria-live="polite"></div>';
+    inn.innerHTML = (o.kvar ? '<p class="mo-liten" style="margin:0 0 4px">' + e(o.kvar) + '</p>' : '') + '<textarea class="mo-falt" rows="3" maxlength="600" placeholder="' + e(o.plats || 'Escribe lo que dices') + '"></textarea>' +
+      '<div class="mo-kn">' + (H.kanRost() ? '<button class="mo-b liten" data-a="mik">🎤 Dictar</button>' : '') + '<button class="mo-b gron" data-a="sag">' + e(o.knapp || 'Decirlo ›') + '</button>' + (o.slut ? '<button class="mo-b liten" data-a="slut">' + e(o.slut[0]) + '</button>' : '') + '</div><div class="mo-liten pr-status" aria-live="polite"></div>';
     var ta = inn.querySelector('textarea'), status = inn.querySelector('.pr-status'); if (o.text) ta.value = o.text;
     if (!Mo.TEST && innerWidth >= 900) try { ta.focus({ preventScroll: true }); } catch (x) {}
-    function skicka() { var t = ta.value.trim(); if (!t) { status.textContent = 'Skriv något först.'; return; } if (rost) try { rost.stopp(); } catch (x) {} inn.onclick = null; S.tom(); fn(t); }
+    function skicka() { var t = ta.value.trim(); if (!t) { status.textContent = 'Primero escribe algo.'; return; } if (rost) try { rost.stopp(); } catch (x) {} inn.onclick = null; S.tom(); fn(t); }
     ta.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); skicka(); } });
     inn.onclick = function (ev) {
       var b = ev.target.closest('button[data-a]'); if (!b) return; B.ljud.start(); B.ljud.klick(); var a = b.getAttribute('data-a');
       if (a === 'sag') skicka(); else if (a === 'slut') { inn.onclick = null; S.tom(); o.slut[1](); }
       else if (a === 'mik') { if (rost) { rost.stopp(); return; } var bas = ta.value ? ta.value + ' ' : ''; b.textContent = '⏹ Listo';
-        rost = H.rost(function (t) { ta.value = (bas + t).slice(0, 600); }, function () { rost = null; if (b.isConnected) b.textContent = '🎤 Prata in'; }, function (f) { rost = null; status.textContent = f; if (b.isConnected) b.textContent = '🎤 Prata in'; }); }
+        rost = H.rost(function (t) { ta.value = (bas + t).slice(0, 600); }, function () { rost = null; if (b.isConnected) b.textContent = '🎤 Dictar'; }, function (f) { rost = null; status.textContent = f; if (b.isConnected) b.textContent = '🎤 Dictar'; }); }
     };
     S.fokus();
   };
@@ -346,12 +346,12 @@ function bord(def, opt, lamna) {
     var d = document.createElement('div'); d.className = 'pr-rad mo-ruta';
     d.innerHTML = '<h2 style="margin-top:2px">' + e(res.rubrik) + '</h2>' + (res.grad ? '<div class="mo-medalj ' + res.grad + '">' + Mo.GRAD[res.grad] + '</div>' : '') + (res.rader || []).map(function (r) { return '<p>' + e(r) + '</p>'; }).join('') + (res.extra || '');
     logg.appendChild(d); if (res.grad && Mo.RANG[res.grad] >= 2) B.ljud.bra();
-    S.knappar([[opt.fritt ? 'Listo' : 'Volver a la guerra ›', function () { B.stang(); if (opt.klar) opt.klar({ grad: res.grad || null, data: res.data || null }); }, 'gron']].concat(igen ? [['Spela samtalet igen', igen]] : []));
+    S.knappar([[opt.fritt ? 'Listo' : 'Volver a la guerra ›', function () { B.stang(); if (opt.klar) opt.klar({ grad: res.grad || null, data: res.data || null }); }, 'gron']].concat(igen ? [['Jugar otra vez la conversación', igen]] : []));
     setTimeout(function () { if (!B.stangd) S.visa(d); }, 60);
   };
   // lämna mitt i: fråga först, för samtalet går inte att ta om
   S.fragaLamna = function (text, bryt) {
-    if (inn.querySelector('.pr-lamna')) return; var d = document.createElement('div'); d.className = 'mo-ruta pr-lamna'; d.innerHTML = '<p style="margin-top:0">' + e(text) + '</p><div class="mo-kn"><button class="mo-b gron" data-l="kvar">Stanna kvar</button><button class="mo-b" data-l="bryt">Bryt samtalet</button></div>';
+    if (inn.querySelector('.pr-lamna')) return; var d = document.createElement('div'); d.className = 'mo-ruta pr-lamna'; d.innerHTML = '<p style="margin-top:0">' + e(text) + '</p><div class="mo-kn"><button class="mo-b gron" data-l="kvar">Quedarse</button><button class="mo-b" data-l="bryt">Cortar la conversación</button></div>';
     inn.appendChild(d); S.rulla(); d.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-l]'); if (!b) return; ev.stopPropagation(); d.remove(); if (b.getAttribute('data-l') === 'bryt') bryt(); });
   };
   matt(); if (!lugnt) raf = requestAnimationFrame(ram);
@@ -365,7 +365,7 @@ function fro() { return (Date.now() & 0xffffff) ^ Math.floor(Math.random() * 1e6
 function valjSatt(S, fardig, fri, text) {
   function rita() {
     var ai = H.finns(), k = H.kalla();
-    S.val([{ t: 'Färdiga repliker', liten: 'Du väljer bland färdiga svar i varje runda.' }].concat(ai ? [{ t: 'Fritt samtal med AI', liten: text + ' Svaren kommer från ' + (k && k.namn ? k.namn : 'en AI') + '.' }] : []), function (i) { if (i === 0) fardig(); else fri(); }, 'Hur vill du föra samtalet?');
+    S.val([{ t: 'Réplicas ya escritas', liten: 'En cada ronda eliges entre respuestas ya escritas.' }].concat(ai ? [{ t: 'Conversación libre con IA', liten: text + ' Las respuestas vienen de ' + (k && k.namn ? k.namn : 'una IA') + '.' }] : []), function (i) { if (i === 0) fardig(); else fri(); }, '¿Cómo quieres llevar la conversación?');
     if (!ai) { var p = document.createElement('p'); p.className = 'mo-liten'; p.textContent = H.saknasText; S.inn.appendChild(p); }
     return ai;
   }
@@ -381,7 +381,7 @@ function fritt(S, o) {
   }
   function sag(t) {
     S.du(t, o.vem); var inneh = (tur === 0 ? o.forsta + '\n' : '') + '«' + t + '»'; msgs.push({ role: 'user', content: inneh });
-    var h = S.han(null), fick = false; h.vanta(o.vantar || 'Han tänker');
+    var h = S.han(null), fick = false; h.vanta(o.vantar || 'Está pensando');
     function visa(x) { var v = o.json ? delSvar(x) : x; if (v) { fick = true; h.satt(v); } }
     H.fraga(o.system, msgs, { tier: 'default', onText: visa, max: 500 }).then(function (raw) {
       if (S.B.stangd) return; var svar = raw, extra = null;
@@ -392,7 +392,7 @@ function fritt(S, o) {
     }).catch(function (fel) {
       if (S.B.stangd) return; msgs.pop(); h.el.remove(); void fick;
       var d = S.berattare(H.felText(fel)); d.style.color = '#e0a090';
-      S.knappar([['Intentar de nuevo', function () { d.remove(); S.logg.lastChild && S.logg.lastChild.classList.contains('pr-du') && S.logg.lastChild.remove(); sag(t); }, 'gron']].concat(o.tillFardiga ? [['Byt till färdiga repliker', function () { slut = true; o.tillFardiga(); }]] : []).concat(logg.length ? [[o.slutText, function () { slut = true; o.klar(logg); }]] : []));
+      S.knappar([['Intentar de nuevo', function () { d.remove(); S.logg.lastChild && S.logg.lastChild.classList.contains('pr-du') && S.logg.lastChild.remove(); sag(t); }, 'gron']].concat(o.tillFardiga ? [['Cambiar a réplicas ya escritas', function () { slut = true; o.tillFardiga(); }]] : []).concat(logg.length ? [[o.slutText, function () { slut = true; o.klar(logg); }]] : []));
     });
   }
   fraga();
@@ -402,9 +402,9 @@ function delSvar(x) { var m = /"svar"\s*:\s*"((?:[^"\\]|\\.)*)/.exec(String(x));
 function avskrift(logg, du, han) { return logg.map(function (x) { return du + ': ' + x.du + '\n' + han + ': ' + x.han; }).join('\n\n'); }
 // domaren: först AI:n, annars nyckelord. Ger def.dom(json).
 function doma(S, def, logg, du, han, lokal) {
-  var h = S.berattare('Samtalet bedöms …'); h.classList.add('pr-vanta');
-  return H.fraga(def.domare, [{ role: 'user', content: 'Samtalet:\n<<<\n' + avskrift(logg, du, han).slice(0, 9000) + '\n>>>' }], { tier: 'default', max: 400 }).then(function (t) { h.remove(); var j = H.json(t), r = def.dom(j); r.ai = true; return r; })
-    .catch(function () { h.remove(); var r = def.dom(lokal(logg)); r.ai = false; r.motivering = 'Domaren svarade inte, så samtalet bedömdes med nyckelord.'; return r; });
+  var h = S.berattare('Se evalúa la conversación…'); h.classList.add('pr-vanta');
+  return H.fraga(def.domare, [{ role: 'user', content: 'La conversación:\n<<<\n' + avskrift(logg, du, han).slice(0, 9000) + '\n>>>' }], { tier: 'default', max: 400 }).then(function (t) { h.remove(); var j = H.json(t), r = def.dom(j); r.ai = true; return r; })
+    .catch(function () { h.remove(); var r = def.dom(lokal(logg)); r.ai = false; r.motivering = 'El juez no respondió, así que la conversación se evaluó por palabras clave.'; return r; });
 }
 function antal(text, lista) { var n = 0; lista.forEach(function (re) { if (re.test(text)) n++; }); return Math.min(2, n); }
 var LOKAL = {
@@ -430,11 +430,11 @@ var LOKAL = {
 // ═════════ Yataytí Corá ═════════
 Mo.spel.mitre = function (opt) {
   var def = D.mitre, st = { v: 0, lofte: 0, flores: 0 }, borjat = false, klart = false, S, fl = { mal: 0, nu: 0 };
-  function scen(ri, n) { S.st.tid = U.klam(ri / n, 0, 1); S.st.v = st.v; S.st.lofte = st.lofte; var kl = 11 + 5 * S.st.tid, h = Math.floor(kl), m = Math.round((kl - h) * 60 / 10) * 10; if (m === 60) { h++; m = 0; } S.tid('Yataytí Corá · klockan ' + h + (m ? '.' + (m < 10 ? '0' : '') + m : '')); S.rita(); }
+  function scen(ri, n) { S.st.tid = U.klam(ri / n, 0, 1); S.st.v = st.v; S.st.lofte = st.lofte; var kl = 11 + 5 * S.st.tid, h = Math.floor(kl), m = Math.round((kl - h) * 60 / 10) * 10; if (m === 60) { h++; m = 0; } S.tid('Yataytí Corá · hora ' + h + (m ? '.' + (m < 10 ? '0' : '') + m : '')); S.rita(); }
   function slut(extra) {
     if (klart) return; klart = true; S.tom(); scen(1, 1);
     var r = def.slut(st), rader = r.rader.slice();
-    if (r.grad === 'taktisk') rader.push(st.v >= 6 ? 'Han var nära. Det som rörde honom var det som handlade om hans egna bekymmer, inte om Paraguays.' : 'Han hörde ingenting i dag som han inte hade hört förut.');
+    if (r.grad === 'taktisk') rader.push(st.v >= 6 ? 'Estuvo cerca. Lo que lo conmovió fue lo que tocaba sus propias preocupaciones, no las del Paraguay.' : 'Hoy no oyó nada que no hubiera oído antes.');
     if (extra) rader.push(extra);
     S.resultat({ grad: r.grad, rubrik: r.rubrik, rader: rader, data: r.data }, opt.fritt ? function () { S.B.stang(); Mo.spel.mitre(opt); } : null);
   }
@@ -444,31 +444,31 @@ Mo.spel.mitre = function (opt) {
     var R = rl[i]; scen(i, rl.length - 1); S.berattare(R.lage);
     var val = blanda(R.val, fro());
     S.val(val.map(function (v) { return { t: v.t }; }), function (k) {
-      var v = val[k]; borjat = true; S.du(v.t, 'Du, som López'); for (var key in v.e) st[key] = (st[key] || 0) + v.e[key];
+      var v = val[k]; borjat = true; S.du(v.t, 'Tú, como López'); for (var key in v.e) st[key] = (st[key] || 0) + v.e[key];
       if (i === 0) fl.mal = 1; S.st.v = st.v; S.st.lofte = st.lofte; S.rita();
       S.han(v.svar, function () { runda(i + 1, bara); });
     });
   }
   function friDel() {
-    scen(1, 8); S.berattare('Nu talar du själv. Skriv det marskalken säger, så svarar Mitre. Samtalet varar i fem timmar: åtta repliker.');
-    fritt(S, { system: def.system, forsta: def.forsta, turer: def.turer, vem: 'Du, som López', plats: 'Skriv vad marskalken säger till Mitre', vantar: 'Mitre drar på cigarren',
-      kvarText: function (n) { return n === 1 ? 'Solen står lågt. En sista replik.' : 'Repliker kvar innan solen går ner: ' + n; }, slutText: 'Avsluta samtalet',
+    scen(1, 8); S.berattare('Ahora hablas tú. Escribe lo que dice el mariscal y Mitre responderá. La conversación dura cinco horas: ocho réplicas.');
+    fritt(S, { system: def.system, forsta: def.forsta, turer: def.turer, vem: 'Tú, como López', plats: 'Escribe lo que el mariscal le dice a Mitre', vantar: 'Mitre da una pitada al cigarro',
+      kvarText: function (n) { return n === 1 ? 'El sol está bajo. Una última réplica.' : 'Réplicas que quedan antes de que se ponga el sol: ' + n; }, slutText: 'Terminar la conversación',
       efterSvar: function (svar, x, tur) { scen(1 + tur, 9); },
-      tillFardiga: function () { S.berattare('Du går över till färdiga repliker. Samtalet börjar om där Flores red sin väg.'); st.v = st.v > 1 ? 1 : st.v; runda(1); },
+      tillFardiga: function () { S.berattare('Pasas a las réplicas ya escritas. La conversación vuelve a empezar allí donde Flores se fue a caballo.'); st.v = st.v > 1 ? 1 : st.v; runda(1); },
       klar: function (logg) {
         if (!logg.length) return slut();
-        doma(S, def, logg, 'López', 'Mitre', LOKAL.mitre).then(function (r) { if (S.B.stangd) return; st.v = r.v + (st.v > 0 ? 1 : 0); st.lofte = r.lofte; slut(r.motivering ? 'Bedömningen: ' + r.motivering : null); });
+        doma(S, def, logg, 'López', 'Mitre', LOKAL.mitre).then(function (r) { if (S.B.stangd) return; st.v = r.v + (st.v > 0 ? 1 : 0); st.lofte = r.lofte; slut(r.motivering ? 'La evaluación: ' + r.motivering : null); });
       } });
   }
   S = bord(def, opt, function () {
     if (!borjat || klart || opt.fritt) { S.B.stang(); if (opt.klar) opt.klar(null); return; }
-    S.fragaLamna('Lämnar du nu rider Mitre hem, och samtalet räknas som resultatlöst. Det går inte att ta om.', function () { st.lofte = 0; st.v = Math.min(st.v, 0); slut('Du bröt samtalet i förtid.'); });
+    S.fragaLamna('Si te vas ahora, Mitre vuelve a su campamento y la conversación cuenta como infructuosa. No se puede repetir.', function () { st.lofte = 0; st.v = Math.min(st.v, 0); slut('Cortaste la conversación antes de tiempo.'); });
   });
   S.steg = function (dt) { if (fl.nu < fl.mal) { fl.nu = Math.min(fl.mal, fl.nu + dt / 3.2); S.st.flores = fl.nu; } };
   S.st.flores = 0; scen(0, 7);
   def.intro.forEach(function (p) { S.berattare(p); });
   function borja(bara) { S.han(def.oppning, function () { runda(0, bara); }); }
-  valjSatt(S, function () { borja(null); }, function () { borja(1); }, 'Du skriver själv vad marskalken säger. En separat bedömning med fasta kriterier avgör hur det gick.');
+  valjSatt(S, function () { borja(null); }, function () { borja(1); }, 'Tú escribes lo que dice el mariscal. Una evaluación aparte, con criterios fijos, decide cómo salió.');
   if (Mo.TEST) { Mo._test.spel = st; Mo._test.snabbFlores = function () { fl.nu = fl.mal; S.st.flores = fl.nu; S.rita(); }; }
   return S.B;
 };
@@ -476,17 +476,17 @@ Mo.spel.mitre = function (opt) {
 // ═════════ Freden med Argentina ═════════
 Mo.spel.fred = function (opt) {
   var def = D.fred, st = { f: 0 }, krig = opt.fritt ? { sp: { dipl: 7 }, flag: {}, res: {} } : (opt.krig || {}), borjat = false, klart = false, S, bud = 0, val = { land: 0, flod: 0, lopez: 0 }, motiv = null;
-  function scen(ri, n) { S.st.tid = 0; S.st.v = 2 + st.f * 2; S.tid('Yataytí Corá · december 1866'); S.rita(); void ri; void n; }
+  function scen(ri, n) { S.st.tid = 0; S.st.v = 2 + st.f * 2; S.tid('Yataytí Corá · diciembre de 1866'); S.rita(); void ri; void n; }
   function ingenFred(text) {
     if (klart) return; klart = true; S.tom();
-    S.resultat({ grad: 'nederlag', rubrik: 'No hay paz', rader: [text || 'Mitre reser sig och knäpper rocken. "Jag har försökt", säger han. "Det ska ni veta, vad som än står i tidningarna sedan."', 'La guerra sigue. Pero después de esto la Argentina la hace con medio corazón.'], data: { land: 0, flod: 0 } }, opt.fritt ? function () { S.B.stang(); Mo.spel.fred(opt); } : null);
+    S.resultat({ grad: 'nederlag', rubrik: 'No hay paz', rader: [text || 'Mitre se levanta y se abrocha la levita. «Lo he intentado», dice. «Quiero que lo sepa, digan lo que digan después los periódicos».', 'La guerra sigue. Pero después de esto la Argentina la hace con medio corazón.'], data: { land: 0, flod: 0 } }, opt.fritt ? function () { S.B.stang(); Mo.spel.fred(opt); } : null);
   }
   function fred() {
     klart = true; S.tom(); S.st.lofte = 1; S.rita();
     var l = val.land, fd = val.flod, lop = val.lopez > 0, rader = [];
-    rader.push('Mitre läser pappret två gånger. Sedan doppar han pennan. "För Argentinska republiken", säger han, och skriver under.');
-    if (l || fd) rader.push('Priset: ' + [l === 2 ? 'Misiones y el Chaco hasta el Pilcomayo' : l === 1 ? 'Misiones' : null, fd === 2 ? 'fri sjöfart för alla flaggor, och kedjan vid Humaitá tas bort' : fd === 1 ? 'navegación libre para los buques argentinos' : null].filter(Boolean).join(', además de ') + '. Kartan blir mindre, och folket kommer att minnas det.');
-    if (lop) rader.push('López lämnar över till vicepresident Sánchez och reser till Europa. Han går som segraren från Curupayty' + (l ? '' : ', med landet i behåll') + '. Ett år senare hade han fått gå som en besegrad man.' + (l || fd ? ' Det du lade till utöver hans avgång hade du inte behövt ge.' : ''));
+    rader.push('Mitre lee el papel dos veces. Después moja la pluma. «Por la República Argentina», dice, y firma.');
+    if (l || fd) rader.push('El precio: ' + [l === 2 ? 'Misiones y el Chaco hasta el Pilcomayo' : l === 1 ? 'Misiones' : null, fd === 2 ? 'libre navegación para todas las banderas, y se quita la cadena de Humaitá' : fd === 1 ? 'navegación libre para los buques argentinos' : null].filter(Boolean).join(', además de ') + '. Kartan blir mindre, och folket kommer att minnas det.');
+    if (lop) rader.push('López le entrega el mando al vicepresidente Sánchez y viaja a Europa. Se va como el vencedor de Curupayty' + (l ? '' : ', con el país en pie') + '. Un año más tarde habría tenido que irse como un hombre vencido.' + (l || fd ? ' Lo que agregaste además de su renuncia no hacía falta darlo.' : ''));
     else rader.push('El mariscal sigue en su puesto. Ha costado tierra y río, toda la buena voluntad guardada y una conversación sin un solo paso en falso.');
     rader.push('El Brasil queda solo junto al río, sin pan argentino ni puertos argentinos.');
     S.resultat({ grad: lop ? 'seger' : 'lysande', rubrik: lop ? 'Paz: López renuncia' : 'Paz, y López se queda', rader: rader, data: { land: l, flod: fd, lopez: lop } }, opt.fritt ? function () { S.B.stang(); Mo.spel.fred(opt); } : null);
@@ -495,26 +495,26 @@ Mo.spel.fred = function (opt) {
     var krav = def.krav(krig, st.f), sp = krig.sp || {}, fl = krig.flag || {}, res = krig.res || {};
     function rita(svar) {
       var tal = [];
-      tal.push('Sparad diplomati: ' + (sp.dipl || 0)); if (fl.varela) tal.push('Varelas uppror binder Mitres trupper i provinserna'); if (res.curupayty === 'lysande') tal.push('Segern vid Curupayty var lysande');
-      tal.push(st.f >= 4 ? 'Samtalet gick utan ett felsteg' : st.f >= 2 ? 'Samtalet gick hyggligt' : 'Samtalet gick dåligt, och det kostar');
+      tal.push('Diplomacia guardada: ' + (sp.dipl || 0)); if (fl.varela) tal.push('El levantamiento de Varela retiene a las tropas de Mitre en las provincias'); if (res.curupayty === 'lysande') tal.push('La victoria de Curupayty fue brillante');
+      tal.push(st.f >= 4 ? 'La conversación salió sin un solo paso en falso' : st.f >= 2 ? 'La conversación salió bastante bien' : 'La conversación salió mal, y eso cuesta');
       S.inn.innerHTML = (svar ? '<div class="pr-rad pr-han"><img alt="" src="portraits/commanders/mitre.jpg"><div><small>Bartolomé Mitre</small>' + e(svar) + '</div></div>' : '') +
-        '<h3>Budet på bordet</h3><p class="mo-liten">Mitre tar emot tre bud. Sedan rider han. Bud ' + Math.min(3, bud + 1) + ' de 3.</p><div class="pr-bord">' + def.bord.map(function (b) {
+        '<h3>La oferta sobre la mesa</h3><p class="mo-liten">Mitre recibe tres ofertas. Después se va. Oferta ' + Math.min(3, bud + 1) + ' de 3.</p><div class="pr-bord">' + def.bord.map(function (b) {
           return '<fieldset><legend>' + e(b.namn) + '</legend>' + b.val.map(function (v, i) { return '<label><input type="radio" name="pr-' + b.id + '" value="' + i + '"' + (val[b.id] === i ? ' checked' : '') + '><span>' + e(v[0]) + '</span></label>'; }).join('') + '</fieldset>'; }).join('') + '</div>' +
-        '<div class="mo-ruta"><b>Det som talar för dig.</b> ' + e(tal.join('. ')) + '.</div><div class="mo-kn"><button class="mo-b gron" data-a="bud">Lägg fram budet ›</button></div>';
+        '<div class="mo-ruta"><b>Lo que habla a tu favor.</b> ' + e(tal.join('. ')) + '.</div><div class="mo-kn"><button class="mo-b gron" data-a="bud">Presentar la oferta ›</button></div>';
       S.inn.onchange = function (ev) { var n = ev.target.name; if (n) val[n.slice(3)] = +ev.target.value; };
       S.inn.onclick = function (ev) { var b = ev.target.closest('button[data-a]'); if (!b) return; S.B.ljud.start(); S.B.ljud.klick(); lagg(); };
       if (svar) setTimeout(function () { var h = S.inn.querySelector('.pr-han'); if (h) S.visa(h); }, 30); else S.fokus();
     }
     function lagg() {
       var varde = 0; def.bord.forEach(function (b) { varde += b.val[val[b.id]][1]; }); bud++; borjat = true;
-      var text = def.bord.map(function (b) { return b.val[val[b.id]][0]; }).join('. ') + '.'; S.inn.onclick = null; S.inn.onchange = null; S.tom(); S.du(text, 'Ditt bud');
-      if (varde >= krav) return S.han('Mitre läser länge. Sedan lägger han ner pappret och ser på dig. "Det här kan jag ta med mig till kongressen", säger han.', fred);
-      var gap = krav - varde, svar = varde === 0 ? 'Mitre ser på pappret. "Ni har kommit hit för att ge mig ingenting?"' : gap >= 5 ? '"Det här kan jag inte ens läsa upp för kongressen", säger Mitre och skjuter tillbaka pappret.' : gap >= 3 ? '"Det är en början", säger Mitre. "Men med det här skulle kongressen skratta åt mig."' : 'Mitre läser länge. "Det fattas inte mycket", säger han till sist. "Men det fattas."';
-      if (bud >= 3) return S.han(svar, function () { ingenFred('Tre bud har legat på bordet, och inget av dem räckte. Mitre reser sig och knäpper rocken. "Jag har försökt", säger han.'); });
+      var text = def.bord.map(function (b) { return b.val[val[b.id]][0]; }).join('. ') + '.'; S.inn.onclick = null; S.inn.onchange = null; S.tom(); S.du(text, 'Tu oferta');
+      if (varde >= krav) return S.han('Mitre lee largo rato. Después deja el papel y te mira. «Esto puedo llevárselo al Congreso», dice.', fred);
+      var gap = krav - varde, svar = varde === 0 ? 'Mitre mira el papel. «¿Ha venido hasta aquí para no darme nada?»' : gap >= 5 ? '«Esto ni siquiera puedo leérselo al Congreso», dice Mitre, y devuelve el papel.' : gap >= 3 ? '«Es un comienzo», dice Mitre. «Pero con esto el Congreso se reiría de mí».' : 'Mitre lee largo rato. «No falta mucho», dice al fin. «Pero falta».';
+      if (bud >= 3) return S.han(svar, function () { ingenFred('Hubo tres ofertas sobre la mesa y ninguna alcanzó. Mitre se levanta y se abrocha la levita. «Lo he intentado», dice.'); });
       rita(svar);
     }
-    S.berattare('Mitre skjuter fram ett tomt ark. "Skriv", säger han. "Vad får freden kosta?"' + (motiv ? ' (Bedömningen av samtalet: ' + motiv + ')' : ''));
-    S.berattare('Det enda som säkert räcker är att marskalken själv lämnar över. Vill du att han sitter kvar får du betala med annat, och det är inte säkert att det räcker.');
+    S.berattare('Mitre empuja hacia ti una hoja en blanco. «Escriba», dice. «¿Cuánto puede costar la paz?»' + (motiv ? ' (La evaluación de la conversación: ' + motiv + ')' : ''));
+    S.berattare('Lo único que alcanza con seguridad es que el propio mariscal entregue el mando. Si quieres que se quede, tendrás que pagar con otra cosa, y no es seguro que alcance.');
     rita(null);
   }
   function runda(i) {
@@ -523,19 +523,19 @@ Mo.spel.fred = function (opt) {
     S.val(v0.map(function (v) { return { t: v.t }; }), function (k) { var v = v0[k]; borjat = true; S.du(v.t); st.f += v.e.f || 0; scen(); S.han(v.svar, function () { runda(i + 1); }); });
   }
   function friDel() {
-    S.berattare('Du förhandlar själv. Villkoren läggs fram skriftligt efteråt. Nu gäller det att få Mitre att lita på att freden håller: sex repliker.');
-    fritt(S, { system: def.system, forsta: def.forsta, turer: def.turer, vem: 'Du', plats: 'Skriv vad du säger till Mitre', vantar: 'Mitre bläddrar i mappen',
-      kvarText: function (n) { return 'Repliker kvar innan budet ska läggas: ' + n; }, slutText: 'Gå till budet', efterSvar: function () { borjat = true; },
-      tillFardiga: function () { S.berattare('Du går över till färdiga repliker.'); st.f = 0; runda(0); },
-      klar: function (logg) { if (!logg.length) { st.f = 0; return bordet(); } doma(S, def, logg, 'Förhandlaren', 'Mitre', LOKAL.fred).then(function (r) { if (S.B.stangd) return; st.f = U.klam(r.f, -4, 4); motiv = r.motivering; scen(); bordet(); }); } });
+    S.berattare('Negocias tú. Las condiciones se presentan después por escrito. Ahora se trata de que Mitre confíe en que la paz se va a sostener: seis réplicas.');
+    fritt(S, { system: def.system, forsta: def.forsta, turer: def.turer, vem: 'Tú', plats: 'Escribe lo que le dices a Mitre', vantar: 'Mitre hojea la carpeta',
+      kvarText: function (n) { return 'Réplicas que quedan antes de presentar la oferta: ' + n; }, slutText: 'Ir a la oferta', efterSvar: function () { borjat = true; },
+      tillFardiga: function () { S.berattare('Pasas a las réplicas ya escritas.'); st.f = 0; runda(0); },
+      klar: function (logg) { if (!logg.length) { st.f = 0; return bordet(); } doma(S, def, logg, 'El negociador', 'Mitre', LOKAL.fred).then(function (r) { if (S.B.stangd) return; st.f = U.klam(r.f, -4, 4); motiv = r.motivering; scen(); bordet(); }); } });
   }
   S = bord(def, opt, function () {
     if (!borjat || klart || opt.fritt) { S.B.stang(); if (opt.klar) opt.klar(null); return; }
-    S.fragaLamna('Lämnar du nu blir det ingen fred. Förhandlingen går inte att ta om.', function () { ingenFred('Du reser dig från bordet. Mitre ser efter dig och samlar ihop sina papper.'); });
+    S.fragaLamna('Si te vas ahora, no habrá paz. La negociación no se puede repetir.', function () { ingenFred('Te levantas de la mesa. Mitre te sigue con la mirada y junta sus papeles.'); });
   });
   S.st.flores = 1; S.st.sandebud = true; scen();
   def.intro.forEach(function (p) { S.berattare(p); });
-  valjSatt(S, function () { S.han(def.oppning, function () { runda(0); }); }, function () { S.han(def.oppning + ' "Curupayty", säger han i stället för att hälsa. "Fyratusen av mina på en eftermiddag. Ni kommer hit som segrare."', friDel); }, 'Du skriver själv. En separat bedömning avgör hur mycket Mitre litar på dig, och sedan läggs budet.');
+  valjSatt(S, function () { S.han(def.oppning, function () { runda(0); }); }, function () { S.han(def.oppning + ' «Curupayty», dice en lugar de saludar. «Cuatro mil de los míos en una tarde. Usted llega como vencedor».', friDel); }, 'Escribes tú. Una evaluación aparte decide cuánto confía Mitre en ti, y después se presenta la oferta.');
   if (Mo.TEST) { Mo._test.spel = st; Mo._test.krav = function () { return def.krav(krig, st.f); }; }
   return S.B;
 };
@@ -543,26 +543,26 @@ Mo.spel.fred = function (opt) {
 // ═════════ Natten i tältet ═════════
 Mo.spel.talt = function (opt) {
   var def = D.talt, PER = 4, MAXLJUS = 3, st = { laga: 1, ljusNr: 1, tur: 0, varnad: false, arg: [], tagna: {} }, borjat = false, klart = false, S;
-  function scen() { S.st.laga = st.laga; S.st.ljus = 1 - (st.tur % PER) / PER; if (st.tur > 0 && st.tur % PER === 0 && !st.nytt) S.st.ljus = 0.02; S.tid('Paso Pucú · ljus ' + st.ljusNr + (st.ljusNr > 1 ? ' esta noche' : '')); if (Mo.lugnt()) { S.st.lagaVis = st.laga; S.st.ljusVis = S.st.ljus; } S.rita(); }
+  function scen() { S.st.laga = st.laga; S.st.ljus = 1 - (st.tur % PER) / PER; if (st.tur > 0 && st.tur % PER === 0 && !st.nytt) S.st.ljus = 0.02; S.tid('Paso Pucú · vela ' + st.ljusNr + (st.ljusNr > 1 ? ' esta noche' : '')); if (Mo.lugnt()) { S.st.lagaVis = st.laga; S.st.ljusVis = S.st.ljus; } S.rita(); }
   function slut(text, ute) {
     if (klart) return; klart = true; S.tom(); if (ute) { S.st.utblast = true; S.B.ljud.brus(0.25, 1400, 0.8, 0.12); } S.rita();
     S.han(text, function () {
-      var a = st.arg, extra = a.length ? '<p>Det här bär du med dig till palatset, och så här svarar han:</p>' + a.map(function (id) { var x = D.ARG[id]; return '<div class="pr-arg">' + e(x.arg) + '<i>López: "' + e(x.mot) + '"</i></div>'; }).join('') : '';
-      S.resultat({ grad: null, rubrik: a.length ? (a.length >= 6 ? 'En lång natt' : 'Natten är slut') : 'En kort natt',
-        rader: [a.length ? 'På morgonen skriver López sitt svar till Gould: nej. Men du går därifrån med ' + (a.length === 1 ? 'ett argument' : a.length + ' argumentos') + ' som du har prövat mot honom själv, och du vet vad han svarar.' : 'På morgonen skriver López sitt svar till Gould: nej. Du fick ingenting med dig från tältet. Den som vill få honom att svara på det svåra måste först få honom att tala.'].concat(st.motiv ? ['Bedömningen: ' + st.motiv] : []),
+      var a = st.arg, extra = a.length ? '<p>Esto te llevas al palacio, y así responde él:</p>' + a.map(function (id) { var x = D.ARG[id]; return '<div class="pr-arg">' + e(x.arg) + '<i>López: «' + e(x.mot) + '"</i></div>'; }).join('') : '';
+      S.resultat({ grad: null, rubrik: a.length ? (a.length >= 6 ? 'Una noche larga' : 'La noche terminó') : 'Una noche corta',
+        rader: [a.length ? 'A la mañana López le escribe a Gould su respuesta: no. Pero tú sales de allí con ' + (a.length === 1 ? 'un argumento' : a.length + ' argumentos') + ' que ya probaste con él en persona, y sabes lo que contesta.' : 'A la mañana López le escribe a Gould su respuesta: no. No te llevaste nada de la carpa. Quien quiera que conteste lo difícil primero tiene que lograr que hable.'].concat(st.motiv ? ['La evaluación: ' + st.motiv] : []),
         extra: extra, data: { arg: a.slice() } }, opt.fritt ? function () { S.B.stang(); Mo.spel.talt(opt); } : null);
     });
   }
   // efter varje tur: brinner ljuset ner, och tänder han i så fall ett nytt?
   function ljusKoll(vidare) {
     if (st.tur % PER !== 0) return vidare();
-    if (st.laga >= 2 && st.ljusNr < MAXLJUS) { st.ljusNr++; st.nytt = true; scen(); st.nytt = false; S.B.ljud.brus(0.12, 2600, 1.2, 0.06); S.berattare('Ljuset har brunnit ner till mässingen. López tar ett nytt ur lådan och tänder det på stumpen av det gamla. "Fortsätt", säger han.'); return vidare(); }
+    if (st.laga >= 2 && st.ljusNr < MAXLJUS) { st.ljusNr++; st.nytt = true; scen(); st.nytt = false; S.B.ljud.brus(0.12, 2600, 1.2, 0.06); S.berattare('La vela se ha consumido hasta el bronce. López saca una nueva del cajón y la enciende con el cabo de la vieja. «Sigue», dice.'); return vidare(); }
     slut(def.nerbrunnet, false);
   }
   function fardig() {
     var kvar = def.amnen.filter(function (a) { return !st.tagna[a.id]; });
-    if (!kvar.length) return slut('Det finns inget mer att fråga om i natt. López ser på dig länge. "Du har frågat mer än någon annan har vågat", säger han. "Gå och sov."', false);
-    var lista = kvar.filter(function (a) { return a.varm; }).map(function (a) { return { t: a.t, grupp: 'Få honom att tala', a: a }; }).concat(blanda(kvar.filter(function (a) { return a.kyla; }), fro()).map(function (a) { return { t: a.t, grupp: 'Fråga det svåra', a: a }; }));
+    if (!kvar.length) return slut('Esta noche ya no hay más que preguntar. López te mira largo rato. «Has preguntado más de lo que nadie se atrevió», dice. «Vete a dormir».', false);
+    var lista = kvar.filter(function (a) { return a.varm; }).map(function (a) { return { t: a.t, grupp: 'Hacerlo hablar', a: a }; }).concat(blanda(kvar.filter(function (a) { return a.kyla; }), fro()).map(function (a) { return { t: a.t, grupp: 'Preguntar lo difícil', a: a }; }));
     S.val(lista, function (i) {
       var a = lista[i].a; borjat = true; S.du(a.t); st.tur++;
       if (a.kyla && st.laga < a.kyla) {
@@ -572,30 +572,30 @@ Mo.spel.talt = function (opt) {
       st.tagna[a.id] = true;
       if (a.varm) st.laga = Math.min(4, st.laga + 2); else { st.laga -= a.kyla; st.arg.push(a.id); }
       scen(); S.han(a.svar, function () { ljusKoll(fardig); });
-    }, 'Vad säger du?');
+    }, '¿Qué dices?');
   }
   function friDel() {
-    S.berattare('Du talar själv. Tänk på lågan: när den är låg svarar han inte på det svåra. Ett ljus räcker till fyra repliker, och han tänder bara ett nytt om han vill fortsätta.');
+    S.berattare('Hablas tú. Fíjate en la llama: cuando está baja no contesta lo difícil. Una vela alcanza para cuatro réplicas, y solo enciende otra si quiere seguir.');
     var loggen = [];
-    function dom() { if (!loggen.length) return Promise.resolve(); return doma(S, def, loggen, 'Officeren', 'López', LOKAL.talt).then(function (r) { st.arg = r.arg; st.motiv = r.motivering; }); }
-    fritt(S, { system: def.system, forsta: def.forsta, turer: PER * MAXLJUS, json: true, vem: 'Du', plats: 'Skriv vad du säger till marskalken', vantar: 'López ser in i lågan',
-      kvarText: function () { var k = PER - (st.tur % PER); return 'Repliker kvar på det här ljuset: ' + k; }, slutText: 'Säg god natt',
+    function dom() { if (!loggen.length) return Promise.resolve(); return doma(S, def, loggen, 'El oficial', 'López', LOKAL.talt).then(function (r) { st.arg = r.arg; st.motiv = r.motivering; }); }
+    fritt(S, { system: def.system, forsta: def.forsta, turer: PER * MAXLJUS, json: true, vem: 'Tú', plats: 'Escribe lo que le dices al mariscal', vantar: 'López mira la llama',
+      kvarText: function () { var k = PER - (st.tur % PER); return 'Réplicas que quedan con esta vela: ' + k; }, slutText: 'Dar las buenas noches',
       efterSvar: function (svar, x) {
         borjat = true; st.tur++; if (x && x.laga != null && isFinite(+x.laga)) st.laga = U.klam(Math.round(+x.laga), 0, 4);
         if (x && x.slut === true) { st.ute = true; return false; }
-        if (st.tur % PER === 0) { if (st.laga >= 2 && st.ljusNr < MAXLJUS) { st.ljusNr++; st.nytt = true; scen(); st.nytt = false; S.berattare('Ljuset har brunnit ner. López tar ett nytt ur lådan och tänder det på stumpen av det gamla.'); } else { st.nere = true; scen(); return false; } }
+        if (st.tur % PER === 0) { if (st.laga >= 2 && st.ljusNr < MAXLJUS) { st.ljusNr++; st.nytt = true; scen(); st.nytt = false; S.berattare('La vela se ha consumido hasta el bronce. López saca una nueva del cajón y la enciende con el cabo de la vieja.'); } else { st.nere = true; scen(); return false; } }
         scen();
       },
-      klar: function (logg) { loggen = logg; if (S.B.stangd) return; dom().then(function () { if (S.B.stangd) return; if (st.ute) slut(def.utblast, true); else slut(st.nere ? def.nerbrunnet : 'Du reser dig. López nickar utan att se upp från pappren. "God natt", säger han. "Och tack för att du inte bara höll med."', false); }); } });
+      klar: function (logg) { loggen = logg; if (S.B.stangd) return; dom().then(function () { if (S.B.stangd) return; if (st.ute) slut(def.utblast, true); else slut(st.nere ? def.nerbrunnet : 'Te levantas. López asiente sin alzar la vista de los papeles. «Buenas noches», dice. «Y gracias por no darme solo la razón».', false); }); } });
   }
   S = bord(def, opt, function () {
     if (!borjat || klart || opt.fritt) { S.B.stang(); if (opt.klar) opt.klar(null); return; }
-    S.fragaLamna('Lämnar du nu är natten slut. Du behåller de argument du har fått.', function () { slut('Du reser dig mitt i samtalet. López ser efter dig, men säger ingenting.', false); });
+    S.fragaLamna('Si te vas ahora, la noche se acaba. Conservas los argumentos que conseguiste.', function () { slut('Te levantas en medio de la conversación. López te sigue con la mirada, pero no dice nada.', false); });
   });
   S.st.lagaVis = 1; S.st.ljusVis = 1;
   S.steg = function (dt) { S.st.lagaVis += (st.laga - S.st.lagaVis) * Math.min(1, dt * 2.5); S.st.ljusVis += (S.st.ljus - S.st.ljusVis) * Math.min(1, dt * (S.st.ljus > S.st.ljusVis ? 4 : 0.9)); };
   scen(); def.intro.forEach(function (p) { S.berattare(p); });
-  valjSatt(S, function () { S.han(def.oppning, fardig); }, function () { S.han(def.oppning, friDel); }, 'Du skriver själv, och López svarar som sig själv. Efteråt avgörs vilka argument du faktiskt lade fram.');
+  valjSatt(S, function () { S.han(def.oppning, fardig); }, function () { S.han(def.oppning, friDel); }, 'Escribes tú, y López responde con su propia voz. Después se decide qué argumentos presentaste de verdad.');
   if (Mo.TEST) Mo._test.spel = st;
   return S.B;
 };
@@ -603,17 +603,17 @@ Mo.spel.talt = function (opt) {
 // opt.land: 'peru' | 'bolivia' | 'ecuador' | 'chile'. Spelaren förhandlar själv med det landet, i färdiga repliker eller
 // fritt med en AI, och skickar sedan sitt främsta sändebud till ett av de andra tre. res.data.delta = { land: ändring i relation }.
 Mo.spel.sandebud = function (opt) {
-  var alla = D.sandebud.lander, onskat = opt.land || (opt.krig && opt.krig.mottagare), land = alla[onskat] ? onskat : 'peru', L = alla[land], def = { titel: 'Sändebudet från ' + L.land, scen: 'kansli', namn: L.namn, bild: L.bild, system: L.system, forsta: L.forsta },
+  var alla = D.sandebud.lander, onskat = opt.land || (opt.krig && opt.krig.mottagare), land = alla[onskat] ? onskat : 'peru', L = alla[land], def = { titel: 'El enviado: ' + L.land, scen: 'kansli', namn: L.namn, bild: L.bild, system: L.system, forsta: L.forsta },
     st = { v: 1 }, borjat = false, klart = false, S;
   function scen() { S.st.v = U.klam(st.v, 0, 4); S.tid('Asunción · ' + L.land); S.rita(); }
   function slut(motiv) {
     if (klart) return; klart = true; S.tom();
     var v = U.klam(Math.round(st.v), -2, 7), egen = v >= 6 ? 24 : v >= 4 ? 16 : v >= 2 ? 8 : v >= 1 ? 3 : -4, andra = Object.keys(alla).filter(function (k) { return k !== land; });
-    S.berattare(v >= 4 ? L.namn + ' reser sig och bugar. Det här var mer än ett artighetsbesök.' : v >= 2 ? L.namn + ' tackar för samtalet. Något har det gett.' : L.namn + ' tar sin hatt. Det här samtalet kommer inte att nämnas i något brev.');
-    S.val(andra.map(function (k) { return { t: 'Skicka ert främsta sändebud till ' + alla[k].land, liten: 'De två andra får brev.' }; }), function (i) {
+    S.berattare(v >= 4 ? L.namn + ' se levanta y hace una reverencia. Esto fue más que una visita de cortesía.' : v >= 2 ? L.namn + ' agradece la conversación. Algo ha dejado.' : L.namn + ' toma su sombrero. Esta conversación no se mencionará en ninguna carta.');
+    S.val(andra.map(function (k) { return { t: 'Enviar a tu mejor representante a ' + alla[k].land, liten: 'Los otros dos reciben una carta.' }; }), function (i) {
       var delta = {}; delta[land] = egen; andra.forEach(function (k, j) { delta[k] = j === i ? 6 : 2; });
-      S.resultat({ grad: v >= 6 ? 'lysande' : v >= 4 ? 'seger' : v >= 2 ? 'taktisk' : 'nederlag', rubrik: 'La Mesa', rader: ['Relationen med ' + L.land + ': ' + (egen > 0 ? '+' : '−') + Math.abs(egen) + '.', 'Sändebud till ' + alla[andra[i]].land + ': +6. Brev till ' + andra.filter(function (k, j) { return j !== i; }).map(function (k) { return alla[k].land; }).join(' y ') + ': +2 var.', 'Det syns som färger på storkartan.'].concat(motiv ? ['Bedömningen: ' + motiv] : []), data: { land: land, delta: delta } }, null);
-    }, 'Och de andra länderna?');
+      S.resultat({ grad: v >= 6 ? 'lysande' : v >= 4 ? 'seger' : v >= 2 ? 'taktisk' : 'nederlag', rubrik: 'La Mesa', rader: ['La relación con ' + L.land + ': ' + (egen > 0 ? '+' : '−') + Math.abs(egen) + '.', 'Enviado a ' + alla[andra[i]].land + ': +6. Carta a ' + andra.filter(function (k, j) { return j !== i; }).map(function (k) { return alla[k].land; }).join(' y ') + ': +2 cada uno.', 'Se ve en los colores del gran mapa.'].concat(motiv ? ['La evaluación: ' + motiv] : []), data: { land: land, delta: delta } }, null);
+    }, '¿Y los otros países?');
   }
   function runda(i) {
     if (i >= L.rundor.length) return slut();
@@ -621,15 +621,15 @@ Mo.spel.sandebud = function (opt) {
     S.val(v0.map(function (v) { return { t: v.t }; }), function (k) { var v = v0[k]; borjat = true; S.du(v.t); st.v += v.e.v || 0; scen(); S.han(v.svar, function () { runda(i + 1); }); });
   }
   function friDel() {
-    S.berattare('Du talar själv. ' + L.namn + ' svarar som sig själv. Tänk på vad ' + L.land + ' vill: ' + L.vill);
-    fritt(S, { system: def.system, forsta: def.forsta, turer: D.sandebud.turer, json: true, vem: 'Du', plats: 'Skriv vad du säger till sändebudet', vantar: L.namn + ' tänker efter',
-      kvarText: function (n) { return 'Repliker kvar: ' + n; }, slutText: 'Avsluta samtalet',
+    S.berattare('Hablas tú. ' + L.namn + ' responde con su propia voz. Piensa en lo que quiere ' + L.land + ': ' + L.vill);
+    fritt(S, { system: def.system, forsta: def.forsta, turer: D.sandebud.turer, json: true, vem: 'Tú', plats: 'Escribe lo que le dices al enviado', vantar: L.namn + ' lo piensa',
+      kvarText: function (n) { return 'Réplicas que quedan: ' + n; }, slutText: 'Terminar la conversación',
       efterSvar: function (svar, x) { borjat = true; if (x && x.valvilja != null && isFinite(+x.valvilja)) st.v = U.klam(+x.valvilja, 0, 4) * 1.6; scen(); },
       klar: function () { if (!S.B.stangd) slut(); } });
   }
-  S = bord(def, opt, function () { if (!borjat || klart) { S.B.stang(); if (opt.klar) opt.klar(null); return; } S.fragaLamna('Lämnar du nu avslutas samtalet som det står.', function () { slut(); }); });
+  S = bord(def, opt, function () { if (!borjat || klart) { S.B.stang(); if (opt.klar) opt.klar(null); return; } S.fragaLamna('Si te vas ahora, la conversación termina como está.', function () { slut(); }); });
   scen(); S.berattare(L.vill);
-  valjSatt(S, function () { S.han(L.oppning, function () { runda(0); }); }, function () { S.han(L.oppning, friDel); }, 'Du skriver själv, och sändebudet svarar som sig själv.');
+  valjSatt(S, function () { S.han(L.oppning, function () { runda(0); }); }, function () { S.han(L.oppning, friDel); }, 'Escribes tú, y el enviado responde con su propia voz.');
   if (Mo.TEST) Mo._test.spel = st;
   return S.B;
 };

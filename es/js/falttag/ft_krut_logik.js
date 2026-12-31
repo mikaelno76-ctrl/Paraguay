@@ -11,19 +11,19 @@ var FT = root.FT = root.FT || {}, K = FT.Krut = {};
 K.B = 10; K.H = 6; K.SENAST = 7; K.SLUT = 20;
 function rad(y, x0, x1) { var l = [], d = x1 >= x0 ? 1 : -1; for (var x = x0; x !== x1 + d; x += d) l.push([x, y]); return l; }
 K.VAKTER = [
-  { id: 'talt', namn: 'Vakten vid tälten', slinga: rad(1, 2, 6).concat([[6, 2]]).concat(rad(3, 6, 2)).concat([[2, 2]]) },
-  { id: 'forrad', namn: 'Vakten vid förrådet', slinga: [[8, 1], [8, 2], [8, 3], [8, 4], [8, 3], [8, 2]] },
-  { id: 'hund', namn: 'Vakten med hunden', slinga: [[2, 4], [3, 4], [4, 4], [5, 4], [5, 3], [4, 3], [3, 3], [2, 3]] }
+  { id: 'talt', namn: 'El guardia de las carpas', slinga: rad(1, 2, 6).concat([[6, 2]]).concat(rad(3, 6, 2)).concat([[2, 2]]) },
+  { id: 'forrad', namn: 'El guardia del polvorín', slinga: [[8, 1], [8, 2], [8, 3], [8, 4], [8, 3], [8, 2]] },
+  { id: 'hund', namn: 'El guardia con el perro', slinga: [[2, 4], [3, 4], [4, 4], [5, 4], [5, 3], [4, 3], [3, 3], [2, 3]] }
 ];
 K.FOLK = [
-  { id: 'takeda', namn: 'Takeda', mal: 'klockrepet', gor: 'skär av repet till larmklockan',
-    vagar: [{ namn: 'Längs norra diket', rutor: rad(0, 0, 6) }, { namn: 'Rakt genom tältraderna', rutor: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 1], [6, 0]] }] },
-  { id: 'gomez', namn: 'Gómez', mal: 'hästarna', gor: 'löser hästarna, så att ingen kan rida efter',
-    vagar: [{ namn: 'Längs vassen i söder', rutor: rad(5, 0, 6) }, { namn: 'Över öppna planen', rutor: [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 5]] }] },
-  { id: 'rojas', namn: 'Rojas', mal: 'grinden', gor: 'öppnar grinden i öster, vägen hem',
-    vagar: [{ namn: 'Norra diket hela vägen', rutor: rad(0, 0, 9) }, { namn: 'Genom tälten och förbi vagnarna', rutor: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [6, 1], [7, 0], [8, 0], [9, 0]] }] },
-  { id: 'bloom', namn: 'Bloom', mal: 'krutförrådet', gor: 'bär in luntan och tänder den',
-    vagar: [{ namn: 'Vassen, och sedan runt hörnet', rutor: rad(5, 0, 9).concat([[9, 4], [9, 3]]) }, { namn: 'Över planen, rakt på', rutor: [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 3], [8, 3], [9, 3]] }] }
+  { id: 'takeda', namn: 'Takeda', mal: 'klockrepet', gor: 'corta la cuerda de la campana de alarma',
+    vagar: [{ namn: 'Por la zanja del norte', rutor: rad(0, 0, 6) }, { namn: 'Derecho entre las filas de carpas', rutor: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 1], [6, 0]] }] },
+  { id: 'gomez', namn: 'Gómez', mal: 'los caballos', gor: 'suelta los caballos, para que nadie pueda perseguirlos',
+    vagar: [{ namn: 'Por los juncos del sur', rutor: rad(5, 0, 6) }, { namn: 'Por la explanada abierta', rutor: [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 5]] }] },
+  { id: 'rojas', namn: 'Rojas', mal: 'grinden', gor: 'abre el portón del este, el camino a casa',
+    vagar: [{ namn: 'La zanja del norte hasta el final', rutor: rad(0, 0, 9) }, { namn: 'Entre las carpas y junto a los carros', rutor: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [6, 1], [7, 0], [8, 0], [9, 0]] }] },
+  { id: 'bloom', namn: 'Bloom', mal: 'el polvorín', gor: 'entra con la mecha y la enciende',
+    vagar: [{ namn: 'Los juncos, y después la vuelta a la esquina', rutor: rad(5, 0, 9).concat([[9, 4], [9, 3]]) }, { namn: 'Por la explanada, derecho', rutor: [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 3], [8, 3], [9, 3]] }] }
 ];
 K.FASER = [[7, 3, 0], [7, 3, 1], [6, 3, 0]];   // utprovade lägen: alla går att lösa, och i alla spelar ordningen roll
 K.FAS = K.FASER[0];           // var i sin slinga varje vakt står när klockan börjar gå

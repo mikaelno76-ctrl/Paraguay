@@ -23,9 +23,9 @@ F.VEM = {
   kvinna: { bulk: 0.9, langd: 0.9, f: { hud: '#a87850', har: '#1a140e', rock: '#8a7a64', byxa: '#5a4a3c', stovel: '#a87850', detalj: '#b8a890' }, har: 'flata', kjol: true },
   gubbe: { bulk: 0.9, langd: 0.92, f: { hud: '#a87850', har: '#b8b4ac', rock: '#b8ae98', byxa: '#6a5c48', stovel: '#a87850', detalj: '#b8ae98' }, har: 'kort', skagg: true },
   brasilianare: { bulk: 1.0, langd: 1.0, f: { hud: '#b08a64', har: '#1a140e', rock: '#2a4a8a', byxa: '#d8d2c0', stovel: '#15110d', detalj: '#e2c84a' }, har: 'kepi' },
-  fange: { namn: 'Fången', bulk: 0.95, langd: 1.0, f: { hud: '#8a6444', har: '#1a140e', rock: '#2a4a8a', byxa: '#d8d2c0', stovel: '#8a6444', detalj: '#e2c84a' }, har: 'kort' },
+  fange: { namn: 'El prisionero', bulk: 0.95, langd: 1.0, f: { hud: '#8a6444', har: '#1a140e', rock: '#2a4a8a', byxa: '#d8d2c0', stovel: '#8a6444', detalj: '#e2c84a' }, har: 'kort' },
   pojke: { barn: true, bulk: 0.9, langd: 0.5, f: { hud: '#b08258', har: '#1a140e', rock: '#c9bfa6', byxa: '#6a5a44', stovel: '#b08258', detalj: '#c9bfa6' }, har: 'kort' },
-  tyst: { namn: 'Pojken', barn: true, bulk: 0.85, langd: 0.52, f: { hud: '#a89278', har: '#1a140e', rock: '#8a8478', byxa: '#5a5248', stovel: '#a89278', detalj: '#8a8478' }, har: 'kort' },
+  tyst: { namn: 'El muchacho', barn: true, bulk: 0.85, langd: 0.52, f: { hud: '#a89278', har: '#1a140e', rock: '#8a8478', byxa: '#5a5248', stovel: '#a89278', detalj: '#8a8478' }, har: 'kort' },
   liten: { barn: true, bulk: 0.95, langd: 0.38, f: { hud: '#b08258', har: '#2a1e14', rock: '#d8c8a8', byxa: '#d8c8a8', stovel: '#b08258', detalj: '#d8c8a8' }, har: 'kort', kjol: true },
   flickan: { barn: true, bulk: 0.85, langd: 0.46, f: { hud: '#b08258', har: '#14100c', rock: '#b8a488', byxa: '#b8a488', stovel: '#b08258', detalj: '#b8a488' }, har: 'flator', kjol: true }
 };

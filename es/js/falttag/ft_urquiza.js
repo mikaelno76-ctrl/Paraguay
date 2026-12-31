@@ -11,11 +11,11 @@
 var FT = window.FT, Mo = FT.Mo, U = Mo.U;
 
 var ELDAR = [
-  { id: 'sold', x: 0.2, y: 0.72, namn: 'gauchos från Gualeguay', hort: 'Cuatro meses sin paga. Y el caballo en que vine es mío, porque el del Estado se lo llevaron en el otoño.',
+  { id: 'sold', x: 0.2, y: 0.72, namn: 'gauchos de Gualeguay', hort: 'Cuatro meses sin paga. Y el caballo en que vine es mío, porque el del Estado se lo llevaron en el otoño.',
     arg: 'Hace cuatro meses que no les pagan, y montan sus propios caballos.', svar: 'Cuatro meses, dice el capataz. Son cinco para los que llegaron primero. Escupe en el fuego.' },
-  { id: 'porteno', x: 0.5, y: 0.46, namn: 'en far och hans söner', hort: 'Mi padre peleó contra Buenos Aires en Cepeda. ¿Y ahora mis muchachos van a morir por Buenos Aires? ¿Por Mitre?',
+  { id: 'porteno', x: 0.5, y: 0.46, namn: 'un padre y sus hijos', hort: 'Mi padre peleó contra Buenos Aires en Cepeda. ¿Y ahora mis muchachos van a morir por Buenos Aires? ¿Por Mitre?',
     arg: 'Sus padres pelearon contra Buenos Aires en Cepeda. Ahora ustedes van a morir por Mitre.', svar: 'Yo estuve en Cepeda, dice despacio. Tenía un hermano ahí. Ha dejado de remover el fuego.' },
-  { id: 'brasil', x: 0.8, y: 0.74, namn: 'några gamla lansiärer', hort: 'Nosotros corrimos a los soldados del emperador en Ituzaingó. Ahora vamos a ir detrás de ellos cargándoles los bultos.',
+  { id: 'brasil', x: 0.8, y: 0.74, namn: 'unos viejos lanceros', hort: 'Nosotros corrimos a los soldados del emperador en Ituzaingó. Ahora vamos a ir detrás de ellos cargándoles los bultos.',
     arg: 'Ustedes vencieron al ejército del emperador en Ituzaingó. Ahora van a marchar detrás de él.', svar: 'Ituzaingó. Dice la palabra como se dice el nombre de un caballo viejo. No creí que un forastero la supiera.' },
   { id: 'hastar', x: 0.74, y: 0.2, namn: 'officerarna', vakt: true, hort: 'Treinta mil caballos les ha vendido el general a los brasileños. Por él, la guerra podría durar diez años.',
     arg: 'El general les ha vendido treinta mil caballos a los brasileños. Él se hace rico con esta guerra, y ustedes no.', svar: 'Eso no se dice en voz alta, dice el capataz. Después, más bajo: pero es verdad. Yo mismo arreé cuatro mil hasta el río.' }
@@ -35,26 +35,26 @@ function post(P, t) {            // var en post står vid tiden t: fram och till
 // ═════════ Samtalet ═════════
 function rundor(S) {
   var horda = ELDAR.filter(function (e) { return S.hort[e.id]; });
-  function argval() { return horda.filter(function (e) { return !S.sagt[e.id]; }).map(function (e) { return { t: e.arg, liten: 'Det hörde du vid elden hos ' + e.namn + '.', p: 2, svar: e.svar, gor: function () { S.sagt[e.id] = 1; } }; }); }
-  function rykte() { return { t: 'Sprid ett rykte: generalen har redan gjort upp med López i hemlighet', liten: 'Det är inte sant. Men det låter sant.', lögn: true, p: 2, svar: '¿Ah, sí? El capataz te mira largo rato. Eso explicaría más de una cosa.', sedd: 'Primero eras tratante de caballos. Ahora sabes lo que hacen los generales en secreto. El capataz sonríe sin calor. ¿A cuál de los dos le creo?' }; }
+  function argval() { return horda.filter(function (e) { return !S.sagt[e.id]; }).map(function (e) { return { t: e.arg, liten: 'Eso lo oíste junto al fuego de ' + e.namn + '.', p: 2, svar: e.svar, gor: function () { S.sagt[e.id] = 1; } }; }); }
+  function rykte() { return { t: 'Hacer correr un rumor: el general ya arregló todo con López en secreto', liten: 'No es verdad. Pero suena a verdad.', lögn: true, p: 2, svar: '¿Ah, sí? El capataz te mira largo rato. Eso explicaría más de una cosa.', sedd: 'Primero eras tratante de caballos. Ahora sabes lo que hacen los generales en secreto. El capataz sonríe sin calor. ¿A cuál de los dos le creo?' }; }
   return [
     { fraga: 'El capataz levanta la vista sin pararse. Es viejo, de manos anchas, y lleva en el cinto un cuchillo más viejo que tú. No eres de aquí, dice. ¿Qué buscas en mi fogón?',
-      val: [{ t: 'Säg som det är: jag kommer från andra sidan floden, och jag vill inte behöva skjuta på er', p: 2, svar: 'Por lo menos fue derecho, dice, y se corre un poco para que haya lugar en el tronco.' },
-        { t: 'En nödlögn: jag är hästhandlare från Corrientes och söker natthärbärge', liten: 'Tryggare för stunden.', lögn: true, p: 0, svar: 'Tratante de caballos. Te mira las botas, que son botas de soldado, y no dice nada más del asunto.' },
-        { t: 'Smickra honom: det sägs att ingen man i Entre Ríos läser en häst som ni', p: 1, svar: 'Se dicen muchas cosas, dice. Pero no se lo ve disgustado.' }] },
+      val: [{ t: 'Decir las cosas como son: vengo del otro lado del río, y no quiero tener que disparar contra ustedes', p: 2, svar: 'Por lo menos fue derecho, dice, y se corre un poco para que haya lugar en el tronco.' },
+        { t: 'Una mentira piadosa: soy tratante de caballos de Corrientes y busco dónde pasar la noche', liten: 'Más seguro por el momento.', lögn: true, p: 0, svar: 'Tratante de caballos. Te mira las botas, que son botas de soldado, y no dice nada más del asunto.' },
+        { t: 'Halagarlo: dicen que ningún hombre de Entre Ríos conoce un caballo como usted', p: 1, svar: 'Se dicen muchas cosas, dice. Pero no se lo ve disgustado.' }] },
     { fraga: 'El general ha dado orden de marcha, dice. Siempre hemos montado cuando el general dijo monten. ¿Por qué iba a ser distinto ahora?', val: function () { return argval().concat([rykte()]); } },
-    { fraga: 'Eso es una cosa, dice el capataz. Una cosa no alcanza para que seiscientos hombres cambien de montura.', val: function () { return argval().concat(S.ljugit < 2 ? [rykte()].filter(function () { return !S.rykte; }) : []).concat([{ t: 'Spela på hans stolthet: männen följer inte generalen. De följer er', p: 1, svar: 'Puede ser, dice. Puede ser que sea así.' }]); } },
+    { fraga: 'Eso es una cosa, dice el capataz. Una cosa no alcanza para que seiscientos hombres cambien de montura.', val: function () { return argval().concat(S.ljugit < 2 ? [rykte()].filter(function () { return !S.rykte; }) : []).concat([{ t: 'Apelar a su orgullo: los hombres no siguen al general. Lo siguen a usted', p: 1, svar: 'Puede ser, dice. Puede ser que sea así.' }]); } },
     { fraga: 'Se queda callado un largo rato. En los otros fogones se han apagado las conversaciones. Y si nos volvemos a casa, dice. ¿Qué pasa con nosotros entonces?',
-      val: [{ t: 'Ingen kan hänga tiotusen man. Rid i grupper om tio och tjugo, åt olika håll, före gryningen', liten: 'Det är sant, och det är praktiskt.', p: 2, svar: 'De a diez y de a veinte, repite. Ya está contando.' },
-        { t: 'Tänk på pojkarna vid elden där borta. Vill ni bära hem dem över sadeln?', liten: 'En sträng som går att spela på.', p: 1, svar: 'Eso estuvo feo, dice. Pero mira hacia el fogón donde están sentados los muchachos.' },
-        { t: 'Lova något: López ger var och en som rider hem ett stycke land', liten: 'Det kan du inte lova.', lögn: true, p: -1, svar: 'Tierra. De un hombre que no tiene para zapatos para sus soldados. Niega con la cabeza.' }] }
+      val: [{ t: 'Nadie puede ahorcar a diez mil hombres. Vayan en grupos de diez y veinte, hacia distintos lados, antes del amanecer', liten: 'Es verdad, y es práctico.', p: 2, svar: 'De a diez y de a veinte, repite. Ya está contando.' },
+        { t: 'Piense en los muchachos de aquel fuego. ¿Quiere llevarlos a casa atravesados en la montura?', liten: 'Una cuerda que se puede tocar.', p: 1, svar: 'Eso estuvo feo, dice. Pero mira hacia el fogón donde están sentados los muchachos.' },
+        { t: 'Prometer algo: López le da un pedazo de tierra a cada uno que se vuelva a su casa', liten: 'Eso no puedes prometerlo.', lögn: true, p: -1, svar: 'Tierra. De un hombre que no tiene para zapatos para sus soldados. Niega con la cabeza.' }] }
   ];
 }
 function samtal(M) {
   var S = M.s, R = rundor(S), r = R[S.runda];
   if (!r) { avsluta(M); return; }
   var val = typeof r.val === 'function' ? r.val() : r.val; S.val = val;
-  M.dom('<div class="sg-ruta"><div class="sg-rad">Vid förmannens eld · ' + (S.runda + 1) + ' de ' + R.length + '</div><div class="sg-text">' + (S.sist ? '<p class="sg-gammal">' + U.esc(S.sist) + '</p>' : '') + '<p>' + U.esc(r.fraga) + '</p></div><div class="sg-val">' +
+  M.dom('<div class="sg-ruta"><div class="sg-rad">Junto al fuego del capataz · ' + (S.runda + 1) + ' de ' + R.length + '</div><div class="sg-text">' + (S.sist ? '<p class="sg-gammal">' + U.esc(S.sist) + '</p>' : '') + '<p>' + U.esc(r.fraga) + '</p></div><div class="sg-val">' +
     val.map(function (v, i) { return '<button class="mo-b" data-u="val" data-i="' + i + '">' + U.esc(v.t) + (v.liten ? '<small>' + U.esc(v.liten) + '</small>' : '') + '</button>'; }).join('') + '</div></div>');
 }
 function avsluta(M) {
@@ -63,7 +63,7 @@ function avsluta(M) {
   else if (grad === 'taktisk') rader = ['Lo voy a pensar, dice el capataz. Es más de lo que le ha dicho a nadie en cuatro meses.', 'Unos cientos se vuelven a casa en la semana que sigue, pero el campamento continúa en pie. Rojas cabalga toda la noche para escapar de la patrulla que el capataz no detuvo.'];
   else rader = ['El capataz escucha hasta el final, y después mira el fuego. Vete de aquí mientras todavía no te he visto, dice.', S.ljugit >= 2 ? 'No confía en un hombre que miente dos veces en el mismo fogón.' : 'Lo que traías no alcanzó.'];
   if (S.hort.hastar) saker.push('tobak');
-  M.klar({ grad: grad, rubrik: 'Vid förmannens eld', rader: rader, data: { skadad: 'rojas', saker: saker, xp: S.hort.hastar ? 1 : 0 } });
+  M.klar({ grad: grad, rubrik: 'Junto al fuego del capataz', rader: rader, data: { skadad: 'rojas', saker: saker, xp: S.hort.hastar ? 1 : 0 } });
 }
 
 // ═════════ Bilden ═════════
@@ -259,7 +259,7 @@ function rita(M, c) {
     for (i = 0; i < 4; i++) { var rp = ((t * 0.14 + i * 0.25) % 1); moln(c, ex + (rp * 26 + Math.sin(rp * 5 + i) * 6) * s, ey - (50 + rp * 130) * s, (14 + rp * 34) * s, (14 + rp * 26) * s, 0.2 * (1 - rp), '70,60,60'); }
     // hur långt han har kommit: glöden i förmannens blick, som en rad små eldar
     for (i = 0; i < 7; i++) { if (i < S.poang) U.glod(c, ex - 54 * s + i * 18 * s, ey + 50 * s, 10 * s, '255,200,110', 0.45); c.fillStyle = i < S.poang ? '#f0d48a' : 'rgba(240,212,138,0.2)'; c.beginPath(); c.arc(ex - 54 * s + i * 18 * s, ey + 50 * s, 4.5 * s, 0, 6.3); c.fill(); }
-    M.status('Förmannen lyssnar'); return;
+    M.status('El capataz escucha'); return;
   }
   var u = a.s * 0.03;
   c.drawImage(duk(M, 'lager', function (x) { malaLager(x, M, a); }), 0, 0, M.B, M.H);
@@ -278,7 +278,7 @@ function rita(M, c) {
     c.fillStyle = '#ffb040'; c.beginPath(); c.arc(p[0], p[1], Math.min(4.5, u * 0.5), 0, 6.3); c.fill();
     if (e.id && S.hort[e.id]) { c.fillStyle = '#9fd08a'; c.font = 'bold 15px Georgia, serif'; c.textAlign = 'center'; c.fillText('✓', p[0], p[1] - inre - 4); }
     else if (e.id && S.lyss[e.id]) { c.strokeStyle = '#f0d48a'; c.lineWidth = 3; c.beginPath(); c.arc(p[0], p[1], inre + 5, -1.57, -1.57 + 6.283 * S.lyss[e.id]); c.stroke(); }
-    if (e.forman && nH >= 3) { c.fillStyle = '#f0d48a'; c.font = '13px Georgia, serif'; c.textAlign = 'center'; c.fillText('förmannen', p[0], p[1] - yttre * 0.7); }
+    if (e.forman && nH >= 3) { c.fillStyle = '#f0d48a'; c.font = '13px Georgia, serif'; c.textAlign = 'center'; c.fillText('el capataz', p[0], p[1] - yttre * 0.7); }
     if (e.vakt) { c.fillStyle = 'rgba(240,212,138,0.7)'; c.font = '12px Georgia, serif'; c.textAlign = 'center'; c.fillText('officerarna', p[0], p[1] + yttre * 0.75); }
   });
   POSTER.forEach(function (P) {
@@ -294,13 +294,13 @@ function rita(M, c) {
   gaende(c, me[0], me[1], Math.max(8.5, u * 0.82), ra, lugn || !(S.gar || S.fas === 'flykt') ? 0 : M.t * (S.fas === 'flykt' ? 3.4 : 1.6) % 1, '#c9744a', 'hatt', false);
   // mätaren
   var bw = Math.min(220, M.B * 0.5), bx = M.B / 2 - bw / 2, by = a.y + 8; c.fillStyle = 'rgba(0,0,0,0.5)'; U.rund(c, bx, by, bw, 9, 4); c.fill(); c.fillStyle = S.sedd > 0.6 ? '#d9584a' : '#d9b45a'; U.rund(c, bx, by, Math.max(2, bw * S.sedd), 9, 4); c.fill();
-  c.fillStyle = 'rgba(234,223,196,0.8)'; c.font = '11.5px Georgia, serif'; c.textAlign = 'center'; c.fillText('upptäckt', M.B / 2, by + 22);
+  c.fillStyle = 'rgba(234,223,196,0.8)'; c.font = '11.5px Georgia, serif'; c.textAlign = 'center'; c.fillText('descubierto', M.B / 2, by + 22);
 }
 
 var DEF = {
   id: 'urquiza', titel: 'Urquiza en Entre Ríos',
   intro: ['Junio de mil ochocientos sesenta y cinco. El general Urquiza ha reunido ocho mil jinetes de Entre Ríos en el campamento de Basualdo. Deben marchar contra el Paraguay, y ninguno quiere.', 'El teniente Rojas entra solo esta noche. Primero escucha. Después habla.'],
-  hjalp: ['Tryck dit Rojas ska smyga. Håll dig i kanten av eldskenet: där hörs samtalen, och där syns du inte.', 'För nära elden blir du sedd. Posterna med lykta ser dig också. Mätaren upptill visar hur nära det är.', 'Lyssna vid tre eldar. Gå sedan till förmannens eld uppe till vänster.', 'Officerarnas eld är bevakad men värd besväret.'],
+  hjalp: ['Toca adonde Rojas debe acercarse a escondidas. Quédate en el borde de la luz del fuego: ahí se oyen las conversaciones, y ahí no te ven.', 'Demasiado cerca del fuego te ven. Los centinelas con farol también te ven. El medidor de arriba muestra qué tan cerca estás.', 'Escucha junto a tres fuegos. Después ve al fuego del capataz, arriba a la izquierda.', 'El fuego de los oficiales está vigilado, pero vale la pena.'],
   init: function (M) {
     M.s = { fas: 'smyg', x: 0.06, y: 0.95, mx: 0.06, my: 0.95, sedd: 0, hort: {}, lyss: {}, sagt: {}, poang: 0, ljugit: 0, runda: 0, marg: Mo.marg(M.krig, 'rojas') };
     M.ljud.slinga('natt', 300, 0.5, 'lowpass'); M.ljud.styrka('natt', 0.05, 1); M.ljud.slinga('eld', 900, 0.8); M.ljud.styrka('eld', 0.02, 1);
@@ -311,12 +311,12 @@ var DEF = {
     }); }
     M.dom('');
   },
-  borja: function (M) { M.dom('<div class="sg-ruta"><div class="sg-text"><p>Tryck dit Rojas ska smyga. Lyssna vid tre eldar, i kanten av skenet.</p></div></div>'); },
+  borja: function (M) { M.dom('<div class="sg-ruta"><div class="sg-text"><p>Toca adonde Rojas debe acercarse a escondidas. Escucha junto a tres fuegos, en el borde de la luz.</p></div></div>'); },
   ner: function (M, p) { var S = M.s, a = yta(M); if (S.fas !== 'smyg') return; S.mx = U.klam((p.x - a.x) / a.b, 0.02, 0.98); S.my = U.klam((p.y - a.y) / a.h, 0.02, 0.98); },
   dra: function (M, p, nere) { if (nere) DEF.ner(M, p); },
   steg: function (M, dt) {
     var S = M.s, a = yta(M), i;
-    if (S.fas === 'flykt') { S.flykt += dt; S.x -= dt * 0.5; if (S.flykt > 1.8) M.klar({ grad: 'nederlag', rubrik: 'Upptäckt', rader: ['Alguien grita. Rojas no corre hacia los fogones sino lejos de ellos, hasta el caballo que ató junto al arroyo, y cabalga sin mirar atrás. Nadie le dispara a un jinete solo en la oscuridad.', 'El campamento está avisado. Mañana los jinetes marchan, aunque sea de mala gana.'], data: {} }); return; }
+    if (S.fas === 'flykt') { S.flykt += dt; S.x -= dt * 0.5; if (S.flykt > 1.8) M.klar({ grad: 'nederlag', rubrik: 'Descubierto', rader: ['Alguien grita. Rojas no corre hacia los fogones sino lejos de ellos, hasta el caballo que ató junto al arroyo, y cabalga sin mirar atrás. Nadie le dispara a un jinete solo en la oscuridad.', 'El campamento está avisado. Mañana los jinetes marchan, aunque sea de mala gana.'], data: {} }); return; }
     if (S.fas !== 'smyg') return;
     var dx = (S.mx - S.x) * a.b, dy = (S.my - S.y) * a.h, d = Math.hypot(dx, dy), fart = a.s * 0.12 * dt;
     if (d > 1) { var k = Math.min(1, fart / d); S.x += (S.mx - S.x) * k; S.y += (S.my - S.y) * k; S.gar = true; } else S.gar = false;
@@ -324,14 +324,14 @@ var DEF = {
     ELDAR.forEach(function (e) {
       var ep = px(a, [e.x, e.y]), av = Math.hypot(me[0] - ep[0], me[1] - ep[1]), inre = a.s * (e.vakt ? 0.115 : 0.085), yttre = a.s * 0.19;
       if (av < inre) fara = Math.max(fara, 0.4);
-      else if (av < yttre && !S.hort[e.id]) { S.lyss[e.id] = (S.lyss[e.id] || 0) + dt / (e.vakt ? 4.5 : 3.5); if (S.lyss[e.id] >= 1) { S.hort[e.id] = true; M.ljud.bra(); M.dom('<div class="sg-ruta"><div class="sg-rad">Vid elden hos ' + U.esc(e.namn) + '</div><div class="sg-text"><p class="sg-rost">' + U.esc(e.hort) + '</p><p>' + (Object.keys(S.hort).length >= 3 ? 'Du har hört nog. Förmannens eld är den uppe till vänster.' : 'Det minns du. ' + (3 - Object.keys(S.hort).length) + ' till.') + '</p></div></div>'); } }
+      else if (av < yttre && !S.hort[e.id]) { S.lyss[e.id] = (S.lyss[e.id] || 0) + dt / (e.vakt ? 4.5 : 3.5); if (S.lyss[e.id] >= 1) { S.hort[e.id] = true; M.ljud.bra(); M.dom('<div class="sg-ruta"><div class="sg-rad">Junto al fuego de ' + U.esc(e.namn) + '</div><div class="sg-text"><p class="sg-rost">' + U.esc(e.hort) + '</p><p>' + (Object.keys(S.hort).length >= 3 ? 'Ya oíste bastante. El fuego del capataz es el de arriba a la izquierda.' : 'Eso lo recuerdas. ' + (3 - Object.keys(S.hort).length) + ' más.') + '</p></div></div>'); } }
     });
     POSTER.forEach(function (P) { var pp = px(a, post(P, M.t)), av = Math.hypot(me[0] - pp[0], me[1] - pp[1]); if (av < a.s * 0.13) fara = Math.max(fara, 0.5); });
     S.sedd = U.klam(S.sedd + (fara ? fara / S.marg : -0.22) * dt, 0, 1);
     if (fara && Math.floor(M.t * 3) !== Math.floor((M.t - dt) * 3)) M.ljud.ton(220, 200, 0.06, 'triangle', 0.05);
-    if (S.sedd >= 1) { S.fas = 'flykt'; S.flykt = 0; M.dom(''); M.ljud.illa(); M.toast('– Vem där?', 2); return; }
+    if (S.sedd >= 1) { S.fas = 'flykt'; S.flykt = 0; M.dom(''); M.ljud.illa(); M.toast('– ¿Quién anda ahí?', 2); return; }
     if (nHort >= 3) { var fp = px(a, [FORMAN.x, FORMAN.y]); if (Math.hypot(me[0] - fp[0], me[1] - fp[1]) < a.s * 0.13) { S.fas = 'tal'; S.sist = ''; samtal(M); } }
-    M.status('Hört: ' + nHort + ' de 3' + (nHort >= 3 ? ' · gå till förmannens eld' : ''));
+    M.status('Oído: ' + nHort + ' de 3' + (nHort >= 3 ? ' · ve al fuego del capataz' : ''));
   },
   rita: function (M, c) { rita(M, c); }
 };

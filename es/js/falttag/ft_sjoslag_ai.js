@@ -15,7 +15,7 @@ AI.LEV = [
   { id: 'google', namn: 'Google (Gemini)', modell: '' },
   { id: 'xai', namn: 'xAI (Grok)', modell: '' },
   { id: 'azure', namn: 'Microsoft Azure OpenAI', modell: '' },
-  { id: 'kompatibel', namn: 'Annan, OpenAI-kompatibel adress', modell: '' }
+  { id: 'kompatibel', namn: 'Otra, dirección compatible con OpenAI', modell: '' }
 ];
 AI.sample = null; AI.dikt = null;
 // Förmågorna i claude.ai dyker upp en stund efter att sidan laddats (eller aldrig, utanför claude.ai).
@@ -24,7 +24,7 @@ if (window.claude && typeof window.claude.use === 'function') {
   window.claude.use('dictation').then(function (d) { AI.dikt = d; if (AI.onFormaga) AI.onFormaga(); }).catch(function () {});
 }
 AI.kalla = function () {
-  if (AI.sample) return { id: 'claude', namn: 'Claude i claude.ai (ingen nyckel behövs)' };
+  if (AI.sample) return { id: 'claude', namn: 'Claude en claude.ai (no hace falta clave)' };
   if (AI.inst.nyckel && (AI.inst.modell || AI.inst.leverantor === 'anthropic')) { var l = AI.LEV.filter(function (x) { return x.id === AI.inst.leverantor; })[0]; return { id: AI.inst.leverantor, namn: l ? l.namn : AI.inst.leverantor }; }
   return null;
 };
@@ -32,12 +32,12 @@ AI.kalla = function () {
 // ═════════ Lägesrapporten ═════════
 function r10(v) { return Math.round(v / 10) * 10; }
 function kurs(h) { return Math.round(((h * 180 / Math.PI) % 360 + 360) % 360); }
-function statusText(s) { return s.erovrad ? 'erövrad av oss' : s.status === 'sjunker' || s.status === 'sjunken' ? 'sjunker' : s.status === 'flytt' ? 'har lämnat slaget' : s.status === 'grund' ? (s.permanent ? 'fast på grund' : 'på grund') : s.ankrad ? 'för ankar' : s.aentring ? 'äntrar' : 'under gång'; }
+function statusText(s) { return s.erovrad ? 'tomado por nosotros' : s.status === 'sjunker' || s.status === 'sjunken' ? 'sjunker' : s.status === 'flytt' ? 'dejó la batalla' : s.status === 'grund' ? (s.permanent ? 'encallado sin poder salir' : 'varado') : s.ankrad ? 'fondeado' : s.aentring ? 'abordando' : 'en marcha'; }
 AI.lage = function (B) {
   var tac = S.spelare(B);
   return {
     tid_s: Math.round(B.t), klocka: (function () { var m = Math.round(B.klocka0 + B.t / 60); return Math.floor(m / 60) + '.' + ('0' + (m % 60)).slice(-2); })(),
-    ljus: B.ljus < 0.3 ? 'mörkt' : B.ljus < 0.7 ? 'gryning' : 'dagsljus', dimma: B.dimma > 0 ? 'dimma' : 'klart',
+    ljus: B.ljus < 0.3 ? 'oscuro' : B.ljus < 0.7 ? 'gryning' : 'dagsljus', dimma: B.dimma > 0 ? 'dimma' : 'klart',
     tacuari: tac ? { x: r10(tac.x), y: r10(tac.y), kurs: kurs(tac.h), fart: +tac.v.toFixed(1), skrov: Math.round(tac.hp * 100) + '%', status: statusText(tac) } : null,
     vara: B.skepp.filter(function (s) { return s.sida === 'py' && !s.spelare; }).map(function (s) { return { id: s.id, namn: s.namn, x: r10(s.x), y: r10(s.y), kurs: kurs(s.h), fart: +s.v.toFixed(1), skrov: Math.round(s.hp * 100) + '%', status: statusText(s), kapten: S.kaptenOf(B, s).id, order: s.order ? (s.order.beteende + (s.order.mal ? ' ' + s.order.mal : '')) : null, aentringstrupper: Math.round(s.trupp * 100) + '%' }; }),
     fiender: B.skepp.filter(function (s) { return s.sida === 'br'; }).map(function (s) { return { id: s.id, namn: s.namn, typ: s.f.typ, x: r10(s.x), y: r10(s.y), status: statusText(s), skrov: Math.round(s.hp * 100) + '%', besattning: Math.round(s.besattning * 100) + '%' }; }),
@@ -45,22 +45,22 @@ AI.lage = function (B) {
   };
 };
 AI.SYSTEM = [
-  'Du är stabschef ombord på Tacuarí i sjöslaget vid Riachuelo den 11 juni 1865. Kommendör Meza (spelaren) styr Tacuarí själv.',
-  'Din uppgift är att göra om kommendörens order, skrivna på fri svenska, till konkreta order för de andra paraguayanska fartygen. Spelet utför orderna med fartygens egen fysik. Du väljer bara beteende, mål och fart.',
-  'Kartan: x ökar nedströms (0 där flottan kom in, 2700 nedre kanten). y ökar mot västra stranden. Östra stranden, med bäcken Riachuelo och det brasilianska lägret, ligger vid y 50–200. De brasilianska fartygen låg för ankar vid östra stranden, x 1180–1800. En ö ligger vid x 1680–2240, y 530–770. En sandbank ligger vid x 2140, y 262 nära östra stranden. Våra strandtrupper med kanoner står vid x 2200 på östra stranden. Våra kanonpråmar är ankrade vid x 880–1270. Kurs 0 betyder nedströms och 90 mot västra stranden.',
-  'Tillåtna beteenden: bredsida (lägg dig tvärs om målet och skjut), ramma (kör bogen in i målet), aentra (lägg dig bredvid och äntra, går bara mot ankrade eller nästan stillastående fartyg), folj (följ fartyget före i linjen efter Tacuarí), skydda (stanna vid kanonpråmarna och skjut på det som kommer nära), avstand (håll 450–550 meter och skjut), retirera (gå uppströms och lämna slaget), fritt (kaptenen väljer själv).',
-  'Mål anges med ett brasilianskt fartygs id, eller null. Fart är sakta, halv, full eller null (kaptenen väljer).',
+  'Eres jefe de Estado Mayor a bordo del Tacuarí en la batalla naval de Riachuelo, el 11 de junio de 1865. El comandante Meza (el jugador) gobierna él mismo el Tacuarí.',
+  'Tu tarea es convertir las órdenes del comandante, escritas en español libre, en órdenes concretas para los otros buques paraguayos. El juego ejecuta las órdenes con la física propia de los buques. Tú solo eliges comportamiento, blanco y velocidad. Escribe los campos de texto en español.',
+  'El mapa: x aumenta río abajo (0 donde entró la escuadra, 2700 el borde inferior). y aumenta hacia la orilla occidental. La orilla oriental, con el arroyo Riachuelo y el campamento brasileño, está en y 50–200. Los buques brasileños estaban fondeados en la orilla oriental, x 1180–1800. Hay una isla en x 1680–2240, y 530–770. Hay un banco de arena en x 2140, y 262, cerca de la orilla oriental. Nuestras tropas de costa con cañones están en x 2200, en la orilla oriental. Nuestras chatas cañoneras están fondeadas en x 880–1270. Rumbo 0 significa río abajo y 90 hacia la orilla occidental.',
+  'Comportamientos permitidos: bredsida (ponerse de costado al blanco y tirar), ramma (embestir el blanco con la proa), aentra (ponerse al costado y abordar; solo sirve contra buques fondeados o casi detenidos), folj (seguir al buque de adelante en la línea tras el Tacuarí), skydda (quedarse junto a las chatas cañoneras y tirar contra lo que se acerque), avstand (mantener 450–550 metros y tirar), retirera (ir río arriba y dejar la batalla), fritt (el capitán elige por su cuenta).',
+  'El blanco se indica con el id de un buque brasileño, o null. La velocidad es sakta, halv, full o null (elige el capitán).',
   'Svara ENDAST med JSON, utan annan text, i formatet {"order":[{"skepp":"<id>","beteende":"<beteende>","mal":"<id eller null>","fart":"<fart eller null>"}],"svar":[{"skepp":"<id>","text":"<kort svar i rollen som fartygets kapten, högst 14 ord, gärna en spansk fras>"}],"kommentar":"<en kort mening till kommendören>"}.',
-  'Ge order till alla våra fartyg som fortfarande kan slåss. Ta med 1 till 3 kaptensvar. Om en order är omöjlig, gör det bästa möjliga och förklara det kort i kommentaren. Hitta aldrig på fartyg som inte finns i läget.'
+  'Da órdenes a todos nuestros buques que todavía puedan pelear. Incluye de 1 a 3 respuestas de capitanes. Si una orden es imposible, haz lo mejor que se pueda y explícalo brevemente en el comentario. Nunca inventes buques que no estén en la situación.'
 ].join('\n');
 AI.anvandare = function (B, text, forra) {
-  return 'Kommendörens order: «' + (text || 'Inga särskilda order. Slåss klokt.') + '»\n' +
-    (forra ? 'Förra omgångens order: ' + forra + '\n' : '') +
-    'Läget just nu (JSON): ' + JSON.stringify(AI.lage(B));
+  return 'Orden del comandante: «' + (text || 'Ninguna orden especial. Peleen con cabeza.') + '»\n' +
+    (forra ? 'Las órdenes de la ronda anterior: ' + forra + '\n' : '') +
+    'La situación en este momento (JSON): ' + JSON.stringify(AI.lage(B));
 };
 AI.tolka = function (text, B) {
-  if (!text) throw new Error('tomt svar');
-  var a = text.indexOf('{'), b = text.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('inget JSON i svaret');
+  if (!text) throw new Error('respuesta vacía');
+  var a = text.indexOf('{'), b = text.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('no hay JSON en la respuesta');
   var j = JSON.parse(text.slice(a, b + 1)), order = {}, svar = [];
   var vara = {}; B.skepp.forEach(function (s) { if (s.sida === 'py' && !s.spelare) vara[s.id] = s; });
   var brid = {}; B.skepp.forEach(function (s) { if (s.sida === 'br') brid[s.id] = 1; });
@@ -89,7 +89,7 @@ AI.fraga = function (B, text, forra) {
   if (AI.sample) {
     p = AI.sample([{ role: 'user', content: system + '\n\n' + user }], { cache: false }).then(function (r) { return r.text; });
   } else if (!inst.nyckel) {
-    return Promise.reject(new Error('Ingen AI hittades. I claude.ai behövs ingen nyckel. Här måste du skriva in en egen nyckel.'));
+    return Promise.reject(new Error('No se encontró ninguna IA. En claude.ai no hace falta clave. Aquí tienes que escribir una clave propia.'));
   } else if (inst.leverantor === 'anthropic') {
     p = postJson('https://api.anthropic.com/v1/messages', { 'x-api-key': inst.nyckel, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, { model: inst.modell || 'claude-sonnet-5-5', max_tokens: 900, system: system, messages: [{ role: 'user', content: user }] })
       .then(function (j) { return (j.content || []).map(function (c) { return c.text || ''; }).join(''); });
@@ -119,16 +119,16 @@ AI.rost = function (ombyt, klar, fel) {
     d.onPartial(function (e) { ombyt(delar.join(' ') + ' ' + e.text); });
     d.onFinal(function (e) { delar.push(e.text); ombyt(delar.join(' ')); });
     d.onState(function (e) { if (e.state === 'idle') klar(delar.join(' ')); });
-    d.start().catch(function (e) { fel(e && e.code === 'not_granted' ? 'Mikrofonen är inte tillåten.' : 'Mikrofonen gick inte att starta.'); });
+    d.start().catch(function (e) { fel(e && e.code === 'not_granted' ? 'El micrófono no está permitido.' : 'No se pudo encender el micrófono.'); });
     return { stopp: function () { d.stop().catch(function () {}); } };
   }
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { fel('Taligenkänning finns inte här. Använd mikrofonen på tangentbordet.'); return null; }
+  if (!SR) { fel('Aquí no hay reconocimiento de voz. Usa el micrófono del teclado.'); return null; }
   var r = new SR(), text = ''; r.lang = 'sv-SE'; r.interimResults = true; r.continuous = false;
   r.onresult = function (e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; text = t; ombyt(t); };
-  r.onerror = function (e) { fel('Taligenkänningen: ' + e.error); };
+  r.onerror = function (e) { fel('Reconocimiento de voz: ' + e.error); };
   r.onend = function () { klar(text); };
-  try { r.start(); } catch (e) { fel('Mikrofonen gick inte att starta.'); return null; }
+  try { r.start(); } catch (e) { fel('No se pudo encender el micrófono.'); return null; }
   return { stopp: function () { try { r.stop(); } catch (e) {} } };
 };
 })();

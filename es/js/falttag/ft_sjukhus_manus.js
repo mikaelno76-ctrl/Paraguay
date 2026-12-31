@@ -11,7 +11,7 @@ var VR = 'in Swedish, screaming in helpless rage, the voice breaking; a slight S
 var VL = 'in Swedish, hoarse after crying, very quiet and absolutely determined, speaking to a small child; a slight Spanish accent';
 var RO = 'in Swedish, very low and calm, no anger left, absolute resolve, standing in the rain; a slight Spanish accent';
 FT.SJUKHUS = {
-  scen: 'Uppdraget: sjukhuset i Piribebuy',
+  scen: 'Misión: el hospital de Piribebuy',
   roller: { gomez: 'ask_gomez', villalba: 'ask_villalba', rojas: 'ask_rojas', isabel: 'sjh_isabel', tyst: 'sjh_pojken', sergeant: 'sjh_sergeant', fange: 'sjh_fange' },
   berattare: 'in Swedish, very quietly and slowly, close to the listener, like someone telling what happened one night long ago; no drama in the voice',
   rader: {
@@ -67,13 +67,13 @@ FT.SJUKHUS = {
     fange4: [null, 'Envuelve a la niña en su casaca, se la acomoda en la cadera, pasa el brazo de él sobre sus hombros y lo levanta.'],
     // ── bakdörren ──
     port1: [null, 'Es la última vuelta. Frente a la puerta de atrás hay una avanzada brasileña: cuatro hombres, empapados, con los fusiles en alto.'],
-    alto: ['sergeant', 'Alto! Ninguém passa!', 'Halt! Ingen kommer förbi!', 'in Brazilian Portuguese, a sergeant shouting a sharp order in heavy rain, tense'],
+    alto: ['sergeant', 'Alto! Ninguém passa!', '¡Alto! ¡Nadie pasa!', 'in Brazilian Portuguese, a sergeant shouting a sharp order in heavy rain, tense'],
     rojas1: ['rojas', 'Fuera del camino.', null, RO],
     rojas2: ['rojas', 'La injusticia ya ha ganado bastantes victorias en esta guerra. Esta no se la lleva.', null, RO],
     rojas3: ['rojas', 'Pueden disparar. Pero sepan que jamás he peleado limpio un solo día, y no pienso empezar esta noche.', null, RO],
     port2: [null, 'Nadie se mueve. La lluvia corre por el cañón del fusil del sargento.'],
     port3: [null, 'Entonces la ven: la pequeña cabo en mangas de camisa, con una criatura en la cadera, y sobre sus hombros un hombre con la casaca azul de ellos.'],
-    fangen: ['fange', 'Deixe-os passar, sargento. Ela me carregou.', 'Låt dem gå, sergeant. Hon bar mig.'],
+    fangen: ['fange', 'Deixe-os passar, sargento. Ela me carregou.', 'Déjelos pasar, sargento. Ella me cargó.'],
     port4: [null, 'El sargento baja el fusil. Uno de los otros se quita la gorra.'],
     port5: [null, 'Se hacen a un lado, y nadie dice nada.'],
     // ── det brasilianska lägret, och morgonen efter ──

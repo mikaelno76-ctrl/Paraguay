@@ -9,11 +9,11 @@
 var FT = root.FT = root.FT || {}, TK = FT.Tork = {};
 
 TK.MAT = {
-  gren: { namn: 'Gren', max: 110, tid: 1, bojning: 4500, farg: '#7a5634', ljus: '#a07a4c', bredd: 4.5, massa: 0.9, text: 'Rak gren, upp till 1,1 m. Finns överallt.' },
-  lang: { namn: 'Lång gren', max: 190, tid: 1.5, bojning: 5000, farg: '#6e4c2c', ljus: '#94704a', bredd: 5.2, massa: 1.8, text: 'Upp till 1,9 m. Böjer sig om den lastas för tungt på mitten.' },
-  tacuara: { namn: 'Tacuara', max: 260, tid: 2, bojning: 16000, farg: '#a7a24e', ljus: '#d6d27c', bredd: 4.2, massa: 1.1, text: 'Paraguays bambu, upp till 2,6 m. Lätt och seg, men måste huggas och kapas.' },
-  klyka: { namn: 'Klyka', max: 150, tid: 1.5, bojning: 4500, farg: '#7a5634', ljus: '#a07a4c', bredd: 5, massa: 1.2, klyka: true, text: 'Gren med en gaffel i toppen. En slå som läggs i gaffeln ligger kvar utan surrning.' },
-  rep: { namn: 'Caraguatárep', max: 330, tid: 1, farg: '#d8c79a', ljus: '#f2e6c0', bredd: 1.6, massa: 0.2, rep: true, text: 'Rep av vild ananasfiber, upp till 3,3 m. Tar bara drag, och spänns det med tvätt drar det ihop stolparna.' }
+  gren: { namn: 'Rama', max: 110, tid: 1, bojning: 4500, farg: '#7a5634', ljus: '#a07a4c', bredd: 4.5, massa: 0.9, text: 'Rama recta, hasta 1,1 m. Las hay por todas partes.' },
+  lang: { namn: 'Rama larga', max: 190, tid: 1.5, bojning: 5000, farg: '#6e4c2c', ljus: '#94704a', bredd: 5.2, massa: 1.8, text: 'Hasta 1,9 m. Se dobla si se carga demasiado en el medio.' },
+  tacuara: { namn: 'Tacuara', max: 260, tid: 2, bojning: 16000, farg: '#a7a24e', ljus: '#d6d27c', bredd: 4.2, massa: 1.1, text: 'El bambú del Paraguay, hasta 2,6 m. Liviana y resistente, pero hay que cortarla y emparejarla.' },
+  klyka: { namn: 'Horqueta', max: 150, tid: 1.5, bojning: 4500, farg: '#7a5634', ljus: '#a07a4c', bredd: 5, massa: 1.2, klyka: true, text: 'Rama con una horqueta en la punta. Un travesaño apoyado en ella se queda sin atarlo.' },
+  rep: { namn: 'Cuerda de caraguatá', max: 330, tid: 1, farg: '#d8c79a', ljus: '#f2e6c0', bredd: 1.6, massa: 0.2, rep: true, text: 'Cuerda de fibra de piña silvestre, hasta 3,3 m. Solo resiste tirones, y si se tensa con ropa junta los postes.' }
 };
 TK.TID = { surra: 1.5, pala: 2 };
 TK.FOG = { los: 1200, klyka: 14000, surrad: 30000 };   // kraft innan en knutpunkt glider isär
@@ -165,17 +165,17 @@ TK.bedom = function (D, V) {
   var tid = TK.byggtid(D);
   var q = holl ? Math.max(0.35, 0.45 * kap + 0.3 * hj + 0.25 * stabil) : 0.12 + 0.2 * (kvar / Math.max(1, plagg));
   var rad = [];
-  if (!plagg) rad.push(['-', 'Det finns ingenstans att hänga tvätten. Torkstängerna måste vara nästan vågräta och minst 70 cm upp.']);
-  if (V.brott.length) rad.push(['-', 'En stång knäcktes under tvätten. Kortare spann eller tacuara håller bättre.']);
-  if (V.glidit.length) rad.push(['-', 'En knutpunkt gled isär. Surra den, eller lägg slån i en klyka.']);
-  if (V.s.some(function (s) { return s.rep && !s.hel; })) rad.push(['-', 'Repet brast.']);
-  if (plagg && kvar < plagg) rad.push(['-', (plagg - kvar) + ' de ' + plagg + ' plagg hamnade i leran.']);
-  if (holl) rad.push(['+', 'Ställningen höll, även när vinden tog i.']);
-  if (holl && hojd < 15) rad.push(['-', 'Tvätten hänger nästan i marken. Den blir aldrig torr där.']);
-  else if (holl && hojd >= 30) rad.push(['+', 'Tvätten hänger fritt och högt över den blöta marken.']);
-  if (holl && plagg < 5) rad.push(['-', 'Bara ' + plagg + ' plagg får plats. Ett kompani har många fler.']);
-  if (holl && V.maxSvaj > 30) rad.push(['-', 'Ställningen svajar betänkligt. Påla fötterna eller stötta med en sned gren.']);
-  rad.push([tid > 30 ? '-' : '+', 'Byggtid för ett kompani: ungefär ' + tid + ' minuter.' + (tid > 30 ? ' Det tar tid från sömnen.' : '')]);
+  if (!plagg) rad.push(['-', 'No hay dónde colgar la ropa. Las varas tienen que estar casi horizontales y al menos a 70 cm de altura.']);
+  if (V.brott.length) rad.push(['-', 'Una vara se quebró bajo la ropa. Un tramo más corto o la tacuara aguantan mejor.']);
+  if (V.glidit.length) rad.push(['-', 'Un nudo se soltó. Átalo, o apoya el travesaño en una horqueta.']);
+  if (V.s.some(function (s) { return s.rep && !s.hel; })) rad.push(['-', 'La cuerda se cortó.']);
+  if (plagg && kvar < plagg) rad.push(['-', (plagg - kvar) + ' de ' + plagg + ' prendas cayeron al barro.']);
+  if (holl) rad.push(['+', 'El tendedero aguantó, incluso cuando arreció el viento.']);
+  if (holl && hojd < 15) rad.push(['-', 'La ropa cuelga casi en el suelo. Ahí nunca se va a secar.']);
+  else if (holl && hojd >= 30) rad.push(['+', 'La ropa cuelga libre y alta sobre el suelo mojado.']);
+  if (holl && plagg < 5) rad.push(['-', 'Solo caben ' + plagg + ' prendas. Una compañía tiene muchas más.']);
+  if (holl && V.maxSvaj > 30) rad.push(['-', 'El tendedero se balancea peligrosamente. Clava los pies o refuérzalo con una rama inclinada.']);
+  rad.push([tid > 30 ? '-' : '+', 'Byggtid för ett kompani: ungefär ' + tid + ' minutos.' + (tid > 30 ? ' Es tiempo que se le quita al sueño.' : '')]);
   return { holl: holl, q: Math.round(q * 100) / 100, plagg: plagg, kvar: kvar, hojd: Math.round(hojd), svaj: Math.round(V.maxSvaj), tid: tid, rader: rad };
 };
 TK.simulera = function (D) { var V = TK.bygg(D); while (!V.klar) TK.steg(V); return TK.bedom(D, V); };

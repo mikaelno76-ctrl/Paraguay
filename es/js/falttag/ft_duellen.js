@@ -22,11 +22,11 @@ var ORD = {
   efterat: { arg: 'Solo una ley que obliga también al más fuerte protege al país del próximo hombre fuerte.', mot: 'Las leyes son papel. Lo que vale son las bayonetas.' }
 };
 var ALLA = Object.keys(ORD);
-var HUGG = [{ id: 'hog', text: 'Levanta la espada hacia tu cabeza.', parad: 'Hög parad' }, { id: 'lag', text: 'La hoja barre bajo, hacia tus piernas.', parad: 'Låg parad' }, { id: 'stot', text: 'Se tira a fondo, derecho al pecho.', parad: 'Vik undan' }];
+var HUGG = [{ id: 'hog', text: 'Levanta la espada hacia tu cabeza.', parad: 'Parada alta' }, { id: 'lag', text: 'La hoja barre bajo, hacia tus piernas.', parad: 'Parada baja' }, { id: 'stot', text: 'Se tira a fondo, derecho al pecho.', parad: 'Esquivar' }];
 var TRE = {
-  kanda: [{ namn: 'Don Saturio, tryckaren', vid: 2, rad: 'Don Saturio se quita la gorra. La sostiene contra el pecho, como en la iglesia.' }, { namn: 'Ña Dolores från torget', vid: 4, rad: 'Ña Dolores da un paso adelante desde la sombra. Ya no tiene miedo, y se le nota.' }, { namn: 'Löjtnant Aquino', vid: 6, rad: 'El teniente Aquino baja su espada.' }],
-  okanda: [{ namn: 'En gammal tjänare', vid: 3, rad: 'El viejo sirviente deja el candelabro. Ha dejado de fingir que no oye.' }, { namn: 'En kvinna från köket', vid: 5, rad: 'La mujer de la cocina da un paso adelante desde la sombra.' }, { namn: 'Vaktlöjtnanten', vid: 7, rad: 'El teniente de la guardia baja su espada.' }],
-  resning: [{ namn: 'En student från torget', vid: 2, rad: 'El estudiante que está en la puerta repite tus palabras, en voz alta, para que se oigan hasta la escalera.' }, { namn: 'En änka med ett barn på armen', vid: 4, rad: 'La viuda entra derecho al salón y se planta en medio del piso. Ningún guardia la toca.' }, { namn: 'Vaktlöjtnanten', vid: 6, rad: 'El teniente de la guardia baja su espada.' }]
+  kanda: [{ namn: 'Don Saturio, el impresor', vid: 2, rad: 'Don Saturio se quita la gorra. La sostiene contra el pecho, como en la iglesia.' }, { namn: 'Ña Dolores, la de la plaza', vid: 4, rad: 'Ña Dolores da un paso adelante desde la sombra. Ya no tiene miedo, y se le nota.' }, { namn: 'El teniente Aquino', vid: 6, rad: 'El teniente Aquino baja su espada.' }],
+  okanda: [{ namn: 'Un viejo sirviente', vid: 3, rad: 'El viejo sirviente deja el candelabro. Ha dejado de fingir que no oye.' }, { namn: 'Una mujer de la cocina', vid: 5, rad: 'La mujer de la cocina da un paso adelante desde la sombra.' }, { namn: 'El teniente de la guardia', vid: 7, rad: 'El teniente de la guardia baja su espada.' }],
+  resning: [{ namn: 'Un estudiante de la plaza', vid: 2, rad: 'El estudiante que está en la puerta repite tus palabras, en voz alta, para que se oigan hasta la escalera.' }, { namn: 'Una viuda con un niño en brazos', vid: 4, rad: 'La viuda entra derecho al salón y se planta en medio del piso. Ningún guardia la toca.' }, { namn: 'El teniente de la guardia', vid: 6, rad: 'El teniente de la guardia baja su espada.' }]
 };
 function blanda(l, r) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
 
@@ -35,9 +35,9 @@ function nyRunda(M) {
   S.runda++; S.ord = S.lek.shift(); S.hugg = HUGG[Math.floor(M.rnd() * 3)]; S.fas = 'ord'; S.valt = null; S.tPose = 0;
   if (FT.Tal && !M.test) FT.Tal.ko(['talt_' + S.ord + '_mot']);
   var val = S.har.filter(function (a) { return !S.sagt[a]; });
-  M.dom('<div class="sg-ruta"><div class="sg-rad">Omgång ' + S.runda + ' · sagda argument: ' + S.antal + ' de ' + S.behov + '</div><div class="sg-text">' + (S.sist ? '<p class="sg-gammal">' + U.esc(S.sist) + '</p>' : '') +
-    '<p class="sg-rost">– ' + U.esc(ORD[S.ord].mot) + '</p><p>' + U.esc(S.hugg.text) + ' Vad svarar du?</p></div><div class="sg-val">' +
-    val.map(function (a) { return '<button class="mo-b" data-d="ord" data-a="' + a + '">' + U.esc(ORD[a].arg) + '</button>'; }).join('') + '<button class="mo-b liten" data-d="ord" data-a="">Parera utan ord</button></div></div>');
+  M.dom('<div class="sg-ruta"><div class="sg-rad">Asalto ' + S.runda + ' · argumentos dichos: ' + S.antal + ' de ' + S.behov + '</div><div class="sg-text">' + (S.sist ? '<p class="sg-gammal">' + U.esc(S.sist) + '</p>' : '') +
+    '<p class="sg-rost">– ' + U.esc(ORD[S.ord].mot) + '</p><p>' + U.esc(S.hugg.text) + ' ¿Qué respondes?</p></div><div class="sg-val">' +
+    val.map(function (a) { return '<button class="mo-b" data-d="ord" data-a="' + a + '">' + U.esc(ORD[a].arg) + '</button>'; }).join('') + '<button class="mo-b liten" data-d="ord" data-a="">Parar sin palabras</button></div></div>');
 }
 function paradFas(M) {
   var S = M.s; S.fas = 'parad'; S.tid = S.fonster = Math.max(1.3, 2.9 - 0.16 * S.runda - (S.variant === 'resning' ? 0.3 : 0)) * (M.test ? 100 : 1);
@@ -62,14 +62,14 @@ function efter(M, traff) {
 }
 function slut(M) {
   var S = M.s, res = S.variant === 'resning';
-  if (S.seger) M.klar({ grad: S.uth >= 4 ? 'lysande' : 'seger', rubrik: 'Vakterna sänker vapnen', rader: ['Detrás del teniente, los guardias bajan los fusiles, uno tras otro. Nadie ha dado la orden.', 'López sigue de pie con la espada en la mano y mira a su alrededor en su propio salón. No queda nadie a quien mandar. Todavía no ha perdido el duelo, y no importa.', res ? 'Afuera, en la plaza, alguien ha empezado a tocar las campanas de la iglesia.' : 'Afuera, en la ciudad vacía, se enciende una luz en una ventana. Después otra.'], igen: false, data: { sagda: S.antal, uth: S.uth } });
-  else M.klar({ grad: 'nederlag', rubrik: 'López har ett svar på allt', rader: [S.har.length < S.behov ? 'Du hade ' + S.har.length + ' argument, och det hade behövts ' + S.behov + ' för att nå alla tre som stod och lyssnade. Orden tog slut före krafterna.' : 'Du sade ' + S.antal + ' av de ' + S.behov + ' argument som hade behövts. Sedan orkade armen inte mer.', 'Los tres de la sombra bajan la vista al piso. Los guardias te llevan.'], data: { sagda: S.antal } });
+  if (S.seger) M.klar({ grad: S.uth >= 4 ? 'lysande' : 'seger', rubrik: 'Los guardias bajan las armas', rader: ['Detrás del teniente, los guardias bajan los fusiles, uno tras otro. Nadie ha dado la orden.', 'López sigue de pie con la espada en la mano y mira a su alrededor en su propio salón. No queda nadie a quien mandar. Todavía no ha perdido el duelo, y no importa.', res ? 'Afuera, en la plaza, alguien ha empezado a tocar las campanas de la iglesia.' : 'Afuera, en la ciudad vacía, se enciende una luz en una ventana. Después otra.'], igen: false, data: { sagda: S.antal, uth: S.uth } });
+  else M.klar({ grad: 'nederlag', rubrik: 'López tiene respuesta para todo', rader: [S.har.length < S.behov ? 'Tenías ' + S.har.length + ' argumentos, y hacían falta ' + S.behov + ' para llegar a los tres que estaban escuchando. Las palabras se acabaron antes que las fuerzas.' : 'Dijiste ' + S.antal + ' de los ' + S.behov + ' argumentos que hacían falta. Después el brazo no dio más.', 'Los tres de la sombra bajan la vista al piso. Los guardias te llevan.'], data: { sagda: S.antal } });
 }
 
 var DEF = {
   id: 'duellen', titel: 'El duelo en el palacio', igen: true,
   intro: ['El palacio está vacío, salvo la guardia. López ha venido a buscar lo que no quiere dejar atrás, y tú lo esperas en el salón grande con una espada.', 'Es mejor esgrimista que tú. Pero hay tres personas en la sombra, escuchando.'],
-  hjalp: ['López säger något och hugger. Svara med det argument som biter på just det han säger, om du har det. Annars parerar du utan ord.', 'Sedan paraden: tryck på den som stämmer med hugget, innan tiden är ute. Den blir kortare för varje omgång.', 'Argument gör dig inte till en bättre fäktare. Men när tillräckligt många är sagda har du vunnit över de tre.', 'Ett argument på fel ställe går inte förlorat. Det sparas.'],
+  hjalp: ['López dice algo y lanza un tajo. Responde con el argumento que sirve justo contra lo que dice, si lo tienes. Si no, paras sin palabras.', 'Después la parada: toca la que corresponde al tajo, antes de que se acabe el tiempo. Cada asalto es más corto.', 'Los argumentos no te hacen mejor esgrimista. Pero cuando hayas dicho los suficientes, habrás convencido a los tres.', 'Un argumento en el momento equivocado no se pierde. Se guarda.'],
   init: function (M) {
     var k = M.krig || {}, variant = k.variant || (M.opt && M.opt.variant) || '', fritt = !!(M.opt && M.opt.fritt), har = (k.arg || []).filter(function (a) { return ORD[a]; });
     if (fritt || variant === 'resning') har = ALLA.slice();
@@ -85,8 +85,8 @@ var DEF = {
   },
   borja: function (M) {
     var S = M.s;
-    M.dom('<div class="sg-ruta"><div class="sg-text"><p>' + (S.variant === 'resning' ? 'La gente de la plaza te ha dado las palabras. Tienes los ocho argumentos.' : 'Du har ' + S.har.length + (S.har.length === 1 ? ' argumentos' : ' argumentos') + ' med dig. För att vinna över alla tre behövs ' + S.behov + '.') + '</p>' +
-      '<p>I skuggan står ' + U.esc(S.tre.map(function (p) { return p.namn.charAt(0).toLowerCase() + p.namn.slice(1); }).join(', ').replace(/, ([^,]*)$/, ' y $1')) + '.</p><p class="sg-rost">Así que eres tú, dice López, y desenvaina su espada. Entonces di lo que tengas que decir mientras puedas.</p></div><div class="sg-val"><button class="mo-b gron" data-d="start">En garde</button></div></div>');
+    M.dom('<div class="sg-ruta"><div class="sg-text"><p>' + (S.variant === 'resning' ? 'La gente de la plaza te ha dado las palabras. Tienes los ocho argumentos.' : 'Llevas ' + S.har.length + (S.har.length === 1 ? ' argumentos' : ' argumentos') + ' contigo. Para convencer a los tres hacen falta ' + S.behov + '.') + '</p>' +
+      '<p>En la sombra está ' + U.esc(S.tre.map(function (p) { return p.namn.charAt(0).toLowerCase() + p.namn.slice(1); }).join(', ').replace(/, ([^,]*)$/, ' y $1')) + '.</p><p class="sg-rost">Así que eres tú, dice López, y desenvaina su espada. Entonces di lo que tengas que decir mientras puedas.</p></div><div class="sg-val"><button class="mo-b gron" data-d="start">En garde</button></div></div>');
     M.under.querySelector('[data-d=start]').addEventListener('click', function (ev) { ev.stopPropagation(); M.ljud.start(); M.ljud.klang(0.8); nyRunda(M); });
   },
   steg: function (M, dt) {
@@ -792,7 +792,7 @@ function ritaDuell(M, c) {
   paGolvet(c, b, cx, fy, s, stilla ? null : M.t);
   if (!stilla && S.blixt) ruta(c, 'rgba(255,220,200,' + S.blixt * 0.6 + ')', 0, 0, B, H);
   krafter(c, S, Math.max(53, Math.min(b.fri - 42, fy + 22)));
-  M.status(S.fas === 'parad' ? 'Parera!' : 'Sagda argument: ' + S.antal + ' de ' + S.behov);
+  M.status(S.fas === 'parad' ? '¡Para!' : 'Argumentos dichos: ' + S.antal + ' de ' + S.behov);
   c.restore();
 }
 

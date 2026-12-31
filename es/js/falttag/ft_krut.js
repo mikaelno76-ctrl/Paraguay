@@ -14,20 +14,20 @@ function mellan(a, b, f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]
 function panel(M) {
   var S = M.s, f = K.FOLK[S.vem], v = S.plan[f.id], h;
   if (S.fas !== 'plan') { M.dom(''); return; }
-  h = '<div class="sg-ruta" style="max-height:' + (M.portratt ? 50 : 44) + 'vh"><div class="sg-rad">Klockslag ' + S.klocka + ' · ' + (S.gar ? 'klockan går' : 'klockan står') + '</div>' +
-    '<div class="mo-kn" style="margin:0 0 8px"><button class="mo-b liten" data-k="bak" aria-label="Ett klockslag bakåt">◀</button><button class="mo-b liten" data-k="paus">' + (S.gar ? 'Stanna klockan' : 'Låt klockan gå') + '</button><button class="mo-b liten" data-k="fram" aria-label="Ett klockslag framåt">▶</button></div>' +
+  h = '<div class="sg-ruta" style="max-height:' + (M.portratt ? 50 : 44) + 'vh"><div class="sg-rad">Tiempo ' + S.klocka + ' · ' + (S.gar ? 'el reloj corre' : 'el reloj está parado') + '</div>' +
+    '<div class="mo-kn" style="margin:0 0 8px"><button class="mo-b liten" data-k="bak" aria-label="Un tiempo hacia atrás">◀</button><button class="mo-b liten" data-k="paus">' + (S.gar ? 'Parar el reloj' : 'Dejar correr el reloj') + '</button><button class="mo-b liten" data-k="fram" aria-label="Un tiempo hacia adelante">▶</button></div>' +
     '<div class="mo-kn" style="margin:0 0 8px">' + K.FOLK.map(function (x, i) { return '<button class="mo-b liten' + (i === S.vem ? ' gron' : '') + '" data-k="vem" data-i="' + i + '">' + x.namn + '</button>'; }).join('') + '</div>' +
-    '<div class="sg-text"><p style="margin-bottom:6px"><b style="color:' + FARG[f.id] + '">' + f.namn + '</b> ' + U.esc(f.gor) + '.' + (f.id === 'bloom' ? ' Han får inte vara framme före Takeda.' : '') + '</p></div>' +
-    '<div class="sg-val">' + f.vagar.map(function (w, i) { return '<button class="mo-b' + (v.vag === i ? ' gron' : '') + '" data-k="vag" data-i="' + i + '">' + U.esc(w.namn) + '<small>' + (w.rutor.length - 1) + ' klockslag att gå</small></button>'; }).join('') + '</div>' +
-    '<div class="mo-kn" style="align-items:center;margin:8px 0 0"><button class="mo-b liten" data-k="tid" data-d="-1" aria-label="Tidigare">−</button><span style="font-size:15.5px">Ger sig av vid klockslag <b>' + v.tid + '</b>, framme vid <b>' + K.framme(f, v) + '</b></span><button class="mo-b liten" data-k="tid" data-d="1" aria-label="Senare">+</button></div>' +
-    '<div class="mo-kn" style="margin:10px 0 0"><button class="mo-b gron" data-k="kor" style="flex:1">Sätt igång planen</button></div></div>';
+    '<div class="sg-text"><p style="margin-bottom:6px"><b style="color:' + FARG[f.id] + '">' + f.namn + '</b> ' + U.esc(f.gor) + '.' + (f.id === 'bloom' ? ' Él no puede llegar antes que Takeda.' : '') + '</p></div>' +
+    '<div class="sg-val">' + f.vagar.map(function (w, i) { return '<button class="mo-b' + (v.vag === i ? ' gron' : '') + '" data-k="vag" data-i="' + i + '">' + U.esc(w.namn) + '<small>' + (w.rutor.length - 1) + ' tiempos de camino</small></button>'; }).join('') + '</div>' +
+    '<div class="mo-kn" style="align-items:center;margin:8px 0 0"><button class="mo-b liten" data-k="tid" data-d="-1" aria-label="Más temprano">−</button><span style="font-size:15.5px">Sale en el tiempo <b>' + v.tid + '</b>, llega en el tiempo <b>' + K.framme(f, v) + '</b></span><button class="mo-b liten" data-k="tid" data-d="1" aria-label="Más tarde">+</button></div>' +
+    '<div class="mo-kn" style="margin:10px 0 0"><button class="mo-b gron" data-k="kor" style="flex:1">Poner en marcha el plan</button></div></div>';
   M.dom(h);
 }
 function slut(M) {
   var S = M.s, r = S.res, namn = {}, rader = []; K.FOLK.forEach(function (f) { namn[f.id] = f.namn; });
   if (r.grad === 'lysande' || r.grad === 'seger') rader = ['Nadie vio a nadie. Bloom sale del polvorín caminando, tranquilo, con las manos en los bolsillos, y detrás de él chisporrotea la mecha.', 'El estruendo se oye hasta Humaitá. Cuando Barrios ataca al amanecer, la mitad de la artillería aliada está sin pólvora.'];
-  else if (r.grad === 'taktisk') rader = [r.sedda.length ? K.VAKTER[r.sedda[0].vakt].namn + ' fick syn på ' + namn[r.sedda[0].vem] + ' vid klockslag ' + r.sedda[0].t + '. Han hann öppna munnen. Sedan small det från höjden, en enda gång.' : !r.ordning ? 'Bloom llegó antes que Takeda. El centinela del polvorín alcanzó la cuerda de la campana, y Villalba tuvo que gastar su bala en la cuerda.' : 'Llevó demasiado tiempo. Salió la luna, y Villalba tuvo que dispararle al primero que se dio vuelta.', 'El polvorín vuela, pero el disparo despertó al campamento, y tienen que correr por el estero con medio ejército detrás.'];
-  else rader = ['Salió mal dos veces, y Villalba tenía una sola bala. La campana de alarma empieza a sonar antes de que se encienda la mecha.', (r.sedda[0] ? namn[r.sedda[0].vem] + ' blev sedd vid klockslag ' + r.sedda[0].t + (r.sedda[1] ? ', ' + namn[r.sedda[1].vem] + ' en ' + r.sedda[1].t : '') + '. ' : '') + (!r.ordning ? 'Bloom llegó antes que Takeda. ' : '') + 'Logran salir de ahí, pero la pólvora sigue en su lugar.'];
+  else if (r.grad === 'taktisk') rader = [r.sedda.length ? K.VAKTER[r.sedda[0].vakt].namn + ' vio a ' + namn[r.sedda[0].vem] + ' en el tiempo ' + r.sedda[0].t + '. Alcanzó a abrir la boca. Entonces se oyó un disparo desde la loma, uno solo.' : !r.ordning ? 'Bloom llegó antes que Takeda. El centinela del polvorín alcanzó la cuerda de la campana, y Villalba tuvo que gastar su bala en la cuerda.' : 'Llevó demasiado tiempo. Salió la luna, y Villalba tuvo que dispararle al primero que se dio vuelta.', 'El polvorín vuela, pero el disparo despertó al campamento, y tienen que correr por el estero con medio ejército detrás.'];
+  else rader = ['Salió mal dos veces, y Villalba tenía una sola bala. La campana de alarma empieza a sonar antes de que se encienda la mecha.', (r.sedda[0] ? namn[r.sedda[0].vem] + ' fue visto en el tiempo ' + r.sedda[0].t + (r.sedda[1] ? ', ' + namn[r.sedda[1].vem] + ' en ' + r.sedda[1].t : '') + '. ' : '') + (!r.ordning ? 'Bloom llegó antes que Takeda. ' : '') + 'Logran salir de ahí, pero la pólvora sigue en su lugar.'];
   M.klar({ grad: r.grad, rubrik: 'El polvorín de Tuyutí', rader: rader, data: { skadad: r.sedda[0] ? r.sedda[0].vem : 'bloom', saker: r.grad === 'lysande' || r.grad === 'seger' ? ['stubin'] : [] } });
 }
 // ═════════ Bilden ═════════
@@ -162,7 +162,7 @@ function rita(M, c) {
   c.drawImage(duk(M, 'mark', function (x) { malaMark(x, M, g); }), 0, 0, M.B, M.H);
   // målen: samma streckade rutor och samma ord som förut
   var mal = { klockrepet: [6, 0], hästarna: [6, 5], grinden: [9, 0], krutförrådet: [9, 3] };
-  Object.keys(mal).forEach(function (n) { var m = mitt(g, mal[n]); c.strokeStyle = '#f0d48a'; c.lineWidth = 1.6; c.setLineDash([4, 3]); c.strokeRect(m[0] - r * 0.42, m[1] - r * 0.42, r * 0.84, r * 0.84); c.setLineDash([]); c.fillStyle = '#f0d48a'; c.font = Math.max(9.5, r * 0.25) + 'px Georgia, serif'; c.textAlign = n === 'krutförrådet' || n === 'grinden' ? 'right' : 'center'; c.shadowColor = '#000'; c.shadowBlur = 4; c.fillText(n, n === 'krutförrådet' || n === 'grinden' ? m[0] + r * 0.45 : m[0], m[1] + (mal[n][1] === 0 ? -r * 0.5 : r * 0.72)); c.shadowBlur = 0; });
+  Object.keys(mal).forEach(function (n) { var m = mitt(g, mal[n]); c.strokeStyle = '#f0d48a'; c.lineWidth = 1.6; c.setLineDash([4, 3]); c.strokeRect(m[0] - r * 0.42, m[1] - r * 0.42, r * 0.84, r * 0.84); c.setLineDash([]); c.fillStyle = '#f0d48a'; c.font = Math.max(9.5, r * 0.25) + 'px Georgia, serif'; c.textAlign = n === 'el polvorín' || n === 'grinden' ? 'right' : 'center'; c.shadowColor = '#000'; c.shadowBlur = 4; c.fillText(n, n === 'el polvorín' || n === 'grinden' ? m[0] + r * 0.45 : m[0], m[1] + (mal[n][1] === 0 ? -r * 0.5 : r * 0.72)); c.shadowBlur = 0; });
   var mk = mitt(g, [9, 3]);
   // vägarna för den som är vald (planen), eller allas valda vägar (när planen rullar)
   K.FOLK.forEach(function (p, pi) {
@@ -195,13 +195,13 @@ function rita(M, c) {
     for (i = 0; i < 7; i++) moln(c, mk[0] + Math.cos(i * 0.9) * r * e * (0.5 + i * 0.16), mk[1] - r * e * (0.5 + i * 0.22), r * (0.6 + e * (0.7 + i * 0.12)), r * (0.5 + e * (0.6 + i * 0.1)), U.klam(0.75 - e * 0.22, 0, 0.75), i % 2 ? '60,52,46' : '120,96,70');
     c.fillStyle = 'rgba(255,240,210,' + U.klam(0.7 - e * 0.5, 0, 0.7) + ')'; c.fillRect(0, 0, M.B, M.H);
   }
-  M.status(S.fas === 'kor' ? 'Klockslag ' + t + (S.larm ? ' · ALARMA' : '') : 'Kikaren: titta, och bestäm sedan');
+  M.status(S.fas === 'kor' ? 'Tiempo ' + t + (S.larm ? ' · ALARMA' : '') : 'El catalejo: mira, y decide después');
 }
 
 var DEF = {
   id: 'krut', titel: 'El polvorín de Tuyutí',
-  intro: ['Noviembre de mil ochocientos sesenta y siete. En el campamento aliado de Tuyutí hay un polvorín. Esta noche tiene que desaparecer, antes de que Barrios ataque al amanecer.', 'Entran cuatro. La cabo Villalba está en la loma con el fusil, y tiene una sola bala que no despierta a todo el campamento.', 'Ingenting sätter igång förrän du säger till. Titta så länge du vill.'],
-  hjalp: ['Vakterna går samma rond om och om igen. Stanna klockan och stega med pilarna.', 'Välj en person, en väg och ett klockslag. Den ljusa skuggan visar var hon är vid klockslaget du tittar på.', 'Den som står i rutan bredvid en vakt blir sedd, också snett. Den som väntar i vassen eller är framme syns inte.', 'Takeda måste skära av klockrepet innan Bloom är framme vid förrådet.', 'Ett misstag klarar Villalba. Två gör hon inte.'],
+  intro: ['Noviembre de mil ochocientos sesenta y siete. En el campamento aliado de Tuyutí hay un polvorín. Esta noche tiene que desaparecer, antes de que Barrios ataque al amanecer.', 'Entran cuatro. La cabo Villalba está en la loma con el fusil, y tiene una sola bala que no despierta a todo el campamento.', 'Nada empieza hasta que tú lo digas. Mira todo el tiempo que quieras.'],
+  hjalp: ['Los guardias hacen la misma ronda una y otra vez. Para el reloj y avanza paso a paso con las flechas.', 'Elige una persona, un camino y un tiempo. La sombra clara muestra dónde está en el tiempo que estás mirando.', 'A quien está en la casilla junto a un guardia lo ven, también en diagonal. A quien espera en los juncos o ya llegó no se lo ve.', 'Takeda tiene que cortar la cuerda de la campana antes de que Bloom llegue al polvorín.', 'Un error lo arregla Villalba. Dos, no.'],
   init: function (M) {
     var S = M.s = { fas: 'plan', klocka: 0, del: 0, gar: true, vem: 0, plan: {}, kikare: Mo.harSak(M.krig, 'kikare') };
     K.FAS = K.FASER[Math.floor(M.rnd() * K.FASER.length) % K.FASER.length]; if (M.test) K.FAS = K.FASER[0];
@@ -219,12 +219,12 @@ var DEF = {
   borja: function (M) { panel(M); },
   steg: function (M, dt) {
     var S = M.s;
-    if (S.fas === 'plan') { if (S.gar) { S.del += dt / 0.9; if (S.del >= 1) { S.del = 0; S.klocka = (S.klocka + 1) % VARV; var e = M.under.querySelector('.sg-rad'); if (e) e.textContent = 'Klockslag ' + S.klocka + ' · klockan går'; } } return; }
+    if (S.fas === 'plan') { if (S.gar) { S.del += dt / 0.9; if (S.del >= 1) { S.del = 0; S.klocka = (S.klocka + 1) % VARV; var e = M.under.querySelector('.sg-rad'); if (e) e.textContent = 'Tiempo ' + S.klocka + ' · el reloj corre'; } } return; }
     if (S.small) { S.small += dt; if (S.small > 2.6) slut(M); return; }
     S.del += dt / (Mo.lugnt() ? 0.05 : 0.5);
     if (S.del >= 1) {
       S.del = 0; S.klocka++; var r = S.res;
-      r.sedda.forEach(function (x, i) { if (x.t === S.klocka && i >= S.hant) { S.hant = i + 1; if (i === 0) { S.fallna[x.vakt] = S.klocka; S.blixt = 0.5; M.ljud.brus(0.25, 1800, 0.8, 0.3); M.ljud.ton(160, 60, 0.3, 'sine', 0.3); M.toast('Villalba dispara. Era la única bala.', 2.4); } else { S.larm = true; M.toast('Larmklockan ringer.', 2.4); } } });
+      r.sedda.forEach(function (x, i) { if (x.t === S.klocka && i >= S.hant) { S.hant = i + 1; if (i === 0) { S.fallna[x.vakt] = S.klocka; S.blixt = 0.5; M.ljud.brus(0.25, 1800, 0.8, 0.3); M.ljud.ton(160, 60, 0.3, 'sine', 0.3); M.toast('Villalba dispara. Era la única bala.', 2.4); } else { S.larm = true; M.toast('Suena la campana de alarma.', 2.4); } } });
       if (S.larm && S.klocka % 1 === 0) M.ljud.ton(1320, 1300, 0.3, 'triangle', 0.12);
       if (S.klocka >= r.tid + 1 || (S.larm && S.klocka >= r.sedda[1].t + 2)) { if (r.grad !== 'nederlag') { S.small = 0.001; M.ljud.kanon(1.5); M.ljud.kanon(1.2, 0.2); M.ljud.fjarran(1); } else slut(M); }
     }

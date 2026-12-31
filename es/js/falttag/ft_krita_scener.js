@@ -400,7 +400,7 @@ Kr.PROLOG = function () {
       T.rita(2, G(130, function (P) { jarnvagBit(P, 1130, 1470); }), D * 0.17, D * 0.05, 0, { tyst: true });
       m.stanna = 1;                                          // tåget kommer in och går allt långsammare
       T.sprite({ panel: 2, x: 0, y: 0, b: 1, h: 1, n: 1, rita: function () {}, uppd: function (sp) { m.lapp && (m.lapp.x = m.tagX + 236, m.lapp.y = ralsY(m.tagX + 236) - 92); } });
-      T.vid(D * 0.2, function () { m.lapp = T.sprite({ panel: 2, x: m.tagX + 236, y: 560, b: 170, h: 96, ox: 20, oy: 92, fro: 131, fart: 3, z: 6, dur: 1.2, rita: function (P) { P.farg('gul').bredd(4.4).tryck(0.88).poly([20, 90, 24, 58]).poly([10, 14, 150, 8, 154, 54, 14, 60], true); P.bredd(5).text('SÅLD', 28, 24, 26); } }); });
+      T.vid(D * 0.2, function () { m.lapp = T.sprite({ panel: 2, x: m.tagX + 236, y: 560, b: 170, h: 96, ox: 20, oy: 92, fro: 131, fart: 3, z: 6, dur: 1.2, rita: function (P) { P.farg('gul').bredd(4.4).tryck(0.88).poly([20, 90, 24, 58]).poly([10, 14, 150, 8, 154, 54, 14, 60], true); P.bredd(5).text('VENDIDO', 28, 24, 26); } }); });
       T.rita(2, G(132, function (P) { P.farg('vit').bredd(5).tryck(0.86).text('DEUDAS:', 500, 262, 34); }), D * 0.26, D * 0.08);
       T.rita(2, G(133, function (P) { var x = 500 + Kr.textbredd('DEUDAS:', 34) + 12; P.farg('gul').bredd(5.5).tryck(0.92).text('1', x, 260, 38); var s = ''; for (var i = 0; i < 27; i++) s += '0'; P.text(s, x + 20, 260, 38, 1.2); }), D * 0.34, D * 0.3);
       // sedan tas spåren upp

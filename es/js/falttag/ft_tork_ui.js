@@ -64,12 +64,12 @@ function ned(e) {
   var i, s;
   if (verktyg === 'surra') {
     i = narmastNod(w[0], w[1], 20);
-    if (i < 0) hint = 'Tryck på en knutpunkt där två stänger möts.';
-    else if (TK.antalI(D, i) < 2) hint = 'Här möts inga stänger. Surrning behövs bara där två eller fler möts.';
+    if (i < 0) hint = 'Toca un nudo donde se juntan dos varas.';
+    else if (TK.antalI(D, i) < 2) hint = 'Aquí no se juntan varas. Solo hace falta atar donde se juntan dos o más.';
     else { minns(); D.noder[i].surrad = !D.noder[i].surrad; ljud('klick'); }
   } else if (verktyg === 'pala') {
     i = narmastNod(w[0], w[1], 20);
-    if (i < 0 || D.noder[i].y > 1) hint = 'Bara fötter som står på marken kan slås ner.';
+    if (i < 0 || D.noder[i].y > 1) hint = 'Solo se pueden clavar los pies que tocan el suelo.';
     else { minns(); D.noder[i].pala = !D.noder[i].pala; ljud('klick'); }
   } else if (verktyg === 'bort') {
     s = narmastStang(w[0], w[1]);
@@ -88,7 +88,7 @@ function upp() {
   if (!drag) return;
   var f = drag.fran, t = drag.till, L = Math.hypot(t.x - f.x, t.y - f.y), M = TK.MAT[verktyg];
   drag = null;
-  if (L < 25) { hint = 'Dra från en punkt till en annan för att lägga ut ' + M.namn.toLowerCase() + '.'; panel(); rita(); return; }
+  if (L < 25) { hint = 'Arrastra de un punto a otro para colocar ' + M.namn.toLowerCase() + '.'; panel(); rita(); return; }
   if (f.i >= 0 && f.i === t.i) { rita(); return; }
   minns();
   var a = nyNod(f), c = nyNod(t);
@@ -99,7 +99,7 @@ function upp() {
 
 // ── Provet ──
 function prova() {
-  if (!D.stanger.length) { hint = 'Bygg något först.'; panel(); return; }
+  if (!D.stanger.length) { hint = 'Primero construye algo.'; panel(); return; }
   V = TK.bygg(JSON.parse(JSON.stringify(D))); res = null; tEv = []; senast = performance.now(); ljud('klick');
   panel();
   if (TEST) { while (!V.klar) hantera(TK.steg(V)); klart(); return; }
@@ -113,7 +113,7 @@ function prova() {
 }
 function hantera(ev) {
   ev.forEach(function (e) {
-    var txt = e.t === 'knack' ? '¡CRAC!' : e.t === 'glid' ? 'glider isär!' : e.t === 'pale' ? 'pålen ger vika!' : e.t === 'rep' ? 'repet brister!' : e.t === 'lera' ? 'plask!' : '';
+    var txt = e.t === 'knack' ? '¡CRAC!' : e.t === 'glid' ? '¡se suelta!' : e.t === 'pale' ? '¡la estaca cede!' : e.t === 'rep' ? '¡se corta la cuerda!' : e.t === 'lera' ? '¡plof!' : '';
     var p = e.s ? V.n[e.s.a] : e.n != null ? V.n[e.n] : e.p ? V.n[e.p.a] : null;
     if (p && !tEv.some(function (o) { return o.txt === txt && V.tid - o.t < 0.5; })) tEv.push({ x: p.x, y: p.y + 20, txt: txt, t: V.tid });
     if (e.t === 'knack') ljud('small'); else if (e.t !== 'lera') ljud('klang');
@@ -134,20 +134,20 @@ function anvand() {
 function panel() {
   var h = '';
   ['klyka', 'gren', 'lang', 'tacuara', 'rep', 'surra', 'pala', 'bort'].forEach(function (k) {
-    var namn = TK.MAT[k] ? TK.MAT[k].namn : { surra: 'Surra', pala: 'Slå ner', bort: 'Eliminar' }[k];
+    var namn = TK.MAT[k] ? TK.MAT[k].namn : { surra: 'Atar', pala: 'Clavar', bort: 'Eliminar' }[k];
     h += '<button class="t-verktyg' + (verktyg === k ? ' vald' : '') + '" data-v="' + k + '"' + (V ? ' disabled' : '') + '>' + namn + '</button>';
   });
   $('t-palett').innerHTML = h;
-  var info = TK.MAT[verktyg] ? TK.MAT[verktyg].text + ' Dra för att lägga ut.' : verktyg === 'surra' ? 'Tryck på en knutpunkt för att surra den med rep. Surrade punkter glider inte isär. Tar ' + TK.TID.surra + ' minut per punkt.' : verktyg === 'pala' ? 'Tryck på en fot för att slå ner den i marken. En nedslagen stolpe står upprätt av sig själv, tills den belastas för hårt i sidled.' : 'Tryck på en stång för att ta bort den.';
+  var info = TK.MAT[verktyg] ? TK.MAT[verktyg].text + ' Arrastra para colocar.' : verktyg === 'surra' ? 'Toca un nudo para atarlo con cuerda. Los nudos atados no se sueltan. Lleva ' + TK.TID.surra + ' minuto por nudo.' : verktyg === 'pala' ? 'Toca un pie para clavarlo en el suelo. Un poste clavado se queda derecho solo, hasta que lo cargan demasiado de costado.' : 'Toca una vara para quitarla.';
   $('t-info').innerHTML = (ov ? '<div class="ov-tips">' + ovTips() + '</div>' : '') + (hint ? '<span class="brad">' + hint + '</span>' : info);
   var plagg = TK.hangPlagg(D).length;
-  $('t-stat').textContent = 'Byggtid för ett kompani ≈ ' + TK.byggtid(D) + ' min · plats för ' + plagg + ' prendas';
+  $('t-stat').textContent = 'Byggtid för ett kompani ≈ ' + TK.byggtid(D) + ' min · lugar para ' + plagg + ' prendas';
   if (res) {
-    $('t-res').innerHTML = '<div class="m-rubrik">' + (res.holl ? 'Den håller!' : 'Den höll inte') + '</div><div class="m-rapport">' + res.rader.map(function (x) { return '<div class="r' + (x[0] === '+' ? 'p' : 'm') + '">' + x[1] + '</div>'; }).join('') + '</div>' +
-      (res.holl ? '<div class="m-liten">Betyg för lägret: <b>' + Math.round(res.q * 100) + ' de 100</b></div>' : '');
-  } else $('t-res').innerHTML = V ? '<div class="m-liten">Tvätten hängs på. Om en stund kommer en vindby …</div>' : '';
+    $('t-res').innerHTML = '<div class="m-rubrik">' + (res.holl ? '¡Aguanta!' : 'No aguantó') + '</div><div class="m-rapport">' + res.rader.map(function (x) { return '<div class="r' + (x[0] === '+' ? 'p' : 'm') + '">' + x[1] + '</div>'; }).join('') + '</div>' +
+      (res.holl ? '<div class="m-liten">Nota del campamento: <b>' + Math.round(res.q * 100) + ' de 100</b></div>' : '');
+  } else $('t-res').innerHTML = V ? '<div class="m-liten">Se cuelga la ropa. En un momento viene una ráfaga…</div>' : '';
   $('t-prova').style.display = V ? 'none' : ''; $('t-bygg').style.display = V && V.klar ? '' : 'none';
-  $('t-anv').style.display = res && (res.holl || (ov && ovMiss >= 2)) ? '' : 'none'; $('t-anv').textContent = ov ? (res && res.holl ? 'Seguir ›' : 'Vidare ändå ›') : tillbaka ? 'Använd i lägret' : 'Spara som ritning';
+  $('t-anv').style.display = res && (res.holl || (ov && ovMiss >= 2)) ? '' : 'none'; $('t-anv').textContent = ov ? (res && res.holl ? 'Seguir ›' : 'Seguir de todos modos ›') : tillbaka ? 'Usar en el campamento' : 'Guardar como plano';
   $('t-angra').disabled = !!V || !hist.length; $('t-rensa').disabled = !!V;
 }
 
@@ -171,7 +171,7 @@ function rita() {
   [100, 200].forEach(function (y) { var s = tillSkarm(0, y); c.strokeStyle = 'rgba(255,240,210,0.15)'; c.setLineDash([4, 6]); c.beginPath(); c.moveTo(0, s[1]); c.lineTo(cw, s[1]); c.stroke(); c.setLineDash([]); c.fillText((y / 100) + ' m', 4, s[1] - 3); });
   if (V) ritaSim(c, t); else ritaDesign(c, t);
   // vindby
-  if (V && V.vind > 0.05) { c.strokeStyle = 'rgba(240,240,240,' + (V.vind * 0.6) + ')'; c.lineWidth = 1.5; for (k = 0; k < 9; k++) { var yy = (k * 37 + t * 50) % (mark - 20), xx = (t * 400 + k * 113) % (cw + 80) - 40; c.beginPath(); c.moveTo(xx, yy); c.lineTo(xx + 40, yy); c.stroke(); } c.fillStyle = '#fff'; c.font = 'bold ' + Math.max(12, 16 * sk) + 'px Georgia'; c.textAlign = 'center'; c.fillText('Vindby!', cw / 2, 26); }
+  if (V && V.vind > 0.05) { c.strokeStyle = 'rgba(240,240,240,' + (V.vind * 0.6) + ')'; c.lineWidth = 1.5; for (k = 0; k < 9; k++) { var yy = (k * 37 + t * 50) % (mark - 20), xx = (t * 400 + k * 113) % (cw + 80) - 40; c.beginPath(); c.moveTo(xx, yy); c.lineTo(xx + 40, yy); c.stroke(); } c.fillStyle = '#fff'; c.font = 'bold ' + Math.max(12, 16 * sk) + 'px Georgia'; c.textAlign = 'center'; c.fillText('¡Ráfaga!', cw / 2, 26); }
   tEv.forEach(function (e) { var age = V ? V.tid - e.t : 9; if (age > 1.6) return; var s = tillSkarm(e.x, e.y + age * 25); c.globalAlpha = 1 - age / 1.6; c.fillStyle = '#ffe07a'; c.strokeStyle = '#2a1a08'; c.lineWidth = 3; c.font = 'bold ' + Math.max(12, 15 * sk) + 'px Arial'; c.textAlign = 'center'; c.strokeText(e.txt, s[0], s[1]); c.fillText(e.txt, s[0], s[1]); c.globalAlpha = 1; });
 }
 function stang(c, a, b, mat, trasig) {

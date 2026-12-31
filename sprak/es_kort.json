@@ -49,7 +49,10 @@
  },
  "js/falttag/ft_febrar_ui.js": {
   " <span class=\"fe-tal\">(dag ": " <span class=\"fe-tal\">(día ",
-  " sjuka · ": " enfermos · "
+  " sjuka · ": " enfermos · ",
+  " stängdes.": ".",
+  "fyra": "cuatro",
+  "tre": "tres"
  },
  "js/falttag/ft_festen.js": {
   "§eldarna": "los fogones",
@@ -141,7 +144,10 @@
   "?det": "él",
   "?de": "ellos"
  },
- "js/falttag/ft_prat.js": {},
+ "js/falttag/ft_prat.js": {
+  " vill: ": ": ",
+  "Du": "Tú"
+ },
  "js/falttag/ft_regler.js": {
   ": kartrad ": ": fila del mapa "
  },
@@ -164,7 +170,8 @@
   " · klockan ": " · hora ",
   " (sjunker)": " (se hunde)",
   " (grund)": " (varado)",
-  " · hjul −": " · ruedas −"
+  " · hjul −": " · ruedas −",
+  " ligger": " está"
  },
  "js/falttag/ft_sjukhus.js": {},
  "js/falttag/ft_tork_ui.js": {

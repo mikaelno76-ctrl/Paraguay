@@ -11,7 +11,7 @@ var FT = window.FT, Mo = FT.Mo, U = Mo.U;
 
 function brott(S, vad) { if (S.brott.indexOf(vad) < 0) S.brott.push(vad); }
 function gavor(S) { return ['tobak', 'cana', 'honung'].filter(function (g) { return S[g]; }); }
-var GNAMN = { tobak: 'tobaken', cana: 'kalebassen med caña', honung: 'honungen' };
+var GNAMN = { tobak: 'tobaken', cana: 'la calabaza con caña', honung: 'honungen' };
 function rakna(l) { return l.length === 1 ? l[0] : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1]; }
 function vissla(M, S, sida) { S.vis = { sida: sida, t: 0 }; M.ljud.ton(760, 560, 1.5, 'sine', 0.07, 0, 0.25); M.ljud.ton(764, 566, 1.5, 'sine', 0.03, 0.02, 0.25); }
 function steg_(M, n) { for (var i = 0; i < n; i++) M.ljud.brus(0.09, 160, 0.8, 0.16, i * 0.42, 'lowpass'); }
@@ -25,47 +25,47 @@ var NODER = {
       'Un soldado viejo te alcanza el farol. Tres cosas, teniente. Nunca conteste cuando silben. Nunca diga su nombre después de que oscurece. Y el que saca algo del monte, algo deja.',
       S.tobak ? 'La tabaquera de Entre Ríos ya está en el bolsillo de la casaca. Te queda una mano libre para una cosa más.' : 'Llevas el farol en una mano. La otra está libre para una sola cosa.']; },
     val: function (S) { return [
-      S.tobak ? { t: 'En kalebass caña', liten: 'De gamla säger att han tycker om det.', gor: function (S) { S.cana = true; }, till: 'in' } : { t: 'Tobak och en kalebass caña', liten: 'De gamla säger att han tycker om det.', gor: function (S) { S.tobak = true; S.cana = true; }, till: 'in' },
-      { t: 'En flaska lampolja', liten: 'Lyktan räcker längre.', gor: function (S) { S.olja = 1.5; }, till: 'in' },
-      { t: 'Geväret', liten: 'Mot det som finns i skogen.', gor: function (S) { S.gevar = true; }, till: 'in' }]; }
+      S.tobak ? { t: 'Una calabaza de caña', liten: 'Los viejos dicen que le gusta.', gor: function (S) { S.cana = true; }, till: 'in' } : { t: 'Tabaco y una calabaza de caña', liten: 'Los viejos dicen que le gusta.', gor: function (S) { S.tobak = true; S.cana = true; }, till: 'in' },
+      { t: 'Una botella de aceite para lámpara', liten: 'El farol dura más.', gor: function (S) { S.olja = 1.5; }, till: 'in' },
+      { t: 'El fusil', liten: 'Contra lo que hay en el monte.', gor: function (S) { S.gevar = true; }, till: 'in' }]; }
   },
   'in': {
     vid: function (S, M) { S.plats = 'skog'; ga(S, 2); steg_(M, 4); S.syrsor = 1; S.visVid = 2; S.visSida = -1; },
     text: ['Entras. A los veinte pasos ya no se ve el fuego. A los cuarenta ya no se oye.', 'El farol alcanza tres pasos hacia cada lado. Más allá hay troncos, y entre los troncos algo más negro que la noche.',
       'Entonces llega. Un silbido, largo y grave, desde la izquierda. No suena a pájaro, ni a un hombre que quiere sonar a pájaro.'],
-    val: [{ t: 'Gå mot visslingen', till: 'mot1' }, { t: 'Gå åt andra hållet', till: 'bort1' }, { t: 'Stå still och lyssna', till: 'lyssna' }]
+    val: [{ t: 'Ir hacia el silbido', till: 'mot1' }, { t: 'Ir hacia el otro lado', till: 'bort1' }, { t: 'Quedarse quieto y escuchar', till: 'lyssna' }]
   },
   lyssna: {
     vid: function (S) { S.ledtrad = true; S.tyst = 0.6; },
     text: function (S) { return [S.vilse ? 'Te obligas a quedarte quieto hasta que se te calma el corazón. El farol canta bajito. Alrededor chirrían los grillos, miles, por todas partes.' : 'Te quedas quieto. El farol canta bajito. A tu alrededor chirrían los grillos, miles, por todas partes.',
       'Por todas partes menos al frente, un poco a la derecha. Ahí hay silencio, como alrededor de una piedra en un arroyo.']; },
-    val: [{ t: 'Gå mot tystnaden', till: 'mossan' }, { t: 'Gå mot visslingen', till: 'mot1', om: function (S) { return S.vilse < 2; } }]
+    val: [{ t: 'Ir hacia el silencio', till: 'mossan' }, { t: 'Ir hacia el silbido', till: 'mot1', om: function (S) { return S.vilse < 2; } }]
   },
   mot1: {
     vid: function (S, M) { S.vilse++; S.olja -= 0.18; ga(S, 3); steg_(M, 5); S.visVid = 0; S.visSida = -1; },
     text: ['Caminas hacia el sonido. Se mueve tan rápido como tú, siempre a la misma distancia, siempre un poco a la izquierda.', 'Al rato reconoces un árbol con una rama partida. Ya pasaste por aquí. Dos veces.'],
-    val: [{ t: 'Stanna och lyssna', till: 'lyssna' }, { t: 'Fortsätt efter visslingen', till: 'mot2' }]
+    val: [{ t: 'Detenerse y escuchar', till: 'lyssna' }, { t: 'Seguir tras el silbido', till: 'mot2' }]
   },
   mot2: {
     vid: function (S, M) { S.vilse++; S.olja -= 0.22; S.plats = 'trask'; ga(S, 3); steg_(M, 5); S.visVid = 0; S.visSida = 1; },
     text: ['El suelo se ablanda. El farol se refleja en agua negra entre las raíces, y el silbido viene ahora del otro lado del estero, alegre, casi como una canción.', 'Es entonces cuando entiendes que nunca pensó dejarse encontrar. Te está llevando.'],
-    val: [{ t: 'Vänd om, och lyssna efter något annat än visslingen', till: 'lyssna' }]
+    val: [{ t: 'Dar la vuelta, y escuchar algo que no sea el silbido', till: 'lyssna' }]
   },
   bort1: {
     vid: function (S, M) { ga(S, 2); steg_(M, 4); M.ljud.brus(0.09, 160, 0.8, 0.2, 2.3, 'lowpass'); S.syrsor = 1; },
     text: ['Le das la espalda al sonido y caminas. Tres pasos, cuatro. El silbido calla.', 'Cuando te detienes, algo da un paso más detrás de ti.', 'Te das vuelta con el farol. Troncos. Un helecho que se mueve, aunque no hay viento.'],
-    val: [{ t: 'Stå still och lyssna', till: 'lyssna' }, { t: 'Ropa: vem där?', till: 'ropa' }, { t: 'Gå vidare, fortare', till: 'mot1' }]
+    val: [{ t: 'Quedarse quieto y escuchar', till: 'lyssna' }, { t: 'Gritar: ¿quién anda ahí?', till: 'ropa' }, { t: 'Seguir, más rápido', till: 'mot1' }]
   },
   ropa: {
     vid: function (S, M) { S.syrsor = 0; M.ljud.ton(190, 150, 0.5, 'triangle', 0.05, 2.6); },
     text: ['¿Quién vive? Tu voz suena pequeña. El monte no contesta.', 'Después, muy cerca, alguien dice lo mismo. Quién vive. Es tu propia voz, hasta el tono. Pero viene de abajo, a la altura de la rodilla.'],
-    val: [{ t: 'Stå alldeles still och lyssna', till: 'lyssna' }]
+    val: [{ t: 'Quedarse totalmente quieto y escuchar', till: 'lyssna' }]
   },
   mossan: {
     vid: function (S, M) { S.plats = 'mossan'; S.tyst = 1; S.syrsor = 0.15; ga(S, 2); steg_(M, 4); S.visVid = 2; S.visSida = 0; },
     text: ['En el silencio encuentras lo primero. Una gorra de soldado cuelga de una rama, a la altura de los ojos. No se cayó. Alguien la colgó ahí.', 'Debajo, en el suelo, hay una caja de fósforos y un cigarro a medio fumar, prolijamente uno al lado del otro.',
       'El silbido vuelve, ahora detrás de ti, y más cerca. Termina en una nota que suena a pregunta.'],
-    val: [{ t: 'Vissla tillbaka', till: 'visslat' }, { t: 'Gå vidare utan att röra något', till: 'rosten' }, { t: 'Ta mössan med dig till pojken som äger den', gor: function (S) { S.mossa = true; }, till: 'rosten' }]
+    val: [{ t: 'Silbar de vuelta', till: 'visslat' }, { t: 'Seguir sin tocar nada', till: 'rosten' }, { t: 'Llevarle el quepis al muchacho que es su dueño', gor: function (S) { S.mossa = true; }, till: 'rosten' }]
   },
   visslat: {
     vid: function (S, M) { brott(S, 'vissla'); S.syrsor = 0; S.hand = true; M.ljud.ton(700, 540, 1.1, 'sine', 0.06, 0, 0.2); [0, 0.13, 0.26, 0.39].forEach(function (d, i) { M.ljud.ton(520 - i * 50, 470 - i * 50, 0.11, 'triangle', 0.05, 4.2 + d); }); },
@@ -77,60 +77,60 @@ var NODER = {
     vid: function (S, M) { S.plats = 'gevar'; ga(S, 2); steg_(M, 4); S.syrsor = 0.15; },
     text: function (S) { return [(S.mossa ? 'Te guardas la gorra dentro de la casaca. ' : '') + 'Más adentro cuelga un fusil de su correa en una rama. Después otro. Están lustrados.',
       'Teniente. La voz viene de la izquierda, donde el suelo baja hacia el estero. Es el sargento Benítez, reconoces la ronquera en la voz. Teniente, por aquí. Estamos todos aquí.']; },
-    val: [{ t: 'Gå mot rösten', till: 'trask' }, { t: 'Fråga: vad heter din mor, sergeant?', till: 'mor' }, { t: 'Säg ingenting. Gå dit där syrsorna tiger', om: function (S) { return S.ledtrad; }, till: 'bitradet' }]
+    val: [{ t: 'Ir hacia la voz', till: 'trask' }, { t: 'Preguntar: ¿cómo se llama su madre, sargento?', till: 'mor' }, { t: 'No decir nada. Ir hacia donde callan los grillos', om: function (S) { return S.ledtrad; }, till: 'bitradet' }]
   },
   mor: {
-    text: ['¿Cómo se llama su madre, sargento?', 'Tarda. Teniente, por aquí, dice la voz otra vez, exactamente igual. La misma ronquera en la misma palabra, como un loro que aprendió una sola frase.', 'Du går inte dit.'],
-    val: [{ t: 'Gå dit där syrsorna tiger', gor: function (S) { S.ledtrad = true; S.klok = true; }, till: 'bitradet' }]
+    text: ['¿Cómo se llama su madre, sargento?', 'Tarda. Teniente, por aquí, dice la voz otra vez, exactamente igual. La misma ronquera en la misma palabra, como un loro que aprendió una sola frase.', 'No vas ahí.'],
+    val: [{ t: 'Ir hacia donde callan los grillos', gor: function (S) { S.ledtrad = true; S.klok = true; }, till: 'bitradet' }]
   },
   trask: {
     vid: function (S, M) { S.vilse++; S.olja -= 0.3; S.plats = 'trask'; ga(S, 3); M.ljud.plask(0.7); M.ljud.plask(0.5); },
     text: ['Caminas hacia la voz. A los diez pasos estás con el agua hasta las rodillas, y el farol solo muestra su propio reflejo. Por aquí, dice el sargento, desde un lugar donde nadie puede estar parado.', 'Lleva mucho tiempo volver a salir. El aceite no dura para siempre.'],
-    val: [{ t: 'Gå tillbaka, dit där syrsorna tiger', gor: function (S) { S.ledtrad = true; }, till: 'bitradet' }]
+    val: [{ t: 'Volver, hacia donde callan los grillos', gor: function (S) { S.ledtrad = true; }, till: 'bitradet' }]
   },
   bitradet: {
     vid: function (S, M) { S.plats = 'bi'; ga(S, 2); steg_(M, 4); S.syrsor = 0.1; M.ljud.slinga('bin', 210, 6); M.ljud.styrka('bin', 0.03, 1.5); },
     text: ['Cuatro pares de botas están en fila junto a un tronco grande, con las puntas hacia el mismo lado. Los cordones están atados.', 'Huele dulce. En lo alto del tronco zumba dormida una colmena, y por una grieta de la corteza ha corrido la miel y se ha endurecido como ámbar.'],
-    val: [{ t: 'Ta en bit honung, och lämna något i stället', liten: 'En mässingsknapp ur uniformen.', gor: function (S) { S.honung = true; S.bytt = true; }, till: 'glantan' },
-      { t: 'Ta en bit honung', gor: function (S) { S.honung = true; brott(S, 'tog'); }, till: 'glantan' }, { t: 'Låt den vara', till: 'glantan' }]
+    val: [{ t: 'Tomar un poco de miel, y dejar algo a cambio', liten: 'Un botón de bronce del uniforme.', gor: function (S) { S.honung = true; S.bytt = true; }, till: 'glantan' },
+      { t: 'Tomar un poco de miel', gor: function (S) { S.honung = true; brott(S, 'tog'); }, till: 'glantan' }, { t: 'Dejarla donde está', till: 'glantan' }]
   },
   glantan: {
     vid: function (S, M) { S.plats = 'glanta'; ga(S, 2); steg_(M, 4); S.syrsor = 0; S.glod = 1; M.ljud.styrka('bin', 0, 1); },
     text: function (S) { return [(S.bytt ? 'Arrancas un pedazo con el cuchillo y dejas un botón en la grieta. Parece una tontería. También parece que alguien mira, y asiente. ' : S.honung ? 'Arrancas un pedazo con el cuchillo. Las abejas no se despiertan. Otra cosa sí. ' : '') + 'Después el monte se abre en un claro, no más grande que una habitación. En el medio hay un tocón, y sobre el tocón hojas secas de tabaco y una calabaza vacía. Alguien ya dejó cosas aquí antes.',
       'Del otro lado del tocón, justo donde termina la luz del farol, arde la brasa de un cigarro. Debajo de la brasa adivinas el ala de un sombrero de paja, a la altura de la cintura.', 'El silbido ha callado. Todo lo demás también.']; },
-    val: [{ t: 'Lägg gåvorna på stubben, och tacka', liten: function (S) { return 'Du har ' + rakna(gavor(S).map(function (g) { return GNAMN[g]; })) + '.'; }, om: function (S) { return gavor(S).length > 0; }, till: 'gava' },
-      { t: 'Säg: jag har ingenting med mig. Men jag ber om mina män', om: function (S) { return gavor(S).length === 0; }, till: 'tomhant' },
-      { t: 'Håna honom: kom fram, din lille tjuv', gor: function (S) { brott(S, 'hana'); }, till: 'morker' },
-      { t: 'Säg hans namn, och befall honom att lämna tillbaka patrullen', gor: function (S) { brott(S, 'namn'); }, till: 'morker' },
-      { t: 'Lyft geväret', om: function (S) { return S.gevar; }, gor: function (S) { brott(S, 'gevar'); }, till: 'morker' }]
+    val: [{ t: 'Poner los regalos en el tocón, y dar las gracias', liten: function (S) { return 'Llevas ' + rakna(gavor(S).map(function (g) { return GNAMN[g]; })) + '.'; }, om: function (S) { return gavor(S).length > 0; }, till: 'gava' },
+      { t: 'Decir: no traigo nada. Pero ruego por mis hombres', om: function (S) { return gavor(S).length === 0; }, till: 'tomhant' },
+      { t: 'Burlarse de él: sal de ahí, ladronzuelo', gor: function (S) { brott(S, 'hana'); }, till: 'morker' },
+      { t: 'Decir su nombre, y ordenarle que devuelva la patrulla', gor: function (S) { brott(S, 'namn'); }, till: 'morker' },
+      { t: 'Levantar el fusil', om: function (S) { return S.gevar; }, gor: function (S) { brott(S, 'gevar'); }, till: 'morker' }]
   },
   gava: {
     vid: function (S) { S.gett = true; S.handT = 0.001; },
-    text: function (S) { var g = gavor(S).map(function (x) { return GNAMN[x]; }); return ['Du lägger ' + rakna(g) + ' på stubben, backar tre steg och säger tack. Du säger inte till vem.',
-      'Glöden rör sig. En liten hand, mörk och hårig som en apas, kommer in i ljuset och tar ' + g[0] + (g.length > 1 ? ' först. Sedan ' + rakna(g.slice(1)) + '.' : '.') + (S.honung ? ' La miel la huele largo rato.' : ''),
+    text: function (S) { var g = gavor(S).map(function (x) { return GNAMN[x]; }); return ['Pones ' + rakna(g) + ' en el tocón, retrocedes tres pasos y das las gracias. No dices a quién.',
+      'La brasa se mueve. Una mano pequeña, oscura y peluda como la de un mono, entra en la luz y toma primero ' + g[0] + (g.length > 1 ? ' . Después ' + rakna(g.slice(1)) + '.' : '.') + (S.honung ? ' La miel la huele largo rato.' : ''),
       S.brott.length ? 'Después la mano te señala, una vez, despacio. No ha olvidado.' : 'Después golpea dos veces el tocón, suave, como hace uno cuando queda conforme con un trato.']; },
-    val: [{ t: 'Vänta på gryningen', till: 'gryning' }]
+    val: [{ t: 'Esperar el amanecer', till: 'gryning' }]
   },
   tomhant: {
     vid: function (S) { S.tomt = true; S.handT = 0.001; },
     text: ['No traigo nada. Pero pido por mis hombres.', 'Hay un silencio largo. Después algo golpea tres veces el tocón, impaciente, como un bolichero que quiere cobrar.', 'Vacías los bolsillos. Un peine. Un pedazo de piola. El último botón de la casaca. La mano que toma el botón no es más grande que la de un niño.'],
-    val: [{ t: 'Vänta på gryningen', till: 'gryning' }]
+    val: [{ t: 'Esperar el amanecer', till: 'gryning' }]
   },
   morker: {
     vid: function (S, M) { S.glod = 0; S.slackt = 0.001; M.ljud.ton(300, 60, 0.9, 'sawtooth', 0.05, 1.2); },
     text: function (S) { return [S.brott.indexOf('gevar') >= 0 ? 'Levantas el fusil hacia la brasa. El gatillo hace clic. No hace nada más.' : S.brott.indexOf('namn') >= 0 ? 'Dices su nombre, en voz alta, y das la orden. La última palabra no llega a salir.' : 'Sal de ahí, ladroncito. Suena más valiente en la cabeza que en el monte.',
       'La brasa se apaga. Después se apaga el farol, aunque le queda aceite.', 'Algo pequeño y muy fuerte te agarra de la correa por detrás. El resto de la noche no lo recuerdas en orden.']; },
-    val: function (S) { return S.slass ? [] : [{ t: 'Slå dig fri', liten: 'Närstrid. Grovt, tecknat och inget för barn', gor: slass }, { t: 'Låt mörkret ta natten', till: 'gryning' }]; }
+    val: function (S) { return S.slass ? [] : [{ t: 'Liberarse a golpes', liten: 'Cuerpo a cuerpo. Rudo, de historieta y no apto para niños', gor: slass }, { t: 'Dejar que la oscuridad se lleve la noche', till: 'gryning' }]; }
   },
   gryning: {
     vid: function (S) { S.plats = 'gryning'; S.syrsor = 0; },
     slut: function (S, M) {
       var g = gavor(S).length, stort = S.brott.some(function (b) { return b === 'hana' || b === 'namn' || b === 'gevar'; }), litet = S.brott.length && !stort, grad, rader;
-      if (S.slogs) return { grad: 'taktisk', rubrik: 'Gryning', rader: ['Sales del monte al amanecer con cuatro hombres dormidos sobre una camilla de ramas, una botella de sake vacía que no es tuya y un moretón con la forma de una mano muy pequeña.', 'Nadie pregunta. Pero rompiste las reglas y pagaste con los nudillos, y el que vive ahí adentro no olvida una cara.'], data: { xp: 1, skadad: 'rojas' } };
+      if (S.slogs) return { grad: 'taktisk', rubrik: 'Amanece', rader: ['Sales del monte al amanecer con cuatro hombres dormidos sobre una camilla de ramas, una botella de sake vacía que no es tuya y un moretón con la forma de una mano muy pequeña.', 'Nadie pregunta. Pero rompiste las reglas y pagaste con los nudillos, y el que vive ahí adentro no olvida una cara.'], data: { xp: 1, skadad: 'rojas' } };
       if (stort || (!S.gett && !S.tomt)) { grad = 'nederlag'; rader = ['Te encuentran en la orilla del monte al amanecer, con la casaca al revés y sin un solo botón. Dices que te caíste.', 'La patrulla vuelve sola dos días después, a una legua de ahí, descalza y sin poder decir dónde estuvo. En el campamento se murmura más que antes.']; }
       else if (S.gett && g >= 2 && !litet) { grad = g === 3 && !S.vilse ? 'lysande' : 'seger'; rader = ['Cuando aclara, hay cuatro hombres sentados cada uno contra su tronco, en el borde del claro, durmiendo como criaturas. Las botas están a su lado. No recuerdan nada, salvo que alguien los convidó con miel.', 'Nunca cuentas lo que pasó. Pero desde esa noche siempre hay un poco de tabaco sobre un tocón fuera del campamento, y ninguna patrulla vuelve a perderse.']; }
       else { grad = 'taktisk'; rader = ['Cuando aclara, hay cuatro hombres durmiendo en el borde del claro. Las botas están a su lado, y al más joven le falta la gorra.', litet ? 'Logras llevarlos a casa. Pero algo los siguió hasta la orilla, y durante tres noches silban afuera de tu carpa. No duermes mucho.' : 'Logras llevarlos a casa. Lo que dejaste alcanzó, pero apenas, y pasan días antes de que te dejen de temblar las manos.']; }
-      return { grad: grad, rubrik: grad === 'nederlag' ? 'Skogen behöll natten' : 'Gryning', rader: rader, data: { xp: S.bytt ? 1 : 0, skadad: 'rojas' } };
+      return { grad: grad, rubrik: grad === 'nederlag' ? 'El monte se quedó con la noche' : 'Amanece', rader: rader, data: { xp: S.bytt ? 1 : 0, skadad: 'rojas' } };
     }
   }
 };
@@ -327,7 +327,7 @@ function rita(M, c, S) {
 var SAGA = {
   id: 'natten', titel: 'La noche en el monte del Chaco',
   intro: ['Una patrulla no volvió del monte. Los que estaban de guardia oyeron solo un silbido, largo y grave, y después nada.', 'El teniente Rojas entra a buscarlos. Va solo, porque nadie más quiere.'],
-  hjalp: ['Läs och välj. Ingenting har bråttom, utom lyktan.', 'Lyssna gärna med ljudet på. Allt som hörs står också i texten.', 'Det finns regler i den här skogen. Den som håller dem får sina män tillbaka.'],
+  hjalp: ['Lee y elige. Nada tiene apuro, salvo el farol.', 'Mejor con el sonido encendido. Todo lo que se oye está también en el texto.', 'En este monte hay reglas. Quien las cumple recupera a sus hombres.'],
   start: 'bryn',
   init: function (S, M) {
     S.brott = []; S.vilse = 0; S.olja = 1; S.gang = 0; S.gangNu = 0; S.syrsor = 0; S.plats = 'bryn'; S.tyst = 0; S.glod = 0; S.skugga = { nasta: 7, t: 0, x: 0 };
@@ -336,7 +336,7 @@ var SAGA = {
     S.stammar.sort(function (a, b) { return a.d - b.d; });
     M.ljud.slinga('syrsor', 4300, 9); M.ljud.slinga('natt', 300, 0.5, 'lowpass');
   },
-  rad: function (S) { return S.plats === 'bryn' || S.plats === 'gryning' ? '' : S.olja < 0.45 ? 'Lyktan brinner lågt.' : ''; },
+  rad: function (S) { return S.plats === 'bryn' || S.plats === 'gryning' ? '' : S.olja < 0.45 ? 'El farol arde bajo.' : ''; },
   steg: function (M, dt, S) {
     S.gangNu += (S.gang - S.gangNu) * Math.min(1, dt * 1.4);
     if (S.vis) { S.vis.t += dt; if (S.vis.t > 2.4) S.vis = null; }
