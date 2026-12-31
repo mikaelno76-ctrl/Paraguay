@@ -24,8 +24,8 @@ window.EliteMelee = window.EliteMelee || {};
 
     // ───────── Hjältens anfall (sekunder, skada, räckvidd i pixlar) ─────────
     const HERO_MOVES = {
-        punch:   { startup: 0.07, active: 0.08, recovery: 0.17, dmg: 9,  range: 168, rage: 6,  blockable: true,  knock: 14, stun: 0.26, name: 'Käkslag' },
-        kick:    { startup: 0.13, active: 0.09, recovery: 0.27, dmg: 13, range: 198, rage: 8,  blockable: true,  knock: 28, stun: 0.32, name: 'Knäspark' },
+        punch:   { startup: 0.07, active: 0.08, recovery: 0.17, dmg: 9,  range: 168, rage: 6,  blockable: true,  knock: 14, stun: 0.26, name: 'Golpe a la mandíbula' },
+        kick:    { startup: 0.13, active: 0.09, recovery: 0.27, dmg: 13, range: 198, rage: 8,  blockable: true,  knock: 28, stun: 0.32, name: 'Patada a la rodilla' },
         grapple: { startup: 0.10, active: 0.07, recovery: 0.38, dmg: 17, range: 138, rage: 10, blockable: false, knock: 10, stun: 0.42, name: 'Agarre' },
         furia:   { startup: 0.20, active: 0.10, recovery: 0.42, dmg: 32, range: 195, rage: 0,  blockable: false, knock: 46, stun: 0.6,  name: 'Golpe de Furia' }
     };
@@ -35,21 +35,21 @@ window.EliteMelee = window.EliteMelee || {};
     // react = hur offret reagerar (huvudet knycks bakåt, viker sig om magen, snurrar runt ...)
     // lunge = hjälten tar ett kort kliv framåt under uppladdningen så närkampsrörelser når fram.
     const PUNCH_CHAIN = {
-        jab:      { startup: 0.06, active: 0.07, recovery: 0.15, dmg: 8,  range: 168, rage: 5,  blockable: true, knock: 10, stun: 0.24, name: 'Rak vänster', react: 'head' },
-        haymaker: { startup: 0.17, active: 0.09, recovery: 0.27, dmg: 13, range: 178, rage: 8,  blockable: true, knock: 26, stun: 0.38, name: 'Rallarsving', react: 'spin', lunge: 26 },
-        elbow:    { startup: 0.08, active: 0.07, recovery: 0.21, dmg: 11, range: 150, rage: 7,  blockable: true, knock: 12, stun: 0.32, name: 'Armbåge', react: 'head', lunge: 46 },
-        elbowLow: { startup: 0.08, active: 0.07, recovery: 0.21, dmg: 11, range: 150, rage: 7,  blockable: true, knock: 12, stun: 0.36, name: 'Armbåge i magen', react: 'body', lunge: 46 },
-        uppercut: { startup: 0.12, active: 0.08, recovery: 0.29, dmg: 15, range: 166, rage: 9,  blockable: true, knock: 22, stun: 0.45, name: 'Uppercut', react: 'up', lunge: 22 },
-        headbutt: { startup: 0.13, active: 0.07, recovery: 0.27, dmg: 14, range: 150, rage: 9,  blockable: true, knock: 18, stun: 0.48, name: 'Skallning', react: 'head', lunge: 46 }
+        jab:      { startup: 0.06, active: 0.07, recovery: 0.15, dmg: 8,  range: 168, rage: 5,  blockable: true, knock: 10, stun: 0.24, name: 'Directo de izquierda', react: 'head' },
+        haymaker: { startup: 0.17, active: 0.09, recovery: 0.27, dmg: 13, range: 178, rage: 8,  blockable: true, knock: 26, stun: 0.38, name: 'Volado', react: 'spin', lunge: 26 },
+        elbow:    { startup: 0.08, active: 0.07, recovery: 0.21, dmg: 11, range: 150, rage: 7,  blockable: true, knock: 12, stun: 0.32, name: 'Codazo', react: 'head', lunge: 46 },
+        elbowLow: { startup: 0.08, active: 0.07, recovery: 0.21, dmg: 11, range: 150, rage: 7,  blockable: true, knock: 12, stun: 0.36, name: 'Codazo al vientre', react: 'body', lunge: 46 },
+        uppercut: { startup: 0.12, active: 0.08, recovery: 0.29, dmg: 15, range: 166, rage: 9,  blockable: true, knock: 22, stun: 0.45, name: 'Gancho', react: 'up', lunge: 22 },
+        headbutt: { startup: 0.13, active: 0.07, recovery: 0.27, dmg: 14, range: 150, rage: 9,  blockable: true, knock: 18, stun: 0.48, name: 'Cabezazo', react: 'head', lunge: 46 }
     };
     const KICK_CHAIN = {
-        frontkick:  { startup: 0.12, active: 0.09, recovery: 0.26, dmg: 12, range: 198, rage: 8,  blockable: true, knock: 30, stun: 0.32, name: 'Framspark', react: 'body' },
-        roundhouse: { startup: 0.17, active: 0.10, recovery: 0.31, dmg: 16, range: 206, rage: 9,  blockable: true, knock: 26, stun: 0.42, name: 'Rundspark', react: 'spin' },
-        knee:       { startup: 0.10, active: 0.08, recovery: 0.24, dmg: 14, range: 166, rage: 8,  blockable: true, knock: 14, stun: 0.44, name: 'Knä i magen', react: 'body', lunge: 30 },
-        knee_groin: { startup: 0.11, active: 0.08, recovery: 0.30, dmg: 15, range: 166, rage: 10, blockable: true, knock: 14, stun: 1.15, name: 'Knä i skrevet', react: 'groin', lunge: 30 }
+        frontkick:  { startup: 0.12, active: 0.09, recovery: 0.26, dmg: 12, range: 198, rage: 8,  blockable: true, knock: 30, stun: 0.32, name: 'Patada frontal', react: 'body' },
+        roundhouse: { startup: 0.17, active: 0.10, recovery: 0.31, dmg: 16, range: 206, rage: 9,  blockable: true, knock: 26, stun: 0.42, name: 'Patada giratoria', react: 'spin' },
+        knee:       { startup: 0.10, active: 0.08, recovery: 0.24, dmg: 14, range: 166, rage: 8,  blockable: true, knock: 14, stun: 0.44, name: 'Rodillazo al vientre', react: 'body', lunge: 30 },
+        knee_groin: { startup: 0.11, active: 0.08, recovery: 0.30, dmg: 15, range: 166, rage: 10, blockable: true, knock: 14, stun: 1.15, name: 'Rodillazo a la entrepierna', react: 'groin', lunge: 30 }
     };
     // Villalbas flygande knä när hon blivit nobbad av El Pombero (öppnar bossstriden)
-    const LEAP_MOVE = { startup: 0.46, active: 0.10, recovery: 0.42, dmg: 18, range: 200, rage: 14, blockable: false, knock: 44, stun: 1.0, name: 'Flygande knä', react: 'up', v: 'leap' };
+    const LEAP_MOVE = { startup: 0.46, active: 0.10, recovery: 0.42, dmg: 18, range: 200, rage: 14, blockable: false, knock: 44, stun: 1.0, name: 'Rodillazo volador', react: 'up', v: 'leap' };
     Object.keys(PUNCH_CHAIN).forEach(k => { PUNCH_CHAIN[k].v = k; });
     HERO_MOVES.grapple.react = 'spin'; HERO_MOVES.furia.react = 'up';
     EM._CHAINS = { PUNCH_CHAIN, KICK_CHAIN, HERO_MOVES };
@@ -70,26 +70,26 @@ window.EliteMelee = window.EliteMelee || {};
     // Expertkommentarer när en hjältinna sätter knät i en conquistador (det finns inget där)
     const KNEE_CONQ_CUES = [
         { speaker: 'claude', duration: 7.0,
-          title: '🩺 ÖVERLÄKARE DR. CLAUDE (Urologi, retroaktivt):',
-          text: '«Anatomiskt sett ett helt korrekt sikte. Tyvärr upphörde målorganet att existera omkring år 1590. Kvar finns ett bäcken, en pösbyxa och en mal. Patienten känner ingenting. Hjältinnans knä däremot: lätt kontusion. Hon borde ha läst journalen.»',
+          title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Urología, con carácter retroactivo):',
+          text: '«Anatómicamente, la puntería es correcta. Por desgracia, el órgano objetivo dejó de existir hacia 1590. Quedan una pelvis, unos calzones abombados y una polilla. El paciente no siente nada. La rodilla de la heroína, en cambio: contusión leve. Debería haber leído la historia clínica».',
           voice: 'Anatómicamente, la puntería es correcta. Por desgracia, el órgano objetivo dejó de existir hacia mil quinientos noventa. El paciente no siente nada. La rodilla de la heroína, en cambio: contusión leve. Debería haber leído la historia clínica.' },
         { speaker: 'gemini', duration: 7.0,
           title: '🧠 PROF. GEMINI (Teoría de la castración):',
-          text: '«Fascinerande. Hon angriper en fallisk makt som varit rent symbolisk sedan Filip II:s regering. Det är som att sparka på ett minnesmärke. Freud hade kallat det förskjutning. Jag kallar det slöseri med ett fullt fungerande knä.»',
+          text: '«Fascinante. Ella ataca un poder fálico que es puramente simbólico desde el reinado de Felipe II. Es como patear un monumento. Freud lo habría llamado desplazamiento. Yo lo llamo desperdiciar una rodilla en perfecto estado».',
           voice: 'Fascinante. Ella ataca un poder fálico que es puramente simbólico desde el reinado de Felipe Segundo. Freud lo habría llamado desplazamiento. Yo lo llamo desperdiciar una rodilla en perfecto estado.' }
     ];
     // Har man redan sett pissförsöket (arkadläget visar det alltid före conquistadorerna) byter Gemini replik
     const KNEE_CONQ_CUE_PISS = { speaker: 'gemini', duration: 7.0,
-        title: '🧠 PROF. GEMINI (Inlärningspsykologi):',
+        title: '🧠 PROF. GEMINI (Psicología del aprendizaje):',
         text: 'Fascinante. Ella misma lo vio fracasar al intentar orinar hace apenas un momento, y aun así apunta exactamente ahí. Freud lo llama compulsión de repetición. Yo lo llamo desperdiciar una rodilla en perfecto estado.',
         voice: 'Fascinante. Ella misma lo vio fracasar al intentar orinar hace apenas un momento, y aun así apunta exactamente ahí. Freud lo llama compulsión de repetición. Yo lo llamo desperdiciar una rodilla en perfecto estado.' };
     KNEE_CONQ_CUES.push({ speaker: 'claude', duration: 6.5,
-        title: '🩺 ÖVERLÄKARE DR. CLAUDE (Forskningsetik):',
+        title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Ética de la investigación):',
         text: 'Tercer intento. Resultado: idéntico. En medicina a esto lo llamamos un experimento controlado. En psiquiatría lo llamamos de otra manera muy distinta.',
         voice: 'Tercer intento. Resultado: idéntico. En medicina a esto lo llamamos un experimento controlado. En psiquiatría lo llamamos de otra manera muy distinta.' });
     const KNEE_FIRST_CUE = { speaker: 'gemini', duration: 6.5,
-        title: '🧠 PROF. GEMINI (Patriarkatets sårbarhet):',
-        text: '«Frys bilden! Hela den manliga dominansordningen viker sig på åtta hundradelar av en sekund. Notera knäskålens bana: ett precisionsinstrument. Och notera hans ansikte: ett barn som just fått veta att jultomten inte finns.»',
+        title: '🧠 PROF. GEMINI (La fragilidad del patriarcado):',
+        text: '«¡Congelen la imagen! Todo el orden de dominación masculina se dobla en ocho centésimas de segundo. Observen la trayectoria de la rótula: un instrumento de precisión. Y observen su cara: un niño que acaba de enterarse de que Papá Noel no existe».',
         voice: 'Congelen la imagen. Todo el orden de dominación masculina se dobla en ocho centésimas de segundo. Observen su cara: un niño que acaba de enterarse de que Papá Noel no existe.' };
 
     // ───────── Fiendetyper ─────────
@@ -275,7 +275,7 @@ window.EliteMelee = window.EliteMelee || {};
             if (type === 'furia') {
                 hero.rage = 0;
                 this.cinemaBanner = '🔥 ¡GOLPE DE FURIA!';
-                this.cinemaSubBanner = 'Allt raseri samlat i ett enda slag...';
+                this.cinemaSubBanner = 'Toda la furia en un solo golpe...';
                 this._bannerUntil = 1.4;
                 this.updateTopBars();
             }
@@ -294,8 +294,8 @@ window.EliteMelee = window.EliteMelee || {};
                 hero._react = { kind: 'kneeOuch', at: performance.now() };
                 this.playHollowKnock(); this.hitStop = 0.07; this.camShake = Math.max(this.camShake, 3);
                 this.addFloat(e.x - 25, e.y - 190, 'KLONK', '#d7ccc8', 26);
-                this.addFloat(e.x + 70, e.y - 250, '...ingenting där', '#b0bec5', 16);
-                this.addFloat(hero.x - 60, hero.y - 320, 'AJ, KNÄT!', '#ffab91', 18);
+                this.addFloat(e.x + 70, e.y - 250, '...ahí no hay nada', '#b0bec5', 16);
+                this.addFloat(hero.x - 60, hero.y - 320, '¡AY, LA RODILLA!', '#ffab91', 18);
                 this.speakLine && this.speakLine('¿Hm?', 'es-ES', 0.3, 0.7);
                 setTimeout(() => { this.speakLine && this.speakLine('¡Ay, mi rodilla!', 'es-ES', 1.4, 1.05); }, 350);
                 // conquistadoren blir stående och tittar ner en stund (han vet inte riktigt vad som hände)
@@ -403,7 +403,7 @@ window.EliteMelee = window.EliteMelee || {};
                 hero.atk = null; hero.buffer = null; hero.stun = 0.3; hero.x -= 46;
                 hero._react = { kind: 'shove', at: performance.now() };
                 this.camShake = Math.max(this.camShake, 8);
-                this.addFloat(e.x - 20, e.y - 290, 'SLITER SIG LOSS!', '#ff8a65', 18);
+                this.addFloat(e.x - 20, e.y - 290, '¡SE SUELTA!', '#ff8a65', 18);
             }
             this.updateTopBars();
         },
@@ -502,7 +502,7 @@ window.EliteMelee = window.EliteMelee || {};
             this.enemy.hp = 0;
             this.slowMoTimer = 0.5; this.slowMoFactor = 0.3;
             this.cinemaBanner = '💀 ¡ACÁBALO!';
-            this.cinemaSubBanner = 'Tryck X (💀 Liquidar) för att avsluta – annars segnar han ner av sig själv';
+            this.cinemaSubBanner = 'Toca X (💀 Liquidar) para terminar; si no, se desploma solo';
             this.speakLine && this.speakLine('¡Acábalo!', 'es-ES', 0.4, 0.8);
             this.updateTopBars();
         },
@@ -514,7 +514,7 @@ window.EliteMelee = window.EliteMelee || {};
             this.finisher = { t: 0, step: 0 };
             this.targetZoom = 1.9; this.camFocusX = e.x - 20; this.camFocusY = e.y - 230;
             this.cinemaBanner = '💀 ¡LIQUIDACIÓN!';
-            this.cinemaSubBanner = e.type === 'lobizon' ? 'Silverbladet höjs mot den sjunde sonen...' : 'Klingan höjs långsamt...';
+            this.cinemaSubBanner = e.type === 'lobizon' ? 'La hoja de plata se alza contra el séptimo hijo...' : 'La hoja se alza despacio...';
             this.updateTopBars();
         },
 
@@ -525,12 +525,12 @@ window.EliteMelee = window.EliteMelee || {};
             if (f.step === 0 && f.t >= 0.35) {
                 f.step = 1; this.playFleshSlice && this.playFleshSlice(); inj.neckTorn = true;
                 this.spawnGore(neck[0], neck[1], 20, false, 1); this.camShake = 10;
-                this.cinemaSubBanner = 'Eggen går in under käkbenet...';
+                this.cinemaSubBanner = 'El filo entra por debajo de la mandíbula...';
             }
             if (f.step === 1 && f.t >= 1.0) {
                 f.step = 2; this.xrayTimer = 1.2; this.xrayTargetPart = 'spine';
                 this.playBoneCrunch(true); this.camShake = 24; inj.spineSnapped = true;
-                this.cinemaSubBanner = '*KNAK!* Halskotorna ger vika.';
+                this.cinemaSubBanner = '*¡CRAC!* Ceden las vértebras del cuello.';
             }
             if (f.step === 2 && f.t >= 1.7) {
                 f.step = 3; inj.headSevered = true;
@@ -538,7 +538,7 @@ window.EliteMelee = window.EliteMelee || {};
                 this.spawnGore(neck[0], neck[1], 70, true, 1);
                 this.slowMoTimer = 1.2; this.slowMoFactor = 0.25;
                 this.cinemaBanner = e.type === 'lobizon' ? '🌕 ¡LA BESTIA CAE!' : '💀 ¡DEGOLLADO!';
-                this.cinemaSubBanner = e.type === 'skeleton' ? 'Fyrahundra år gammalt damm yr ur halsstumpen.' : 'Huvudet rullar iväg över den blodiga leran.';
+                this.cinemaSubBanner = e.type === 'skeleton' ? 'Polvo de cuatrocientos años sale del cuello.' : 'La cabeza rueda por el barro.';
             }
             if (f.t >= 3.6) {
                 this.finisher = null; this.targetZoom = 1.0;
@@ -557,7 +557,7 @@ window.EliteMelee = window.EliteMelee || {};
             if (g.stage === 'lobizon_boss') {
                 this.phase = 'over'; this.victory = true;
                 this.cinemaBanner = '🏆 ¡PAMPA LIBERADA!';
-                this.cinemaSubBanner = 'El Lobizón är besegrad. Gauchona återvänder hem före gryningen.';
+                this.cinemaSubBanner = 'El Lobizón está vencido. Los gauchos vuelven a casa antes del amanecer.';
                 if (window.GameState && window.GameState.data) window.GameState.data.lobizonDefeated = true;
                 if (window.EliteSquad && window.EliteSquad.awardKillXP) window.EliteSquad.awardKillXP('back', 300, 'EL LOBIZÓN');
                 this.updateTopBars();
@@ -568,7 +568,7 @@ window.EliteMelee = window.EliteMelee || {};
             else { g.soldierKills++; this.enemy = this.createGauntletEnemy('soldiers'); }
             this.enemy.x = 790; // nästa kliver in från höger
             this.phase = 'fighting';
-            this.addLog('⚔️ Ny motståndare: ' + this.enemy.name, '#ffcc80');
+            this.addLog('⚔️ Nuevo rival: ' + this.enemy.name, '#ffcc80');
             this.updateTopBars();
         },
 
@@ -582,8 +582,8 @@ window.EliteMelee = window.EliteMelee || {};
             }
             this.phase = 'over'; this.victory = false;
             this.cinemaBanner = '☠️ DERROTA';
-            this.cinemaSubBanner = e && e.type === 'pombero' ? 'El Pombero tänder en ny cigarett och letar Caña i DIN bröstkorg nu...'
-                : (e && e.type === 'lobizon' ? 'Ylandet ekar över pampan. Ingen hittar dig före gryningen.' : 'Du segnar ner i leran.');
+            this.cinemaSubBanner = e && e.type === 'pombero' ? 'El Pombero enciende otro cigarrillo y ahora busca caña en TU pecho...'
+                : (e && e.type === 'lobizon' ? 'El aullido resuena en la pampa. Nadie te encuentra antes del amanecer.' : 'Te desplomas en el barro.');
             this.playGurgleScream && this.playGurgleScream(false);
             this.updateTopBars();
         },
@@ -616,7 +616,7 @@ window.EliteMelee = window.EliteMelee || {};
                 this._walkHero(simDt);
                 this.dizzyTimer -= rawDt;
                 if (this.dizzyTimer <= 0) {
-                    this.addLog('💤 ' + e.name + ' segnar ner i leran.', '#bdbdbd');
+                    this.addLog('💤 ' + e.name + ' se desploma en el barro.', '#bdbdbd');
                     this.advanceGauntlet();
                 }
                 return;
@@ -759,7 +759,7 @@ window.EliteMelee = window.EliteMelee || {};
                 const title = (window.ArkadOvning && window.ArkadOvning.rubrik()) || (this.victory ? 'VICTORIA' : 'DERROTA');
                 ctx.strokeText(title, w / 2, h / 2); ctx.fillText(title, w / 2, h / 2);
                 ctx.font = 'italic 18px Georgia'; ctx.fillStyle = '#f5e6d3';
-                ctx.fillText('Tryck R för revansch', w / 2, h / 2 + 40);
+                ctx.fillText('Toca R para la revancha', w / 2, h / 2 + 40);
             }
             ctx.restore();
         }
@@ -793,12 +793,12 @@ window.EliteMelee = window.EliteMelee || {};
             grid.style.gridTemplateColumns = 'repeat(7, minmax(0,1fr))';
         }
         const keys = document.querySelector('#melee-ui .mkv5-keycaps');
-        if (keys) keys.innerHTML = '<span>←/→ Gå</span><span>A Slag</span><span>S Spark</span><span>D Grepp</span><span>Q/↓ Bloquear</span><span>X Furia / Liquidar</span><span>R Revansch</span>';
+        if (keys) keys.innerHTML = '<span>←/→ Caminar</span><span>A Slag</span><span>S Spark</span><span>D Agarre</span><span>Q/↓ Bloquear</span><span>X Furia / Liquidar</span><span>R Revancha</span>';
         const legend = document.querySelector('#melee-ui .mkv5-legend');
         if (legend) legend.innerHTML =
-            '<div class="mkv5-legend-item"><b>Blinkande ! över fienden</b> betyder att den laddar. Blockera [Q] – eller slå först för en <b>contra</b>.</div>' +
-            '<div class="mkv5-legend-item"><b>Kedja slag</b> när de träffar: varje slag i en combo gör mer skada.</div>' +
-            '<div class="mkv5-legend-item"><b>Grepp [D]</b> går inte att blockera, men är långsamt och kort. Mot en skadad conquistador blir det amputation.</div>' +
-            '<div class="mkv5-legend-item"><b>Full Furia</b> + X ger ett röntgenslag. När fienden knäar: <b>X</b> avrättar.</div>';
+            '<div class="mkv5-legend-item"><b>Un ! que parpadea sobre el enemigo</b> quiere decir que prepara un golpe. Bloquea [Q], o pega primero para lograr una <b>contra</b>.</div>' +
+            '<div class="mkv5-legend-item"><b>Encadena golpes</b> cuando aciertan: cada golpe de un combo hace más daño.</div>' +
+            '<div class="mkv5-legend-item"><b>El agarre [D]</b> no se puede bloquear, pero es lento y corto. Contra un conquistador herido termina en amputación.</div>' +
+            '<div class="mkv5-legend-item"><b>Furia llena</b> + X da un golpe de rayos X. Cuando el enemigo se tambalea: <b>X</b> remata.</div>';
     };
 })();

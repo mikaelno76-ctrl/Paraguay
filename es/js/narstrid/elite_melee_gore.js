@@ -483,8 +483,8 @@ window.EliteMelee = window.EliteMelee || {};
             const w = this._stumpWorld();
             this.targetZoom = 2.6; this.camFocusX = w.x - 6; this.camFocusY = w.y + 6;
             this.cinemaBanner = '✂️ ¡AMPUTACIÓN LENTA!';
-            this.cinemaSubBanner = 'Klingan lyfts över conquistadorens högra överarm...';
-            this.addLog('✂️🦴 [AMPUTATION]: Du griper tag i conquistadorens arm och lyfter klingan – det här kommer ta ett tag.', '#ff8a80');
+            this.cinemaSubBanner = 'La hoja se alza sobre el brazo derecho del conquistador...';
+            this.addLog('✂️🦴 [AMPUTACIÓN]: Agarras el brazo del conquistador y alzas la hoja: esto va a llevar un rato.', '#ff8a80');
             this.updateTopBars();
         },
 
@@ -497,31 +497,31 @@ window.EliteMelee = window.EliteMelee || {};
             if (a.step === 0 && t >= 0.5) {
                 a.step = 1; this.playFleshSlice(); this.camShake = 10;
                 this.spawnGore(w.x, w.y, 8, false, -1);
-                this.cinemaSubBanner = 'Första snittet – huden ger vika...';
+                this.cinemaSubBanner = 'El primer corte: la piel cede...';
             }
             if (a.step === 1 && t >= 1.2) {
                 a.step = 2; this.playWetSquelch(); this.spawnGore(w.x, w.y, 14, false, -1);
-                this.cinemaSubBanner = 'Såret gapar upp. Blodet välver upp ur snittet.';
+                this.cinemaSubBanner = 'La herida se abre.';
             }
             if (a.step === 2 && t >= 2.0) {
                 a.step = 3; this.playFleshSlice(); this.camShake = 8;
-                this.cinemaSubBanner = 'Klingan skär sig genom muskelfibrerna, en och en...';
+                this.cinemaSubBanner = 'La hoja avanza por el músculo...';
             }
             if (a.step === 3 && t >= 2.8) {
                 a.step = 4; this.playTendonSnap();
-                this.cinemaSubBanner = 'Senorna sträcks – och släpper med ett *SNAP*.';
+                this.cinemaSubBanner = 'Los tendones se estiran y se sueltan con un *¡SNAP!*';
                 this.enemy.x += 4;
             }
             if (a.step === 4 && t >= 3.5) {
                 a.step = 5; this.playTendonSnap();
-                this.cinemaSubBanner = 'Benet ligger bart. Vitt och glänsande.';
+                this.cinemaSubBanner = 'El hueso queda a la vista. Blanco y brillante.';
                 this.xrayTimer = 1.2; this.xrayTargetPart = 'arm';
             }
             const chopTimes = [3.9, 4.7, 5.5];
             if (a.chops < 3 && t >= chopTimes[a.chops]) {
                 a.chops++; this.playBoneCrunch(true); this.camShake = 18 + a.chops * 5;
                 this._spawnChips(w.x, w.y, 8 + a.chops * 3); this.spawnGore(w.x, w.y, 18, false, -1);
-                this.cinemaSubBanner = ['*KNAK!* Första hugget sprickar benet.', '*KRRRK!* Benet flisas och benmärgen sprutar.', '*KNASK!* Bara en tunn bit kvar...'][a.chops - 1];
+                this.cinemaSubBanner = ['*¡CRAC!* El primer golpe raja el hueso.', '*¡CRRRC!* El hueso se astilla.', '*¡CRAC!* Queda apenas un pedacito...'][a.chops - 1];
             }
             if (a.step === 5 && t >= 6.3) {
                 a.step = 6;
@@ -530,14 +530,14 @@ window.EliteMelee = window.EliteMelee || {};
                 this.severedLimbs.push({ x: w.x, y: w.y, vx: -170 - Math.random() * 60, vy: -300, rot: 2.3, vrot: -7, twitch: 1, rest: false, pool: 0, bounces: 0 });
                 this._spawnChips(w.x, w.y, 14); this.spawnGore(w.x, w.y, 70, true, -1);
                 this.cinemaBanner = '💀 ¡BRAZO ARRANCADO!';
-                this.cinemaSubBanner = 'Armen lossnar och singlar iväg medan blodet sprutar i takt med pulsen.';
-                this.addLog('🩸🦾 [ARMEN AV]: *SNAP!* Armen lossnar och landar med en blöt duns. Conquistadoren stirrar på stumpen.', '#ff5252');
+                this.cinemaSubBanner = 'El brazo se suelta y sale girando por el aire.';
+                this.addLog('🩸🦾 [SIN BRAZO]: *¡SNAP!* El brazo se suelta y cae con un golpe sordo. El conquistador se mira el muñón.', '#ff5252');
             }
             if (a.step === 6 && t >= 8.2) {
                 a.step = 7;
                 this.speakLine('mi... brazo...', 'es-ES', 0.1, 0.5);
                 this.cinemaBanner = '💬 « ...MI BRAZO. »';
-                this.cinemaSubBanner = 'Han tittar på stumpen. Sedan på dig. Sedan på armen på marken.';
+                this.cinemaSubBanner = 'Mira el muñón. Después a ti. Después el brazo en el suelo.';
             }
             if (t >= 10.8) {
                 this.targetZoom = 1.0; this.cinemaBanner = ''; this.cinemaSubBanner = '';
@@ -663,62 +663,62 @@ window.EliteMelee = window.EliteMelee || {};
             if (variant === 0) {            // RYGGRADEN UT
                 this.slaughterDuration = 18;
                 this.cinemaBanner = '💀 ¡ARRANCAMIENTO DE COLUMNA!';
-                sub('Pansarhanden knyter sig runt nacken...');
+                sub('El guantelete se cierra alrededor de la nuca...');
                 tl = [
-                    { t: 1.5, fn: () => { inj.neckTorn = true; self.playWetSquelch(); gore(neck(), 22); sh(12); sub('Huden på halsen spricker upp...'); } },
-                    { t: 3.5, fn: () => { self.playFleshSlice(); self.playTendonSnap(); gore(neck(), 26); sh(14); sub('Muskler och senor slits av, en efter en.'); } },
-                    { t: 5.5, fn: () => { inj.spineSnapped = true; xr('spine'); crunch(24); self._spawnChips(neck()[0], neck()[1], 8); sub('*KNAK!* Första kotan ger vika.'); } },
-                    { t: 6.9, fn: () => { crunch(28); self._spawnChips(neck()[0], neck()[1], 10); gore(neck(), 20, true); sub('*KRRRK!* Nästa kota knäcks. Ryggmärgen sträcks.'); } },
-                    { t: 8.2, fn: () => { crunch(32); self.playTendonSnap(); sub('*KNASK!* Bara en tunn tråd av märg håller kvar.'); } },
+                    { t: 1.5, fn: () => { inj.neckTorn = true; self.playWetSquelch(); gore(neck(), 22); sh(12); sub('La piel del cuello se abre...'); } },
+                    { t: 3.5, fn: () => { self.playFleshSlice(); self.playTendonSnap(); gore(neck(), 26); sh(14); sub('Músculos y tendones ceden, uno tras otro.'); } },
+                    { t: 5.5, fn: () => { inj.spineSnapped = true; xr('spine'); crunch(24); self._spawnChips(neck()[0], neck()[1], 8); sub('*¡CRAC!* Cede la primera vértebra.'); } },
+                    { t: 6.9, fn: () => { crunch(28); self._spawnChips(neck()[0], neck()[1], 10); gore(neck(), 20, true); sub('*¡CRRRC!* Se quiebra la siguiente.'); } },
+                    { t: 8.2, fn: () => { crunch(32); self.playTendonSnap(); sub('*¡CRAC!* Solo queda un hilo.'); } },
                     { t: 9.5, fn: () => {
                         inj.headSevered = true; u.trophyType = 'head_spine'; u.trophyT0 = 9.5; xr('spine');
                         self.playGurgleScream(true); sh(44); gore(neck(), 90, true);
                         self.cinemaBanner = '🦴 ¡COLUMNA ARRANCADA!';
-                        sub('Huvudet lossnar – och hela ryggraden följer med, kota för kota.');
+                        sub('La cabeza se suelta, y toda la columna la sigue, vértebra por vértebra.');
                     } }
                 ];
             } else if (variant === 1) {     // HJÄRTAT UT
                 this.slaughterDuration = 18;
                 this.cinemaBanner = '🫀 ¡MANO A TRAVÉS DE LA ESPALDA!';
-                sub('Pansarhandsken trycks mot ryggen med full kraft...');
+                sub('El guantelete aprieta la espalda con toda la fuerza...');
                 tl = [
-                    { t: 1.5, fn: () => { crunch(20); gore(chest(), 24, true); sub('*KNAK!* Första revbenet viker sig.'); } },
-                    { t: 3.2, fn: () => { crunch(24); gore(chest(), 24, true); sub('*KRAAK!* Det andra. Hon flåsar, han stönar.'); } },
-                    { t: 4.9, fn: () => { inj.ribsBroken = true; xr('ribs'); crunch(30); self._spawnChips(chest()[0], chest()[1], 12); gore(chest(), 40, true); sub('Bröstkorgen öppnas som en ruttnande kista.'); } },
-                    { t: 6.5, fn: () => { self.playWetSquelch(); sh(14); gore(chest(), 22); sub('Handsken tränger in och känner sig för...'); } },
-                    { t: 8.5, fn: () => { self.playGutRipSound(); sh(16); gore(chest(), 30); sub('Fingrarna sluter sig runt hjärtat. Det slår fortfarande.'); } },
-                    { t: 10.5, fn: () => { self.playTendonSnap(); sh(18); gore(chest(), 26); sub('Första kärlet slits av. Blodet sprutar i pulsen.'); } },
-                    { t: 11.7, fn: () => { self.playTendonSnap(); self.playWetSquelch(); sh(22); gore(chest(), 34); sub('Det andra. Han vrider handen ett halvt varv.'); } },
+                    { t: 1.5, fn: () => { crunch(20); gore(chest(), 24, true); sub('*¡CRAC!* Cede la primera costilla.'); } },
+                    { t: 3.2, fn: () => { crunch(24); gore(chest(), 24, true); sub('*¡CRAAC!* La segunda.'); } },
+                    { t: 4.9, fn: () => { inj.ribsBroken = true; xr('ribs'); crunch(30); self._spawnChips(chest()[0], chest()[1], 12); gore(chest(), 40, true); sub('El tórax se abre como un cofre podrido.'); } },
+                    { t: 6.5, fn: () => { self.playWetSquelch(); sh(14); gore(chest(), 22); sub('El guantelete entra y tantea...'); } },
+                    { t: 8.5, fn: () => { self.playGutRipSound(); sh(16); gore(chest(), 30); sub('Los dedos se cierran sobre el corazón. Todavía late.'); } },
+                    { t: 10.5, fn: () => { self.playTendonSnap(); sh(18); gore(chest(), 26); sub('Se suelta el primer vaso.'); } },
+                    { t: 11.7, fn: () => { self.playTendonSnap(); self.playWetSquelch(); sh(22); gore(chest(), 34); sub('El segundo. Gira la mano media vuelta.'); } },
                     { t: 13.0, fn: () => {
                         inj.heartRipped = true; u.trophyType = 'beating_heart'; u.trophyT0 = 13;
                         self.playGurgleScream(true); sh(40); gore(chest(), 80, true);
                         self.cinemaBanner = '🫀 ¡CORAZÓN ARRANCADO!';
-                        sub('Hjärtat lyfts upp – fortfarande bultande i näven.');
+                        sub('El corazón sale, todavía latiendo en el puño.');
                     } }
                 ];
             } else if (variant === 2) {     // PARTAD I TVÅ
                 this.slaughterDuration = 15;
                 this.cinemaBanner = '🪓 ¡PARTIDO EN DOS!';
-                sub('Klingan lyfts högt över soldatens huvud...');
+                sub('La hoja se alza sobre la cabeza del soldado...');
                 tl = [
-                    { t: 2.0, fn: () => { xr('skull'); crunch(34); gore(neck(), 40, true); sub('Klingan klyver skallen med ett vått knak.'); } },
-                    { t: 4.0, fn: () => { inj.ribsBroken = true; crunch(30); self.playGutRipSound(); gore(chest(), 40, true); sub('Den drivs ner genom bröstbenet, revben för revben.'); } },
-                    { t: 6.5, fn: () => { crunch(36); self.playTendonSnap(); gore(chest(), 40, true); sub('*KNASK!* Ryggraden går av i höjd med magen.'); } },
-                    { t: 8.0, fn: () => { inj.splitInHalf = true; self.playGurgleScream(true); sh(40); gore(chest(), 100, true); sub('...och de två halvorna börjar sakta glida isär.'); } },
-                    { t: 10.5, fn: () => { self.playWetSquelch(); sh(16); gore(belly(), 40); sub('Innanmätet pyser ut över golvet.'); } }
+                    { t: 2.0, fn: () => { xr('skull'); crunch(34); gore(neck(), 40, true); sub('La hoja baja con un crujido.'); } },
+                    { t: 4.0, fn: () => { inj.ribsBroken = true; crunch(30); self.playGutRipSound(); gore(chest(), 40, true); sub('Sigue por el esternón, costilla por costilla.'); } },
+                    { t: 6.5, fn: () => { crunch(36); self.playTendonSnap(); gore(chest(), 40, true); sub('*¡CRAC!* La columna se parte a la altura del vientre.'); } },
+                    { t: 8.0, fn: () => { inj.splitInHalf = true; self.playGurgleScream(true); sh(40); gore(chest(), 100, true); sub('...y las dos mitades empiezan a separarse despacio.'); } },
+                    { t: 10.5, fn: () => { self.playWetSquelch(); sh(16); gore(belly(), 40); sub('Las tripas caen al suelo.'); } }
                 ];
             } else {                        // TARMARNA UT
                 this.slaughterDuration = 17;
                 this.cinemaBanner = '🩸 ¡DESOLLADO Y DESTRIPADO!';
-                sub('Han tar ett fast grepp om soldatens mage...');
+                sub('Agarra con firmeza el vientre del soldado...');
                 tl = [
-                    { t: 1.8, fn: () => { inj.jawDislocated = true; crunch(24); gore(neck(), 30, true); sub('Underkäken vrids ur led med ett knak.'); } },
-                    { t: 3.8, fn: () => { inj.disemboweled = true; xr('gut'); self.playFleshSlice(); self.playWetSquelch(); sh(22); gore(belly(), 50); sub('Buken skärs upp. Ångan stiger i den kalla luften.'); } },
+                    { t: 1.8, fn: () => { inj.jawDislocated = true; crunch(24); gore(neck(), 30, true); sub('La mandíbula se desencaja con un chasquido.'); } },
+                    { t: 3.8, fn: () => { inj.disemboweled = true; xr('gut'); self.playFleshSlice(); self.playWetSquelch(); sh(22); gore(belly(), 50); sub('El vientre se abre. Sube vapor en el aire frío.'); } },
                     { t: 5.5, fn: () => {
                         u.visStart = { x: e.x - 10, y: e.y - 115 }; u.visEnd = { x: u.x - 30, y: u.y - 190 };
                         u.trophyType = 'viscera_whip'; u.trophyT0 = 5.5; u.pullProg = 0.03; u._lastSnap = 0;
                         self.spawnVisceraExtraction(u.visStart.x, u.visStart.y, u.visStart.x + 4, u.visStart.y + 2, 'enemy');
-                        sub('Tarmarna dras ut. Meter efter meter...');
+                        sub('Salen las tripas. Metro tras metro...');
                     } }
                 ];
             }

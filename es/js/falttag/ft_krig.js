@@ -405,7 +405,7 @@ K.doltOppet = function (sett) { return !!(sett && sett.svard && sett.bordet && s
 // ═════════ Uppdragen som knackar på ═════════
 // vid = de noder där uppdraget kan knacka på (när noden står på tur). axel = Pulsens väg.
 K.UPPDRAG = [
-  { id: 'templet', akt: 0, axel: 'svard', namn: 'El chamán y el templo', vid: ['corrientes', 'riachuelo'], status: 'klar', moment: 'askstenen', langd: 'cerca de un cuarto de hora', svar: 'Una aventura en cinco episodios: el río, la selva, el campamento, el templo y el cuerpo a cuerpo. El Pombero tiene la piedra del trueno y la cambia por sake.',
+  { id: 'templet', akt: 0, axel: 'svard', namn: 'El chamán y el templo', vid: ['corrientes', 'riachuelo'], status: 'klar', moment: 'askstenen', langd: 'cerca de un cuarto de hora', svar: 'Ett äventyr i fem moment: floden, djungeln, lägret, templet och närstriden. El Pombero har åskstenen och byter den mot sake. Byggt.',
     kort: 'A través del río Apa entre yacarés y pirañas, por la selva, derecho a un campamento de cazadores, abajo en el templo y al final un cuerpo a cuerpo. El Pombero tiene la piedra del trueno, y tiene sed.',
     besok: { titel: 'Tamói, un viejo payé', plats: 'El viejo maestro del payé Arandú, de los montes al norte del río Apa', figur: 'halmhatt', halsning: "Mba'éichapa, che ra'y.", halsningSv: '¿Cómo estás, hijo mío? (guaraní)',
       halsningEs: '¿Cómo estás, hijo mío?', textEs: 'Lejos hacia el norte, donde el río baja de la montaña, hay una casa de piedra más vieja que los españoles. Allí está la piedra del trueno de Tupã. Los que fueron a llevársela siguen allí, y no duermen. Pero quien lleve la piedra a casa lleva el trueno consigo. Y lleven algo fuerte para beber. No lo digo por mí.',

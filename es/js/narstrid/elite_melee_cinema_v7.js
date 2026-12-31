@@ -104,7 +104,7 @@ window.EliteMelee = window.EliteMelee || {};
             ctx.save(); ctx.textAlign = 'center'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4;
             if (L.g) this.fitText(ctx, L.g, W / 2, BAR_B + 26, W - 60, 'bold {s}px Georgia', 17, '#b9e4a8');
             if (L.e) this.fitText(ctx, L.e, W / 2, BAR_B + 49, W - 60, 'italic {s}px Georgia', 15, '#f4efe6');
-            if (L.s) this.fitText(ctx, L.s.charAt(0) === '(' ? L.s : '(' + L.s + ')', W / 2, BAR_B + 70, W - 60, '{s}px Georgia', 13, '#e8b878');
+            if (L.s && window.SPRAK !== 'es') this.fitText(ctx, L.s.charAt(0) === '(' ? L.s : '(' + L.s + ')', W / 2, BAR_B + 70, W - 60, '{s}px Georgia', 13, '#e8b878');
             ctx.restore();
         },
         title(ctx, txt, sub) {
@@ -255,14 +255,14 @@ window.EliteMelee = window.EliteMelee || {};
     //  1. EL POMBERO LETAR CAÑA
     // ═════════════════════════════════════════════════════════════════════
     const POMBERO_LINES_EXTRA = [
-        /*14*/ { g: '*BUUUUUUUUH*', e: '(Sopla dentro del cráneo como si fuera un cuerno. Hace eco. Está vacío.)', s: 'Han blåser i skallen som i ett lur. Det ekar. Den är tom.' },
-        /*15*/ { g: '"¿Mba\'e piko kóva?"', e: '"¿Una cuchara? ¿Quién [CARAJO] se lleva una cuchara a la tumba?"', s: 'En sked? Vem i [HELVETE] tar med sig en sked i graven?' },
-        /*16*/ { g: '"...Isabel..."', e: '"«Mi querida Isabel: volveré rico antes del verano.» ...*snif*"', s: '"Min älskade Isabel: jag kommer hem rik före sommaren." ...snyft' },
-        /*17*/ { g: '*snif* "...Pobre gallego."', e: '"Nunca volviste, ¿eh? Cuatrocientos años de verano, desgraciado."', s: 'Du kom aldrig hem, va? Fyrahundra år lång sommar, din stackare.' },
-        /*18*/ { g: '*ÑAKÃ* "...iporã."', e: '"Un diente de oro. Este me lo quedo. Por las molestias."', s: 'En guldtand. Den behåller jag. För besväret.' },
-        /*19*/ { g: '"¡Puaj!"', e: '"¿Y esto? ¿Un corazón? Más seco que una pasa de uva. Ni sangre tiene, el [██████]."', s: 'Och det här? Ett hjärta? Torrare än ett russin. Inte ens blod har han, den [██████].' },
-        /*20*/ { g: '"¡¡KÁÑA!! ¡¡CHE KÁÑA!!"', e: '"¡¡LA BOTA!! ¡¡SABÍA QUE LA TENÍAS ESCONDIDA, LADRÓN!!"', s: 'FLASKAN!! JAG VISSTE ATT DU HADE GÖMT DEN, TJUV!!' },
-        /*21*/ { g: '...', e: '(Una sola gota.)', s: 'En enda droppe.' }
+        /*14*/ { g: '*BUUUUUUUUH*', e: '(Sopla dentro del cráneo como si fuera un cuerno. Hace eco. Está vacío.)', s: 'Sopla dentro del cráneo como si fuera un cuerno. Hace eco. Está vacío.' },
+        /*15*/ { g: '"¿Mba\'e piko kóva?"', e: '"¿Una cuchara? ¿Quién [CARAJO] se lleva una cuchara a la tumba?"', s: '"¿Una cuchara? ¿Quién [CARAJO] se lleva una cuchara a la tumba?"' },
+        /*16*/ { g: '"...Isabel..."', e: '"«Mi querida Isabel: volveré rico antes del verano.» ...*snif*"', s: '"«Mi querida Isabel: volveré rico antes del verano.» ...*snif*"' },
+        /*17*/ { g: '*snif* "...Pobre gallego."', e: '"Nunca volviste, ¿eh? Cuatrocientos años de verano, desgraciado."', s: 'Nunca volviste a casa, ¿eh? Cuatrocientos años de verano... pobre gallego.' },
+        /*18*/ { g: '*ÑAKÃ* "...iporã."', e: '"Un diente de oro. Este me lo quedo. Por las molestias."', s: 'Un diente de oro. Este me lo quedo. Por las molestias.' },
+        /*19*/ { g: '"¡Puaj!"', e: '"¿Y esto? ¿Un corazón? Más seco que una pasa de uva. Ni sangre tiene, el [██████]."', s: '"¿Y esto? ¿Un corazón? Más seco que una pasa de uva. Ni sangre tiene, el [██████]."' },
+        /*20*/ { g: '"¡¡KÁÑA!! ¡¡CHE KÁÑA!!"', e: '"¡¡LA BOTA!! ¡¡SABÍA QUE LA TENÍAS ESCONDIDA, LADRÓN!!"', s: '"¡¡LA BOTA!! ¡¡SABÍA QUE LA TENÍAS ESCONDIDA, LADRÓN!!"' },
+        /*21*/ { g: '...', e: '(Una sola gota.)', s: 'Una sola gota.' }
     ];
 
     // Föremål han hittar: ritas i handen eller i luften när de kastas
@@ -654,50 +654,50 @@ window.EliteMelee = window.EliteMelee || {};
             { t: 2.0, run: () => {
                 S.pomberoSkullOpen = true; S.pomberoLine = 1; ps().lidT = 0;
                 S.playBoneCrunch(true); S.playCensorBeep(0.32); S.camShake = 18;
-                S.addLog('💀🔍 [KRANIET ÖPPNAS]: El Pombero bänder upp skalltaket som locket på en burk.', '#ff5252');
+                S.addLog('💀🔍 [SE ABRE EL CRÁNEO]: El Pombero levanta la tapa como la de una lata.', '#ff5252');
             } },
-            { t: 4.6, run: () => { ps().held = 'skull_shake'; ps().heldT = 0; ps().holdFor = 2.0; S.addLog('🪲 Han vänder på skallen och skakar. Ut ramlar en död skalbagge och lite damm.', '#ffcc80'); } },
+            { t: 4.6, run: () => { ps().held = 'skull_shake'; ps().heldT = 0; ps().holdFor = 2.0; S.addLog('🪲 Da vuelta el cráneo y lo sacude. Caen un escarabajo muerto y un poco de polvo.', '#ffcc80'); } },
             { t: 5.4, run: () => { ps().tossed.push({ kind: 'beetle', x: 250, y: 312, vx: -30, vy: -60, rot: 0, vr: 6, t: 0 }); } },
             { t: 7.0, run: () => { S.pomberoLine = 2; S.pomberoPauseUntil = 9; S.playBoneCrunch(false); setTimeout(() => S.playBoneCrunch(false), 220); } },
-            { t: 9.0, run: () => { S.pomberoLine = 14; ps().horn = 0; SFX.horn(S); S.addLog('📯 [BUUUUH]: Han blåser i skallen som i ett lur. Det ekar tomt i hela katakomben.', '#ffcc80'); } },
+            { t: 9.0, run: () => { S.pomberoLine = 14; ps().horn = 0; SFX.horn(S); S.addLog('📯 [BUUUUH]: Sopla en el cráneo como en un cuerno. El eco vacío recorre toda la catacumba.', '#ffcc80'); } },
             { t: 11.5, run: () => { S.pomberoLine = 3; S.pomberoGrinUntil = 15; S.speakLine && S.speakLine('je, je, je...', 'es-PY', 0.2, 0.7); } },
-            { t: 13.0, run: rib(1, 4, '🦴 [REVBEN #1]: *KNAK!* Det går av med ett skarpt knäck. Han slänger halvan över axeln. "¡Nde rakóre!"', true, 'shoulder') },
-            { t: 15.0, run: find('spoon', 15, '🥄 [FYND #1]: En rostig sked från 1540-talet. Han kastar den över axeln.', 1.5) },
-            { t: 17.0, run: () => { S.pomberoLine = 5; S.pomberoPauseUntil = 19.5; S.playCigarettePuff(); ps().blowSmoke = 1.6; S.addLog('🚬 [BLOSS]: Han blåser ut röken rakt ner i bröstkorgen. "Ingen brådska."', '#ffd54f'); } },
-            { t: 19.5, run: rib(2, 6, '🦴 [REVBEN #2]: *KRAAK!* Benet brister. Halvan lägger han nonchalant åt sidan, som om det vore en servett. "¿Dónde metiste mi Caña?"', true, 'aside') },
-            { t: 21.5, run: () => { find('letter', 16, '💌 [FYND #2]: Ett kärleksbrev, aldrig skickat: "Min älskade Isabel..." El Pombero läser. Han snyftar.', 4.6)(); SFX.paper(S); } },
+            { t: 13.0, run: rib(1, 4, '🦴 [COSTILLA N.º 1]: *¡CRAC!* Se quiebra con un chasquido seco. Tira la mitad por encima del hombro. «¡Nde rakóre!»', true, 'shoulder') },
+            { t: 15.0, run: find('spoon', 15, '🥄 [HALLAZGO N.º 1]: Una cuchara oxidada de la década de 1540. La tira por encima del hombro.', 1.5) },
+            { t: 17.0, run: () => { S.pomberoLine = 5; S.pomberoPauseUntil = 19.5; S.playCigarettePuff(); ps().blowSmoke = 1.6; S.addLog('🚬 [PITADA]: Echa el humo derecho dentro del tórax. «Sin apuro».', '#ffd54f'); } },
+            { t: 19.5, run: rib(2, 6, '🦴 [COSTILLA N.º 2]: *¡CRAAC!* El hueso cede. Deja la mitad a un lado, como si fuera una servilleta. «¿Dónde metiste mi caña?»', true, 'aside') },
+            { t: 21.5, run: () => { find('letter', 16, '💌 [HALLAZGO N.º 2]: Una carta de amor, nunca enviada: «Mi querida Isabel...» El Pombero lee. Se le escapa un sollozo.', 4.6)(); SFX.paper(S); } },
             { t: 24.4, run: () => { ps().tearT = 0; } },
             { t: 26.0, run: () => { S.pomberoLine = 17; } },
-            { t: 27.5, run: rib(3, 7, '🦴 [REVBEN #3]: *KNAK!* Han granskar den vassa brottändan, flinar – och petar sig i tänderna med den.', false, 'tooth') },
+            { t: 27.5, run: rib(3, 7, '🦴 [COSTILLA N.º 3]: *¡CRAC!* Examina la punta filosa, sonríe y se escarba los dientes con ella.', false, 'tooth') },
             { t: 29.5, run: () => { S.pomberoLine = 8; S.pomberoGrinUntil = 32; S.playTendonSnap && S.playTendonSnap(); } },
-            { t: 31.0, run: rib(4, 9, '🦴 [REVBEN #4]: *KRRRAK!* Han knäcker halvan i två till med tummen och slänger bitarna åt var sitt håll. "¡Ndaipóri mba\'eve gueteri!"', true, 'break2') },
+            { t: 31.0, run: rib(4, 9, '🦴 [COSTILLA N.º 4]: *¡CRRRAC!* Parte la mitad en dos con el pulgar y tira los pedazos cada uno para su lado. «¡Ndaipóri mba\'eve gueteri!»', true, 'break2') },
 
             // ───────────── RÖKPAUSEN ─────────────
             { t: BREAK_AT, run: () => {
                 const st = ps(); st.held = null; st.standTarget = 1;
                 S.pomberoLine = 28; S.pomberoGrinUntil = 0;
                 S.playTendonSnap && S.playTendonSnap(); S.camShake = 5;
-                S.addLog('🧍 [PAUS]: El Pombero reser sig, knäpper ryggen med ett ljud som en trasig dörr och suckar tungt.', '#ffd54f');
+                S.addLog('🧍 [PAUSA]: El Pombero se levanta, se hace sonar la espalda como una puerta rota y suspira hondo.', '#ffd54f');
             } },
             { t: BREAK_AT + 1.8, run: () => {
                 const st = ps(); st.cigBig = true; st.cigLit = true; SFX.match(S); st.puff = 1.4;
-                S.addLog('🚬 Han plockar fram en cigarr stor som en underarm och tänder den med eftertryck.', '#ffd54f');
+                S.addLog('🚬 Saca un cigarro grande como un antebrazo y lo enciende con énfasis.', '#ffd54f');
             } },
             { t: BREAK_AT + 3.4, run: () => { const st = ps(); st.puff = 1.8; st.blowUp = 2.4; S.playCigarettePuff && S.playCigarettePuff(); } },
-            { t: BREAK_AT + 5.4, run: () => { S.pomberoLine = 29; S.addLog('💨 "Den här kommer från Kuba, din stackare."', '#ffd54f'); } },
+            { t: BREAK_AT + 5.4, run: () => { S.pomberoLine = 29; S.addLog('💨 «Este viene de Cuba, pobre diablo».', '#ffd54f'); } },
             { t: BREAK_AT + 8.0, run: () => { const st = ps(); st.puff = 1.8; st.blowUp = 2.8; st.ring = 0; S.playCigarettePuff && S.playCigarettePuff(); } },
-            { t: BREAK_AT + 9.4, run: () => { S.pomberoLine = 30; ps().philo = true; S.addLog('🧠 [VISDOM]: Han blickar upp mot katakombens tak och förklarar livets mening för ett lik.', '#b39ddb'); } },
-            { t: BREAK_AT + 13.0, run: () => { S.pomberoLine = 31; ps().philo = false; ps().stomp = 0; SFX.squelch(S); S.camShake = 9; S.addLog('🥾 Han sparkar till liket i sidan. "Inte ens ett tack!"', '#ff8a65'); } },
-            { t: BREAK_AT + 15.2, run: () => { const st = ps(); S.pomberoLine = 32; st.standTarget = 0; st.dig = 1.0; S.addLog('⚒️ "Nåväl. Tillbaka till arbetet." Han sätter sig på huk igen.', '#ffd54f'); } },
+            { t: BREAK_AT + 9.4, run: () => { S.pomberoLine = 30; ps().philo = true; S.addLog('🧠 [SABIDURÍA]: Mira el techo de la catacumba y le explica el sentido de la vida a un cadáver.', '#b39ddb'); } },
+            { t: BREAK_AT + 13.0, run: () => { S.pomberoLine = 31; ps().philo = false; ps().stomp = 0; SFX.squelch(S); S.camShake = 9; S.addLog('🥾 Le da un puntapié al cadáver. «¡Ni las gracias!»', '#ff8a65'); } },
+            { t: BREAK_AT + 15.2, run: () => { const st = ps(); S.pomberoLine = 32; st.standTarget = 0; st.dig = 1.0; S.addLog('⚒️ «Bueno. A trabajar de nuevo». Vuelve a ponerse en cuclillas.', '#ffd54f'); } },
             // ── efter pausen: fler fynd, och de blir inte mindre märkliga ──
-            { t: BREAK_AT + 17.4, run: () => { find('sock', 33, '🧦 [FYND #3]: En strumpa. En enda. Randig. Med hål på stortån.', 2.5)(); SFX.paper(S); } },
-            { t: BREAK_AT + 21.0, run: () => { find('duck', 34, '🦆 [FYND #4]: En gul gummianka. Den piper. I en conquistadors bröstkorg. Han ställer inga frågor.', 2.6)(); S.playSqueak && S.playSqueak(); } },
+            { t: BREAK_AT + 17.4, run: () => { find('sock', 33, '🧦 [HALLAZGO N.º 3]: Un calcetín. Uno solo. A rayas. Con un agujero en el dedo gordo.', 2.5)(); SFX.paper(S); } },
+            { t: BREAK_AT + 21.0, run: () => { find('duck', 34, '🦆 [HALLAZGO N.º 4]: Un patito de goma amarillo. Chilla. En el pecho de un conquistador. Él no pregunta nada.', 2.6)(); S.playSqueak && S.playSqueak(); } },
 
-            { t: SH(33.0), run: () => { find('tooth', 18, '🦷 [FYND #5]: En guldtand. Han biter i den för att se att den är äkta – och stoppar den i hattbandet.', 2.3)(); } },
+            { t: SH(33.0), run: () => { find('tooth', 18, '🦷 [HALLAZGO N.º 5]: Un diente de oro. Lo muerde para ver si es de verdad y se lo guarda en la cinta del sombrero.', 2.3)(); } },
             { t: SH(34.0), run: () => SFX.bite(S) },
             { t: SH(35.8), run: () => { S.pomberoLine = 10; S.pomberoPauseUntil = SH(37.2); SFX.squelch(S); S.camShake = 8; ps().dig = 1.2; } },
-            { t: SH(37.2), run: () => { find('heart', 19, '🫀 [FYND #6]: Ett hjärta, intorkat som ett russin. Han luktar på det och slänger det.', 1.4)(); } },
-            { t: SH(39.6), run: rib(5, 11, '🦴 [REVBEN #5]: *KRAAAK!* Han pekar med sin halva på liket som med en pekpinne. "...¡¿MBA\'EVE?!"', true, 'point') },
+            { t: SH(37.2), run: () => { find('heart', 19, '🫀 [HALLAZGO N.º 6]: Un corazón, seco como una pasa de uva. Lo huele y lo tira.', 1.4)(); } },
+            { t: SH(39.6), run: rib(5, 11, '🦴 [COSTILLA N.º 5]: *¡CRAAAC!* Señala al cadáver con la mitad, como con un puntero. «...¡¿MBA\'EVE?!»', true, 'point') },
             { t: SH(41.0), run: () => {
                 S.pomberoHeroReact = true;
                 const hKey = S.hero ? S.hero.key : 'bloom';
@@ -706,7 +706,7 @@ window.EliteMelee = window.EliteMelee || {};
             { t: SH(44.0), run: () => {
                 S.pomberoHeroReact = false; S.pomberoLine = 20; ps().held = 'flask'; ps().heldT = 0; ps().holdFor = 99; ps().triumph = 0;
                 SFX.sting(S); S.camShake = 6;
-                S.cinemaBanner = '🍶 ¡LA BOTA!'; S.addLog('🍶‼️ [FYND #7]: Längst in, under det sista revbenet: en läderflaska!', '#69f0ae');
+                S.cinemaBanner = '🍶 ¡LA BOTA!'; S.addLog('🍶‼️ [HALLAZGO N.º 7]: Al fondo de todo, debajo de la última costilla: ¡una bota de cuero!', '#69f0ae');
             } },
             { t: SH(46.6), run: () => { ps().held = 'flask_open'; SFX.uncork(S); ps().drink = 0; ps().hatFall = 0; } },
             { t: SH(47.6), run: () => { S.pomberoLine = 21; ps().drop = 0; } },
@@ -716,13 +716,13 @@ window.EliteMelee = window.EliteMelee || {};
                 ps().tossed.push({ kind: 'flask_open', x: 470, y: 150, vx: 30, vy: 20, rot: 0.4, vr: 2, t: 0 });
                 S.speakLine && S.speakLine("Mba'eve...", 'es-PY', 0.2, 0.6);
                 S.cinemaBanner = '';
-                S.addLog('😔 [EN DROPPE]: En enda droppe. Cigarren hänger. "...Ni una gota."', '#b0bec5');
+                S.addLog('😔 [UNA GOTA]: Una sola gota. El cigarro le cuelga. «...Ni una gota».', '#b0bec5');
             } },
             { t: SH(54.5), run: () => {
                 S.pomberoLine = 13; ps().sad = false; ps().rage = 0; ps().hatFall = -1; // smäller på sig hatten igen
                 S.playCensorBeep(0.4); S.camShake = 22;
                 S.speakLine && S.speakLine('Nde mondaha!', 'es-PY', 0.15, 0.7);
-                S.addLog('😡🔥 [RASERIET]: Han fimpar cigarren mot ett revben och vänder sig mot dig.', '#ff5252');
+                S.addLog('😡🔥 [LA FURIA]: Apaga el cigarro contra una costilla y se vuelve hacia ti.', '#ff5252');
             } },
             { t: SH(55.6), run: () => { ps().cigLit = false; SFX.noise(S, 0.3, 'highpass', 4000, 2000, 0.2); } }
         ];
@@ -743,7 +743,7 @@ window.EliteMelee = window.EliteMelee || {};
             this.speakLine && this.speakLine('Moõpa oĩ che káña, nde mondaha!', 'es-PY', 0.25, 0.78);
             this.cinemaBanner = '🚬 ¡EL POMBERO BUSCA SU CAÑA!';
             this.cinemaSubBanner = '';
-            this.addLog('🚬👹 [EL POMBERO]: Han sätter sig på huk över den ryckande conquistadoren och tänder en cigarr. Han har ingen brådska.', '#ffd54f');
+            this.addLog('🚬👹 [EL POMBERO]: Se pone en cuclillas sobre el conquistador que se sacude y enciende un cigarro. No tiene ningún apuro.', '#ffd54f');
         },
         _buildPomberoEvents: function () { return buildPomberoTimeline(this); },
 
@@ -817,7 +817,7 @@ window.EliteMelee = window.EliteMelee || {};
                 this.enemy = this.createGauntletEnemy('pombero_boss');
                 this.enemy.injuries.bloodCoat = 0.85;
                 this.usurper = null; this.cinemaBanner = ''; this.cinemaSubBanner = ''; this.phase = 'fighting';
-                this.addLog('👹🔥 SLUTSTRID: El Pombero hittade bara en droppe Caña. Nu ger han sig på DIG! Besegra honom så bjuder Sensei Takeda på Sake.', '#ffd54f');
+                this.addLog('👹🔥 COMBATE FINAL: El Pombero encontró una sola gota de caña. ¡Ahora va por TI! Véncelo y Sensei Takeda convida sake.', '#ffd54f');
                 this.updateTopBars();
             }
         },
@@ -1003,16 +1003,16 @@ window.EliteMelee = window.EliteMelee || {};
     const { FX, SFX, rng, blobPath, limb, bone, catacomb, lightPass, lerp, ease, clamp, W, BAR_T, BAR_B, TAU } = C;
 
     const LINES = [
-        /*0*/ { g: '"Y ahora... la marca del vencedor."', e: '(El hidalgo se planta sobre el vencido, como dicta la tradición.)', s: '"Och nu... segrarens märke." Hidalgon ställer sig över den besegrade, som traditionen bjuder.' },
-        /*1*/ { g: '*ÑIIIK* *ÑIIIK* *ÑIIIK*', e: '(La bragueta de acero lleva cuatrocientos años oxidada.)', s: 'Stålbraguetan har suttit fastrostad i fyrahundra år.' },
-        /*2*/ { g: '*¡CLANG!*', e: '"¡Por fin, coño!"', s: '"Äntligen, för fan!"' },
-        /*3*/ { g: '...', e: '(Grillos.)', s: '(Syrsor.)' },
-        /*4*/ { g: '*pfff*', e: '(Sale un poquito de polvo.)', s: '(Det kommer lite damm.)' },
-        /*5*/ { g: '"¿Qué...?"', e: '(Los calzones del siglo XVI se deshacen en polvo.)', s: 'Byxorna från 1500-talet förvandlas till damm.' },
-        /*6*/ { g: '...', e: '(Una polilla sale volando. Vivía allí desde 1611.)', s: 'En mal flyger ut. Den har bott där sedan 1611.' },
-        /*7*/ { g: '...', e: '(Una araña lo saluda desde su tela.)', s: 'En spindel vinkar från sitt nät.' },
-        /*8*/ { g: '"...Mierda."', e: '', s: '"...Skit också."' },
-        /*9*/ { g: '*clank*', e: '(Se vuelve a poner la bragueta. Con dignidad.)', s: 'Han sätter tillbaka braguetan. Med värdighet.' }
+        /*0*/ { g: '"Y ahora... la marca del vencedor."', e: '(El hidalgo se planta sobre el vencido, como dicta la tradición.)', s: '(El hidalgo se planta sobre el vencido, como dicta la tradición.)' },
+        /*1*/ { g: '*ÑIIIK* *ÑIIIK* *ÑIIIK*', e: '(La bragueta de acero lleva cuatrocientos años oxidada.)', s: 'La bragueta de acero lleva cuatrocientos años oxidada.' },
+        /*2*/ { g: '*¡CLANG!*', e: '"¡Por fin, coño!"', s: '"¡Por fin, coño!"' },
+        /*3*/ { g: '...', e: '(Grillos.)', s: '(Grillos.)' },
+        /*4*/ { g: '*pfff*', e: '(Sale un poquito de polvo.)', s: '(Sale un poquito de polvo.)' },
+        /*5*/ { g: '"¿Qué...?"', e: '(Los calzones del siglo XVI se deshacen en polvo.)', s: 'Los calzones del siglo dieciséis se deshacen en polvo.' },
+        /*6*/ { g: '...', e: '(Una polilla sale volando. Vivía allí desde 1611.)', s: 'Una polilla sale volando. Vivía allí desde mil seiscientos once.' },
+        /*7*/ { g: '...', e: '(Una araña lo saluda desde su tela.)', s: 'Una araña lo saluda desde su tela.' },
+        /*8*/ { g: '"...Mierda."', e: '', s: '«...Mierda».' },
+        /*9*/ { g: '*clank*', e: '(Se vuelve a poner la bragueta. Con dignidad.)', s: 'Se vuelve a poner la bragueta. Con dignidad.' }
     ];
 
     const SIDE_LEN = 7.2, FRONT_LEN = 11.2;

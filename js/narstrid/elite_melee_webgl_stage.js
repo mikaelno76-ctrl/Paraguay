@@ -1025,7 +1025,7 @@ window.EliteMelee = window.EliteMelee || {};
                 ctx.font = 'italic 16px Georgia'; ctx.fillStyle = '#ffffff';
                 ctx.fillText('🇪🇸 [SUBTÍTULOS]: ' + L.e, w * 0.5, h - 48);
                 ctx.font = '13px monospace'; ctx.fillStyle = '#ffcc80';
-                ctx.fillText('(SVENSKA: ' + L.s + ')', w * 0.5, h - 24);
+                if (window.SPRAK !== 'es') ctx.fillText('(SVENSKA: ' + L.s + ')', w * 0.5, h - 24);      // på spanska räcker undertexten ovanför
                 ctx.restore();
 
                 if (this.pomberoHeroReact && this.drawHeroReactionPiP) {

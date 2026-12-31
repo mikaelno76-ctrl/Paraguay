@@ -104,7 +104,7 @@ window.EliteMelee = window.EliteMelee || {};
             ctx.save(); ctx.textAlign = 'center'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4;
             if (L.g) this.fitText(ctx, L.g, W / 2, BAR_B + 26, W - 60, 'bold {s}px Georgia', 17, '#b9e4a8');
             if (L.e) this.fitText(ctx, L.e, W / 2, BAR_B + 49, W - 60, 'italic {s}px Georgia', 15, '#f4efe6');
-            if (L.s) this.fitText(ctx, L.s.charAt(0) === '(' ? L.s : '(' + L.s + ')', W / 2, BAR_B + 70, W - 60, '{s}px Georgia', 13, '#e8b878');
+            if (L.s && window.SPRAK !== 'es') this.fitText(ctx, L.s.charAt(0) === '(' ? L.s : '(' + L.s + ')', W / 2, BAR_B + 70, W - 60, '{s}px Georgia', 13, '#e8b878');
             ctx.restore();
         },
         title(ctx, txt, sub) {

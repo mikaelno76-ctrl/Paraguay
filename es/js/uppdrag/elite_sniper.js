@@ -49,7 +49,7 @@ window.EliteSniper = {
             <div style="display:flex; gap:20px; height:100%;">
                 <div style="flex:1;">
                     <h2 style="color:#c9a227;">FRANCOTIRADOR – ${s.name || 'Elena'}</h2>
-                    <p>Fas: ${this.phase.toUpperCase()}</p>
+                    <p>Fase: ${this.phase.toUpperCase()}</p>
                     <p>Avance: ${Math.floor(this.progress)}%</p>
                     <p>Descubierta: ${Math.floor(this.detection)}%</p>
                     <p>Tiros: ${this.shots}/${this.maxShots} | Impactos: ${this.hits}</p>

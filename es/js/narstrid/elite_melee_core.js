@@ -24,12 +24,12 @@ Object.assign(window.EliteMelee, {
         }
         if (stage === 'soldiers') {
             const upp = !!(window.Arkad && window.Arkad.uppdrag), isArg = (!upp || window.Arkad.blandat) && Math.random() < 0.5, num = this.gauntlet.soldierKills + 1;
-            return { type: 'assassin', nation: isArg ? 'arg' : 'bra', name: (isArg ? 'Argentinsk Spejare' : upp ? 'Cazador brasileño' : 'Brasiliansk Corta-Gargantas') + ' (#' + num + '/' + this.gauntlet.soldierTarget + ')', x: 640, y: 432, hp: 68, maxHp: 68, pose: 'idle', poseTimer: 0, aiCooldown: 0.85, facing: -1, injuries: this.freshInjuries() };
+            return { type: 'assassin', nation: isArg ? 'arg' : 'bra', name: (isArg ? 'Explorador argentino' : upp ? 'Cazador brasileño' : 'Cortagargantas brasileño') + ' (#' + num + '/' + this.gauntlet.soldierTarget + ')', x: 640, y: 432, hp: 68, maxHp: 68, pose: 'idle', poseTimer: 0, aiCooldown: 0.85, facing: -1, injuries: this.freshInjuries() };
         } else if (stage === 'conquistadors') {
             const num = this.gauntlet.conquistadorKills + 1;
-            return { type: 'skeleton', nation: 'esp', name: 'Odöd Spansk Conquistador [' + num + '/' + this.gauntlet.conquistadorTarget + ']', x: 620, y: 432, hp: 125, maxHp: 125, pose: 'idle', poseTimer: 0, aiCooldown: 0.78, facing: -1, injuries: this.freshInjuries() };
+            return { type: 'skeleton', nation: 'esp', name: 'Conquistador español no muerto [' + num + '/' + this.gauntlet.conquistadorTarget + ']', x: 620, y: 432, hp: 125, maxHp: 125, pose: 'idle', poseTimer: 0, aiCooldown: 0.78, facing: -1, injuries: this.freshInjuries() };
         } else {
-            return { type: 'pombero', nation: 'myth', name: '👹 BOSS: EL POMBERO (Nattens Väktare)', x: 615, y: 432, hp: 220, maxHp: 220, pose: 'idle', poseTimer: 0, aiCooldown: 0.65, facing: -1, injuries: this.freshInjuries() };
+            return { type: 'pombero', nation: 'myth', name: '👹 JEFE: EL POMBERO (guardián de la noche)', x: 615, y: 432, hp: 220, maxHp: 220, pose: 'idle', poseTimer: 0, aiCooldown: 0.65, facing: -1, injuries: this.freshInjuries() };
         }
     },
 
@@ -53,7 +53,7 @@ Object.assign(window.EliteMelee, {
 
         this.buildOverlayUI();
         this.bindKeys();
-        this.addLog('💀 GAUNTLET STARTAD: Använd testknapparna i toppen för att se alla nya scener direkt!', '#ffd54f');
+        this.addLog('💀 GAUNTLET EN MARCHA: ¡Usa los botones de prueba de arriba para ver todas las escenas nuevas!', '#ffd54f');
         this.lastTime = performance.now();
         this.loop(this.lastTime);
     },
@@ -85,22 +85,22 @@ Object.assign(window.EliteMelee, {
                     <div style="position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap;z-index:5;">
                         <button onclick="EliteMelee.switchFighter('bloom')" style="padding:3px 7px;font-size:0.71rem;background:#1b2836;color:#fff;cursor:pointer;">🥊 Bloom (Sundar-bryn)</button>
                         <button onclick="EliteMelee.switchFighter('gomez')" style="padding:3px 7px;font-size:0.71rem;background:#4a1515;color:#fff;cursor:pointer;">🗡️ Gómez (Tjej-diss)</button>
-                        <button onclick="EliteMelee.triggerUsurperTakeover('conquistador')" style="padding:3px 7px;font-size:0.71rem;background:#37474f;color:#80deea;cursor:pointer;font-weight:bold;">🎬 1. Zombie Skräck-CloseUp</button>
-                        <button onclick="EliteMelee.startPomberoCanaSearchCutscene()" style="padding:3px 7px;font-size:0.71rem;background:#311b92;color:#ffd54f;cursor:pointer;font-weight:bold;">🚬 2. Pombero Caña & Guaraní</button>
-                        <button onclick="EliteMelee.startPomberoSakeDiplomacyCutscene()" style="padding:3px 7px;font-size:0.71rem;background:#1b5e20;color:#fff;cursor:pointer;font-weight:bold;">🍶 3. Takedas Sake-Deal</button>
-                        <button onclick="EliteMelee.triggerConquistadorGutRipDemo()" style="padding:3px 7px;font-size:0.71rem;background:#4a0000;color:#ffd54f;cursor:pointer;font-weight:bold;">🚽 4. Långsam Piss + Mierda</button>
+                        <button onclick="EliteMelee.triggerUsurperTakeover('conquistador')" style="padding:3px 7px;font-size:0.71rem;background:#37474f;color:#80deea;cursor:pointer;font-weight:bold;">🎬 1. Zombi, primer plano de terror</button>
+                        <button onclick="EliteMelee.startPomberoCanaSearchCutscene()" style="padding:3px 7px;font-size:0.71rem;background:#311b92;color:#ffd54f;cursor:pointer;font-weight:bold;">🚬 2. Pombero, caña y guaraní</button>
+                        <button onclick="EliteMelee.startPomberoSakeDiplomacyCutscene()" style="padding:3px 7px;font-size:0.71rem;background:#1b5e20;color:#fff;cursor:pointer;font-weight:bold;">🍶 3. El trato del sake de Takeda</button>
+                        <button onclick="EliteMelee.triggerConquistadorGutRipDemo()" style="padding:3px 7px;font-size:0.71rem;background:#4a0000;color:#ffd54f;cursor:pointer;font-weight:bold;">🚽 4. Meada lenta + Mierda</button>
                         <button onclick="EliteMelee.startAmputationDemo()" style="padding:3px 7px;font-size:0.71rem;background:#5d0000;color:#fff;cursor:pointer;font-weight:bold;">✂️ 5. Amputation</button>
-                        <button onclick="EliteMelee.demoUsurper(0)" style="padding:3px 7px;font-size:0.71rem;background:#263238;color:#e0e0e0;cursor:pointer;font-weight:bold;">🦴 6. Ryggrad ut</button>
-                        <button onclick="EliteMelee.demoUsurper(1)" style="padding:3px 7px;font-size:0.71rem;background:#4a0010;color:#fff;cursor:pointer;font-weight:bold;">🫀 7. Hjärtat ut</button>
-                        <button onclick="EliteMelee.demoUsurper(3)" style="padding:3px 7px;font-size:0.71rem;background:#4a1a2a;color:#fff;cursor:pointer;font-weight:bold;">🩸 8. Tarmar ut</button>
+                        <button onclick="EliteMelee.demoUsurper(0)" style="padding:3px 7px;font-size:0.71rem;background:#263238;color:#e0e0e0;cursor:pointer;font-weight:bold;">🦴 6. Columna afuera</button>
+                        <button onclick="EliteMelee.demoUsurper(1)" style="padding:3px 7px;font-size:0.71rem;background:#4a0010;color:#fff;cursor:pointer;font-weight:bold;">🫀 7. Corazón afuera</button>
+                        <button onclick="EliteMelee.demoUsurper(3)" style="padding:3px 7px;font-size:0.71rem;background:#4a1a2a;color:#fff;cursor:pointer;font-weight:bold;">🩸 8. Tripas afuera</button>
                     </div>
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px;">
-                    <button onmousedown="EliteMelee.step(-45)" style="padding:10px;background:#2b2018;color:#fff;font-weight:bold;">◄ BAKÅT</button>
+                    <button onmousedown="EliteMelee.step(-45)" style="padding:10px;background:#2b2018;color:#fff;font-weight:bold;">◄ ATRÁS</button>
                     <button onmousedown="EliteMelee.step(45)" style="padding:10px;background:#2b2018;color:#fff;font-weight:bold;">ADELANTE ►</button>
                     <button onmousedown="EliteMelee.performAttack('punch')" style="padding:10px;background:#8b0000;color:#fff;font-weight:bold;">👊 PUÑO [A]</button>
                     <button onmousedown="EliteMelee.performAttack('kick')" style="padding:10px;background:#b71c1c;color:#fff;font-weight:bold;">🦵 PATADA [S]</button>
-                    <button onmousedown="EliteMelee.performAttack('grapple')" style="padding:10px;background:#4a148c;color:#fff;font-weight:bold;">🦴 BRYT BEN [D]</button>
+                    <button onmousedown="EliteMelee.performAttack('grapple')" style="padding:10px;background:#4a148c;color:#fff;font-weight:bold;">🦴 ROMPER PIERNA [D]</button>
                     <button id="mk-btn-fatality" onmousedown="EliteMelee.performAttack('fatality')" style="padding:10px;background:#212121;color:#ffd54f;font-weight:bold;">💀 LIQUIDAR [X]</button>
                 </div>
                 <div id="mk-log-strip" style="background:#0a0605;border:1px solid #3d221c;padding:8px;margin-top:8px;height:74px;overflow-y:auto;font-family:monospace;font-size:0.82rem;"></div>
@@ -145,7 +145,7 @@ Object.assign(window.EliteMelee, {
     },
 
     triggerConquistadorGutRipDemo: function() {
-        this.enemy.type = 'skeleton'; this.enemy.name = 'Odöd Spansk Conquistador';
+        this.enemy.type = 'skeleton'; this.enemy.name = 'Conquistador español no muerto';
         this.hero.x = this.enemy.x - 115; this.hero.hp = 1;
         this.executeEnemyFatalitySequence();
     },

@@ -58,10 +58,10 @@ window.EliteMelee = window.EliteMelee || {};
             }
             if (btn) {
                 if (this.webglMode === 'full3d') {
-                    btn.textContent = '💀 3D-Oljemålnings-Modeller: PÅ';
+                    btn.textContent = '💀 Modelos 3D al óleo: SÍ';
                     btn.style.background = '#b71c1c';
                 } else {
-                    btn.textContent = '🖼️ 2D Klassisk: PÅ';
+                    btn.textContent = '🖼️ 2D clásico: SÍ';
                     btn.style.background = '#37474f';
                 }
             }
@@ -165,7 +165,7 @@ window.EliteMelee = window.EliteMelee || {};
                 if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
                 else if (THREE.sRGBEncoding !== undefined) renderer.outputEncoding = THREE.sRGBEncoding;
             } catch (err) {
-                console.warn('WebGL fallback till 2D:', err);
+                console.warn('WebGL no disponible, vuelta a 2D:', err);
                 glCanvas.remove();
                 this.webglEnabled = false;
                 return;
@@ -1025,7 +1025,7 @@ window.EliteMelee = window.EliteMelee || {};
                 ctx.font = 'italic 16px Georgia'; ctx.fillStyle = '#ffffff';
                 ctx.fillText('🇪🇸 [SUBTÍTULOS]: ' + L.e, w * 0.5, h - 48);
                 ctx.font = '13px monospace'; ctx.fillStyle = '#ffcc80';
-                ctx.fillText('(ESPAÑOL: ' + L.s + ')', w * 0.5, h - 24);
+                if (window.SPRAK !== 'es') ctx.fillText('(ESPAÑOL: ' + L.s + ')', w * 0.5, h - 24);      // på spanska räcker undertexten ovanför
                 ctx.restore();
 
                 if (this.pomberoHeroReact && this.drawHeroReactionPiP) {
@@ -1047,12 +1047,12 @@ window.EliteMelee = window.EliteMelee || {};
                     ctx.font = 'bold 18px serif'; ctx.fillStyle = '#ffd54f';
                     ctx.fillText('🏮 SENSEI TAKEDA: 「待て、精霊よ… 日本の銘酒『酒』(Sake)がある。これをやろう。」', w * 0.5, h - 76);
                     ctx.font = 'italic 16px Georgia'; ctx.fillStyle = '#ffffff';
-                    ctx.fillText('"Hörru, jag har faktiskt en flaska med Sake från Japan. Du kan få den i utbyte mot åskstenen."', w * 0.5, h - 46);
+                    ctx.fillText('«Oye, tengo una botella de sake del Japón. Te la doy a cambio de la piedra del trueno».', w * 0.5, h - 46);
                 } else {
                     ctx.font = 'bold 18px Georgia'; ctx.fillStyle = '#69f0ae';
-                    ctx.fillText('👹 EL POMBERO [GUARANÍ]: "¡Iporãiterei! ¡Kóva iporãve káñagui, che irũ hapone!" (*KLUNK*)', w * 0.5, h - 76);
+                    ctx.fillText('👹 EL POMBERO [GUARANÍ]: "¡Iporãiterei! ¡Kóva iporãve káñagui, che irũ hapone!" (*GLUP*)', w * 0.5, h - 76);
                     ctx.font = 'italic 16px Georgia'; ctx.fillStyle = '#ffd54f';
-                    ctx.fillText('"Risbrännvin?! Taget! Här, ta åskstenen. Den mullrar ändå bara och väcker mig!"', w * 0.5, h - 46);
+                    ctx.fillText('«¿Aguardiente de arroz? ¡Trato hecho! Toma, llévate la piedra del trueno. ¡Total, solo retumba y me despierta!»', w * 0.5, h - 46);
                 }
                 ctx.restore();
             }
@@ -1132,7 +1132,7 @@ window.EliteMelee = window.EliteMelee || {};
             const btn = document.createElement('button');
             btn.id = 'mk-btn-webgl';
             btn.style.cssText = 'padding:3px 8px;font-size:0.72rem;background:#b71c1c;color:#ffd54f;border:1px solid #ffd54f;cursor:pointer;font-weight:bold;';
-            btn.textContent = '💀 3D-Oljemålnings-Modeller: PÅ';
+            btn.textContent = '💀 Modelos 3D al óleo: SÍ';
             btn.onclick = () => window.EliteMelee.toggleWebGLMode();
             btnBar.insertBefore(btn, btnBar.firstChild);
 

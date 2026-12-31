@@ -194,7 +194,7 @@ window.EliteMelee = window.EliteMelee || {};
       el.style.padding = '10px';
 
       const heroPortrait = (this.hero && this.hero.portrait) ? this.hero.portrait : '';
-      const themeName = this.getVisualTheme() === 'pampas' ? 'Pampas / Corrientes' : 'Paraguay / Djungelkatakomber';
+      const themeName = this.getVisualTheme() === 'pampas' ? 'Pampa / Corrientes' : 'Paraguay / catacumbas de la selva';
       el.innerHTML = `
         <div class="mkv5-shell">
           <div class="mkv5-header">
@@ -203,15 +203,15 @@ window.EliteMelee = window.EliteMelee || {};
               <div class="mkv5-subtitle">Cinematic Melee Suite · Visual Overhaul V5</div>
             </div>
             <div class="mkv5-pillrow">
-              <div class="mkv5-pill">Tema: <span id="mk-biome-badge">${themeName}</span></div>
-              <div class="mkv5-pill mkv5-phase">Fas: <span id="mk-phase-badge">Fighting</span></div>
-              <div class="mkv5-pill">Render: <span id="mk-render-badge">2D/3D Hybrid</span></div>
+              <div class="mkv5-pill">Escenario: <span id="mk-biome-badge">${themeName}</span></div>
+              <div class="mkv5-pill mkv5-phase">Fase: <span id="mk-phase-badge">Pelea</span></div>
+              <div class="mkv5-pill">Render: <span id="mk-render-badge">Híbrido 2D/3D</span></div>
             </div>
           </div>
 
           <div class="mkv5-demo-bar">
-            <span class="mkv5-demo-label">Scenval / Debug:</span>
-            <button id="mk-btn-webgl" style="background:#7a251c;border-color:#e0a857;">💀 3D-Oljemålnings-Modeller: PÅ</button>
+            <span class="mkv5-demo-label">Elegir escena / depuración:</span>
+            <button id="mk-btn-webgl" style="background:#7a251c;border-color:#e0a857;">💀 Modelos 3D al óleo: SÍ</button>
             <button onclick="EliteMelee.switchFighter('bloom')" style="background:#20364e;">🥊 Bloom</button>
             <button onclick="EliteMelee.switchFighter('gomez')" style="background:#5a2024;">🗡️ Gómez</button>
             <button onclick="EliteMelee.switchFighter('villalba')" style="background:#4b3428;">🔫 Villalba</button>
@@ -219,30 +219,30 @@ window.EliteMelee = window.EliteMelee || {};
             <button onclick="EliteMelee.switchFighter('arandu')" style="background:#6b3a1f;">🔪 Arandú</button>
             <button onclick="EliteMelee.switchFighter('takeda')" style="background:#352245;">🏮 Takeda</button>
             <button onclick="EliteMelee.gauntlet.stage='conquistadors';EliteMelee.enemy=EliteMelee.createGauntletEnemy('conquistadors');EliteMelee.phase='fighting';EliteMelee.updateTopBars();" style="background:#263238;">⚔️ 3D-Conquistador</button>
-            <button onclick="EliteMelee.triggerUsurperTakeover('conquistador')" style="background:#3d5161;">🎬 Zombie Close-Up</button>
-            <button onclick="EliteMelee.startPomberoCanaSearchCutscene && EliteMelee.startPomberoCanaSearchCutscene()" style="background:#412168;">🚬 Pombero Caña</button>
+            <button onclick="EliteMelee.triggerUsurperTakeover('conquistador')" style="background:#3d5161;">🎬 Zombi en primer plano</button>
+            <button onclick="EliteMelee.startPomberoCanaSearchCutscene && EliteMelee.startPomberoCanaSearchCutscene()" style="background:#412168;">🚬 Pombero, caña</button>
             <button onclick="EliteMelee.startPomberoSakeDiplomacyCutscene && EliteMelee.startPomberoSakeDiplomacyCutscene()" style="background:#1f5f3a;">🍶 Sake-Deal</button>
             <button onclick="EliteMelee.triggerConquistadorGutRipDemo && EliteMelee.triggerConquistadorGutRipDemo()" style="background:#5e1717;">🚽 Mierda-Slutet</button>
             <button onclick="EliteMelee.startAmputationDemo && EliteMelee.startAmputationDemo()" style="background:#6a0f0f;">✂️ Amputation</button>
-            <button onclick="EliteMelee.demoUsurper && EliteMelee.demoUsurper(0)" style="background:#34454f;">🦴 Ryggrad ut</button>
-            <button onclick="EliteMelee.demoUsurper && EliteMelee.demoUsurper(1)" style="background:#5a1630;">🫀 Hjärtat ut</button>
-            <button onclick="EliteMelee.demoUsurper && EliteMelee.demoUsurper(3)" style="background:#61243a;">🩸 Tarmar ut</button>
-            <button id="mk-btn-pampas" style="background:#0d47a1;">🌾 Växla Pampas/Djungel</button>
+            <button onclick="EliteMelee.demoUsurper && EliteMelee.demoUsurper(0)" style="background:#34454f;">🦴 Columna afuera</button>
+            <button onclick="EliteMelee.demoUsurper && EliteMelee.demoUsurper(1)" style="background:#5a1630;">🫀 Corazón afuera</button>
+            <button onclick="EliteMelee.demoUsurper && EliteMelee.demoUsurper(3)" style="background:#61243a;">🩸 Tripas afuera</button>
+            <button id="mk-btn-pampas" style="background:#0d47a1;">🌾 Cambiar pampa/selva</button>
             <button onclick="EliteMelee.triggerBoleadorasStrangleDemo && EliteMelee.triggerBoleadorasStrangleDemo()" style="background:#b54a17;">🪃 Boleadoras</button>
           </div>
 
           <div class="mkv5-main">
             <aside class="mkv5-panel">
-              <div class="mkv5-panel-title">Operativ profil</div>
+              <div class="mkv5-panel-title">Perfil operativo</div>
               <div class="mkv5-fighter-card">
                 <img class="mkv5-portrait" id="mk-hero-port" src="${heroPortrait}" onerror="this.style.opacity=.25;this.removeAttribute('src');">
                 <div class="mkv5-fighter-meta">
-                  <div class="mkv5-fighter-name" id="mk-hero-name">${this.hero ? this.hero.name : 'Okänd soldat'}</div>
-                  <div class="mkv5-fighter-sub">Spelarkaraktär</div>
+                  <div class="mkv5-fighter-name" id="mk-hero-name">${this.hero ? this.hero.name : 'Soldado desconocido'}</div>
+                  <div class="mkv5-fighter-sub">Personaje</div>
                 </div>
               </div>
               <div class="mkv5-bar-wrap">
-                <div class="mkv5-bar-label"><span>Vitalitet</span><strong id="mk-hero-hp-txt">${this.hero ? this.hero.hp : 0}/${this.hero ? this.hero.maxHp : 0}</strong></div>
+                <div class="mkv5-bar-label"><span>Vitalidad</span><strong id="mk-hero-hp-txt">${this.hero ? this.hero.hp : 0}/${this.hero ? this.hero.maxHp : 0}</strong></div>
                 <div class="mkv5-bar-bg"><div class="mkv5-bar-fill" id="mk-hero-bar" style="width:100%;background:linear-gradient(90deg,#206535,#7ed28a);"></div></div>
               </div>
               <div class="mkv5-bar-wrap">
@@ -250,22 +250,22 @@ window.EliteMelee = window.EliteMelee || {};
                 <div class="mkv5-bar-bg mkv5-rage"><div class="mkv5-bar-fill" id="mk-rage-bar" style="width:${this.hero && this.hero.rage ? this.hero.rage : 0}%;background:linear-gradient(90deg,#dc5b19,#ff1744);"></div></div>
               </div>
               <div class="mkv5-miniinfo">
-                <div><span>Miljö</span><strong id="mk-left-biome">${themeName}</strong></div>
-                <div><span>Status</span><strong id="mk-status-readout">En guardia</strong></div>
+                <div><span>Entorno</span><strong id="mk-left-biome">${themeName}</strong></div>
+                <div><span>Estado</span><strong id="mk-status-readout">En guardia</strong></div>
               </div>
-              <div class="mkv5-panel-title">Taktiska tips</div>
+              <div class="mkv5-panel-title">Consejos tácticos</div>
               <div class="mkv5-legend">
-                <div class="mkv5-legend-item"><b>Tryck framåt</b> för att hålla press och få plats med slagkedjor.</div>
-                <div class="mkv5-legend-item"><b>Växla biome</b> för helt annan stämning mellan djungelkatakomb och pampas.</div>
-                <div class="mkv5-legend-item"><b>3D-läget</b> ger skulpterade modeller, medan 2D-läget nu fått en mycket snyggare arena.</div>
+                <div class="mkv5-legend-item"><b>Avanza</b> para mantener la presión y tener lugar para encadenar golpes.</div>
+                <div class="mkv5-legend-item"><b>Cambia de escenario</b> para un ambiente muy distinto entre la catacumba de la selva y la pampa.</div>
+                <div class="mkv5-legend-item"><b>El modo 3D</b> da modelos esculpidos, mientras que el modo 2D ahora tiene una arena mucho más linda.</div>
               </div>
             </aside>
 
             <section class="mkv5-stage">
               <div class="mkv5-vs">
-                <div class="mkv5-vsname" id="mk-vs-hero">${this.hero ? this.hero.name : 'Hero'}</div>
+                <div class="mkv5-vsname" id="mk-vs-hero">${this.hero ? this.hero.name : 'Héroe'}</div>
                 <div class="mkv5-vsmark">VS</div>
-                <div class="mkv5-vsname" id="mk-vs-enemy" style="text-align:right;">${this.enemy ? this.enemy.name : 'Enemy'}</div>
+                <div class="mkv5-vsname" id="mk-vs-enemy" style="text-align:right;">${this.enemy ? this.enemy.name : 'Enemigo'}</div>
               </div>
               <div class="mkv5-canvas-wrap">
                 <canvas id="mk-canvas" width="880" height="480"></canvas>
@@ -275,40 +275,40 @@ window.EliteMelee = window.EliteMelee || {};
                 <div class="mkv5-frame-corner mkv5-c4"></div>
               </div>
               <div class="mkv5-actions">
-                <button class="mkv5-action" onmousedown="EliteMelee.step(-45)" style="background:linear-gradient(180deg,#4a3624,#281d14);">◄ Kliv bakåt</button>
-                <button class="mkv5-action" onmousedown="EliteMelee.step(45)" style="background:linear-gradient(180deg,#4a3624,#281d14);">Kliv fram ►</button>
-                <button class="mkv5-action" onmousedown="EliteMelee.performAttack('punch')" style="background:linear-gradient(180deg,#9d231f,#641111);">👊 Käkslag [A]</button>
-                <button class="mkv5-action" onmousedown="EliteMelee.performAttack('kick')" style="background:linear-gradient(180deg,#b5342b,#781515);">🦵 Knäspark [S]</button>
+                <button class="mkv5-action" onmousedown="EliteMelee.step(-45)" style="background:linear-gradient(180deg,#4a3624,#281d14);">◄ Paso atrás</button>
+                <button class="mkv5-action" onmousedown="EliteMelee.step(45)" style="background:linear-gradient(180deg,#4a3624,#281d14);">Paso adelante ►</button>
+                <button class="mkv5-action" onmousedown="EliteMelee.performAttack('punch')" style="background:linear-gradient(180deg,#9d231f,#641111);">👊 Golpe a la mandíbula [A]</button>
+                <button class="mkv5-action" onmousedown="EliteMelee.performAttack('kick')" style="background:linear-gradient(180deg,#b5342b,#781515);">🦵 Patada a la rodilla [S]</button>
                 <button class="mkv5-action" onmousedown="EliteMelee.performAttack('grapple')" style="background:linear-gradient(180deg,#6d2b8d,#43115c);">🦴 Agarre / quiebre [D]</button>
                 <button class="mkv5-action" id="mk-btn-fatality" onmousedown="EliteMelee.performAttack('fatality')" style="background:linear-gradient(180deg,#2b2b2b,#090909); color:#ffd66e; border-color:rgba(255,214,110,.38);">💀 Liquidar [X]</button>
               </div>
             </section>
 
             <aside class="mkv5-panel">
-              <div class="mkv5-panel-title">Motståndare / stridslogg</div>
+              <div class="mkv5-panel-title">Rival / registro de combate</div>
               <div class="mkv5-fighter-card">
                 <div class="mkv5-portrait" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">☠️</div>
                 <div class="mkv5-fighter-meta">
-                  <div class="mkv5-fighter-name" id="mk-en-name">${this.enemy ? this.enemy.name : 'Mål'}</div>
-                  <div class="mkv5-fighter-sub">Motståndare</div>
+                  <div class="mkv5-fighter-name" id="mk-en-name">${this.enemy ? this.enemy.name : 'Blanco'}</div>
+                  <div class="mkv5-fighter-sub">Rival</div>
                 </div>
               </div>
               <div class="mkv5-bar-wrap">
-                <div class="mkv5-bar-label"><span>Vitalitet</span><strong id="mk-en-hp-txt">${this.enemy ? this.enemy.hp : 0}/${this.enemy ? this.enemy.maxHp : 0}</strong></div>
+                <div class="mkv5-bar-label"><span>Vitalidad</span><strong id="mk-en-hp-txt">${this.enemy ? this.enemy.hp : 0}/${this.enemy ? this.enemy.maxHp : 0}</strong></div>
                 <div class="mkv5-bar-bg"><div class="mkv5-bar-fill" id="mk-en-bar" style="width:100%;background:linear-gradient(90deg,#8c1414,#ff5d52);"></div></div>
               </div>
               <div class="mkv5-miniinfo">
-                <div><span>Typ</span><strong id="mk-enemy-kind">${this.enemy ? (this.enemy.type || 'fiende') : 'fiende'}</strong></div>
-                <div><span>Trauma</span><strong id="mk-en-trauma">Intakt</strong></div>
+                <div><span>Tipo</span><strong id="mk-enemy-kind">${this.enemy ? (this.enemy.type || 'fiende') : 'fiende'}</strong></div>
+                <div><span>Trauma</span><strong id="mk-en-trauma">Intacto</strong></div>
               </div>
-              <div class="mkv5-panel-title">Fältrapport</div>
+              <div class="mkv5-panel-title">Parte de campaña</div>
               <div id="mk-log-strip" class="mkv5-log"></div>
             </aside>
           </div>
 
           <div class="mkv5-footer">
-            <div>Visual Overhaul V5 · mörkare paneldesign, tydligare HUD, mer filmisk arena och bättre scenläsbarhet.</div>
-            <div class="mkv5-keycaps"><span>A Slag</span><span>S Spark</span><span>D Grepp</span><span>X Liquidar</span><span>←/→ Posición</span></div>
+            <div>Visual Overhaul V5 · paneles más oscuros, HUD más claro, arena más cinematográfica y escenas más fáciles de leer.</div>
+            <div class="mkv5-keycaps"><span>A Slag</span><span>S Spark</span><span>D Agarre</span><span>X Liquidar</span><span>←/→ Posición</span></div>
           </div>
         </div>`;
 
@@ -329,8 +329,8 @@ window.EliteMelee = window.EliteMelee || {};
     },
 
     updateTopBars: function(){
-      const hero = this.hero || {hp:0,maxHp:1,rage:0,name:'Hero'};
-      const enemy = this.enemy || {hp:0,maxHp:1,name:'Enemy',type:'enemy'};
+      const hero = this.hero || {hp:0,maxHp:1,rage:0,name:'Héroe'};
+      const enemy = this.enemy || {hp:0,maxHp:1,name:'Enemigo',type:'enemy'};
       const hPct = clamp(Math.round((hero.hp / Math.max(1, hero.maxHp)) * 100), 0, 100);
       const ePct = clamp(Math.round((enemy.hp / Math.max(1, enemy.maxHp)) * 100), 0, 100);
       const ragePct = clamp(Math.round(hero.rage || 0), 0, 100);
@@ -347,20 +347,20 @@ window.EliteMelee = window.EliteMelee || {};
       setText('mk-vs-hero', hero.name);
       setText('mk-vs-enemy', enemy.name);
       setText('mk-enemy-kind', enemy.type || 'enemy');
-      const themeName = this.getVisualTheme() === 'pampas' ? 'Pampas / Corrientes' : 'Paraguay / Djungelkatakomber';
+      const themeName = this.getVisualTheme() === 'pampas' ? 'Pampa / Corrientes' : 'Paraguay / catacumbas de la selva';
       setText('mk-biome-badge', themeName);
       setText('mk-left-biome', themeName);
-      setText('mk-render-badge', this.webglEnabled && this.webglMode === 'full3d' ? 'Full 3D' : '2D Prestige');
+      setText('mk-render-badge', this.webglEnabled && this.webglMode === 'full3d' ? '3D completo' : 'Prestigio 2D');
       setText('mk-phase-badge', (this.phase || 'fighting').replace(/_/g,' '));
       const status = this.phase === 'takeover_anim' ? 'Cinematico' : this.phase === 'enemy_fatality_anim' ? 'Extremo' : this.phase === 'sake_diplomacy_anim' ? 'Diplomacia' : 'En guardia';
       setText('mk-status-readout', status);
 
       let trauma = [];
       const inj = enemy.injuries || {};
-      if (inj.armSevered) trauma.push('arm av');
+      if (inj.armSevered) trauma.push('sin brazo');
       if (inj.headSevered) trauma.push('halshuggning');
-      if (inj.spineSnapped) trauma.push('rygg bruten');
-      if (inj.disemboweled) trauma.push('inälvor');
+      if (inj.spineSnapped) trauma.push('espalda rota');
+      if (inj.disemboweled) trauma.push('tripas');
       if (!trauma.length) trauma.push('intakt');
       setText('mk-en-trauma', trauma.join(', '));
     },

@@ -175,7 +175,7 @@ TK.bedom = function (D, V) {
   else if (holl && hojd >= 30) rad.push(['+', 'La ropa cuelga libre y alta sobre el suelo mojado.']);
   if (holl && plagg < 5) rad.push(['-', 'Solo caben ' + plagg + ' prendas. Una compañía tiene muchas más.']);
   if (holl && V.maxSvaj > 30) rad.push(['-', 'El tendedero se balancea peligrosamente. Clava los pies o refuérzalo con una rama inclinada.']);
-  rad.push([tid > 30 ? '-' : '+', 'Byggtid för ett kompani: ungefär ' + tid + ' minutos.' + (tid > 30 ? ' Es tiempo que se le quita al sueño.' : '')]);
+  rad.push([tid > 30 ? '-' : '+', 'Tiempo de construcción para una compañía: unos ' + tid + ' minutos.' + (tid > 30 ? ' Es tiempo que se le quita al sueño.' : '')]);
   return { holl: holl, q: Math.round(q * 100) / 100, plagg: plagg, kvar: kvar, hojd: Math.round(hojd), svaj: Math.round(V.maxSvaj), tid: tid, rader: rad };
 };
 TK.simulera = function (D) { var V = TK.bygg(D); while (!V.klar) TK.steg(V); return TK.bedom(D, V); };

@@ -5,7 +5,7 @@
 // Kör efter varje ändring av en text eller en js-fil. --brist skriver ut det som saknar översättning.
 'use strict';
 var B = require('./sprak_bas.js'), fs = require('fs'), path = require('path'); process.chdir(B.rot);
-var ES = JSON.parse(fs.readFileSync('sprak/es.json', 'utf8')), KORT = JSON.parse(fs.readFileSync('sprak/es_kort.json', 'utf8')), brist = {}, antal = 0, hoppa = /^js\/sprak\.js$/;
+var ES = JSON.parse(fs.readFileSync('sprak/es.json', 'utf8')), KORT = JSON.parse(fs.readFileSync('sprak/es_kort.json', 'utf8')), brist = {}, antal = 0, hoppa = /^(js\/sprak\.js|index\.html)$/;
 function esc(s, q) { return q + s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029').split(q).join('\\' + q) + q; }
 function mall(s) { return s.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${'); }
 function helt(v, f, p) { var k = KORT[f] || {}, a = KORT['*'] || {}; if (p && p.type === 'ConditionalExpression' && k.hasOwnProperty('?' + v)) return k['?' + v]; return k.hasOwnProperty(v) ? k[v] : a.hasOwnProperty(v) ? a[v] : null; }
@@ -23,7 +23,8 @@ function overs(v, f, p) {      // en hel sträng
 function kod(src, f) {
   var byt = [];
   B.strangar(src, f, function (x, v, p, pk, tpl) {
-    if (!v) return; var l = B.logik(x, p, pk), n;
+    if (!v || (f === 'js/falttag/ft_krig.js' && p.type === 'Property' && p.key.name === 'svar' && v.length > 90)) return;      // byggfrågornas svar syns inte i spelet
+    var l = B.logik(x, p, pk), n;
     if (l) { if (l === true && !(p.type === 'BinaryExpression')) return; n = helt(v, f); if (n == null && /[åäöÅÄÖ]|\s/.test(v) && ES.hasOwnProperty(v)) n = ES[v]; if (n == null) return; }      // jämförelser följer med när just den strängen är översatt
     else n = overs(v, f, p);
     if (n === v) return;

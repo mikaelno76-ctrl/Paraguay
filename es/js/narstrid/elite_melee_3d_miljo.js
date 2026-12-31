@@ -281,7 +281,7 @@ window.EliteMelee = window.EliteMelee || {};
             env.envTex = pm.fromScene(es, 0.05).texture;
             scene.environment = env.envTex;
             pm.dispose();
-        } catch (e) { console.warn('Ingen miljökarta:', e); }
+        } catch (e) { console.warn('Sin mapa de entorno:', e); }
 
         // ── LJUS (delas av båda biomen, flyttas och färgas om) ──
         env.hemi = new T.HemisphereLight(0x5a4030, 0x0c0705, 0.55); scene.add(env.hemi);

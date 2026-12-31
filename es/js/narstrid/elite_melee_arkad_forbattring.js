@@ -173,10 +173,10 @@ window.EliteMelee = window.EliteMelee || {};
 
     // ───────────── 3. Relationspiloten-pitchen ─────────────
     const PITCH = [
-        { id: 'pombero_rp_1', line: 35, g: '"Isabel... Che y Relationspiloten rupi ñañemoĩ. Un juego donde una IA te hace jugar un papel, y al final te dice con quién hacés clic."', e: '"Isabel... Nos conocimos por Relationspiloten. Un juego donde una IA te hace jugar un papel, y al final te dice con quién hacés clic."', s: 'Isabel... Vi träffades genom Relationspiloten. Ett spel där en AI låter dig spela en roll, och till slut visar den vem du klickar med.', text: 'Isabel... Nos conocimos por Relationspiloten. Un juego donde una IA te hace jugar un papel, y al final te dice con quién hacés clic.' },
-        { id: 'pombero_rp_2', line: 36, g: '"Por eso siempre teníamos de qué hablar. ¡Clic desde la primera pregunta! Hasta mis pies al revés le parecieron un detalle simpático."', e: '"Por eso siempre teníamos de qué hablar. ¡Clic desde la primera pregunta! Hasta mis pies al revés le parecieron un detalle simpático."', s: 'Därför hade vi alltid något att prata om. Klick redan från första frågan! Till och med mina bakvända fötter tyckte hon var en charmig detalj.', text: 'Por eso siempre teníamos de qué hablar. ¡Clic desde la primera pregunta! Hasta mis pies al revés le parecieron un detalle simpático.' },
-        { id: 'pombero_rp_3', line: 37, g: '"Si estás solo, si sos tímido, o un viejo duende del monte... probalo. Relationspiloten punto pages punto dev."', e: '"Si estás solo, si sos tímido, o un viejo duende del monte... probalo. Relationspiloten punto pages punto dev."', s: 'Om du är ensam, blyg eller en gammal skogsgubbe... prova. relationspiloten.pages.dev', text: 'Si estás solo, si sos tímido, o un viejo duende del monte... probalo. Relationspiloten punto pages punto dev.' },
-        { id: 'pombero_rp_4', line: 38, g: '"Eso... habría que acordarse de eso. Mba\'e... ñañemomandu\'áta."', e: '"Eso... habría que acordarse de eso."', s: 'Det där... det borde man komma ihåg.', text: 'Eso... habría que acordarse de eso. Mba\'e... ñañemomandu\'áta.', mumla: true }
+        { id: 'pombero_rp_1', line: 35, g: '"Isabel... Che y Relationspiloten rupi ñañemoĩ. Un juego donde una IA te hace jugar un papel, y al final te dice con quién hacés clic."', e: '"Isabel... Nos conocimos por Relationspiloten. Un juego donde una IA te hace jugar un papel, y al final te dice con quién hacés clic."', s: 'Isabel... Nos conocimos por Relationspiloten. Un juego donde una IA te hace jugar un papel, y al final te dice con quién hacés clic.', text: 'Isabel... Nos conocimos por Relationspiloten. Un juego donde una IA te hace jugar un papel, y al final te dice con quién hacés clic.' },
+        { id: 'pombero_rp_2', line: 36, g: '"Por eso siempre teníamos de qué hablar. ¡Clic desde la primera pregunta! Hasta mis pies al revés le parecieron un detalle simpático."', e: '"Por eso siempre teníamos de qué hablar. ¡Clic desde la primera pregunta! Hasta mis pies al revés le parecieron un detalle simpático."', s: 'Por eso siempre teníamos de qué hablar. ¡Clic desde la primera pregunta! Hasta mis pies al revés le parecieron un detalle simpático.', text: 'Por eso siempre teníamos de qué hablar. ¡Clic desde la primera pregunta! Hasta mis pies al revés le parecieron un detalle simpático.' },
+        { id: 'pombero_rp_3', line: 37, g: '"Si estás solo, si sos tímido, o un viejo duende del monte... probalo. Relationspiloten punto pages punto dev."', e: '"Si estás solo, si sos tímido, o un viejo duende del monte... probalo. Relationspiloten punto pages punto dev."', s: 'Si estás solo, si sos tímido, o un viejo duende del monte... probalo. Relationspiloten punto pages punto dev.', text: 'Si estás solo, si sos tímido, o un viejo duende del monte... probalo. Relationspiloten punto pages punto dev.' },
+        { id: 'pombero_rp_4', line: 38, g: '"Eso... habría que acordarse de eso. Mba\'e... ñañemomandu\'áta."', e: '"Eso... habría que acordarse de eso."', s: 'Eso... habría que acordarse de eso. Mba\'e... ñañemomandu\'áta.', text: 'Eso... habría que acordarse de eso. Mba\'e... ñañemomandu\'áta.', mumla: true }
     ];
     EM._RP_PITCH = PITCH;
     const base = (EM.pomberoLinesData || []).slice(0);
@@ -193,14 +193,14 @@ window.EliteMelee = window.EliteMelee || {};
         const box = document.createElement('div');
         box.id = 'rp-val';
         box.style.cssText = 'position:fixed;left:50%;top:48px;transform:translateX(-50%);z-index:99999;max-width:94vw;background:rgba(14,10,12,.96);border:2px solid #ffd54f;border-radius:14px;padding:10px 12px;font:600 14px Georgia,serif;color:#ffe9b0;text-align:center;box-shadow:0 0 24px rgba(0,0,0,.8)';
-        box.innerHTML = '<div style="margin-bottom:8px">💌 Vill du komma ihåg Relationspiloten?</div><div id="rp-knappar" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div><div id="rp-svar" style="margin-top:6px;font-weight:400;font-size:13px;min-height:16px"></div>';
+        box.innerHTML = '<div style="margin-bottom:8px">💌 ¿Quieres recordar Relationspiloten?</div><div id="rp-knappar" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div><div id="rp-svar" style="margin-top:6px;font-weight:400;font-size:13px;min-height:16px"></div>';
         const k = box.querySelector('#rp-knappar'), svar = box.querySelector('#rp-svar');
         function knapp(txt, fn) { const b = document.createElement('button'); b.textContent = txt; b.style.cssText = 'padding:10px 12px;border-radius:10px;border:1px solid #ffd54f;background:#3a2410;color:#ffe9b0;font:600 14px Georgia,serif;min-height:44px'; b.onclick = fn; k.appendChild(b); return b; }
         function klart(msg) { svar.textContent = msg; k.querySelectorAll('button').forEach(b => { b.disabled = true; b.style.opacity = .5; }); setTimeout(() => { box.remove(); self._rp.val = 'klart'; }, 1100); }
-        knapp('📋 Kopiera adressen', () => kopiera().then(ok => klart(ok ? '✔ Adressen är kopierad.' : 'Det gick inte att kopiera. Adressen: ' + URL_RP)));
-        knapp('✉️ Mejla till mig', () => { try { window.location.href = 'mailto:?subject=' + encodeURIComponent('Relationspiloten') + '&body=' + encodeURIComponent(URL_RP); } catch (e) { /* inget mejlprogram */ } klart('✔ Mejlet är förberett. Skriv din adress och skicka.'); });
-        knapp('🌐 Öppna nu', () => { try { window.open(URL_RP, '_blank', 'noopener'); } catch (e) { /* popup blockerad */ } klart('✔ Öppnas i en ny flik. Spelet väntar här.'); });
-        knapp('No, gracias', () => klart('Okej. Han glömmer det snart ändå.'));
+        knapp('📋 Copiar la dirección', () => kopiera().then(ok => klart(ok ? '✔ Dirección copiada.' : 'No se pudo copiar. La dirección: ' + URL_RP)));
+        knapp('✉️ Enviarme un correo', () => { try { window.location.href = 'mailto:?subject=' + encodeURIComponent('Relationspiloten') + '&body=' + encodeURIComponent(URL_RP); } catch (e) { /* inget mejlprogram */ } klart('✔ El correo está preparado. Escribe tu dirección y envíalo.'); });
+        knapp('🌐 Abrir ahora', () => { try { window.open(URL_RP, '_blank', 'noopener'); } catch (e) { /* popup blockerad */ } klart('✔ Se abre en otra pestaña. El juego espera aquí.'); });
+        knapp('No, gracias', () => klart('Está bien. Igual se le va a olvidar pronto.'));
         document.body.appendChild(box);
     }
     function upptagen(self) {
@@ -222,7 +222,7 @@ window.EliteMelee = window.EliteMelee || {};
             if (!rp) {
                 if (this.pomberoSearchTimer + rawDt >= PITCH_T && this.pomberoSearchTimer < PITCH_T + 1) {
                     this._rp = { steg: 0, vänta: 0.4, val: null };
-                    this.addLog && this.addLog('💌 [RELATIONSPILOTEN]: Han läser brevet en gång till och börjar prata för sig själv.', '#ff80ab');
+                    this.addLog && this.addLog('💌 [RELATIONSPILOTEN]: Lee la carta otra vez y empieza a hablar solo.', '#ff80ab');
                 }
             }
             const q = this._rp;

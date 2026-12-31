@@ -15,20 +15,20 @@ window.EliteMelee = window.EliteMelee || {};
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
     const AUTHENTIC_POMBERO_LINES = [
-        { g: '"¡Mba\'e TEMBO piko kóva! ¿Moõpa oĩ che káña, nde mondaha?!"', e: '"¿¡Qué [PIJA] es esto!? ¿¡Dónde carajo está mi Caña, ladrón [CENSURADO]!?"', s: 'Vad i [HELVETES KUK] är det här?! Var fan är mitt Caña-brännvin, din tjuv?!' },
-        { g: '"¡Nde rakóre! ¡Mba\'eve ndaipóri ko akã tajasúpe!"', e: '"¡La [CONCHA] de tu madre! ¡Nada en esta cabeza de cerdo!"', s: 'Din mors [FITTA]! Ingenting i den här grisskallen!' },
-        { g: '"(Toc, toc) ¡Cháke, nandi vera nde akã, nde añamemby!"', e: '(toc, toc) "¡Más hueco que promesa de político, hijo de █████!"', s: '(knack, knack) "Tommare än skallen på en politiker, din djävulsavföda!"' },
-        { g: '*risita* "Je, je, je... nde tembo\'i, che areko ára..."', e: '"Je, je... pedazo de ████, escondiste bien mi botella, pero tengo toda la noche..."', s: '"He, he... din lilla [KUK], du gömde flaskan bra, men jag har hela natten på mig..."' },
-        { g: '"Peteĩ... (¡KRAK!) ¡Nde rakóre, ikãve che symi revígui!"', e: '"Una costilla... (¡KRAK!) ¡La ████, más seco que culo de momia!"', s: '"Ett revben... (KNAK!) Dra åt ████, torrare än en mumieröv här inne!"' },
-        { g: '*puff* "Ñandejára... tembiapo porã ndojapói pya\'e."', e: '(fuma) "Sin apuro. Una buena autopsia se disfruta con tabaco negro."', s: '(drar ett djupt bloss) "Ingen brådska. En bra obduktion ska avnjutas med svarttobak."' },
-        { g: '"Mokõi... (¡KRAAK!) ¡Moõpa remokañy che káña, nde kurepi tajasu!"', e: '"Dos... (¡KRAAK!) ¿¡Dónde metiste mi Caña, extranjero de █████!?"', s: '"Två... (KRAAK!) Var fan stoppade du min Caña, din utländska █████?!"' },
-        { g: '"Mbohapy... che kuã ikane\'õma, hákatu che kũ ikãvéntema!"', e: '"Tres... se me cansan las garras, ¡pero tengo la garganta más seca que el Chaco!"', s: '"Tre... klorna blir trötta, men min strupe är torrare än Chaco-öknen!"' },
-        { g: '*risita* "Iporãiterei... ko\'ágã jahecháta mba\'épa oĩ hyepýpe..."', e: '"Qué lindo cruje... ahora vamos a ver qué tenés podrido acá adentro..."', s: '"Så vackert det krasar... nu ska vi se vad som ruttnar här inne..."' },
-        { g: '"Irundy... (¡KRRRAK!) ¡Tévi ro\'o! ¡Ndaipóri mba\'eve gueteri!"', e: '"Cuatro... (¡KRRRAK!) ¡Pedazo de [CULO] podrido, todavía nada!"', s: '"Fyra... (KRRRAK!) Ruttnande [RÖVKÖTT], fortfarande inte en droppe!"' },
-        { g: '*chof, chof* "¡Guácala, tévi rague! ¿Ígadope piko? ¡Mba\'eichagua tembo!"', e: '"¿En el hígado? ¿En las tripas? ¡Puaj, puro [CULO PELUDO], pero sigo buscando!"', s: '"I levern? I tarmarna? Usch, rena [HÅRIGA RÖVEN], men jag letar vidare!"' },
-        { g: '"Po... (¡KRAAAK!) ¡¿MBA\'EVE?! ¡Nde añamemby mondaha!"', e: '"Cinco. La última. (¡KRAK!) ...¡¿NADA?! ¡Hijo de mil █████!"', s: '"Fem. Det sista. (KNAK!) ...INGENTING?! Din tusenfaldiga [HORUNGE]!"' },
-        { g: '"...Mba\'eve. Ni peteĩ tyky. Tembo rei."', e: '"...Ni una maldita gota. Todo este trabajo al [PEDO]."', s: '"...Inte en förbannad droppe. Allt detta slit helt i onödan."' },
-        { g: '"¡JAPIRO, nde mondaha! ¡Ko\'ágã rojukáta ndeve!"', e: '"¡Ándate a la [MIERDA], ladrón! ¡Ahora vas a pagar vos con tu sangre!"', s: '"[SKIT NER DIG], tjuv! Nu får DU betala med ditt blod istället!"' }
+        { g: '"¡Mba\'e TEMBO piko kóva! ¿Moõpa oĩ che káña, nde mondaha?!"', e: '"¿¡Qué [PIJA] es esto!? ¿¡Dónde carajo está mi Caña, ladrón [CENSURADO]!?"', s: '"¿¡Qué [PIJA] es esto!? ¿¡Dónde carajo está mi Caña, ladrón [CENSURADO]!?"' },
+        { g: '"¡Nde rakóre! ¡Mba\'eve ndaipóri ko akã tajasúpe!"', e: '"¡La [CONCHA] de tu madre! ¡Nada en esta cabeza de cerdo!"', s: '"¡La [CONCHA] de tu madre! ¡Nada en esta cabeza de cerdo!"' },
+        { g: '"(Toc, toc) ¡Cháke, nandi vera nde akã, nde añamemby!"', e: '(toc, toc) "¡Más hueco que promesa de político, hijo de █████!"', s: '(toc, toc) "¡Más hueco que promesa de político, hijo de █████!"' },
+        { g: '*risita* "Je, je, je... nde tembo\'i, che areko ára..."', e: '"Je, je... pedazo de ████, escondiste bien mi botella, pero tengo toda la noche..."', s: '"Je, je... pedazo de ████, escondiste bien mi botella, pero tengo toda la noche..."' },
+        { g: '"Peteĩ... (¡KRAK!) ¡Nde rakóre, ikãve che symi revígui!"', e: '"Una costilla... (¡KRAK!) ¡La ████, más seco que culo de momia!"', s: '"Una costilla... (¡KRAK!) ¡La ████, más seco que culo de momia!"' },
+        { g: '*puff* "Ñandejára... tembiapo porã ndojapói pya\'e."', e: '(fuma) "Sin apuro. Una buena autopsia se disfruta con tabaco negro."', s: '(fuma) "Sin apuro. Una buena autopsia se disfruta con tabaco negro."' },
+        { g: '"Mokõi... (¡KRAAK!) ¡Moõpa remokañy che káña, nde kurepi tajasu!"', e: '"Dos... (¡KRAAK!) ¿¡Dónde metiste mi Caña, extranjero de █████!?"', s: '"Dos... (¡KRAAK!) ¿¡Dónde metiste mi Caña, extranjero de █████!?"' },
+        { g: '"Mbohapy... che kuã ikane\'õma, hákatu che kũ ikãvéntema!"', e: '"Tres... se me cansan las garras, ¡pero tengo la garganta más seca que el Chaco!"', s: '"Tres... se me cansan las garras, ¡pero tengo la garganta más seca que el Chaco!"' },
+        { g: '*risita* "Iporãiterei... ko\'ágã jahecháta mba\'épa oĩ hyepýpe..."', e: '"Qué lindo cruje... ahora vamos a ver qué tenés podrido acá adentro..."', s: '"Qué lindo cruje... ahora vamos a ver qué tenés podrido acá adentro..."' },
+        { g: '"Irundy... (¡KRRRAK!) ¡Tévi ro\'o! ¡Ndaipóri mba\'eve gueteri!"', e: '"Cuatro... (¡KRRRAK!) ¡Pedazo de [CULO] podrido, todavía nada!"', s: '"Cuatro... (¡KRRRAK!) ¡Pedazo de [CULO] podrido, todavía nada!"' },
+        { g: '*chof, chof* "¡Guácala, tévi rague! ¿Ígadope piko? ¡Mba\'eichagua tembo!"', e: '"¿En el hígado? ¿En las tripas? ¡Puaj, puro [CULO PELUDO], pero sigo buscando!"', s: '"¿En el hígado? ¿En las tripas? ¡Puaj, puro [CULO PELUDO], pero sigo buscando!"' },
+        { g: '"Po... (¡KRAAAK!) ¡¿MBA\'EVE?! ¡Nde añamemby mondaha!"', e: '"Cinco. La última. (¡KRAK!) ...¡¿NADA?! ¡Hijo de mil █████!"', s: '"Cinco. La última. (¡KRAK!) ...¡¿NADA?! ¡Hijo de mil █████!"' },
+        { g: '"...Mba\'eve. Ni peteĩ tyky. Tembo rei."', e: '"...Ni una maldita gota. Todo este trabajo al [PEDO]."', s: '"...Ni una maldita gota. Todo este trabajo al [PEDO]."' },
+        { g: '"¡JAPIRO, nde mondaha! ¡Ko\'ágã rojukáta ndeve!"', e: '"¡Ándate a la [MIERDA], ladrón! ¡Ahora vas a pagar vos con tu sangre!"', s: '"¡Ándate a la [MIERDA], ladrón! ¡Ahora vas a pagar vos con tu sangre!"' }
     ];
 
     Object.assign(window.EliteMelee, {
@@ -52,16 +52,16 @@ window.EliteMelee = window.EliteMelee || {};
                 this.gauntlet.takeoverTriggeredForWave = false;
                 this.enemy = this.createGauntletEnemy('soldiers'); // FIX #7: gauchos hela vägen fram till El Lobizón
                 this.cinemaBanner = '🌾🇦🇷 ¡CAMPAÑA DE LAS PAMPAS!';
-                this.cinemaSubBanner = 'Cortadera-gräset vajar i blodvinden – akta dig för Gaucho-boleadoras och El Lobizón!';
-                this.addLog('🌾🩸 [BIOM VÄXLAD TILL PAMPAS / CORRIENTES]: Nu väntar fanatiska Pampas-gauchos med stryp-boleadoras, följt av Pampas-varulven EL LOBIZÓN!', '#80deea');
+                this.cinemaSubBanner = 'Las cortaderas se mecen con el viento: ¡cuidado con las boleadoras de los gauchos y con El Lobizón!';
+                this.addLog('🌾🩸 [NUEVO ESCENARIO: PAMPA / CORRIENTES]: ¡Ahora te esperan gauchos fanáticos con boleadoras, y después el lobo de la pampa, EL LOBIZÓN!', '#80deea');
             } else {
                 this.gauntlet.stage = 'soldiers';
                 this.gauntlet.soldierKills = 0;
                 this.gauntlet.takeoverTriggeredForWave = false;
                 this.enemy = this.createGauntletEnemy('soldiers');
                 this.cinemaBanner = '🌴🇵🇾 ¡SELVA Y CATACUMBAS!';
-                this.cinemaSubBanner = 'Tillbaka i Paraguays mörka katakomber och djungelruiner!';
-                this.addLog('🌴💀 [BIOM VÄXLAD TILL DJUNGEL/KATAKOMB]: Conquistador-zombier och El Pombero väntar i mörkret!', '#ffd54f');
+                this.cinemaSubBanner = '¡De vuelta a las oscuras catacumbas del Paraguay y a las ruinas de la selva!';
+                this.addLog('🌴💀 [NUEVO ESCENARIO: SELVA/CATACUMBAS]: ¡Los conquistadores zombis y El Pombero esperan en la oscuridad!', '#ffd54f');
             }
             this.updateTopBars();
         },
@@ -93,22 +93,22 @@ window.EliteMelee = window.EliteMelee || {};
 
             this.playChokedAgonyScream();
             this.cinemaBanner = '🪃🩸 ¡BOLEADORAS DE PLOMO!';
-            this.cinemaSubBanner = 'Tre blykulor på råläderremmar snor sig fem varv runt strupen och dras åt...';
-            this.addLog('🪃👀 [PAMPAS-FATALITY – BOLEADORAS]: Tre tunga sten- och blyklot piskar runt halsen på offret! Remmarna dras åt så struphuvudet krossas och båda ögonen ploppar ut på synnerverna innan skallen slits loss!', '#ff1744');
+            this.cinemaSubBanner = 'Tres bolas de plomo en tientos de cuero crudo dan cinco vueltas alrededor del cuello y se aprietan...';
+            this.addLog('🪃👀 [REMATE DE LA PAMPA: BOLEADORAS]: ¡Tres pesadas bolas de piedra y plomo se enroscan en el cuello! ¡Los tientos se aprietan hasta que los ojos saltan como en una historieta y la cabeza sale volando!', '#ff1744');
 
             const e = this.enemy, inj = e.injuries, self = this;
             this.usurper.tlIdx = 0;
             this.usurper.tl = [
-                { t: 1.0, fn: () => { self.boleadorasAnim.wraps = 1; self.playTendonSnap(); self.camShake = 16; self.cinemaSubBanner = '*SVISCH!* Första blykulan slår in i käkbenet och låser läderremmen runt halsen...'; } },
-                { t: 2.8, fn: () => { self.boleadorasAnim.wraps = 3; self.playBoneCrunch(false); self.camShake = 22; self.cinemaSubBanner = '*KNAK!* Alla tre läderremmarna korsas och dras åt med råstyrka. Ansiktet blir blåsvart!'; } },
-                { t: 5.0, fn: () => { self.boleadorasAnim.eyePop = 1; self.playWetSquelch(); self.playTendonSnap(); self.spawnGore(e.x, e.y - 255, 35, false, -1); self.cinemaSubBanner = '*PLOPP!* Trycket i kraniet blir så extremt att båda ögongloberna skjuter ut ur ögonhålorna!'; } },
-                { t: 7.5, fn: () => { inj.neckTorn = true; inj.spineSnapped = true; self.xrayTimer = 1.4; self.xrayTargetPart = 'spine'; self.playBoneCrunch(true); self.camShake = 34; self.cinemaSubBanner = '*KRRRK!* Blykulorna skär rakt genom halspulsådern och nackkotorna!'; } },
+                { t: 1.0, fn: () => { self.boleadorasAnim.wraps = 1; self.playTendonSnap(); self.camShake = 16; self.cinemaSubBanner = '*¡FIUUU!* La primera bola pega en la mandíbula y traba el tiento alrededor del cuello...'; } },
+                { t: 2.8, fn: () => { self.boleadorasAnim.wraps = 3; self.playBoneCrunch(false); self.camShake = 22; self.cinemaSubBanner = '*¡CRAC!* Los tres tientos se cruzan y se aprietan. ¡La cara se pone morada!'; } },
+                { t: 5.0, fn: () => { self.boleadorasAnim.eyePop = 1; self.playWetSquelch(); self.playTendonSnap(); self.spawnGore(e.x, e.y - 255, 35, false, -1); self.cinemaSubBanner = '*¡PLOP!* ¡La presión es tan grande que los dos ojos saltan de sus órbitas!'; } },
+                { t: 7.5, fn: () => { inj.neckTorn = true; inj.spineSnapped = true; self.xrayTimer = 1.4; self.xrayTargetPart = 'spine'; self.playBoneCrunch(true); self.camShake = 34; self.cinemaSubBanner = '*¡CRRRC!* ¡Los tientos llegan hasta las vértebras!'; } },
                 { t: 9.2, fn: () => {
                     inj.headSevered = true; self.boleadorasAnim.active = false;
                     self.playGurgleScream(true); self.camShake = 46;
                     self.spawnGore(e.x, e.y - 250, 110, true, -1);
                     self.cinemaBanner = '💀 ¡DEGOLLADO EN LA PAMPA!';
-                    self.cinemaSubBanner = 'Ett sista ryck i läderremmen sliter loss huvudet och hela nackryggraden!';
+                    self.cinemaSubBanner = '¡Un último tirón del tiento suelta la cabeza con todo y cuello!';
                 } }
             ];
         }
@@ -122,12 +122,12 @@ window.EliteMelee = window.EliteMelee || {};
             const b1 = document.createElement('button');
             b1.id = 'mk-btn-pampas';
             b1.style.cssText = 'padding:3px 7px;font-size:0.71rem;background:#0d47a1;color:#ffd54f;cursor:pointer;font-weight:bold;border:1px solid #ffd54f;';
-            b1.textContent = '🌾 9. Växla Pampas/Djungel';
+            b1.textContent = '🌾 9. Cambiar pampa/selva';
             b1.onclick = () => window.EliteMelee.setCampaignBiome(window.EliteMelee.campaignBiome === 'pampas' ? 'jungle' : 'pampas');
 
             const b2 = document.createElement('button');
             b2.style.cssText = 'padding:3px 7px;font-size:0.71rem;background:#bf360c;color:#fff;cursor:pointer;font-weight:bold;';
-            b2.textContent = '🪃 10. Boleadoras Ögon-Plopp';
+            b2.textContent = '🪃 10. Boleadoras, ojos afuera';
             b2.onclick = () => window.EliteMelee.triggerBoleadorasStrangleDemo();
 
             btnBar.appendChild(b1);

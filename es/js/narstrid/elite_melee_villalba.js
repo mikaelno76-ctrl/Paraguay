@@ -42,11 +42,11 @@ window.EliteMelee = window.EliteMelee || {};
     };
     EM._ELD_TEXT = ELD;
     const ELD_RAD = {
-        60: { g: '', e: '«' + ELD.r1 + '»', s: 'Vänta, vänta. Vi får inte glömma det som hände när hon fick syn på honom.' },
-        61: { g: '', e: '«' + ELD.v1 + '»', s: 'Rojas. Passa tungan jävligt noga nu.' },
-        62: { g: '', e: '«' + ELD.r2 + '»', s: 'Hon blev stående mitt i steget. Och så sade hon, med en röst jag aldrig hade hört förut:' },
-        63: { g: '', e: '«' + ELD.v2 + '»', s: 'Visst. Men var beredd, Rojas. Förr eller senare klipper jag till dig.' },
-        64: { g: '', e: '«' + ELD.v3 + '»', s: 'Och nu berättar jag. Det som hände sedan var det här.' }
+        60: { g: '', e: '«' + ELD.r1 + '»', s: 'Esperá, esperá. No nos olvidemos de lo que pasó cuando ella lo vio.' },
+        61: { g: '', e: '«' + ELD.v1 + '»', s: 'Rojas. Cuidá muy bien esa lengua, carajo.' },
+        62: { g: '', e: '«' + ELD.r2 + '»', s: 'Se quedó clavada en el lugar. Y dijo, con una voz que nunca le había oído:' },
+        63: { g: '', e: '«' + ELD.v2 + '»', s: 'Está bien. Pero andá sabiendo, Rojas: tarde o temprano te voy a dar una trompada.' },
+        64: { g: '', e: '«' + ELD.v3 + '»', s: 'Y ahora cuento yo. Lo que pasó después fue esto.' }
     };
     const ELD_SCEN = {
         fore: { langd: 12.4, rader: [{ t: 0.2, rad: 60, text: ELD.r1, vem: 'rojas', pitch: 0.95, rate: 1 }, { t: 5.0, rad: 61, text: ELD.v1, vem: 'villalba', pitch: 1.25, rate: 0.95 }, { t: 8.0, rad: 62, text: ELD.r2, vem: 'rojas', pitch: 0.95, rate: 1 }] },
@@ -58,7 +58,7 @@ window.EliteMelee = window.EliteMelee || {};
         if (!S.lagereld) { fn(); return; }
         const sc = ELD_SCEN[vilken];
         S._eld = { rader: sc.rader, langd: sc.langd, tid: 0, steg: 0, klar: fn, vem: null };
-        S.cinemaBanner = '🔥 VID LÄGERELDEN';
+        S.cinemaBanner = '🔥 JUNTO AL FOGÓN';
     }
     function eldSteg(S, dt) {
         const e = S._eld; if (!e || S.academicFreezeActive) return;
@@ -72,12 +72,12 @@ window.EliteMelee = window.EliteMelee || {};
 
     // Undertextrader för det stora spelet (rad 22–27 i Pombero-scenen)
     const LINES = [
-        /*22*/ { g: '', e: '«' + T.v1 + '»', s: 'Herregud... se på de där axlarna... som vilda rötter i bördig jord. Jag har aldrig sett en man sänka händerna i ett lik med sådan övertygelse. Något rör sig inuti mig, något mycket djupt.' },
-        /*23*/ { g: '', e: '«' + T.v2 + '»', s: 'Jag känner en eld som stiger från fotsulorna, genom magen och bränner i halsen. Jag vill borra ner fingrarna i de där lurviga axlarna och aldrig någonsin släppa taget.' },
-        /*24*/ { g: '', e: '«' + T.v3 + '»', s: 'Din doft av svarttobak och vildmark sätter eld på mitt blod. Jag vill förlora allt förnuft, ge mig hän åt det där vackra odjuret, utan broms, utan skam, utan i morgon.' },
-        /*25*/ { g: '', e: '«' + T.v4 + '»', s: 'Jag vill att vi omfamnar varandra tills vi svimmar, tills hjärtat stannar. Och när jag vaknar vill jag börja om från början. Och igen. Och igen. Tills hela världen har brunnit ner till aska.' },
-        /*26*/ { g: '"' + T.nobb + '"', e: '"...¿No podés ayudarme a buscar mi caña en vez de hablar?"', s: '...Kan du inte hjälpa mig att leta efter spriten i stället för att prata?' },
-        /*27*/ { g: '', e: '«' + T.ilska + '»', s: 'Att jag ska hjälpa dig leta efter ditt brännvin?! Jag öppnar hela min själ för dig, och det är vad du ber om? Slut med poesin, din lurviga jävel! Nu jävlar ska du få se!' }
+        /*22*/ { g: '', e: '«' + T.v1 + '»', s: 'Dios mío... mirá esos hombros... como raíces salvajes en tierra fértil. Nunca vi a un hombre meter las manos en un muerto con tanta convicción. Algo se me mueve adentro, algo muy hondo.' },
+        /*23*/ { g: '', e: '«' + T.v2 + '»', s: 'Siento un fuego que me sube desde las plantas de los pies, me atraviesa el vientre y me quema la garganta. Quiero hundir mis dedos en esos hombros peludos y no soltarte nunca más.' },
+        /*24*/ { g: '', e: '«' + T.v3 + '»', s: 'Tu olor a tabaco negro y a monte me enciende la sangre. Quiero perder toda la razón, entregarme a esa bestia hermosa, sin freno, sin vergüenza, sin mañana.' },
+        /*25*/ { g: '', e: '«' + T.v4 + '»', s: 'Quiero que nos abracemos hasta desmayarnos, hasta que el corazón se pare. Y cuando despierte, quiero empezar otra vez desde el principio. Y otra vez. Y otra vez. Hasta que el mundo entero se haya quemado hasta las cenizas.' },
+        /*26*/ { g: '"' + T.nobb + '"', e: '"...¿No podés ayudarme a buscar mi caña en vez de hablar?"', s: '...¿No podés ayudarme a buscar mi caña en vez de hablar?' },
+        /*27*/ { g: '', e: '«' + T.ilska + '»', s: '¿Que te ayude a buscar tu caña? ¿Te abro el alma de par en par y vos me pedís eso? ¡Se acabó la poesía, peludo de mierda! ¡Ahora vas a ver!' }
     ];
     const base = (EM.pomberoLinesData || []).slice(0, 22);
     while (base.length < 22) base.push({ g: '', e: '', s: '' });
@@ -98,7 +98,7 @@ window.EliteMelee = window.EliteMelee || {};
                 S.cinemaBanner = '💘 ¡AMOR A PRIMERA VISTA!';
                 say(22, T.v1, 0.25, 0.76);
                 ps().dig = 1.3;
-                S.addLog('💘 [VILLALBA]: Cabo Juana Villalba har slutat blinka.', '#ff80ab');
+                S.addLog('💘 [VILLALBA]: La cabo Juana Villalba dejó de pestañear.', '#ff80ab');
             }) },
             { t: 44.2, run: gräv(1.4) },
             { t: 47.6, run: () => { V().line = 2; S.cinemaBanner = ''; say(23, T.v2, 0.2, 0.8); ps().dig = 1.1; } },
@@ -122,7 +122,7 @@ window.EliteMelee = window.EliteMelee || {};
                 S.camShake = 20;
                 if (S.playCensorBeep) S.playCensorBeep(0.25);
                 S.cinemaBanner = '💔🔥 ¡SE ACABÓ LA POESÍA!';
-                S.addLog('💔🔥 [VILLALBA]: Poesin är slut.', '#ff5252');
+                S.addLog('💔🔥 [VILLALBA]: Se acabó la poesía.', '#ff5252');
             }) },
             { t: 80.4, run: () => { S.camShake = 10; } }
         ];
@@ -158,7 +158,7 @@ window.EliteMelee = window.EliteMelee || {};
                 this.hudBannerFade = 2.2;
                 if (this.startHeroLeap) this.startHeroLeap();
                 if (this.speakLine) this.speakLine(T.anfall, 'es-ES', 1.35, 1.1);
-                this.addLog('💥 [VILLALBA ATACA]: Den här gången är det hon som flyger på honom.', '#ff5252');
+                this.addLog('💥 [VILLALBA ATACA]: Esta vez es ella la que se le tira encima.', '#ff5252');
             }
         }
         return r;
@@ -246,8 +246,8 @@ window.EliteMelee = window.EliteMelee || {};
         ctx.fillText('CABO JUANA VILLALBA:', boxX + 125, boxY + 32);
         ctx.font = 'italic 13px Georgia'; ctx.fillStyle = '#ffffff';
         const rader = V.rader ? V.rader : rage
-            ? ['Har just blivit nobbad', 'för en flaska brännvin.', 'Ingen pardon längre.']
-            : (V.line >= 3 ? ['Pulsen: 160.', 'Pupillerna: hjärtformade.', 'Knäna: opålitliga.'] : ['Andas tungt.', 'Har slutat blinka.', 'Ser bara axlarna.']);
+            ? ['La acaban de cambiar', 'por una botella de caña.', 'Se acabó la piedad.']
+            : (V.line >= 3 ? ['Pulso: 160.', 'Pupilas: en forma de corazón.', 'Rodillas: poco confiables.'] : ['Respira hondo.', 'Dejó de pestañear.', 'Solo ve los hombros.']);
         ctx.fillText(rader[0], boxX + 125, boxY + 58);
         ctx.fillText(rader[1], boxX + 125, boxY + 80);
         ctx.fillStyle = rage ? '#ff8a80' : '#ffd54f';

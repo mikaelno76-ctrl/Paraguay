@@ -279,7 +279,7 @@ window.EliteMelee = window.EliteMelee || {};
         }
         if (line) ctx.fillText(line, textX, ly);
         ctx.font = '10.5px monospace'; ctx.fillStyle = 'rgba(255,213,79,0.85)';
-        ctx.fillText('⏸ FRYSBILD – tryck för att fortsätta', textX, boxY + boxH - 9);
+        ctx.fillText('⏸ IMAGEN CONGELADA – toca para seguir', textX, boxY + boxH - 9);
         ctx.restore();
     };
 })();

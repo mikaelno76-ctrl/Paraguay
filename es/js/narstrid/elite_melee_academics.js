@@ -14,20 +14,20 @@ window.EliteMelee = window.EliteMelee || {};
         amputation: [
             {
                 t: 0.55, speaker: 'claude', duration: 6.2,
-                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Ortopedisk Kirurgi):',
-                text: '«Frysning av förloppet. Initial incision genom dermis och fascia brachii ned till musculus biceps brachii. Avsaknad av anestesi medför maximal nociceptiv signalering via plexus brachialis.»',
+                title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Cirugía ortopédica):',
+                text: '«Congelación de la secuencia. Incisión inicial a través de la dermis y la fascia hasta el bíceps braquial. La ausencia de anestesia implica una señalización máxima del dolor por el plexo braquial».',
                 voice: 'Congelación de la secuencia. Incisión inicial a través de la piel y la fascia hasta el músculo bíceps braquial. La ausencia de anestesia implica una señalización máxima del dolor.'
             },
             {
                 t: 3.6, speaker: 'claude', duration: 6.0,
-                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Osteologisk Analys):',
-                text: '«Här exponeras periostet på diafysen av humerus. Upprepade mekaniska slag mot kortikalt ben genererar en komminut fraktur med blottläggning av cavitas medullaris och frisättning av gul samt röd benmärg.»',
+                title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Análisis osteológico):',
+                text: '«Aquí queda expuesto el periostio de la diáfisis del húmero. Los golpes mecánicos repetidos generan una fractura conminuta».',
                 voice: 'Aquí queda expuesto el periostio del húmero. Los golpes mecánicos repetidos generan una fractura conminuta con exposición de la cavidad medular.'
             },
             {
                 t: 6.5, speaker: 'gemini', duration: 6.8,
-                title: '🧠 PROF. GEMINI (Klinisk Neuropsykiatri):',
-                text: '«Håll bilden stilla där. Efter doktor Claudes sedvanligt känslokalla obduktionsrapport noterar vi hur patienten drabbas av akut somatisk förnekelse i sitt stumma "...mi brazo". Ett skolboksexempel på kroppsschemats omedelbara sammanbrott.»',
+                title: '🧠 PROF. GEMINI (Neuropsiquiatría clínica):',
+                text: '«Detengan la imagen ahí. Tras el informe de autopsia del doctor Claude, frío como de costumbre, notamos cómo el paciente sufre una negación somática aguda en su mudo "...mi brazo". Un ejemplo de manual del derrumbe inmediato del esquema corporal».',
                 voice: 'Detengan la imagen ahí. Vemos cómo el paciente sufre una negación somática aguda en su mudo «mi brazo».'
             }
         ],
@@ -35,14 +35,14 @@ window.EliteMelee = window.EliteMelee || {};
         usurper_spine: [
             {
                 t: 1.6, speaker: 'claude', duration: 6.2,
-                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Neurokirurgi):',
-                text: '«Longitudinell traktion appliceras här mot vertebrae cervicales C2 till C4. Dragkraften överstiger 4 200 Newton, vilket orsakar sekventiell ruptur av ligamentum flavum, disci intervertebrales samt medulla spinalis.»',
+                title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Neurocirugía):',
+                text: '«Se aplica aquí tracción longitudinal sobre las vértebras cervicales C2 a C4. La fuerza supera los 4200 newtons, lo que provoca la ruptura secuencial de ligamentos, discos y médula espinal».',
                 voice: 'Se aplica aquí tracción longitudinal sobre las vértebras cervicales. La fuerza de tracción provoca la ruptura secuencial de ligamentos, discos y médula espinal.'
             },
             {
                 t: 9.8, speaker: 'gemini', duration: 6.5,
-                title: '🧠 PROF. GEMINI (Forensisk Psykologi):',
-                text: '«Frys bilden på trofén! Märk väl att detta saknar taktiskt syfte. Att hålla upp en droppande ryggrad som en bukett snittblommor är ren kompensatorisk narcissism. Subjektet söker bekräftelse från en frånvarande fadersgestalt.»',
+                title: '🧠 PROF. GEMINI (Psicología forense):',
+                text: '«¡Congelen la imagen en el trofeo! Observen que esto carece de propósito táctico. Levantar una columna vertebral como si fuera un ramo de flores cortadas es puro narcisismo compensatorio. El sujeto busca la aprobación de una figura paterna ausente».',
                 voice: 'Congelen la imagen. Levantar una columna vertebral como si fuera un ramo de flores cortadas es puro narcisismo compensatorio.'
             }
         ],
@@ -50,14 +50,14 @@ window.EliteMelee = window.EliteMelee || {};
         usurper_heart: [
             {
                 t: 5.0, speaker: 'claude', duration: 6.2,
-                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Thoraxkirurgi):',
-                text: '«Dorsal trans-thorakal punktion. Costae 3 till 6 uppvisar utåtriktade frakturer. Perikardiet öppnas trubbigt, varefter mekanisk avulsion av aorta ascendens, truncus pulmonalis och vena cava genomförs. Systemiskt blodtryck faller till 0 mmHg.»',
+                title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Cirugía torácica):',
+                text: '«Punción dorsal del tórax. Las costillas 3 a 6 presentan fracturas hacia afuera. La presión arterial cae a 0 mmHg».',
                 voice: 'Punción dorsal del tórax. Las costillas se fracturan hacia afuera, tras lo cual se desgarran la aorta y las venas cavas. La presión arterial cae de inmediato a cero.'
             },
             {
                 t: 13.2, speaker: 'gemini', duration: 6.5,
                 title: '🧠 PROF. GEMINI (Ciencias de la conducta):',
-                text: '«Och ändå bultar hjärtat vidare i hans hand tack vare sinusknutans elektriska autonomi. Ungefär som doktor Claudes kliniska ansiktsuttryck – det fortsätter fungera helt oberört av att allt runt omkring är totalt kaos.»',
+                text: '«Y aun así el corazón sigue latiendo en su mano gracias a la autonomía eléctrica del nódulo sinusal. Más o menos como la expresión clínica del doctor Claude: sigue funcionando sin inmutarse aunque todo alrededor sea un caos total».',
                 voice: 'El corazón sigue latiendo gracias a la autonomía del nódulo sinusal, completamente ajeno al caos que lo rodea.'
             }
         ],
@@ -65,14 +65,14 @@ window.EliteMelee = window.EliteMelee || {};
         usurper_split: [
             {
                 t: 2.2, speaker: 'claude', duration: 5.8,
-                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Patologisk Anatomi):',
-                text: '«Komplett sagittal sektionering längs medellinjen. Skärplanet löper genom sutura sagittalis, basis cranii, corpus sterni, columna vertebralis samt symphysis pubica. Båda pleurahålorna och bukhålan är fullständigt exponerade.»',
+                title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Anatomía patológica):',
+                text: '«Sección sagital completa a lo largo de la línea media, a través del cráneo, el esternón y la columna. Ambas cavidades pleurales quedan expuestas».',
                 voice: 'Sección sagital completa a lo largo de la línea media, a través del cráneo, el esternón y la columna. Ambas cavidades pleurales quedan expuestas.'
             },
             {
                 t: 8.2, speaker: 'gemini', duration: 5.5,
                 title: '🧠 PROF. GEMINI (Psicoanálisis):',
-                text: '«Se hur kroppshalvorna glider isär i frysningen. En bokstavlig gestaltning av dissociativ identitetsstörning. Patienten har uppenbarligen svårt att hålla ihop sig själv under press.»',
+                text: '«Miren cómo las dos mitades se separan en la imagen congelada. Una representación literal del trastorno de identidad disociativo. Es evidente que al paciente le cuesta mantenerse entero bajo presión».',
                 voice: 'Una representación literal de la personalidad dividida bajo una presión laboral aguda.'
             }
         ],
@@ -80,14 +80,14 @@ window.EliteMelee = window.EliteMelee || {};
         usurper_gut: [
             {
                 t: 4.0, speaker: 'claude', duration: 6.0,
-                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Gastroenterologi):',
-                text: '«Traumatisk laparotomi. Främre bukväggen och peritoneum parietale är genombrutna. Jejunum och ileum extraheras tillsammans med mesenteriet. Notera kvarstående autonom peristaltik i glatt muskulatur samt läckage av galla.»',
+                title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Gastroenterología):',
+                text: '«Laparotomía traumática. Se extraen el intestino delgado y el mesenterio. Nótese la peristalsis autónoma persistente».',
                 voice: 'Apertura traumática de la cavidad abdominal. Se extraen el intestino delgado y el mesenterio, con peristaltismo autónomo aún presente.'
             },
             {
                 t: 8.5, speaker: 'gemini', duration: 6.0,
-                title: '🧠 PROF. GEMINI (Symbolisk Analys):',
-                text: '«Rent freudianskt ser vi hur conquistadoren tvingar offret att bokstavligen blotta sitt inre. En extrem form av oönskad gruppterapi.»',
+                title: '🧠 PROF. GEMINI (Análisis simbólico):',
+                text: '«En términos puramente freudianos, vemos cómo el conquistador obliga a la víctima a desnudar literalmente su interior. Una forma extrema de terapia de grupo no solicitada».',
                 voice: 'En términos puramente freudianos, vemos cómo la víctima es obligada a desnudar su interior. Una forma extrema de terapia de grupo.'
             }
         ],
@@ -96,26 +96,26 @@ window.EliteMelee = window.EliteMelee || {};
         piss_fail: [
             {
                 t: 0.5, speaker: 'gemini', duration: 6.2,
-                title: '🧠 PROF. GEMINI (Manligt dominansbeteende):',
-                text: '«Frys bilden i profil! Se på hållningen. Subjektet förbereder en arkaisk urogenital revirmarkering över den besegrade – den ultimata alfa-triumfen hos primitiva hominider. Notera även bröstkorgen, som skjuts fram trots att den sedan länge saknar innehåll.»',
+                title: '🧠 PROF. GEMINI (Conducta de dominación masculina):',
+                text: '«¡Congelen la imagen de perfil! Miren la postura. El sujeto prepara una arcaica marcación de territorio sobre el vencido: el máximo triunfo alfa de los homínidos primitivos. Observen también el pecho, que se infla aunque hace mucho que no tiene contenido».',
                 voice: 'Congelen la imagen de perfil. El sujeto prepara una arcaica marcación de territorio sobre el adversario vencido.'
             },
             {
                 t: 102.3, speaker: 'claude', duration: 7.0,
-                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Rättsmedicin):',
-                text: '«Fysiologisk anmärkning. Mjukvävnaden i det aktuella området bryts ned fullständigt inom tjugoett dygn post mortem. Patienten avled för cirka fyrahundra år sedan. Tidsdifferens: ungefär 146 000 dygn. Utfallet var därmed förutsägbart.»',
+                title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Medicina forense):',
+                text: '«Observación fisiológica. Los tejidos blandos de la zona en cuestión se descomponen por completo dentro de los veintiún días posteriores a la muerte. El paciente falleció hace unos cuatrocientos años. Diferencia de tiempo: aproximadamente 146 000 días. El resultado era previsible».',
                 voice: 'Observación fisiológica. Los tejidos blandos se descomponen dentro de los veintiún días posteriores a la muerte. El paciente falleció hace cuatrocientos años. Diferencia de tiempo: aproximadamente ciento cuarenta y seis mil días. El resultado era previsible.'
             },
             {
                 t: 106.2, speaker: 'gemini', duration: 7.0,
-                title: '🧠 PROF. GEMINI (Akut kastrationsångest):',
-                text: '«Och där stannar vi bilden! Spindeln. Malen. Det tomma bäckenet. Och hans uppgivna "...Mierda" – en förlamande insikt om att det falliska maktmedlet dekomponerades redan under Filip II:s regering.»',
+                title: '🧠 PROF. GEMINI (Angustia aguda de castración):',
+                text: '«¡Y ahí detenemos la imagen! La araña. La polilla. La pelvis vacía. Y su resignado "...Mierda": la paralizante comprensión de que el instrumento de poder se descompuso ya durante el reinado de Felipe II».',
                 voice: 'Ahí detenemos la imagen. La araña, la polilla, la pelvis vacía. La paralizante comprensión de que el instrumento de poder se descompuso ya durante el reinado de Felipe Segundo.'
             },
             {
                 t: 109.6, speaker: 'claude', duration: 6.8,
-                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Uppföljning):',
-                text: '«Patienten har återmonterat sitt skydd. Skyddsvärde: noll. Skyddsbehov: noll. Värdigheten bedöms dock som delvis återställd. Spindeln är oskadd. Ärendet avslutas. Nästa patient, tack.»',
+                title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Seguimiento):',
+                text: '«El paciente ha vuelto a colocarse la protección. Valor protector: cero. Necesidad de protección: cero. La dignidad, no obstante, se considera parcialmente restablecida. La araña está ilesa. Se cierra el caso. El siguiente paciente, por favor».',
                 voice: 'El paciente ha vuelto a colocarse la protección. Valor protector: cero. La dignidad se considera parcialmente restablecida. La araña está ilesa. Se cierra el caso. El siguiente paciente, por favor.'
             }
         ],
@@ -123,40 +123,40 @@ window.EliteMelee = window.EliteMelee || {};
         pombero_autopsy: [
             {
                 t: 2.3, speaker: 'claude', duration: 6.6,
-                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Kraniofaciell patologi):',
-                text: '«Avlägsnande av skalltaket längs sutura coronalis. Kranialhålan är tom. Hjärnvävnaden bedöms ha saknats sedan cirka 1543, möjligen tidigare. Inga spår av etanol. Notera: undersökaren röker under ingreppet. Detta avråds från.»',
+                title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Patología craneofacial):',
+                text: '«Retiro de la bóveda craneal. La cavidad craneal está vacía. El tejido cerebral falta desde 1543, posiblemente desde antes. Ningún rastro de etanol. Nota: el examinador fuma durante el procedimiento. No se recomienda».',
                 voice: 'Retiro de la bóveda craneal. La cavidad craneal está vacía. El tejido cerebral falta desde mil quinientos cuarenta y tres, posiblemente desde antes. Nota: el examinador fuma durante el procedimiento. No se recomienda.'
             },
             {
                 t: 17.6, speaker: 'claude', duration: 6.0,
-                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Thoraxkirurgi):',
-                text: '«Undersökaren insufflerar nu tobaksrök direkt i mediastinum. Metoden saknar stöd i litteraturen. Jag har sökt.»',
+                title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Cirugía torácica):',
+                text: '«El examinador sopla ahora humo de tabaco directamente en la cavidad torácica. El método carece de respaldo en la literatura. He buscado».',
                 voice: 'El examinador sopla ahora humo de tabaco directamente en la cavidad torácica. El método carece de respaldo en la literatura. He buscado.'
             },
             {
                 t: 23.0, speaker: 'gemini', duration: 7.0,
                 title: '🧠 PROF. GEMINI (Psicoanálisis):',
-                text: '«Frys bilden på brevet! "Min älskade Isabel." Fyrahundra år av ouppfylld längtan – och han läser det med handen i en främmande bröstkorg. Klassisk projektion: Pombero sörjer inte conquistadoren. Han sörjer sin egen Caña.»',
+                text: '«¡Congelen la imagen en la carta! "Mi querida Isabel." Cuatrocientos años de anhelo incumplido, y él la lee con la mano en un pecho ajeno. Proyección clásica: el Pombero no llora al conquistador. Llora su propia caña».',
                 voice: 'Congelen la imagen en la carta. Cuatrocientos años de anhelo incumplido. Proyección clásica: el Pombero no llora al conquistador. Llora su propia caña.'
             },
             {
                 t: 38.4, abs: true, speaker: 'claude', duration: 8.0,
-                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Palliativ filosofi):',
+                title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Filosofía paliativa):',
                 text: 'El examinador ha interrumpido el procedimiento para exponer el sentido de la vida ante un cadáver. Hago constar que su conclusión coincide exactamente con el hallazgo de la autopsia: no hay nada adentro. El cigarro es cubano. Es lo único en la sala que lo es.',
                 voice: 'El examinador ha interrumpido el procedimiento para exponer el sentido de la vida ante un cadáver. Hago constar que su conclusión coincide exactamente con el hallazgo de la autopsia: no hay nada adentro. El cigarro es cubano. Es lo único en la sala que lo es.'
             },
             {
                 t: 41.4, speaker: 'gemini', duration: 8.2,
                 when: (S) => !!(S.hero && S.hero.key === 'gomez'),   // (Villalbas hjärna tar aldrig över – hon har en egen scen)
-                title: '🧠 PROF. GEMINI (Evolutionär attraktionspsykologi):',
-                text: '«Frys bilden på hjältinnan! Ser ni mikrorynkan? Pomberos kompromisslösa alfa-dominans utlöser en rent biologisk, ofrivillig attraktion via amygdala. Lyckligtvis kopplas neocortex in i sista stund och konstaterar att det är en usel idé att försöka förföra en alkoholiserad skogsdemon.»',
+                title: '🧠 PROF. GEMINI (Psicología evolutiva de la atracción):',
+                text: '«¡Congelen la imagen en la heroína! ¿Ven la microarruga? La dominancia sin concesiones del Pombero desata una atracción puramente biológica e involuntaria en la amígdala. Por suerte la corteza cerebral entra en acción a último momento y comprueba que es pésima idea seducir a un demonio del monte alcoholizado».',
                 voice: 'Congelen la imagen en la heroína. Un impulso de atracción puramente biológico en la amígdala, antes de que el cerebro tome el mando y comprenda que no conviene seducir a un demonio del monte alcoholizado.'
             },
             {
                 t: 49.5, speaker: 'claude', duration: 8.0,
                 when: (S) => !(S.hero && S.hero.key === 'villalba'),
-                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Klinisk farmakologi):',
-                text: '«Uppmätt volym: en (1) droppe, cirka 0,05 milliliter. Vid antagen alkoholhalt om fyrtio procent har undersökaren efter fyrtionio sekunders obduktion intagit 0,02 milliliter ren etanol. Ingen berusning väntas. Besvikelse väntas.»',
+                title: '🩺 DR. CLAUDE, CIRUJANO MAYOR (Farmacología clínica):',
+                text: '«Volumen medido: una (1) gota, unos 0,05 mililitros. Suponiendo cuarenta grados de alcohol, el examinador ha ingerido 0,02 mililitros de etanol puro tras cuarenta y nueve segundos de autopsia. No se espera embriaguez. Se espera decepción».',
                 voice: 'Volumen medido: una gota, unas cinco centésimas de mililitro. El examinador ha ingerido dos centésimas de mililitro de alcohol puro. No se espera embriaguez. Se espera decepción.'
             },
             {
@@ -171,8 +171,8 @@ window.EliteMelee = window.EliteMelee || {};
         sake_deal: [
             {
                 t: 3.4, speaker: 'gemini', duration: 6.0,
-                title: '🧠 PROF. GEMINI (Transkulturell Beroendeterapi):',
-                text: '«Vi stannar bilden vid överlämningen! En briljant klinisk intervention av Sensei Takeda: han tillämpar substans-substitution och ersätter demonens fixering vid Caña med japanskt risbrännvin.»',
+                title: '🧠 PROF. GEMINI (Terapia transcultural de adicciones):',
+                text: '«¡Detenemos la imagen en la entrega! Una brillante intervención clínica de Sensei Takeda: aplica la sustitución de sustancias y reemplaza la fijación del demonio con la caña por aguardiente japonés de arroz».',
                 voice: 'Detenemos la imagen en la entrega. Una intervención brillante en la que la violencia se sustituye por aguardiente japonés de arroz.'
             }
         ]
@@ -195,7 +195,7 @@ window.EliteMelee = window.EliteMelee || {};
             const btn = document.getElementById('mk-btn-academics');
             if (btn) {
                 btn.style.background = this.academicsEnabled ? '#6a1b9a' : '#263238';
-                btn.textContent = this.academicsEnabled ? '🎓 Kommentatorer (Frys): PÅ' : '🎓 Kommentatorer: AV';
+                btn.textContent = this.academicsEnabled ? '🎓 Comentaristas (congelan): SÍ' : '🎓 Comentaristas: NO';
             }
         },
 
@@ -475,7 +475,7 @@ window.EliteMelee = window.EliteMelee || {};
             ctx.font = '10.5px monospace';
             ctx.fillStyle = '#ffd54f';
             ctx.fillText(
-                '⏸️ SCENEN PAUSAD MEDAN EXPERTEN TALAR (Klicka / [SPACE] för att fortsätta)',
+                '⏸️ ESCENA EN PAUSA MIENTRAS HABLA EL EXPERTO (clic / [ESPACIO] para seguir)',
                 textX, boxY + boxH - 8
             );
 
@@ -538,7 +538,7 @@ window.EliteMelee = window.EliteMelee || {};
             const btn = document.createElement('button');
             btn.id = 'mk-btn-academics';
             btn.style.cssText = 'padding:3px 7px;font-size:0.71rem;background:#6a1b9a;color:#ffd54f;cursor:pointer;font-weight:bold;border:1px solid #ffd54f;';
-            btn.textContent = '🎓 Kommentatorer (Frys): PÅ';
+            btn.textContent = '🎓 Comentaristas (congelan): SÍ';
             btn.onclick = () => window.EliteMelee.toggleAcademics();
             btnBar.appendChild(btn);
         }

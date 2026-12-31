@@ -71,14 +71,14 @@ window.EliteMelee = window.EliteMelee || {};
     });
 
     // ───────────── Specialdragen ─────────────
-    const BLOOM_KICK = { startup: 0.24, active: 0.11, recovery: 0.38, dmg: 24, range: 214, rage: 12, blockable: true, knock: 62, stun: 0.6, name: 'Svepande rundspark', react: 'spin', v: 'roundhouse_full', fx: 'arc', sound: 'whoosh' };
+    const BLOOM_KICK = { startup: 0.24, active: 0.11, recovery: 0.38, dmg: 24, range: 214, rage: 12, blockable: true, knock: 62, stun: 0.6, name: 'Patada giratoria baja', react: 'spin', v: 'roundhouse_full', fx: 'arc', sound: 'whoosh' };
     const MOVES = {
-        curse:  { startup: 0.62, active: 0.14, recovery: 0.4, dmg: 22, range: 560, rage: 10, blockable: false, knock: 34, stun: 0.7, name: 'Payé-förbannelse', react: 'up', v: 'curse', fx: 'bolt', col: '#9dff7a', shout: '¡Que el monte te trague, maldito!', cd: 4500 },
-        pistol: { startup: 0.7, active: 0.1, recovery: 0.46, dmg: 26, range: 560, rage: 12, blockable: false, knock: 26, stun: 0.55, name: 'Pistolen', react: 'head', v: 'pistol', fx: 'tracer', shout: '¿Truco sucio? ¡Para nada! Es táctica. Estrategia militar avanzada. Y me enorgullece.', cd: 5000 },
-        sand:   { startup: 0.5, active: 0.1, recovery: 0.34, dmg: 6, range: 190, rage: 8, blockable: false, knock: 8, stun: 1.35, name: 'Sand i ögonen', react: 'head', v: 'sand', fx: 'sand', shout: '¿Arena? No es un truco sucio, es ventaja táctica. ¡Y no me avergüenzo para nada!', cd: 4000 },
-        flame:  { startup: 0.7, active: 0.2, recovery: 0.46, dmg: 20, range: 330, rage: 10, blockable: false, knock: 24, stun: 0.8, name: 'Sake-eld', react: 'up', v: 'flame', fx: 'flame', shout: '酒の火を食らえ！', cd: 4800 }
+        curse:  { startup: 0.62, active: 0.14, recovery: 0.4, dmg: 22, range: 560, rage: 10, blockable: false, knock: 34, stun: 0.7, name: 'Maldición de payé', react: 'up', v: 'curse', fx: 'bolt', col: '#9dff7a', shout: '¡Que el monte te trague, maldito!', cd: 4500 },
+        pistol: { startup: 0.7, active: 0.1, recovery: 0.46, dmg: 26, range: 560, rage: 12, blockable: false, knock: 26, stun: 0.55, name: 'La pistola', react: 'head', v: 'pistol', fx: 'tracer', shout: '¿Truco sucio? ¡Para nada! Es táctica. Estrategia militar avanzada. Y me enorgullece.', cd: 5000 },
+        sand:   { startup: 0.5, active: 0.1, recovery: 0.34, dmg: 6, range: 190, rage: 8, blockable: false, knock: 8, stun: 1.35, name: 'Arena en los ojos', react: 'head', v: 'sand', fx: 'sand', shout: '¿Arena? No es un truco sucio, es ventaja táctica. ¡Y no me avergüenzo para nada!', cd: 4000 },
+        flame:  { startup: 0.7, active: 0.2, recovery: 0.46, dmg: 20, range: 330, rage: 10, blockable: false, knock: 24, stun: 0.8, name: 'Fuego de sake', react: 'up', v: 'flame', fx: 'flame', shout: '酒の火を食らえ！', cd: 4800 }
     };
-    const ROAR = { startup: 0.42, active: 0.62, recovery: 0.5, dmg: 28, range: 214, rage: 0, blockable: false, knock: 40, stun: 1.1, name: 'Vrålet', react: 'up', v: 'roar', fx: 'roar' };
+    const ROAR = { startup: 0.42, active: 0.62, recovery: 0.5, dmg: 28, range: 214, rage: 0, blockable: false, knock: 40, stun: 1.1, name: 'El rugido', react: 'up', v: 'roar', fx: 'roar' };
     const ROAR_SHOUT = { gomez: '¡¡AAAAAH!! ¡Te opero sin anestesia!', villalba: '¡¡AAAAAH!! ¡Ahora vas a conocer mi furia, hijo de puta!' };
 
     // ───────────── Effekter ovanpå (ritas i 2D-lagret, samma som siffrorna) ─────────────
@@ -225,10 +225,10 @@ window.EliteMelee = window.EliteMelee || {};
         hero._spec = hero._spec || {}; hero._spec[moveName] = performance.now();
         self.addFloat(hero.x + 40, hero.y - 300, mv.name.toUpperCase() + '!', mv.col || '#ffe082', 20);
         say(self, mv.shout, key === 'takeda' ? 0.8 : (key === 'arandu' ? 0.6 : 0.85), key === 'takeda' ? 0.95 : 1.0);
-        if (moveName === 'curse') { addFx({ type: 'handglow', x: hero.x + 62, y: hero.y - 215, life: 0.9 }); self.addLog && self.addLog('🌿 [PAYÉ]: Arandú kallar på urskogens andar.', '#9dff7a'); }
-        if (moveName === 'pistol') { addFx({ type: 'gun', x: hero.x + 96, y: hero.y - 205, life: 1.35 }); self.addLog && self.addLog('🔫 [RESERVVAPEN]: Rojas drar en gammal pistol ur bältet.', '#ffe082'); }
-        if (moveName === 'flame') { addFx({ type: 'tokkuri', x: hero.x + 28, y: hero.y - 250, life: 0.85 }); self.addLog && self.addLog('🔥 [SAKE-ELD]: Takeda tar en klunk – och tänder.', '#ffab40'); }
-        if (moveName === 'sand') self.addLog && self.addLog('🏜️ [FULT TRICK]: Rojas ösar upp en näve sand.', '#ffe082');
+        if (moveName === 'curse') { addFx({ type: 'handglow', x: hero.x + 62, y: hero.y - 215, life: 0.9 }); self.addLog && self.addLog('🌿 [PAYÉ]: Arandú llama a los espíritus del monte.', '#9dff7a'); }
+        if (moveName === 'pistol') { addFx({ type: 'gun', x: hero.x + 96, y: hero.y - 205, life: 1.35 }); self.addLog && self.addLog('🔫 [ARMA DE RESERVA]: Rojas saca una vieja pistola del cinturón.', '#ffe082'); }
+        if (moveName === 'flame') { addFx({ type: 'tokkuri', x: hero.x + 28, y: hero.y - 250, life: 0.85 }); self.addLog && self.addLog('🔥 [FUEGO DE SAKE]: Takeda toma un trago y enciende.', '#ffab40'); }
+        if (moveName === 'sand') self.addLog && self.addLog('🏜️ [TRUCO SUCIO]: Rojas levanta un puñado de arena.', '#ffe082');
         return true;
     }
 

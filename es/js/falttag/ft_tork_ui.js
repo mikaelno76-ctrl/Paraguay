@@ -141,7 +141,7 @@ function panel() {
   var info = TK.MAT[verktyg] ? TK.MAT[verktyg].text + ' Arrastra para colocar.' : verktyg === 'surra' ? 'Toca un nudo para atarlo con cuerda. Los nudos atados no se sueltan. Lleva ' + TK.TID.surra + ' minuto por nudo.' : verktyg === 'pala' ? 'Toca un pie para clavarlo en el suelo. Un poste clavado se queda derecho solo, hasta que lo cargan demasiado de costado.' : 'Toca una vara para quitarla.';
   $('t-info').innerHTML = (ov ? '<div class="ov-tips">' + ovTips() + '</div>' : '') + (hint ? '<span class="brad">' + hint + '</span>' : info);
   var plagg = TK.hangPlagg(D).length;
-  $('t-stat').textContent = 'Byggtid för ett kompani ≈ ' + TK.byggtid(D) + ' min · lugar para ' + plagg + ' prendas';
+  $('t-stat').textContent = 'Tiempo de construcción para una compañía ≈ ' + TK.byggtid(D) + ' min · lugar para ' + plagg + ' prendas';
   if (res) {
     $('t-res').innerHTML = '<div class="m-rubrik">' + (res.holl ? '¡Aguanta!' : 'No aguantó') + '</div><div class="m-rapport">' + res.rader.map(function (x) { return '<div class="r' + (x[0] === '+' ? 'p' : 'm') + '">' + x[1] + '</div>'; }).join('') + '</div>' +
       (res.holl ? '<div class="m-liten">Nota del campamento: <b>' + Math.round(res.q * 100) + ' de 100</b></div>' : '');

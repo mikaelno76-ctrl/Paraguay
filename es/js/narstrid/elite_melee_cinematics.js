@@ -16,20 +16,20 @@ Object.assign(window.EliteMelee, {
 
     // Undertexter (Guaraní / Spanska / Svenska) – byts av tidslinjen nedan
     pomberoLinesData: [
-        { g: '"¡Moõpa oĩ che káña, nde mondaha!"', e: '"¿¡Dónde carajo está mi Caña, ladrón [CENSURADO]!?"', s: 'Var fan är mitt Caña-brännvin, din [CENSURERAT] tjuv?!' },
-        { g: '"¡Mba\'eve ndaipóri apépe!"', e: '"¡Hijo de █████! ¡Nada en la cabeza!"', s: 'Din ████! Ingenting i skallen!' },
-        { g: '"Moõpa... ¿ha ko\'ápe avei?"', e: '(toc, toc) "¿Tampoco aquí? Hueco, como tu conciencia."', s: '(knack, knack) "Inte här heller? Ihålig, som ditt samvete."' },
-        { g: '*risita*  "Je, je, je..."', e: '"La escondiste bien, ¿eh? Pero yo tengo tiempo..."', s: '"Du gömde den bra, va? Men jag har gott om tid..."' },
-        { g: '"Peteĩ..."', e: '"Una costilla... (¡KRAK!) ...¿nada? ¡Hijo de la ████!"', s: '"Ett revben... (KNAK!) ...ingenting? Din stora ████!"' },
-        { g: '*puff*  "Ñandejára..."', e: '(fuma) "Sin apuro. Un buen trabajo no se apura."', s: '(drar ett bloss) "Ingen brådska. Ett bra jobb ska man ta tid på."' },
-        { g: '"Mokõi..."', e: '"Dos. ¡Madre de █████! ¿Dónde está mi botella?"', s: '"Två. Din ████! Var är min flaska?"' },
-        { g: '"Mbohapy..."', e: '"Tres. Se me cansan los dedos, pero no me rindo."', s: '"Tre. Fingrarna blir trötta, men jag ger mig inte."' },
-        { g: '*risita*  "Iporãiterei..."', e: '"Una más, y otra más... qué lindo trabajo, ¿no?"', s: '"Ett till, och ett till... vilket härligt jobb, eller hur?"' },
-        { g: '"Irundy..."', e: '"Cuatro... ¡y todavía nada, desgraciado!"', s: '"Fyra... och fortfarande ingenting, din eländing!"' },
-        { g: '*chof* *chof*', e: '"¿En el hígado? ¿En el estómago? ¡Qué asco, pero busco!"', s: '"I levern? I magen? Usch, äckligt, men jag letar ändå!"' },
-        { g: '"Po..."', e: '"Cinco. La última. (¡KRAK!) ...¡¿NADA?!"', s: '"Fem. Det sista. (KNAK!) ...INGENTING?!"' },
-        { g: '"...Mba\'eve."', e: '"...Ni una gota. Qué injusticia."', s: '"...Inte en droppe. Vilken orättvisa."' },
-        { g: '"¡Nde mondaha!"', e: '"¡Ya verás, ladrón! ¡Te voy a encontrar!"', s: '"Du ska få se, tjuv! Jag hittar dig!"' }
+        { g: '"¡Moõpa oĩ che káña, nde mondaha!"', e: '"¿¡Dónde carajo está mi Caña, ladrón [CENSURADO]!?"', s: '"¿¡Dónde carajo está mi Caña, ladrón [CENSURADO]!?"' },
+        { g: '"¡Mba\'eve ndaipóri apépe!"', e: '"¡Hijo de █████! ¡Nada en la cabeza!"', s: '"¡Hijo de █████! ¡Nada en la cabeza!"' },
+        { g: '"Moõpa... ¿ha ko\'ápe avei?"', e: '(toc, toc) "¿Tampoco aquí? Hueco, como tu conciencia."', s: '(toc, toc) "¿Tampoco aquí? Hueco, como tu conciencia."' },
+        { g: '*risita*  "Je, je, je..."', e: '"La escondiste bien, ¿eh? Pero yo tengo tiempo..."', s: '"La escondiste bien, ¿eh? Pero yo tengo tiempo..."' },
+        { g: '"Peteĩ..."', e: '"Una costilla... (¡KRAK!) ...¿nada? ¡Hijo de la ████!"', s: '"Una costilla... (¡KRAK!) ...¿nada? ¡Hijo de la ████!"' },
+        { g: '*puff*  "Ñandejára..."', e: '(fuma) "Sin apuro. Un buen trabajo no se apura."', s: '(fuma) "Sin apuro. Un buen trabajo no se apura."' },
+        { g: '"Mokõi..."', e: '"Dos. ¡Madre de █████! ¿Dónde está mi botella?"', s: '"Dos. ¡Madre de █████! ¿Dónde está mi botella?"' },
+        { g: '"Mbohapy..."', e: '"Tres. Se me cansan los dedos, pero no me rindo."', s: '"Tres. Se me cansan los dedos, pero no me rindo."' },
+        { g: '*risita*  "Iporãiterei..."', e: '"Una más, y otra más... qué lindo trabajo, ¿no?"', s: '"Una más, y otra más... qué lindo trabajo, ¿no?"' },
+        { g: '"Irundy..."', e: '"Cuatro... ¡y todavía nada, desgraciado!"', s: '"Cuatro... ¡y todavía nada, desgraciado!"' },
+        { g: '*chof* *chof*', e: '"¿En el hígado? ¿En el estómago? ¡Qué asco, pero busco!"', s: '"¿En el hígado? ¿En el estómago? ¡Qué asco, pero busco!"' },
+        { g: '"Po..."', e: '"Cinco. La última. (¡KRAK!) ...¡¿NADA?!"', s: '"Cinco. La última. (¡KRAK!) ...¡¿NADA?!"' },
+        { g: '"...Mba\'eve."', e: '"...Ni una gota. Qué injusticia."', s: '"...Ni una gota. Qué injusticia."' },
+        { g: '"¡Nde mondaha!"', e: '"¡Ya verás, ladrón! ¡Te voy a encontrar!"', s: '"¡Ya verás, ladrón! ¡Te voy a encontrar!"' }
     ],
 
     startPomberoCanaSearchCutscene: function() {
@@ -45,8 +45,8 @@ Object.assign(window.EliteMelee, {
         this.playCigarettePuff();
         this.speakLine("Moõpa oĩ che káña, nde mondaha!", "es-PY", 0.25, 0.78);
         this.cinemaBanner = '🚬👹 ¡EL POMBERO BUSCA SU CAÑA!';
-        this.cinemaSubBanner = 'El Pombero sätter en tänd cigarett i mungipan – han har ingen brådska...';
-        this.addLog('🚬👹 [EL POMBERO DYKER UPP]: Med en glödande cigarett i mungipan kastar sig El Pombero över den ryckande Conquistadoren och morrar på Guaraní efter sin stulna Caña (sockerrörsbrännvin)!', '#ffd54f');
+        this.cinemaSubBanner = 'El Pombero se pone un cigarrillo encendido en la comisura: no tiene ningún apuro...';
+        this.addLog('🚬👹 [APARECE EL POMBERO]: Con un cigarrillo encendido en la comisura, El Pombero se lanza sobre el conquistador que se sacude y gruñe en guaraní por su caña robada.', '#ffd54f');
     },
 
     // Tidslinje för hela scenen (sekunder). Ändra t-värdena för att göra den kortare/längre.
@@ -64,43 +64,43 @@ Object.assign(window.EliteMelee, {
                 self.pomberoSkullOpen = true; self.pomberoLine = 1;
                 self.playBoneCrunch(true); self.playCensorBeep(0.32); self.camShake = 28;
                 self.spawnGore(440, 320, 45, true, -1);
-                self.addLog('💀🔍 [KRANIET ÖPPNAS]: El Pombero bänder upp Conquistadorens skalle som ett lock: "¿Moõpa oĩ che Caña? ¡Hijo de █████!"', '#ff5252');
+                self.addLog('💀🔍 [SE ABRE EL CRÁNEO]: El Pombero levanta el cráneo del conquistador como una tapa: «¿Moõpa oĩ che Caña? ¡Hijo de █████!»', '#ff5252');
             } },
             { t: 6.0, run: () => {
                 self.pomberoLine = 2; self.pomberoPauseUntil = 10;
                 self.playBoneCrunch(false);
-                self.addLog('🔍🥁 [KNACK, KNACK]: Han knackar på insidan av kraniet med knogen, lyssnar, och skakar det som en melon.', '#ffcc80');
+                self.addLog('🔍🥁 [TOC, TOC]: Golpea el interior del cráneo con el nudillo, escucha y lo sacude como a una sandía.', '#ffcc80');
             } },
             { t: 10.0, run: () => {
                 self.pomberoLine = 3; self.pomberoGrinUntil = 14.5;
                 self.speakLine("je, je, je...", "es-PY", 0.2, 0.7);
-                self.addLog('😁 [LEENDET]: Cigaretten gungar i mungipan när han flinar sakta: "Du gömde den bra... men jag har gott om tid."', '#ea80fc');
+                self.addLog('😁 [LA SONRISA]: El cigarrillo se mece en la comisura mientras sonríe despacio: «La escondiste bien... pero yo tengo tiempo».', '#ea80fc');
             } },
-            { t: 13.0, run: rib(1, 4, '🦴🍾 [REVBEN #1]: *KNAK!* Det första revbenet viker sig. "¿Nada? ¡Hijo de la gran ████!"', true) },
+            { t: 13.0, run: rib(1, 4, '🦴🍾 [COSTILLA N.º 1]: *¡CRAC!* Cede la primera costilla. «¿Nada? ¡Hijo de la gran ████!»', true) },
             { t: 17.0, run: () => {
                 self.pomberoLine = 5; self.pomberoPauseUntil = 22;
                 self.playCigarettePuff();
                 for (let i = 0; i < 7; i++) self.pomberoSmokePuffs.push({ x: 465 + (Math.random() - 0.5) * 14, y: 195, vx: -10 + Math.random() * 40, vy: -30 - Math.random() * 30, r: 8 + Math.random() * 10, alpha: 0.6 });
-                self.addLog('🚬😌 [BLOSS]: Han tar ett långt bloss och blåser ut röken rakt in i bröstkorgen. "Ett bra jobb ska man ta tid på."', '#ffd54f');
+                self.addLog('🚬😌 [PITADA]: Da una larga pitada y echa el humo dentro del tórax. «Un buen trabajo no se apura».', '#ffd54f');
             } },
-            { t: 21.0, run: rib(2, 6, '🦴🍾 [REVBEN #2]: *KRAAK!* "¡Madre de █████! ¿Dónde está mi botella?"', true) },
-            { t: 25.0, run: rib(3, 7, '🦴🍾 [REVBEN #3]: *KNAK!* Fingrarna blir trötta, men han ger sig inte.', false) },
+            { t: 21.0, run: rib(2, 6, '🦴🍾 [COSTILLA N.º 2]: *¡CRAAC!* «¡Madre de █████! ¿Dónde está mi botella?»', true) },
+            { t: 25.0, run: rib(3, 7, '🦴🍾 [COSTILLA N.º 3]: *¡CRAC!* Se le cansan los dedos, pero no se rinde.', false) },
             { t: 28.0, run: () => {
                 self.pomberoLine = 8; self.pomberoGrinUntil = 33.5;
                 if (self.playTendonSnap) self.playTendonSnap();
                 self.speakLine("Iporãiterei... je, je.", "es-PY", 0.2, 0.7);
-                self.addLog('😁🦴 [NJUTNING]: Han sliter loss en senrest och flinar nöjt: "Ett till, och ett till... vilket härligt jobb."', '#ea80fc');
+                self.addLog('😁🦴 [PLACER]: Arranca un tendón y sonríe satisfecho: «Una más, y otra más... qué lindo trabajo».', '#ea80fc');
             } },
-            { t: 31.0, run: rib(4, 9, '🦴🍾 [REVBEN #4]: *KRRRAK!* "Cuatro... ¡y todavía nada, desgraciado!"', true) },
+            { t: 31.0, run: rib(4, 9, '🦴🍾 [COSTILLA N.º 4]: *¡CRRRAC!* «Cuatro... ¡y todavía nada, desgraciado!»', true) },
             { t: 35.0, run: () => {
                 self.pomberoLine = 10; self.pomberoPauseUntil = 38.5;
                 if (self.playWetSquelch) self.playWetSquelch();
                 self.playGutRipSound(); self.camShake = 14;
                 self.spawnGore(500, 350, 40, false, 1);
-                self.addLog('🫀🔍 [LETAR I INNANMÄTET]: Han trycker ner handen och rotar runt bland organen. "¿En el hígado? ¡Qué asco, pero busco!"', '#ff8a65');
+                self.addLog('🫀🔍 [BUSCA ENTRE LAS TRIPAS]: Mete la mano y revuelve. «¿En el hígado? ¡Qué asco, pero busco!»', '#ff8a65');
             } },
             { t: 39.0, run: () => {
-                rib(5, 11, '🦴🍾 [REVBEN #5]: *KRAAAK!* Det sista revbenet. "...¡¿NADA?!"', true)();
+                rib(5, 11, '🦴🍾 [COSTILLA N.º 5]: *¡CRAAAC!* La última costilla. «...¡¿NADA?!»', true)();
                 self.camShake = 30;
             } },
             { t: 43.0, run: () => {
@@ -108,21 +108,21 @@ Object.assign(window.EliteMelee, {
                 const hKey = self.hero ? self.hero.key : 'bloom';
                 if (hKey === 'gomez' || hKey === 'villalba') {
                     self.speakLine("Bueno, sí... me atraen los hombres que no se avergüenzan de lo que son. Pero vos no sos mi tipo.", "es-ES", 1.05, 0.95);
-                    self.addLog('💅💬 ' + self.hero.name + ': "Okej, visst... förvisso dras jag till killar som inte skäms för vilka de är, men ärligt talat, du är inte riktigt min typ ändå!"', '#ea80fc');
+                    self.addLog('💅💬 ' + self.hero.name + ': «Bueno, sí... me atraen los hombres que no se avergüenzan de lo que son, pero la verdad, vos no sos mi tipo».', '#ea80fc');
                 } else {
-                    self.addLog('🤨🇮🇳 [TILLÄGNAT SUNDAR PICHAI]: ' + self.hero.name + ' höjer långsamt på ENA ÖGONBRYNET i stum fascination över obduktionen.', '#80deea');
+                    self.addLog('🤨🇮🇳 [DEDICADO A SUNDAR PICHAI]: ' + self.hero.name + ' levanta despacio UNA CEJA, muda de fascinación ante la autopsia.', '#80deea');
                 }
             } },
             { t: 47.0, run: () => {
                 self.pomberoLine = 12; self.pomberoPauseUntil = 52;
                 self.speakLine("Mba'eve...", "es-PY", 0.2, 0.6);
-                self.addLog('😔 [BESVIKELSEN]: Han stirrar ner i den tomma bröstkorgen. Cigaretten hänger slappt. "...Ni una gota."', '#b0bec5');
+                self.addLog('😔 [LA DECEPCIÓN]: Mira fijo el pecho vacío. El cigarrillo le cuelga. «...Ni una gota».', '#b0bec5');
             } },
             { t: 53.0, run: () => {
                 self.pomberoLine = 13;
                 self.playCensorBeep(0.4); self.camShake = 26;
                 self.speakLine("Nde mondaha!", "es-PY", 0.15, 0.7);
-                self.addLog('😡🔥 [RASERIET]: Han fimpar cigaretten mot ett revben och vänder sig mot dig. "¡Ya verás, ladrón!"', '#ff5252');
+                self.addLog('😡🔥 [LA FURIA]: Apaga el cigarrillo contra una costilla y se vuelve hacia ti. «¡Ya verás, ladrón!»', '#ff5252');
             } }
         ];
     },
@@ -147,7 +147,7 @@ Object.assign(window.EliteMelee, {
             this.enemy = this.createGauntletEnemy('pombero_boss');
             this.enemy.injuries.bloodCoat = 0.85;
             this.usurper = null; this.cinemaBanner = ''; this.cinemaSubBanner = ''; this.phase = 'fighting';
-            this.addLog('👹🔥 SLUTSTRID: El Pombero hittade ingen Caña i skelettet – nu ger han sig på DIG! Besegra honom så bjuder Sensei Takeda på Sake!', '#ffd54f');
+            this.addLog('👹🔥 COMBATE FINAL: El Pombero no encontró caña en el esqueleto. ¡Ahora va por TI! ¡Véncelo y Sensei Takeda convida sake!', '#ffd54f');
             this.updateTopBars();
         }
     },
@@ -255,7 +255,7 @@ Object.assign(window.EliteMelee, {
         ctx.font = 'italic 16px Georgia'; ctx.fillStyle = '#ffffff';
         ctx.fillText('🇪🇸 [SUBTÍTULOS]: ' + L.e, w * 0.5, h - 48);
         ctx.font = '13px monospace'; ctx.fillStyle = '#ffcc80';
-        ctx.fillText('(ESPAÑOL: ' + L.s + ')', w * 0.5, h - 24);
+        if (window.SPRAK !== 'es') ctx.fillText('(ESPAÑOL: ' + L.s + ')', w * 0.5, h - 24);      // på spanska räcker undertexten ovanför
         ctx.restore();
 
         if (this.pomberoHeroReact) this.drawHeroReactionPiP(ctx, w, h, now);
@@ -299,17 +299,17 @@ Object.assign(window.EliteMelee, {
             ctx.font = 'bold 13px Georgia'; ctx.fillStyle = '#ff80ab';
             ctx.fillText(this.hero.name.toUpperCase() + ':', boxX + 125, boxY + 32);
             ctx.font = 'italic 13px Georgia'; ctx.fillStyle = '#ffffff';
-            ctx.fillText('"Okej, visst... förvisso dras', boxX + 125, boxY + 56);
-            ctx.fillText('jag till killar som inte skäms', boxX + 125, boxY + 76);
-            ctx.fillText('för vilka de är, men ärligt talat:', boxX + 125, boxY + 96);
-            ctx.fillStyle = '#ffd54f'; ctx.fillText('du är INTE riktigt min typ ändå."', boxX + 125, boxY + 118);
+            ctx.fillText('«Bueno, sí... me atraen', boxX + 125, boxY + 56);
+            ctx.fillText('los hombres que no se avergüenzan', boxX + 125, boxY + 76);
+            ctx.fillText('de lo que son, pero la verdad:', boxX + 125, boxY + 96);
+            ctx.fillStyle = '#ffd54f'; ctx.fillText('vos NO sos mi tipo».', boxX + 125, boxY + 118);
         } else {
             ctx.font = 'bold 13px Georgia'; ctx.fillStyle = '#80deea';
-            ctx.fillText('🤨 THE SUNDAR PICHAI BROW™:', boxX + 125, boxY + 34);
+            ctx.fillText('🤨 LA CEJA SUNDAR PICHAI™:', boxX + 125, boxY + 34);
             ctx.font = 'italic 13px Georgia'; ctx.fillStyle = '#ffffff';
-            ctx.fillText(this.hero.name + ' ser på i tystnad', boxX + 125, boxY + 58);
-            ctx.fillText('och höjer bara på ena', boxX + 125, boxY + 78);
-            ctx.fillStyle = '#ffd54f'; ctx.fillText('ögonbrynet åt Sundar Pichai.', boxX + 125, boxY + 102);
+            ctx.fillText(this.hero.name + ' mira en silencio', boxX + 125, boxY + 58);
+            ctx.fillText('y solo levanta una', boxX + 125, boxY + 78);
+            ctx.fillStyle = '#ffd54f'; ctx.fillText('ceja, a lo Sundar Pichai.', boxX + 125, boxY + 102);
         }
         ctx.restore();
     },
@@ -322,9 +322,9 @@ Object.assign(window.EliteMelee, {
         this.enemy.hp = 1;
         this.xrayTimer = 0; this.slowMoTimer = 0; this.targetZoom = 1.0;
         this.cinemaBanner = '🍶👹 ¡EL PACTO DEL SAKE!';
-        this.cinemaSubBanner = 'El Pombero dör inte – men Sensei Takeda kliver fram med en flaska Sake från Japan...';
+        this.cinemaSubBanner = 'El Pombero no muere, pero Sensei Takeda da un paso al frente con una botella de sake del Japón...';
         this.speakLine("Mate, seirei yo. Nihon no Sake ga aru. Kore wo yarou.", "ja-JP", 0.75, 0.88);
-        this.addLog('🏮🍶 [SENSEI TAKEDA MEDLAR]: El Pombero kan inte dödas! Men Sensei Takeda kliver fram och säger på japanska: 「待て… 日本の『酒』(Sake)がある。これをやろう。」 ("Hörru, jag har faktiskt en flaska med Sake från Japan. Du kan få den.")', '#ffd54f');
+        this.addLog('🏮🍶 [SENSEI TAKEDA MEDIA]: ¡A El Pombero no se lo puede matar! Pero Sensei Takeda da un paso al frente y dice en japonés: 「待て… 日本の『酒』(Sake)がある。これをやろう。」 («Oye, tengo una botella de sake del Japón. Te la doy».)', '#ffd54f');
     },
 
     updatePomberoSakeDiplomacy: function(rawDt, now) {
@@ -334,17 +334,17 @@ Object.assign(window.EliteMelee, {
             this.sakeDiplomacyStep = 1;
             this.playSakeGulp();
             this.speakLine("Iporãiterei! Kóva iporãve káñagui!", "es-PY", 0.3, 0.85);
-            this.addLog('🍶🤩 [EL POMBERO SMAKAR SAKE]: El Pombero klunkar i sig det japanska risbrännvinet med lysande ögon: "¡Iporãiterei! Det här var fan ännu godare än Caña!"', '#69f0ae');
+            this.addLog('🍶🤩 [EL POMBERO PRUEBA EL SAKE]: El Pombero se toma el aguardiente japonés con los ojos brillantes: «¡Iporãiterei! ¡Carajo, esto es todavía mejor que la caña!»', '#69f0ae');
         }
         if (t >= 6.5 && this.sakeDiplomacyStep === 1) {
             this.sakeDiplomacyStep = 2;
             this.gauntlet.artifactClaimed = true;
             this.cinemaBanner = '🏆🍶 ¡TRUEQUE LEGENDARIO COMPLETADO!';
-            this.cinemaSubBanner = 'De byter sakeflaskan mot Tupãs åsksten!';
-            this.addLog('🏆🤝 [ÅSKSTENEN ERÖVRAD GENOM BYTESHANDEL]: El Pombero behåller sakeflaskan och räcker över Tupãs åsksten ("Itá Arasunu")! (+250 XP!)', '#ffd54f');
+            this.cinemaSubBanner = '¡Cambian la botella de sake por la piedra del trueno de Tupã!';
+            this.addLog('🏆🤝 [LA PIEDRA DEL TRUENO, GANADA POR TRUEQUE]: ¡El Pombero se queda con la botella de sake y entrega la piedra del trueno de Tupã («Itá Arasunu»)! (+250 XP)', '#ffd54f');
             if (this.enemy && this.enemy.ref) { this.enemy.ref.dead = true; this.enemy.ref.hp = 0; }
             if (window.GameState && window.GameState.data) window.GameState.data.pomberoArtifactClaimed = true;
-            if (window.EliteSquad) window.EliteSquad.awardKillXP('back', 250, 'EL POMBERO (SAKE-DEAL)');
+            if (window.EliteSquad) window.EliteSquad.awardKillXP('back', 250, 'EL POMBERO (TRATO DEL SAKE)');
         }
         if (t >= 10.2) { this.phase = 'over'; this.victory = true; this.closeMelee(); }
     },
@@ -405,12 +405,12 @@ Object.assign(window.EliteMelee, {
             ctx.font = 'bold 18px serif'; ctx.fillStyle = '#ffd54f';
             ctx.fillText('🏮 SENSEI TAKEDA: 「待て、精霊よ… 日本の銘酒『酒』(Sake)がある。これをやろう。」', w * 0.5, h - 76);
             ctx.font = 'italic 16px Georgia'; ctx.fillStyle = '#ffffff';
-            ctx.fillText('"Hörru, jag har faktiskt en flaska med Sake från Japan. Du kan få den i utbyte mot åskstenen."', w * 0.5, h - 46);
+            ctx.fillText('«Oye, tengo una botella de sake del Japón. Te la doy a cambio de la piedra del trueno».', w * 0.5, h - 46);
         } else {
             ctx.font = 'bold 18px Georgia'; ctx.fillStyle = '#69f0ae';
-            ctx.fillText('👹 EL POMBERO [GUARANÍ]: "¡Iporãiterei! ¡Kóva iporãve káñagui, che irũ hapone!" (*KLUNK*)', w * 0.5, h - 76);
+            ctx.fillText('👹 EL POMBERO [GUARANÍ]: "¡Iporãiterei! ¡Kóva iporãve káñagui, che irũ hapone!" (*GLUP*)', w * 0.5, h - 76);
             ctx.font = 'italic 16px Georgia'; ctx.fillStyle = '#ffd54f';
-            ctx.fillText('"Risbrännvin?! Taget! Här, ta åskstenen. Den mullrar ändå bara och väcker mig!"', w * 0.5, h - 46);
+            ctx.fillText('«¿Aguardiente de arroz? ¡Trato hecho! Toma, llévate la piedra del trueno. ¡Total, solo retumba y me despierta!»', w * 0.5, h - 46);
         }
         ctx.restore(); ctx.restore();
     },
@@ -430,7 +430,7 @@ Object.assign(window.EliteMelee, {
         this.enemy.x = 520; this.enemy.pose = 'hurt';
 
         this.usurper = {
-            who: 'conquistador', type: 'skeleton', name: 'Odöd Spansk Conquistador',
+            who: 'conquistador', type: 'skeleton', name: 'Conquistador español no muerto',
             x: 780, y: 432, facing: -1, pose: 'idle', variant: (this._forceVariant != null ? this._forceVariant : Math.floor(Math.random() * 4)),
             stage: 'horror_closeup', timer: 0, bloodCoat: 0.45, trophyType: null, injuries: this.freshInjuries()
         };
@@ -438,7 +438,7 @@ Object.assign(window.EliteMelee, {
         this.horrorCloseUpProgress = 0; this.darknessAlpha = 0.65;
         this.playZombieDragAndRattle();
         this.cinemaBanner = '👁️ ¡TERROR EN LA PENUMBRA!';
-        this.cinemaSubBanner = 'Något ruttnande reser sig och släpar sig fram ur skuggorna bakom soldaten...';
+        this.cinemaSubBanner = 'Algo podrido se levanta y se arrastra desde las sombras detrás del soldado...';
     },
 
     updateTakeoverSequence: function(rawDt, now) {
@@ -478,7 +478,7 @@ Object.assign(window.EliteMelee, {
                     this.enemy = this.createGauntletEnemy('lobizon_boss');
                     this.boleadorasAnim = null;
                     this.playGurgleScream && this.playGurgleScream(true);
-                    this.addLog('🐺🌕 [EL LOBIZÓN]: Fullmånen bryter fram. Den sjunde sonen kastar av sig ponchon och växer till en varg stor som en tjur. Han vill ha DIG nu!', '#ffd54f');
+                    this.addLog('🐺🌕 [EL LOBIZÓN]: Asoma la luna llena. El séptimo hijo tira el poncho y crece hasta ser un lobo grande como un toro. ¡Ahora te quiere a TI!', '#ffd54f');
                 } else {
                     this.gauntlet.stage = 'conquistadors'; this.gauntlet.conquistadorKills = 0;
                     this.enemy = this.createGauntletEnemy('conquistadors'); this.enemy.x = u.x; this.enemy.injuries.bloodCoat = 0.72;
@@ -496,23 +496,23 @@ Object.assign(window.EliteMelee, {
             this.enemy.injuries.headSevered = true; this.enemy.injuries.spineSnapped = true;
             this.usurper.trophyType = 'head_spine'; this.xrayTimer = 1.45; this.xrayTargetPart = 'spine';
             this.cinemaBanner = '💀 ¡ARRANCAMIENTO DE COLUMNA!';
-            this.cinemaSubBanner = 'Conquistadoren sliter ut skallen och hela ryggraden i slow-motion!';
+            this.cinemaSubBanner = '¡El conquistador arranca el cráneo y toda la columna en cámara lenta!';
         } else if (variant === 1) {
             this.enemy.injuries.ribsBroken = true; this.enemy.injuries.heartRipped = true;
             this.usurper.trophyType = 'beating_heart'; this.xrayTimer = 1.45; this.xrayTargetPart = 'ribs';
             this.cinemaBanner = '🫀 ¡CORAZÓN ARRANCADO!';
-            this.cinemaSubBanner = 'Pansarhandsken slås rakt genom ryggen och ut genom bröstet med hjärtat i näven!';
+            this.cinemaSubBanner = '¡El guantelete entra por la espalda y sale por el pecho con el corazón en el puño!';
         } else if (variant === 2) {
             this.enemy.injuries.splitInHalf = true; this.enemy.injuries.ribsBroken = true;
             this.xrayTimer = 1.45; this.xrayTargetPart = 'skull';
             this.cinemaBanner = '🪓 ¡PARTIDO EN DOS!';
-            this.cinemaSubBanner = 'Soldaten klyvs vertikalt rakt itu!';
+            this.cinemaSubBanner = '¡El soldado queda partido en dos!';
         } else {
             this.enemy.injuries.jawDislocated = true; this.enemy.injuries.disemboweled = true;
             this.usurper.trophyType = 'viscera_whip'; this.xrayTimer = 1.45; this.xrayTargetPart = 'gut';
             this.spawnVisceraExtraction(this.enemy.x - 10, this.enemy.y - 115, this.usurper.x - 30, this.usurper.y - 190, 'enemy');
             this.cinemaBanner = '🩸 ¡DESOLLADO Y DESTRIPADO!';
-            this.cinemaSubBanner = 'Underkäken slits loss och tarmarna dras ut i extrem närbild!';
+            this.cinemaSubBanner = '¡Vuela la mandíbula y salen las tripas!';
         }
         this.spawnGore(this.enemy.x, this.enemy.y - 195, 140, true, -1);
     },
@@ -539,7 +539,7 @@ Object.assign(window.EliteMelee, {
                 this.targetZoom = 1.52; this.camFocusX = this.enemy.x - 25; this.camFocusY = this.enemy.y - 145;
                 this.playArmorCreakAndDryPuff();
                 this.cinemaBanner = '🚽 ¡LA POSTURA DEL HIDALGO!';
-                this.cinemaSubBanner = 'Conquistadoren kastar tarmarna, ställer sig över dig från sidan och intar piss-position...';
+                this.cinemaSubBanner = 'El conquistador tira las tripas, se planta sobre ti de costado y se pone en posición de mear...';
             } else if (this.enemyFatalityTimer >= 3.2 && this.enemy.type !== 'skeleton') {
                 this.targetZoom = 1.0; this.phase = 'over';
             }
@@ -551,8 +551,8 @@ Object.assign(window.EliteMelee, {
                 this.enemyFatalityTimer = 0;
                 this.clothRippedSoundPlayed = false; this.mierdaSpoken = false;
                 this.clothShreds = []; this.dustMotes = [];
-                this.cinemaBanner = '🎥 [KAMERAN SKIFTAR FRAMIFRÅN]';
-                this.cinemaSubBanner = 'Zombien sliter i sina murkna 1500-talsbyxor för att se varför inget kommer...';
+                this.cinemaBanner = '🎥 [LA CÁMARA PASA AL FRENTE]';
+                this.cinemaSubBanner = 'El zombi tironea de sus calzones podridos del siglo XVI para ver por qué no sale nada...';
             }
         } else if (this.enemyFatalityStage === 'piss_front_closeup') {
             const t = this.enemyFatalityTimer;
@@ -561,7 +561,7 @@ Object.assign(window.EliteMelee, {
                 this.initRottenTrousersParticles(880, 480);
                 this.playDryClothRip(); this.camShake = 10;
                 this.cinemaBanner = '🍂 ¡TEXTILES PODRIDOS!';
-                this.cinemaSubBanner = 'De murkna byxorna faller i bitar... och blottar ett helt tomt bäckenben!';
+                this.cinemaSubBanner = 'Los calzones podridos se deshacen... ¡y queda a la vista una pelvis totalmente vacía!';
             }
             if (this.clothRippedSoundPlayed) {
                 this.clothShreds.forEach(s => { s.x += s.vx * rawDt * 0.65; s.y += s.vy * rawDt * 0.65; s.vy += 240 * rawDt; s.rot += s.vrot * rawDt * 0.65; });
@@ -571,7 +571,7 @@ Object.assign(window.EliteMelee, {
                 this.mierdaSpoken = true;
                 this.playZombieMierdaVoice();
                 this.cinemaBanner = '💬 « ...MIERDA. »';
-                this.cinemaSubBanner = 'Vissa delar av kroppen ruttnade visst bort betydligt snabbare än andra...';
+                this.cinemaSubBanner = 'Al parecer, ciertas partes del cuerpo se pudrieron bastante más rápido que otras...';
             }
             if (t >= 7.8) { this.targetZoom = 1.0; this.phase = 'over'; }
         }

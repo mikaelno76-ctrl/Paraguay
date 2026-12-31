@@ -15,24 +15,24 @@ window.EliteMelee = window.EliteMelee || {};
 
     // Replik-id (samma id står i arkad_roster.js), vad som sägs i loggen om rösterna saknas, och vad som visas i hennes ruta
     const STEPS = [
-        { id: 'villalba_ep1', mood: 'love', banner: '💘 ¡LA DESPEDIDA!', rader: ['"Rent praktiskt."', 'Låtsas vara oberörd.', 'Rösten: lite för hög.'],
-          log: '💘 [VILLALBA]: Hon stannar kvar ett steg bakom de andra och försöker låta oberörd.', text: 'Che... o sea... solo por una cuestión práctica, por la misión y eso... si uno llegara a pasar por estos lados otra vez. Digamos... la semana que viene. O mañana. O esta noche, si me da por cruzar el río a nado... ¿vos seguís por acá, no?' },
-        { id: 'pombero_ep1', mood: 'love', banner: '', rader: ['Väntar på svar.', 'Hjärtat: i halsgropen.', 'Andas inte.'],
-          log: '😏 [EL POMBERO]: Han rycker på axlarna och tar en klunk sake.', text: 'Eju, eju. Ha katu egueru nde káña, che ndame\'ẽi ni peteĩ gota.' },
-        { id: 'villalba_ep2', mood: 'love', banner: '', rader: ['Planerar en "slumpmässig"', 'omväg. Fyra stycken.', 'Pulsen: 180.'],
-          log: '💘 [VILLALBA]: Det blir allt mindre diskret.', text: 'Es que... como obviamente necesitás a alguien que te ordene tus cosas... no es imposible que pierda a la tropa y aparezca justo acá en unos días. O en unas horas. Por pura casualidad, claro. Si estás libre.' },
-        { id: 'pombero_ep2', mood: 'love', banner: '', rader: ['Ordet "buske"', 'räknas som ett ja.', 'Pupillerna: hjärtformade.'],
-          log: '😏 [EL POMBERO]: Han har redan slutat lyssna.', text: 'Ejapo ne rembipota. Che aime peteĩ yvyra guýpe. Ani nderesarái pe káña, térã ereke okápe.' },
+        { id: 'villalba_ep1', mood: 'love', banner: '💘 ¡LA DESPEDIDA!', rader: ['«Por una cuestión práctica».', 'Finge indiferencia.', 'La voz: un poco aguda.'],
+          log: '💘 [VILLALBA]: Se queda un paso detrás de los demás y trata de sonar indiferente.', text: 'Che... o sea... solo por una cuestión práctica, por la misión y eso... si uno llegara a pasar por estos lados otra vez. Digamos... la semana que viene. O mañana. O esta noche, si me da por cruzar el río a nado... ¿vos seguís por acá, no?' },
+        { id: 'pombero_ep1', mood: 'love', banner: '', rader: ['Espera la respuesta.', 'El corazón: en la garganta.', 'No respira.'],
+          log: '😏 [EL POMBERO]: Se encoge de hombros y toma un trago de sake.', text: 'Eju, eju. Ha katu egueru nde káña, che ndame\'ẽi ni peteĩ gota.' },
+        { id: 'villalba_ep2', mood: 'love', banner: '', rader: ['Planea un desvío', '«casual». Cuatro, en total.', 'Pulso: 180.'],
+          log: '💘 [VILLALBA]: Es cada vez menos discreto.', text: 'Es que... como obviamente necesitás a alguien que te ordene tus cosas... no es imposible que pierda a la tropa y aparezca justo acá en unos días. O en unas horas. Por pura casualidad, claro. Si estás libre.' },
+        { id: 'pombero_ep2', mood: 'love', banner: '', rader: ['La palabra «árbol»', 'cuenta como un sí.', 'Pupilas: en forma de corazón.'],
+          log: '😏 [EL POMBERO]: Ya dejó de escuchar.', text: 'Ejapo ne rembipota. Che aime peteĩ yvyra guýpe. Ani nderesarái pe káña, térã ereke okápe.' },
         { cue: true },
-        { id: 'villalba_ep3', mood: 'love', banner: '', rader: ['Har tappat all värdighet.', 'Simmar vid behov.', 'Pupillerna: hjärtformade.'],
-          log: '💘 [VILLALBA]: "...Jag simmar om det behövs."', text: '...Nado, si hace falta. Juro que nado.' },
-        { id: 'takeda_ep', mood: 'love', banner: '', rader: ['Sensei Takeda suckar.', 'Det här kommer', 'sluta illa.'],
-          log: '🏮 [SENSEI TAKEDA]: Suck.', text: 'やれやれ。' }
+        { id: 'villalba_ep3', mood: 'love', banner: '', rader: ['Perdió toda dignidad.', 'Nada si hace falta.', 'Pupilas: en forma de corazón.'],
+          log: '💘 [VILLALBA]: «...Si hace falta, nado».', text: '...Nado, si hace falta. Juro que nado.' },
+        { id: 'takeda_ep', mood: 'love', banner: '', rader: ['Sensei Takeda suspira.', 'Esto va a', 'terminar mal.'],
+          log: '🏮 [SENSEI TAKEDA]: Suspiro.', text: 'やれやれ。' }
     ];
 
     const GEMINI = {
         speaker: 'gemini', duration: 12,
-        title: '🧠 PROF. GEMINI (Rutt- och logistikanalys):',
+        title: '🧠 PROF. GEMINI (Análisis de rutas y logística):',
         text: 'Congelen la imagen. Lo que presenciamos no es una historia de amor. Es una hoja de ruta. Ella acaba de planificar tres regresos casuales, un cruce a nado de un río y un vendaje estratégicamente olvidado. No lo llamaremos acoso. Lo llamaremos logística. Y que conste en actas que él no tiene la menor idea.',
         voice: 'Congelen la imagen. Lo que presenciamos no es una historia de amor. Es una hoja de ruta. Ella acaba de planificar tres regresos casuales, un cruce a nado de un río y un vendaje estratégicamente olvidado. No lo llamaremos acoso. Lo llamaremos logística. Y que conste en actas que él no tiene la menor idea.'
     };
@@ -43,31 +43,31 @@ window.EliteMelee = window.EliteMelee || {};
    {
     "id": "ep_bloom_1",
     "text": "Pombero, esas patadas... ¿cómo hacés para sacar tanta energía de un solo golpe? Mostrame, aunque sea una vez.",
-    "log": "🥋 [BLOOM]: Eliteutbildad, men ödmjuk för en gångs skull.",
+    "log": "🥋 [BLOOM]: Entrenado en la élite, pero humilde por una vez.",
     "who": "bloom"
    },
    {
     "id": "ep_pombero_bloom_1",
     "text": "Ikatu, ikatu. Ha katu peteĩ botella káña rehe. Káña ndaipóri, ndaipóri patada.",
-    "log": "😏 [EL POMBERO]: Axelryckning. En flaska, inte en droppe mindre.",
+    "log": "😏 [EL POMBERO]: Se encoge de hombros. Una botella, ni una gota menos.",
     "who": "pombero"
    },
    {
     "id": "ep_bloom_2",
     "text": "Dale, dale. ¿Y si te pago la mitad ahora y la otra mitad cuando me salga el giro completo?",
-    "log": "🥋 [BLOOM]: Försöker förhandla.",
+    "log": "🥋 [BLOOM]: Intenta negociar.",
     "who": "bloom"
    },
    {
     "id": "ep_pombero_bloom_2",
     "text": "Che ndaikuaái crédito. Pe káña, ko'ágã.",
-    "log": "😏 [EL POMBERO]: Han känner inte till kredit.",
+    "log": "😏 [EL POMBERO]: No conoce el crédito.",
     "who": "pombero"
    },
    {
     "cue": true,
     "gem": {
-     "title": "🧠 PROF. GEMINI (Rutt- och logistikanalys):",
+     "title": "🧠 PROF. GEMINI (Análisis de rutas y logística):",
      "text": "Congelen la imagen. Un combatiente de élite le está comprando técnica de patadas a una criatura sin zapatos, y paga con aguardiente. Señalamos que esta es la primera escuela de artes marciales del mundo que cobra la matrícula en alcohol, y que el alumno no le ve ningún problema.",
      "voice": "Congelen la imagen. Un combatiente de élite le está comprando técnica de patadas a una criatura sin zapatos, y paga con aguardiente. Señalamos que esta es la primera escuela de artes marciales del mundo que cobra la matrícula en alcohol, y que el alumno no le ve ningún problema."
     }
@@ -75,13 +75,13 @@ window.EliteMelee = window.EliteMelee || {};
    {
     "id": "ep_bloom_3",
     "text": "Trato hecho. Pero que conste: la patada voladora ya casi me salía.",
-    "log": "🥋 [BLOOM]: Skriver på. Ömsint stolthet.",
+    "log": "🥋 [BLOOM]: Firma. Con tierno orgullo.",
     "who": "bloom"
    },
    {
     "id": "takeda_ep",
     "text": "やれやれ。",
-    "log": "🏮 [SENSEI TAKEDA]: Suck.",
+    "log": "🏮 [SENSEI TAKEDA]: Suspiro.",
     "who": "takeda"
    }
   ]
@@ -92,31 +92,31 @@ window.EliteMelee = window.EliteMelee || {};
    {
     "id": "ep_arandu_1",
     "text": "Pombero, vos que mandás en el monte... ¿me enseñarías un hechizo? Uno chiquito, nada serio. Que las moscas se aparten, por ejemplo.",
-    "log": "🌿 [ARANDÚ]: Ber ödmjukt om en liten trolldom.",
+    "log": "🌿 [ARANDÚ]: Pide con humildad un pequeño hechizo.",
     "who": "arandu"
    },
    {
     "id": "ep_pombero_arandu_1",
     "text": "Ikatu, ikatu. Ha katu peteĩ botella káña rehe. Káña ndaipóri, ndaipóri magia.",
-    "log": "😏 [EL POMBERO]: Magi kostar. Per flaska.",
+    "log": "😏 [EL POMBERO]: La magia cuesta. Por botella.",
     "who": "pombero"
    },
    {
     "id": "ep_arandu_2",
     "text": "Los espíritus del monte aceptan ofrendas de maíz, de miel... ¿el aguardiente también cuenta como ofrenda?",
-    "log": "🌿 [ARANDÚ]: Prövar om brännvin går som offergåva.",
+    "log": "🌿 [ARANDÚ]: Prueba si el aguardiente sirve de ofrenda.",
     "who": "arandu"
    },
    {
     "id": "ep_pombero_arandu_2",
     "text": "Che ha'e pe espíritu. Ha che ahayhu káña.",
-    "log": "😏 [EL POMBERO]: Han är själva anden. Han tar emot.",
+    "log": "😏 [EL POMBERO]: Él es el espíritu en persona. La recibe.",
     "who": "pombero"
    },
    {
     "cue": true,
     "gem": {
-     "title": "🧠 PROF. GEMINI (Rutt- och logistikanalys):",
+     "title": "🧠 PROF. GEMINI (Análisis de rutas y logística):",
      "text": "Congelen la imagen. Un chamán negocia un contrato de hechicería con una criatura que cobra en aguardiente. Señalamos que así se han financiado históricamente muchos rituales, y que aquí por lo menos la tarifa está clara.",
      "voice": "Congelen la imagen. Un chamán negocia un contrato de hechicería con una criatura que cobra en aguardiente. Señalamos que así se han financiado históricamente muchos rituales, y que aquí por lo menos la tarifa está clara."
     }
@@ -124,13 +124,13 @@ window.EliteMelee = window.EliteMelee || {};
    {
     "id": "ep_arandu_3",
     "text": "Está bien, está bien. Pero que quede claro: la ofrenda es para el monte, no para tu garganta.",
-    "log": "🌿 [ARANDÚ]: Vet redan hur det här slutar.",
+    "log": "🌿 [ARANDÚ]: Ya sabe cómo termina esto.",
     "who": "arandu"
    },
    {
     "id": "takeda_ep",
     "text": "やれやれ。",
-    "log": "🏮 [SENSEI TAKEDA]: Suck.",
+    "log": "🏮 [SENSEI TAKEDA]: Suspiro.",
     "who": "takeda"
    }
   ]
@@ -141,31 +141,31 @@ window.EliteMelee = window.EliteMelee || {};
    {
     "id": "ep_rojas_1",
     "text": "Che, Pombero... ¿cómo hacés para acercarte por detrás y quebrarle las costillas a uno sin que se dé cuenta? Es pura curiosidad profesional. Táctica, nada más.",
-    "log": "🎩 [ROJAS]: Ställer en ren taktisk fråga.",
+    "log": "🎩 [ROJAS]: Hace una pregunta puramente táctica.",
     "who": "rojas"
    },
    {
     "id": "ep_pombero_rojas_1",
     "text": "Ikatu. Peteĩ botella káña rehe. Ha pe truco primero: ani ehechauka nde py.",
-    "log": "😏 [EL POMBERO]: Ger lektion ett: fötterna.",
+    "log": "😏 [EL POMBERO]: Da la lección uno: los pies.",
     "who": "pombero"
    },
    {
     "id": "ep_rojas_2",
     "text": "¿Y algo todavía más sucio? Con arena, con barro... algo de lo que uno se avergüence... digo, se enorgullezca.",
-    "log": "🎩 [ROJAS]: Slinker över till stolthet.",
+    "log": "🎩 [ROJAS]: Se le escapa el orgullo.",
     "who": "rojas"
    },
    {
     "id": "ep_pombero_rojas_2",
     "text": "Pe káña ha'e pe precio. Opa.",
-    "log": "😏 [EL POMBERO]: Priset är detsamma för alla.",
+    "log": "😏 [EL POMBERO]: El precio es el mismo para todos.",
     "who": "pombero"
    },
    {
     "cue": true,
     "gem": {
-     "title": "🧠 PROF. GEMINI (Rutt- och logistikanalys):",
+     "title": "🧠 PROF. GEMINI (Análisis de rutas y logística):",
      "text": "Congelen la imagen. Un hombre que, según él mismo, jamás hizo trampa, está tomando clases particulares de trampa. Señalamos que el Pombero es el único en la sala que ni siquiera finge que se trata de una cuestión moral.",
      "voice": "Congelen la imagen. Un hombre que, según él mismo, jamás hizo trampa, está tomando clases particulares de trampa. Señalamos que el Pombero es el único en la sala que ni siquiera finge que se trata de una cuestión moral."
     }
@@ -173,13 +173,13 @@ window.EliteMelee = window.EliteMelee || {};
    {
     "id": "ep_rojas_3",
     "text": "Esto no es trampa, es doctrina militar. Y la pago con orgullo... y con aguardiente.",
-    "log": "🎩 [ROJAS]: Alltid taktik. Aldrig fusk.",
+    "log": "🎩 [ROJAS]: Siempre táctica. Nunca trampa.",
     "who": "rojas"
    },
    {
     "id": "takeda_ep",
     "text": "やれやれ。",
-    "log": "🏮 [SENSEI TAKEDA]: Suck.",
+    "log": "🏮 [SENSEI TAKEDA]: Suspiro.",
     "who": "takeda"
    }
   ]
@@ -190,31 +190,31 @@ window.EliteMelee = window.EliteMelee || {};
    {
     "id": "ep_gomez_1",
     "text": "Pombero, ¿cómo hacés para partir una costilla limpia, sin astillas? Como médica, es de un interés... anatómico.",
-    "log": "🩺 [GÓMEZ]: Kliniskt allvarlig. Tar fram anteckningsblocket.",
+    "log": "🩺 [GÓMEZ]: Seriedad clínica. Saca la libreta.",
     "who": "gomez"
    },
    {
     "id": "ep_pombero_gomez_1",
     "text": "Ikatu. Peteĩ botella káña rehe. Anestesia ndaipóri.",
-    "log": "😏 [EL POMBERO]: Ingen bedövning. Han har hört talas om henne.",
+    "log": "😏 [EL POMBERO]: Sin anestesia. Ha oído hablar de ella.",
     "who": "pombero"
    },
    {
     "id": "ep_gomez_2",
     "text": "En mi consultorio la anestesia es opcional, de todos modos. ¿Me mostrás el ángulo del codo?",
-    "log": "🩺 [GÓMEZ]: Ber om armbågsvinkeln.",
+    "log": "🩺 [GÓMEZ]: Pide el ángulo del codo.",
     "who": "gomez"
    },
    {
     "id": "ep_pombero_gomez_2",
     "text": "Primero pe káña. Upéi pe codo.",
-    "log": "😏 [EL POMBERO]: Först betalning. Sedan anatomi.",
+    "log": "😏 [EL POMBERO]: Primero el pago. Después la anatomía.",
     "who": "pombero"
    },
    {
     "cue": true,
     "gem": {
-     "title": "🧠 PROF. GEMINI (Rutt- och logistikanalys):",
+     "title": "🧠 PROF. GEMINI (Análisis de rutas y logística):",
      "text": "Congelen la imagen. Una médica solicita una demostración de una fractura limpia de costilla, por puro interés anatómico, y paga con aguardiente. Señalamos que el intercambio de conocimientos por alcohol es un tema que varias guardias de urgencias conocen bien.",
      "voice": "Congelen la imagen. Una médica solicita una demostración de una fractura limpia de costilla, por puro interés anatómico, y paga con aguardiente. Señalamos que el intercambio de conocimientos por alcohol es un tema que varias guardias de urgencias conocen bien."
     }
@@ -222,13 +222,13 @@ window.EliteMelee = window.EliteMelee || {};
    {
     "id": "ep_gomez_3",
     "text": "Anotado. Y ojo: si me mentís con el ángulo, el próximo paciente sos vos.",
-    "log": "🩺 [GÓMEZ]: Hotar vänligt med journalen.",
+    "log": "🩺 [GÓMEZ]: Amenaza con amabilidad y con la historia clínica.",
     "who": "gomez"
    },
    {
     "id": "takeda_ep",
     "text": "やれやれ。",
-    "log": "🏮 [SENSEI TAKEDA]: Suck.",
+    "log": "🏮 [SENSEI TAKEDA]: Suspiro.",
     "who": "takeda"
    }
   ]
@@ -239,31 +239,31 @@ window.EliteMelee = window.EliteMelee || {};
    {
     "id": "ep_takeda_1",
     "text": "ポンベロ殿。酒が尽きない瓶の秘密を、教えてはもらえぬか。",
-    "log": "🏮 [TAKEDA]: Ber om en hemlighet, mycket formellt.",
+    "log": "🏮 [TAKEDA]: Pide un secreto, con mucha formalidad.",
     "who": "takeda"
    },
    {
     "id": "ep_pombero_takeda_1",
     "text": "Ikatu. Ha katu peteĩ botella káña rehe. Nde sake ndaha'éi káña.",
-    "log": "😏 [EL POMBERO]: Sake räknas inte som sprit. Tydligen.",
+    "log": "😏 [EL POMBERO]: El sake no cuenta como caña. Por lo visto.",
     "who": "pombero"
    },
    {
     "id": "ep_takeda_2",
     "text": "無礼な。これは千年の伝統ぞ。……では、二本でどうだ。",
-    "log": "🏮 [TAKEDA]: Sårad. Förhandlar ändå.",
+    "log": "🏮 [TAKEDA]: Ofendido. Negocia igual.",
     "who": "takeda"
    },
    {
     "id": "ep_pombero_takeda_2",
     "text": "Mokõi botella. Ojapo.",
-    "log": "😏 [EL POMBERO]: Två flaskor. Affär.",
+    "log": "😏 [EL POMBERO]: Dos botellas. Trato hecho.",
     "who": "pombero"
    },
    {
     "cue": true,
     "gem": {
-     "title": "🧠 PROF. GEMINI (Rutt- och logistikanalys):",
+     "title": "🧠 PROF. GEMINI (Análisis de rutas y logística):",
      "text": "Congelen la imagen. Un samurái paga dos botellas para averiguar cómo una botella puede dejar de acabarse. Dejamos de lado la lógica económica y señalamos solamente que nadie en la sala parece preocupado.",
      "voice": "Congelen la imagen. Un samurái paga dos botellas para averiguar cómo una botella puede dejar de acabarse. Dejamos de lado la lógica económica y señalamos solamente que nadie en la sala parece preocupado."
     }
@@ -271,7 +271,7 @@ window.EliteMelee = window.EliteMelee || {};
    {
     "id": "ep_takeda_3",
     "text": "……武士道とは、時に交渉でもある。",
-    "log": "🏮 [TAKEDA]: Bushido, tolkat flexibelt.",
+    "log": "🏮 [TAKEDA]: Bushido, en interpretación flexible.",
     "who": "takeda"
    }
   ]

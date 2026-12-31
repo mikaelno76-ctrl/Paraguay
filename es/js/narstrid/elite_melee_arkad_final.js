@@ -108,8 +108,8 @@ window.EliteMelee = window.EliteMelee || {};
             if (t > 3.9 && t < 5.2) text(ctx, 'Eso no fue un truco sucio. Fue artillería.', w / 2, h - 50, 22, '#ffe9b0', 1);
             if (t > boomT && t < boomT + 0.2) { ctx.fillStyle = 'rgba(255,255,255,' + (1 - (t - boomT) / 0.2) + ')'; ctx.fillRect(0, 0, w, h); }
         }, ev: [[0.25, (s) => sag(s, 'fin_rojas_1', '¡Listos, muchachos!', 'es-ES', 0.8, 1.05)], [1.8, (s) => sag(s, 'fin_soldat', '¿Y eso qué es...?', 'es-ES', 1.7, 0.95)],
-            [2.4, (s, e) => { boom(); e.hp = 0; const inj = e.injuries || (e.injuries = s.freshInjuries()); inj.headSevered = true; inj.armSevered = true; inj.bloodCoat = 0.9; s.spawnGore(e.x, e.y - 160, 150, true, 1); s.camShake = 44; s.hitStop = 0.14; s.playBoneCrunch && s.playBoneCrunch(true); s.addLog('💥 [ARTILLERI]: Specialstyrkans fältkanon avfyras på tre meters håll. Det som var en soldat är nu mest en idé.', '#ff8a65'); }],
-            [3.9, (s) => sag(s, 'fin_rojas_2', 'Eso no fue un truco sucio. Fue artillería.', 'es-ES', 0.8, 1.0)]], banner: '💥 ¡FUEGO A QUEMARROPA!', sub: 'Specialstyrkan har kört fram något tungt...' },
+            [2.4, (s, e) => { boom(); e.hp = 0; const inj = e.injuries || (e.injuries = s.freshInjuries()); inj.headSevered = true; inj.armSevered = true; inj.bloodCoat = 0.9; s.spawnGore(e.x, e.y - 160, 150, true, 1); s.camShake = 44; s.hitStop = 0.14; s.playBoneCrunch && s.playBoneCrunch(true); s.addLog('💥 [ARTILLERÍA]: El cañón de campaña de la tropa especial dispara a tres metros. Lo que era un soldado ahora es más bien una idea.', '#ff8a65'); }],
+            [3.9, (s) => sag(s, 'fin_rojas_2', 'Eso no fue un truco sucio. Fue artillería.', 'es-ES', 0.8, 1.0)]], banner: '💥 ¡FUEGO A QUEMARROPA!', sub: 'La tropa especial trajo algo pesado...' },
 
         takeda: { dur: 5.2, rita(ctx, w, h, t, e) {
             bakgrund(ctx, w, h, '#0e1224', '#1b1a24', '#15121a');
@@ -139,8 +139,8 @@ window.EliteMelee = window.EliteMelee || {};
             if (t > 3.4 && t < 4.9) text(ctx, 'お前は、もう斬られている。', w / 2, h - 50, 22, '#e0f7fa', 1);
             if (t > slashT && t < slashT + 0.08) { ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(0, 0, w, h); }
         }, ev: [[0.3, (s) => sag(s, 'fin_takeda_1', '...', 'ja-JP', 0.8, 1)], [1.5, () => svisch()], [1.95, () => klick()],
-            [2.9, (s, e) => { e.hp = 0; const inj = e.injuries || (e.injuries = s.freshInjuries()); inj.spineSnapped = true; inj.bloodCoat = 0.9; s.spawnGore(e.x, e.y - 130, 90, true, 1); s.camShake = 22; s.playFleshSlice && s.playFleshSlice(); s.addLog('🏮 [IAIDO]: Svärdet fanns i slidan igen innan han hann blinka. Fienden hann tänka en hel tanke innan det gick upp för honom.', '#e0f7fa'); }],
-            [3.4, (s) => sag(s, 'fin_takeda_2', 'Omae wa mou kirarete iru.', 'ja-JP', 0.8, 0.95)]], banner: '🏮 ¡IAIDO!', sub: 'Det blir mycket tyst.' },
+            [2.9, (s, e) => { e.hp = 0; const inj = e.injuries || (e.injuries = s.freshInjuries()); inj.spineSnapped = true; inj.bloodCoat = 0.9; s.spawnGore(e.x, e.y - 130, 90, true, 1); s.camShake = 22; s.playFleshSlice && s.playFleshSlice(); s.addLog('🏮 [IAIDO]: La espada volvió a la vaina antes de que él parpadeara. El enemigo alcanzó a pensar una idea entera antes de darse cuenta.', '#e0f7fa'); }],
+            [3.4, (s) => sag(s, 'fin_takeda_2', 'Omae wa mou kirarete iru.', 'ja-JP', 0.8, 0.95)]], banner: '🏮 ¡IAIDO!', sub: 'Se hace un gran silencio.' },
 
         arandu: { dur: 5.4, rita(ctx, w, h, t, e) {
             bakgrund(ctx, w, h, '#05140c', '#0a1f10', '#08150b');
@@ -171,8 +171,8 @@ window.EliteMelee = window.EliteMelee || {};
             if (t > 0.5 && t < 2.0) text(ctx, 'YAGUARETÉ... LLEVÁTELO.', w / 2, 70, 28, '#c8ffd0', clamp(2.0 - t, 0, 1));
             if (t > 4.0) { for (let i = 0; i < 20; i++) { const a = clamp((t - 4.0) / 1.2, 0, 1); ctx.fillStyle = 'rgba(190,255,120,' + (0.8 * (1 - a)) + ')'; ctx.beginPath(); ctx.arc(X + (rnd(i) - 0.5) * 120, Y - 40 - a * 160 * (0.4 + rnd(i + 2)), 2.6, 0, TAU); ctx.fill(); } }
         }, ev: [[0.5, (s) => sag(s, 'fin_arandu_1', 'Yaguareté... llevátelo.', 'es-ES', 0.6, 0.9)],
-            [2.6, (s, e) => { svisch(); e.hp = 0; const inj = e.injuries || (e.injuries = s.freshInjuries()); inj.neckTorn = true; inj.bloodCoat = 0.9; s.spawnGore(e.x, e.y - 170, 80, true, 1); s.camShake = 26; s.playFleshSlice && s.playFleshSlice(); s.addLog('🐆 [YAGUARETÉ]: En jaguare av grönt ljus reste sig ur marken. Det blev tre långa ränder.', '#c8ffd0'); }]],
-            banner: '🌿 ¡YAGUARETÉ!', sub: 'Skogens andar kallar på sin kung.' },
+            [2.6, (s, e) => { svisch(); e.hp = 0; const inj = e.injuries || (e.injuries = s.freshInjuries()); inj.neckTorn = true; inj.bloodCoat = 0.9; s.spawnGore(e.x, e.y - 170, 80, true, 1); s.camShake = 26; s.playFleshSlice && s.playFleshSlice(); s.addLog('🐆 [YAGUARETÉ]: Un jaguar de luz verde se levantó del suelo. Quedaron tres rayas largas.', '#c8ffd0'); }]],
+            banner: '🌿 ¡YAGUARETÉ!', sub: 'Los espíritus del monte llaman a su rey.' },
 
         bloom: { dur: 4.8, rita(ctx, w, h, t, e) {
             bakgrund(ctx, w, h, '#2a2a30', '#3a2e24');
@@ -192,10 +192,10 @@ window.EliteMelee = window.EliteMelee || {};
             if (t > kT && t < kT + 0.3) text(ctx, '¡ZAS!', 400, h * 0.3, 60, '#ffd54f', 1 - (t - kT) / 0.3);
             if (t > kT + 0.45) { const k = t - kT - 0.45; for (let i = 0; i < 22; i++) { const a = rnd(i) * 1.6 - 0.3, v = 200 + rnd(i + 3) * 300, d = v * Math.min(k, 1.4), g = 400 * Math.min(k, 1.4) * Math.min(k, 1.4); ctx.save(); ctx.translate(wallX + Math.cos(a) * d * -0.6 - 20, h * 0.5 + Math.sin(a) * d * 0.4 + g * 0.5); ctx.rotate(rnd(i) * 6 + k * 4); ctx.fillStyle = '#7a3e2c'; ctx.fillRect(-10, -5, 20, 10); ctx.restore(); } moln(ctx, wallX, h * 0.55, 130, clamp(k / 1.2, 0, 1), 0.6 * (1 - clamp((k - 1.2) / 2, 0, 1)), '170,150,130'); }
             if (t > 0.3 && t < 1.2) text(ctx, '¡HASTA LA PARED!', w / 2, 70, 30, '#ffe082', 1);
-            if (t > kT + 1.4 && t < 4.4) text(ctx, 'Elitutbildning. Lektion ett.', w / 2, h - 50, 22, '#ffe9b0', 1);
+            if (t > kT + 1.4 && t < 4.4) text(ctx, 'Entrenamiento de élite. Lección uno.', w / 2, h - 50, 22, '#ffe9b0', 1);
         }, ev: [[0.3, (s) => sag(s, 'fin_bloom_1', '¡Hasta la pared!', 'es-ES', 0.8, 1.05)], [0.9, () => svisch()],
-            [1.75, (s, e) => { e.hp = 0; const inj = e.injuries || (e.injuries = s.freshInjuries()); inj.spineSnapped = true; inj.bloodCoat = 0.8; s.spawnGore(e.x, e.y - 160, 60, true, 1); s.camShake = 40; s.hitStop = 0.1; s.playBoneCrunch && s.playBoneCrunch(true); s.addLog('🥋 [BLOOM]: Sparken tar honom genom hela rummet. Väggen förlorar.', '#ffcc80'); }]],
-            banner: '🥋 ¡A TRAVÉS DE LA PARED!', sub: 'Hela kroppen bakom sparken.' },
+            [1.75, (s, e) => { e.hp = 0; const inj = e.injuries || (e.injuries = s.freshInjuries()); inj.spineSnapped = true; inj.bloodCoat = 0.8; s.spawnGore(e.x, e.y - 160, 60, true, 1); s.camShake = 40; s.hitStop = 0.1; s.playBoneCrunch && s.playBoneCrunch(true); s.addLog('🥋 [BLOOM]: La patada lo lleva a través de toda la sala. Pierde la pared.', '#ffcc80'); }]],
+            banner: '🥋 ¡A TRAVÉS DE LA PARED!', sub: 'Todo el cuerpo detrás de la patada.' },
 
         gomez: { dur: 5.4, rita(ctx, w, h, t, e) {
             bakgrund(ctx, w, h, '#d6efe8', '#a9cfc6', '#8fb3aa');
@@ -210,11 +210,11 @@ window.EliteMelee = window.EliteMelee || {};
             else { const k = t - 3.9; stank(ctx, X, Y - 120, k, 80, 520, '#b01515'); for (let i = 0; i < 20; i++) { const a = rnd(i) * TAU, d = (80 + rnd(i + 2) * 240) * ease(k * 2); ctx.fillStyle = ['#e63946', '#f1c40f', '#2ecc71', '#3498db'][i % 4]; ctx.fillRect(X + Math.cos(a) * d, Y - 120 + Math.sin(a) * d * 0.7 + 40 * k * k * 30, 7, 7); } }
             if (t > 2.2 && t < 3.9 && Math.floor(t * 4) % 2) text(ctx, 'ᵍʳᵒ̈ⁿ', X, Y - 280 * 1, 20, '#9ccc65', 1);
             if (t > 3.9 && t < 4.5) { ctx.fillStyle = 'rgba(255,255,255,' + (1 - (t - 3.9) / 0.6) * 0.8 + ')'; ctx.fillRect(0, 0, w, h); text(ctx, '¡PLOP!', w / 2, h * 0.4, 66, '#ff5252', 1); }
-            if (t > 0.4 && t < 1.8) text(ctx, 'Det här kan svida lite.', w / 2, 70, 28, '#26303a', 1);
-            if (t > 4.2) { ctx.save(); ctx.translate(w / 2, h * 0.6); ctx.rotate(-0.03); ctx.fillStyle = '#f7f1dc'; ctx.fillRect(-190, -50, 380, 100); ctx.strokeStyle = '#555'; ctx.lineWidth = 2; ctx.strokeRect(-190, -50, 380, 100); ctx.fillStyle = '#222'; ctx.font = 'bold 17px "Courier New"'; ctx.textAlign = 'left'; ctx.fillText('DÖDSORSAK: Överdos av Gómez', -176, -14); ctx.fillText('HORA: ahora', -176, 12); ctx.fillText('EFTERLEVANDE: Inga som ringer', -176, 38); ctx.restore(); }
+            if (t > 0.4 && t < 1.8) text(ctx, 'Esto puede doler un poquito.', w / 2, 70, 28, '#26303a', 1);
+            if (t > 4.2) { ctx.save(); ctx.translate(w / 2, h * 0.6); ctx.rotate(-0.03); ctx.fillStyle = '#f7f1dc'; ctx.fillRect(-190, -50, 380, 100); ctx.strokeStyle = '#555'; ctx.lineWidth = 2; ctx.strokeRect(-190, -50, 380, 100); ctx.fillStyle = '#222'; ctx.font = 'bold 17px "Courier New"'; ctx.textAlign = 'left'; ctx.fillText('CAUSA DE MUERTE: sobredosis de Gómez', -176, -14); ctx.fillText('HORA: ahora', -176, 12); ctx.fillText('DEUDOS: ninguno que llame', -176, 38); ctx.restore(); }
         }, ev: [[0.5, (s) => sag(s, 'fin_gomez_1', 'Esto puede doler un poquito.', 'es-ES', 1.1, 1.0)], [1.0, () => svisch()],
-            [3.9, (s, e) => { pop(); e.hp = 0; const inj = e.injuries || (e.injuries = s.freshInjuries()); inj.bloodCoat = 0.9; inj.spineSnapped = true; s.spawnGore(e.x, e.y - 150, 110, true, 1); s.camShake = 30; s.addLog('🩺 [GÓMEZ]: En dos som skulle få en vuxen att skratta och en läkare att nicka. Patienten svarade inte på behandlingen.', '#a5d6a7'); }],
-            [4.2, (s) => sag(s, 'fin_gomez_2', 'Causa de muerte: sobredosis.', 'es-ES', 1.0, 1.0)]], banner: '🩺 ¡TRATAMIENTO!', sub: 'En läkares sista ord om saken.' }
+            [3.9, (s, e) => { pop(); e.hp = 0; const inj = e.injuries || (e.injuries = s.freshInjuries()); inj.bloodCoat = 0.9; inj.spineSnapped = true; s.spawnGore(e.x, e.y - 150, 110, true, 1); s.camShake = 30; s.addLog('🩺 [GÓMEZ]: Una dosis que haría reír a un adulto y asentir a un médico. El paciente no respondió al tratamiento.', '#a5d6a7'); }],
+            [4.2, (s) => sag(s, 'fin_gomez_2', 'Causa de muerte: sobredosis.', 'es-ES', 1.0, 1.0)]], banner: '🩺 ¡TRATAMIENTO!', sub: 'La última palabra de una médica en el asunto.' }
     };
 
     // ───────────── koppling till avrättningsfasen ─────────────

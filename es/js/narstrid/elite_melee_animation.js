@@ -263,7 +263,7 @@ window.EliteMelee = window.EliteMelee || {};
     const origCreate = EM.createSculptedHumanoid3D;
     EM.createSculptedHumanoid3D = function (THREE, roleKey, isHero) {
         const root = origCreate.call(this, THREE, roleKey, isHero);
-        try { rejoint(THREE, root, isHero); } catch (e) { console.warn('Kunde inte leda om riggen:', e); }
+        try { rejoint(THREE, root, isHero); } catch (e) { console.warn('No se pudo ajustar el esqueleto:', e); }
         return root;
     };
 
@@ -379,7 +379,7 @@ window.EliteMelee = window.EliteMelee || {};
                 ud.cLegs.push(hip); ud.cKnees.push(knee);
             });
             ud.jointedConq = true;
-        } catch (e) { console.warn('Kunde inte leda om conquistadoren:', e); }
+        } catch (e) { console.warn('No se pudo ajustar al conquistador:', e); }
         return root;
     };
 

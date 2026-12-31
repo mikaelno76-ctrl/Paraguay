@@ -86,7 +86,7 @@ window.EliteMelee = window.EliteMelee || {};
         if (arkad() && e && e.nation === 'bra' && e.type === 'assassin') {
             if (ai && ai.state === 'windup' && !ai._capo) { ai._capo = true; if (CAPO[ai.variant]) ai.variant = CAPO[ai.variant]; }
             else if (ai && ai.state !== 'windup') ai._capo = false;
-            if (!e._ginga) { e._ginga = true; this.addLog && this.addLog('🥁 [RODA DE CAPOEIRA]: Berimbaun slår an. Den brasilianska soldaten gingar sig närmare.', '#ffd54f'); this.addFloat && this.addFloat(e.x, e.y - 360, '🥁 ¡CAPOEIRA!', '#ffd54f', 20); }
+            if (!e._ginga) { e._ginga = true; this.addLog && this.addLog('🥁 [RODA DE CAPOEIRA]: Suena el berimbau. El soldado brasileño se acerca con la ginga.', '#ffd54f'); this.addFloat && this.addFloat(e.x, e.y - 360, '🥁 ¡CAPOEIRA!', '#ffd54f', 20); }
             if (Math.random() < dt * 0.35) this.addFloat && this.addFloat(e.x + (Math.random() * 60 - 30), e.y - 330, '♪', '#ffecb3', 18);
         }
         return r;
@@ -100,14 +100,14 @@ window.EliteMelee = window.EliteMelee || {};
     // ───────────── 3. RÖNTGENBILDER ─────────────
     const SEEN = () => (EM._xrSeen = EM._xrSeen || {});
     const FINDINGS = {
-        skull: ['SKALLE: KRAFTIG FRAKTUR', 'Fragment drivs in mot hjärnan'],
-        jaw: ['UNDERKÄKE: DUBBEL FRAKTUR', 'Fyra tänder lämnar patienten'],
-        ribs: ['REVBEN: FLERA FRAKTURER', 'Skarpa ändar mot lungan'],
-        spine: ['COLUMNA: COMPRESIÓN', 'Kota 3 pressas mot ryggmärgen'],
-        gut: ['BUK: KRAFTIG KOMPRESSION', 'Tarmslyngor ihoptryckta av slaget'],
-        pelvis: ['BÄCKEN: DIREKTTRÄFF', 'Knäskålen träffar. Klockspelet ringer'],
-        nose: ['NÄSBEN: FRAKTUR', 'Hjältens egen näsa. Armbågen vann'],
-        knee: ['KNÄSKÅL: BLÅMÄRKE', 'Mot en conquistador. Där fanns ingenting']
+        skull: ['CRÁNEO: FRACTURA GRAVE', 'Fragmentos hacia el cerebro'],
+        jaw: ['MANDÍBULA: DOBLE FRACTURA', 'Cuatro dientes abandonan al paciente'],
+        ribs: ['COSTILLAS: VARIAS FRACTURAS', 'Puntas filosas hacia el pulmón'],
+        spine: ['COLUMNA: COMPRESIÓN', 'La vértebra 3 aprieta la médula'],
+        gut: ['VIENTRE: COMPRESIÓN GRAVE', 'Asas intestinales aplastadas por el golpe'],
+        pelvis: ['PELVIS: IMPACTO DIRECTO', 'La rótula acierta. Suena el carillón'],
+        nose: ['HUESO NASAL: FRACTURA', 'La nariz de la propia heroína. Ganó el codo'],
+        knee: ['RÓTULA: MORETÓN', 'Contra un conquistador. Ahí no había nada']
     };
 
     function benfyll(ctx, bright) { ctx.fillStyle = 'rgba(205,230,240,' + (bright || 0.86) + ')'; ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 2.5; }
@@ -252,7 +252,7 @@ window.EliteMelee = window.EliteMelee || {};
         ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(-W / 2, H / 2 - 44, W, 44);
         ctx.textAlign = 'left'; ctx.font = 'bold 12px "Courier New", monospace'; ctx.fillStyle = 'rgba(255,90,90,' + (0.6 + 0.4 * Math.sin(T * 9)) + ')'; ctx.fillText('▶ ' + F[0], -W / 2 + 10, H / 2 - 26);
         ctx.font = '11px "Courier New", monospace'; ctx.fillStyle = 'rgba(170,230,250,0.95)'; ctx.fillText(F[1], -W / 2 + 10, H / 2 - 9);
-        ctx.font = '10px "Courier New", monospace'; ctx.fillStyle = 'rgba(170,230,250,0.7)'; ctx.fillText('RÖNTGEN  70 kV  5 mAs', -W / 2 + 10, -H / 2 + 16); ctx.textAlign = 'right'; ctx.fillText(egen ? 'PAT: HJÄLTE' : 'PAC.: SOLDADO', W / 2 - 10, -H / 2 + 16);
+        ctx.font = '10px "Courier New", monospace'; ctx.fillStyle = 'rgba(170,230,250,0.7)'; ctx.fillText('RADIOGRAFÍA  70 kV  5 mAs', -W / 2 + 10, -H / 2 + 16); ctx.textAlign = 'right'; ctx.fillText(egen ? 'PAC.: HÉROE' : 'PAC.: SOLDADO', W / 2 - 10, -H / 2 + 16);
         ctx.restore();
         ctx.save(); ctx.globalAlpha = A; ctx.translate(cx, cy); ctx.strokeStyle = 'rgba(150,220,245,0.9)'; ctx.lineWidth = 3; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-W / 2, -H / 2, W, H, 14); else ctx.rect(-W / 2, -H / 2, W, H); ctx.stroke(); ctx.restore();
     }
@@ -295,7 +295,7 @@ window.EliteMelee = window.EliteMelee || {};
             limb(ctx, [hx, 10], [hx + 54, -10 + bt * 4], 14, heroCol); limb(ctx, [hx + 54, -10], [hx + 62, 14], 12, '#4a3a28');     // knät uppe
             limb(ctx, [ex + 52, 10], [ex + 52, 56], 16, '#2a2a2a'); limb(ctx, [ex + 52, 10], [ex + 50, -40], 24, enCol); huvud(ex + 50, -58, 15, skin);
             limb(ctx, [ex + 50, -26], [hx + 60, 0], 12, skin);                                                                       // armen tar benet
-            ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 18px Georgia'; ctx.textAlign = 'center'; ctx.fillText('FÅNGAR BENET', 0, -H / 2 + 24);
+            ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 18px Georgia'; ctx.textAlign = 'center'; ctx.fillText('ATRAPA LA PIERNA', 0, -H / 2 + 24);
         } else if (beat === 1) {                        // fällningen
             const fall = ease(bt);
             hx = -60 + fall * 20; hy = 10 + fall * 40; ex = 30;
@@ -311,7 +311,7 @@ window.EliteMelee = window.EliteMelee || {};
             limb(ctx, [50, 20], [20, 52], 16, '#2a2a2a'); limb(ctx, [50, 20], [-4, -14 + sl * 10], 24, enCol); huvud(-10, -34 + sl * 10, 15, skin);
             const ax = -30 - (1 - sl) * 18, ay = -16 + sl * 28 - 14; limb(ctx, [-4, -4 + sl * 8], [ax - 28 * sl, ay + 12 * sl], 12, skin);
             if (sl > 0.8) { ctx.fillStyle = '#fff176'; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU, r = i % 2 ? 12 : 26; ctx.lineTo(-96 + Math.cos(a) * r, 22 + Math.sin(a) * r); } ctx.closePath(); ctx.fill(); ctx.fillStyle = '#c62828'; ctx.font = 'bold 22px Georgia'; ctx.textAlign = 'center'; ctx.fillText('¡PUM!', -96, 28); }
-            ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 18px Georgia'; ctx.textAlign = 'center'; ctx.fillText('ARMBÅGE!', 20, -H / 2 + 24);
+            ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 18px Georgia'; ctx.textAlign = 'center'; ctx.fillText('¡CODAZO!', 20, -H / 2 + 24);
         }
         ctx.restore();
         ctx.save(); ctx.globalAlpha = clamp(t / 0.1, 0, 1) * clamp((B.dur - t) / 0.2, 0, 1); ctx.translate(cx, cy); ctx.strokeStyle = '#ffd54f'; ctx.lineWidth = 3; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-W / 2, -H / 2, W, H, 12); else ctx.rect(-W / 2, -H / 2, W, H); ctx.stroke(); ctx.restore();
@@ -327,13 +327,13 @@ window.EliteMelee = window.EliteMelee || {};
     function tickJJ(self, dt) {
         const B = EM._bjj; if (!B) return;
         B.t += dt;
-        if (!B.s1 && B.t > 0.7) { B.s1 = true; self.hero._react = { kind: 'spin', at: performance.now() }; self.playWhoosh && self.playWhoosh(); self.addLog && self.addLog('🥋 [FÄLLNING]: Han vrider benet, svepar bort det andra och hjältinnan slår i marken.', '#ffcc80'); }
+        if (!B.s1 && B.t > 0.7) { B.s1 = true; self.hero._react = { kind: 'spin', at: performance.now() }; self.playWhoosh && self.playWhoosh(); self.addLog && self.addLog('🥋 [DERRIBO]: Le tuerce la pierna, barre la otra y la heroína cae al suelo.', '#ffcc80'); }
         if (!B.s2 && B.t > 1.55) {
             B.s2 = true; const h = self.hero; h._react = { kind: 'head', at: performance.now() };
             h.hp = Math.max(1, h.hp - 22); h.hitFlash = 0.2; self.camShake = Math.max(self.camShake || 0, 16); self.hitStop = 0.1; self.playBoneCrunch && self.playBoneCrunch(true);
-            self.addFloat(h.x, h.y - 270, '-22', '#ff5252', 26); self.addFloat(h.x + 10, h.y - 330, 'AJ! MITT ANSIKTE!', '#ffab91', 18);
+            self.addFloat(h.x, h.y - 270, '-22', '#ff5252', 26); self.addFloat(h.x + 10, h.y - 330, '¡AY! ¡MI CARA!', '#ffab91', 18);
             self.spawnGore && self.spawnGore(h.x + 10, h.y - 220, 16, false, -1); self.updateTopBars && self.updateTopBars();
-            xrayEnGang(self, 'nose', 2.4, '🩻 [RÖNTGEN]: Hjältens näsben. Armbågen vann.');
+            xrayEnGang(self, 'nose', 2.4, '🩻 [RADIOGRAFÍA]: La nariz de la heroína. Ganó el codo.');
         }
         if (B.t >= B.dur) { EM._bjj = null; self.hero.stun = Math.max(self.hero.stun || 0, 0.4); }
     }
@@ -347,8 +347,8 @@ window.EliteMelee = window.EliteMelee || {};
             atk.landed = true; this.comboHits = 0; hero.atk = null; hero.buffer = null;
             e.stun = 0; if (e.ai) { e.ai.state = 'idle'; e.ai.cd = 1.6; }
             EM._bjj = { t: 0, dur: 2.5, arg: e.nation === 'arg' };
-            this.addFloat(e.x, e.y - 330, e.nation === 'arg' ? '¡OTRA VEZ NO!' : 'OJ! HAN KAN JIU-JITSU!', '#ffd54f', 22);
-            this.addLog && this.addLog('🥋 [MOTATTACK]: Han hade väntat på exakt det där. Hon sparkade samma ställe två gånger.', '#ffd54f');
+            this.addFloat(e.x, e.y - 330, e.nation === 'arg' ? '¡OTRA VEZ NO!' : '¡EPA! ¡SABE JIU-JITSU!', '#ffd54f', 22);
+            this.addLog && this.addLog('🥋 [CONTRAATAQUE]: Esperaba exactamente eso. Ella pateó dos veces el mismo lugar.', '#ffd54f');
             (window.ArkadRoster && ArkadRoster.aktiv && ArkadRoster.REPLIKER.soldat_bjj) ? ArkadRoster.sag('soldat_bjj') : (this.speakLine && this.speakLine('¿Otra vez ahí? ¡Tomá esto!', 'es-ES', 0.7, 1.05));
             return;
         }
@@ -357,14 +357,14 @@ window.EliteMelee = window.EliteMelee || {};
         if (!e || this.phase !== 'fighting' || !atk.landed) return r;
         if (move.v === 'knee_groin' && e.type !== 'skeleton') {
             e._groinTräff = (e._groinTräff || 0) + 1;
-            if (FEMALE[hero.key]) xrayEnGang(this, 'pelvis', 2.8, '🩻 [RÖNTGEN]: Knäskålen träffar. Klockspelet ringer i hela skelettet.');
+            if (FEMALE[hero.key]) xrayEnGang(this, 'pelvis', 2.8, '🩻 [RADIOGRAFÍA]: La rótula acierta. El carillón suena en todo el esqueleto.');
         } else if (move.v === 'knee_groin' && e.type === 'skeleton') {
-            xrayEnGang(this, 'knee', 2.2, '🩻 [RÖNTGEN]: Hjältinnans knäskål mot en rustning. Det blev ett blåmärke.');
-        } else if (move.v === 'uppercut' || move.v === 'headbutt') xrayEnGang(this, 'jaw', 2.4, '🩻 [RÖNTGEN]: Underkäken ger vika.');
-        else if (move.v === 'haymaker' || move.v === 'knee' || move.v === 'elbowLow') xrayEnGang(this, 'ribs', 2.4, '🩻 [RÖNTGEN]: Revbenen ger vika.');
-        else if (move.v === 'roundhouse' || move.v === 'roundhouse_full') xrayEnGang(this, 'skull', 2.4, '🩻 [RÖNTGEN]: Kraniet tar emot hela rundsparken.');
-        else if (move.v === 'frontkick' && e.hp > 0) xrayEnGang(this, 'gut', 2.2, '🩻 [RÖNTGEN]: Tarmarna trycks ihop av sparken.');
-        else if (atk.type === 'grapple' && e.type !== 'skeleton') xrayEnGang(this, 'spine', 2.4, '🩻 [RÖNTGEN]: Kota nummer tre ger efter.');
+            xrayEnGang(this, 'knee', 2.2, '🩻 [RADIOGRAFÍA]: La rótula de la heroína contra una armadura. Quedó un moretón.');
+        } else if (move.v === 'uppercut' || move.v === 'headbutt') xrayEnGang(this, 'jaw', 2.4, '🩻 [RADIOGRAFÍA]: La mandíbula cede.');
+        else if (move.v === 'haymaker' || move.v === 'knee' || move.v === 'elbowLow') xrayEnGang(this, 'ribs', 2.4, '🩻 [RADIOGRAFÍA]: Las costillas ceden.');
+        else if (move.v === 'roundhouse' || move.v === 'roundhouse_full') xrayEnGang(this, 'skull', 2.4, '🩻 [RADIOGRAFÍA]: El cráneo recibe toda la patada giratoria.');
+        else if (move.v === 'frontkick' && e.hp > 0) xrayEnGang(this, 'gut', 2.2, '🩻 [RADIOGRAFÍA]: La patada aprieta los intestinos.');
+        else if (atk.type === 'grapple' && e.type !== 'skeleton') xrayEnGang(this, 'spine', 2.4, '🩻 [RADIOGRAFÍA]: Cede la vértebra número tres.');
         return r;
     };
 })();
