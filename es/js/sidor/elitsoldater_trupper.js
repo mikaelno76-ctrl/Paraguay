@@ -90,8 +90,8 @@ function renderEliteRoster() {
     const armory = window.DataElitSoldater.exclusiveArmory;
     const statLabels = {
         strength:     { name: '💪 Fuerza y poder bruto',        col: '#e53935' },
-        agility:      { name: '🐆 Smidighet & Smyg',        col: '#43a047' },
-        marksmanship: { name: '🎯 Prickskytte & Ballistik', col: '#1e88e5' },
+        agility:      { name: '🐆 Agilidad y sigilo',        col: '#43a047' },
+        marksmanship: { name: '🎯 Puntería y balística', col: '#1e88e5' },
         melee:        { name: '🗡️ Cuerpo a cuerpo y machete',      col: '#fb8c00' },
         endurance:    { name: '🛡️ Resistencia y blindaje',    col: '#8d6e63' },
         spiritPaye:   { name: '🔮 Poder sobrenatural de payé', col: '#ab47bc' }
@@ -144,7 +144,7 @@ function renderEliteRoster() {
             <div class="hero-top">
                 <div class="hero-portrait-wrap">
                     <img class="hero-portrait" src="${h.portrait}" alt="${h.name}">
-                    <div class="lvl-badge">LEVEL ${h.level}</div>
+                    <div class="lvl-badge">NIVEL ${h.level}</div>
                 </div>
                 <div class="hero-info">
                     <h3 class="hero-name">
@@ -193,7 +193,7 @@ function renderEliteRoster() {
                     ${buildSlotSelect('secondary')}
                 </div>
                 <div class="inv-row">
-                    <span>🗿 Relik / Payé:</span>
+                    <span>🗿 Reliquia / payé:</span>
                     ${buildSlotSelect('relic')}
                 </div>
                 <div style="font-size:0.75rem; color:#b8cca4; margin-top:6px; line-height:1.35;">
@@ -225,7 +225,7 @@ function equipHeroItem(heroKey, slotType, itemId) {
     if (!h) return;
     h.equipped[slotType] = itemId;
     const itemObj = window.DataElitSoldater.exclusiveArmory[itemId];
-    GameState.addLog(`ELITUTRUSTNING: ${h.name} fue equipado con [${itemObj.name}]!`);
+    GameState.addLog(`EQUIPO DE ÉLITE: ${h.name} fue equipado con [${itemObj.name}]!`);
     GameState.save();
     renderAll();
 }
@@ -334,7 +334,7 @@ function renderArmyRegiments() {
             </div>
 
             <div class="num-grid">
-                <div class="num-cell">👨 Hombres: <strong>${st.men}</strong> hombres / <strong>${st.women}</strong> kvinnor</div>
+                <div class="num-cell">👨 Hombres: <strong>${st.men}</strong> hombres / <strong>${st.women}</strong> mujeres</div>
                 <div class="num-cell">🎯 Puntería: <strong style="color:#69f0ae;">${effAccuracy}%</strong></div>
                 <div class="num-cell">🔥 Moral y disciplina: <strong style="color:#ffd54f;">${effMorale}%</strong></div>
                 <div class="num-cell">⚡ Efecto de choque: <strong style="color:#ff8a80;">${effShock}</strong></div>
@@ -351,7 +351,7 @@ function renderArmyRegiments() {
             ${u.faction === 'PAR' ? `
                 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
                     <button onclick="upgradeRegimentWeapons('${uk}')" style="flex:1;">🔫 Asignar +50 fusiles rayados Minié y +15 Spencer (15 armas modernas)</button>
-                    <button onclick="drillSingleRegiment('${uk}')">📯 Elitdrill (+60 XP, 40 Guld)</button>
+                    <button onclick="drillSingleRegiment('${uk}')">📯 Instrucción de élite (+60 XP, 40 de oro)</button>
                 </div>
             ` : ''}
         `;

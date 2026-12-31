@@ -161,7 +161,7 @@ function sendYerbaGift(k) {
     if (s.resources.yerba < 80) return alert("¡Hacen falta 80 de yerba mate/mercancías!");
     s.resources.yerba -= 80;
     s.diplomacy[k].relation = Math.min(100, s.diplomacy[k].relation + 12);
-    GameState.addLog("Se envió una caravana comercial. Destino: " + s.diplomacy[k].name + " (+12 relation).");
+    GameState.addLog("Se envió una caravana comercial. Destino: " + s.diplomacy[k].name + " (+12 relación).");
     renderAllTabs();
 }
 
@@ -170,7 +170,7 @@ function sendGoldEnvoy(k) {
     if (s.resources.gold < 100) return alert("¡Hacen falta 100 de oro!");
     s.resources.gold -= 100;
     s.diplomacy[k].relation = Math.min(100, s.diplomacy[k].relation + 15);
-    GameState.addLog("Se enviaron diplomáticos. Destino: " + s.diplomacy[k].name + " (+15 relation).");
+    GameState.addLog("Se enviaron diplomáticos. Destino: " + s.diplomacy[k].name + " (+15 relación).");
     renderAllTabs();
 }
 
@@ -178,7 +178,7 @@ function signTreaty(k) {
     const s = GameState.data;
     if (s.diplomacy[k].relation < 75) return;
     s.diplomacy[k].treaty = true;
-    GameState.addLog("AVTAL: " + s.diplomacy[k].name + " firmó un tratado de tránsito y alianza con el Paraguay.");
+    GameState.addLog("TRATADO: " + s.diplomacy[k].name + " firmó un tratado de tránsito y alianza con el Paraguay.");
     GameState.save();
     renderAllTabs();
 }
@@ -188,7 +188,7 @@ function exportYerbaForGold(k) {
     if (s.resources.yerba < 120) return alert("¡Hacen falta 120 mercancías!");
     s.resources.yerba -= 120;
     s.resources.gold += 180;
-    GameState.addLog("Se exportaron 120 de yerba mate. Destino: " + s.diplomacy[k].name + " (+180 Guld).");
+    GameState.addLog("Se exportaron 120 de yerba mate. Destino: " + s.diplomacy[k].name + " (+180 de oro).");
     renderAllTabs();
 }
 
@@ -328,7 +328,7 @@ function negotiateChoice(countryKey, choice) {
         }
     }
 
-    GameState.addLog(`DIPLOMATI (${countryKey.toUpperCase()}): ${msg}`);
+    GameState.addLog(`DIPLOMACIA (${countryKey.toUpperCase()}): ${msg}`);
     GameState.save();
     closeNegotiation();
     renderAllTabs();

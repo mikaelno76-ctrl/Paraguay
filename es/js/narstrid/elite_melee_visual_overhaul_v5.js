@@ -218,12 +218,12 @@ window.EliteMelee = window.EliteMelee || {};
             <button onclick="EliteMelee.switchFighter('rojas')" style="background:#564220;">⚔️ Rojas</button>
             <button onclick="EliteMelee.switchFighter('arandu')" style="background:#6b3a1f;">🔪 Arandú</button>
             <button onclick="EliteMelee.switchFighter('takeda')" style="background:#352245;">🏮 Takeda</button>
-            <button onclick="EliteMelee.gauntlet.stage='conquistadors';EliteMelee.enemy=EliteMelee.createGauntletEnemy('conquistadors');EliteMelee.phase='fighting';EliteMelee.updateTopBars();" style="background:#263238;">⚔️ 3D-Conquistador</button>
+            <button onclick="EliteMelee.gauntlet.stage='conquistadors';EliteMelee.enemy=EliteMelee.createGauntletEnemy('conquistadors');EliteMelee.phase='fighting';EliteMelee.updateTopBars();" style="background:#263238;">⚔️ Conquistador 3D</button>
             <button onclick="EliteMelee.triggerUsurperTakeover('conquistador')" style="background:#3d5161;">🎬 Zombi en primer plano</button>
             <button onclick="EliteMelee.startPomberoCanaSearchCutscene && EliteMelee.startPomberoCanaSearchCutscene()" style="background:#412168;">🚬 Pombero, caña</button>
-            <button onclick="EliteMelee.startPomberoSakeDiplomacyCutscene && EliteMelee.startPomberoSakeDiplomacyCutscene()" style="background:#1f5f3a;">🍶 Sake-Deal</button>
-            <button onclick="EliteMelee.triggerConquistadorGutRipDemo && EliteMelee.triggerConquistadorGutRipDemo()" style="background:#5e1717;">🚽 Mierda-Slutet</button>
-            <button onclick="EliteMelee.startAmputationDemo && EliteMelee.startAmputationDemo()" style="background:#6a0f0f;">✂️ Amputation</button>
+            <button onclick="EliteMelee.startPomberoSakeDiplomacyCutscene && EliteMelee.startPomberoSakeDiplomacyCutscene()" style="background:#1f5f3a;">🍶 Trato del sake</button>
+            <button onclick="EliteMelee.triggerConquistadorGutRipDemo && EliteMelee.triggerConquistadorGutRipDemo()" style="background:#5e1717;">🚽 Final Mierda</button>
+            <button onclick="EliteMelee.startAmputationDemo && EliteMelee.startAmputationDemo()" style="background:#6a0f0f;">✂️ Amputación</button>
             <button onclick="EliteMelee.demoUsurper && EliteMelee.demoUsurper(0)" style="background:#34454f;">🦴 Columna afuera</button>
             <button onclick="EliteMelee.demoUsurper && EliteMelee.demoUsurper(1)" style="background:#5a1630;">🫀 Corazón afuera</button>
             <button onclick="EliteMelee.demoUsurper && EliteMelee.demoUsurper(3)" style="background:#61243a;">🩸 Tripas afuera</button>
@@ -308,7 +308,7 @@ window.EliteMelee = window.EliteMelee || {};
 
           <div class="mkv5-footer">
             <div>Visual Overhaul V5 · paneles más oscuros, HUD más claro, arena más cinematográfica y escenas más fáciles de leer.</div>
-            <div class="mkv5-keycaps"><span>A Slag</span><span>S Spark</span><span>D Agarre</span><span>X Liquidar</span><span>←/→ Posición</span></div>
+            <div class="mkv5-keycaps"><span>A Golpe</span><span>S Patada</span><span>D Agarre</span><span>X Liquidar</span><span>←/→ Posición</span></div>
           </div>
         </div>`;
 

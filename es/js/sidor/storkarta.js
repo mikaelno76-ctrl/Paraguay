@@ -145,7 +145,7 @@ function renderAll() {
 
     const urqEl = document.getElementById('urquiza-status');
     if (s.covert.urquiza_rebelled) {
-        urqEl.textContent = "ALLIERAD (Uppror!)";
+        urqEl.textContent = "ALIADO (¡rebelión!)";
         urqEl.style.color = "#87f598";
     } else {
         urqEl.textContent = s.covert.urquiza_loyalty + "% hacia la rebelión";
@@ -154,7 +154,7 @@ function renderAll() {
 
     const ukRisk = s.britishInterventionRisk || 15;
     const ukBadge = document.getElementById('uk-risk-badge');
-    ukBadge.textContent = ukRisk + "% (Londonbankerna)";
+    ukBadge.textContent = ukRisk + "% (los bancos de Londres)";
     ukBadge.className = ukRisk >= 70 ? "status-tag tag-closed" : "status-tag tag-warn";
 
     // Rensa och rita ut etiketter baserat på aktuella polygon-positioner

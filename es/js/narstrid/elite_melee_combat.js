@@ -793,7 +793,7 @@ window.EliteMelee = window.EliteMelee || {};
             grid.style.gridTemplateColumns = 'repeat(7, minmax(0,1fr))';
         }
         const keys = document.querySelector('#melee-ui .mkv5-keycaps');
-        if (keys) keys.innerHTML = '<span>←/→ Caminar</span><span>A Slag</span><span>S Spark</span><span>D Agarre</span><span>Q/↓ Bloquear</span><span>X Furia / Liquidar</span><span>R Revancha</span>';
+        if (keys) keys.innerHTML = '<span>←/→ Caminar</span><span>A Golpe</span><span>S Patada</span><span>D Agarre</span><span>Q/↓ Bloquear</span><span>X Furia / Liquidar</span><span>R Revancha</span>';
         const legend = document.querySelector('#melee-ui .mkv5-legend');
         if (legend) legend.innerHTML =
             '<div class="mkv5-legend-item"><b>Un ! que parpadea sobre el enemigo</b> quiere decir que prepara un golpe. Bloquea [Q], o pega primero para lograr una <b>contra</b>.</div>' +

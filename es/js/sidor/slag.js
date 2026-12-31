@@ -112,7 +112,7 @@ window.BattleController = {
             const defTerr = window.SlagGeografi.getTerrainAt(col, row);
             const res = window.SlagData.executeCombat(this.selectedUnit, clickedUnit, dist, defTerr);
 
-            this.addLog(`⚔️ ${this.selectedUnit.name} abrió fuego contra ${clickedUnit.name}. El enemigo perdió ${res.defLoss} man (${res.suppAdded} cuerpo a tierra). Pérdidas propias: ${res.attLoss} hombres.`);
+            this.addLog(`⚔️ ${this.selectedUnit.name} abrió fuego contra ${clickedUnit.name}. El enemigo perdió ${res.defLoss} hombres (${res.suppAdded} cuerpo a tierra). Pérdidas propias: ${res.attLoss} hombres.`);
 
             if (window.SlagData.getTotalPersonnel(clickedUnit) <= 0) {
                 this.addLog(`🏆 ${clickedUnit.name} fue aniquilada o capituló.`);
@@ -137,7 +137,7 @@ window.BattleController = {
                 const terr = window.SlagGeografi.getTerrainAt(col, row);
                 const dec = window.SlagData.executeSameHexGuerrillaDecimation(this.selectedUnit, enemyOnHex, terr);
                 if (dec) {
-                    this.addLog(`🏹🌿 [¡INFILTRACIÓN EN LA MISMA CASILLA!] ${this.selectedUnit.name} se deslizó sin ruido en el campamento de ${enemyOnHex.name}, con arcos compuestos de Ybycuí. El enemigo fue diezmado en -${dec.enemyDecimated} man (+${dec.panicAdded} en pánico, pérdidas propias: ${dec.ownLoss})!`);
+                    this.addLog(`🏹🌿 [¡INFILTRACIÓN EN LA MISMA CASILLA!] ${this.selectedUnit.name} se deslizó sin ruido en el campamento de ${enemyOnHex.name}, con arcos compuestos de Ybycuí. El enemigo fue diezmado en -${dec.enemyDecimated} hombres (+${dec.panicAdded} en pánico, pérdidas propias: ${dec.ownLoss})!`);
                 }
             } else {
                 this.addLog(`🌿 ${this.selectedUnit.name} se deslizó sin ruido por el terreno hasta (${col},${row}).`);
@@ -238,7 +238,7 @@ window.BattleController = {
                 const terr = window.SlagGeografi.getTerrainAt(g.col, g.row);
                 const dec = window.SlagData.executeSameHexGuerrillaDecimation(g, coEnemy, terr);
                 if (dec) {
-                    this.addLog(`🏹🌙 [DIEZMO NOCTURNO EN LA MISMA CASILLA] ${g.name} lanzó descargas silenciosas de arco desde el interior de ${coEnemy.name}s gruppering (-${dec.enemyDecimated} fiender)!`);
+                    this.addLog(`🏹🌙 [DIEZMO NOCTURNO EN LA MISMA CASILLA] ${g.name} lanzó descargas silenciosas de arco desde el interior de ${coEnemy.name}, en su propia formación (-${dec.enemyDecimated} enemigos).`);
                 }
             }
         });
@@ -257,7 +257,7 @@ window.BattleController = {
             if (closestPar && minDist <= ai.range) {
                 const terr = window.SlagGeografi.getTerrainAt(closestPar.col, closestPar.row);
                 const res = window.SlagData.executeCombat(ai, closestPar, minDist, terr);
-                this.addLog(`💥 Fiendens ${ai.name} atacó a ${closestPar.name} (-${res.defLoss} paraguayos, -${res.attLoss} fiender).`);
+                this.addLog(`💥 Fuego enemigo: ${ai.name} atacó a ${closestPar.name} (-${res.defLoss} paraguayos, -${res.attLoss} enemigos).`);
             }
         });
 

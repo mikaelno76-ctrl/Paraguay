@@ -409,7 +409,7 @@ AV.paus = function () {
     { t: 'Sigue.', ja: 1, f: AV.fortsatt },
     { t: 'Reiniciar el episodio', f: function () { AV.pausad = false; if (AV.Ljud) AV.Ljud.dampa(false); AV.starteMoment(AV.momentId); } },
     { t: 'Gráficos: ' + KVALNAMN[R.kval], f: function () { AV.pausad = false; AV.sattKval((R.kval + 1) % 4, true); AV.paus(); } },
-    { t: 'Sonido: ' + (AV.Ljud && AV.Ljud.pa ? 'activado' : 'av'), f: function () { AV.pausad = false; if (AV.Ljud) AV.Ljud.vaxla(); AV.paus(); } },
+    { t: 'Sonido: ' + (AV.Ljud && AV.Ljud.pa ? 'activado' : 'desactivado'), f: function () { AV.pausad = false; if (AV.Ljud) AV.Ljud.vaxla(); AV.paus(); } },
     { t: 'Abandonar la misión', f: function () { AV.pausad = false; AV.avbryt(); } }
   ]);
 };
@@ -508,7 +508,7 @@ function slut(lyckat) {
   if (opt.strid) { AV.hud(false); AV.kort('<h2>El combate terminó</h2>' + (opt.stridSlut || ['El Pombero al fin tuvo su sake. Hay silencio entre los árboles. Casi.']).map(function (t) { return '<p>' + t + '</p>'; }).join(''), [{ t: opt.fritt ? 'Listo' : 'Seguir', ja: 1, f: function () { stang({ lyckat: true, stat: s }); } }]); return; }
   AV.hud(false); AV.tona(false);
   var m = Math.max(1, Math.round(s.tid / 60));
-  AV.kort('<h2>' + AV.MANUS.slutRubrik + '</h2>' + AV.MANUS.slut.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '<p>Tiempo: ' + m + (m === 1 ? ' minuto' : ' minutos') + '. Kajmaner avvisade med kniv: ' + s.hugg + '. Bett: ' + s.bett + '.' + (s.skott ? ' Puntería: ' + Math.round(100 * s.traffar / s.skott) + ' por ciento.' : '') + '</p>',
+  AV.kort('<h2>' + AV.MANUS.slutRubrik + '</h2>' + AV.MANUS.slut.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '<p>Tiempo: ' + m + (m === 1 ? ' minuto' : ' minutos') + '. Yacarés espantados con cuchillo: ' + s.hugg + '. Mordeduras: ' + s.bett + '.' + (s.skott ? ' Puntería: ' + Math.round(100 * s.traffar / s.skott) + ' por ciento.' : '') + '</p>',
     [{ t: opt.fristaende ? 'Al principio' : opt.fritt ? 'Listo' : 'Volver a la guerra', ja: 1, f: function () { stang({ lyckat: true, stat: s }); } }]);
 }
 function stang(res) {

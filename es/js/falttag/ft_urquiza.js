@@ -17,7 +17,7 @@ var ELDAR = [
     arg: 'Sus padres pelearon contra Buenos Aires en Cepeda. Ahora ustedes van a morir por Mitre.', svar: 'Yo estuve en Cepeda, dice despacio. Tenía un hermano ahí. Ha dejado de remover el fuego.' },
   { id: 'brasil', x: 0.8, y: 0.74, namn: 'unos viejos lanceros', hort: 'Nosotros corrimos a los soldados del emperador en Ituzaingó. Ahora vamos a ir detrás de ellos cargándoles los bultos.',
     arg: 'Ustedes vencieron al ejército del emperador en Ituzaingó. Ahora van a marchar detrás de él.', svar: 'Ituzaingó. Dice la palabra como se dice el nombre de un caballo viejo. No creí que un forastero la supiera.' },
-  { id: 'hastar', x: 0.74, y: 0.2, namn: 'officerarna', vakt: true, hort: 'Treinta mil caballos les ha vendido el general a los brasileños. Por él, la guerra podría durar diez años.',
+  { id: 'hastar', x: 0.74, y: 0.2, namn: 'los oficiales', vakt: true, hort: 'Treinta mil caballos les ha vendido el general a los brasileños. Por él, la guerra podría durar diez años.',
     arg: 'El general les ha vendido treinta mil caballos a los brasileños. Él se hace rico con esta guerra, y ustedes no.', svar: 'Eso no se dice en voz alta, dice el capataz. Después, más bajo: pero es verdad. Yo mismo arreé cuatro mil hasta el río.' }
 ];
 var FORMAN = { x: 0.26, y: 0.2 };
@@ -279,7 +279,7 @@ function rita(M, c) {
     if (e.id && S.hort[e.id]) { c.fillStyle = '#9fd08a'; c.font = 'bold 15px Georgia, serif'; c.textAlign = 'center'; c.fillText('✓', p[0], p[1] - inre - 4); }
     else if (e.id && S.lyss[e.id]) { c.strokeStyle = '#f0d48a'; c.lineWidth = 3; c.beginPath(); c.arc(p[0], p[1], inre + 5, -1.57, -1.57 + 6.283 * S.lyss[e.id]); c.stroke(); }
     if (e.forman && nH >= 3) { c.fillStyle = '#f0d48a'; c.font = '13px Georgia, serif'; c.textAlign = 'center'; c.fillText('el capataz', p[0], p[1] - yttre * 0.7); }
-    if (e.vakt) { c.fillStyle = 'rgba(240,212,138,0.7)'; c.font = '12px Georgia, serif'; c.textAlign = 'center'; c.fillText('officerarna', p[0], p[1] + yttre * 0.75); }
+    if (e.vakt) { c.fillStyle = 'rgba(240,212,138,0.7)'; c.font = '12px Georgia, serif'; c.textAlign = 'center'; c.fillText('los oficiales', p[0], p[1] + yttre * 0.75); }
   });
   POSTER.forEach(function (P) {
     var p = px(a, post(P, M.t)), q = px(a, post(P, M.t + 0.4)), an = Math.atan2(q[1] - p[1], q[0] - p[0]);

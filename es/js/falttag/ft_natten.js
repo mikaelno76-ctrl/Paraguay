@@ -11,7 +11,7 @@ var FT = window.FT, Mo = FT.Mo, U = Mo.U;
 
 function brott(S, vad) { if (S.brott.indexOf(vad) < 0) S.brott.push(vad); }
 function gavor(S) { return ['tobak', 'cana', 'honung'].filter(function (g) { return S[g]; }); }
-var GNAMN = { tobak: 'tobaken', cana: 'la calabaza con caña', honung: 'honungen' };
+var GNAMN = { tobak: 'el tabaco', cana: 'la calabaza con caña', honung: 'la miel' };
 function rakna(l) { return l.length === 1 ? l[0] : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1]; }
 function vissla(M, S, sida) { S.vis = { sida: sida, t: 0 }; M.ljud.ton(760, 560, 1.5, 'sine', 0.07, 0, 0.25); M.ljud.ton(764, 566, 1.5, 'sine', 0.03, 0.02, 0.25); }
 function steg_(M, n) { for (var i = 0; i < n; i++) M.ljud.brus(0.09, 160, 0.8, 0.16, i * 0.42, 'lowpass'); }

@@ -80,7 +80,7 @@ function ovTips(tac) {
 function visaResultatOv() {
   var r = B.slut, x = ov.slut(r), tac = S.spelare(B);
   ruta('<div class="mh-dag">' + esc(ov.dag) + '</div><h2 style="border:0;font-size:26px;margin:6px 0">' + esc(x.titel) + '</h2>' + x.text.map(function (t) { return '<p class="mh-text">' + esc(t) + '</p>'; }).join('') +
-    '<p class="m-liten">' + esc(tac.namn) + ' lanzó ' + r.stat.skottPy + ' sacos y acertó ' + r.py + '. Esmeralda kastade ' + r.stat.skottBr + ' y acertó ' + r.br + '.' + (r.stotar ? ' Los buques chocaron ' + r.stotar + (r.stotar === 1 ? ' vez.' : ' veces.') : '') + '</p>' +
+    '<p class="m-liten">' + esc(tac.namn) + ' lanzó ' + r.stat.skottPy + ' sacos y acertó ' + r.py + '. La Esmeralda lanzó ' + r.stat.skottBr + ' y acertó ' + r.br + '.' + (r.stotar ? ' Los buques chocaron ' + r.stotar + (r.stotar === 1 ? ' vez.' : ' veces.') : '') + '</p>' +
     '<button class="knapp gron" data-sj="ovklar">Seguir ›</button><button class="knapp" data-sj="igen">Practicar otra vez</button>');
   if (FT.Ljud && !TEST) try { FT.Ljud.fanfar(); } catch (e) {}
 }
@@ -488,7 +488,7 @@ function visaResultat() {
   var text = g === 'lysande' ? 'Riachuelo es una victoria del Paraguay. El Paraná queda abierto hacia el sur.' : g === 'seger' ? 'El Paraguay gana la batalla, pero el bloqueo no queda roto para siempre.' : g === 'taktisk' ? 'Ninguno de los dos lados logra nada decisivo. Las dos escuadras vuelven maltrechas.' : 'La batalla está perdida, como en la realidad. El bloqueo se cierra sobre el Paraguay.';
   ruta('<div class="mh-dag">' + S.MOMENT.namn + '</div><h2 class="m-' + g + '" style="border:0;font-size:28px;margin:6px 0">' + FT.GRAD[g] + '</h2>' +
     '<p class="mh-text">' + orsak + ' ' + text + '</p>' +
-    '<ul><li><b>Brasil:</b> hundidos: ' + lista(r.br.sankta, 'inga') + '. Tomados: ' + lista(r.br.erovrade, 'inga') + '. Varados: ' + lista(r.br.grund, 'inga') + (r.br.flydda.length ? '. Flydde: ' + r.br.flydda.join(', ') : '') + '.</li>' +
+    '<ul><li><b>Brasil:</b> hundidos: ' + lista(r.br.sankta, 'inga') + '. Tomados: ' + lista(r.br.erovrade, 'inga') + '. Varados: ' + lista(r.br.grund, 'inga') + (r.br.flydda.length ? '. Huyeron: ' + r.br.flydda.join(', ') : '') + '.</li>' +
     '<li><b>Paraguay:</b> perdidos: ' + lista(r.py.sankta, 'inga') + '. Chatas cañoneras perdidas en la batalla: ' + r.pramarForlorade + '.</li></ul>' +
     '<p class="m-liten">Tiros: Paraguay ' + r.stat.skottPy + ' (' + r.stat.traffPy + ' impactos), Brasil ' + r.stat.skottBr + ' (' + r.stat.traffBr + ' impactos). En la realidad el Paraguay perdió cuatro vapores y todas las chatas, y el Brasil perdió el Jequitinhonha. El comandante Meza fue herido y murió unos días después.</p>' +
     '<button class="knapp gron" data-sj="igen">Repetir la batalla</button><button class="knapp" data-sj="ut">A la guerra</button>');

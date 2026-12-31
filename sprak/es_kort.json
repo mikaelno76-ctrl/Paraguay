@@ -32,14 +32,16 @@
   "(prefers-reduced-motion: reduce)": "(prefers-reduced-motion: reduce)",
   "top:": "top:",
   "%;background:": "%;background:",
-  "<<<": "<<<"
+  "<<<": "<<<",
+  "yo mismo": "yo mismo"
  },
  "js/aventyr/av_skytte.js": {
   " kvar": " restantes"
  },
  "js/falttag/ft_bord_logik.js": {
   ", kallas ": ", llamado ",
-  "?sover": "duerme"
+  "?sover": "duerme",
+  "?vevas": "está subiendo"
  },
  "js/falttag/ft_chile.js": {
   " · inbjudan": " · invitación"
@@ -52,7 +54,8 @@
   " sjuka · ": " enfermos · ",
   " stängdes.": ".",
   "fyra": "cuatro",
-  "tre": "tres"
+  "tre": "tres",
+  "?kokta": "hervidas"
  },
  "js/falttag/ft_festen.js": {
   "§eldarna": "los fogones",
@@ -62,7 +65,9 @@
   "§vaktposterna": "los centinelas",
   "§storbrasor": "hogueras grandes",
   "§halmgubbar": "muñecos de paja",
-  "§luntor": "mechas"
+  "§luntor": "mechas",
+  "plazan": "la plaza",
+  "bryggan": "el muelle"
  },
  "js/falttag/ft_kanoter.js": {
   "De ": "Los ",
@@ -119,7 +124,10 @@
   "god": "buena",
   "godtagbar": "aceptable"
  },
- "js/falttag/ft_natten.js": {},
+ "js/falttag/ft_natten.js": {
+  "tobaken": "el tabaco",
+  "honungen": "la miel"
+ },
  "js/falttag/ft_officer.js": {
   " augusti": " de agosto",
   " september": " de septiembre"
@@ -130,7 +138,8 @@
  },
  "js/falttag/ft_pampan.js": {
   " timmar</div><div class=\"sg-text\">": " horas</div><div class=\"sg-text\">",
-  " · dammet ": " · el polvo "
+  " · dammet ": " · el polvo ",
+  "?vatten": "agua"
  },
  "js/falttag/ft_passagen.js": {
   "§trossen": "el cabo",
@@ -142,7 +151,8 @@
   "styrhytten": "la timonera",
   "luckan": "la escotilla",
   "?det": "él",
-  "?de": "ellos"
+  "?de": "ellos",
+  "(kedjan": "la cadena"
  },
  "js/falttag/ft_prat.js": {
   " vill: ": ": ",
@@ -156,9 +166,9 @@
   " fartyg": " buques",
   " om ": " en ",
   " klar</div><h2 style=\"border:0;margin:6px 0\">": " lista</div><h2 style=\"border:0;margin:6px 0\">",
-  "eldkraft": "potencia de fuego",
-  "fart": "velocidad",
-  "?igenom": "pasó"
+  "?igenom": "pasó",
+  "(fart": "velocidad",
+  "(eldkraft": "potencia de fuego"
  },
  "js/falttag/ft_scen.js": {
   "/2 · hemma ": "/2 · en casa ",
@@ -238,7 +248,9 @@
   "september": "septiembre",
   "oktober": "octubre",
   "november": "noviembre",
-  "december": "diciembre"
+  "december": "diciembre",
+  "nordost": "noreste",
+  "norr": "norte"
  },
  "js/pulsen_ui.js": {
   "januari": "enero",
@@ -257,5 +269,51 @@
  "js/falttag/ft_maskin.js": {
   "?dem": "ambas herramientas",
   "?den": "la herramienta"
+ },
+ "js/falttag/ft_urquiza.js": {
+  "officerarna": "los oficiales"
+ },
+ "js/falttag/ft_krut_logik.js": {
+  "klockrepet": "la cuerda",
+  "grinden": "el portón"
+ },
+ "js/aventyr/av_bas.js": {
+  "?av": "desactivado"
+ },
+ "js/falttag/ft_kolera.js": {
+  "1:a": "1.ª",
+  "2:a": "2.ª",
+  "3:e": "3.ª",
+  "4:e": "4.ª",
+  "5:e": "5.ª",
+  "6:e": "6.ª",
+  "7:e": "7.ª",
+  "8:e": "8.ª",
+  "9:e": "9.ª",
+  "10:e": "10.ª",
+  "11:e": "11.ª",
+  "12:e": "12.ª",
+  "kort:lagunen": "la laguna",
+  "kort:vadet": "el vado"
+ },
+ "js/falttag/ft_febrar.js": {
+  "1:a": "1.ª",
+  "2:a": "2.ª",
+  "3:e": "3.ª",
+  "4:e": "4.ª",
+  "5:e": "5.ª",
+  "6:e": "6.ª",
+  "7:e": "7.ª",
+  "8:e": "8.ª",
+  "9:e": "9.ª",
+  "10:e": "10.ª",
+  "11:e": "11.ª",
+  "12:e": "12.ª",
+  "kort:lagunen": "la laguna",
+  "kort:vadet": "el vado"
+ },
+ "js/falttag/ft_krut.js": {
+  "klockrepet": "la cuerda",
+  "grinden": "el portón"
  }
 }

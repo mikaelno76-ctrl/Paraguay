@@ -23,9 +23,24 @@ O.ORD = {
     fel: /\bom (de|fienden|kanonerna|det|ni|du|infanteriet)\b|\bvänder de\b|annars|dra (dig|er) tillbaka|retirera|\bvik\b|gå tillbaka|samlas|skicka bud|rapportera|bryt/
   }
 };
+// Samma nyckelord på spanska. Texten läses utan accenter.
+O.ORD_ES = {
+  dipl: {
+    mal: /averigu|pregunt|entera|sepa que|saber que|(que|lo que) (quiere|quieren|puede|pueden|necesita|necesitan|ofrece|ofrecen|busca|buscan)|apoyo|alianza|amistad|tratado|acuerdo|fusil|armas|comercio|negoci|lograr|objetivo|consig/,
+    ton: /amable|cortes|educad|tranquil|calma|calid|respet|humild|escuch|prudent|cuidad|firme|sincer|franc|tono|pacien|correct|suave/,
+    grans: /(no|nunca|nada|sin) .{0,14}promet|promet\w* nada|ninguna promesa|no (puede|debe|le|les) |ni (tropas|dinero|soldados|armas|hombres|plata)|(ningun|ninguna|sin) (dinero|tropa|soldado|arma|hombre)|no (revel|dig|mencion|firm|acept|cuent|ofrezc|comprom)|como maximo|a lo sumo/,
+    fel: /\bsi (el|ella|le|les|lo|no|pregunt|pide|exig|dice|insist|quier|algo|alguien|se )|de lo contrario|si no|vuelv|regres|inform|retire|transmit|consult|mande aviso|avis/
+  },
+  strid: {
+    mal: /canon|bandera|loma|cerro|\btom(e|a|ar|en)\b|ataqu|atac|carg(a|ue)|flanque|proteg|\bsosten|retras|artiller|bateria|bloque|cort(a|e)|persig|captur/,
+    'var': /izquierd|derech|rode|detras|por atras|hondonada|flanco|espalda|monte|camino|cresta|norte|\bsur\b|\beste\b|oeste|costado|falda/,
+    nar: /cuando|senal|corneta|clarin|trompeta|de inmediato|enseguida|inmediatamente|esper|en cuanto|apenas|despues de|primero|hasta que|al mismo tiempo|toque|a las \w+/,
+    fel: /\bsi (el|la|los|las|lo|le|se|no|vuelv|vira|gira|dispar|algo|fall|encuentr|hay)|de lo contrario|si no\b|repliegu|replegu|retir|retroced|vuelv\w* (atras|detras)|reagrup|reun|mand\w* aviso|inform|avis/
+  }
+};
 // Vilka led som står i texten: { mal: true, … }
 O.tolka = function (text, ovn) {
-  var t = String(text || '').toLowerCase(), ut = {}, R = O.ORD[ovn]; C()[ovn].led.forEach(function (l) { ut[l] = t.length > 3 && R[l].test(t); }); return ut;
+  var es = rot.SPRAK === 'es', t = String(text || '').toLowerCase(), ut = {}, R = (es ? O.ORD_ES : O.ORD)[ovn]; if (es) t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); C()[ovn].led.forEach(function (l) { ut[l] = t.length > 3 && R[l].test(t); }); return ut;
 };
 // Ett svar från en AI: { mal: true, ton: false, … }. Bara de led som hör till övningen räknas.
 O.fran = function (j, ovn) { var ut = {}; C()[ovn].led.forEach(function (l) { ut[l] = !!(j && (j[l] === true || j[l] === 'ja')); }); return ut; };

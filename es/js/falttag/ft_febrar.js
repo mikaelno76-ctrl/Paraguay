@@ -16,7 +16,7 @@
 var FT = rot.FT = rot.FT || {}, F = FT.Febrar = {};
 function rng(a) { a = a >>> 0; return function () { a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 F.DAGAR = 9; F.STORLEK = 100; F.ARBETE = 2; F.FRAGOR = 3; F.KINA = 3; F.KOL = 4;      // kompanierna ligger i tre rader om fyra
-F.VATTEN = { vadet: { namn: 'El vado de arriba', kort: 'el vado de arriba' }, brunnen: { namn: 'El pozo de la cocina', kort: 'el pozo de la cocina' }, lagunen: { namn: 'La laguna', kort: 'lagunen' } };
+F.VATTEN = { vadet: { namn: 'El vado de arriba', kort: 'el vado de arriba' }, brunnen: { namn: 'El pozo de la cocina', kort: 'el pozo de la cocina' }, lagunen: { namn: 'La laguna', kort: 'la laguna' } };
 F.KALLOR = ['vadet', 'brunnen', 'lagunen'];
 // smitta: andel av de friska som insjuknar per natt hos den som är utsatt. dod och bra: andel av de sjuka per natt.
 F.SJUK = {
@@ -28,7 +28,7 @@ F.SJUK = {
     bok: 'Fiebre pareja sin pausa, puntos rojos en el tronco, mareo. El libro la llama fiebre de los campamentos y dice que sigue al hacinamiento y a la ropa sucia. Por qué, nadie lo sabe.' }
 };
 F.SLAG = ['kolera', 'frossa', 'flack'];
-F.ORDNING = ['1:a', '2:a', '3:e', '4:e', '5:e', '6:e', '7:e', '8:e', '9:e', '10:e', '11:e', '12:e'];
+F.ORDNING = ['1.ª', '2.ª', '3.ª', '4.ª', '5.ª', '6.ª', '7.ª', '8.ª', '9.ª', '10.ª', '11.ª', '12.ª'];
 F.kompNamn = function (id) { return F.ORDNING[id - 1] + ' compañía'; };
 // Var kompanierna hämtar vatten, och vilka som kan ligga i sänkan
 var VATTEN = ['vadet', 'vadet', 'brunnen', 'brunnen', 'vadet', 'brunnen', 'brunnen', 'lagunen', 'vadet', 'lagunen', 'lagunen', 'lagunen'], SANKA = [4, 8, 9, 10, 11, 12];      // högra kolumnen och nedersta raden: de ligger närmast esteron

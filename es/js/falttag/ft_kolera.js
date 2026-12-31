@@ -22,7 +22,7 @@ K.PLATS = {
   A: { id: 'A', namn: 'El vado de arriba', kort: 'el vado de arriba', x: 300, y: 130, text: 'Agua clara y corriente, arriba del campamento. Para la mayoría es el lugar más lejano.' },
   B: { id: 'B', namn: 'Las piedras de lavar', kort: 'las piedras de lavar, arroyo abajo', x: 655, y: 560, text: 'Piedras planas donde el arroyo sale del campamento. Aquí se lava la ropa, y aquí se llenan los baldes.' },
   C: { id: 'C', namn: 'El pozo de la cocina', kort: 'el pozo de la cocina', x: 262, y: 612, text: 'Un pozo cavado, con torno, de tres brazas de hondo. Los cocineros sacan toda su agua de aquí.' },
-  D: { id: 'D', namn: 'La laguna', kort: 'lagunen', x: 796, y: 272, text: 'Agua quieta con camalotes. Es lo más cercano para las compañías del este.' }
+  D: { id: 'D', namn: 'La laguna', kort: 'la laguna', x: 796, y: 272, text: 'Agua quieta con camalotes. Es lo más cercano para las compañías del este.' }
 };
 K.PLATSER = ['A', 'B', 'C', 'D'];
 // Kompanierna: var de ligger, var de hämtar vatten och vart de går om platsen stängs.
@@ -53,7 +53,7 @@ K.sakText = function (G, sak) {
   if (sak === 'latrin1') return farlig ? 'La fosa está en la barranca, un poco arriba de las piedras de lavar. Cuando llueve, escurre hacia el arroyo.' : 'La fosa está entre los matorrales al oeste del arroyo, lejos del agua.';
   return farlig ? 'La fosa está entre los juncos al borde de la laguna. El suelo es blando, y el agua llega casi hasta arriba.' : 'La fosa está en tierra seca al este del campamento, lejos del arroyo y de la laguna.';
 };
-K.ORDNING = ['1:a', '2:a', '3:e', '4:e', '5:e', '6:e', '7:e', '8:e', '9:e', '10:e', '11:e', '12:e'];
+K.ORDNING = ['1.ª', '2.ª', '3.ª', '4.ª', '5.ª', '6.ª', '7.ª', '8.ª', '9.ª', '10.ª', '11.ª', '12.ª'];
 K.kompNamn = function (id) { return K.ORDNING[id - 1] + ' compañía'; };
 var SERG = ['Benítez', 'Caballero', 'Duré', 'Insfrán', 'Ortigoza', 'Samaniego', 'Vera', 'Zarza', 'Ayala', 'Giménez', 'Rolón', 'Aquino'];
 var PRAT = ['La comida alcanza, pero es la misma todos los días: maíz y charque.', 'Hemos vuelto a cavar las zanjas alrededor de las carpas, así que aquí no se junta agua.', 'La mitad de la compañía son muchachos de Villarrica. Nunca habían salido de su casa.',

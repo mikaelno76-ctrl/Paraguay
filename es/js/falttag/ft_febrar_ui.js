@@ -118,7 +118,7 @@ Mo.spel.febrar = function (opt) {
     var l = G.komp.filter(function (c) { return c.sett; });
     if (!l.length) return '<p>Toca una compañía en la imagen y deja que la capitana Gómez la examine.</p><p class="fe-tal">El número en color es cuántos están enfermos. Dónde están las carpas y adónde van los aguateros lo ves tú.</p>';
     return '<h3 style="margin-top:8px">Las notas de Gómez</h3><table class="fe-bok"><tr><th>Comp.</th><th>Agua</th><th>Carpas</th><th>Mantas</th><th>Síntomas</th></tr>' +
-      l.map(function (c) { var s = c.sett; return '<tr><td>' + F.ORDNING[c.id - 1] + (s.dag < G.dag ? ' <span class="fe-tal">(día ' + s.dag + ')</span>' : '') + '</td><td><i style="background:' + PF[c.vatten] + '"></i>' + e(F.VATTEN[c.vatten].kort.split(' ')[0]) + (G.stangd[c.vatten] ? '<br><span class="fe-tal">ahora el vado</span>' : '') + '</td><td>' + (c.mark === 'sanka' ? 'el bajo' : 'el alto') + '</td><td>' + (c.kokad ? 'kokta' : s.filt ? 'del botín' : (s.lan || c.lan) ? 'prestadas' : 'egna') + '</td><td>' + (s.symtom.length ? s.symtom.map(function (d) { return teckenSvg(d) + F.SJUK[d].namn.toLowerCase(); }).join('<br>') : 'inga') + '</td></tr>'; }).join('') + '</table>';
+      l.map(function (c) { var s = c.sett; return '<tr><td>' + F.ORDNING[c.id - 1] + (s.dag < G.dag ? ' <span class="fe-tal">(día ' + s.dag + ')</span>' : '') + '</td><td><i style="background:' + PF[c.vatten] + '"></i>' + e(F.VATTEN[c.vatten].kort.split(' ')[0]) + (G.stangd[c.vatten] ? '<br><span class="fe-tal">ahora el vado</span>' : '') + '</td><td>' + (c.mark === 'sanka' ? 'el bajo' : 'el alto') + '</td><td>' + (c.kokad ? 'hervidas' : s.filt ? 'del botín' : (s.lan || c.lan) ? 'prestadas' : 'egna') + '</td><td>' + (s.symtom.length ? s.symtom.map(function (d) { return teckenSvg(d) + F.SJUK[d].namn.toLowerCase(); }).join('<br>') : 'inga') + '</td></tr>'; }).join('') + '</table>';
   }
   function kompHtml(id) {
     var c = F.komp(G, id), r = F.rapport(G, id), h = '<h3>' + e(F.kompNamn(id).replace(/^./, function (x) { return x.toUpperCase(); })) + '</h3><p class="fe-tal">' + Math.round(F.sjuka(c)) + ' enfermos · ' + Math.round(c.dod) + ' muertos · ' + (c.mark === 'sanka' ? 'carpas en el bajo' : 'carpas en el alto') + (c.kina ? ' · recibió quina' : '') + '</p>';
@@ -160,7 +160,7 @@ Mo.spel.febrar = function (opt) {
   function morgon() {
     var n = F.natt(G); nattFas = 2; bgSmuts = true; vald = null;
     if (G.slut) { if (Mo.TEST || Mo.lugnt()) natt = 0; return slut(); }
-    ban = 'Día ' + G.dag + '. I natt insjuknade ' + n.sjuk + ' y ' + n.dod + ' muertos.' + (n.spridd.length ? ' ' + n.spridd.map(function (id) { return F.kompNamn(id); }).join(' y ').replace(/^./, function (x) { return x.toUpperCase(); }) + ' pidió mantas prestadas a los vecinos.' : ''); banIlla = false;
+    ban = 'Día ' + G.dag + '. Enfermos nuevos esta noche: ' + n.sjuk + ' y ' + n.dod + ' muertos.' + (n.spridd.length ? ' ' + n.spridd.map(function (id) { return F.kompNamn(id); }).join(' y ').replace(/^./, function (x) { return x.toUpperCase(); }) + ' con mantas prestadas por los vecinos.' : ''); banIlla = false;
     if (n.dod) M.ljud.ton(330, 320, 1.4, 'sine', 0.05, 0.2); panelen();
     if (Mo.TEST || Mo.lugnt()) { natt = 0; nattFas = 0; }
   }

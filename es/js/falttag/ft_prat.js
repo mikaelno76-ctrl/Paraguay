@@ -427,6 +427,29 @@ var LOKAL = {
   }
 };
 
+// Samma domare på spanska, utan accenter
+if (window.SPRAK === 'es') (function () {
+  function en(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function sagt(logg, k) { return en(logg.map(function (x) { return x[k]; }).join(' \n ')); }
+  LOKAL.mitre = function (logg) {
+    var t = sagt(logg, 'du'), m = sagt(logg, 'han');
+    return { forluster: antal(t, [/tuyut/, /guardia nacional|muert|caid|perdid|sangre|madres/]), provinser: antal(t, [/provincia/, /mendoza|rioja|levantamient|rebeli|varela|montoner|federal/]), pengar: antal(t, [/deuda|prestam|prestad/, /banquer|dinero|plata|pagar|paga |credito/]),
+      eftermale: antal(t, [/historia/, /posteridad|recordar|recuerden|escribiran|libros|dira[n ]/]), brasilien: antal(t, [/brasil|emperador/, /demasiado fuerte|crece|imperio|el rio/]), konkret: antal(t, [/misiones|chaco/, /frontera|navegacion|comercio|limites/]),
+      respekt: antal(t, [/no .{0,30}(romp|falt)|no le pido (ninguna )?promesa|no le pido que/, /atado|su palabra a otros|entiendo|comprendo/]), hot: antal(t, [/de lo contrario|aplast|aniquil|destru/, /ultimatum|ultima advertencia|amenaz/]), skuld: antal(t, [/su culpa|culpa suya|ustedes empezaron|usted empezo|el brasil empezo/]), smicker: antal(t, [/generoso|el mas grande|solo usted puede|su grandeza/]),
+      kravde_lofte: /promet|su palabra de|deme su (palabra|mano)|palabra de honor|firme|firmar|firmemos/.test(t), mitre_lovade: /tiene (usted )?mi palabra|se lo prometo|mi palabra de honor/.test(m) };
+  };
+  LOKAL.fred = function (logg) {
+    var t = sagt(logg, 'du');
+    return { odmjuk: /ultim|fin de|basta|ambos|los dos|juntos/.test(t) && !/pongo las condiciones|como vencedor/.test(t) ? 1 : 0, kongress: /congreso|mostrar|necesita/.test(t) ? 1 : 0, brasilien: /brasil/.test(t) && /\bpan\b|puerto|provision|solo|sin argentin/.test(t) ? 1 : 0, hallbar: /dur(e|ar|adera)|hijos|futuro|despues de nosotros|dos paises|sosten/.test(t) ? 1 : 0, fel: (/amenaz|de lo contrario|aplast/.test(t) ? 1 : 0) + (/vuelva .{0,30}canones|contra el brasil juntos|cambi\w* de bando/.test(t) ? 1 : 0) };
+  };
+  LOKAL.talt = function (logg) {
+    var t = sagt(logg, 'du'), a = [];
+    if (/hered|suce(de|sor|da)|si (usted )?cae|si muere|despues de usted/.test(t)) a.push('arv'); if (/contradi|contradec|se equivoca|error/.test(t)) a.push('fel'); if (/congreso|vot(o|ar|aron)/.test(t)) a.push('kongress'); if (/soldado/.test(t) && /\bley|propi|\bamo\b|suyo/.test(t)) a.push('soldater');
+    if (/diario|periodico|prensa/.test(t)) a.push('tidningen'); if (/mujer|muchach|ninos|pregunt\w* (a|al|les)/.test(t)) a.push('folket'); if (/sin usted|sin el mariscal|se sostiene|vivir sin/.test(t)) a.push('freden'); if (/proximo (hombre|general)|ley(es)? que (valg|oblig)|por encima de la ley/.test(t)) a.push('efterat');
+    return { arg: a };
+  };
+})();
+
 // ═════════ Yataytí Corá ═════════
 Mo.spel.mitre = function (opt) {
   var def = D.mitre, st = { v: 0, lofte: 0, flores: 0 }, borjat = false, klart = false, S, fl = { mal: 0, nu: 0 };
@@ -485,7 +508,7 @@ Mo.spel.fred = function (opt) {
     klart = true; S.tom(); S.st.lofte = 1; S.rita();
     var l = val.land, fd = val.flod, lop = val.lopez > 0, rader = [];
     rader.push('Mitre lee el papel dos veces. Después moja la pluma. «Por la República Argentina», dice, y firma.');
-    if (l || fd) rader.push('El precio: ' + [l === 2 ? 'Misiones y el Chaco hasta el Pilcomayo' : l === 1 ? 'Misiones' : null, fd === 2 ? 'libre navegación para todas las banderas, y se quita la cadena de Humaitá' : fd === 1 ? 'navegación libre para los buques argentinos' : null].filter(Boolean).join(', además de ') + '. Kartan blir mindre, och folket kommer att minnas det.');
+    if (l || fd) rader.push('El precio: ' + [l === 2 ? 'Misiones y el Chaco hasta el Pilcomayo' : l === 1 ? 'Misiones' : null, fd === 2 ? 'libre navegación para todas las banderas, y se quita la cadena de Humaitá' : fd === 1 ? 'navegación libre para los buques argentinos' : null].filter(Boolean).join(', además de ') + '. El mapa se achica, y el pueblo lo va a recordar.');
     if (lop) rader.push('López le entrega el mando al vicepresidente Sánchez y viaja a Europa. Se va como el vencedor de Curupayty' + (l ? '' : ', con el país en pie') + '. Un año más tarde habría tenido que irse como un hombre vencido.' + (l || fd ? ' Lo que agregaste además de su renuncia no hacía falta darlo.' : ''));
     else rader.push('El mariscal sigue en su puesto. Ha costado tierra y río, toda la buena voluntad guardada y una conversación sin un solo paso en falso.');
     rader.push('El Brasil queda solo junto al río, sin pan argentino ni puertos argentinos.');

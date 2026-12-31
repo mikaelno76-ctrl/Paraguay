@@ -320,9 +320,42 @@ B.lage = function (D, m) {
 var NAMN = { du: ['jag', 'själv', 'mig själv'], ramon: ['ramón', 'ramon', 'ayala', 'timmerman'], silvestre: ['silvestre', 'sylvester', 'korpral', 'núñez', 'nunez', 'slaktar'], toro: ['toro', 'tjuren', 'vicente', 'benítez', 'benitez'],
   kai: ['ka\u2019i', 'ka\'i', 'kai', 'kaí', 'kaj', 'apan', 'pojken'], practico: ['práctico', 'practico', 'praktiko', 'praktikan', 'cardozo', 'lotsen', 'josé', 'jose'] };
 var SAK = [['vakt', /vakt|döda|tysta ner|kniv|ta honom|ta dem|anfall|slå ner|oskadliggör|fäll/], ['lucka', /luck|kila|kilar|kilen|kilarna/], ['ankare', /ankar|kätting|spelet|vev|vinsch|hala/], ['roder', /roder|rodret|ratten|styr/], ['folj', /följ|med mig|bakom mig|skydda mig|håll dig (intill|nära)/], ['vanta', /vänta|stanna|göm|ligg (still|kvar)|avvakta|håll dig stilla/]];
+var NAMN_ES = { du: ['yo', 'yo mismo', 'sargento'], ramon: ['ramon', 'ayala', 'carpintero'], silvestre: ['silvestre', 'cabo', 'nunez', 'carnicero'], toro: ['toro', 'vicente', 'benitez'], kai: ['ka\u2019i', 'ka\'i', 'kai', 'mono', 'muchacho', 'chico'], practico: ['practico', 'baqueano', 'cardozo', 'jose'] };
+var SAK_ES = [['vakt', /guardia|centinela|mat(a|e|en|ar)|silenci|cuchillo|elimin|atac|ataqu|abat/], ['lucka', /escotilla|trab(a|e|en|ar)|cuna/], ['ankare', /ancla|cadena|cabrestante|vir(a|e|en|ar)|manivela|iz(a|ar)/], ['roder', /timon|gobiern|rumbo/], ['folj', /sig(a|ue|an|eme|ame)|conmigo|detras de mi|cubr(e|a|eme|ame)|cerca de mi/], ['vanta', /esper|quiet|escond|agach|no se muev/]];
+function utanAccent(s) { return liten(s).normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+// Samma tolk på spanska
+function tolkaEs(text, D) {
+  var ombord = B.uppe(D).map(function (m) { return m.id; }), ut = { order: {}, veva: null, svara: false, oklart: [] }, t = utanAccent(text), senast = [];
+  if (/(no|todavia no|esperen? (para|a|con)) .{0,16}(vir|levant|cabrestante|ancla)/.test(t)) ut.veva = false;
+  else if (/empiec\w* a (virar|girar)|a virar|vir(en|ar|e) (ya|ahora)|levant\w* (el )?ancla|lev(en|ar|e) (el )?anclas?|suban (el )?ancla|en marcha el cabrestante|ahora nos vamos/.test(t)) ut.veva = true;
+  if (/contest|respond|portugues|engan|hable? con ellos/.test(t)) ut.svara = true;
+  t.split(/[.;!?\n]+|\b(?:despues|luego|entonces|mientras tanto|mientras)\b/).forEach(function (men) {
+    var vant = [];
+    men.split(/,|\by\b|\be\b/).forEach(function (tok) {
+      tok = tok.trim(); if (!tok) return;
+      var vilka = [], sak = null, alla = /\btodos\b|todo el grupo/.test(tok), resten = /el resto|los demas|los otros/.test(tok);
+      ombord.forEach(function (id) { if (NAMN_ES[id].some(function (n) { return new RegExp('(^|[^a-z])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z])').test(tok); })) vilka.push(id); });
+      for (var i = 0; i < SAK_ES.length; i++) if (SAK_ES[i][1].test(tok)) { sak = SAK_ES[i][0]; break; }
+      if (sak === 'folj') vilka = vilka.filter(function (id) { return id !== 'du'; });
+      if (!vilka.length && !alla && !resten && senast.length && !vant.length && sak && !(sak === 'ankare' && ut.veva != null)) vilka = senast.slice();      // spanskan utelämnar ”han”: ”después va al timón”
+      if (vilka.length) senast = vilka.slice();
+      if (resten) vilka = vilka.concat(ombord.filter(function (id) { return id !== 'du' && !ut.order[id] && vilka.indexOf(id) < 0 && vant.indexOf(id) < 0; }));
+      else if (alla && !vilka.length) vilka = ombord.filter(function (id) { return id !== 'du'; });
+      if (!sak) { if (vilka.length) vant = vant.concat(vilka); else if (tok.length > 12 && ut.veva == null && !ut.svara) ut.oklart.push(tok); return; }
+      vilka = vant.concat(vilka); vant = []; if (!vilka.length) { if (sak === 'ankare' && ut.veva != null) return; ut.oklart.push(tok); return; }
+      var mal = null, bak = /popa|atras|trasera|tercera|ultima/.test(tok), fram = /proa|adelante|delantera|primera/.test(tok);
+      if (sak === 'lucka') mal = bak ? 2 : /medio|central|segunda/.test(tok) ? 1 : fram ? 0 : null;
+      if (sak === 'vakt') { var kv = B.vakterKvar(D).slice().sort(function (a, b) { return a.u - b.u; }); if (kv.length) mal = bak ? kv[kv.length - 1].id : fram ? kv[0].id : null; }
+      vilka.forEach(function (id) { ut.order[id] = { typ: sak, mal: sak === 'lucka' && mal != null && vilka.length > 1 ? null : mal }; });
+    });
+    if (vant.length && men.trim() && !/contest|respond/.test(men)) ut.oklart.push(men.trim());
+  });
+  return ut;
+}
 function liten(s) { return String(s || '').toLowerCase().replace(/[“”"]/g, ''); }
 function namnI(tok, ombord) { var ut = []; ombord.forEach(function (id) { if (NAMN[id].some(function (n) { return new RegExp('(^|[^a-zåäöéíñ])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(tok); })) ut.push(id); }); return ut; }
 B.tolka = function (text, D) {
+  if (rot.SPRAK === 'es') return tolkaEs(text, D);
   var ombord = B.uppe(D).map(function (m) { return m.id; }), ut = { order: {}, veva: null, svara: false, oklart: [] }, t = liten(text);
   if (/vänta med (att veva|ankar|spelet)|veva inte|inte veva|rör inte (ankar|spelet)/.test(t)) ut.veva = false;
   else if (/börja veva|veva nu|vevar|veva!|lätta ankar|kör (ankar)?spelet|dra upp ankar|upp med ankar|hala (in|upp)|sätt igång spelet|nu går vi|nu kör vi/.test(t)) ut.veva = true;

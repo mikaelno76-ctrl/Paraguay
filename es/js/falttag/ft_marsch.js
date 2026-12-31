@@ -297,7 +297,7 @@ M.karta = function (S) {
   for (k = 0; k < nM; k++) klump('m', 2 + Math.floor(r() * 4), function (a, b) { return get(a, b) === '.'; });
   var nL = zk === 'malezal' ? 1 : 2;
   for (k = 0; k < nL; k++) klump('l', 3 + Math.floor(r() * 3), function (a, b) { return get(a, b) === '.' && !narVatten(a, b, 2); });
-  var vindar = [[-1, 1, 'nordost'], [0, 1, 'norr'], [-1, 0, 'este'], [1, 1, 'noroeste']], v = vindar[Math.floor(r() * (zk === 'campo' ? 3 : 4))];
+  var vindar = [[-1, 1, 'noreste'], [0, 1, 'norte'], [-1, 0, 'este'], [1, 1, 'noroeste']], v = vindar[Math.floor(r() * (zk === 'campo' ? 3 : 4))];
   S._karta = { key: key, W: W, H: H, t: t, flode: flode, vind: [v[0], v[1]], vindNamn: v[2] };
   return S._karta;
 };

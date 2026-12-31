@@ -161,8 +161,8 @@ function rita(M, c) {
   var S = M.s, g = geo(M), r = g.r, t = S.klocka, f = S.del, i, lugn = Mo.lugnt();
   c.drawImage(duk(M, 'mark', function (x) { malaMark(x, M, g); }), 0, 0, M.B, M.H);
   // målen: samma streckade rutor och samma ord som förut
-  var mal = { klockrepet: [6, 0], hästarna: [6, 5], grinden: [9, 0], krutförrådet: [9, 3] };
-  Object.keys(mal).forEach(function (n) { var m = mitt(g, mal[n]); c.strokeStyle = '#f0d48a'; c.lineWidth = 1.6; c.setLineDash([4, 3]); c.strokeRect(m[0] - r * 0.42, m[1] - r * 0.42, r * 0.84, r * 0.84); c.setLineDash([]); c.fillStyle = '#f0d48a'; c.font = Math.max(9.5, r * 0.25) + 'px Georgia, serif'; c.textAlign = n === 'el polvorín' || n === 'grinden' ? 'right' : 'center'; c.shadowColor = '#000'; c.shadowBlur = 4; c.fillText(n, n === 'el polvorín' || n === 'grinden' ? m[0] + r * 0.45 : m[0], m[1] + (mal[n][1] === 0 ? -r * 0.5 : r * 0.72)); c.shadowBlur = 0; });
+  var mal = [['la cuerda', [6, 0]], ['los caballos', [6, 5]], ['el portón', [9, 0], 1], ['el polvorín', [9, 3], 1]];
+  mal.forEach(function (o) { var n = o[0], m = mitt(g, o[1]); c.strokeStyle = '#f0d48a'; c.lineWidth = 1.6; c.setLineDash([4, 3]); c.strokeRect(m[0] - r * 0.42, m[1] - r * 0.42, r * 0.84, r * 0.84); c.setLineDash([]); c.fillStyle = '#f0d48a'; c.font = Math.max(9.5, r * 0.25) + 'px Georgia, serif'; c.textAlign = o[2] ? 'right' : 'center'; c.shadowColor = '#000'; c.shadowBlur = 4; c.fillText(n, o[2] ? m[0] + r * 0.45 : m[0], m[1] + (o[1][1] === 0 ? -r * 0.5 : r * 0.72)); c.shadowBlur = 0; });
   var mk = mitt(g, [9, 3]);
   // vägarna för den som är vald (planen), eller allas valda vägar (när planen rullar)
   K.FOLK.forEach(function (p, pi) {

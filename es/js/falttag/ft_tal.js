@@ -88,7 +88,7 @@ T.idsFor = function (text) {
 // opt.citat: läs bara det som står inom citattecken (repliken, inte berättaren runt omkring)
 T.sagText = function (text, opt) {
   if (!text || !ljudPa()) return;
-  var t = String(text); if (opt && opt.citat) { var c = (t.match(/"([^"]*)"/g) || []).map(function (x) { return x.slice(1, -1); }).join(' '); if (!c) return; t = c; }
+  var t = String(text); if (opt && opt.citat) { var c = (t.match(/"[^"]*"|«[^»]*»/g) || []).map(function (x) { return x.slice(1, -1); }).join(' '); if (!c) return; t = c; }
   Promise.all([laddat, T.index()]).then(function () { T.ko(T.idsFor(t).filter(fil), opt && opt.farsk); });
 };
 // Flera stycken i följd. Bara de som finns inspelade läses, och det som redan spelas avbryts.

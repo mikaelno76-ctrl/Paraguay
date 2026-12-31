@@ -34,7 +34,7 @@ function namn() { return Object.keys(EGNA).concat(Object.keys(FT.Mo ? FT.Mo.FILE
 function okant(vad) {
   var d = document.createElement('div'); d.id = 'ft-direkt-fel'; d.setAttribute('role', 'alert');
   d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#2a1a12;color:#f3e6c4;border:1px solid #c9a24a;border-radius:8px;padding:10px 12px;font:15px/1.4 Georgia,serif';
-  d.textContent = 'Episodio desconocido: ' + vad + '. De som finns: ' + namn().join(', ') + '. Se MOMENT.md.';
+  d.textContent = 'Episodio desconocido: ' + vad + '. Los que hay: ' + namn().join(', ') + '. Ver MOMENT.md.';
   document.body.appendChild(d); d.onclick = function () { d.remove(); };
 }
 function start() {

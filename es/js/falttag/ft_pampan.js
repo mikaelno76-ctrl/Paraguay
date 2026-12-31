@@ -386,7 +386,7 @@ function ritaRitt(M, c, hz, s, t) {
     var x = U.lerp(x0, x1, (k + 0.5) / ETAPPER.length), rr = (e.typ === 'vatten' ? 7 : 10) * s; c.fillStyle = 'rgba(30,22,10,0.3)'; c.beginPath(); c.ellipse(x, vy + rr * 0.8, rr * 1.1, rr * 0.35, 0, 0, TAU); c.fill();
     c.fillStyle = e.typ === 'vatten' ? '#4f8fb0' : e.hetta > 1.5 ? '#f3ecd8' : '#7a8a3c'; c.beginPath(); c.arc(x, vy, rr, 0, TAU); c.fill(); c.strokeStyle = k === S.etapp ? '#fff' : '#3a2c14'; c.lineWidth = k === S.etapp ? 2.5 : 1.2; c.stroke();
     c.fillStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.arc(x - rr * 0.3, vy - rr * 0.35, rr * 0.35, 0, TAU); c.fill();
-    c.fillStyle = '#2a2010'; c.font = Math.max(11, 12 * s) + 'px Georgia, serif'; c.textAlign = 'center'; c.fillText(e.typ === 'vatten' ? 'vatten' : e.leguas + ' leguas', x, vy + 26 * s);
+    c.fillStyle = '#2a2010'; c.font = Math.max(11, 12 * s) + 'px Georgia, serif'; c.textAlign = 'center'; c.fillText(e.typ === 'vatten' ? 'agua' : e.leguas + ' leguas', x, vy + 26 * s);
   });
   // ryttarna: fem hästar på led. Gångarten är den som senast valdes
   var rx = U.lerp(x0, x1, S.vag), ror = Math.abs((S.vagMal || 0) - S.vag) > 0.004, gang = !ror ? 0 : /^Galopp/.test(S.sist) ? 3 : /^Trav/.test(S.sist) ? 2 : 1, k2 = Math.max(0.6, 1.02 * s), takt = gang === 3 ? 2.3 : gang === 2 ? 1.7 : 0.95;
@@ -466,7 +466,7 @@ var DEF = {
       var k = ev.target.closest('[data-p]'), S = M.s; if (!k || M.paus) return; var v = k.getAttribute('data-p'); M.ljud.start(); M.ljud.klick();
       if (S.fas === 'ritt') {
         var e = ETAPPER[S.etapp], fore = { ork: S.R.ork, n: S.R.logg.length }; rid(S.R, e, e.typ === 'vatten' ? v === 'ja' : v);
-        S.sist = e.typ === 'vatten' ? (v === 'ja' ? 'Los caballos beben largo rato. Después se les nota.' : 'Pasan de largo junto al agua.') : GANG[v].namn + ' de más ' + e.namn.toLowerCase() + '. ' + (S.R.logg.length > fore.n ? S.R.logg[S.R.logg.length - 1] : S.R.ork < fore.ork - 20 ? 'Los caballos están cubiertos de espuma.' : S.R.ork > fore.ork ? 'Los caballos recobran el aliento.' : 'Va bien.');
+        S.sist = e.typ === 'vatten' ? (v === 'ja' ? 'Los caballos beben largo rato. Después se les nota.' : 'Pasan de largo junto al agua.') : GANG[v].namn + ' por ' + e.namn.toLowerCase() + '. ' + (S.R.logg.length > fore.n ? S.R.logg[S.R.logg.length - 1] : S.R.ork < fore.ork - 20 ? 'Los caballos están cubiertos de espuma.' : S.R.ork > fore.ork ? 'Los caballos recobran el aliento.' : 'Va bien.');
         S.etapp++; S.vagMal = S.etapp / ETAPPER.length; for (var i = 0; i < 3; i++) M.ljud.brus(0.08, 200, 0.8, 0.14, i * 0.16, 'lowpass'); rittPanel(M);
       } else if (S.fas === 'framme' && v === 'strid') stridStart(M);
       else if (S.fas === 'strid') { var b = S.B; if (b.anfall || b.slut) return;

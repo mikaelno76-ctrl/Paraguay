@@ -219,7 +219,7 @@ C.KROGEN = {
     'R: – Sabe a lluvia tibia. Quiero más.',
     'Villalba pregunta por las espadas. Takeda pone la corta sobre la mesa y la saca una pulgada de la vaina. El acero tiene un dibujo como de agua que corre.',
     'V: – Acero así no tenemos en casa.',
-    'K: – Nej.'],
+    'K: – No.'],
     val: [{ t: 'Seguir ›', till: 'foljer' }] },
   foljer: { plats: 'krog', text: [
     'Sabe veinte palabras de español y usa cuatro. Pero ha visto a Bloom levantar a Tomás del cuello, y ha visto quién le sirvió a quién.',

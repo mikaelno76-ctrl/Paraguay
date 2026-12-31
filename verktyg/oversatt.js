@@ -1,6 +1,6 @@
 // node verktyg/oversatt.js – bygger den spanska versionen.
 // Svenskan i js/ och i html-filerna är källan. Översättningen står i sprak/es.json (text → text) och sprak/es_kort.json
-// (korta ord, per fil: hela strängen, '§ord' när ordet står med blanktecken runt, '=ord' för en bit av en sträng, '?ord' bara i villkor ? a : b). Ut kommer es/js/… (samma filer med spanska strängar), es/js/sidor.js (sidornas fasta text)
+// (korta ord, per fil: hela strängen, '§ord' när ordet står med blanktecken runt, '=ord' för en bit av en sträng, '?ord' bara i villkor ? a : b, '(ord' bara som argument i ett anrop, 'nyckel:ord' bara som värde på den nyckeln). Ut kommer es/js/… (samma filer med spanska strängar), es/js/sidor.js (sidornas fasta text)
 // och ljud/tal/textindex_es.json (så att rösterna hittas på den spanska texten).
 // Kör efter varje ändring av en text eller en js-fil. --brist skriver ut det som saknar översättning.
 'use strict';
@@ -8,7 +8,7 @@ var B = require('./sprak_bas.js'), fs = require('fs'), path = require('path'); p
 var ES = JSON.parse(fs.readFileSync('sprak/es.json', 'utf8')), KORT = JSON.parse(fs.readFileSync('sprak/es_kort.json', 'utf8')), brist = {}, antal = 0, hoppa = /^(js\/sprak\.js|index\.html)$/;
 function esc(s, q) { return q + s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029').split(q).join('\\' + q) + q; }
 function mall(s) { return s.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${'); }
-function helt(v, f, p) { var k = KORT[f] || {}, a = KORT['*'] || {}; if (p && p.type === 'ConditionalExpression' && k.hasOwnProperty('?' + v)) return k['?' + v]; return k.hasOwnProperty(v) ? k[v] : a.hasOwnProperty(v) ? a[v] : null; }
+function helt(v, f, p) { var k = KORT[f] || {}, a = KORT['*'] || {}; if (p && p.type === 'ConditionalExpression' && k.hasOwnProperty('?' + v)) return k['?' + v]; if (p && p.type === 'Property' && p.key && k.hasOwnProperty(p.key.name + ':' + v)) return k[p.key.name + ':' + v]; if (p && p.type === 'CallExpression' && k.hasOwnProperty('(' + v)) return k['(' + v]; return k.hasOwnProperty(v) ? k[v] : a.hasOwnProperty(v) ? a[v] : null; }
 var MAN = { jan: 'enero', feb: 'febrero', mar: 'marzo', apr: 'abril', maj: 'mayo', jun: 'junio', jul: 'julio', aug: 'agosto', sep: 'septiembre', okt: 'octubre', nov: 'noviembre', dec: 'diciembre' };
 function datum(v) {      // '16–23 april 1866' → '16–23 de abril de 1866'
   var m = /^(\d+(?:–\d+)? )?(januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december|jan|feb|mar|apr|jun|jul|aug|sep|okt|nov|dec)( \d{4})?$/.exec(v); if (!m || !(m[1] || m[3])) return null;
@@ -17,7 +17,7 @@ function datum(v) {      // '16–23 april 1866' → '16–23 de abril de 1866'
 function overs(v, f, p) {      // en hel sträng
   var h = helt(v, f, p) || datum(v); if (h != null) return h;
   var b = B.bitar(v), ut = '', i = 0, k = KORT[f] || {}, a = KORT['*'] || {};
-  b.forEach(function (x) { var t = ES.hasOwnProperty(x.t) ? ES[x.t] : (v.trim() !== v || v.length > x.n) && k.hasOwnProperty('§' + x.t) ? k['§' + x.t] : null; if (k.hasOwnProperty('=' + x.t)) t = k['=' + x.t]; if (t == null) { if (B.text(x.t) && B.sokert(x.t)) (brist[f] = brist[f] || {})[x.t] = 1; return; } ut += v.slice(i, x.i) + t; i = x.i + x.n; antal++; });
+  b.forEach(function (x) { var t = ES.hasOwnProperty(x.t) ? ES[x.t] : (v.trim() !== v || v.length > x.n) && k.hasOwnProperty('§' + x.t) ? k['§' + x.t] : null; if (k.hasOwnProperty('=' + x.t)) t = k['=' + x.t]; if (t == null) { if (B.sokert(x.t) && (B.text(x.t) || /^\. ?[A-ZÅÄÖ]/.test(x.t))) (brist[f] = brist[f] || {})[x.t] = 1; return; } ut += v.slice(i, x.i) + t; i = x.i + x.n; antal++; });
   return ut + v.slice(i);
 }
 function kod(src, f) {

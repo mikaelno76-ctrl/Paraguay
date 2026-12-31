@@ -160,7 +160,7 @@ Mo.spel.kolera = function (opt) {
   function morgon() {
     var fore = G.journal.length, rap = K.natt(G); nattFas = 2; bgSmuts = true; nyaNot = G.journal.length - fore; visaNya = Math.max(2, nyaNot); vald = null;
     if (G.slut) { if (Mo.TEST || Mo.lugnt()) natt = 0; return slut(rap); }
-    ban = 'Día ' + G.dag + '. I natt insjuknade ' + rap.nya + ' y ' + rap.doda + ' muertos.' + (rap.rader.length ? ' ' + rap.rader.join(' ') : '');
+    ban = 'Día ' + G.dag + '. Enfermos nuevos esta noche: ' + rap.nya + ' y ' + rap.doda + ' muertos.' + (rap.rader.length ? ' ' + rap.rader.join(' ') : '');
     if (rap.doda) M.ljud.ton(330, 320, 1.4, 'sine', 0.05, 0.2); panelen();
     if (Mo.TEST || Mo.lugnt()) { natt = 0; nattFas = 0; }
   }
@@ -169,7 +169,7 @@ Mo.spel.kolera = function (opt) {
     rader.push(b.lever + ' de ' + b.alla + ' despiertan cuando todo termina. ' + b.doda + ' están en el cementerio.');
     rader.push('Era el agua. La fuente: ' + P.kort + '. ' + (G.orsak === 'sjukhus' ? 'El pozo de desagüe del hospital estaba a unos pasos del pozo de agua.' : G.orsak === 'latrin1' ? 'La letrina estaba en la barranca de arriba, y todo escurría hacia el arroyo.' : 'La letrina estaba entre los juncos, al borde de la laguna.') + ' ' + K.kompNamn(G.mate).replace(/^./, function (x) { return x.toUpperCase(); }) + ' bebió la misma agua y se salvó, porque el sargento ' + K.komp(G, G.mate).serg + ' solo permitía mate bien caliente.');
     if (b.sjalv) rader.push('Lo viste antes de que la Capitana Gómez terminara de sacar la cuenta, el día ' + b.dag + '.'); else if (b.dag) rader.push('La Capitana Gómez lo resolvió por ti. Para entonces había pasado ' + (K.sagtDag(G) - 1 === 1 ? 'un día' : K.sagtDag(G) - 1 + ' días') + '.'); else rader.push(G.flyttat ? 'El campamento se alejó del mal, sin que nadie entendiera de qué se alejaba hasta después.' : 'Nadie hizo nada. El cólera se acabó solo cuando ya no tuvo a quién llevarse.');
-    if (G.tjara) rader.push('Los barriles de brea ardieron ' + (G.tjara === 1 ? 'un día' : G.tjara + ' días') + '. De gjorde ingen skillnad.');
+    if (G.tjara) rader.push('Los barriles de brea ardieron ' + (G.tjara === 1 ? 'un día' : G.tjara + ' días') + '. No cambiaron nada.');
     rader.push('En la realidad, el cólera llegó a los campamentos de los dos bandos en la primavera de mil ochocientos sesenta y siete. Que se propaga por el agua lo había demostrado John Snow en Londres en mil ochocientos cincuenta y cuatro, pero pocos médicos le creían todavía.');
     vald = null; panelen(); rull.innerHTML = ''; fot.innerHTML = '';
     M.klar({ grad: b.grad, rubrik: b.grad === 'nederlag' ? 'El campamento se vacía' : 'El cólera ha dejado el campamento', rader: rader, data: { lost: b.lost, sjalv: b.sjalv, doda: b.doda } });

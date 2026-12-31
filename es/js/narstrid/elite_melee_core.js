@@ -20,7 +20,7 @@ Object.assign(window.EliteMelee, {
             return { type: 'assassin', nation: 'arg', subType: 'gaucho', name: 'Gaucho Endemoniado de la Pampa (#' + num + '/' + this.gauntlet.soldierTarget + ')', x: 640, y: 432, hp: 78, maxHp: 78, pose: 'idle', poseTimer: 0, aiCooldown: 0.8, facing: -1, injuries: this.freshInjuries() };
         }
         if (stage === 'lobizon_boss') {
-            return { type: 'lobizon', nation: 'myth', name: '🐺 BOSS: EL LOBIZÓN (Séptimo Hijo Varón)', x: 640, y: 432, hp: 240, maxHp: 240, pose: 'idle', poseTimer: 0, aiCooldown: 0.6, facing: -1, injuries: this.freshInjuries() };
+            return { type: 'lobizon', nation: 'myth', name: '🐺 JEFE: EL LOBIZÓN (Séptimo Hijo Varón)', x: 640, y: 432, hp: 240, maxHp: 240, pose: 'idle', poseTimer: 0, aiCooldown: 0.6, facing: -1, injuries: this.freshInjuries() };
         }
         if (stage === 'soldiers') {
             const upp = !!(window.Arkad && window.Arkad.uppdrag), isArg = (!upp || window.Arkad.blandat) && Math.random() < 0.5, num = this.gauntlet.soldierKills + 1;
@@ -83,13 +83,13 @@ Object.assign(window.EliteMelee, {
                 <div style="position:relative;width:100%;display:flex;justify-content:center;background:#090504;border:2px solid #4a1c1c;overflow:hidden;">
                     <canvas id="mk-canvas" width="880" height="480" style="width:100%;max-width:880px;height:auto;display:block;"></canvas>
                     <div style="position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap;z-index:5;">
-                        <button onclick="EliteMelee.switchFighter('bloom')" style="padding:3px 7px;font-size:0.71rem;background:#1b2836;color:#fff;cursor:pointer;">🥊 Bloom (Sundar-bryn)</button>
-                        <button onclick="EliteMelee.switchFighter('gomez')" style="padding:3px 7px;font-size:0.71rem;background:#4a1515;color:#fff;cursor:pointer;">🗡️ Gómez (Tjej-diss)</button>
+                        <button onclick="EliteMelee.switchFighter('bloom')" style="padding:3px 7px;font-size:0.71rem;background:#1b2836;color:#fff;cursor:pointer;">🥊 Bloom (la ceja)</button>
+                        <button onclick="EliteMelee.switchFighter('gomez')" style="padding:3px 7px;font-size:0.71rem;background:#4a1515;color:#fff;cursor:pointer;">🗡️ Gómez (el rechazo)</button>
                         <button onclick="EliteMelee.triggerUsurperTakeover('conquistador')" style="padding:3px 7px;font-size:0.71rem;background:#37474f;color:#80deea;cursor:pointer;font-weight:bold;">🎬 1. Zombi, primer plano de terror</button>
                         <button onclick="EliteMelee.startPomberoCanaSearchCutscene()" style="padding:3px 7px;font-size:0.71rem;background:#311b92;color:#ffd54f;cursor:pointer;font-weight:bold;">🚬 2. Pombero, caña y guaraní</button>
                         <button onclick="EliteMelee.startPomberoSakeDiplomacyCutscene()" style="padding:3px 7px;font-size:0.71rem;background:#1b5e20;color:#fff;cursor:pointer;font-weight:bold;">🍶 3. El trato del sake de Takeda</button>
                         <button onclick="EliteMelee.triggerConquistadorGutRipDemo()" style="padding:3px 7px;font-size:0.71rem;background:#4a0000;color:#ffd54f;cursor:pointer;font-weight:bold;">🚽 4. Meada lenta + Mierda</button>
-                        <button onclick="EliteMelee.startAmputationDemo()" style="padding:3px 7px;font-size:0.71rem;background:#5d0000;color:#fff;cursor:pointer;font-weight:bold;">✂️ 5. Amputation</button>
+                        <button onclick="EliteMelee.startAmputationDemo()" style="padding:3px 7px;font-size:0.71rem;background:#5d0000;color:#fff;cursor:pointer;font-weight:bold;">✂️ 5. Amputación</button>
                         <button onclick="EliteMelee.demoUsurper(0)" style="padding:3px 7px;font-size:0.71rem;background:#263238;color:#e0e0e0;cursor:pointer;font-weight:bold;">🦴 6. Columna afuera</button>
                         <button onclick="EliteMelee.demoUsurper(1)" style="padding:3px 7px;font-size:0.71rem;background:#4a0010;color:#fff;cursor:pointer;font-weight:bold;">🫀 7. Corazón afuera</button>
                         <button onclick="EliteMelee.demoUsurper(3)" style="padding:3px 7px;font-size:0.71rem;background:#4a1a2a;color:#fff;cursor:pointer;font-weight:bold;">🩸 8. Tripas afuera</button>

@@ -59,7 +59,7 @@ function renderAll() {
             </div>
             <div style="margin-top:10px;">
                 <button onclick="researchTech('${tk}')" ${isUnlocked || !prereqOk || !allyOk ? 'disabled' : ''} style="width:100%;">
-                    ${isUnlocked ? 'Ya en uso en el Paraguay' : `🔬 Forska / Importera (${tech.researchCost} de investigación y 100 de oro)`}
+                    ${isUnlocked ? 'Ya en uso en el Paraguay' : `🔬 Investigar / importar (${tech.researchCost} de investigación y 100 de oro)`}
                 </button>
             </div>
         `;

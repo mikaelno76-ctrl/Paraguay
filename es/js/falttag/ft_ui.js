@@ -301,7 +301,7 @@ function hud() {
   var u = sel || (info && info.u), pc = $('p-bild').getContext('2d'); pc.clearRect(0, 0, 112, 96);
   if (u) {
     pc.drawImage(E.bild(u.T.bild, u.nat, u.T), 0, 0, 112, 96);
-    $('p-namn').textContent = u.namn + ' · ' + FT.NAT[u.nat].namn + 's ' + u.T.namn.toLowerCase();
+    $('p-namn').textContent = u.namn + ' · ' + (window.SPRAK === 'es' ? u.T.namn + ' · ' + FT.NAT[u.nat].namn : FT.NAT[u.nat].namn + 's ' + u.T.namn.toLowerCase());
     $('p-rad').textContent = 'Fuerza ' + u.str + ' · Munición ' + u.ammo + '/' + u.T.ammo + ' · Trinchera ' + u.ent + ' · Experiencia ' + (FT.stj(u) ? '★★★★★'.slice(0, FT.stj(u)) : '–');
     var st = u.T.text;
     if (u.sida === P && minTur) {
@@ -354,7 +354,7 @@ function resultat() {
   $('r-grad').textContent = FT.GRAD[g]; $('r-grad').className = 'm-' + g;
   $('r-namn').textContent = sc.namn + ' · ' + sc.datum;
   $('r-text').textContent = sc.efter[g];
-  $('r-stat').textContent = 'Paraguay perdió ' + G.forlust.py + ' puntos de fuerza de ' + G.start.py + ', la alianza ' + G.forlust.al + ' de ' + G.start.al + '. Slaget tog ' + G.over.tur + (G.over.tur === 1 ? ' turno' : ' turnos') + ' en el nivel ' + NIVA[G.niva].toLowerCase() + '.';
+  $('r-stat').textContent = 'Paraguay perdió ' + G.forlust.py + ' puntos de fuerza de ' + G.start.py + ', la alianza ' + G.forlust.al + ' de ' + G.start.al + '. La batalla duró ' + G.over.tur + (G.over.tur === 1 ? ' turno' : ' turnos') + ' en el nivel ' + NIVA[G.niva].toLowerCase() + '.';
   var nid = sc.nasta && sc.nasta[g], ns = nid && FT.SCEN[nid], nn = nid && hittaNod(nid);
   $('r-nasta').style.display = ns && g !== 'nederlag' && !FT.KrigUI ? '' : 'none'; if (ns) { $('r-nasta').textContent = 'Próxima batalla: ' + ns.namn + ' ›'; $('r-nasta').dataset.id = nid; }
   $('r-kommer').textContent = FT.KrigUI ? (ikrig ? (ett ? 'En la guerra la batalla tiene un solo intento. Este resultado es el que vale.' : 'La guerra sigue con el mejor resultado que hayas logrado aquí.') : ett ? 'La batalla ya se peleó en la guerra. Esto no cuenta.' : 'Juego libre: el resultado no cuenta en la guerra.') : nid && !ns && nn && g !== 'nederlag' ? 'Esto abre ' + nn.namn + ', que todavía no está hecho.' : (ns && ns.hyp && g !== 'nederlag' ? 'Has abierto una batalla hipotética que nunca ocurrió.' : '');

@@ -29,13 +29,13 @@ L.oppna = function (klar) {
   function bok() { return '<details' + (bokOppen ? ' open' : '') + '><summary>' + e(O.bok) + '</summary>' + F.SLAG.map(function (d) { return '<p><b style="color:#f0d48a;font-weight:normal">' + F.SJUK[d].namn + '.</b> ' + e(F.SJUK[d].bok) + '</p>'; }).join('') + '</details>'; }
   function visa() {
     var h, q = Q[nr], det = B.inne.querySelector('details'); if (det) bokOppen = det.open;
-    if (skede === 'barare') h = '<h2>' + e(O.rubrik) + '</h2>' + O.barare.map(function (t) { return '<div class="cl-dok"><small>Doktor Fuenzalida</small>' + e(t) + '</div>'; }).join('') + '<div class="mo-kn"><button class="mo-b gron" data-a="slut">Seguir ›</button></div>';
-    else if (skede === 'slut') h = '<h2>' + e(O.rubrik) + '</h2>' + O.slut.map(function (t) { var g = /^G:/.test(t); return '<div class="cl-dok"><small>' + (g ? 'Capitana Gómez' : 'Doktor Fuenzalida') + '</small>' + e(C.ren(t)) + '</div>'; }).join('') + '<p class="cl-steg">' + (ratt === Q.length ? 'Las seis correctas al primer intento.' : ratt + ' de ' + Q.length + ' correctas al primer intento.') + '</p><div class="mo-kn"><button class="mo-b gron" data-a="klar">Al albergue ›</button></div>';
+    if (skede === 'barare') h = '<h2>' + e(O.rubrik) + '</h2>' + O.barare.map(function (t) { return '<div class="cl-dok"><small>Doctor Fuenzalida</small>' + e(t) + '</div>'; }).join('') + '<div class="mo-kn"><button class="mo-b gron" data-a="slut">Seguir ›</button></div>';
+    else if (skede === 'slut') h = '<h2>' + e(O.rubrik) + '</h2>' + O.slut.map(function (t) { var g = /^G:/.test(t); return '<div class="cl-dok"><small>' + (g ? 'Capitana Gómez' : 'Doctor Fuenzalida') + '</small>' + e(C.ren(t)) + '</div>'; }).join('') + '<p class="cl-steg">' + (ratt === Q.length ? 'Las seis correctas al primer intento.' : ratt + ' de ' + Q.length + ' correctas al primer intento.') + '</p><div class="mo-kn"><button class="mo-b gron" data-a="klar">Al albergue ›</button></div>';
     else {
       var d = q.d, sang = q.typ === 'sang';
       h = '<h2>' + e(O.rubrik) + '</h2><p class="cl-steg">' + e(sang ? O.steg1 : O.steg2) + ' · ' + (nr + 1) + ' de ' + Q.length + '</p>' +
         '<div class="cl-kort"><b>' + e(d.namn) + '</b>' + (sang ? '<small>' + e(d.vem) + '</small><div class="cl-sager">' + e(d.sager) + '</div><p>' + e(d.ser) + '</p>' : '<p>' + e(d.text) + '</p>') + '</div>' +
-        (sagt ? '<div class="cl-dok ' + (sagt.ratt ? 'ja' : 'nej') + '" aria-live="polite"><small>Doktor Fuenzalida</small>' + e(sagt.text) + '</div>' : '') +
+        (sagt ? '<div class="cl-dok ' + (sagt.ratt ? 'ja' : 'nej') + '" aria-live="polite"><small>Doctor Fuenzalida</small>' + e(sagt.text) + '</div>' : '') +
         (sagt && sagt.ratt ? '<div class="mo-kn"><button class="mo-b gron" data-a="nasta">' + (nr < Q.length - 1 ? (nr === O.sangar.length - 1 ? 'A las vías de contagio ›' : 'Siguiente ›') : 'Seguir ›') + '</button></div>' :
           '<div class="cl-val">' + q.val.map(function (v) { return '<button class="mo-b' + (provat[v] ? ' fel' : '') + '" data-a="svar" data-v="' + v + '"' + (provat[v] ? ' disabled' : '') + '>' + e(sang ? NAMN[v] : O.val[v]) + '</button>'; }).join('') + '</div>') +
         (sang ? bok() : '');

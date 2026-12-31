@@ -65,7 +65,34 @@ var HALLN = [
   ['sta', /st[åa] kvar|stanna|h[åa]ll (st[äa]llningen|staden|platsen|ut|st[åa]nd)|f[öo]rsvara|sl[åa]ss/]
 ];
 function forst(t, re) { var m = re.exec(t); return m ? m.index : -1; }
+// Samma sak på spanska, utan accenter
+var HALLN_ES = [
+  ['forena', /cruz(a|e|ar|en) .{0,14}rio|cruc(e|en)|unase|unirse|\bun(a|ase|irse|ete|anse) |reun(a|ase|irse|anse) con|junt(ese|arse|ate|ense) (con|a)|pas(e|ar|en) (al otro lado|el rio)/],
+  ['anfall', /ataqu|atac|embist|asalt|sorprend|cargu?(e|en|ar) contra|lance(se|nse)/],
+  ['vik', /retir|replieg|replegu|hacia el norte|al norte|march(e|en|ar) (al|hacia)|abandon|dej(e|en|ar) (la posicion|la ciudad|el lugar|el campamento)|retroced|escap|vuelv(a|an) (a|hacia)/],
+  ['grav', /atrinch|trinchera|cav(e|en|ar)|fortifi|detras del arroyo|parapet|barricad|empalizada|fosos?/],
+  ['sta', /qued(ese|ense|arse|ate)|permane|resist|defiend|defend|manten(ga|gan|er|gase) (la posicion|la ciudad|el lugar|firme)|sosten|combat|pele(e|en|ar)/]
+];
+function tolkaEs(text) {
+  var t = ' ' + String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ') + ' ', p = { hallning: null, nar: null, eftertrupp: false, spaning: false, kontakt: null, batar: false, forrad: false, villkor: false, list: false }, bast = 1e9;
+  var undvik = /no (busque|busquen|acepte|acepten|presente|presenten|entre|entren en|entable|de|den) (el )?(combate|batalla|pelea)|evit(e|en|ar) .{0,8}(combat|batalla|pelea|enfrent)|sin (combatir|combate|pelear|batalla)|ningun combate|no (combata|combatan|pelee|peleen|ataque|ataquen|luche)|rehuy/.test(t);
+  var u = t.replace(/no (busque|busquen|acepte|acepten|presente|presenten|entre|entren en|entable|de|den) (el )?(combate|batalla|pelea)|evit(e|en|ar) .{0,8}(combat\w*|batalla|pelea|enfrent\w*)|sin (combatir|combate|pelear|batalla)|ningun combate|no (combata|combatan|pelee|peleen|ataque|ataquen|luche)/g, ' ');
+  HALLN_ES.forEach(function (h) { var i = forst(u, h[1]); if (i >= 0 && i < bast) { bast = i; p.hallning = h[0]; } });
+  if (/atrinch|trinchera|cav(e|en|ar)|fortifi/.test(u) && p.hallning === 'sta') p.hallning = 'grav';
+  if (/esta noche|de noche|por la noche|durante la noche|marcha nocturna|a oscuras|en la oscuridad|al oscurecer|cuando oscurezca|al anochecer|despues de la puesta|fogatas/.test(t)) p.nar = 'natt';
+  else if (/de inmediato|inmediatamente|enseguida|ahora|hoy|ya mismo|\bya\b|sin demora|sin perder tiempo|cuanto antes|antes del amanecer|lo antes posible|esta (tarde|manana)|manana temprano/.test(t)) p.nar = 'genast';
+  else if (/esper|aguard|cuando (el enemigo|llegue|vea|usted|flores|canabarro)|si el enemigo|primero cuando/.test(t)) p.nar = 'vanta';
+  if (/si es posible|si puede|si se puede|si le parece|de ser posible|en lo posible|cuando (lo )?(considere|crea|estime|juzgue)|si la situacion|a su (juicio|criterio)|preferentemente|quizas?|tal vez|intent|trat(e|en) de/.test(t)) p.villkor = true;
+  if (/fogatas|fuegos encendid|en silencio|sin ruido|sin ser vist|sin tambores|callad/.test(t)) p.list = true;
+  p.eftertrupp = /retaguardia|cubr(a|an|ir|iendo) (la|su) (retirada|marcha|espalda)|caballeria (que |para )?(cubra|proteja|demore|al final|detras|atras|cierre)|la caballeria al final|demor(e|en|ar) al enemigo/.test(t);
+  p.spaning = /explor|patrull|vigi[al]|reconoc|jinetes (hacia )?(adelante|al sur|afuera)|observ|ojos abiertos/.test(t);
+  if (undvik) p.kontakt = 'undvik'; else if (/combat|pele(e|en|ar)|resist|hasta el (ultimo|final)|haga(n)? frente|de(n)? batalla/.test(t)) p.kontakt = 'sla';
+  p.batar = /canoa|\bbotes?\b|balsa|lanchon|barcaz|embarcacion/.test(t);
+  p.forrad = /ganado|viveres|provision|\bcarne\b|comida|alimento|vacas|\bmaiz\b|reses/.test(t);
+  return p;
+}
 O.tolka = function (text, vem) {
+  if ((typeof window === 'object' ? window : globalThis).SPRAK === 'es') return tolkaEs(text);
   var t = ' ' + String(text || '').toLowerCase().replace(/\s+/g, ' ') + ' ', p = { hallning: null, nar: null, eftertrupp: false, spaning: false, kontakt: null, batar: false, forrad: false, villkor: false, list: false }, bast = 1e9;
   HALLN.forEach(function (h) { var i = forst(t, h[1]); if (i >= 0 && i < bast) { bast = i; p.hallning = h[0]; } });
   // "slåss inte" och "undvik strid" är inte en order om att slåss
@@ -155,7 +182,7 @@ O.avgor = function (vemId, plan, flag, fro) {
     var fi2 = 17000 * svag, egen2 = 7000;
     if (p.hallning === 'sta' || p.hallning === 'grav') {
       var dagarMat = (p.forrad ? 55 : 34) + (hjalp ? 30 : 0), vall = p.hallning === 'grav' ? 2.0 : 1.7;
-      d(3, 'Estigarribia entra en Uruguaiana' + (p.hallning === 'grav' ? ' y hace cavar fosos alrededor de toda la ciudad' : '') + (p.forrad ? '. Ryttarna driver in all boskap de hittar' : '') + '.');
+      d(3, 'Estigarribia entra en Uruguaiana' + (p.hallning === 'grav' ? ' y hace cavar fosos alrededor de toda la ciudad' : '') + (p.forrad ? '. Los jinetes arrean todo el ganado que encuentran' : '') + '.');
       d(19, 'Las cañoneras suben por el río. El camino a la otra orilla queda cerrado.');
       if (egen2 * vall * slump >= fi2 * 0.98 && dagarMat > 47) { grad = 'seger'; d(40, 'Los sitiadores son muy pocos para asaltar los terraplenes, y la comida dura más que su paciencia. A fines de septiembre levantan el sitio.'); }
       else if (dagarMat > 47) { grad = 'nederlag'; d(47, 'El ganado alcanza más de lo esperado, pero no llega ningún socorro. El 18 de septiembre Estigarribia se rinde, con el emperador del Brasil como espectador.'); }

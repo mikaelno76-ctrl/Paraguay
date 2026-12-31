@@ -668,7 +668,7 @@ function fmtMin(m) { m = Math.round(Math.abs(m) * 10) / 10; return (m >= 10 ? Ma
 function visaOver() {
   var o = K.over, a = R.FL[o.a], b = R.FL[o.b];
   var slag = o.zonA === 'eld' && o.zonB !== 'eld' ? [a, b, o.zonB] : o.zonB === 'eld' && o.zonA !== 'eld' ? [b, a, o.zonA] : [a, b, o.zonB];
-  var vad = slag[2] === 'velocidad' ? 'en plena caja de la rueda. La rueda se destroza y el casco se raja bajo la línea de flotación' : slag[2] === 'man' ? 'en la popa. El timón se parte y el casco se raja' : 'en la proa. El forro se hunde';
+  var vad = slag[2] === 'fart' ? 'en plena caja de la rueda. La rueda se destroza y el casco se raja bajo la línea de flotación' : slag[2] === 'man' ? 'en la popa. El timón se parte y el casco se raja' : 'en la proa. El forro se hunde';
   ruta('<div class="mh-dag">' + K.def.namn + '</div><h2 class="m-nederlag" style="border:0;font-size:26px;margin:6px 0">Choque de lleno</h2>' +
     '<p class="mh-text">' + slag[0].namn + ' embiste con la proa a ' + slag[1].namn + ' ' + vad + '. ' + slag[1].namn + ' hace agua y hay que vararlo en la orilla. El comandante Meza detiene la escuadra para salvar a la tripulación. Pasan las horas, y el ataque está perdido.</p>' +
     '<p class="m-liten">La velocidad del impacto fue de ' + o.kraft.toFixed(1).replace('.', ',') + ' m/s. Con la proa de lleno en el costado alcanza con menos de 1 m/s. Prueba a frenar antes a uno de los buques, o traza las líneas para que se crucen en otro lugar.</p>' +
@@ -689,7 +689,7 @@ function slut() {
   ruta('<div class="mh-dag">' + R.MOMENT.namn + '</div><h2 class="m-' + g + '" style="border:0;font-size:28px;margin:6px 0">' + FT.GRAD[g] + '</h2>' +
     '<p class="mh-text">' + text + ' Llegada al Riachuelo ' + bt.ankomst + '. ' + ov + '</p>' +
     '<table class="rs-tab"><tr><th></th><th>Velocidad</th><th>Maniobra</th><th>Fuego</th><th>Chata</th></tr>' + rader + '</table>' +
-    '<p class="m-liten">Retraso en las curvas: ' + (bt.forsening >= 0 ? '+' : '−') + fmtMin(bt.forsening) + '. Krockar: ' + bt.krockar + '. Choques de lleno que hubo que repetir: ' + resa.forsok + '. Los daños y la sorpresa pasan a la parte 3, la batalla misma. En la realidad la escuadra llegó después de la salida del sol, con niebla espesa, y el fuego se abrió a las 9.25.</p>' +
+    '<p class="m-liten">Retraso en las curvas: ' + (bt.forsening >= 0 ? '+' : '−') + fmtMin(bt.forsening) + '. Choques: ' + bt.krockar + '. Choques de lleno que hubo que repetir: ' + resa.forsok + '. Los daños y la sorpresa pasan a la parte 3, la batalla misma. En la realidad la escuadra llegó después de la salida del sol, con niebla espesa, y el fuego se abrió a las 9.25.</p>' +
     (FT.SjoUI ? '<button class="knapp gron" data-rs="del3">Seguir a la parte 3: La batalla naval ›</button>' : '') + '<button class="knapp" data-rs="omresa">Repetir el viaje</button><button class="knapp" data-rs="ut">A la guerra</button>');
   if (FT.Ljud && !TEST) try { FT.Ljud[g === 'taktisk' ? 'sorg' : 'fanfar'](); } catch (e) {}
 }
