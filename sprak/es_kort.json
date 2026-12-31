@@ -377,5 +377,12 @@
  },
  "teknologi_industri.html": {
   "och": "y"
+ },
+ "js/falttag/ft_narbild_ui.js": {
+  " steg": " pasos",
+  " · de ": " · ellos ",
+  ", de ": ", ellos ",
+  " mot ": " contra ",
+  ", och ": ", y "
  }
 }

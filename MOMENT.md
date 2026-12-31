@@ -48,6 +48,7 @@ Delarna i ordning (`steg=`): 1 elitstyrkan, 2 samtalet med presidenten, 3 rådgi
 | Moment | Adress | Vad spelaren gör | Ritfiler |
 |---|---|---|---|
 | **Slagen** | `falttag.html?slag=bellaco` (också `tuyuti`, `curupayty`, `h_patria`) | Ett slag på hexrutor, sett uppifrån: välj förband, flytta, anfall, avsluta turen. | `ft_karta.js` (slagfältet: mark, vatten, skog, skansar), `ft_enheter.js` (förbanden: infanteri, lansiärer, kanoner, fartyg), `ft_ui.js` (kamera och rörelser) |
+| **Närbilden** (sammanstötningen) | `falttag.html?moment=narbild` (provbänken) | När spelaren anfaller en fiende i rutan intill visas striden snett uppifrån, skede för skede: framryckning, eld på 150, 60 eller 20 steg, bajonett eller chock. Förband intill kan gå med i ett samordnat anfall. Ett prov än så länge: slås på i slagets meny (Närbild vid anfall) eller med `narbild=1` i adressen, till exempel `falttag.html?slag=tuyuti&narbild=1`. | `ft_narbild.js` (bilden), `ft_narbild_ui.js` (skärmen och frågorna), `ft_drabbning.js` *(regler)* |
 | **Lägret före slaget** | `falttag.html?moment=lager` | Lägger ut förläggningar, lasarett, kök, latriner och vattenplats på en liten rutkarta. | `ft_marsch_ui.js` |
 | **Ilmarschen mot Paysandú** | `falttag.html?moment=marsch` | Ger dagens order (takt, de sjuka, furagering), möter händelser längs vägen och slår läger om kvällen. | `ft_marsch_ui.js` |
 | **Kajmanjakten** | `falttag.html?moment=jakt` | En kväll vid lagunen. Facklan bländar kajmanen, lazon fångar den, harpunen avslutar. | `ft_jakt.js` *(regler i samma fil)* |

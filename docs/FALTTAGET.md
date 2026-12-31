@@ -239,6 +239,7 @@ Allt tal i fälttåget utom närstriden (Elite Melee har egna röster i `ljud/ro
 | `ft_ljud.js` | Ljud, syntetiserat (inga ljudfiler) |
 | `../ljudbas.js` | Ljudverkstaden: räknar fram regn, bäck, hav, eld, syrsor, krita, skott och kanoner, och är den gemensamma utgången för spelets ljud |
 | `ft_ui.js` | Skärmarna, kameran, pekstyrningen, animationerna |
+| `ft_drabbning.js`, `ft_narbild.js`, `ft_narbild_ui.js` | Närbilden: sammanstötningen skede för skede när spelaren anfaller, och samordnat anfall. Se [NARBILDEN.md](NARBILDEN.md) |
 | `ft_marsch.js`, `ft_marsch_ui.js` | Logistikmarschen och lägret |
 | `ft_tork.js`, `ft_tork_ui.js` | Verkstaden för torkställningar |
 | `ft_jakt.js` | Kajmanjakten |
@@ -257,6 +258,7 @@ Allt tal i fälttåget utom närstriden (Elite Melee har egna röster i `ljud/ro
 - **Strid:** varje styrkepoäng skjuter. Anfallsvärde mot försvarsvärde avgör chansen att träffa. Initiativet avgör vem som skjuter först, och den som förlorar folk först skjuter tillbaka med färre.
 - **Distanseld** (kanoner, raketer, fartyg) får ingen svarseld. Den dödar få nedgrävda men trycker ner dem resten av turen. Nedtryckta skjuter inte tillbaka. Därför: skjut först, storma sedan.
 - **Understödseld:** ett batteri intill en vän som anfalls skjuter på anfallaren först.
+- **Närbild:** när spelaren anfaller en fiende i rutan intill med infanteri eller kavalleri spelas striden skede för skede (150, 60 och 20 steg), och förband intill kan gå med i ett samordnat anfall. Talen kommer ur samma regler. Ett prov än så länge: slås på i slagets meny. Se [NARBILDEN.md](NARBILDEN.md).
 - **Skans:** växer en nivå per tur man står still, och rivs ner en nivå av varje anfall.
 - **Omfattning:** fler egna förband runt samma fiende ger anfallsbonus.
 - **Reträtt:** den som blir helt nedtryckt eller förlorar tungt viker en ruta. Finns ingen väg ut ger förbandet sig. Paraguayaner ger sig inte, de står kvar och tar en extra förlust.

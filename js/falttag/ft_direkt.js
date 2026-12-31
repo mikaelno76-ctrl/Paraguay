@@ -6,7 +6,7 @@
      falttag.html?moment=chile&steg=3       resan till Chile från en viss del (1 är den första)
      falttag.html?moment=chile&minne=lakare en enda övning ur resan, så som den spelas som ett minne i kriget
      falttag.html?moment=slut&m=svard       ett av sluten (svard, bordet, folket, mildare, historia)
-     falttag.html?moment=prolog | marsch | maskin | resa | sjoslag | jakt | verkstad | lager | askstenen | narstrid
+     falttag.html?moment=prolog | marsch | maskin | resa | sjoslag | jakt | verkstad | lager | askstenen | narstrid | narbild
      falttag.html?slag=tuyuti               ett slag (ft_ui.js)
 
    Allt startas på samma sätt som knapparna under Spela fritt, så resultatet räknas inte i kriget.
@@ -28,6 +28,7 @@ var EGNA = {
   verkstad: function () { FT.TorkUI.oppna(null); },
   askstenen: function () { window.AV.starta({ fritt: true }); },
   narstrid: function () { window.AV.starta({ fritt: true, strid: true, klar: hem }); },
+  narbild: function () { FT.NarUI.bank(hem); },
   slut: function () { if (!FT.KrigUI.slutFritt(mott || 'svard')) okant('slutet ' + mott); }
 };
 function namn() { return Object.keys(EGNA).concat(Object.keys(FT.Mo ? FT.Mo.FILER : {})).sort(); }

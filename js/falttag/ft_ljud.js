@@ -28,6 +28,7 @@ function sus(dur, frek, q, vol, t0, typ) {
   s.connect(f); f.connect(g); g.connect(window.LJUD.ut(a)); s.start(t, Math.random() * 0.4, dur + 0.05);
 }
 function slag(namn, vol, opt) { var a = L.pa && ctx(); if (a) window.LJUD.slag(a, window.LJUD.en(namn), vol, opt); }
+L.ett = slag;      // ett enskilt ljud ur ljudverkstaden: L.ett('skott', 0.2, { t0: 0.1 })
 L.klick = function () { ton(660, 520, 0.05, 'triangle', 0.08); };
 L.steg = function () { sus(0.07, 300, 1, 0.1); };
 L.hovar = function () { [0, 0.09, 0.21, 0.3].forEach(function (t, i) { slag('hov', 0.26 - 0.05 * (i % 2), { t0: t + Math.random() * 0.015, takt: [1, 1.14, 0.92, 1.06][i] }); }); };

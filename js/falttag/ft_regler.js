@@ -300,6 +300,24 @@ function omfattning(G, A, D, aq, ar) {    // egna förband (utöver anfallaren) 
   return n;
 }
 
+// Understödseld: försvararens bästa batteri intill honom skjuter på den som anfaller. Ändrar ingenting; ger { id, f } eller null.
+FT.understod = function (G, A, D, aq, ar, rnd, aStr) {
+  var bast = null, tA = FT.terr(G, aq, ar);
+  for (var i = 0; i < G.enh.length; i++) {
+    var e = G.enh[i];
+    if (!e.alive || e.sida !== D.sida || e === D || e.T.rng < 2 || e.ammo <= 0 || !FT.kanSkjuta(e, A)) continue;
+    if (FT.dist(e.q, e.r, D.q, D.r) > 1 || FT.dist(e.q, e.r, aq, ar) > e.T.rng) continue;
+    if (!bast || e.T.sa * (e.str - e.supp) > bast.T.sa * (bast.str - bast.supp)) bast = e;
+  }
+  if (!bast) return null;
+  var tS = FT.terr(G, bast.q, bast.r);
+  var vs = anfall(G, bast, A, { d: 2, tX: tS, tY: { cover: 0 }, stod: true }) - forsvar(G, A, bast, { d: 2, tY: tA, tX: tS, stod: true, oskyddad: true });
+  var st = eld(Math.ceil(Math.max(0, bast.str - bast.supp) / 2), vs, rnd, bast.T.raket ? 17 : 14, bast.T.raket ? 8 : 11);
+  return { id: bast.id, f: Math.min(st.f, aStr == null ? A.str : aStr) };
+};
+// Det närbilden (ft_drabbning.js) behöver av räkneverket
+FT._anfall = anfall; FT._forsvar = forsvar; FT._eld = eld; FT._omf = omfattning;
+
 // Räknar ut en strid utan att ändra något. o: {aq, ar: anfallarens tänkta ruta, bakhall}
 FT.strid_sim = function (G, A, D, rnd, o) {
   o = o || {};
@@ -308,19 +326,8 @@ FT.strid_sim = function (G, A, D, rnd, o) {
   var res = { fjarr: fjarr, stod: [], aF: 0, dF: 0, dS: 0, forst: 'S', seg: false, svar: false, retratt: false };
   var aStr = A.str, dStr = D.str, i;
   if (!fjarr && !o.bakhall) {    // understödseld: försvararens bästa batteri intill honom
-    var bast = null;
-    for (i = 0; i < G.enh.length; i++) {
-      var e = G.enh[i];
-      if (!e.alive || e.sida !== D.sida || e === D || e.T.rng < 2 || e.ammo <= 0 || !FT.kanSkjuta(e, A)) continue;
-      if (FT.dist(e.q, e.r, D.q, D.r) > 1 || FT.dist(e.q, e.r, aq, ar) > e.T.rng) continue;
-      if (!bast || e.T.sa * (e.str - e.supp) > bast.T.sa * (bast.str - bast.supp)) bast = e;
-    }
-    if (bast) {
-      var tS = FT.terr(G, bast.q, bast.r);
-      var vs = anfall(G, bast, A, { d: 2, tX: tS, tY: { cover: 0 }, stod: true }) - forsvar(G, A, bast, { d: 2, tY: tA, tX: tS, stod: true, oskyddad: true });
-      var st = eld(Math.ceil(Math.max(0, bast.str - bast.supp) / 2), vs, rnd, bast.T.raket ? 17 : 14, bast.T.raket ? 8 : 11);
-      st.f = Math.min(st.f, aStr); aStr -= st.f; res.aF += st.f; res.stod.push({ id: bast.id, f: st.f });
-    }
+    var us = FT.understod(G, A, D, aq, ar, rnd, aStr);
+    if (us) { aStr -= us.f; res.aF += us.f; res.stod.push(us); }
   }
   var laddar = A.T.kl === 'cav' && d === 1 && !(tD.close || tD.works || tD.bog || D.ent >= 3) && D.ent <= 1 && D.T.kl !== 'cav';
   var knip = !fjarr && !o.bakhall && G.dokt && G.dokt.knip && A.sida === G.spelare && land(A) && kniptang(G, A, D, aq, ar);
@@ -370,14 +377,29 @@ function doda(G, u, kapit) {
   u.alive = false; u.str = 0; G.at[u.r * G.W + u.q] = null;
   G.prestige[andra(u.sida)] += Math.round(u.T.kost / 2);
 }
-FT.strid = function (G, A, D, o) {
+FT.strid = function (G, A, D, o) { o = o || {}; return FT.verkstall(G, A, D, FT.strid_sim(G, A, D, G.rnd, o), o); };
+// Rutan dit ett slaget förband drar sig undan när anfallet kom från (aq, ar). null = instängt: det kan inte vika.
+FT.vikruta = function (G, D, aq, ar) {
+  var W = G.W, bast = null, bp = -1e9;
+  if (D.T.mov > 0) FT.nb(G, D.q, D.r).forEach(function (p) {
+    var j = p[1] * W + p[0];
+    if (G.at[j] || !FT.kostnad(G, D, p[0], p[1]) || FT.dist(p[0], p[1], aq, ar) < 2) return;
+    var po = (FT.terr(G, p[0], p[1]).cover || 0) - (FT.terr(G, p[0], p[1]).bog ? 2 : 0), nb2 = FT.nb(G, p[0], p[1]);
+    for (var k = 0; k < nb2.length; k++) { var e = G.at[nb2[k][1] * W + nb2[k][0]]; if (e && e.sida !== D.sida && land(e) === land(D)) po -= 3; }
+    if (po > bp) { bp = po; bast = p; }
+  });
+  return bast;
+};
+// För in ett stridsutfall i slaget: förluster, ammunition, erfarenhet, reträtt och kapitulation. res kommer från strid_sim eller från närbilden.
+FT.verkstall = function (G, A, D, res, o) {
   o = o || {};
-  var res = FT.strid_sim(G, A, D, G.rnd, o), W = G.W;
+  var W = G.W;
   var ev = { t: 'strid', a: A.id, d: D.id, res: res, aq: A.q, ar: A.r, dq: D.q, dr: D.r, bakhall: !!o.bakhall, aFore: A.str, dFore: D.str };
   res.stod.forEach(function (s) { var e = FT.enhet(G, s.id); e.ammo--; e.exp = Math.min(500, e.exp + 5 * s.f + 2); });
   A.str -= res.aF; D.str -= res.dF; G.forlust[A.sida] += res.aF; G.forlust[D.sida] += res.dF;
   if (res.fjarr) D.supp = Math.min(Math.max(0, D.str), D.supp + res.dS);
-  A.ammo = Math.max(0, A.ammo - 1); if (res.svar && D.ammo > 0) D.ammo--;
+  if (!res.sparad) A.ammo = Math.max(0, A.ammo - 1);      // sparad: närbildens bajonettanfall utan ett skott
+  if (res.svar && D.ammo > 0) D.ammo--;
   if (!o.bakhall) { A.fired = true; if (A.T.stilla) A.moved = true; }
   A.exp = Math.min(500, A.exp + 6 * res.dF + 3); D.exp = Math.min(500, D.exp + 6 * res.aF + 2);
   var golv = FT.terr(G, D.q, D.r).works ? 1 : 0; if (D.ent > golv) D.ent--;
@@ -385,14 +407,7 @@ FT.strid = function (G, A, D, o) {
   if (D.str <= 0) { doda(G, D); ev.dDod = true; }
   if (A.str <= 0) { doda(G, A); ev.aDod = true; }
   if (res.retratt && D.alive) {
-    var bast = null, bp = -1e9;
-    if (D.T.mov > 0) FT.nb(G, D.q, D.r).forEach(function (p) {
-      var j = p[1] * W + p[0];
-      if (G.at[j] || !FT.kostnad(G, D, p[0], p[1]) || FT.dist(p[0], p[1], ev.aq, ev.ar) < 2) return;
-      var po = (FT.terr(G, p[0], p[1]).cover || 0) - (FT.terr(G, p[0], p[1]).bog ? 2 : 0), nb2 = FT.nb(G, p[0], p[1]);
-      for (var k = 0; k < nb2.length; k++) { var e = G.at[nb2[k][1] * W + nb2[k][0]]; if (e && e.sida !== D.sida && land(e) === land(D)) po -= 3; }
-      if (po > bp) { bp = po; bast = p; }
-    });
+    var bast = FT.vikruta(G, D, ev.aq, ev.ar);
     if (bast) {
       G.at[D.r * W + D.q] = null; D.q = bast[0]; D.r = bast[1]; G.at[D.r * W + D.q] = D; D.ent = Math.min(FT.maxEnt(G, D), FT.terr(G, D.q, D.r).ent || 0);
       ev.retratt = bast;
