@@ -24,6 +24,7 @@ Läs den här filen först. Läs sedan [MOMENT.md](MOMENT.md). Där står varje 
 6. **Rör inte rösterna.** Mapparna `ljud/` och `tts/` och filerna under `docs/tal/` hör till röstinspelningen. Kör inga skript där.
 7. **Håll spelet lätt.** Det laddas över mobilnät, ofta via en QR-kod i en taxi. Lägg inte in stora bildfiler. Nästan allt i spelet målas i kod, och så ska det förbli om inte ägaren ber om annat.
 8. **Inget upphovsrättsskyddat material** och inga bilder av verkliga nu levande personer.
+9. **Spelet visas på spanska, byggt ur svenskan.** Det är det enda undantaget från regel 4. Kör `node verktyg/oversatt.js` efter varje ändring i `js/` eller i en html-fil och checka in `es/` tillsammans med ändringen. Annars syns den inte för spelarna. Ändra aldrig i `es/` för hand. Se [docs/SPRAK.md](docs/SPRAK.md).
 
 ## Regler för grafikpasset
 

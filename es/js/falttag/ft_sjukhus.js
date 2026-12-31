@@ -96,7 +96,7 @@ Mo.spel.sjukhuset = function (opt) {
   function talruta(nyckel, stilla) {
     var rd = MAN[nyckel], V = rd[0] ? F.VEM[rd[0]] : null, namn = rd[0] ? (V && V.namn) || NAMN[rd[0]] || '' : '';
     return '<div class="sj-ruta' + (rd[0] ? '' : ' ber') + (stilla ? ' stilla' : '') + '"' + (stilla ? '' : ' data-a="vidare" role="button" tabindex="0"') + '>' + (V && V.bild ? '<img alt="" src="' + V.bild + '">' : '') +
-      '<div class="sj-t">' + (namn ? '<small>' + e(namn) + '</small>' : '') + e(rd[1]) + (rd[2] ? ' <span class="sj-ov">(' + e(rd[2]) + ')</span>' : '') + (stilla ? '' : '<span class="sj-mer">' + (PEK ? 'tryck' : 'klicka') + ' ›</span>') + '</div></div>';
+      '<div class="sj-t">' + (namn ? '<small>' + e(namn) + '</small>' : '') + e(rd[1]) + (rd[2] ? ' <span class="sj-ov">(' + e(rd[2]) + ')</span>' : '') + (stilla ? '' : '<span class="sj-mer">' + (PEK ? 'toca' : 'haz clic') + ' ›</span>') + '</div></div>';
   }
   function ruta() {
     var B = S.B, h = ''; if (!B || M.slut) return M.dom('');
@@ -344,7 +344,7 @@ Mo.spel.sjukhuset = function (opt) {
     F.figur(c, 700, GY, H, { vem: 'isabel', vand: -1, armN: [0.5, 1.5], rim: rim(700, LX) });
     morker(c, LX, LYm, 900, 0.5);
     // skriket och snyftningen, som ord i luften
-    if (skrik && (val || S.i === 0)) { c.textAlign = 'center'; c.font = 'italic ' + (17 + Math.sin(t * 13) * 1.5) + 'px Georgia, serif'; c.fillStyle = 'rgba(255,214,170,.92)'; c.fillText('¡AAAY! ¡Mi rodilla!', 436, GY - 262 + Math.sin(t * 9) * 3); c.font = 'italic 13px Georgia, serif'; c.fillStyle = 'rgba(230,220,200,.6)'; c.fillText('snyft', 624, GY - 196); }
+    if (skrik && (val || S.i === 0)) { c.textAlign = 'center'; c.font = 'italic ' + (17 + Math.sin(t * 13) * 1.5) + 'px Georgia, serif'; c.fillStyle = 'rgba(255,214,170,.92)'; c.fillText('¡AAAY! ¡Mi rodilla!', 436, GY - 262 + Math.sin(t * 9) * 3); c.font = 'italic 13px Georgia, serif'; c.fillStyle = 'rgba(230,220,200,.6)'; c.fillText('snif', 624, GY - 196); }
     if (val) { c.strokeStyle = 'rgba(240,212,138,' + (0.55 + 0.3 * Math.sin(t * 4)) + ')'; c.lineWidth = 2; c.setLineDash([6, 6]); [[462, 'pojke'], [535, 'tyst'], [604, 'liten']].forEach(function (q) { if (q[1] === 'liten' && S.liten) return; c.beginPath(); c.ellipse(q[0], GY - 150, 37, 84, 0, 0, 7); c.stroke(); }); c.setLineDash([]); }
   }
 

@@ -13,7 +13,7 @@ window.DataTrupper = {
             faction: 'PAR',
             rank: 'Mariscal',
             portrait: 'portraits/commanders/lopez.jpg',
-            traits: ['inspirerande', 'envis', 'centraliserad_kommando'],
+            traits: ['inspirador', 'obstinado', 'mando_centralizado'],
             bonuses: { morale: +12, cohesion: +8, initiative: +1 },
             desc: 'Comandante en jefe del Paraguay. Su presencia sube la moral, pero puede volverse rígido.'
         },
@@ -23,7 +23,7 @@ window.DataTrupper = {
             faction: 'PAR',
             rank: 'Brigadier',
             portrait: 'portraits/commanders/diaz.jpg',
-            traits: ['aggressiv', 'maestro_de_la_defensa', 'instinto_de_artillero'],
+            traits: ['agresivo', 'maestro_de_la_defensa', 'instinto_de_artillero'],
             bonuses: { defense: +15, artillery_accuracy: +10, morale: +8 },
             desc: 'Héroe de Curupayty. Excelente en la defensa y en coordinar la artillería.'
         },
@@ -33,7 +33,7 @@ window.DataTrupper = {
             faction: 'PAR',
             rank: 'General',
             portrait: 'portraits/commanders/robles.jpg',
-            traits: ['flodkrigare', 'offensiv'],
+            traits: ['guerrero_del_río', 'ofensivo'],
             bonuses: { movement: +1, shock: +8, naval_support: +5 },
             desc: 'Dirigió la invasión de Corrientes. Fuerte en operaciones fluviales.'
         },
@@ -43,7 +43,7 @@ window.DataTrupper = {
             faction: 'PAR',
             rank: 'Coronel',
             portrait: 'portraits/commanders/barrios.jpg',
-            traits: ['djungleexpert', 'maniobra_rápida'],
+            traits: ['experto_en_la_selva', 'maniobra_rápida'],
             bonuses: { movement: +1, stealth: +10, guerrilla: +5 },
             desc: 'Dirigió la columna contra Mato Grosso. Bueno en terreno difícil.'
         },
@@ -53,7 +53,7 @@ window.DataTrupper = {
             faction: 'PAR',
             rank: 'Samurái y maestro del cuerpo a cuerpo (Santiago)',
             portrait: 'portraits/takeda.jpg',
-            traits: ['stridskonst_kenjutsu', 'acero_tamahagane', 'cuerpo_a_cuerpo_mortal'],
+            traits: ['kenjutsu', 'acero_tamahagane', 'cuerpo_a_cuerpo_mortal'],
             bonuses: { shock: +22, morale: +12, defense: +10 },
             desc: 'Antiguo samurái reclutado en una taberna de Santiago por la alianza con Chile. Da a las tropas paraguayas gran pegada con machete, sable y bayoneta.'
         },
@@ -63,7 +63,7 @@ window.DataTrupper = {
             faction: 'BRA',
             rank: 'Marechal',
             portrait: 'portraits/commanders/caxias.jpg',
-            traits: ['metodisk', 'maestro_de_la_logística', 'disciplin'],
+            traits: ['metódico', 'maestro_de_la_logística', 'disciplina'],
             bonuses: { cohesion: +12, supply_efficiency: +10, defense: +5 },
             desc: 'El principal mariscal de campo del Brasil. Lento, pero extremadamente confiable.'
         },
@@ -73,7 +73,7 @@ window.DataTrupper = {
             faction: 'BRA',
             rank: 'General',
             portrait: 'portraits/commanders/osorio.jpg',
-            traits: ['kavallerist', 'audaz'],
+            traits: ['jinete', 'audaz'],
             bonuses: { shock: +12, cavalry_charge: +15, morale: +6 },
             desc: 'Comandante brasileño agresivo, excelente con la caballería.'
         },
@@ -83,7 +83,7 @@ window.DataTrupper = {
             faction: 'ARG',
             rank: 'General',
             portrait: 'portraits/commanders/mitre.jpg',
-            traits: ['comandante_político', 'defensiv'],
+            traits: ['comandante_político', 'defensivo'],
             bonuses: { morale: +5, defense: +8 },
             desc: 'Presidente y comandante en jefe de la Argentina. Más político que general de campaña.'
         },
@@ -93,7 +93,7 @@ window.DataTrupper = {
             faction: 'URU',
             rank: 'General',
             portrait: 'portraits/commanders/flores.jpg',
-            traits: ['partisan', 'snabb'],
+            traits: ['guerrillero', 'rápido'],
             bonuses: { movement: +1, initiative: +2, morale: +4 },
             desc: 'Líder colorado del Uruguay. Fuerza pequeña, pero ágil.'
         }

@@ -116,7 +116,7 @@ function hallLage(d) { return !d ? '' : d.treaty ? 'van' : d.relation >= 70 ? 'v
 function hallning(s, owner) { const k = HALL_LAND[owner]; if (!k || !s.diplomacy || !s.diplomacy[k]) return ''; return ' hall-' + hallLage(s.diplomacy[k]); }
 function ritaHallning(s) {
     let r = document.getElementById('hall-ruta'); if (!r) { r = document.createElement('div'); r.id = 'hall-ruta'; document.body.appendChild(r); }
-    const namn = { van: 'amigo, tratado', varm: 'amistoso', neutral: 'avvaktar', kall: 'se inclina hacia la alianza' }, farg = { van: '#1f9a8a', varm: '#6fae8c', neutral: '#a39a82', kall: '#5f7f9a' };
+    const namn = { van: 'amigo, tratado', varm: 'amistoso', neutral: 'a la espera', kall: 'se inclina hacia la alianza' }, farg = { van: '#1f9a8a', varm: '#6fae8c', neutral: '#a39a82', kall: '#5f7f9a' };
     const ger = { bolivia: 'tropas por el Chaco', peru: 'corsarios, Técnica +1', chile: 'armas a través de los Andes', ecuador: 'mediación, Diplomacia +1' };
     let narmast = null; Object.values(HALL_LAND).forEach(k => { const d = s.diplomacy[k]; if (d && !d.treaty && (!narmast || d.relation > s.diplomacy[narmast].relation)) narmast = k; });
     r.innerHTML = '<b>Los Andes</b><br>' + Object.values(HALL_LAND).map(k => { const d = s.diplomacy[k], l = hallLage(d); return '<i style="background:' + farg[l] + '"></i>' + d.name + ': ' + namn[l] + ' (' + Math.round(d.relation) + ')' + (d.treaty ? ' · ' + ger[k] : k === narmast ? ' <span class="behov">· el más cercano a un tratado</span>' : ''); }).join('<br>') + '<br><span style="font-style:italic;color:#c9b98e">Tratado en 85. Como amigo, el país da: ' + Object.values(HALL_LAND).filter(k => !s.diplomacy[k].treaty).map(k => s.diplomacy[k].name + ' ' + ger[k]).join('; ') + '.</span>';

@@ -34,14 +34,15 @@ function kod(src, f) {
   return src;
 }
 function skriv(f, s) { fs.mkdirSync(path.dirname(f), { recursive: true }); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== s) fs.writeFileSync(f, s); }
-var sidor = {}, n = 0;
+var sidor = {}, summor = {}, n = 0;
 function avk(t) { return t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&laquo;/g, '«').replace(/&raquo;/g, '»').replace(/&nbsp;/g, '\u00a0').replace(/&quot;/g, '"').replace(/&middot;/g, '·').replace(/&ndash;/g, '–').replace(/&hellip;/g, '…').replace(/\s+/g, ' ').trim(); }
 B.filer().forEach(function (f) {
   if (hoppa.test(f)) return; var src = fs.readFileSync(f, 'utf8');
   if (/\.html$/.test(f)) { B.html(src).forEach(function (b) { var k = KORT[f] || {}, t = ES[b.t] != null ? ES[b.t] : k[b.t]; if (t == null) { if (B.text(b.t) && B.sokert(b.t)) (brist[f] = brist[f] || {})[b.t] = 1; return; } if (t !== b.t) sidor[avk(b.t)] = avk(t); }); return; }
-  skriv('es/' + f, kod(src, f)); n++;
+  skriv('es/' + f, kod(src, f)); summor[f] = B.summa(src); n++;
 });
 skriv('es/js/sidor.js', '// Byggd av verktyg/oversatt.js. Ändra i sprak/es.json i stället.\nwindow.SPRAK_SIDA = ' + JSON.stringify(sidor) + ';\n');
+skriv('es/summor.json', JSON.stringify(summor, null, 0).replace(/,/g, ',\n') + '\n');      // test/spanska_test.js ser på dem om es/ är gammalt
 // rösterna: samma id, uppslagna på den spanska texten
 var man = JSON.parse(fs.readFileSync('tts/manus.json', 'utf8')).rader, sv = JSON.parse(fs.readFileSync('ljud/tal/textindex.json', 'utf8')), ids = {}, ix = {}; Object.keys(sv).forEach(function (k) { ids[sv[k]] = 1; });
 man.forEach(function (r) { if (!ids[r.id]) return; [r.sprak === 'es' ? r.text : r.es, r.sv && ES[r.sv]].forEach(function (t) { var k = t && B.norm(t); if (k && k.length >= 6 && !ix[k]) ix[k] = r.id; }); });

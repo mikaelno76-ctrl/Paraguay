@@ -345,7 +345,7 @@ function resultat() {
     if ($('r-tal')) $('r-tal').style.display = 'none'; L.fanfar(); setTimeout(function () { visa('s-resultat'); }, TEST ? 0 : 900); return;
   }
   $('r-om').textContent = 'Repetir la batalla';
-  if (window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal('slag_klart'); Pulsen.steg(sc.namn, 'vid'); }
+  if (window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal('slag_klart'); Pulsen.steg(sc.namn, 'en'); }
   if (!gammal || RANG[g] > RANG[gammal.grad]) spar.res[sc.id] = { grad: g, niva: G.niva };
   var ett = FT.KrigUI && FT.KrigUI.ettForsok(sc.id), ikrig = FT.KrigUI && FT.KrigUI.rapport(sc.id, g);
   if ($('r-om')) $('r-om').style.display = ett ? 'none' : '';
@@ -518,8 +518,8 @@ function tillKampanj(besok) {
   if (FT.KrigUI) { FT.KrigUI.visa(besok); return; }   // kriget sköter brevet, uppdragen och besökarna
   if (window.PulsenUI) { PulsenUI.brev($('k-pulsen')); if (besok) setTimeout(function () { if ($('s-kampanj').classList.contains('pa') || $('s-kampanj').style.display !== 'none') PulsenUI.kanske(); }, 500); }
 }
-UI.sattRes = function (id, g) { if (FT.KrigUI) FT.KrigUI.rapport(id, g); if (window.Pulsen && window.PulsenUI && PulsenUI.pa && id === 'riachuelo') { Pulsen.signal('sjoslag'); Pulsen.steg('Riachuelo', 'vid'); } var gammal = spar.res[id]; if (!gammal || !gammal.del3 || RANG[g] > RANG[gammal.grad]) spar.res[id] = { grad: g, niva: spar.niva, del3: true }; spara(); };
-UI.sparaRes = function (id, g) { if (FT.KrigUI) FT.KrigUI.rapport(id, g); if (window.Pulsen && window.PulsenUI && PulsenUI.pa) { var sn = scenFor(id); Pulsen.signal(id === 'riachuelo_maskin' ? 'maskin' : 'marsch'); if (id === 'riachuelo_maskin') Pulsen.steg('la sala de máquinas del Yberá', 'i'); else { var mn = (sn && sn.namn) || 'marschen'; Pulsen.steg(mn.charAt(0).toLowerCase() + mn.slice(1), 'under'); } } var gammal = spar.res[id]; if (!gammal || RANG[g] > RANG[gammal.grad]) spar.res[id] = { grad: g, niva: spar.niva }; spara(); };
+UI.sattRes = function (id, g) { if (FT.KrigUI) FT.KrigUI.rapport(id, g); if (window.Pulsen && window.PulsenUI && PulsenUI.pa && id === 'riachuelo') { Pulsen.signal('sjoslag'); Pulsen.steg('Riachuelo', 'en'); } var gammal = spar.res[id]; if (!gammal || !gammal.del3 || RANG[g] > RANG[gammal.grad]) spar.res[id] = { grad: g, niva: spar.niva, del3: true }; spara(); };
+UI.sparaRes = function (id, g) { if (FT.KrigUI) FT.KrigUI.rapport(id, g); if (window.Pulsen && window.PulsenUI && PulsenUI.pa) { var sn = scenFor(id); Pulsen.signal(id === 'riachuelo_maskin' ? 'maskin' : 'marsch'); if (id === 'riachuelo_maskin') Pulsen.steg('la sala de máquinas del Yberá', 'en'); else { var mn = (sn && sn.namn) || 'marschen'; Pulsen.steg(mn.charAt(0).toLowerCase() + mn.slice(1), 'durante'); } } var gammal = spar.res[id]; if (!gammal || RANG[g] > RANG[gammal.grad]) spar.res[id] = { grad: g, niva: spar.niva }; spara(); };
 UI._test = { G: function () { return G; }, spela: spela, tryck: tryck, slutaTur: slutaTur, ledig: function () { return !las; }, cam: cam, centrera: function (q, r) { centrera(K.cx(q), K.cy(q, r)); }, valj: valj, resultat: function (g) { G.over = { grad: g, tur: G.tur }; resultat(); } };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', UI.init); else UI.init();
 })();

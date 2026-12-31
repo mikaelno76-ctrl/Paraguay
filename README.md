@@ -10,6 +10,10 @@ Det här repot är verkstaden för spelet. Här arbetar olika AI-agenter med ett
 - [AGENTS.md](AGENTS.md): reglerna för den som arbetar här. Läses först.
 - [MOMENT.md](MOMENT.md): varje moment med namn, vad spelaren gör, vilka filer som ritar det och adressen som startar just det momentet, till exempel `falttag.html?moment=kolera`.
 
+## Språk
+
+Spelet är på spanska. Lägg till `?sprak=sv` i adressen för svenska. Svenskan är källan, och den spanska versionen byggs med `node verktyg/oversatt.js`. Se [docs/SPRAK.md](docs/SPRAK.md).
+
 ## Starta spelet
 Öppna `falttag.html` (eller `index.html`, som skickar dig dit). Det är krigsskärmen: den visar var
 i kriget du står och den enda sak som ska göras härnäst. Det finns ingen öppen karta. Kriget följer

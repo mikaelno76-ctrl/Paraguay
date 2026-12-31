@@ -447,7 +447,7 @@ function ritaStrid(M, c, hz, t) {
   var sl = c.createLinearGradient(0, gy - 74 * s, 0, gy + 52 * s); sl.addColorStop(0, 'rgba(230,214,170,0)'); sl.addColorStop(0.28, 'rgba(230,214,170,' + 0.5 * d + ')'); sl.addColorStop(0.78, 'rgba(226,208,160,' + 0.5 * d + ')'); sl.addColorStop(1, 'rgba(226,208,160,0)'); c.fillStyle = sl; c.fillRect(0, gy - 74 * s, B, 126 * s);
   // laddstocken: en mätare över linjen
   var bw = 90 * s; c.fillStyle = 'rgba(0,0,0,0.5)'; U.rund(c, fx - bw + 20 * s, gy - 62 * s, bw, 8 * s, 4); c.fill(); c.fillStyle = b.laddat ? '#d9584a' : '#9fbf5a'; U.rund(c, fx - bw + 20 * s, gy - 62 * s, Math.max(3, bw * (b.laddat ? 1 : b.ladd)), 8 * s, 4); c.fill();
-  c.fillStyle = '#2a2010'; c.font = Math.max(10.5, 12 * s) + 'px Georgia, serif'; c.textAlign = 'right'; c.fillText(b.laddat ? 'laddat' : 'recargan', fx + 20 * s, gy - 67 * s);
+  c.fillStyle = '#2a2010'; c.font = Math.max(10.5, 12 * s) + 'px Georgia, serif'; c.textAlign = 'right'; c.fillText(b.laddat ? 'cargado' : 'recargan', fx + 20 * s, gy - 67 * s);
   M.status(b.anfall ? '¡A la carga!' : 'Esperar el polvo');
 }
 function rita(M, c) {

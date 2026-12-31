@@ -209,7 +209,7 @@ function prognos() {
   $('l-prognos').innerHTML = '<div class="m-rubrik">La corazonada del cirujano</div>' +
     risk('Fiebre', B.feber, 0.25, 1.3) + risk('Sarampión', B.mass, 0.12, 1.1) + risk('Disentería', B.dys, 0.2, 2) +
     kval('Descanso', B.vila, 0.35, 1) + kval('Seguridad', B.sak, 0.25, 0.95) + kval('Pasto', B.bete, 0.25, 1) + (S.blot ? '<div class="m-liten">La ropa está mojada esta noche. ' + (antal('tork') ? 'Hay tendederos.' : 'No hay tendederos colocados.') + '</div>' : '');
-  var k = $('l-klar'); k.disabled = n < krav; k.textContent = n < krav ? 'Coloca: ' + (krav - n) + ' alojamiento' + (krav - n > 1 ? 'ar' : '') + ' más' : foreSlag ? 'El campamento está listo' : 'Acampar para la noche';
+  var k = $('l-klar'); k.disabled = n < krav; k.textContent = n < krav ? 'Coloca: ' + (krav - n) + ' alojamiento' + (krav - n > 1 ? 's' : '') + ' más' : foreSlag ? 'El campamento está listo' : 'Acampar para la noche';
 }
 function giltig(K, typ, x, y, L2) {
   var t = K.t[y * K.W + x];
@@ -378,7 +378,7 @@ function ritaLager() {
   c.strokeStyle = '#ffe7a8'; c.lineWidth = 2; var ux = K.vind[0], uy = K.vind[1], l = Math.hypot(ux, uy); ux /= l; uy /= l;
   c.beginPath(); c.moveTo(vx - ux * rr, vy - uy * rr); c.lineTo(vx + ux * rr, vy + uy * rr); c.stroke();
   c.beginPath(); c.moveTo(vx + ux * rr, vy + uy * rr); c.lineTo(vx + ux * rr * 0.35 - uy * rr * 0.4, vy + uy * rr * 0.35 + ux * rr * 0.4); c.lineTo(vx + ux * rr * 0.35 + uy * rr * 0.4, vy + uy * rr * 0.35 - ux * rr * 0.4); c.closePath(); c.fillStyle = '#ffe7a8'; c.fill();
-  c.fillStyle = '#ffe7a8'; c.font = 'bold ' + Math.max(8, cs * 0.2) + 'px Arial'; c.textAlign = 'center'; c.fillText('vind', vx, vy + rr + 12);
+  c.fillStyle = '#ffe7a8'; c.font = 'bold ' + Math.max(8, cs * 0.2) + 'px Arial'; c.textAlign = 'center'; c.fillText('viento', vx, vy + rr + 12);
 }
 
 // ═════════ Ritning: kartan över vägen ═════════

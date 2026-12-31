@@ -76,7 +76,7 @@ function tid(n) {
 // ═════════ Kriget går vidare ═════════
 function efterSteg(nod, spelad) {
   if (pulsPa() && !spelad) {
-    Pulsen.steg(K.manad(nod) || K.info(nod.id).namn, 'i');
+    Pulsen.steg(K.manad(nod) || K.info(nod.id).namn, 'en');
   }
   if (S.slut) slutNatt(); else tid(K.nu(S));
   samtal = null; hoppar = false;

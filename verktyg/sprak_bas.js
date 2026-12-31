@@ -1,10 +1,10 @@
 // Gemensamt för språkverktygen: hittar varje text som spelaren kan få se i koden.
 // En sträng delas upp i bitar: HTML-taggar lämnas i fred, texten mellan dem är en bit, och title/aria-label/placeholder/alt är egna bitar.
 var fs = require('fs'), path = require('path'), cp = require('child_process'), rot = path.join(__dirname, '..');
-var acorn; try { acorn = require('acorn'); } catch (e) { acorn = require(process.env.ACORN || '/home/claude/test/es/node_modules/acorn'); }
+var acorn; try { acorn = require('acorn'); } catch (e) { acorn = require('./acorn.js'); }      // MIT, se acorn_LICENSE.txt
 exports.rot = rot;
 exports.filer = function () {
-  return cp.execSync("git ls-files 'js/*.js' '*.html'", { cwd: rot }).toString().trim().split('\n').filter(function (f) { return !/^js\/lib\/|^arkiv\/|^js\/sprak|^es\//.test(f); });
+  return cp.execSync("git ls-files -co --exclude-standard 'js/*.js' '*.html'", { cwd: rot }).toString().trim().split('\n').filter(function (f) { return !/^js\/lib\/|^arkiv\/|^js\/sprak|^es\//.test(f); });
 };
 var ATTR = /\b(title|aria-label|placeholder|alt|data-tips|data-tip)="([^"]*)"/g;
 // → [{t: text, i: start, n: längd}] : bitarna i en sträng, utan inledande och avslutande blanksteg
@@ -55,3 +55,4 @@ exports.html = function (src) {      // sidans fasta text, utan skript och stilm
 };
 exports.skript = function (src) { var r = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g, m, ut = []; while ((m = r.exec(src))) if (m[1].trim()) ut.push({ i: m.index + m[0].indexOf('>') + 1, s: m[1] }); return ut; };
 exports.norm = function (t) { return String(t).toLowerCase().replace(/<[^>]*>/g, '').replace(/[^a-z0-9åäöéñáíóúü]/g, ''); };
+exports.summa = function (t) { var h = 5381, i; for (i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };

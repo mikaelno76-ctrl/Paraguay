@@ -195,6 +195,8 @@ window.GameState = {
                 }
                 this.data.covert = Object.assign({}, DEFAULT_STATE.covert, parsed.covert || {});
                 this.data.diplomacy = Object.assign({}, DEFAULT_STATE.diplomacy, parsed.diplomacy || {});
+                // Namn och beskrivningar hör till spelets språk, inte till sparfilen
+                ['provinces', 'diplomacy'].forEach(del => Object.keys(DEFAULT_STATE[del]).forEach(k => ['name', 'resources', 'desc'].concat(k === 'entrerios' ? [] : ['unrest']).forEach(f => { if (this.data[del][k] && typeof DEFAULT_STATE[del][k][f] === 'string') this.data[del][k][f] = DEFAULT_STATE[del][k][f]; })));
                 this.data.eliteSquad = Object.assign({}, DEFAULT_STATE.eliteSquad, parsed.eliteSquad || {});
                 this.data.customPolygonPoints = parsed.customPolygonPoints || {};
                 if (!Array.isArray(this.data.relics)) this.data.relics = [];

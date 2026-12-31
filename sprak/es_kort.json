@@ -97,7 +97,10 @@
   "Nu": "Ahora",
   "lyckades": "salió bien",
   "misslyckades": "fracasó",
-  "lyckades, men dyrt": "salió bien, pero caro"
+  "lyckades, men dyrt": "salió bien, pero caro",
+  "(vid": "en",
+  "(under": "durante",
+  "(i": "en"
  },
  "js/falttag/ft_lappar.js": {
   "<button class=\"mo-b\" data-l=\"ta\">Ta ": "<button class=\"mo-b\" data-l=\"ta\">Tomar ",
@@ -122,7 +125,10 @@
   "?orolig": "inquietas",
   "?farlig": "peligrosas",
   "god": "buena",
-  "godtagbar": "aceptable"
+  "godtagbar": "aceptable",
+  "?ar": "s",
+  "(vind": "viento",
+  "vind": "viento"
  },
  "js/falttag/ft_natten.js": {
   "tobaken": "el tabaco",
@@ -139,7 +145,8 @@
  "js/falttag/ft_pampan.js": {
   " timmar</div><div class=\"sg-text\">": " horas</div><div class=\"sg-text\">",
   " · dammet ": " · el polvo ",
-  "?vatten": "agua"
+  "?vatten": "agua",
+  "laddat": "cargado"
  },
  "js/falttag/ft_passagen.js": {
   "§trossen": "el cabo",
@@ -168,7 +175,10 @@
   " klar</div><h2 style=\"border:0;margin:6px 0\">": " lista</div><h2 style=\"border:0;margin:6px 0\">",
   "?igenom": "pasó",
   "(fart": "velocidad",
-  "(eldkraft": "potencia de fuego"
+  "(eldkraft": "potencia de fuego",
+  "(vid": "en",
+  "(under": "durante",
+  "(i": "en"
  },
  "js/falttag/ft_scen.js": {
   "/2 · hemma ": "/2 · en casa ",
@@ -181,9 +191,14 @@
   " (sjunker)": " (se hunde)",
   " (grund)": " (varado)",
   " · hjul −": " · ruedas −",
-  " ligger": " está"
+  " ligger": " está",
+  " ångare": " vapores"
  },
- "js/falttag/ft_sjukhus.js": {},
+ "js/falttag/ft_sjukhus.js": {
+  "snyft": "snif",
+  "?tryck": "toca",
+  "?klicka": "haz clic"
+ },
  "js/falttag/ft_tork_ui.js": {
   " plagg": " prendas",
   " av 100</b></div>": " de 100</b></div>",
@@ -205,7 +220,10 @@
   "snabbt": "rápido",
   "normalt": "normal",
   "hypotetiskt": "hipotético",
-  "ANFALL": "ATACAR"
+  "ANFALL": "ATACAR",
+  "(vid": "en",
+  "(under": "durante",
+  "(i": "en"
  },
  "js/falttag/ft_maskin_ui.js": {
   "?på": "sí",
@@ -213,10 +231,17 @@
  },
  "js/pulsen.js": {
   "steg ": "pasos ",
-  "redan ": "ya "
+  "redan ": "ya ",
+  "?i": "en",
+  "?vid": "en",
+  "vid": "en"
  },
  "falttag.html": {
-  "Stäng": "Cerrar"
+  "Stäng": "Cerrar",
+  "skiss": "boceto",
+  "utkast": "borrador",
+  "babord": "babor",
+  "styrbord": "estribor"
  },
  "js/falttag/ft_krig.js": {
   "januari": "enero",
@@ -278,7 +303,8 @@
   "grinden": "el portón"
  },
  "js/aventyr/av_bas.js": {
-  "?av": "desactivado"
+  "?av": "desactivado",
+  "simma": "nadar"
  },
  "js/falttag/ft_kolera.js": {
   "1:a": "1.ª",
@@ -315,5 +341,40 @@
  "js/falttag/ft_krut.js": {
   "klockrepet": "la cuerda",
   "grinden": "el portón"
+ },
+ "js/falttag/ft_jakt.js": {
+  "rep": "cuerda"
+ },
+ "js/narstrid/elite_melee_visual_overhaul_v5.js": {
+  "intakt": "intacto",
+  "Intakt": "Intacto"
+ },
+ "js/narstrid/elite_melee_combat.js": {
+  "(miss": "falló"
+ },
+ "js/data/data_trupper.js": {
+  "inspirerande": "inspirador",
+  "envis": "obstinado",
+  "centraliserad_kommando": "mando_centralizado",
+  "aggressiv": "agresivo",
+  "flodkrigare": "guerrero_del_río",
+  "offensiv": "ofensivo",
+  "djungleexpert": "experto_en_la_selva",
+  "stridskonst_kenjutsu": "kenjutsu",
+  "metodisk": "metódico",
+  "disciplin": "disciplina",
+  "kavallerist": "jinete",
+  "defensiv": "defensivo",
+  "partisan": "guerrillero",
+  "snabb": "rápido"
+ },
+ "js/sidor/storkarta.js": {
+  "avvaktar": "a la espera"
+ },
+ "elitsoldater_trupper.html": {
+  "och": "y"
+ },
+ "teknologi_industri.html": {
+  "och": "y"
  }
 }

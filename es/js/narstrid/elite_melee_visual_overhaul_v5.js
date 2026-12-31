@@ -361,7 +361,7 @@ window.EliteMelee = window.EliteMelee || {};
       if (inj.headSevered) trauma.push('halshuggning');
       if (inj.spineSnapped) trauma.push('espalda rota');
       if (inj.disemboweled) trauma.push('tripas');
-      if (!trauma.length) trauma.push('intakt');
+      if (!trauma.length) trauma.push('intacto');
       setText('mk-en-trauma', trauma.join(', '));
     },
 

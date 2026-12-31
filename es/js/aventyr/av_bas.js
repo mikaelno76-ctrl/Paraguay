@@ -422,10 +422,10 @@ AV.sattKval = function (k, spara) {
 };
 AV.styrning = function (id) {
   var t = AV.PEK ? {
-    flod: [['Pulgar izquierdo', 'simma'], ['Sumergirse', 'mantén apretado, suelta para subir'], ['Cuchillo', 'cortar; toca rápido cuando te agarren'], ['Impulso', 'más rápido, pero salpica']],
+    flod: [['Pulgar izquierdo', 'nadar'], ['Sumergirse', 'mantén apretado, suelta para subir'], ['Cuchillo', 'cortar; toca rápido cuando te agarren'], ['Impulso', 'más rápido, pero salpica']],
     skytte: [['Pulgar izquierdo', 'caminar; arrastra lejos para correr'], ['Pulgar derecho', 'mirar alrededor'], ['Disparar', 'arrastra el botón para apuntar al mismo tiempo'], ['Arma', 'cambiar de arma'], ['Cargar', 'recargar']]
   } : {
-    flod: [['W A S D o flechas', 'simma'], ['Barra espaciadora', 'mantén apretada para sumergirte'], ['F o clic izquierdo', 'cortar con el cuchillo; aprieta rápido cuando te agarren'], ['Mayúsculas', 'nadar con impulso, pero salpica']],
+    flod: [['W A S D o flechas', 'nadar'], ['Barra espaciadora', 'mantén apretada para sumergirte'], ['F o clic izquierdo', 'cortar con el cuchillo; aprieta rápido cuando te agarren'], ['Mayúsculas', 'nadar con impulso, pero salpica']],
     skytte: [['W A S D', 'caminar'], ['Mayúsculas', 'spring'], ['El ratón', 'mirar y disparar, botón derecho para apuntar'], ['1 a 4 o la rueda', 'cambiar de arma'], ['R', 'recargar']]
   };
   var l = t[id === 'flod' ? 'flod' : 'skytte'];

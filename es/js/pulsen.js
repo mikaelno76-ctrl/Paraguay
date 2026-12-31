@@ -113,7 +113,7 @@ function skapa(opt) {
     var L = lage().ledare;
     S.ledare = L;
     if (L && L !== S.tro) {
-      S.hist.push({ m: S.moment, et: S.etikett || ('pasos ' + S.moment), prep: S.prep || 'vid', fran: S.tro, till: L });
+      S.hist.push({ m: S.moment, et: S.etikett || ('pasos ' + S.moment), prep: S.prep || 'en', fran: S.tro, till: L });
       if (S.hist.length > K.MAXHIST) S.hist.shift();
       S.tro = L;
     }
@@ -136,7 +136,7 @@ function skapa(opt) {
   // prep är prepositionen som passar etiketten i avslöjandet: 'vid Curupayty', 'i mars 1866', 'under marschen'.
   P.steg = function (etikett, prep) {
     S.moment++;
-    if (etikett) { S.etikett = etikett; S.prep = prep || (/^(januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december) /.test(etikett) ? 'i' : 'vid'); }
+    if (etikett) { S.etikett = etikett; S.prep = prep || (/^(januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december) /.test(etikett) ? 'en' : 'en'); }
     uppdateraTro();
     spara();
     return S.moment;
@@ -251,7 +251,7 @@ function skapa(opt) {
     if (!h.length) {
       ut.push('Lograste ser un enigma hasta el final. El juego lo adivinó todo y nunca te entendió, lo que ya es una especie de victoria.');
     } else {
-      ut.push((h[0].m <= 2 || !h[0].et ? 'Desde el principio' : 'Ya en ' + (h[0].prep || 'vid') + ' ' + h[0].et) + ' creímos que eras ' + ROLL[h[0].till] + '.');
+      ut.push((h[0].m <= 2 || !h[0].et ? 'Desde el principio' : 'Ya en ' + (h[0].prep || 'en') + ' ' + h[0].et) + ' creímos que eras ' + ROLL[h[0].till] + '.');
       for (var i = 1; i < h.length; i++) {
         ut.push('Eso creímos hasta ' + h[i].et + '. Luego ' + VANDNING[h[i].till] + ', y tuvimos que pensarlo otra vez. Ahora eras ' + ROLL[h[i].till] + '.');
       }
@@ -266,7 +266,7 @@ function skapa(opt) {
       if (tva.length) t += ' ' + (tva.length === 1 ? 'Uno de ellos' : tva.length + ' de ellos') + ' vino dos veces y se fue las dos con las manos vacías.';
       ut.push(t);
     }
-    if (S.brev.brutet && !S.brev.krigetSlut) ut.push('Y rompiste el sello antes de tiempo, ' + (S.brev.etikett ? 'ya ' + (S.brev.prep || 'vid') + ' ' + S.brev.etikett : 'en plena guerra') + '. Eso también dice algo de ti.');
+    if (S.brev.brutet && !S.brev.krigetSlut) ut.push('Y rompiste el sello antes de tiempo, ' + (S.brev.etikett ? 'ya ' + (S.brev.prep || 'en') + ' ' + S.brev.etikett : 'en plena guerra') + '. Eso también dice algo de ti.');
     return ut;
   };
 

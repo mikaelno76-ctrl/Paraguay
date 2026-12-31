@@ -99,7 +99,7 @@ var NODER = {
     text: function (S) { return [(S.bytt ? 'Arrancas un pedazo con el cuchillo y dejas un botón en la grieta. Parece una tontería. También parece que alguien mira, y asiente. ' : S.honung ? 'Arrancas un pedazo con el cuchillo. Las abejas no se despiertan. Otra cosa sí. ' : '') + 'Después el monte se abre en un claro, no más grande que una habitación. En el medio hay un tocón, y sobre el tocón hojas secas de tabaco y una calabaza vacía. Alguien ya dejó cosas aquí antes.',
       'Del otro lado del tocón, justo donde termina la luz del farol, arde la brasa de un cigarro. Debajo de la brasa adivinas el ala de un sombrero de paja, a la altura de la cintura.', 'El silbido ha callado. Todo lo demás también.']; },
     val: [{ t: 'Poner los regalos en el tocón, y dar las gracias', liten: function (S) { return 'Llevas ' + rakna(gavor(S).map(function (g) { return GNAMN[g]; })) + '.'; }, om: function (S) { return gavor(S).length > 0; }, till: 'gava' },
-      { t: 'Decir: no traigo nada. Pero ruego por mis hombres', om: function (S) { return gavor(S).length === 0; }, till: 'tomhant' },
+      { t: 'Decir: no traigo nada. Pero pido por mis hombres', om: function (S) { return gavor(S).length === 0; }, till: 'tomhant' },
       { t: 'Burlarse de él: sal de ahí, ladronzuelo', gor: function (S) { brott(S, 'hana'); }, till: 'morker' },
       { t: 'Decir su nombre, y ordenarle que devuelva la patrulla', gor: function (S) { brott(S, 'namn'); }, till: 'morker' },
       { t: 'Levantar el fusil', om: function (S) { return S.gevar; }, gor: function (S) { brott(S, 'gevar'); }, till: 'morker' }]

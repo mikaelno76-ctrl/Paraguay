@@ -284,7 +284,7 @@ window.EliteMelee = window.EliteMelee || {};
         _resolveHeroHit: function (atk) {
             const hero = this.hero, e = this.enemy, move = atk.move;
             const dist = e.x - hero.x;
-            if (dist > move.range) { this.addFloat(hero.x + 60, hero.y - 250, 'miss', '#9e9e9e', 15); return; }
+            if (dist > move.range) { this.addFloat(hero.x + 60, hero.y - 250, 'falló', '#9e9e9e', 15); return; }
 
             // ── Knä i skrevet på en conquistador: det finns ingenting där ──
             if (move.v === 'knee_groin' && e.type === 'skeleton') {

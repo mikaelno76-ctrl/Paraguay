@@ -167,7 +167,7 @@ function rita() {
     var bx = cw - 40, by = ch * 0.2, bh = ch * 0.5; c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillRect(bx, by, 22, bh);
     c.fillStyle = 'rgba(110,200,110,0.35)'; c.fillRect(bx, by + bh * (1 - 0.9), 22, bh * 0.6);
     c.fillStyle = J.spann > 0.9 ? '#d0604a' : J.spann < 0.3 ? '#d9b44a' : '#8fe07a'; var yS = by + bh * (1 - Math.min(1, J.spann)); c.fillRect(bx - 4, yS - 3, 30, 6);
-    c.fillStyle = '#fff2cf'; c.font = '11px Arial'; c.textAlign = 'center'; c.fillText('rep', bx + 11, by + bh + 14);
+    c.fillStyle = '#fff2cf'; c.font = '11px Arial'; c.textAlign = 'center'; c.fillText('cuerda', bx + 11, by + bh + 14);
   }
   c.fillStyle = 'rgba(0,0,0,0.55)'; var mw = Math.min(cw - 20, 560); c.fillRect((cw - mw) / 2, ch - 34, mw, 26);
   c.fillStyle = '#fff2cf'; c.font = Math.max(12, Math.min(15, cw / 50)) + 'px Georgia'; c.textAlign = 'center'; c.fillText(J.meddelande, cw / 2, ch - 16);
