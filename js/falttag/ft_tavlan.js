@@ -6,6 +6,8 @@
 'use strict';
 var FT = window.FT, Mo = FT.Mo, U = Mo.U, NYCKEL = 'falttag_tavlan_v1', BB = 960, BH = 600;
 function sparad() { try { return localStorage.getItem(NYCKEL); } catch (e) { return null; } }
+// kritan och svampen hörs så länge handen rör sig, drag för drag
+function hors(M, k, s) { var S = M.s, L = M.ljud; if (!L.start()) return; if (!S.hand || S.handAc !== L.ac()) { S.hand = window.LJUD.hand(L.ac(), L.ut()); S.handAc = L.ac(); S.hand.vol = 0.16; S.hand.svampvol = 0.15; } S.hand.lage(k, s); }
 function krita(c, x1, y1, x2, y2, w, r) {          // ett kritstreck: flera tunna, lite ojämna linjer
   c.lineCap = 'round';
   for (var i = 0; i < 3; i++) { c.strokeStyle = 'rgba(244,241,231,' + (0.34 + 0.3 * r()) + ')'; c.lineWidth = w * (0.5 + 0.5 * r()); c.beginPath(); c.moveTo(x1 + (r() - 0.5) * w * 0.5, y1 + (r() - 0.5) * w * 0.5); c.lineTo(x2 + (r() - 0.5) * w * 0.5, y2 + (r() - 0.5) * w * 0.5); c.stroke(); }
@@ -44,7 +46,7 @@ var DEF = {
   pa: function (M, p) { var g = M.s.g; if (!g) return null; var x = (p.x - g.x) / g.b * BB, y = (p.y - g.y) / g.h * BH; return x < 0 || y < 0 || x > BB || y > BH ? null : [x, y]; },
   dra: function (M, p, nere) {
     var S = M.s; if (!nere) { S.sist = null; return; } var q = DEF.pa(M, p); if (!q) { S.sist = null; return; } if (!S.sist) { S.sist = q; return; }
-    var c = S.duk.getContext('2d'); if (S.verktyg === 'krita') { krita(c, S.sist[0], S.sist[1], q[0], q[1], 6, S.r); if (S.ritat % 5 === 0) M.ljud.brus(0.05, 3200 + 600 * S.r(), 3, 0.03); } else { svamp(c, S.sist[0], S.sist[1], q[0], q[1], 54); if (S.ritat % 8 === 0) M.ljud.brus(0.12, 500, 0.6, 0.04, 0, 'lowpass'); }
+    var c = S.duk.getContext('2d'); if (S.verktyg === 'krita') { krita(c, S.sist[0], S.sist[1], q[0], q[1], 6, S.r); hors(M, 1, 0); } else { svamp(c, S.sist[0], S.sist[1], q[0], q[1], 54); hors(M, 0, 1); }
     S.sist = q; S.ritat++;
   },
   upp: function (M) { M.s.sist = null; },

@@ -18,14 +18,12 @@ var VIND = { x: -0.7, y: 0.45 };
 var A = null;
 function ljudStart() {
   if (A || !ljudPa || TEST) return;
-  var ac; try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
-  var m = ac.createGain(); m.gain.value = 0.8; m.connect(ac.destination);
+  var ac = window.LJUD.ctx(); if (!ac) return;
+  var m = ac.createGain(); m.gain.value = 0.8; m.connect(window.LJUD.ut(ac));
   var len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0); for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
   A = { ac: ac, m: m, brus: buf, nasta: {}, syrsa: 0, groda: 0, klocka: 0 };
   // vattnet mot skrovet
-  var s = ac.createBufferSource(); s.buffer = buf; s.loop = true; var f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 420; var g = ac.createGain(); g.gain.value = 0.05;
-  var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 0.17; lg.gain.value = 0.025; lfo.connect(lg); lg.connect(g.gain); lfo.start();
-  s.connect(f); f.connect(g); g.connect(m); s.start();
+  window.LJUD.varm(ac, ['kanon', 'kreve', 'plask0', 'plask1']); var v = window.LJUD.vav(ac, 'flod', m, 3000); v.g.gain.value = 0.012;
 }
 function ut(node, pan) { var p = A.ac.createStereoPanner ? A.ac.createStereoPanner() : null; if (p) { p.pan.value = klamp(pan || 0, -1, 1); node.connect(p); p.connect(A.m); } else node.connect(A.m); }
 function brus(t0, dur, typ, fq, q, vol, pan, svep) {
@@ -44,20 +42,16 @@ function klockljud(n, pan, djup) {
   for (var i = 0; i < n; i++) { var t0 = t + i * 0.22; ton(t0, f, djup ? 3.5 : 1.1, djup ? 0.05 : 0.09, 'sine', pan); ton(t0, f * 2.76, djup ? 2 : 0.6, djup ? 0.02 : 0.035, 'sine', pan); ton(t0, f * 5.4, 0.3, 0.015, 'sine', pan); }
 }
 function small(kraft, pan) {
-  if (!A) return; var t = A.ac.currentTime;
-  brus(t, 0.5 + kraft * 0.5, 'bandpass', 700, 1.2, 0.25 + 0.4 * kraft, pan, 300);
-  ton(t, 70, 0.5, 0.3 * (0.5 + kraft), 'sine', pan, 35);
-  ton(t + 0.05, 150, 0.7, 0.06, 'sawtooth', pan, 90);
-  for (var i = 0; i < 4 + kraft * 6; i++) brus(t + 0.05 + Math.random() * 0.4, 0.06, 'highpass', 2500, 0.7, 0.08, pan);
+  if (A) window.LJUD.slag(A.ac, 'kreve', 0.24 + 0.28 * kraft, { dit: A.m, pan: pan, takt: 0.98 - 0.2 * kraft });
 }
 function kanonljud(pan, flygReal) {
   if (!A) return; var t = A.ac.currentTime; pan = klamp(pan, -1, 1);
-  brus(t, 0.9, 'lowpass', 180, 0.7, 0.45, pan, 60); ton(t, 55, 0.6, 0.35, 'sine', pan, 30); brus(t + 0.02, 0.3, 'bandpass', 900, 0.6, 0.1, pan, 300);
+  window.LJUD.slag(A.ac, 'kanon', 0.36, { dit: A.m, pan: pan });
   var fl = Math.max(0.3, flygReal || 0.6); ton(t + 0.15, 1500, fl, 0.025, 'sine', 0, 520);
 }
 function skrapljud(pan) { if (!A) return; var t = A.ac.currentTime; brus(t, 0.8, 'bandpass', 1400, 3, 0.12, pan, 500); ton(t, 210, 0.7, 0.03, 'sawtooth', pan, 160); }
 function grundljud(kraft, pan) { if (!A) return; var t = A.ac.currentTime; brus(t, 1.4, 'lowpass', 260, 1, 0.3 + kraft * 0.3, pan, 90); ton(t + 0.2, 120, 1.0, 0.04, 'sawtooth', pan, 70); }
-function plask(pan) { if (!A) return; var t = A.ac.currentTime; brus(t, 1.6, 'lowpass', 1800, 0.8, 0.3, pan, 200); brus(t + 0.3, 2.5, 'bandpass', 500, 0.6, 0.12, pan, 150); }
+function plask(pan) { if (A) window.LJUD.slag(A.ac, window.LJUD.en('plask'), 0.3, { dit: A.m, pan: pan, takt: 0.66 + Math.random() * 0.12 }); }
 function ljudRam(dt) {
   if (!A || !K) return; var ac = A.ac, t = ac.currentTime;
   if (ac.state === 'suspended') return;

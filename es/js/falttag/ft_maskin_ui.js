@@ -19,12 +19,12 @@ var PAN = { eld: -0.8, panna: -0.4, pump: -0.15, cyl: 0.25, glid: 0.5, vev: 0.85
 var A = null;
 function ljudStart() {
   if (A) { if (A.ac.state === 'suspended') A.ac.resume(); return; }
-  var ac; try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+  var ac = window.LJUD.ctx(); if (!ac) return;
   var n = ac.sampleRate * 2, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), last = 0;
   for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; d[i] = w; }
   var bb = ac.createBuffer(1, n, ac.sampleRate), dd = bb.getChannelData(0);
   for (i = 0; i < n; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; dd[i] = last * 3.5; }
-  var master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination);
+  var master = ac.createGain(); master.gain.value = 0.9; master.connect(window.LJUD.ut(ac));
   function slinga(buf, typ, f, q, pan) {
     var s = ac.createBufferSource(); s.buffer = buf; s.loop = true;
     var fl = ac.createBiquadFilter(); fl.type = typ; fl.frequency.value = f; fl.Q.value = q;

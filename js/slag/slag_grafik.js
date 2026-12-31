@@ -454,8 +454,7 @@ window.SlagVignette = {
 
     initAudio: function() {
         if (!this.audioCtx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (AC) this.audioCtx = new AC();
+            this.audioCtx = window.LJUD.ctx();
         }
         if (this.audioCtx && this.audioCtx.state === 'suspended') this.audioCtx.resume();
     },
@@ -466,41 +465,12 @@ window.SlagVignette = {
             if (!this.audioCtx) return;
             const now = this.audioCtx.currentTime;
 
+            // Smällarna räknas fram i js/ljudbas.js
+            const J = window.LJUD, ac = this.audioCtx, ut = J.ut(ac);
             if (kind === 'cannon') {
-                // Tungt dovt kanondunder + ekande rullning
-                const osc = this.audioCtx.createOscillator();
-                const g = this.audioCtx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(95, now);
-                osc.frequency.exponentialRampToValueAtTime(22, now + 0.65);
-                g.gain.setValueAtTime(0.55, now);
-                g.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
-                osc.connect(g); g.connect(this.audioCtx.destination);
-                osc.start(now); osc.stop(now + 0.72);
-
-                const len = Math.floor(this.audioCtx.sampleRate * 0.55);
-                const buf = this.audioCtx.createBuffer(1, len, this.audioCtx.sampleRate);
-                const d = buf.getChannelData(0);
-                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.audioCtx.sampleRate * 0.18));
-                const n = this.audioCtx.createBufferSource(); n.buffer = buf;
-                const f = this.audioCtx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 340;
-                const ng = this.audioCtx.createGain(); ng.gain.value = 0.5;
-                n.connect(f); f.connect(ng); ng.connect(this.audioCtx.destination);
-                n.start(now);
+                J.slag(ac, 'kanon', 0.36);
             } else if (kind === 'volley') {
-                // Knattrande muskötsalva (flera skott tätt inpå varandra)
-                for (let s = 0; s < 6; s++) {
-                    const t0 = now + s * 0.035 + Math.random() * 0.02;
-                    const len = Math.floor(this.audioCtx.sampleRate * 0.14);
-                    const buf = this.audioCtx.createBuffer(1, len, this.audioCtx.sampleRate);
-                    const d = buf.getChannelData(0);
-                    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.audioCtx.sampleRate * 0.04));
-                    const n = this.audioCtx.createBufferSource(); n.buffer = buf;
-                    const f = this.audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 820 + Math.random() * 300;
-                    const ng = this.audioCtx.createGain(); ng.gain.value = 0.22;
-                    n.connect(f); f.connect(ng); ng.connect(this.audioCtx.destination);
-                    n.start(t0);
-                }
+                J.slag(ac, J.en('salva'), 0.32);
             } else if (kind === 'bugle') {
                 // Kort signalhorn / trumpetstöt vid anfall eller kavallerichock
                 const notes = [293.66, 440.0, 587.33];
@@ -513,23 +483,12 @@ window.SlagVignette = {
                     const f = this.audioCtx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1100;
                     g.gain.setValueAtTime(0.12, t0);
                     g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.22);
-                    osc.connect(f); f.connect(g); g.connect(this.audioCtx.destination);
+                    osc.connect(f); f.connect(g); g.connect(ut);
                     osc.start(t0); osc.stop(t0 + 0.24);
                 });
             } else if (kind === 'hooves') {
                 // Dova hovslag i marken
-                for (let h = 0; h < 8; h++) {
-                    const t0 = now + h * 0.11;
-                    const osc = this.audioCtx.createOscillator();
-                    const g = this.audioCtx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(110 + (h % 2) * 25, t0);
-                    osc.frequency.exponentialRampToValueAtTime(40, t0 + 0.06);
-                    g.gain.setValueAtTime(0.18, t0);
-                    g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.07);
-                    osc.connect(g); g.connect(this.audioCtx.destination);
-                    osc.start(t0); osc.stop(t0 + 0.08);
-                }
+                for (let h = 0; h < 8; h++) J.slag(ac, 'hov', 0.26 - 0.04 * (h % 2), { t0: h * 0.11 + Math.random() * 0.015, takt: [1, 1.14, 0.92, 1.06][h % 4] });
             }
         } catch (e) {}
     },

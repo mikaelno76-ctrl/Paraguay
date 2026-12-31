@@ -19,20 +19,20 @@ var ZON = { eld: 'kanonerna', fart: 'skovelhjulet', man: 'rodret' };
 var A = null;
 function ljudStart() {
   if (A || !ljudPa || TEST) return;
-  var ac; try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
-  var m = ac.createGain(); m.gain.value = 0.85; m.connect(ac.destination);
+  var ac = window.LJUD.ctx(); if (!ac) return;
+  var m = ac.createGain(); m.gain.value = 0.85; m.connect(window.LJUD.ut(ac));
   var len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0); for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
   A = { ac: ac, m: m, brus: buf };
-  var s = ac.createBufferSource(); s.buffer = buf; s.loop = true; var f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 380; var g = ac.createGain(); g.gain.value = 0.045; s.connect(f); f.connect(g); g.connect(m); s.start();
+  window.LJUD.varm(ac, ['kanon', 'kreve', 'plask0', 'plask1']); var v = window.LJUD.vav(ac, 'flod', m, 3000); v.g.gain.value = 0.01;
 }
 function ut(node, pan) { var p = A.ac.createStereoPanner ? A.ac.createStereoPanner() : null; if (p) { p.pan.value = klamp(pan || 0, -1, 1); node.connect(p); p.connect(A.m); } else node.connect(A.m); }
 function brus(t0, dur, typ, fq, q, vol, pan, svep) { var ac = A.ac, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = A.brus; f.type = typ; f.frequency.setValueAtTime(fq, t0); if (svep) f.frequency.exponentialRampToValueAtTime(svep, t0 + dur); f.Q.value = q; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + Math.min(0.02, dur / 4)); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); s.connect(f); f.connect(g); ut(g, pan); s.start(t0, Math.random()); s.stop(t0 + dur + 0.05); }
 function ton(t0, fq, dur, vol, typ, pan, till) { var ac = A.ac, o = ac.createOscillator(), g = ac.createGain(); o.type = typ || 'sine'; o.frequency.setValueAtTime(fq, t0); if (till) o.frequency.exponentialRampToValueAtTime(till, t0 + dur); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); o.connect(g); ut(g, pan); o.start(t0); o.stop(t0 + dur + 0.05); }
 function avstVol(x, y) { var s = W(x, y), d = Math.hypot(s[0] - cw / 2, s[1] - ch / 2) / Math.max(cw, ch); return klamp(1.2 - d, 0.15, 1); }
 function panOf(x, y) { var s = W(x, y); return klamp(s[0] / cw * 2 - 1, -1, 1); }
-function kanonljud(x, y, n, tung) { if (!A) return; var t = A.ac.currentTime, v = avstVol(x, y), p = panOf(x, y); for (var i = 0; i < n; i++) { var t0 = t + i * 0.09 + Math.random() * 0.05; brus(t0, 1.1, 'lowpass', tung ? 160 : 220, 0.7, 0.4 * v, p, 50); ton(t0, tung ? 48 : 60, 0.7, 0.3 * v, 'sine', p, 28); } }
-function plaskljud(x, y) { if (!A) return; var t = A.ac.currentTime; brus(t, 0.8, 'lowpass', 1300, 0.8, 0.12 * avstVol(x, y), panOf(x, y), 260); }
-function kraschljud(x, y, kraft) { if (!A) return; var t = A.ac.currentTime, v = avstVol(x, y), p = panOf(x, y); brus(t, 0.6 + kraft * 0.4, 'bandpass', 650, 1.1, (0.3 + 0.3 * kraft) * v, p, 260); ton(t, 70, 0.5, 0.3 * v, 'sine', p, 35); for (var i = 0; i < 5; i++) brus(t + Math.random() * 0.3, 0.06, 'highpass', 2600, 0.7, 0.07 * v, p); }
+function kanonljud(x, y, n, tung) { if (!A) return; var v = avstVol(x, y), p = panOf(x, y); for (var i = 0; i < n; i++) window.LJUD.slag(A.ac, 'kanon', 0.36 * v, { dit: A.m, pan: p, t0: i * 0.09 + Math.random() * 0.05, takt: (tung ? 0.82 : 1.05) + Math.random() * 0.1 }); }
+function plaskljud(x, y) { if (A) window.LJUD.slag(A.ac, window.LJUD.en('plask'), 0.2 * avstVol(x, y), { dit: A.m, pan: panOf(x, y), takt: 0.75 + Math.random() * 0.2 }); }
+function kraschljud(x, y, kraft) { if (A) window.LJUD.slag(A.ac, 'kreve', (0.24 + 0.24 * kraft) * avstVol(x, y), { dit: A.m, pan: panOf(x, y), takt: 0.95 - 0.2 * kraft }); }
 function klocka(n, pan) { if (!A) return; var t = A.ac.currentTime; for (var i = 0; i < n; i++) { ton(t + i * 0.22, 1320, 1, 0.08, 'sine', pan); ton(t + i * 0.22, 3640, 0.5, 0.03, 'sine', pan); } }
 function hurra(x, y) { if (!A) return; var t = A.ac.currentTime; for (var i = 0; i < 6; i++) brus(t + i * 0.12, 0.5, 'bandpass', 500 + Math.random() * 400, 2, 0.08 * avstVol(x, y), panOf(x, y), 380); }
 

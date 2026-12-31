@@ -237,6 +237,7 @@ Allt tal i fälttåget utom närstriden (Elite Melee har egna röster i `ljud/ro
 | `ft_karta.js` | Målar slagfältet |
 | `ft_enheter.js` | Ritar förbanden och flaggorna |
 | `ft_ljud.js` | Ljud, syntetiserat (inga ljudfiler) |
+| `../ljudbas.js` | Ljudverkstaden: räknar fram regn, bäck, hav, eld, syrsor, krita, skott och kanoner, och är den gemensamma utgången för spelets ljud |
 | `ft_ui.js` | Skärmarna, kameran, pekstyrningen, animationerna |
 | `ft_marsch.js`, `ft_marsch_ui.js` | Logistikmarschen och lägret |
 | `ft_tork.js`, `ft_tork_ui.js` | Verkstaden för torkställningar |
