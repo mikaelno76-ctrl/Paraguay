@@ -67,7 +67,7 @@ function status() {
     '<div class="m-stor"><b>' + tal(S.friska) + '</b> friska <span class="m-sjuk">' + tal(sj) + ' sjuka</span></div>' +
     '<div class="m-liten">feber ' + tal(S.feber) + ' · mässling ' + tal(S.massling) + ' · dysenteri ' + tal(S.dys) + '</div>' +
     '<div class="m-barer"><span>Trötthet</span>' + bar(S.trott, tf) + '<span>Moral</span>' + bar(S.moral, mf) + '</div>' +
-    '<div class="m-liten">Boskap ' + tal(S.boskap) + ' (' + (rack > 60 ? 'gott om' : rack + ' dagar') + ') · mate ' + S.yerba + ' dagar · silver ' + S.silver + ' · vårdare ' + S.vardare + '</div>' +
+    '<div class="m-liten">Boskap ' + tal(S.boskap) + ' (' + (rack > 60 ? 'gott om' : rack + (rack === 1 ? ' dag' : ' dagar')) + ') · mate ' + S.yerba + (S.yerba === 1 ? ' dag' : ' dagar') + ' · silver ' + S.silver + ' · vårdare ' + S.vardare + '</div>' +
     '<div class="m-liten">' + Math.round(S.km) + ' av ' + M.malKm(S) + ' km · ' + (S.vidFlod ? 'står vid ' + S.vidFlod.namn : 'nästa hinder: ' + h.namn + ' om ' + Math.max(0, Math.round(h.km - S.km)) + ' km') + ' · behövs ≈ ' + Math.round(kvar / dagar) + ' km/dag</div>' +
     '<div class="m-liten">Milisen i trakten: ' + hot + ' · döda ' + tal(S.doda) + ' · kvarlämnade ' + tal(S.lamnade) + ' · borta ' + tal(S.desert) + ' · <b>stridsvärde ' + tal(M.stridsvarde(S)) + '</b></div>';
 }

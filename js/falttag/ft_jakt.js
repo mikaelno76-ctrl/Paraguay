@@ -42,7 +42,7 @@ JA.steg = function (dt) {
     if (J.kaj.length < 3 && rnd() < dt * 0.35) J.kaj.push(nyKajman());
     if (J.kast) {
       J.kast.t += dt;
-      if (J.kast.t > 1.1) { J.kast = null; J.fas = 'sok'; medd('Lazon kastades för sent och föll platt i vattnet.'); ljud('fel'); }
+      if (J.kast.t > 1.1) { J.kast = null; J.fas = 'sok'; medd('Lazon kastades för sent och föll platt i vattnet.'); ljud('fel'); knappar(); }
     }
   } else if (J.fas === 'drag') {
     var drag = 0.25 + 0.35 * Math.max(0, Math.sin(J.tid * 2.3)) + (rnd() < dt * 2 ? 0.6 : 0);
@@ -64,11 +64,11 @@ function slapp(t) { J.kaj = J.kaj.filter(function (k) { return k !== J.mal; }); 
 function avsluta() {
   if (J.slut) return; J.slut = true; J.fas = 'slut';
   var s = J.stat, rad = [];
-  rad.push('Facklan bländade ' + s.blandade + (s.blandade === 1 ? ' kajman' : ' kajmaner') + (s.tappadeLjus ? ', men tappade ljuset ' + s.tappadeLjus + ' gånger' : '') + '.');
-  rad.push('Lazon kastades ' + s.kast + ' gånger och satt ' + s.satt + '.');
-  rad.push('Fisgan stöttes ' + s.fisga + ' gånger och träffade ' + s.fisgaTraff + '.');
+  rad.push('Facklan bländade ' + s.blandade + (s.blandade === 1 ? ' kajman' : ' kajmaner') + (s.tappadeLjus ? ', men tappade ljuset ' + (s.tappadeLjus === 1 ? 'en gång' : s.tappadeLjus + ' gånger') : '') + '.');
+  rad.push('Lazon kastades ' + (s.kast === 1 ? 'en gång' : s.kast + ' gånger') + ' och satt ' + s.satt + '.');
+  rad.push('Fisgan stöttes ' + (s.fisga === 1 ? 'en gång' : s.fisga + ' gånger') + ' och träffade ' + s.fisgaTraff + '.');
   rad.push(J.fangst ? 'Utan ljuset ingen lazo, utan lazon ingen fisga. Tre man, ett jobb.' : 'Tre man som inte jobbar ihop är tre man som kommer hem leriga och hungriga.');
-  $('j-res').innerHTML = '<div class="m-rubrik">' + (J.fangst ? J.fangst + (J.fangst === 1 ? ' kajman' : ' kajmaner') + ' i natt' : 'Tomhänta') + '</div>' + rad.map(function (r) { return '<div class="m-liten">' + r + '</div>'; }).join('') + (J.skadade ? '<div class="m-liten brad">' + J.skadade + ' man bitna.</div>' : '');
+  $('j-res').innerHTML = '<div class="m-rubrik">' + (J.fangst ? J.fangst + (J.fangst === 1 ? ' kajman' : ' kajmaner') + ' i natt' : 'Tomhänta') + '</div>' + rad.map(function (r) { return '<div class="m-liten">' + r + '</div>'; }).join('') + (J.skadade ? '<div class="m-liten brad">' + (J.skadade === 1 ? 'En man biten' : J.skadade + ' man bitna') + '.</div>' : '');
   knappar(); ljud(J.fangst ? 'fanfar' : 'sorg');
 }
 // ── Handlingar ──
@@ -162,7 +162,7 @@ function rita() {
   c.strokeStyle = '#6b5233'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(cw * 0.42 + 4, fy - 22 * ms); c.lineTo(cw * 0.42 + 30 * ms, fy - 70 * ms); c.stroke();
   // fackla, spänning, meddelande
   c.fillStyle = 'rgba(0,0,0,0.5)'; c.fillRect(10, 10, 150, 22); c.fillStyle = J.fackla > 20 ? '#ffb347' : '#d0604a'; c.fillRect(12, 12, 146 * Math.max(0, J.fackla / 75), 18);
-  c.fillStyle = '#1a1208'; c.font = 'bold 12px Arial'; c.textAlign = 'left'; c.fillText('Facklan · ' + J.fangst + ' fångade', 16, 25);
+  c.font = 'bold 13px Arial'; c.textAlign = 'left'; c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = 'rgba(20,12,4,.9)'; c.strokeText('Facklan · ' + J.fangst + (J.fangst === 1 ? ' fångad' : ' fångade'), 16, 25.5); c.fillStyle = '#fff2cf'; c.fillText('Facklan · ' + J.fangst + (J.fangst === 1 ? ' fångad' : ' fångade'), 16, 25.5);      // ljus text med mörk kant: läsbar även när facklan har brunnit ner
   if (J.fas === 'drag') {
     var bx = cw - 40, by = ch * 0.2, bh = ch * 0.5; c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillRect(bx, by, 22, bh);
     c.fillStyle = 'rgba(110,200,110,0.35)'; c.fillRect(bx, by + bh * (1 - 0.9), 22, bh * 0.6);

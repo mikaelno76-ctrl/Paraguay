@@ -215,7 +215,7 @@ M.HAND = [
     text: function (S) { return 'En budbärare har tagit sig genom de brasilianska linjerna. General Leandro Gómez håller ut, men den brasilianska flottan beskjuter staden från floden och Flores ryttare har stängt landvägarna. Paysandú klarar sig enligt budet till omkring ' + M.datum(S, S.frist) + '.'; },
     val: [{ text: 'Vidare', info: '', gor: function () { return []; } }] },
   { id: 'bud2', engang: true, tvingad: true, villkor: function (S) { return S.dag >= 25; }, titel: 'Nytt bud från Paysandú',
-    text: function (S) { var kvar = S.frist - S.dag; return 'Staden brinner på flera ställen. Gómez har låtit hälsa att han inte ger upp, men ammunitionen tar slut. Det är ' + kvar + ' dagar kvar, och ' + Math.round(M.malKm(S) - S.km) + ' km till Colón.'; },
+    text: function (S) { var kvar = S.frist - S.dag; return 'Staden brinner på flera ställen. Gómez har låtit hälsa att han inte ger upp, men ammunitionen tar slut. Det är ' + (kvar === 1 ? 'en dag' : kvar + ' dagar') + ' kvar, och ' + Math.round(M.malKm(S) - S.km) + ' km till Colón.'; },
     val: [{ text: 'Vidare', info: '', gor: function () { return []; } }] }
 ];
 

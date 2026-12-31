@@ -277,7 +277,8 @@ function kopplaDuk() {
 }
 function kopplaInmatning() {
   kopplaDuk();
-  document.addEventListener('pointerlockchange', function () { if (!document.pointerLockElement && spelas() && AV.nu.pekarlas && !AV.TEST) AV.paus(); });
+  // Webbläsaren låser musen en stund efter att man har bett om det. Har ett samtal eller ett kort hunnit komma upp släpps den genast, annars går det inte att trycka på knapparna.
+  document.addEventListener('pointerlockchange', function () { if (document.pointerLockElement && (pratar || kortSyns()) && document.exitPointerLock) { document.exitPointerLock(); return; } if (!document.pointerLockElement && spelas() && AV.nu.pekarlas && !AV.TEST) AV.paus(); });
   window.addEventListener('keydown', function (e) {
     if (!AV.aktiv || AV.iFinal) return;
     if (pratar) { if (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowRight') { e.preventDefault(); nastaReplik(); } else if (e.code === 'Escape') { e.preventDefault(); slutaPrata(); } return; }

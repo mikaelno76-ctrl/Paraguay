@@ -129,7 +129,7 @@ Mo.spel.febrar = function (opt) {
   }
   function platsHtml(v) {
     var n = G.komp.filter(function (c) { return F.hamtar(G, c) === v; }).length, h = '<h3>' + e(F.VATTEN[v].namn) + '</h3>';
-    if (v === 'vadet') return h + '<p>Bäcken kommer ner från skogen, och vid vadet är den klar. Hit går de som inte får hämta någon annanstans.</p><p class="fe-tal">' + n + ' kompanier hämtar här.</p>';
+    if (v === 'vadet') return h + '<p>Bäcken kommer ner från skogen, och vid vadet är den klar. Hit går de som inte får hämta någon annanstans.</p><p class="fe-tal">' + (n === 1 ? 'Ett kompani' : n + ' kompanier') + ' hämtar här.</p>';
     if (G.stangd[v]) return h + '<p>En vakt står här med bajonetten på. De som hämtade här går till vadet uppströms.</p>';
     return h + '<p>' + (v === 'brunnen' ? 'Brunnen är grävd mellan köket och tälten. Vattnet är kallt och ser klart ut.' : 'En brygga av två plankor ut i lagunen. Vattnet står stilla, och det är nära att gå.') + '</p><p class="fe-tal">' + n + ' kompanier hämtar här. Följ vattenbärarna, så ser du vilka.</p><div class="fe-kn">' + knapp('vakt', 'Sätt vakt här (1 arbetslag)', F.kan(G, 'vakt', v), v) + '</div>';
   }

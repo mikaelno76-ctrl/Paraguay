@@ -112,9 +112,9 @@ M.bygg = function () {
   avst = falt(); vagen = ratta(avst); sett = {}; ute = false; kritor = 6; hjalp = false; hjalpT = 0; fas = 'in'; ft = 0; M.forsta = false;
   AV.Ljud.miljo('tempel'); W.start(); W.byggRutnat();
   AV.matare([]); AV.sikte(false); $('av-vapen').style.display = 'none'; AV.knappar([{ k: 'skjut', t: 'Krita', x: 0, y: 4, d: 98, blick: true }]);
-  var borja = function () { AV.hud(true); malet(); }, prata = function () { if (TX.start && TX.start.length) AV.prat(TX.start, borja); else borja(); };
+  var las = function () { if (AV.PEK || AV.TEST) return; try { var q = $('av-duk').requestPointerLock(); if (q && q.catch) q.catch(function () {}); } catch (e) {} }, borja = function () { AV.hud(true); malet(); las(); }, prata = function () { if (TX.start && TX.start.length) AV.prat(TX.start, borja); else borja(); };
   // ett kort om hur man går, innan det börjar (inte i provläget)
-  if (AV.TEST || !TX.styrning) prata(); else setTimeout(function () { if (AV.nu !== M) return; AV.hud(false); AV.kort('<h2>' + (AV.lage().titel || 'Källaren') + '</h2><p>' + (AV.PEK ? TX.styrning.pek : TX.styrning.tang) + '</p><p>' + TX.mal.in + '</p>', [{ t: 'Gå ner ›', ja: 1, f: function () { AV.helskarm(); if (!AV.PEK) { try { var q = $('av-duk').requestPointerLock(); if (q && q.catch) q.catch(function () {}); } catch (e) {} } prata(); } }]); }, 150);
+  if (AV.TEST || !TX.styrning) prata(); else setTimeout(function () { if (AV.nu !== M) return; AV.hud(false); AV.kort('<h2>' + (AV.lage().titel || 'Källaren') + '</h2><p>' + (AV.PEK ? TX.styrning.pek : TX.styrning.tang) + '</p><p>' + TX.mal.in + '</p>', [{ t: 'Gå ner ›', ja: 1, f: function () { AV.helskarm(); prata(); } }]); }, 150);
 };
 function malet() { AV.mal((hjalp ? TX.mal.hjalp : fas === 'in' ? TX.mal.in : TX.mal.ut) + (kritor ? ' Krita: ' + kritor + '.' : '')); }
 // Facklorna slocknar i tur och ordning, de närmaste först. Tiderna läggs upp på en gång: motorns klocka tappar det som läggs till inifrån en annan väntan.

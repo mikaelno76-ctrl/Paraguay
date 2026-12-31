@@ -340,7 +340,7 @@ function resultat() {
   if (ov) {      // övningen: inget sparas och inget rapporteras till kriget
     ovHud(); ov.res = { grad: g, tur: G.over.tur, forlust: G.forlust.py };
     $('r-grad').textContent = ov.grad[g]; $('r-grad').className = 'm-' + (g === 'nederlag' ? 'taktisk' : g); $('r-namn').textContent = sc.namn + ' · ' + sc.datum; $('r-text').textContent = sc.efter[g];
-    $('r-stat').textContent = 'Skiljedomarna dömde ut ' + G.forlust.py + ' av ' + G.start.py + ' på blå sidan och ' + G.forlust.al + ' av ' + G.start.al + ' på röda. Övningen tog ' + G.over.tur + ' turer.';
+    $('r-stat').textContent = 'Skiljedomarna dömde ut ' + G.forlust.py + ' av ' + G.start.py + ' på blå sidan och ' + G.forlust.al + ' av ' + G.start.al + ' på röda. Övningen tog ' + G.over.tur + (G.over.tur === 1 ? ' tur.' : ' turer.');
     $('r-nasta').style.display = 'none'; $('r-kommer').textContent = ov.efter; $('r-om').style.display = ''; $('r-om').textContent = 'Öva en gång till'; $('r-kampanj').textContent = 'Vidare ›'; $('r-kampanj').className = 'knapp gron';
     if ($('r-tal')) $('r-tal').style.display = 'none'; L.fanfar(); setTimeout(function () { visa('s-resultat'); }, TEST ? 0 : 900); return;
   }
@@ -354,7 +354,7 @@ function resultat() {
   $('r-grad').textContent = FT.GRAD[g]; $('r-grad').className = 'm-' + g;
   $('r-namn').textContent = sc.namn + ' · ' + sc.datum;
   $('r-text').textContent = sc.efter[g];
-  $('r-stat').textContent = 'Paraguay förlorade ' + G.forlust.py + ' styrkepoäng av ' + G.start.py + ', alliansen ' + G.forlust.al + ' av ' + G.start.al + '. Slaget tog ' + G.over.tur + ' turer på nivån ' + NIVA[G.niva].toLowerCase() + '.';
+  $('r-stat').textContent = 'Paraguay förlorade ' + G.forlust.py + ' styrkepoäng av ' + G.start.py + ', alliansen ' + G.forlust.al + ' av ' + G.start.al + '. Slaget tog ' + G.over.tur + (G.over.tur === 1 ? ' tur' : ' turer') + ' på nivån ' + NIVA[G.niva].toLowerCase() + '.';
   var nid = sc.nasta && sc.nasta[g], ns = nid && FT.SCEN[nid], nn = nid && hittaNod(nid);
   $('r-nasta').style.display = ns && g !== 'nederlag' && !FT.KrigUI ? '' : 'none'; if (ns) { $('r-nasta').textContent = 'Nästa slag: ' + ns.namn + ' ›'; $('r-nasta').dataset.id = nid; }
   $('r-kommer').textContent = FT.KrigUI ? (ikrig ? (ett ? 'I kriget får slaget ett enda försök. Det här resultatet gäller.' : 'Kriget går vidare med det bästa resultatet du har nått här.') : ett ? 'Slaget är redan utkämpat i kriget. Det här räknas inte.' : 'Fritt spel: resultatet räknas inte i kriget.') : nid && !ns && nn && g !== 'nederlag' ? 'Det här öppnar ' + nn.namn + ', som inte är byggt än.' : (ns && ns.hyp && g !== 'nederlag' ? 'Du har öppnat ett hypotetiskt slag som aldrig ägde rum.' : '');

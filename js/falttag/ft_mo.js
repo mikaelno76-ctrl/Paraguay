@@ -103,6 +103,8 @@ Mo.Ljud = function () {
     '.mo-kort h2{margin:0 0 4px;color:#f0d48a;font-size:23px;font-weight:normal}.mo-kort .mo-ettik{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9744a;margin-bottom:2px}' +
     '.mo-kort p{margin:9px 0;line-height:1.5;font-size:16px}.mo-kort ul{margin:8px 0;padding-left:20px;line-height:1.5;font-size:15.5px}.mo-kort li{margin:4px 0}' +
     '.mo-kort .mo-rad{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.mo-kort .mo-rad button{flex:1 1 auto}' +
+    // Ett kort som är högre än skärmen rullar, men knapparna står alltid kvar i nederkanten. Annars syns det inte hur man börjar.
+    '.mo-kort>.mo-rad{position:sticky;bottom:-16px;z-index:1;margin:14px -20px -16px;padding:10px 20px 16px;background:linear-gradient(rgba(35,26,14,0),#231a0e 12px)}' +
     '.mo-b{background:linear-gradient(#6b5330,#4a3a20);color:#f6ead0;border:1px solid #a58a52;border-radius:8px;padding:11px 16px;font-size:16.5px;font-family:inherit;min-height:44px;cursor:pointer}.mo-b.gron{background:linear-gradient(#4f7a3c,#345527);border-color:#8fbf73}.mo-b.liten{padding:7px 12px;font-size:14.5px;min-height:38px}.mo-b:disabled{opacity:.45;cursor:default}' +
     '.mo-b:focus-visible,.mo-topp button:focus-visible{outline:2px solid #f3cf8a;outline-offset:2px}' +
     '.mo-medalj{display:inline-block;padding:3px 12px;border-radius:14px;font-size:15px;margin:4px 0 2px;border:1px solid}.mo-medalj.lysande{background:#6a5312;border-color:#f0d48a;color:#fff2c4}.mo-medalj.seger{background:#2f5a2a;border-color:#9fd08a;color:#e6f6da}.mo-medalj.taktisk{background:#3d4a5c;border-color:#a9bdd6;color:#e3ecf7}.mo-medalj.nederlag{background:#5c2620;border-color:#d99a8c;color:#f7dfda}' +

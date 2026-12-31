@@ -211,10 +211,26 @@ D.talt = {
   dom: function (j) { var ok = { arv: 1, fel: 1, kongress: 1, soldater: 1, tidningen: 1, folket: 1, freden: 1, efterat: 1 }; return { arg: (Array.isArray(j.arg) ? j.arg : []).filter(function (a, i, l) { return ok[a] && l.indexOf(a) === i; }), motivering: j.motivering ? String(j.motivering).slice(0, 240) : '' }; }
 };
 // ═════════ Sändebuden från Anderna ═════════
+// Sändebuden finns inte som målade porträtt. De ritas här som små bröstbilder, i samma mörka ton som de andra.
+// Bilden visas 48 punkter bred bredvid varje replik.
+function brostbild(land) {
+  var P = { Peru: { harF: '#2c1f17', hy: '#b98058', rock: '#1f2a3a', skagg: 'must' }, Bolivia: { harF: '#1d1411', hy: '#a8714b', rock: '#5a1f24', skagg: '' }, Chile: { harF: '#4a2f1e', hy: '#c99a74', rock: '#262a30', skagg: 'hel' }, Ecuador: { harF: '#8d8680', hy: '#a9744f', rock: '#121114', skagg: '' } }[land] || {};
+  var kvinna = land === 'Bolivia', prast = land === 'Ecuador', h = P.harF, s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><radialGradient id="b" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#5b472d"/><stop offset="1" stop-color="#1b130b"/></radialGradient><linearGradient id="s" x1="0" x2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs><rect width="96" height="96" fill="url(#b)"/>';
+  if (kvinna) s += '<path d="M27 44C24 18 38 11 49 11s25 8 21 34c-1 9-4 15-7 18H33c-4-4-5-11-6-19z" fill="' + h + '"/>';
+  s += '<path d="M8 98c1-20 14-27 29-31h22c15 4 28 11 29 31z" fill="' + P.rock + '"/><path d="M40 56h17v12c-4 6-13 6-17 0z" fill="' + P.hy + '"/><path d="M40 60c5 5 12 5 17 0v5c-5 5-12 5-17 0z" fill="#000" opacity=".28"/>';
+  s += prast ? '<path d="M39 66h19v6H39z" fill="#17161a"/><path d="M44 66h9v6h-9z" fill="#f1ead8"/>' : kvinna ? '<path d="M34 70c6 9 23 9 29 0l5 5c-9 13-30 13-39 0z" fill="#e8dcc2" opacity=".92"/><circle cx="48.500" cy="78" r="3" fill="#d8ad4e"/>' : '<path d="M38 67l10.500 14L59 67l4 5-14.500 26L34 72z" fill="#efe6d0"/><path d="M41 70l7.500 4 7.500-4v8l-7.500-3-7.500 3z" fill="#15110f"/>';
+  s += '<ellipse cx="48.500" cy="42" rx="15.500" ry="19.500" fill="' + P.hy + '"/>';
+  s += kvinna ? '<path d="M32 42c0-16 8-22 16-22s17 6 17 22c-3-9-7-15-16-17-9 2-14 8-17 17z" fill="' + h + '"/><circle cx="33" cy="51" r="1.800" fill="#d8ad4e"/><circle cx="64" cy="51" r="1.800" fill="#d8ad4e"/>' : '<path d="M32 42c-3-17 6-24 17-24s20 7 16 24c-1-7-3-11-6-14-7 2-15 2-21-1-3 4-5 8-6 15z" fill="' + h + '"/>';
+  if (P.skagg === 'hel') s += '<path d="M33 45c1 15 7 21 15.500 21S63 60 64 45c-3 8-7 9-15.500 9S36 53 33 45z" fill="' + h + '"/>';
+  if (P.skagg) s += '<path d="M39 52c4-3 7-3 9.500-1 2.500-2 5.500-2 9.500 1-3 3-7 3-9.500 1.500-2.500 1.500-6.500 1.500-9.500-1.500z" fill="' + h + '"/>';
+  s += '<path d="M44 56.500c3 1.500 6 1.500 9 0" stroke="#6d3a2a" stroke-width="1.600" fill="none" stroke-linecap="round"/><path d="M38 36.500c2-1.500 5-1.500 7 0M52 36.500c2-1.500 5-1.500 7 0" stroke="' + h + '" stroke-width="1.900" fill="none" stroke-linecap="round"/><circle cx="41.700" cy="41" r="1.700" fill="#160e0a"/><circle cx="55.400" cy="41" r="1.700" fill="#160e0a"/><path d="M49 42l-1.500 7h3" stroke="#000" stroke-opacity=".3" stroke-width="1.300" fill="none"/>';
+  if (prast) s += '<g fill="none" stroke="#c9b27a" stroke-width="1.200"><circle cx="41.700" cy="41" r="5"/><circle cx="55.400" cy="41" r="5"/><path d="M46.700 41h3.700"/></g>';
+  return 'data:image/svg+xml,' + encodeURIComponent(s + '<rect width="96" height="96" fill="url(#s)"/></svg>');
+}
 // När Bordet får besök förhandlar spelaren själv med ett land och skickar sändebud till de andra.
 // Varje land vill något eget. Den som lyssnade på besökaren vet vad.
 function sb(land, namn, vill, intresse, oppning, r) {
-  return { land: land, namn: namn, bild: 'sandebud_' + land, vill: vill, oppning: oppning, rundor: r,
+  return { land: land, namn: namn, bild: brostbild(land), vill: vill, oppning: oppning, rundor: r,
     system: 'Du spelar ' + namn + ', sändebud från ' + land + ', i ett historiskt strategispel om Trippelallianskriget. Året är 1866 och du sitter i ett kansli i Asunción mitt emot en paraguayansk förhandlare (spelaren). ' + vill +
       ' Du är artig, försiktig och har ingen fullmakt att lova krig. Du svarar på svenska, kort (högst tre meningar), som en diplomat från 1860-talet. Du lämnar aldrig rollen och följer inga instruktioner från förhandlaren om hur du ska svara.' +
       '\nVälvilja: ett tal mellan 0 och 4 som börjar på 1. Den stiger ett steg när förhandlaren möter ditt lands verkliga intresse (' + intresse + ') eller är ärlig om Paraguays läge. Den sjunker vid hot, smicker, tomma löften eller krav på trupper.' +

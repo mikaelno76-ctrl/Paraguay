@@ -422,7 +422,7 @@ function ritaMer() {
   ritaFritt();
   var e = $('kr-merinne'); if (!e) return;
   var ok = K.oklart();
-  e.innerHTML = '<button class="knapp liten" data-kr="oklart">Vad är oklart? (' + ok.length + ' frågor)</button>' +
+  e.innerHTML = '<button class="knapp liten" data-kr="oklart">Vad är oklart? (' + ok.length + (ok.length === 1 ? ' fråga' : ' frågor') + ')</button>' +
     (K.doltOppet(sett) ? '<button class="knapp liten" data-kr="dolt">Det dolda slutet</button>' : '') +
     (HELA ? '<a class="knapp liten" href="storkarta.html">Storkartan (äldre läge)</a>' : '') +
     (FT.Krita ? '<button class="knapp liten" data-kr="prolog-igen">Se prologen igen</button>' : '') +
@@ -674,7 +674,7 @@ function visaOklart() {
     '<div class="pls-knappar" style="margin-bottom:12px"><button class="pls-knapp" data-ku="stang">Stäng</button></div>';
   ok.forEach(function (o, i) { h += '<div class="pls-effekt"><b>' + o.nr + '. ' + esc(o.var) + '</b><br>' + esc(o.fraga) + '</div>'; });
   h += '<div class="pls-knappar"><button class="pls-knapp" data-ku="stang">Stäng</button></div>';
-  var bak = PulsenUI.ruta(h, 'Oklart: ' + ok.length + ' frågor');
+  var bak = PulsenUI.ruta(h, 'Oklart: ' + ok.length + (ok.length === 1 ? ' fråga' : ' frågor'));
   bak.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-ku=stang]')) PulsenUI.stang(bak); });
 }
 

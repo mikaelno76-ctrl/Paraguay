@@ -75,5 +75,8 @@ koll('utbrottet tar slut i förtid när källan är borta', G4.dag < K.DAGAR, 'd
 koll('betyget talar om att gåtan löstes på egen hand', K.betyg(G4).lost && K.betyg(G4).sjalv);
 var G5 = spela(78, {}, 'D', function () {});
 koll('den som inget gör får ändå veta svaret av Gómez', K.betyg(G5).lost && !K.betyg(G5).sjalv && G5.journal.some(function (j) { return /Det är vattnet/.test(j.text); }));
+// Alla tolv kompanier ska ha ett helt svar, vad slumpen än delar ut. Åtta småprat räckte inte till tolv, och då stod det "undefined".
+var trasiga = 0; for (var fro = 1; fro <= 300; fro++) { var Gt = K.nytt(fro, {}); Gt.komp.forEach(function (c) { if (/undefined|null|NaN/.test(K.svar(Gt, c)) || !/\.$/.test(K.svar(Gt, c))) trasiga++; }); }
+koll('inget kompani svarar med trasig text', trasiga === 0, trasiga + ' svar');
 console.log(fel ? '\n' + fel + ' FEL' : '\nAllt gick igenom.');
 process.exit(fel ? 1 : 0);
