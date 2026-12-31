@@ -43,7 +43,7 @@ prov = ['intro_01', 'mitre_l2', 'sjh_lofte1', 'besok_templet_1', 'ask_flod_04', 
 # Tillägget: det som ännu inte finns inspelat, det som har fått ny text sedan inspelningen, och omtagningarna.
 # Närstridens kommentatorer (ark_*) ligger i ljud/roster/ utan ark_, resten i ljud/tal/.
 from gor_tal import fingeravtryck
-OMTAG = {'talt_fortsatt'}      # hörs inte tydligt i den första inspelningen. Ta bort id:t när den nya ligger på plats.
+OMTAG = set()      # id:n som ska läsas om fast texten och regin är desamma. Ta bort dem när den nya inspelningen ligger på plats.
 try:
     klara = json.load(open(os.path.join(ROT, 'ljud', 'tal', 'manifest.json'), encoding='utf-8'))['rader']
 except Exception:
@@ -53,7 +53,7 @@ def inspelad(r):
         return os.path.exists(os.path.join(ROT, 'ljud', 'roster', r['id'][4:] + '.mp3'))
     return r['id'] in klara and r['id'] not in OMTAG and klara[r['id']]['hash'] == fingeravtryck(r, m['modell'])
 nya = [r for r in m['rader'] if not inspelad(r)]
-open(os.path.join(mapp, 'voicestudio_tillagg.md'), 'w', encoding='utf-8').write(bygg(nya, m['roller']))
+open(os.path.join(mapp, 'voicestudio_tillagg.md'), 'w', encoding='utf-8').write(bygg(nya, m['roller']) if nya else '# Fälttåget 1864–1870, för AI Voice Studio\n\nInget att spela in just nu: varje replik i manuset är inspelad.\n')
 print('voicestudio_tillagg.md', len(nya), 'repliker,', sum(len(r['text']) for r in nya), 'tecken')
 # Uppgraderingen i december 2026: de nya delarna av Chileresan och lägerelden (tts/spanska/del14.json),
 # och sist de fem avbrotten vid elden mitt i närstriden. De fem hör till arkadens röster och ska ligga i ljud/roster/.
