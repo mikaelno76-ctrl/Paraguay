@@ -14,7 +14,7 @@ window.VapenSinne = {
         machete: {
             key: 'machete',
             slot: '1',
-            name: 'Tung Acá Carayá-Machete',
+            name: 'Machete pesado Acá Carayá',
             range: 2.3,
             spread: 0.45,
             dmgBonus: 8,
@@ -24,7 +24,7 @@ window.VapenSinne = {
         rifle: {
             key: 'rifle',
             slot: '2',
-            name: 'Enfield M1853 Gevär',
+            name: 'Fusil Enfield M1853',
             range: 6.5,
             spread: 0.28,
             dmgBonus: 0,
@@ -34,7 +34,7 @@ window.VapenSinne = {
         pistols: {
             key: 'pistols',
             slot: '3',
-            name: 'Dubbla Lefaucheux-Revolvrar',
+            name: 'Dos revólveres Lefaucheux',
             range: 4.8,
             spread: 0.35,
             dmgBonus: -4,
@@ -48,7 +48,7 @@ window.VapenSinne = {
         this.currentKey = key;
         this.animTimer = 0;
         if (window.EliteSquad) {
-            window.EliteSquad.addAudioLog("🗡️ Växlade vapen till: " + this.weapons[key].name, "#b3e5fc");
+            window.EliteSquad.addAudioLog("🗡️ Nueva arma: " + this.weapons[key].name, "#b3e5fc");
         }
     },
 
@@ -61,7 +61,7 @@ window.VapenSinne = {
         if (this.animTimer > 0) return false;
         if (w.ammo <= 0) {
             if (window.EliteSquad) {
-                window.EliteSquad.addAudioLog("⚠️ Slut på ammunition till " + w.name + "! Växlar till Machete (Tryck 1)!", "#ff8a80");
+                window.EliteSquad.addAudioLog("⚠️ Sin munición para " + w.name + ". ¡Cambio a machete (tecla 1)!", "#ff8a80");
             }
             this.currentKey = 'machete';
             return true;
@@ -114,7 +114,7 @@ window.VapenSinne = {
         ctx.font = 'bold 12px Georgia';
         ctx.textAlign = 'left';
         const ammoStr = weap.ammo === Infinity ? '∞' : weap.ammo;
-        ctx.fillText(`[${weap.slot}] ${weap.name} | Skott: ${ammoStr}`, w - 226, h - 19);
+        ctx.fillText(`[${weap.slot}] ${weap.name} | Tiros: ${ammoStr}`, w - 226, h - 19);
 
         ctx.restore();
     },

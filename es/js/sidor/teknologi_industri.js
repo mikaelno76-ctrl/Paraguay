@@ -50,16 +50,16 @@ function renderAll() {
             <div>
                 <h3>
                     <span>${tech.name}</span>
-                    <span class="badge ${isUnlocked ? 'b-ok' : 'b-era'}">${isUnlocked ? '✔ Upplåst' : 'År ' + tech.era + ' (' + tech.origin + ')'}</span>
+                    <span class="badge ${isUnlocked ? 'b-ok' : 'b-era'}">${isUnlocked ? '✔ Desbloqueada' : 'Año ' + tech.era + ' (' + tech.origin + ')'}</span>
                 </h3>
                 <p style="font-size:0.86rem; color:#cbb999; margin:6px 0;">${tech.desc}</p>
-                ${tech.allyRequired ? `<div style="font-size:0.8rem; color:#90caf9; margin-bottom:4px;">🤝 Kräver allians/avtal med: <strong>${tech.allyRequired.toUpperCase()}</strong> (${allyOk ? 'Uppfyllt!' : 'Ej slutet i Diplomati'})</div>` : ''}
-                ${tech.effects && tech.effects.march ? `<div style="font-size:0.8rem; color:#a5d6a7; margin-bottom:4px;">⛺ Påverkar marscherna i Fälttåget (sjukdomar, mat, vila)</div>` : ''}
-                ${tech.canStealFrom ? `<div style="font-size:0.8rem; color:#ce93d8; margin-bottom:4px;">🕵️ Kan även stjälas vid räd mot <strong>${tech.canStealFrom}</strong> i Elituppdrag!</div>` : ''}
+                ${tech.allyRequired ? `<div style="font-size:0.8rem; color:#90caf9; margin-bottom:4px;">🤝 Exige alianza/tratado con: <strong>${tech.allyRequired.toUpperCase()}</strong> (${allyOk ? '¡Cumplido!' : 'No firmado en Diplomacia'})</div>` : ''}
+                ${tech.effects && tech.effects.march ? `<div style="font-size:0.8rem; color:#a5d6a7; margin-bottom:4px;">⛺ Influye en las marchas de la campaña (enfermedades, comida, descanso)</div>` : ''}
+                ${tech.canStealFrom ? `<div style="font-size:0.8rem; color:#ce93d8; margin-bottom:4px;">🕵️ También se puede robar en una incursión contra <strong>${tech.canStealFrom}</strong> , en Misiones de élite.</div>` : ''}
             </div>
             <div style="margin-top:10px;">
                 <button onclick="researchTech('${tk}')" ${isUnlocked || !prereqOk || !allyOk ? 'disabled' : ''} style="width:100%;">
-                    ${isUnlocked ? 'Redan i bruk i Paraguay' : `🔬 Forska / Importera (${tech.researchCost} Forskning & 100 Guld)`}
+                    ${isUnlocked ? 'Ya en uso en el Paraguay' : `🔬 Forska / Importera (${tech.researchCost} de investigación y 100 de oro)`}
                 </button>
             </div>
         `;
@@ -80,16 +80,16 @@ function renderAll() {
             <div>
                 <h3>
                     <span>${fac.name}</span>
-                    <span class="badge ${lvl > 0 ? 'b-ok' : 'b-era'}">Nivå ${lvl} / ${fac.maxLevel}</span>
+                    <span class="badge ${lvl > 0 ? 'b-ok' : 'b-era'}">Nivel ${lvl} / ${fac.maxLevel}</span>
                 </h3>
                 <p style="font-size:0.86rem; color:#cbb999;">${fac.desc}</p>
                 <div style="font-size:0.8rem; color:#a5d6a7;">
-                    Krav: ${fac.requiredTech ? window.DataTeknologi.catalog[fac.requiredTech].name : 'Fanns från start 1864'}
+                    Requisito: ${fac.requiredTech ? window.DataTeknologi.catalog[fac.requiredTech].name : 'Existía desde el comienzo, 1864'}
                 </div>
             </div>
             <div style="margin-top:10px;">
                 <button onclick="upgradeBuilding('${fk}', 'factories')" ${lvl >= fac.maxLevel || !techOk ? 'disabled' : ''} style="width:100%;">
-                    ${lvl >= fac.maxLevel ? 'Fullt utbyggd' : (lvl === 0 ? `🏗️ Uppför fabrik (${fac.buildCost.gold} Guld, ${fac.buildCost.yerba} Varor)` : `⬆️ Bygg ut till Nivå ${lvl+1} (${fac.buildCost.gold} Guld)`)}
+                    ${lvl >= fac.maxLevel ? 'Ampliación completa' : (lvl === 0 ? `🏗️ Levantar fábrica (${fac.buildCost.gold} de oro, ${fac.buildCost.yerba} mercancías)` : `⬆️ Ampliar a nivel ${lvl+1} (${fac.buildCost.gold} de oro)`)}
                 </button>
             </div>
         `;
@@ -110,16 +110,16 @@ function renderAll() {
             <div>
                 <h3>
                     <span>${agr.name}</span>
-                    <span class="badge ${lvl > 0 ? 'b-ok' : 'b-era'}">Nivå ${lvl} / ${agr.maxLevel}</span>
+                    <span class="badge ${lvl > 0 ? 'b-ok' : 'b-era'}">Nivel ${lvl} / ${agr.maxLevel}</span>
                 </h3>
                 <p style="font-size:0.86rem; color:#cbb999;">${agr.desc}</p>
                 <div style="font-size:0.8rem; color:#ffe082;">
-                    Basproduktion per nivå: +${agr.monthlyOutput.food || 0} Mat, +${agr.monthlyOutput.yerba || 0} Yerba, +${agr.monthlyOutput.manpower || 0} Manskap
+                    Producción básica por nivel: +${agr.monthlyOutput.food || 0} alimentos, +${agr.monthlyOutput.yerba || 0} yerba, +${agr.monthlyOutput.manpower || 0} hombres
                 </div>
             </div>
             <div style="margin-top:10px;">
                 <button onclick="upgradeBuilding('${ak}', 'agriculture')" ${lvl >= agr.maxLevel || !techOk ? 'disabled' : ''} style="width:100%;">
-                    ${lvl >= agr.maxLevel ? 'Fullt utbyggt' : `🌾 Expandera jordbruk (${agr.buildCost.gold} Guld, ${agr.buildCost.yerba} Varor)`}
+                    ${lvl >= agr.maxLevel ? 'Ampliación completa' : `🌾 Expandir agricultura (${agr.buildCost.gold} de oro, ${agr.buildCost.yerba} mercancías)`}
                 </button>
             </div>
         `;
@@ -141,16 +141,16 @@ function renderAll() {
             <div>
                 <h3>
                     <span>${u.name}</span>
-                    <span class="badge ${isAvailable ? 'b-ok' : 'b-steal'}">${u.faction === 'ALLIANCE' ? 'Fiendeförband' : (isAvailable ? '✔ Redo att sättas in' : '🔒 Låst')}</span>
+                    <span class="badge ${isAvailable ? 'b-ok' : 'b-steal'}">${u.faction === 'ALLIANCE' ? 'Unidad enemiga' : (isAvailable ? '✔ Lista para el combate' : '🔒 Bloqueada')}</span>
                 </h3>
-                <p style="font-size:0.84rem; color:#cbb999; margin:4px 0;">${u.desc || 'Alliansstyrka i fält.'}</p>
+                <p style="font-size:0.84rem; color:#cbb999; margin:4px 0;">${u.desc || 'Fuerza de la alianza en campaña.'}</p>
                 <div style="font-size:0.8rem; background:rgba(0,0,0,0.35); padding:8px; border-radius:4px; margin-top:6px; line-height:1.45;">
-                    👨 Män: <strong>${st.men}</strong> | 👩 Kvinnor: <strong>${st.women}</strong><br>
-                    🔫 Musköter: <strong>${st.muskets}</strong> | 🎯 Räfflade gevär: <strong>${st.rifles}</strong> | 💥 Repetergevär: <strong>${st.repeaters}</strong><br>
-                    🗡️ Machetes/Sablar: <strong>${st.machetes}</strong> | 💣 Kanoner: <strong>${st.cannons}</strong> | 🎯 Whitworth: <strong>${st.whitworths}</strong> | ⚙️ Kulsprutor: <strong>${st.gatlings}</strong><br>
-                    👟 Förflyttning: <strong>${st.movePoints}</strong> | Räckvidd: <strong>${st.range} hex</strong> | Basförsvar: <strong>${st.defenseBase}</strong>
+                    👨 Hombres: <strong>${st.men}</strong> | 👩 Mujeres: <strong>${st.women}</strong><br>
+                    🔫 Fusiles: <strong>${st.muskets}</strong> | 🎯 Fusiles rayados: <strong>${st.rifles}</strong> | 💥 Fusiles de repetición: <strong>${st.repeaters}</strong><br>
+                    🗡️ Machetes/sables: <strong>${st.machetes}</strong> | 💣 Cañones: <strong>${st.cannons}</strong> | 🎯 Whitworth: <strong>${st.whitworths}</strong> | ⚙️ Ametralladoras: <strong>${st.gatlings}</strong><br>
+                    👟 Movimiento: <strong>${st.movePoints}</strong> | Alcance: <strong>${st.range} hex</strong> | Defensa básica: <strong>${st.defenseBase}</strong>
                 </div>
-                ${u.requiredTech ? `<div style="font-size:0.78rem; color:#ffcc80; margin-top:6px;">Kräver teknologi: <strong>${window.DataTeknologi.catalog[u.requiredTech].name}</strong></div>` : ''}
+                ${u.requiredTech ? `<div style="font-size:0.78rem; color:#ffcc80; margin-top:6px;">Exige tecnología: <strong>${window.DataTeknologi.catalog[u.requiredTech].name}</strong></div>` : ''}
             </div>
         `;
         uGrid.appendChild(card);
@@ -161,12 +161,12 @@ function researchTech(tk) {
     const s = GameState.data;
     const tech = window.DataTeknologi.catalog[tk];
     if (s.resources.researchPoints < tech.researchCost || s.resources.gold < 100) {
-        return alert(`Du behöver ${tech.researchCost} Forskningspoäng och 100 Guld! (Bygg ut gjuteriet i Ybycuí eller arsenalen i Asunción för mer forskningspoäng varje månad).`);
+        return alert(`Necesitas ${tech.researchCost} puntos de investigación y 100 de oro. (Amplía la fundición de Ybycuí o el arsenal de Asunción para tener más puntos de investigación cada mes).`);
     }
     s.resources.researchPoints -= tech.researchCost;
     s.resources.gold -= 100;
     s.unlockedTechs.push(tk);
-    GameState.addLog("TEKNOLOGISKT GENOMBROTT: Paraguay har bemästrat [" + tech.name + "]!");
+    GameState.addLog("AVANCE TECNOLÓGICO: El Paraguay domina [" + tech.name + "]!");
     GameState.save();
     renderAll();
 }
@@ -175,12 +175,12 @@ function upgradeBuilding(bKey, category) {
     const s = GameState.data;
     const bObj = window.DataIndustriJordbruk[category][bKey];
     if (s.resources.gold < bObj.buildCost.gold || s.resources.yerba < bObj.buildCost.yerba) {
-        return alert(`Kräver ${bObj.buildCost.gold} Guld och ${bObj.buildCost.yerba} Varor!`);
+        return alert(`Hacen falta ${bObj.buildCost.gold} de oro y ${bObj.buildCost.yerba} mercancías.`);
     }
     s.resources.gold -= bObj.buildCost.gold;
     s.resources.yerba -= bObj.buildCost.yerba;
     s.buildings[bKey] = (s.buildings[bKey] || 0) + 1;
-    GameState.addLog("UTBYGGNAD KLAR: " + bObj.name + " är nu på Nivå " + s.buildings[bKey] + "!");
+    GameState.addLog("AMPLIACIÓN LISTA: " + bObj.name + " está ahora en el nivel " + s.buildings[bKey] + "!");
     GameState.save();
     renderAll();
 }

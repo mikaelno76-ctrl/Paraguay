@@ -200,7 +200,7 @@ window.EliteMelee = window.EliteMelee || {};
         knapp('📋 Kopiera adressen', () => kopiera().then(ok => klart(ok ? '✔ Adressen är kopierad.' : 'Det gick inte att kopiera. Adressen: ' + URL_RP)));
         knapp('✉️ Mejla till mig', () => { try { window.location.href = 'mailto:?subject=' + encodeURIComponent('Relationspiloten') + '&body=' + encodeURIComponent(URL_RP); } catch (e) { /* inget mejlprogram */ } klart('✔ Mejlet är förberett. Skriv din adress och skicka.'); });
         knapp('🌐 Öppna nu', () => { try { window.open(URL_RP, '_blank', 'noopener'); } catch (e) { /* popup blockerad */ } klart('✔ Öppnas i en ny flik. Spelet väntar här.'); });
-        knapp('Nej tack', () => klart('Okej. Han glömmer det snart ändå.'));
+        knapp('No, gracias', () => klart('Okej. Han glömmer det snart ändå.'));
         document.body.appendChild(box);
     }
     function upptagen(self) {

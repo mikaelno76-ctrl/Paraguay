@@ -26,7 +26,7 @@ window.EliteMelee = window.EliteMelee || {};
     const HERO_MOVES = {
         punch:   { startup: 0.07, active: 0.08, recovery: 0.17, dmg: 9,  range: 168, rage: 6,  blockable: true,  knock: 14, stun: 0.26, name: 'Käkslag' },
         kick:    { startup: 0.13, active: 0.09, recovery: 0.27, dmg: 13, range: 198, rage: 8,  blockable: true,  knock: 28, stun: 0.32, name: 'Knäspark' },
-        grapple: { startup: 0.10, active: 0.07, recovery: 0.38, dmg: 17, range: 138, rage: 10, blockable: false, knock: 10, stun: 0.42, name: 'Grepp' },
+        grapple: { startup: 0.10, active: 0.07, recovery: 0.38, dmg: 17, range: 138, rage: 10, blockable: false, knock: 10, stun: 0.42, name: 'Agarre' },
         furia:   { startup: 0.20, active: 0.10, recovery: 0.42, dmg: 32, range: 195, rage: 0,  blockable: false, knock: 46, stun: 0.6,  name: 'Golpe de Furia' }
     };
 

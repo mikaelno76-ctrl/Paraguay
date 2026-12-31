@@ -10,9 +10,9 @@
 var AV = window.AV, T = window.THREE, F = AV.Fig, N = AV.Natur, H = window.EliteMelee._fig, C = N.C, PI = Math.PI, TAU = PI * 2, kl = AV.klamp, $ = AV.$;
 var VAPEN = {
   machete: { namn: 'Machete', tid: 0.5, skada: 60, rack: 2.3, narstrid: 1 },
-  revolver: { namn: 'Dubbla revolvrar', tid: 0.21, skada: 27, spr: 0.018, mag: 12, ladd: 1.5, res: Infinity, ljud: 'revolver', rek: 0.5 },
-  gevar: { namn: 'Enfieldgevär', tid: 0.3, skada: 105, spr: 0.004, mag: 1, ladd: 1.75, res: 20, max: 40, ljud: 'gevar', rek: 1.1, zoom: 30 },
-  bossa: { namn: 'Elefantbössa', tid: 0.42, skada: 19, hagel: 8, spr: 0.075, mag: 2, ladd: 1.45, res: 14, max: 30, ljud: 'hagel', rek: 1.6 }
+  revolver: { namn: 'Dos revólveres', tid: 0.21, skada: 27, spr: 0.018, mag: 12, ladd: 1.5, res: Infinity, ljud: 'revolver', rek: 0.5 },
+  gevar: { namn: 'Fusil Enfield', tid: 0.3, skada: 105, spr: 0.004, mag: 1, ladd: 1.75, res: 20, max: 40, ljud: 'gevar', rek: 1.1, zoom: 30 },
+  bossa: { namn: 'Rifle para elefantes', tid: 0.42, skada: 19, hagel: 8, spr: 0.075, mag: 2, ladd: 1.45, res: 14, max: 30, ljud: 'hagel', rek: 1.6 }
 };
 var ORD = ['machete', 'revolver', 'gevar', 'bossa'];
 var SORT = {
@@ -132,7 +132,7 @@ AV.Skytte = function (o) {
   W.lagg = function (typ, x, z, opt) { var m = F.material({ skinning: false }), e = Object.assign({ typ: typ, x: x, z: z, m: new T.Mesh(tagGeo(typ), m), t: Math.random() * 6 }, opt || {}); e.m.position.set(x, o.golv(x, z) + (e.y || 0), z); e.m.castShadow = true; scen.add(e.m); W.tag.push(e); return e; };
   function tagSteg(e, dt) { if (e.borta) return; e.t += dt; var spec = e.typ === 'sol' || e.typ === 'mane' || e.typ === 'bossa'; e.m.rotation.y += dt * (spec ? 1.4 : 0.5); e.m.position.y = o.golv(e.x, e.z) + (e.y || 0) + (spec ? 0.12 : 0.04) * Math.sin(e.t * 2) + 0.05; if (Math.random() < dt * (spec ? 9 : 1.5)) P.ny(e.x + (Math.random() - 0.5) * 0.5, e.m.position.y + 0.2, e.z + (Math.random() - 0.5) * 0.5, 0, 0.4, 0, 1, 0.05, [1, 0.8, 0.35], 0.8, { add: 1 });
     if (Math.hypot(e.x - sp.x, e.z - sp.z) > (e.nar || 1.25)) return; if (e.typ === 'mate' && sp.hp > 99) return;
-    e.borta = true; scen.remove(e.m); if (e.typ === 'krut') { sp.res.gevar = Math.min(40, sp.res.gevar + 6); if (sp.har.indexOf('bossa') >= 0) sp.res.bossa = Math.min(30, sp.res.bossa + 6); L.hitta(); AV.stor('Krut och kulor', 1.1); } if (e.typ === 'mate') { sp.hp = Math.min(100, sp.hp + 40); W.sagtLiv = sp.hp < 35; L.hitta(); AV.stor('Yerba mate och förband', 1.1); } if (e.typ === 'bossa') { sp.har.push('bossa'); byt('bossa'); L.ladda(); L.hitta(); AV.stor('Elefantbössan', 1.6); } if (e.typ === 'sol' || e.typ === 'mane') L.sigill(); if (e.vid) e.vid(e); }
+    e.borta = true; scen.remove(e.m); if (e.typ === 'krut') { sp.res.gevar = Math.min(40, sp.res.gevar + 6); if (sp.har.indexOf('bossa') >= 0) sp.res.bossa = Math.min(30, sp.res.bossa + 6); L.hitta(); AV.stor('Pólvora y balas', 1.1); } if (e.typ === 'mate') { sp.hp = Math.min(100, sp.hp + 40); W.sagtLiv = sp.hp < 35; L.hitta(); AV.stor('Yerba mate y vendas', 1.1); } if (e.typ === 'bossa') { sp.har.push('bossa'); byt('bossa'); L.ladda(); L.hitta(); AV.stor('El rifle para elefantes', 1.6); } if (e.typ === 'sol' || e.typ === 'mane') L.sigill(); if (e.vid) e.vid(e); }
 
   // ── vapnet i handen ──
   var vs = new T.Scene(), vk = new T.PerspectiveCamera(52, 1, 0.01, 5), hs = new T.HemisphereLight(C(o.handljus ? o.handljus[0] : '#9fb2b8'), C(o.handljus ? o.handljus[1] : '#3a2c18'), 1.25), hd = new T.DirectionalLight(C(o.handljus ? o.handljus[2] : '#ffd9a8'), 1.5), hb = new T.PointLight(C('#ffb85a'), 0, 3, 2), hall = new T.Group(); hd.position.set(-0.6, 1, 0.6); hb.position.set(0.2, 0.1, -0.8); vs.add(hs, hd, hb, hall);
@@ -150,7 +150,7 @@ AV.Skytte = function (o) {
     var n = sp.vapen, v = VAPEN[n], cy, sy, cp, i;
     if (sp.cd > 0 || sp.byt < 0.7) return;
     if (v.narstrid) { sp.cd = v.tid; sp.sving = 0.001; L.hugg(1); setTimeoutSpel(0.13, function () { var b = null, m = v.rack; W.fiender.forEach(function (e) { if (e.hp <= 0 || e.l === 'grav') return; var dx = e.x - sp.x, dz = e.z - sp.z, d = Math.hypot(dx, dz) - 0.3; if (d < m && Math.abs(AV.vinkel(Math.atan2(dz, dx) - sp.a)) < 0.75) { m = d; b = e; } }); if (b) { W.traff(b, v.skada, b.x, b.y + 1.2, b.z, Math.cos(sp.a), Math.sin(sp.a), 'du'); W.skak = Math.max(W.skak, 0.25); } if (o.hugg) o.hugg(sp.x + Math.cos(sp.a) * 1.4, sp.z + Math.sin(sp.a) * 1.4); }); return; }
-    if (sp.ladd > 0) return; if (sp.mag[n] <= 0) { if (sp.res[n] <= 0) { L.hane(); AV.stor('Slut på krut i ' + v.namn.toLowerCase(), 1); sp.cd = 0.4; byt('revolver'); } else ladda(); return; }
+    if (sp.ladd > 0) return; if (sp.mag[n] <= 0) { if (sp.res[n] <= 0) { L.hane(); AV.stor('Sin pólvora para ' + v.namn.toLowerCase(), 1); sp.cd = 0.4; byt('revolver'); } else ladda(); return; }
     sp.mag[n]--; sp.cd = v.tid; sp.rek = Math.min(1.6, sp.rek + v.rek); sp.sida = 1 - sp.sida; flT = 0.05; W.skak = Math.max(W.skak, v.rek * 0.22); L[v.ljud](1); AV.stat().skott++;
     var spr = (v.spr + sp.spr * 0.5) * (sp.zoom > 0.5 ? 0.35 : 1), ox = sp.x, oz = sp.z, oy = sp.y + sp.hojd, trf = false;
     W.blixtra(ox + Math.cos(sp.a) * 0.9, oy, oz + Math.sin(sp.a) * 0.9, 1.5 + v.rek);
@@ -237,7 +237,7 @@ AV.Skytte = function (o) {
   }
   W.rita = function (opt) { vk.aspect = kam.aspect; vk.fov = kam.aspect < 1 ? 86 : 52; vk.updateProjectionMatrix(); P.skala(AV.R.h * AV.R.r.getPixelRatio(), kam.fov); opt = opt || {}; opt.skada = Math.max(W.rod, sp.hp < 40 ? (40 - sp.hp) / 60 : 0); if (!W.egenKam) opt.ovan = { scen: vs, kam: vk }; if (sp.hp < 30) opt.matt = 0.5; AV.rita(scen, kam, opt); };
   W.handljus = function (a, b) { hs.intensity = a; hd.intensity = b; };
-  W.start = function () { AV.matare([{ id: 'hp', namn: 'Rojas', farg: 'linear-gradient(90deg,#8c1f14,#e2573a)' }]); AV.sikte(true); AV.hud(true); AV.knappar([{ k: 'skjut', t: 'Skjut', x: 0, y: 4, d: 98, blick: true }, { k: 'nasta', t: 'Vapen', x: 112, y: 0, d: 68 }, { k: 'ladda', t: 'Cargar', x: 96, y: 84, d: 62 }]); if (!AV.PEK && !AV.TEST) { try { var p = $('av-duk').requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } };
+  W.start = function () { AV.matare([{ id: 'hp', namn: 'Rojas', farg: 'linear-gradient(90deg,#8c1f14,#e2573a)' }]); AV.sikte(true); AV.hud(true); AV.knappar([{ k: 'skjut', t: 'Disparar', x: 0, y: 4, d: 98, blick: true }, { k: 'nasta', t: 'Arma', x: 112, y: 0, d: 68 }, { k: 'ladda', t: 'Cargar', x: 96, y: 84, d: 62 }]); if (!AV.PEK && !AV.TEST) { try { var p = $('av-duk').requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } };
   W.vapenKvar = function () { return { har: sp.har.slice(), res: { gevar: Math.max(12, sp.res.gevar), bossa: Math.max(10, sp.res.bossa) } }; };
   W.riv = function () { W.fiender.concat(W.vanner).forEach(function (e) { e.f.riv(); }); punkt.style.display = 'none'; AV.stadaScen(vs); };
   return W;

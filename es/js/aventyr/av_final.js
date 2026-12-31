@@ -10,7 +10,7 @@
 (function () {
 'use strict';
 var AV = window.AV, M = AV.MOMENT.final = { id: 'final', egenBild: true }, vald = 'rojas';
-var KAMPAR = [['rojas', 'Rojas', 'Lång värja, kort tålamod'], ['bloom', 'Bloom', 'Slår först, tänker sedan'], ['gomez', 'Gómez', 'Läkare. Vet var det gör ont'], ['villalba', 'Villalba', 'Liten, snabb och obehaglig'], ['arandu', 'Arandú', 'Andarna är på hans sida'], ['takeda', 'Takeda', 'Samuraj på fel kontinent']];
+var KAMPAR = [['rojas', 'Rojas', 'Espada larga, paciencia corta'], ['bloom', 'Bloom', 'Primero pega, después piensa'], ['gomez', 'Gómez', 'Médica. Sabe dónde duele'], ['villalba', 'Villalba', 'Pequeña, rápida y temible'], ['arandu', 'Arandú', 'Los espíritus están de su lado'], ['takeda', 'Takeda', 'Samurái en el continente equivocado']];
 function stang() { var A = window.Arkad; A.playing = false; var EM = window.EliteMelee; EM.active = false; EM.lagereld = null; EM._eld = null; rutaAv(); radAv(); if (EM.animId) { cancelAnimationFrame(EM.animId); EM.animId = null; } ['melee-ui', 'ark-hud', 'ark-pad'].forEach(function (i) { var e = document.getElementById(i); if (e) e.style.display = 'none'; }); document.body.classList.remove('arkad', 'spelar', 'ark-strid'); if (window.ArkadRoster) { ArkadRoster.tyst(); ArkadRoster.aktiv = false; } if (window.speechSynthesis) speechSynthesis.cancel(); AV.iFinal = false; }
 M.bygg = function () { AV.Ljud.tyst(); var o = AV.lage(); if (o.strid && o.hjalte) vald = o.hjalte; setTimeout(o.ovning ? ovKort : o.strid ? val : vidElden, 0); };
 M.replik = function (vem) { if (eld) eld.B.talare = vem; };
@@ -30,7 +30,7 @@ function ovSlass() {
     stang(); ArkadOvning.stopp(); AV.stat().ovning = res;
     AV.kort('<h2>' + V.kort.rubrik + '</h2>' + st(V.efterKort[res.vann ? 'vann' : 'forlorade']), [{ t: V.vidare, ja: 1, f: AV.vunnet }, { t: V.igen, f: ovSlass }]); AV.sag(V.efterKort[res.vann ? 'vann' : 'forlorade']);
   });
-  A.onMenu = function () { stang(); ArkadOvning.stopp(); AV.kort('<h2>' + V.kort.rubrik + '</h2><p>Paus.</p>', [{ t: 'Börja om matchen', ja: 1, f: ovSlass }, { t: V.kort.hoppa, f: function () { AV.stat().ovning = { spelad: false, vann: false }; AV.vunnet(); } }]); };
+  A.onMenu = function () { stang(); ArkadOvning.stopp(); AV.kort('<h2>' + V.kort.rubrik + '</h2><p>Pausa.</p>', [{ t: 'Reiniciar la pelea', ja: 1, f: ovSlass }, { t: V.kort.hoppa, f: function () { AV.stat().ovning = { spelad: false, vann: false }; AV.vunnet(); } }]); };
 }
 M.ovSlass = ovSlass;
 // ── Lägerelden: ramen kring striden ──
@@ -70,9 +70,9 @@ function efterat() { var E = AV.MANUS.eld; eldPa().B.berattare = vald; AV.prat(E
 function val() {
   var o = AV.lage(), ensam = o.strid && o.hjalte, KA = ensam ? KAMPAR.filter(function (k) { return k[0] === o.hjalte; }) : KAMPAR, E = AV.MANUS.eld, ram = !o.strid;
   if (ram) { eldPa().B.berattare = null; eld.B.talare = null; }
-  AV.kort('<h2>' + (ensam ? 'Du får slå dig fri' : o.strid ? 'Vem tar striden?' : E.rubrik) + '</h2>' + (ram ? E.text.map(function (t) { return '<p>' + t + '</p>'; }).join('') : '<p>' + (o.stridText || 'Först två soldater, sedan två som har varit döda länge, och sist han som äger skogen.') + '</p><p>Härifrån blir det grovt: tecknat splatter, svordomar och svart humor. Det är inget för barn.</p>') +
-    '<div class="kamp">' + KA.map(function (k) { return '<button data-kamp="' + k[0] + '"><img src="' + AV.ROT + AV.VEM[k[0]].bild + '" alt=""><span>' + k[1] + '<small>' + (ram ? E.skryt[k[0]] : k[2]) + '</small></span></button>'; }).join('') + '</div><p>' + (AV.PEK ? 'Gå med pilarna, håll skölden för att blockera, tryck på dödskallen när den lyser.' : 'Piltangenter för att gå, A slår, S sparkar, D greppar, Q blockerar, X avslutar när fienden vacklar.') + '</p>', [
-    o.strid ? null : { t: E.sant, f: beratta }, { t: o.strid ? 'Avstå striden' : 'Ge upp uppdraget', f: function () { AV._test.slut(false); } }].filter(Boolean));
+  AV.kort('<h2>' + (ensam ? 'Tendrás que abrirte paso a golpes' : o.strid ? '¿Quién toma el combate?' : E.rubrik) + '</h2>' + (ram ? E.text.map(function (t) { return '<p>' + t + '</p>'; }).join('') : '<p>' + (o.stridText || 'Primero dos soldados, después dos que llevan mucho tiempo muertos, y al final el dueño del monte.') + '</p><p>De aquí en adelante se pone rudo: sangre de historieta, malas palabras y humor negro. No es para niños.</p>') +
+    '<div class="kamp">' + KA.map(function (k) { return '<button data-kamp="' + k[0] + '"><img src="' + AV.ROT + AV.VEM[k[0]].bild + '" alt=""><span>' + k[1] + '<small>' + (ram ? E.skryt[k[0]] : k[2]) + '</small></span></button>'; }).join('') + '</div><p>' + (AV.PEK ? 'Camina con las flechas, mantén el escudo para bloquear, toca la calavera cuando se encienda.' : 'Flechas para caminar, A golpea, S patea, D agarra, Q bloquea, X remata cuando el enemigo se tambalea.') + '</p>', [
+    o.strid ? null : { t: E.sant, f: beratta }, { t: o.strid ? 'Renunciar al combate' : 'Abandonar la misión', f: function () { AV._test.slut(false); } }].filter(Boolean));
   AV.$('av-kort').querySelectorAll('[data-kamp]').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); vald = b.getAttribute('data-kamp'); if (ram) borja(); else slass(); }); });
   AV.$('av-kort').querySelector('[data-kamp]').focus();
 }
@@ -80,7 +80,7 @@ function slass() {
   var EM = window.EliteMelee, A = window.Arkad, ram = !AV.lage().strid, E = AV.MANUS.eld; AV.stangKort(); AV.Ljud.tyst(); AV.iFinal = true; AV.finalHjalte = vald;
   EM.webglEnabled = !!window.THREE; EM.webglMode = window.THREE ? 'full3d' : 'classic2d'; A.uppdrag = true; A.blandat = !!AV.lage().strid;
   A.onVictory = function () { stang(); if (ram) efterat(); else AV.vunnet(); };
-  A.onMenu = function () { stang(); var o = AV.lage(); if (ram) eldPa(); AV.kort('<h2>' + (o.strid ? 'Paus i striden' : E.paus) + '</h2>', o.strid ? [{ t: 'Börja om striden', ja: 1, f: slass }, o.hjalte ? null : { t: 'Byt kämpe', f: val }, { t: 'Avstå striden', f: function () { AV._test.slut(false); } }].filter(Boolean) : [{ t: E.om, ja: 1, f: slass }, { t: E.byt, f: val }, { t: E.sant, f: beratta }, { t: 'Avbryt uppdraget', f: AV.avbryt }]); };
+  A.onMenu = function () { stang(); var o = AV.lage(); if (ram) eldPa(); AV.kort('<h2>' + (o.strid ? 'Pausa en el combate' : E.paus) + '</h2>', o.strid ? [{ t: 'Reiniciar el combate', ja: 1, f: slass }, o.hjalte ? null : { t: 'Cambiar de luchador', f: val }, { t: 'Renunciar al combate', f: function () { AV._test.slut(false); } }].filter(Boolean) : [{ t: E.om, ja: 1, f: slass }, { t: E.byt, f: val }, { t: E.sant, f: beratta }, { t: 'Abandonar la misión', f: AV.avbryt }]); };
   if (ram) {
     eldGom(); EM.lagereld = vald; EM._eld = null; radAv();
     rad = document.createElement('div'); rad.id = 'av-eldrad'; rad.textContent = E.rad.replace('{namn}', (AV.VEM[vald].namn || vald).split(' ').pop());
@@ -90,6 +90,6 @@ function slass() {
   A.start(vald, 'jungle');
 }
 // För den som vill slippa skrytet och blodet: det som hände, i text
-function beratta() { AV.kort('<h2>Vid altaret</h2>' + AV.MANUS.beratta.map(function (t) { return '<p>' + t + '</p>'; }).join(''), [{ t: 'Ta emot åskstenen', ja: 1, f: function () { eldAv(); AV.stat().hopp.push('final'); AV.vunnet(); } }]); }
+function beratta() { AV.kort('<h2>Junto al altar</h2>' + AV.MANUS.beratta.map(function (t) { return '<p>' + t + '</p>'; }).join(''), [{ t: 'Recibir la Piedra del Trueno', ja: 1, f: function () { eldAv(); AV.stat().hopp.push('final'); AV.vunnet(); } }]); }
 M.slass = function (k) { vald = k || vald; slass(); };
 })();

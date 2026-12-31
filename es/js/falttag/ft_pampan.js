@@ -393,7 +393,7 @@ function ritaRitt(M, c, hz, s, t) {
   if (ror) for (i = 0; i < 6; i++) dammoln(c, M, rx - (58 + i * 15 + ((t * 30) % 15)) * k2, vy - (3 + i * 1.6) * k2, (12 + i * 4) * k2, (6 + i * 2) * k2, (gang === 1 ? 0.22 : 0.42) * (1 - i / 7));
   [4, 2, 0, 3, 1].forEach(function (n) { ekipage(c, M, rx - n * 12.5 * k2, vy + (n % 2 ? 3 : -2.5) * k2, k2 * (n % 2 ? 1.04 : 0.96), k2 * 1.04, { nr: n + 1, gang: gang, fas: (t * takt + n * 0.37) % 1, t: t, lans: 0 }); });
   // mätarna
-  var my = hz + 92 * s, namn = [['Ork', R.ork / 100, R.ork < 35 ? '#d9584a' : '#9fbf5a'], ['Agua', R.vatten / 100, R.vatten < 30 ? '#d9584a' : '#5a9fd0'], ['Tiempo', Math.min(1, R.tid / 12), R.tid > 9.5 ? '#d9584a' : R.tid > 8 ? '#e0b040' : '#d0b060']];
+  var my = hz + 92 * s, namn = [['Aguante', R.ork / 100, R.ork < 35 ? '#d9584a' : '#9fbf5a'], ['Agua', R.vatten / 100, R.vatten < 30 ? '#d9584a' : '#5a9fd0'], ['Tiempo', Math.min(1, R.tid / 12), R.tid > 9.5 ? '#d9584a' : R.tid > 8 ? '#e0b040' : '#d0b060']];
   namn.forEach(function (n, k) { var bx = B * 0.1 + k * B * 0.28, bw = B * 0.24; c.fillStyle = 'rgba(0,0,0,0.45)'; U.rund(c, bx, my, bw, 10 * s, 4); c.fill(); c.fillStyle = n[2]; U.rund(c, bx, my, Math.max(3, bw * n[1]), 10 * s, 4); c.fill(); c.fillStyle = '#2a2010'; c.font = Math.max(11, 13 * s) + 'px Georgia, serif'; c.textAlign = 'left'; c.fillText(n[0] + (k === 2 ? ': ' + String(Math.round(R.tid * 10) / 10).replace('.', ',') + ' h' : ''), bx, my - 5 * s); });
   c.fillStyle = 'rgba(42,32,16,0.75)'; c.font = 'italic ' + Math.max(10.5, 11.5 * s) + 'px Georgia, serif'; c.textAlign = 'center'; c.fillText('En menos de ocho horas eligen ustedes el terreno. Después de nueve y media la columna ya está formada.', B / 2, my + 34 * s);
   M.status(R.ryttare + ' jinetes');

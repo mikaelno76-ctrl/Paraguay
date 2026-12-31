@@ -47,32 +47,32 @@ window.BattleController = {
             const opt = document.createElement('option');
             opt.value = k;
             opt.disabled = !isOk;
-            opt.textContent = (isOk ? '✔ ' : '🔒 [Låst] ') + u.name;
+            opt.textContent = (isOk ? '✔ ' : '🔒 [Bloqueada] ') + u.name;
             sel.appendChild(opt);
         }
     },
 
     deployReinforcement: function() {
-        if (!this.selectedHex) return alert("Klicka först på en tom ruta på kartan där du vill sätta in förbandet!");
+        if (!this.selectedHex) return alert("¡Primero haz clic en una casilla vacía del mapa donde quieras colocar la unidad!");
         const occ = window.SlagData.activeUnits.find(u =>
             window.SlagData.getTotalPersonnel(u) > 0 && u.col === this.selectedHex.col && u.row === this.selectedHex.row
         );
-        if (occ) return alert("Den rutan är redan upptagen av en enhet!");
+        if (occ) return alert("¡Esa casilla ya está ocupada por una unidad!");
 
         const uKey = document.getElementById('deploy-select').value;
         const terr = window.SlagGeografi.getTerrainAt(this.selectedHex.col, this.selectedHex.row);
         const tmpl = window.SlagData.getTemplate(uKey);
 
         if (tmpl.navalOnly && !terr.navalPassable) {
-            return alert("Fartyg och torpedkanoter måste placeras i en flodruta!");
+            return alert("¡Los buques y las canoas torpederas deben colocarse en una casilla de río!");
         }
         if (!tmpl.navalOnly && terr.navalPassable) {
-            return alert("Landförband kan inte placeras mitt i floden!");
+            return alert("¡Las unidades de tierra no pueden colocarse en medio del río!");
         }
 
         const newUnit = window.SlagData.createUnit('reinf_' + Date.now(), uKey, this.selectedHex.col, this.selectedHex.row, 1);
         window.SlagData.activeUnits.push(newUnit);
-        this.addLog(`📯 Förstärkning anlände till slagfältet: ${newUnit.name} vid ruta (${this.selectedHex.col},${this.selectedHex.row})!`);
+        this.addLog(`📯 Llegaron refuerzos al campo de batalla: ${newUnit.name} en la casilla (${this.selectedHex.col},${this.selectedHex.row})!`);
         this.selectUnit(newUnit);
         this.updateUI();
     },
@@ -92,12 +92,12 @@ window.BattleController = {
         this.selectedHex = null;
         this.reachableHexes = {};
         this.attackableHexes = {};
-        this.logs = ["Slaget har inletts: " + th.title];
+        this.logs = ["Empezó la batalla: " + th.title];
         this.updateUI();
     },
 
     addLog: function(msg) {
-        this.logs.unshift("Runda " + this.turn + ": " + msg);
+        this.logs.unshift("Ronda " + this.turn + ": " + msg);
         if (this.logs.length > 25) this.logs.pop();
     },
 
@@ -112,10 +112,10 @@ window.BattleController = {
             const defTerr = window.SlagGeografi.getTerrainAt(col, row);
             const res = window.SlagData.executeCombat(this.selectedUnit, clickedUnit, dist, defTerr);
 
-            this.addLog(`⚔️ ${this.selectedUnit.name} besköt ${clickedUnit.name}! Fienden förlorade ${res.defLoss} man (${res.suppAdded} nedhållna). Egen förlust: ${res.attLoss} man.`);
+            this.addLog(`⚔️ ${this.selectedUnit.name} abrió fuego contra ${clickedUnit.name}. El enemigo perdió ${res.defLoss} man (${res.suppAdded} cuerpo a tierra). Pérdidas propias: ${res.attLoss} hombres.`);
 
             if (window.SlagData.getTotalPersonnel(clickedUnit) <= 0) {
-                this.addLog(`🏆 ${clickedUnit.name} har förintats eller kapitulerat!`);
+                this.addLog(`🏆 ${clickedUnit.name} fue aniquilada o capituló.`);
             }
 
             this.selectUnit(this.selectedUnit);
@@ -137,10 +137,10 @@ window.BattleController = {
                 const terr = window.SlagGeografi.getTerrainAt(col, row);
                 const dec = window.SlagData.executeSameHexGuerrillaDecimation(this.selectedUnit, enemyOnHex, terr);
                 if (dec) {
-                    this.addLog(`🏹🌿 [SMYGINFILTRATION PÅ SAMMA RUTA!] ${this.selectedUnit.name} gled ljudlöst in i ${enemyOnHex.name}s läger med Ybycuí-compoundbågar! Fienden decimerades med -${dec.enemyDecimated} man (+${dec.panicAdded} i panik, egen förlust: ${dec.ownLoss})!`);
+                    this.addLog(`🏹🌿 [¡INFILTRACIÓN EN LA MISMA CASILLA!] ${this.selectedUnit.name} se deslizó sin ruido en el campamento de ${enemyOnHex.name}, con arcos compuestos de Ybycuí. El enemigo fue diezmado en -${dec.enemyDecimated} man (+${dec.panicAdded} en pánico, pérdidas propias: ${dec.ownLoss})!`);
                 }
             } else {
-                this.addLog(`🌿 ${this.selectedUnit.name} smög ljudlöst genom terrängen till (${col},${row}).`);
+                this.addLog(`🌿 ${this.selectedUnit.name} se deslizó sin ruido por el terreno hasta (${col},${row}).`);
             }
             this.selectUnit(this.selectedUnit);
             this.updateUI();
@@ -152,7 +152,7 @@ window.BattleController = {
             this.selectedUnit.row = row;
             this.selectedUnit.moveLeft = this.reachableHexes[key];
             this.selectedUnit.entrenchment = 0;
-            this.addLog(`👟 ${this.selectedUnit.name} ryckte fram till ruta (${col},${row}).`);
+            this.addLog(`👟 ${this.selectedUnit.name} avanzó hasta la casilla (${col},${row}).`);
             this.selectUnit(this.selectedUnit);
             this.updateUI();
             return;
@@ -211,9 +211,9 @@ window.BattleController = {
         fBox.style.display = 'block';
         document.getElementById('forecast-text').innerHTML = `
             <strong>${this.selectedUnit.name} &rarr; ${target.name}</strong><br>
-            Avstånd: ${dist} hex | Terrängskydd: ${terr.name}<br>
-            • Beräknade fiendeförluster: <strong style="color:#69f0ae;">~${pred.estDefenderLosses} man</strong> (+${pred.estSuppression} nedhållna)<br>
-            • Beräknade egna förluster: <strong style="color:#ff8a80;">~${pred.estAttackerLosses} man</strong>
+            Distancia: ${dist} hex | Cobertura del terreno: ${terr.name}<br>
+            • Pérdidas enemigas estimadas: <strong style="color:#69f0ae;">~${pred.estDefenderLosses} man</strong> (+${pred.estSuppression} cuerpo a tierra)<br>
+            • Pérdidas propias estimadas: <strong style="color:#ff8a80;">~${pred.estAttackerLosses} man</strong>
         `;
     },
 
@@ -222,7 +222,7 @@ window.BattleController = {
         this.selectedUnit.entrenchment = Math.min(5, this.selectedUnit.entrenchment + 1);
         this.selectedUnit.moveLeft = 0;
         this.selectedUnit.hasAttacked = true;
-        this.addLog(`⛏️ ${this.selectedUnit.name} grävde djupare skyttegravar (Nivå ${this.selectedUnit.entrenchment}).`);
+        this.addLog(`⛏️ ${this.selectedUnit.name} cavó trincheras más profundas (nivel ${this.selectedUnit.entrenchment}).`);
         this.selectUnit(this.selectedUnit);
         this.updateUI();
     },
@@ -238,7 +238,7 @@ window.BattleController = {
                 const terr = window.SlagGeografi.getTerrainAt(g.col, g.row);
                 const dec = window.SlagData.executeSameHexGuerrillaDecimation(g, coEnemy, terr);
                 if (dec) {
-                    this.addLog(`🏹🌙 [NATTLIG DECIMERING PÅ SAMMA RUTA!] ${g.name} sköt ljudlösa salvor med compoundbågar inifrån ${coEnemy.name}s gruppering (-${dec.enemyDecimated} fiender)!`);
+                    this.addLog(`🏹🌙 [DIEZMO NOCTURNO EN LA MISMA CASILLA] ${g.name} lanzó descargas silenciosas de arco desde el interior de ${coEnemy.name}s gruppering (-${dec.enemyDecimated} fiender)!`);
                 }
             }
         });
@@ -257,7 +257,7 @@ window.BattleController = {
             if (closestPar && minDist <= ai.range) {
                 const terr = window.SlagGeografi.getTerrainAt(closestPar.col, closestPar.row);
                 const res = window.SlagData.executeCombat(ai, closestPar, minDist, terr);
-                this.addLog(`💥 Fiendens ${ai.name} anföll ${closestPar.name} (-${res.defLoss} paraguayaner, -${res.attLoss} fiender).`);
+                this.addLog(`💥 Fiendens ${ai.name} atacó a ${closestPar.name} (-${res.defLoss} paraguayos, -${res.attLoss} fiender).`);
             }
         });
 
@@ -272,7 +272,7 @@ window.BattleController = {
             u.suppression = Math.floor(u.suppression * 0.35);
         });
 
-        document.getElementById('turn-indicator').textContent = `Runda ${this.turn} – Paraguays Tur`;
+        document.getElementById('turn-indicator').textContent = `Ronda ${this.turn} – Turno del Paraguay`;
         this.selectedUnit = null;
         this.reachableHexes = {};
         this.attackableHexes = {};
@@ -287,7 +287,7 @@ window.BattleController = {
 
         if (this.selectedHex) {
             const t = window.SlagGeografi.getTerrainAt(this.selectedHex.col, this.selectedHex.row);
-            terrEl.innerHTML = `Ruta (${this.selectedHex.col}, ${this.selectedHex.row}): <strong>${t.name}</strong> (Försvar: +${Math.round(t.defenseBonus*100)}%, Kostnad: ${t.moveCost})`;
+            terrEl.innerHTML = `Casilla (${this.selectedHex.col}, ${this.selectedHex.row}): <strong>${t.name}</strong> (Defensa: +${Math.round(t.defenseBonus*100)}%, costo: ${t.moveCost})`;
         }
 
         if (this.selectedUnit && window.SlagData.getTotalPersonnel(this.selectedUnit) > 0) {
@@ -314,7 +314,7 @@ window.BattleController = {
             actDiv.innerHTML = '';
             if (u.faction === 'PAR' && !u.hasAttacked && !u.navalOnly) {
                 const btnDig = document.createElement('button');
-                btnDig.textContent = "⛏️ Gräv skyttegrav (+1 Försvar)";
+                btnDig.textContent = "⛏️ Cavar trinchera (+1 defensa)";
                 btnDig.onclick = () => this.digInSelected();
                 actDiv.appendChild(btnDig);
             }

@@ -6,7 +6,7 @@
 window.EnemyRegistry = window.EnemyRegistry || {};
 
 window.EnemyRegistry['jaguar'] = {
-    name: "Jaguareté-Avá (Varjaguar)",
+    name: "Jaguareté-Avá (hombre jaguar)",
     defaultHp: 65,
     defaultDmg: 16,
     defaultSpeed: 0.72,

@@ -552,9 +552,9 @@ window.SlagVignette = {
                 <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #5c4528; padding-bottom:6px; margin-bottom:8px;">
                     <div>
                         <span id="vig-badge" style="background:#7a1c1c; color:#ffeb99; border:1px solid #d4af37; padding:2px 8px; border-radius:3px; font-size:0.75rem; font-weight:bold; text-transform:uppercase; letter-spacing:0.5px;">VIÑETA DE COMBATE</span>
-                        <strong id="vig-title" style="font-size:1.05rem; color:#f3cf8a; margin-left:8px;">Anfall vid Estero Bellaco</strong>
+                        <strong id="vig-title" style="font-size:1.05rem; color:#f3cf8a; margin-left:8px;">Ataque en Estero Bellaco</strong>
                     </div>
-                    <button onclick="window.SlagVignette.close()" style="background:#4a3520; border:1px solid #b58d58; color:#fff3db; padding:3px 10px; font-size:0.78rem; border-radius:4px; cursor:pointer;">Stäng [ESC / Klick]</button>
+                    <button onclick="window.SlagVignette.close()" style="background:#4a3520; border:1px solid #b58d58; color:#fff3db; padding:3px 10px; font-size:0.78rem; border-radius:4px; cursor:pointer;">Cerrar [ESC / clic]</button>
                 </div>
 
                 <div style="position:relative; border:2px solid #3d2b18; border-radius:4px; overflow:hidden; background:#120e0a;">
@@ -566,7 +566,7 @@ window.SlagVignette = {
                     <div id="vig-casualties" style="font-weight:bold; color:#ffcc80;"></div>
                     <label style="cursor:pointer; display:flex; align-items:center; gap:5px; font-size:0.78rem;">
                         <input type="checkbox" id="vig-auto-chk" checked onchange="window.SlagVignette.setEnabled(this.checked)">
-                        Visa minifilm automatiskt vid strid
+                        Mostrar la escena automáticamente en cada combate
                     </label>
                 </div>
             </div>
@@ -603,26 +603,26 @@ window.SlagVignette = {
         const terrId = (terrainObj && terrainObj.id) ? terrainObj.id : 'plain';
 
         let badgeTxt = 'COMBATE DE INFANTERÍA (1864–1868)';
-        let subTxt = 'Täta linjer ger eld genom krutröken innan befälen beordrar framryckning med fälld bajonett och machete.';
+        let subTxt = 'Filas cerradas abren fuego a través del humo antes de que los oficiales ordenen avanzar con bayoneta calada y machete.';
         if (cat === 'artillery') {
             badgeTxt = 'DUELO DE ARTILLERÍA Y BOMBARDEO';
-            subTxt = 'Tunga pjäser slungar granater och druvhagel i vida bågar över fältet medan servisen sliter i krutröken.';
+            subTxt = 'Piezas pesadas lanzan granadas y metralla en grandes arcos sobre el campo mientras los artilleros se afanan en el humo.';
         } else if (cat === 'cavalry') {
-            badgeTxt = 'KAVALLERICHOCK MED LANS & SABEL';
-            subTxt = 'Skvadronerna går från trav till full galopp genom röken med fällda lansar och höjda sablar.';
+            badgeTxt = 'CARGA DE CABALLERÍA CON LANZA Y SABLE';
+            subTxt = 'Los escuadrones pasan del trote al galope tendido a través del humo, con las lanzas bajas y los sables en alto.';
         } else if (cat === 'naval') {
-            badgeTxt = 'FLODSTRID PÅ RÍO PARAGUAY';
-            subTxt = 'Ångkorvetter och pansrade monitorer utväxlar bredsidor över det bruna flodvattnet.';
+            badgeTxt = 'COMBATE FLUVIAL EN EL RÍO PARAGUAY';
+            subTxt = 'Corbetas de vapor y monitores acorazados intercambian andanadas sobre el agua marrón del río.';
         } else if (cat === 'guerrilla') {
-            badgeTxt = 'NATTLIG INFILTRATION I SKOG & TRÄSK';
-            subTxt = 'Ljudlösa skuggor med Ybycuí-kompositbågar och machetes slår till inifrån fiendens egen gruppering.';
+            badgeTxt = 'INFILTRACIÓN NOCTURNA EN MONTE Y ESTERO';
+            subTxt = 'Sombras silenciosas con arcos compuestos de Ybycuí y machetes golpean desde adentro de la formación enemiga.';
         }
 
         document.getElementById('vig-badge').textContent = badgeTxt;
         document.getElementById('vig-title').textContent = `${attacker.name} ⚔️ ${defender.name}`;
         document.getElementById('vig-subtitle').textContent = subTxt;
         document.getElementById('vig-casualties').innerHTML =
-            `⚔️ Förluster i sammandrabbningen: <span style="color:#ff8a80;">-${res.defLoss} (${defender.name})</span> &nbsp;|&nbsp; <span style="color:#ffe082;">-${res.attLoss} (${attacker.name})</span> &nbsp;•&nbsp; <span style="color:#b3e5fc;">+${res.suppAdded} nedhållna i skydd</span>`;
+            `⚔️ Pérdidas en el choque: <span style="color:#ff8a80;">-${res.defLoss} (${defender.name})</span> &nbsp;|&nbsp; <span style="color:#ffe082;">-${res.attLoss} (${attacker.name})</span> &nbsp;•&nbsp; <span style="color:#b3e5fc;">+${res.suppAdded} cuerpo a tierra</span>`;
 
         // Bygg partiklar och soldatpositioner för filmen
         this.sceneData = {
@@ -656,14 +656,14 @@ window.SlagVignette = {
     // Snabbknapp för att provköra minifilmerna när som helst
     playDemoFilm: function(catType) {
         const demoAtt = {
-            artillery: { name: 'Artilleribatteri Ybycuí (El Cristiano)', faction: 'PAR', category: 'artillery' },
-            infantry:  { name: 'Batallón de Línea (Röda Blusar)', faction: 'PAR', category: 'infantry' },
-            cavalry:   { name: 'Regimiento Acá Carayá (Elitkavalleri)', faction: 'PAR', category: 'cavalry' },
-            naval:     { name: 'Ångkorvetten Tacuarí', faction: 'PAR', category: 'naval' },
-            guerrilla: { name: "Ka'aguy-Spökena (Guaraní-gerilla)", faction: 'PAR', category: 'guerrilla' }
+            artillery: { name: 'Batería de artillería Ybycuí (El Cristiano)', faction: 'PAR', category: 'artillery' },
+            infantry:  { name: 'Batallón de Línea (blusas rojas)', faction: 'PAR', category: 'infantry' },
+            cavalry:   { name: 'Regimiento Acá Carayá (caballería de élite)', faction: 'PAR', category: 'cavalry' },
+            naval:     { name: 'Corbeta de vapor Tacuarí', faction: 'PAR', category: 'naval' },
+            guerrilla: { name: "Los fantasmas del Ka'aguy (guerrilla guaraní)", faction: 'PAR', category: 'guerrilla' }
         }[catType] || { name: 'Batallón de Línea', faction: 'PAR', category: 'infantry' };
 
-        const demoDef = { name: 'Kejsardömets Linhebataljon', faction: 'BRA', category: 'infantry', entrenchment: 2 };
+        const demoDef = { name: 'Batallón de línea del Imperio', faction: 'BRA', category: 'infantry', entrenchment: 2 };
         const terr = window.SlagGeografi ? window.SlagGeografi.getTerrainAt(4, 2) : { id: 'swamp', name: 'Estero Bellaco' };
         this.playCombatFilm(demoAtt, demoDef, terr, { defLoss: 42, attLoss: 12, suppAdded: 28 }, true);
     },

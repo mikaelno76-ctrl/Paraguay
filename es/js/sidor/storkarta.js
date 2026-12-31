@@ -75,7 +75,7 @@ function loadCustomBgFile(event) {
             GameState.data.mapBgImage = dataUrl;
             GameState.save();
         } catch (err) {
-            console.warn("Bilden är för stor för localStorage, men visas under hela sessionen!");
+            console.warn("La imagen es demasiado grande para localStorage, ¡pero se muestra durante toda la sesión!");
         }
     };
     reader.readAsDataURL(file);
@@ -116,15 +116,15 @@ function hallLage(d) { return !d ? '' : d.treaty ? 'van' : d.relation >= 70 ? 'v
 function hallning(s, owner) { const k = HALL_LAND[owner]; if (!k || !s.diplomacy || !s.diplomacy[k]) return ''; return ' hall-' + hallLage(s.diplomacy[k]); }
 function ritaHallning(s) {
     let r = document.getElementById('hall-ruta'); if (!r) { r = document.createElement('div'); r.id = 'hall-ruta'; document.body.appendChild(r); }
-    const namn = { van: 'vän, fördrag', varm: 'vänligt', neutral: 'avvaktar', kall: 'lutar åt alliansen' }, farg = { van: '#1f9a8a', varm: '#6fae8c', neutral: '#a39a82', kall: '#5f7f9a' };
-    const ger = { bolivia: 'trupper genom Chaco', peru: 'kapare, Teknik +1', chile: 'vapen över Anderna', ecuador: 'medling, Diplomati +1' };
+    const namn = { van: 'amigo, tratado', varm: 'amistoso', neutral: 'avvaktar', kall: 'se inclina hacia la alianza' }, farg = { van: '#1f9a8a', varm: '#6fae8c', neutral: '#a39a82', kall: '#5f7f9a' };
+    const ger = { bolivia: 'tropas por el Chaco', peru: 'corsarios, Técnica +1', chile: 'armas a través de los Andes', ecuador: 'mediación, Diplomacia +1' };
     let narmast = null; Object.values(HALL_LAND).forEach(k => { const d = s.diplomacy[k]; if (d && !d.treaty && (!narmast || d.relation > s.diplomacy[narmast].relation)) narmast = k; });
-    r.innerHTML = '<b>Anderna</b><br>' + Object.values(HALL_LAND).map(k => { const d = s.diplomacy[k], l = hallLage(d); return '<i style="background:' + farg[l] + '"></i>' + d.name + ': ' + namn[l] + ' (' + Math.round(d.relation) + ')' + (d.treaty ? ' · ' + ger[k] : k === narmast ? ' <span class="behov">· närmast ett fördrag</span>' : ''); }).join('<br>') + '<br><span style="font-style:italic;color:#c9b98e">Fördrag vid 85. Som vän ger landet: ' + Object.values(HALL_LAND).filter(k => !s.diplomacy[k].treaty).map(k => s.diplomacy[k].name + ' ' + ger[k]).join('; ') + '.</span>';
+    r.innerHTML = '<b>Los Andes</b><br>' + Object.values(HALL_LAND).map(k => { const d = s.diplomacy[k], l = hallLage(d); return '<i style="background:' + farg[l] + '"></i>' + d.name + ': ' + namn[l] + ' (' + Math.round(d.relation) + ')' + (d.treaty ? ' · ' + ger[k] : k === narmast ? ' <span class="behov">· el más cercano a un tratado</span>' : ''); }).join('<br>') + '<br><span style="font-style:italic;color:#c9b98e">Tratado en 85. Como amigo, el país da: ' + Object.values(HALL_LAND).filter(k => !s.diplomacy[k].treaty).map(k => s.diplomacy[k].name + ' ' + ger[k]).join('; ') + '.</span>';
 }
 function renderAll() {
     const s = GameState.data;
-    const mNames = ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"];
-    document.getElementById('date-display').textContent = mNames[s.date.month - 1] + " " + s.date.year + " (Runda " + s.date.turn + ")";
+    const mNames = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+    document.getElementById('date-display').textContent = mNames[s.date.month - 1] + " " + s.date.year + " (Rodear " + s.date.turn + ")";
 
     document.getElementById('res-gold').textContent = s.resources.gold;
     document.getElementById('res-yerba').textContent = s.resources.yerba;
@@ -134,11 +134,11 @@ function renderAll() {
     const routeBadge = document.getElementById('route-badge');
     const routeLine = document.getElementById('pacific-route-line');
     if (s.pacificRouteOpen) {
-        routeBadge.textContent = "ÖPPEN VIA STILLA HAVET";
+        routeBadge.textContent = "ABIERTA POR EL PACÍFICO";
         routeBadge.className = "status-tag tag-open";
         routeLine.setAttribute('stroke', '#39c24e');
     } else {
-        routeBadge.textContent = "STÄNGD";
+        routeBadge.textContent = "CERRADA";
         routeBadge.className = "status-tag tag-closed";
         routeLine.setAttribute('stroke', '#c92a2a');
     }
@@ -148,7 +148,7 @@ function renderAll() {
         urqEl.textContent = "ALLIERAD (Uppror!)";
         urqEl.style.color = "#87f598";
     } else {
-        urqEl.textContent = s.covert.urquiza_loyalty + "% mot uppror";
+        urqEl.textContent = s.covert.urquiza_loyalty + "% hacia la rebelión";
         urqEl.style.color = "#f3cf8a";
     }
 
@@ -199,7 +199,7 @@ function renderAll() {
     if (s.relics && s.relics.length > 0) {
         relDiv.innerHTML = s.relics.map(r => `<div>✨ <strong style="color:#e5b8ff;">${r.name}</strong>: ${r.bonus}</div>`).join('');
     } else {
-        relDiv.textContent = "Inga reliker bärgade ännu. Besök Elituppdrag för att söka i templen!";
+        relDiv.textContent = "Todavía no hay reliquias. ¡Visita Misiones de élite para buscar en los templos!";
     }
 
     const logBox = document.getElementById('log-list');
@@ -218,16 +218,16 @@ function selectProvince(key) {
     document.getElementById('sel-stats').style.display = 'block';
 
     const ownerNames = {
-        PAR: "Paraguay (Du)",
-        BRA: "Kejsardömet Brasilien",
+        PAR: "Paraguay (tú)",
+        BRA: "Imperio del Brasil",
         ARG: "Argentina (Bartolomé Mitre)",
         BOL: "Bolivia",
         CHL: "Chile",
         PER: "Perú",
         ECU: "Ecuador",
-        COL: "Colombias Förenta Stater",
+        COL: "Estados Unidos de Colombia",
         VEN: "Venezuela",
-        ALLY: "Allierad med Paraguay"
+        ALLY: "Aliado del Paraguay"
     };
     document.getElementById('sel-owner').textContent = ownerNames[p.owner] || p.owner;
     document.getElementById('sel-gar').textContent = p.garrison;
@@ -240,27 +240,27 @@ function selectProvince(key) {
 
     if (p.owner === 'PAR') {
         const btnRecruit = document.createElement('button');
-        btnRecruit.textContent = "+100 Trupper (100 Manskap, 50 Guld)";
+        btnRecruit.textContent = "+100 tropas (100 hombres, 50 de oro)";
         btnRecruit.onclick = () => reinforceProvince(key);
         actDiv.appendChild(btnRecruit);
 
         const btnFort = document.createElement('button');
-        btnFort.textContent = "Bygg ut fästning (150 Guld)";
+        btnFort.textContent = "Ampliar la fortaleza (150 de oro)";
         btnFort.onclick = () => fortifyProvince(key);
         actDiv.appendChild(btnFort);
     } else if (key === 'entrerios' && !GameState.data.covert.urquiza_rebelled) {
         const btnUrq = document.createElement('button');
-        btnUrq.textContent = "🕵️ Killa Urquiza under hakan (Covert Ops)";
+        btnUrq.textContent = "🕵️ Hacerle cosquillas a Urquiza (operaciones encubiertas)";
         btnUrq.onclick = () => { window.location.href = "diplomati.html#covert"; };
         actDiv.appendChild(btnUrq);
     } else if (p.owner === 'BRA' || p.owner === 'ARG') {
         const btnAttack = document.createElement('button');
-        btnAttack.textContent = "⚔️ Inled fälttåg mot " + p.name.split('(')[0];
+        btnAttack.textContent = "⚔️ Lanzar campaña contra " + p.name.split('(')[0];
         btnAttack.onclick = () => launchInvasion(key);
         actDiv.appendChild(btnAttack);
     } else {
         const btnDip = document.createElement('button');
-        btnDip.textContent = "🏛️ Förhandla i Diplomati-vyn";
+        btnDip.textContent = "🏛️ Negociar en Diplomacia";
         btnDip.onclick = () => { window.location.href = "diplomati.html"; };
         actDiv.appendChild(btnDip);
     }
@@ -268,20 +268,20 @@ function selectProvince(key) {
 
 function reinforceProvince(key) {
     const s = GameState.data;
-    if (s.resources.manpower < 100 || s.resources.gold < 50) return alert("Kräver 100 Manskap och 50 Guld!");
+    if (s.resources.manpower < 100 || s.resources.gold < 50) return alert("¡Hacen falta 100 hombres y 50 de oro!");
     s.resources.manpower -= 100;
     s.resources.gold -= 50;
     s.provinces[key].garrison += 100;
-    GameState.addLog("Förstärkte " + s.provinces[key].name + " med 100 soldater.");
+    GameState.addLog("Refuerzos: " + s.provinces[key].name + " recibe 100 soldados.");
     renderAll();
 }
 
 function fortifyProvince(key) {
     const s = GameState.data;
-    if (s.resources.gold < 150) return alert("Kräver 150 Guld!");
+    if (s.resources.gold < 150) return alert("¡Hacen falta 150 de oro!");
     s.resources.gold -= 150;
     s.provinces[key].fort += 1;
-    GameState.addLog("Byggde ut befästningarna i " + s.provinces[key].name + " till nivå " + s.provinces[key].fort + ".");
+    GameState.addLog("Fortificaciones ampliadas: " + s.provinces[key].name + " , nivel " + s.provinces[key].fort + ".");
     renderAll();
 }
 
@@ -339,7 +339,7 @@ function renderEditorHandles() {
             circle.setAttribute('cy', y);
             circle.setAttribute('r', 8);
             circle.setAttribute('class', 'vertex-handle');
-            circle.setAttribute('title', 'Dra för att flytta hörn. Dubbelklicka för att skapa nytt hörn. Högerklicka för att ta bort.');
+            circle.setAttribute('title', 'Arrastra para mover la esquina. Doble clic para crear otra esquina. Clic derecho para quitarla.');
 
             // Dra i hörn
             circle.onmousedown = function(ev) {
@@ -387,7 +387,7 @@ function renderEditorHandles() {
             circle.oncontextmenu = function(ev) {
                 ev.preventDefault();
                 ev.stopPropagation();
-                if (pts.length <= 3) return alert("En provins måste ha minst 3 hörn!");
+                if (pts.length <= 3) return alert("¡Una provincia debe tener al menos 3 esquinas!");
                 pts.splice(idx, 1);
                 const joined = pts.join(' ');
                 poly.setAttribute('points', joined);
@@ -442,11 +442,11 @@ function exportPolygonCoords() {
         };
     });
     navigator.clipboard.writeText(JSON.stringify(out, null, 2));
-    alert("Alla provinsgränser och textpositioner har kopierats till urklipp!");
+    alert("¡Todas las fronteras y posiciones de texto se copiaron al portapapeles!");
 }
 
 function resetCustomPolygons() {
-    if (!confirm("Vill du återställa alla provinsgränser till standardläget?")) return;
+    if (!confirm("¿Quieres restablecer todas las fronteras de las provincias?")) return;
     GameState.data.customPolygonPoints = {};
     GameState.save();
     window.location.reload();

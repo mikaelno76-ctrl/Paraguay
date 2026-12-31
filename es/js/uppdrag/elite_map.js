@@ -33,10 +33,10 @@ window.EliteMap = {
         ];
 
         this.enemies = [
-            { id: 1, name: "Odöd Conquistador", type: "skeleton", x: 4.5, y: 4.5, hp: 55, maxHp: 55, dmg: 12, speed: 0.55, dead: false, hurtTimer: 0, attackCooldown: 0 },
-            { id: 2, name: "Brasiliansk Lönnmördare", type: "assassin", x: 4.5, y: 8.8, hp: 40, maxHp: 40, dmg: 10, speed: 0.75, dead: false, hurtTimer: 0, attackCooldown: 0 },
-            { id: 3, name: "Jaguareté-Avá (Varjaguar)", type: "jaguar", x: 1.5, y: 6.5, hp: 65, maxHp: 65, dmg: 15, speed: 0.70, dead: false, hurtTimer: 0, attackCooldown: 0 },
-            { id: 4, name: "Conquistador-Kapten", type: "skeleton", x: 5.5, y: 2.3, hp: 75, maxHp: 75, dmg: 16, speed: 0.50, dead: false, hurtTimer: 0, attackCooldown: 0 }
+            { id: 1, name: "Conquistador no muerto", type: "skeleton", x: 4.5, y: 4.5, hp: 55, maxHp: 55, dmg: 12, speed: 0.55, dead: false, hurtTimer: 0, attackCooldown: 0 },
+            { id: 2, name: "Asesino brasileño", type: "assassin", x: 4.5, y: 8.8, hp: 40, maxHp: 40, dmg: 10, speed: 0.75, dead: false, hurtTimer: 0, attackCooldown: 0 },
+            { id: 3, name: "Jaguareté-Avá (hombre jaguar)", type: "jaguar", x: 1.5, y: 6.5, hp: 65, maxHp: 65, dmg: 15, speed: 0.70, dead: false, hurtTimer: 0, attackCooldown: 0 },
+            { id: 4, name: "Capitán conquistador", type: "skeleton", x: 5.5, y: 2.3, hp: 75, maxHp: 75, dmg: 16, speed: 0.50, dead: false, hurtTimer: 0, attackCooldown: 0 }
         ];
     },
 
@@ -45,7 +45,7 @@ window.EliteMap = {
         const by = player.y - Math.sin(player.angle) * 1.7;
         this.enemies.push({
             id: Date.now(),
-            name: "Smygande Strypare",
+            name: "Estrangulador sigiloso",
             type: "assassin",
             x: bx,
             y: by,
@@ -57,7 +57,7 @@ window.EliteMap = {
             hurtTimer: 0,
             attackCooldown: 0
         });
-        window.EliteSquad.addAudioLog("👣 Prassel RAKT BAKOM ER! En fiende rusar mot Blooms ryggsektor!", "#ffab91");
+        window.EliteSquad.addAudioLog("👣 ¡Crujidos JUSTO DETRÁS DE USTEDES! ¡Un enemigo corre hacia el sector de Bloom!", "#ffab91");
     },
 
     isWall: function(x, y) {

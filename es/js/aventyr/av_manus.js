@@ -9,10 +9,10 @@ AV.VEM = {
   villalba: { namn: 'Cabo Villalba', bild: 'portraits/elite/villalba.jpg' },
   arandu: { namn: 'Payé Arandú', bild: 'portraits/elite/arandu.jpg' },
   takeda: { namn: 'Sensei Takeda', bild: 'portraits/takeda.jpg' },
-  capitao: { namn: 'Capitão Duarte' }, rost: { namn: 'En röst i mörkret' }, soldat: { namn: 'Brasiliansk jägare' }
+  capitao: { namn: 'Capitão Duarte' }, rost: { namn: 'Una voz en la oscuridad' }, soldat: { namn: 'Cazador brasileño' }
 };
 var MA = AV.MANUS = {
-  start: 'Tupãs åsksten ligger i ett hus av sten norr om Río Apa. Mellan er och den finns en flod, en skog, ett brasilianskt jägarläger och några som har legat begravda i trehundra år och inte trivs med det.',
+  start: 'La piedra del trueno de Tupã está en una casa de piedra al norte del río Apa. Entre ustedes y ella hay un río, una selva, un campamento de cazadores brasileños y unos cuantos que llevan trescientos años enterrados y no están a gusto.',
   flod: [
     ['rojas', 'Río Apa. Del otro lado está Mato Grosso, y en algún lugar de ahí está el templo de Tamói.'],
     ['villalba', 'Y entre nosotros y eso hay unos veinte yacarés. Conté los ojos y dividí por dos.'],
@@ -38,7 +38,7 @@ var MA = AV.MANUS = {
     ['bloom', 'No miro para abajo. Algo ahí abajo mira para arriba.'],
     ['takeda', 'La cosa está seca.']
   ],
-  flodDod: { kaj: 'Kniven räckte långt, men inte hela vägen. Bloom drog in repet, och Gómez satt i andra änden, svor och krävde ett nytt försök.', pir: 'Pirajerna var sexhundra och Gómez var en. De andra drog henne i land i repet medan hon höll föredrag om sårvård.', luft: 'Luften tog slut mitt under en kajman. De andra halade in Gómez som en fisk, och hon var inte tacksam.', stock: 'En drivande stock vann på poäng. De andra halade in Gómez i repet.' },
+  flodDod: { kaj: 'El cuchillo llegó lejos, pero no hasta el final. Bloom recogió la cuerda, y Gómez venía en la otra punta, maldiciendo y exigiendo otro intento.', pir: 'Las pirañas eran seiscientas y Gómez era una. Los demás la sacaron a tierra con la cuerda mientras ella daba una charla sobre curación de heridas.', luft: 'El aire se acabó justo debajo de un yacaré. Los demás sacaron a Gómez como a un pez, y ella no lo agradeció.', stock: 'Un tronco a la deriva ganó por puntos. Los demás sacaron a Gómez con la cuerda.' },
   djungel: [
     ['arandu', 'De aquí en adelante vamos por donde el monte nos deje pasar. Las marcas de Tamói están en los árboles. Tres tajos, siempre del lado derecho.'],
     ['bloom', 'Hay mucho silencio.'],
@@ -46,7 +46,7 @@ var MA = AV.MANUS = {
     ['rojas', 'Yo voy primero. No se separen, y nadie le dispara a nada que sea lindo.']
   ],
   djungelRop: { lian: ['arandu', 'Lianas. El machete, teniente. Ábrase paso.'], marke: ['arandu', 'Tres tajos. Vamos bien.'], tyst: ['villalba', 'Algo se movió. Grande. Camina en dos patas.'], ava: ['arandu', '¡Jaguareté-avá! ¡El hombre jaguar! ¡Apunte al pecho!'], avaDod: ['bloom', 'Ese no era lindo.'], ras: ['rojas', '¡El suelo cede! ¡Agárrense!'], ras2: ['villalba', '¡No hay de qué agarrarse!'] },
-  djungelDod: 'Människojaguaren tog Rojas bakifrån. De andra bar honom till en källa, och han påstår att han bara vilade.',
+  djungelDod: 'El hombre jaguar agarró a Rojas por la espalda. Los demás lo cargaron hasta una vertiente, y él asegura que solo estaba descansando.',
   lager: [
     ['soldat', 'Meu Deus.'],
     ['rojas', 'Buenas noches. Buscamos un templo.']
@@ -60,14 +60,14 @@ var MA = AV.MANUS = {
     ['gomez', 'Con gusto habría empezado por la otra punta.'],
     ['capitao', 'El templo está allá arriba. Mandamos doce hombres anteayer. Ya dejamos de esperar.']
   ],
-  lagerDod: 'Jägarna var fler, och de sköt bra. De andra släpade Rojas i skydd och väntade ut natten.',
+  lagerDod: 'Los cazadores eran más, y tiraban bien. Los demás arrastraron a Rojas a cubierto y esperaron a que pasara la noche.',
   tempel: [
     ['arandu', 'La casa es más vieja que los españoles. Los que vinieron a llevarse la piedra siguen acostados ahí adentro.'],
     ['rojas', 'Acostados está bien.'],
     ['arandu', 'No dije que estuvieran quietos.']
   ],
   tempelRop: { port: ['bloom', '¡La puerta! ¡Rojas! ¡No se mueve!'], port2: ['arandu', '¡Buscamos otra entrada! ¡Encuentre el sol y la luna, ellos abren la puerta grande!'], forsta: ['rojas', 'Buenas noches. No. No, quédese acostado.'], spjut: ['rojas', 'Agujeros en el piso. Los agujeros suelen querer decir algo.'], bossa: ['rojas', 'La escopeta de elefantes de Bloom tiene un pariente. Muchas gracias.'], fyllt: ['rojas', 'Por supuesto. Todos al mismo tiempo.'], sol: ['rojas', 'El sol. Falta una.'], mane: ['rojas', 'La luna. Falta una.'], bada: ['rojas', 'Sol y luna. Ahora, a la puerta grande.'], last: ['rojas', 'Dos huecos en la puerta. Uno redondo, otro como una hoz.'], hopp: ['rojas', 'Eso sonó como una compañía entera que se levanta.'], kapten: ['rojas', 'Ese era alguien importante. Antes.'], dorr: ['rojas', 'Se abre.'] },
-  tempelDod: 'De döda har tålamod. De andra bröt sig in genom taket, bar ut Rojas och frågade inget.',
+  tempelDod: 'Los muertos tienen paciencia. Los demás entraron por el techo, sacaron a Rojas y no preguntaron nada.',
   final: [
     ['rojas', 'El altar está vacío. Alguien se llevó la piedra del trueno y dejó una colilla.'],
     ['arandu', 'Humo. Tabaco. Y huellas que caminan para atrás. Ya sé quién estuvo aquí.'],
@@ -77,16 +77,16 @@ var MA = AV.MANUS = {
     ['rojas', 'El cuarto es muy chico para seis. Uno de nosotros se adelanta. Los demás cuidan la puerta.']
   ],
   beratta: [
-    'De sista jägarna hinner fram till altaret samtidigt som golvet öppnar sig. Conquistadorerna klättrar upp, och de har inte ätit på trehundra år. Efter det är det ingen som minns ordningen riktigt.',
-    'När dammet lägger sig sitter en liten luden man på altaret med hatten i nacken och en cigarr i mungipan. Runt halsen hänger Tupãs åsksten. Han letar efter sin caña, och han är inte på humör.',
-    'Då harklar sig Takeda. ”Saken”, säger han, och räcker fram flaskan. El Pombero dricker, blundar länge och tar av sig stenen. Den mullrar ändå bara och väcker honom.'
+    'Los últimos cazadores llegan al altar en el momento en que se abre el suelo. Los conquistadores suben trepando, y no comen desde hace trescientos años. Después de eso nadie recuerda bien el orden.',
+    'Cuando se asienta el polvo hay un hombrecito peludo sentado en el altar, con el sombrero en la nuca y un cigarro en la comisura. Del cuello le cuelga la piedra del trueno de Tupã. Busca su caña, y no está de humor.',
+    'Entonces Takeda carraspea. «El asunto», dice, y le alcanza la botella. El Pombero bebe, cierra los ojos largo rato y se saca la piedra. De todos modos solo retumba y lo despierta.'
   ],
   // Lägerelden. Närstriden vid altaret spelas inte som om den händer: den är det som elitstyrkan berättar
   // om kvällen, och elitsoldater skryter. Skaparens idé. skryt står under porträttet när man väljer berättare,
   // borjan sägs innan striden börjar, slut när den är över, och sist avslutar oavsett vem som berättade.
   eld: {
-    rubrik: 'Vem får berätta?',
-    text: ['Samma natt, en halv dagsmarsch från templet. Åskstenen ligger inlindad i Rojas poncho, och alla sex vill berätta hur de fick den.', 'Det som följer är skryt vid en lägereld: tecknat splatter, svordomar och svart humor. Ingenting av det behöver ha hänt. Det är inget för barn.'],
+    rubrik: '¿Quién lo cuenta?',
+    text: ['Esa misma noche, a media jornada del templo. La Piedra del Trueno está envuelta en el poncho de Rojas, y los seis quieren contar cómo la consiguieron.', 'Lo que sigue son fanfarronadas de fogón: sangre de historieta, malas palabras y humor negro. Nada de eso tiene por qué haber pasado. No es para niños.'],
     intro: [
       ['villalba', 'La piedra está caliente. Está ahí en el poncho, ronroneando como un gato.'],
       ['gomez', 'Mañana uno de nosotros tiene que informar cómo la conseguimos. Más vale que nos pongamos de acuerdo sobre lo que pasó.'],
@@ -95,7 +95,7 @@ var MA = AV.MANUS = {
       ['bloom', 'Yo estuve ahí.'],
       ['takeda', 'Sake.']
     ],
-    skryt: { rojas: 'Det var fyrtio. Minst.', bloom: 'Tre ord. Resten med nävarna.', gomez: 'Berättar det som en obduktion.', villalba: 'Minst av alla, och värst.', arandu: 'Andarna gjorde det mesta.', takeda: 'Ett hugg. Sedan te.' },
+    skryt: { rojas: 'Eran cuarenta. Mínimo.', bloom: 'Tres palabras. Lo demás, con los puños.', gomez: 'Lo cuenta como una autopsia.', villalba: 'La más chica de todos, y la peor.', arandu: 'Los espíritus hicieron casi todo.', takeda: 'Un tajo. Después, té.' },
     borjan: {
       rojas: [['rojas', 'El altar estaba vacío, y por la puerta entraron cuarenta cazadores. Les pedí a los demás que cuidaran la puerta. No hizo falta.'], ['gomez', 'Cuarenta.'], ['rojas', 'Los conté después. Me llevó un rato.']],
       bloom: [['bloom', 'Vinieron. Pegué.'], ['rojas', 'Podés explayarte un poco, si querés.'], ['bloom', 'Vinieron los muertos. A esos también les pegué.']],
@@ -113,27 +113,27 @@ var MA = AV.MANUS = {
       takeda: [['rojas', '¿Y la piedra? ¿Cómo conseguimos la piedra, al final?'], ['takeda', 'Sake.']]
     },
     sist: [['arandu', 'La piedra la cambiamos por el sake de Takeda. Es lo único cierto que se dijo esta noche.'], ['gomez', 'En el informe voy a poner que nos la regalaron.'], ['rojas', 'Poné cuarenta cazadores.']],
-    rad: 'Vid lägerelden: {namn} berättar',
-    sant: 'Hoppa över skrytet: säg bara hur det gick',
-    paus: 'Paus i berättelsen', om: 'Börja om berättelsen', byt: 'Låt någon annan berätta'
+    rad: 'Junto al fogón: cuenta {namn}',
+    sant: 'Saltar las fanfarronadas: di nada más cómo salió',
+    paus: 'Pausa en el relato', om: 'Empezar el relato de nuevo', byt: 'Que lo cuente otro'
   },
-  slutRubrik: 'Åskstenen är er',
+  slutRubrik: 'La Piedra del Trueno es de ustedes',
   slut: [
-    'El Pombero sitter kvar på altaret med sakeflaskan mellan knäna och nynnar. Han vinkar inte, men han kastar inget efter er heller.',
-    'Tupãs åsksten är tyngre än den ser ut. Rojas lindar in den i sin poncho. Ute har regnet slutat, och långt borta, åt Humaitá till, mullrar det som om något har vaknat och är på gott humör.'
+    'El Pombero se queda sentado en el altar con la botella de sake entre las rodillas, tarareando. No saluda, pero tampoco les tira nada.',
+    'La piedra del trueno de Tupã pesa más de lo que parece. Rojas la envuelve en su poncho. Afuera dejó de llover, y a lo lejos, hacia Humaitá, retumba como si algo hubiera despertado de buen humor.'
   ]
 };
 // Alla repliker som en lista med fasta id, för röstmanuset (tts/exportera.js) och för uppspelningen
 var karta = null;
 MA.allaRepliker = function () {
-  var ut = [], sett = {}; function lagg(scen, id, vem, text) { if (sett[text]) return; sett[text] = 1; ut.push({ id: 'ask_' + id, scen: 'Åskstenen: ' + scen, vem: vem, text: text }); }
-  [['flod', 'Floden'], ['over', 'Floden'], ['djungel', 'Djungeln'], ['lager', 'Lägret'], ['lagerEfter', 'Lägret'], ['tempel', 'Templet'], ['final', 'Vid altaret']].forEach(function (g) { MA[g[0]].forEach(function (r, i) { lagg(g[1], g[0].toLowerCase() + '_' + (i < 9 ? '0' : '') + (i + 1), r[0], r[1]); }); });
-  Object.keys(MA.flodRop).forEach(function (k) { MA.flodRop[k].forEach(function (t, i) { lagg('Floden, rop', 'rop_' + k.toLowerCase() + '_' + (i + 1), MA.flodVem(k), t); }); });
-  [['djungelRop', 'Djungeln, rop'], ['lagerRop', 'Lägret, rop'], ['tempelRop', 'Templet, rop']].forEach(function (g) { Object.keys(MA[g[0]]).forEach(function (k) { lagg(g[1], g[0].replace('Rop', '').toLowerCase() + '_rop_' + k.toLowerCase(), MA[g[0]][k][0], MA[g[0]][k][1]); }); });
+  var ut = [], sett = {}; function lagg(scen, id, vem, text) { if (sett[text]) return; sett[text] = 1; ut.push({ id: 'ask_' + id, scen: 'La Piedra del Trueno: ' + scen, vem: vem, text: text }); }
+  [['flod', 'El río'], ['over', 'El río'], ['djungel', 'La selva'], ['lager', 'El campamento'], ['lagerEfter', 'El campamento'], ['tempel', 'El templo'], ['final', 'Junto al altar']].forEach(function (g) { MA[g[0]].forEach(function (r, i) { lagg(g[1], g[0].toLowerCase() + '_' + (i < 9 ? '0' : '') + (i + 1), r[0], r[1]); }); });
+  Object.keys(MA.flodRop).forEach(function (k) { MA.flodRop[k].forEach(function (t, i) { lagg('El río, grito', 'rop_' + k.toLowerCase() + '_' + (i + 1), MA.flodVem(k), t); }); });
+  [['djungelRop', 'La selva, grito'], ['lagerRop', 'El campamento, grito'], ['tempelRop', 'El templo, grito']].forEach(function (g) { Object.keys(MA[g[0]]).forEach(function (k) { lagg(g[1], g[0].replace('Grito', '').toLowerCase() + '_rop_' + k.toLowerCase(), MA[g[0]][k][0], MA[g[0]][k][1]); }); });
   // lägerelden
-  var E = MA.eld; E.intro.forEach(function (r, i) { lagg('Lägerelden', 'eld_intro_' + (i + 1), r[0], r[1]); });
-  Object.keys(E.borjan).forEach(function (k) { E.borjan[k].forEach(function (r, i) { lagg('Lägerelden, ' + k + ' berättar', 'eld_' + k + '_b' + (i + 1), r[0], r[1]); }); E.slut[k].forEach(function (r, i) { lagg('Lägerelden, efter ' + k, 'eld_' + k + '_s' + (i + 1), r[0], r[1]); }); });
-  E.sist.forEach(function (r, i) { lagg('Lägerelden', 'eld_sist_' + (i + 1), r[0], r[1]); });
+  var E = MA.eld; E.intro.forEach(function (r, i) { lagg('El fogón', 'eld_intro_' + (i + 1), r[0], r[1]); });
+  Object.keys(E.borjan).forEach(function (k) { E.borjan[k].forEach(function (r, i) { lagg('El fogón, ' + k + ' cuenta', 'eld_' + k + '_b' + (i + 1), r[0], r[1]); }); E.slut[k].forEach(function (r, i) { lagg('El fogón, después ' + k, 'eld_' + k + '_s' + (i + 1), r[0], r[1]); }); });
+  E.sist.forEach(function (r, i) { lagg('El fogón', 'eld_sist_' + (i + 1), r[0], r[1]); });
   return ut;
 };
 MA.flodVem = function (k) { return /^fri/.test(k) || k === 'luft' ? 'bloom' : /^pir|blod/.test(k) ? 'arandu' : k === 'sten' || k === 'nara' ? 'rojas' : k === 'halv' ? 'takeda' : 'villalba'; };

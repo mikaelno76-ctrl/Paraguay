@@ -30,8 +30,8 @@ var KARTA = [
   '#################'
 ];
 var R = 3, NX = 17, NZ = KARTA.length, M = AV.MOMENT.kallare = { id: 'kallare', pekarlas: true }, W, scen, kam, L, TX, ljusU, facklor, lykta, flaska, fas, ft, st, avst, vagen, sett, ute, kritor, hjalpT, hjalp;
-AV.NAMN.kallare = 'Källaren';
-var STD = { start: [], mal: { in: 'Hitta vinkistan längst in.', ut: 'Hitta tillbaka till trappan.', hjalp: 'Gå mot rösten.' }, marke: { press: 'Myntpressen', brunn: 'El pozo', helgon: 'Helgonet utan huvud', tunnor: 'Tunnorna' }, flaskan: 'En flaska', draget: 'Facklorna slocknar.', krita: ['Ett kritstreck.', 'Kritan är slut.'], ropHjalp: ['villalba', 'Här uppe!'], slut: [] };
+AV.NAMN.kallare = 'La bodega';
+var STD = { start: [], mal: { in: 'Encuentra el arcón del vino, al fondo de todo.', ut: 'Vuelve a encontrar la escalera.', hjalp: 'Ve hacia la voz.' }, marke: { press: 'La prensa de monedas', brunn: 'El pozo', helgon: 'El santo sin cabeza', tunnor: 'Los barriles' }, flaskan: 'Una botella', draget: 'Las antorchas se apagan.', krita: ['Una marca de tiza.', 'Se acabó la tiza.'], ropHjalp: ['villalba', '¡Aquí arriba!'], slut: [] };
 function tecken(i, j) { return j < 0 || j >= NZ || i < 0 || i >= NX ? '#' : KARTA[j][i]; }
 function solid(i, j) { return tecken(i, j) === '#'; }
 function mitt(i, j) { return [i * R + R / 2, j * R + R / 2]; }
@@ -111,12 +111,12 @@ M.bygg = function () {
   // ── gången ──
   avst = falt(); vagen = ratta(avst); sett = {}; ute = false; kritor = 6; hjalp = false; hjalpT = 0; fas = 'in'; ft = 0; M.forsta = false;
   AV.Ljud.miljo('tempel'); W.start(); W.byggRutnat();
-  AV.matare([]); AV.sikte(false); $('av-vapen').style.display = 'none'; AV.knappar([{ k: 'skjut', t: 'Krita', x: 0, y: 4, d: 98, blick: true }]);
+  AV.matare([]); AV.sikte(false); $('av-vapen').style.display = 'none'; AV.knappar([{ k: 'skjut', t: 'Tiza', x: 0, y: 4, d: 98, blick: true }]);
   var las = function () { if (AV.PEK || AV.TEST) return; try { var q = $('av-duk').requestPointerLock(); if (q && q.catch) q.catch(function () {}); } catch (e) {} }, borja = function () { AV.hud(true); malet(); las(); }, prata = function () { if (TX.start && TX.start.length) AV.prat(TX.start, borja); else borja(); };
   // ett kort om hur man går, innan det börjar (inte i provläget)
-  if (AV.TEST || !TX.styrning) prata(); else setTimeout(function () { if (AV.nu !== M) return; AV.hud(false); AV.kort('<h2>' + (AV.lage().titel || 'Källaren') + '</h2><p>' + (AV.PEK ? TX.styrning.pek : TX.styrning.tang) + '</p><p>' + TX.mal.in + '</p>', [{ t: 'Gå ner ›', ja: 1, f: function () { AV.helskarm(); prata(); } }]); }, 150);
+  if (AV.TEST || !TX.styrning) prata(); else setTimeout(function () { if (AV.nu !== M) return; AV.hud(false); AV.kort('<h2>' + (AV.lage().titel || 'La bodega') + '</h2><p>' + (AV.PEK ? TX.styrning.pek : TX.styrning.tang) + '</p><p>' + TX.mal.in + '</p>', [{ t: 'Bajar ›', ja: 1, f: function () { AV.helskarm(); prata(); } }]); }, 150);
 };
-function malet() { AV.mal((hjalp ? TX.mal.hjalp : fas === 'in' ? TX.mal.in : TX.mal.ut) + (kritor ? ' Krita: ' + kritor + '.' : '')); }
+function malet() { AV.mal((hjalp ? TX.mal.hjalp : fas === 'in' ? TX.mal.in : TX.mal.ut) + (kritor ? ' Tiza: ' + kritor + '.' : '')); }
 // Facklorna slocknar i tur och ordning, de närmaste först. Tiderna läggs upp på en gång: motorns klocka tappar det som läggs till inifrån en annan väntan.
 function slack(fran) { var ord = facklor.slice().sort(function (a, b) { return Math.hypot(a.x - W.sp.x, a.z - W.sp.z) - Math.hypot(b.x - W.sp.x, b.z - W.sp.z); }); ord.forEach(function (f, n) { W.om(fran + .5 + n * .22, function () { f.pa = 0; f.e.visible = false; if (n % 3 === 0) L.steg(1.4, 'sten'); }); }); }
 function tog() {

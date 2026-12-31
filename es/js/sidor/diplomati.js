@@ -27,17 +27,17 @@ function renderAllTabs() {
             <div>
                 <h3>
                     <span>${d.name}</span>
-                    ${d.treaty ? '<span class="treaty-badge">Allians &amp; Transit</span>' : ''}
+                    ${d.treaty ? '<span class="treaty-badge">Alianza y tránsito</span>' : ''}
                 </h3>
                 <p style="font-size:0.9rem; color:#cbb999;">${d.desc}</p>
-                <div>Relation: <strong>${d.relation} / 100</strong></div>
+                <div>Relación: <strong>${d.relation} / 100</strong></div>
                 <div class="rel-bar-bg"><div class="rel-bar-fill" style="width:${d.relation}%;"></div></div>
             </div>
             <div class="actions">
-                <button onclick="sendYerbaGift('${k}')">Skicka Yerba Mate-karavan (+12 Relation, 80 Varor)</button>
-                <button onclick="sendGoldEnvoy('${k}')">Skicka diplomatisk delegation (+15 Relation, 100 Guld)</button>
+                <button onclick="sendYerbaGift('${k}')">Enviar caravana de yerba mate (+12 relación, 80 mercancías)</button>
+                <button onclick="sendGoldEnvoy('${k}')">Enviar delegación diplomática (+15 relación, 100 de oro)</button>
                 <button onclick="signTreaty('${k}')" ${d.treaty || d.relation < 75 ? 'disabled' : ''}>
-                    ${d.treaty ? 'Transit- & Alliansavtal tecknat' : 'Teckna Transit- & Alliansavtal (Kräver 75 Relation)'}
+                    ${d.treaty ? 'Tratado de tránsito y alianza firmado' : 'Firmar tratado de tránsito y alianza (exige relación 75)'}
                 </button>
             </div>
         `;
@@ -51,12 +51,12 @@ function renderAllTabs() {
 
     if (s.pacificRouteOpen) {
         banner.className = "route-banner banner-open";
-        rTitle.textContent = "✅ Stilla havs-rutten via Bolivia & Chile/Peru är ÖPPEN!";
-        rDesc.textContent = "Vi rundar den brasilianska blockaden! Du kan nu fritt exportera Yerba Mate och köpa tunga vapen från Europa och USA.";
+        rTitle.textContent = "✅ ¡La ruta del Pacífico por Bolivia y Chile/Perú está ABIERTA!";
+        rDesc.textContent = "¡Rodeamos el bloqueo brasileño! Ahora puedes exportar yerba mate libremente y comprar armas pesadas de Europa y Estados Unidos.";
     } else {
         banner.className = "route-banner banner-closed";
-        rTitle.textContent = "⚓ Río de la Plata är blockerad – Stilla havs-korridoren krävs!";
-        rDesc.textContent = "Gå till fliken Statsdiplomati och teckna avtal med BÅDE Bolivia och Chile (eller Peru) för att öppna laglig handel, eller använd dyra smugglare nedan.";
+        rTitle.textContent = "⚓ El Río de la Plata está bloqueado: ¡hace falta el corredor del Pacífico!";
+        rDesc.textContent = "Ve a la pestaña Diplomacia de Estado y firma tratados con Bolivia Y con Chile (o el Perú) para abrir el comercio legal, o usa a los caros contrabandistas de abajo.";
     }
 
     const westKeys = ['uk', 'france', 'usa'];
@@ -75,13 +75,13 @@ function renderAllTabs() {
             </div>
             <div class="actions">
                 <button onclick="exportYerbaForGold('${k}')" ${!canTrade ? 'disabled' : ''}>
-                    Exportera 120 Yerba/Bomull &rarr; Få +180 Guld ${!canTrade ? '(Låst av blockad)' : ''}
+                    Exportar 120 de yerba/algodón → recibir +180 de oro ${!canTrade ? '(Cerrado por el bloqueo)' : ''}
                 </button>
                 <button onclick="buyWeapons('${k}')" ${!canTrade ? 'disabled' : ''}>
-                    Köp 25 Moderna Vapen / Artilleri (150 Guld &amp; 50 Varor)
+                    Comprar 25 armas modernas / artillería (150 de oro y 50 mercancías)
                 </button>
                 <button onclick="smuggleWeapons('${k}')">
-                    Anlita nattliga blockadbrytare (+10 Vapen, kostar 220 Guld – fungerar trots blockad)
+                    Contratar burladores nocturnos del bloqueo (+10 armas, cuesta 220 de oro; funciona a pesar del bloqueo)
                 </button>
             </div>
         `;
@@ -99,18 +99,18 @@ function renderAllTabs() {
         <div>
             <h3>
                 <span>General Urquiza (Entre Ríos)</span>
-                ${s.covert.urquiza_rebelled ? '<span class="treaty-badge">I UPPROR MOT MITRE!</span>' : '<span class="elite-tag">Politisk intrig</span>'}
+                ${s.covert.urquiza_rebelled ? '<span class="treaty-badge">¡EN REBELIÓN CONTRA MITRE!</span>' : '<span class="elite-tag">Intriga política</span>'}
             </h3>
-            <p style="font-size:0.9rem; color:#cbb999;">Killa caudillon Justo José de Urquiza lite under hakan med guld, smicker och löften om självstyre så att han vänder sitt fruktade kavalleri mot Bartolomé Mitre i Buenos Aires!</p>
-            <div>Vilja till uppror: <strong>${s.covert.urquiza_loyalty} / 100</strong></div>
+            <p style="font-size:0.9rem; color:#cbb999;">¡Hazle cosquillas al caudillo Justo José de Urquiza con oro, halagos y promesas de autonomía, para que vuelva su temida caballería contra Bartolomé Mitre en Buenos Aires!</p>
+            <div>Ganas de rebelarse: <strong>${s.covert.urquiza_loyalty} / 100</strong></div>
             <div class="rel-bar-bg"><div class="rel-bar-fill" style="width:${s.covert.urquiza_loyalty}%;"></div></div>
         </div>
         <div class="actions">
             <button onclick="tickleUrquiza()" ${s.covert.urquiza_rebelled ? 'disabled' : ''}>
-                Skicka hemliga sändebud &amp; mutguld (+20 Lojalitet, 120 Guld &amp; 60 Yerba)
+                Enviar emisarios secretos y oro (+20 lealtad, 120 de oro y 60 de yerba)
             </button>
             <button onclick="triggerUrquizaRevolt()" ${s.covert.urquiza_rebelled || s.covert.urquiza_loyalty < 100 ? 'disabled' : ''}>
-                ${s.covert.urquiza_rebelled ? 'Entre Ríos har brutit med Mitre!' : '🔥 Utlös Federalisternas Uppror i Entre Ríos! (Kräver 100)'}
+                ${s.covert.urquiza_rebelled ? '¡Entre Ríos rompió con Mitre!' : '🔥 ¡Desatar el levantamiento federal en Entre Ríos! (Exige 100)'}
             </button>
         </div>
     `;
@@ -122,14 +122,14 @@ function renderAllTabs() {
     matoCard.innerHTML = `
         <div>
             <h3>
-                <span>Stammarna i Mato Grosso &amp; Amazonas</span>
-                ${s.covert.mato_grosso_tribes_armed ? '<span class="treaty-badge">Beväpnade</span>' : '<span class="elite-tag">Kräver Elittrupp!</span>'}
+                <span>Las tribus de Mato Grosso y del Amazonas</span>
+                ${s.covert.mato_grosso_tribes_armed ? '<span class="treaty-badge">Armados</span>' : '<span class="elite-tag">¡Exige tropa de élite!</span>'}
             </h3>
-            <p style="font-size:0.9rem; color:#cbb999;">Frakta gevär och krut genom djungeln bakom fiendens linjer till ursprungsstammar i Brasilien så att de saboterar brasilianska trupptransporter varje månad.</p>
+            <p style="font-size:0.9rem; color:#cbb999;">Lleva fusiles y pólvora por la selva, detrás de las líneas enemigas, a los pueblos originarios del Brasil, para que saboteen los transportes de tropas brasileños cada mes.</p>
         </div>
         <div class="actions">
             <button class="btn-elite" onclick="launchEliteMission('amazon_weapons', 'Frakta 15 Moderna Vapen genom Mato Grossos djungler till rebelliska indianstammar och sök efter uråldriga reliker längs floden.', 15)" ${s.covert.mato_grosso_tribes_armed ? 'disabled' : ''}>
-                🗿 Skicka Elitstyrkan med 15 Vapen &rarr; Öppnar elituppdrag.html
+                🗿 Enviar a la tropa de élite con 15 armas → abre elituppdrag.html
             </button>
         </div>
     `;
@@ -141,14 +141,14 @@ function renderAllTabs() {
     chacoCard.innerHTML = `
         <div>
             <h3>
-                <span>Guaicurú-krigare i Argentina</span>
-                ${s.covert.chaco_tribes_armed ? '<span class="treaty-badge">Beväpnade</span>' : '<span class="elite-tag">Kräver Elittrupp!</span>'}
+                <span>Guerreros guaicurúes en la Argentina</span>
+                ${s.covert.chaco_tribes_armed ? '<span class="treaty-badge">Armados</span>' : '<span class="elite-tag">¡Exige tropa de élite!</span>'}
             </h3>
-            <p style="font-size:0.9rem; color:#cbb999;">Smyg över Río Bermejo med elitsoldater för att leverera vapen och sluta blodspakt med beridna stammar som slår till mot Mitres förråd i Corrientes och Santa Fe.</p>
+            <p style="font-size:0.9rem; color:#cbb999;">Cruza a escondidas el río Bermejo con la tropa de élite para entregar armas y sellar un pacto de sangre con pueblos de a caballo que golpean los depósitos de Mitre en Corrientes y Santa Fe.</p>
         </div>
         <div class="actions">
             <button class="btn-elite" onclick="launchEliteMission('chaco_raiders', 'Korsa träskmarkerna i Gran Chaco med elitgruppen för att beväpna Guaicurú-krigarna bakom argentinska linjer.', 15)" ${s.covert.chaco_tribes_armed ? 'disabled' : ''}>
-                🗿 Skicka Elitstyrkan med 15 Vapen &rarr; Öppnar elituppdrag.html
+                🗿 Enviar a la tropa de élite con 15 armas → abre elituppdrag.html
             </button>
         </div>
     `;
@@ -158,19 +158,19 @@ function renderAllTabs() {
 // === ACTIONS ===
 function sendYerbaGift(k) {
     const s = GameState.data;
-    if (s.resources.yerba < 80) return alert("Kräver 80 Yerba Mate/Varor!");
+    if (s.resources.yerba < 80) return alert("¡Hacen falta 80 de yerba mate/mercancías!");
     s.resources.yerba -= 80;
     s.diplomacy[k].relation = Math.min(100, s.diplomacy[k].relation + 12);
-    GameState.addLog("Sände handelskaravan till " + s.diplomacy[k].name + " (+12 relation).");
+    GameState.addLog("Se envió una caravana comercial. Destino: " + s.diplomacy[k].name + " (+12 relation).");
     renderAllTabs();
 }
 
 function sendGoldEnvoy(k) {
     const s = GameState.data;
-    if (s.resources.gold < 100) return alert("Kräver 100 Guld!");
+    if (s.resources.gold < 100) return alert("¡Hacen falta 100 de oro!");
     s.resources.gold -= 100;
     s.diplomacy[k].relation = Math.min(100, s.diplomacy[k].relation + 15);
-    GameState.addLog("Sände diplomater till " + s.diplomacy[k].name + " (+15 relation).");
+    GameState.addLog("Se enviaron diplomáticos. Destino: " + s.diplomacy[k].name + " (+15 relation).");
     renderAllTabs();
 }
 
@@ -178,48 +178,48 @@ function signTreaty(k) {
     const s = GameState.data;
     if (s.diplomacy[k].relation < 75) return;
     s.diplomacy[k].treaty = true;
-    GameState.addLog("AVTAL: " + s.diplomacy[k].name + " har tecknat transit- och alliansavtal med Paraguay!");
+    GameState.addLog("AVTAL: " + s.diplomacy[k].name + " firmó un tratado de tránsito y alianza con el Paraguay.");
     GameState.save();
     renderAllTabs();
 }
 
 function exportYerbaForGold(k) {
     const s = GameState.data;
-    if (s.resources.yerba < 120) return alert("Kräver 120 Varor!");
+    if (s.resources.yerba < 120) return alert("¡Hacen falta 120 mercancías!");
     s.resources.yerba -= 120;
     s.resources.gold += 180;
-    GameState.addLog("Exporterade 120 Yerba Mate till " + s.diplomacy[k].name + " (+180 Guld).");
+    GameState.addLog("Se exportaron 120 de yerba mate. Destino: " + s.diplomacy[k].name + " (+180 Guld).");
     renderAllTabs();
 }
 
 function buyWeapons(k) {
     const s = GameState.data;
-    if (s.resources.gold < 150 || s.resources.yerba < 50) return alert("Kräver 150 Guld och 50 Varor!");
+    if (s.resources.gold < 150 || s.resources.yerba < 50) return alert("¡Hacen falta 150 de oro y 50 mercancías!");
     s.resources.gold -= 150;
     s.resources.yerba -= 50;
     s.resources.modern_weapons += 25;
-    GameState.addLog("Importerade 25 moderna vapen från " + s.diplomacy[k].name + " via Stilla havet!");
+    GameState.addLog("Se importaron 25 armas modernas. Origen: " + s.diplomacy[k].name + " , por el Pacífico.");
     renderAllTabs();
 }
 
 function smuggleWeapons(k) {
     const s = GameState.data;
-    if (s.resources.gold < 220) return alert("Smugglarna kräver 220 Guld!");
+    if (s.resources.gold < 220) return alert("¡Los contrabandistas piden 220 de oro!");
     s.resources.gold -= 220;
     s.resources.modern_weapons += 10;
-    GameState.addLog("Nattliga smugglare levererade +10 moderna vapen från " + s.diplomacy[k].name + ".");
+    GameState.addLog("Contrabandistas nocturnos entregaron +10 armas modernas. Origen: " + s.diplomacy[k].name + ".");
     renderAllTabs();
 }
 
 function tickleUrquiza() {
     const s = GameState.data;
     if (s.resources.gold < 120 || s.resources.yerba < 60) {
-        return alert("Du behöver 120 Guld och 60 Varor för att uppvakta Urquiza i Entre Ríos!");
+        return alert("¡Necesitas 120 de oro y 60 mercancías para cortejar a Urquiza en Entre Ríos!");
     }
     s.resources.gold -= 120;
     s.resources.yerba -= 60;
     s.covert.urquiza_loyalty = Math.min(100, s.covert.urquiza_loyalty + 20);
-    GameState.addLog("Svarta Kabinettet: Urquiza i Entre Ríos myser åt våra gåvor och löften (+20 lojalitet).");
+    GameState.addLog("Gabinete negro: Urquiza, en Entre Ríos, está encantado con nuestros regalos y promesas (+20 lealtad).");
     renderAllTabs();
 }
 
@@ -228,7 +228,7 @@ function triggerUrquizaRevolt() {
     if (s.covert.urquiza_loyalty < 100) return;
     s.covert.urquiza_rebelled = true;
     s.provinces.entrerios.owner = "ALLY";
-    GameState.addLog("HISTORISK VÄNDPUNKT: General Urquiza och Entre Ríos gör uppror mot Bartolomé Mitre och ansluter sig till Paraguay!");
+    GameState.addLog("PUNTO DE INFLEXIÓN HISTÓRICO: ¡El general Urquiza y Entre Ríos se levantan contra Bartolomé Mitre y se unen al Paraguay!");
     GameState.save();
     renderAllTabs();
 }
@@ -236,7 +236,7 @@ function triggerUrquizaRevolt() {
 function launchEliteMission(missionId, desc, weaponCost) {
     const s = GameState.data;
     if (s.resources.modern_weapons < weaponCost) {
-        return alert("Du behöver minst " + weaponCost + " Moderna Vapen i förrådet för att utrusta expeditionen och beväpna stammarna!");
+        return alert("Necesitas al menos " + weaponCost + " armas modernas en el depósito para equipar la expedición y armar a las tribus.");
     }
     s.resources.modern_weapons -= weaponCost;
     s.activeEliteMission = {
@@ -247,9 +247,9 @@ function launchEliteMission(missionId, desc, weaponCost) {
     if (missionId === 'amazon_weapons') s.covert.mato_grosso_tribes_armed = true;
     if (missionId === 'chaco_raiders') s.covert.chaco_tribes_armed = true;
 
-    GameState.addLog("ELITEXPEDITION STARTAD: " + desc);
+    GameState.addLog("EXPEDICIÓN DE ÉLITE EN MARCHA: " + desc);
     GameState.save();
-    alert("Expeditionen har utrustats med " + weaponCost + " vapen och sparats i GameState.activeEliteMission!\n\n(Så fort vi har skapat filen elituppdrag.html skickas du direkt in i djungeluppdraget härifrån!)");
+    alert("La expedición fue equipada con " + weaponCost + " armas y guardada en GameState.activeEliteMission.\n\n(Desde aquí pasas directamente a la misión en la selva, elituppdrag.html.)");
     renderAllTabs();
 }
 
@@ -262,9 +262,9 @@ window.onload = function() {
 
 // --- Förhandlingsmodal med ledarporträtt ---
 const leaderInfo = {
-    chile: { name: 'José Joaquín Pérez', title: 'President av Chile', portrait: 'portraits/commanders/perez.jpg', desc: 'Chile är neutralt men strategiskt viktigt för en Stillahavskorridor.' },
-    bolivia: { name: 'José María de Achá', title: 'President av Bolivia', portrait: '', desc: 'Bolivia kontrollerar landvägen över Anderna.' },
-    peru: { name: 'Juan Antonio Pezet', title: 'President av Peru', portrait: '', desc: 'Peru kan också öppna en rutt till Stilla havet.' }
+    chile: { name: 'José Joaquín Pérez', title: 'Presidente de Chile', portrait: 'portraits/commanders/perez.jpg', desc: 'Chile es neutral, pero de importancia estratégica para un corredor al Pacífico.' },
+    bolivia: { name: 'José María de Achá', title: 'Presidente de Bolivia', portrait: '', desc: 'Bolivia controla el camino por tierra a través de los Andes.' },
+    peru: { name: 'Juan Antonio Pezet', title: 'Presidente del Perú', portrait: '', desc: 'El Perú también puede abrir una ruta al Pacífico.' }
 };
 
 function openNegotiation(countryKey) {
@@ -276,15 +276,15 @@ function openNegotiation(countryKey) {
     document.getElementById('modal-other-portrait').src = info.portrait || '';
     document.getElementById('modal-other-portrait').style.display = info.portrait ? 'block' : 'none';
     document.getElementById('modal-other-name').innerHTML = `${info.name}<br><small>${info.title}</small>`;
-    document.getElementById('modal-title').textContent = `Förhandling med ${info.name}`;
-    document.getElementById('modal-desc').textContent = `${info.desc} Nuvarande relation: ${rel}/100.`;
+    document.getElementById('modal-title').textContent = `Negociación con ${info.name}`;
+    document.getElementById('modal-desc').textContent = `${info.desc} Relación actual: ${rel}/100.`;
 
     const options = document.getElementById('modal-options');
     options.innerHTML = `
-        <button onclick="negotiateChoice('${countryKey}', 'flattery')">Säg: "Våra nationer delar intresse av att hålla Brasilien i schack." (+5 Relation)</button>
-        <button onclick="negotiateChoice('${countryKey}', 'trade')">Erbjud handelsförmåner och yerba mate. (+8 Relation, -40 Varor)</button>
-        <button onclick="negotiateChoice('${countryKey}', 'threat')">Hota med att Paraguay kan bli en starkare allierad än Brasilien. (Riskabelt)</button>
-        <button onclick="negotiateChoice('${countryKey}', 'alliance')">Diskutera formellt allians- och transitavtal.</button>
+        <button onclick="negotiateChoice('${countryKey}', 'flattery')">Decir: «Nuestras naciones comparten el interés de mantener a raya al Brasil». (+5 relación)</button>
+        <button onclick="negotiateChoice('${countryKey}', 'trade')">Ofrecer ventajas comerciales y yerba mate. (+8 relación, -40 mercancías)</button>
+        <button onclick="negotiateChoice('${countryKey}', 'threat')">Amenazar con que el Paraguay puede ser un aliado más fuerte que el Brasil. (Arriesgado)</button>
+        <button onclick="negotiateChoice('${countryKey}', 'alliance')">Hablar de un tratado formal de alianza y tránsito.</button>
     `;
 
     document.getElementById('negotiation-modal').classList.add('active');
@@ -302,29 +302,29 @@ function negotiateChoice(countryKey, choice) {
     let msg = '';
     if (choice === 'flattery') {
         d.relation = Math.min(100, d.relation + 5);
-        msg = 'Smickret togs emot väl. Relationen ökade något.';
+        msg = 'El halago cayó bien. La relación mejoró un poco.';
     } else if (choice === 'trade') {
         if (s.resources.yerba >= 40) {
             s.resources.yerba -= 40;
             d.relation = Math.min(100, d.relation + 8);
-            msg = 'Handelslöftet accepterades. Relation +8.';
+            msg = 'La promesa comercial fue aceptada. Relación +8.';
         } else {
-            msg = 'Du har inte tillräckligt med yerba mate att erbjuda.';
+            msg = 'No tienes suficiente yerba mate para ofrecer.';
         }
     } else if (choice === 'threat') {
         const success = Math.random() > 0.4;
         if (success) {
             d.relation = Math.min(100, d.relation + 10);
-            msg = 'Hotet togs på allvar och respekterades. Relation +10.';
+            msg = 'La amenaza se tomó en serio y fue respetada. Relación +10.';
         } else {
             d.relation = Math.max(0, d.relation - 8);
-            msg = 'Hotet slog tillbaka. Relationen försämrades.';
+            msg = 'La amenaza salió mal. La relación empeoró.';
         }
     } else if (choice === 'alliance') {
         if (d.relation >= 75) {
-            msg = 'De är öppna för ett formellt avtal. Använd knappen för att teckna det.';
+            msg = 'Están abiertos a un tratado formal. Usa el botón para firmarlo.';
         } else {
-            msg = 'Relationen är för låg för ett alliansavtal just nu.';
+            msg = 'La relación es demasiado baja para un tratado de alianza por ahora.';
         }
     }
 

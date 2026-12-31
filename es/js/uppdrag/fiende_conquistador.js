@@ -6,7 +6,7 @@
 window.EnemyRegistry = window.EnemyRegistry || {};
 
 window.EnemyRegistry['skeleton'] = {
-    name: "Odöd Conquistador",
+    name: "Conquistador no muerto",
     defaultHp: 65,
     defaultDmg: 16,
     defaultSpeed: 0.58,

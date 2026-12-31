@@ -89,12 +89,12 @@ function renderEliteRoster() {
 
     const armory = window.DataElitSoldater.exclusiveArmory;
     const statLabels = {
-        strength:     { name: '💪 Styrka & Råkraft',        col: '#e53935' },
+        strength:     { name: '💪 Fuerza y poder bruto',        col: '#e53935' },
         agility:      { name: '🐆 Smidighet & Smyg',        col: '#43a047' },
         marksmanship: { name: '🎯 Prickskytte & Ballistik', col: '#1e88e5' },
-        melee:        { name: '🗡️ Närstrid & Machete',      col: '#fb8c00' },
-        endurance:    { name: '🛡️ Uthållighet & Pansar',    col: '#8d6e63' },
-        spiritPaye:   { name: '🔮 Övernaturlig Payé-kraft', col: '#ab47bc' }
+        melee:        { name: '🗡️ Cuerpo a cuerpo y machete',      col: '#fb8c00' },
+        endurance:    { name: '🛡️ Resistencia y blindaje',    col: '#8d6e63' },
+        spiritPaye:   { name: '🔮 Poder sobrenatural de payé', col: '#ab47bc' }
     };
 
     for (let hk in s.eliteRoster) {
@@ -128,7 +128,7 @@ function renderEliteRoster() {
                         <span>
                             <span class="stat-val">${effVal}</span>
                             ${bonusDiff > 0 ? `<small style="color:#69f0ae;">(+${bonusDiff})</small>` : ''}
-                            ${h.skillPoints > 0 ? `<button class="btn-plus" onclick="upgradeHeroStat('${hk}', '${sk}')" title="Spendera 1 Färdighetspoäng (+4)">+4</button>` : ''}
+                            ${h.skillPoints > 0 ? `<button class="btn-plus" onclick="upgradeHeroStat('${hk}', '${sk}')" title="Gastar 1 punto de habilidad (+4)">+4</button>` : ''}
                         </span>
                     </div>
                     <div class="stat-bar-bg">
@@ -155,17 +155,17 @@ function renderEliteRoster() {
                     <p style="font-size:0.81rem; color:#cbb999; margin:0 0 8px 0; line-height:1.4;">${h.bio}</p>
 
                     <div style="display:flex; justify-content:space-between; font-size:0.79rem;">
-                        <span>Erfarenhet (XP): <strong>${h.xp} / ${h.xpToNext}</strong></span>
+                        <span>Experiencia (XP): <strong>${h.xp} / ${h.xpToNext}</strong></span>
                         <span style="color:#69f0ae; font-weight:bold;">
-                            ${h.skillPoints > 0 ? `✨ ${h.skillPoints} Färdighetspoäng att dela ut!` : 'Fullt tränad på denna nivå'}
+                            ${h.skillPoints > 0 ? `✨ ${h.skillPoints} ¡Puntos de habilidad para repartir!` : 'Entrenamiento completo en este nivel'}
                         </span>
                     </div>
                     <div class="xp-bar-bg"><div class="xp-bar-fill" style="width:${xpPct}%;"></div></div>
 
                     <div style="display:flex; gap:12px; margin-top:6px; font-size:0.82rem; background:rgba(0,0,0,0.45); padding:6px 10px; border-radius:4px; border:1px solid #574128;">
-                        <span>❤️ Livskraft: <strong style="color:#ff8a80;">${h.hp}/${h.maxHp}</strong></span>
-                        <span>⚔️ Stridskraft: <strong style="color:#ffd54f;">${eff.totalPower}</strong></span>
-                        <span>💥 Kritisk Träff: <strong style="color:#80d8ff;">${eff.critChance}%</strong></span>
+                        <span>❤️ Vida: <strong style="color:#ff8a80;">${h.hp}/${h.maxHp}</strong></span>
+                        <span>⚔️ Poder de combate: <strong style="color:#ffd54f;">${eff.totalPower}</strong></span>
+                        <span>💥 Golpe crítico: <strong style="color:#80d8ff;">${eff.critChance}%</strong></span>
                     </div>
                 </div>
             </div>
@@ -175,21 +175,21 @@ function renderEliteRoster() {
             </div>
 
             <div class="abilities-box">
-                <strong style="color:#ea80fc; display:block; margin-bottom:4px;">🔮 Specialförmågor &amp; Övernaturliga Talanger:</strong>
+                <strong style="color:#ea80fc; display:block; margin-bottom:4px;">🔮 Habilidades especiales y dones sobrenaturales:</strong>
                 ${h.abilities.map(ab => `<div style="margin-bottom:3px;">• <strong style="color:#ffd584;">${ab.name}:</strong> <span style="color:#d8c39e;">${ab.desc}</span></div>`).join('')}
             </div>
 
             <div class="inventory-box">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <strong style="color:#a5d6a7; font-size:0.86rem;">🎒 Personlig Elit-Utrustning (Inventory – Endast Mästerverk &amp; Reliker):</strong>
-                    <button onclick="grantHeroBattleXP('${hk}')" style="padding:3px 9px; font-size:0.75rem;">🎖️ Tilldela Fältmedalj (+75 XP, 30 Guld)</button>
+                    <strong style="color:#a5d6a7; font-size:0.86rem;">🎒 Equipo personal de élite (inventario: solo obras maestras y reliquias):</strong>
+                    <button onclick="grantHeroBattleXP('${hk}')" style="padding:3px 9px; font-size:0.75rem;">🎖️ Otorgar medalla de campaña (+75 XP, 30 de oro)</button>
                 </div>
                 <div class="inv-row">
-                    <span>🔫 Primärvapen:</span>
+                    <span>🔫 Arma principal:</span>
                     ${buildSlotSelect('primary')}
                 </div>
                 <div class="inv-row">
-                    <span>🗡️ Närstridsblad:</span>
+                    <span>🗡️ Hoja para el cuerpo a cuerpo:</span>
                     ${buildSlotSelect('secondary')}
                 </div>
                 <div class="inv-row">
@@ -197,7 +197,7 @@ function renderEliteRoster() {
                     ${buildSlotSelect('relic')}
                 </div>
                 <div style="font-size:0.75rem; color:#b8cca4; margin-top:6px; line-height:1.35;">
-                    <em>Aktiv bonus:</em> ${pItem ? pItem.desc : ''}
+                    <em>Bono activo:</em> ${pItem ? pItem.desc : ''}
                 </div>
             </div>
         `;
@@ -225,14 +225,14 @@ function equipHeroItem(heroKey, slotType, itemId) {
     if (!h) return;
     h.equipped[slotType] = itemId;
     const itemObj = window.DataElitSoldater.exclusiveArmory[itemId];
-    GameState.addLog(`ELITUTRUSTNING: ${h.name} utrustades med [${itemObj.name}]!`);
+    GameState.addLog(`ELITUTRUSTNING: ${h.name} fue equipado con [${itemObj.name}]!`);
     GameState.save();
     renderAll();
 }
 
 function grantHeroBattleXP(heroKey) {
     const s = GameState.data;
-    if (s.resources.gold < 30) return alert("Kräver 30 Guld!");
+    if (s.resources.gold < 30) return alert("¡Hacen falta 30 de oro!");
     s.resources.gold -= 30;
     addXPToHero(s.eliteRoster[heroKey], 75);
     GameState.save();
@@ -241,12 +241,12 @@ function grantHeroBattleXP(heroKey) {
 
 function trainAllEliteSoldiers() {
     const s = GameState.data;
-    if (s.resources.gold < 100) return alert("Kräver 100 Guld!");
+    if (s.resources.gold < 100) return alert("¡Hacen falta 100 de oro!");
     s.resources.gold -= 100;
     for (let k in s.eliteRoster) {
         addXPToHero(s.eliteRoster[k], 80);
     }
-    GameState.addLog("CERRO LEÓN: Hela elitstyrkan genomgick skarp prickskytte-, närstrids- och Payé-träning (+80 XP)!");
+    GameState.addLog("CERRO LEÓN: ¡Toda la tropa de élite completó el entrenamiento de puntería, cuerpo a cuerpo y payé (+80 XP)!");
     GameState.save();
     renderAll();
 }
@@ -293,7 +293,7 @@ function renderArmyRegiments() {
             ).join('');
             cmdSelectHtml = `
                 <div style="margin-top:6px; font-size:0.8rem;">
-                    <strong>Tilldela Befälhavare:</strong>
+                    <strong>Asignar comandante:</strong>
                     <select onchange="assignCommander('${uk}', this.value)" style="width:100%; margin-top:4px; background:#1c1610; color:#ffd584;">
                         ${opts}
                     </select>
@@ -319,38 +319,38 @@ function renderArmyRegiments() {
                     <span class="role-pill" style="margin-left:6px;">${u.faction} • ${u.category.toUpperCase()}</span>
                 </div>
                 <span class="role-pill" style="background:#5a1912; border-color:#ffd54f; color:#ffeb99;">
-                    ★ ${expInfo.name} (${prog.xp} XP | +${expInfo.bonus}% Stridsvärde)
+                    ★ ${expInfo.name} (${prog.xp} XP | +${expInfo.bonus}% valor de combate)
                 </span>
             </div>
 
             <div style="display:flex; gap:14px; align-items:flex-start;">
-                <img class="cmd-portrait" src="${(cmd && cmd.portrait) ? cmd.portrait : fallbackPortrait}" onerror="this.src='${fallbackPortrait}'" alt="Befälhavare">
+                <img class="cmd-portrait" src="${(cmd && cmd.portrait) ? cmd.portrait : fallbackPortrait}" onerror="this.src='${fallbackPortrait}'" alt="comandante">
                 <div style="flex:1; font-size:0.82rem;">
-                    <div style="color:#f3cf8a; font-weight:bold;">Befälhavare: ${cmd ? cmd.name : 'Fältofficer'}</div>
-                    <div style="color:#b8cca4; margin:2px 0;">Egenskaper: ${cmd && cmd.traits ? cmd.traits.join(', ') : 'Standard'}</div>
+                    <div style="color:#f3cf8a; font-weight:bold;">Comandante: ${cmd ? cmd.name : 'Oficial de campaña'}</div>
+                    <div style="color:#b8cca4; margin:2px 0;">Cualidades: ${cmd && cmd.traits ? cmd.traits.join(', ') : 'Estándar'}</div>
                     <p style="margin:4px 0; color:#cbb999;">${u.desc}</p>
                     ${cmdSelectHtml}
                 </div>
             </div>
 
             <div class="num-grid">
-                <div class="num-cell">👨 Manskap: <strong>${st.men}</strong> män / <strong>${st.women}</strong> kvinnor</div>
-                <div class="num-cell">🎯 Träffsäkerhet: <strong style="color:#69f0ae;">${effAccuracy}%</strong></div>
-                <div class="num-cell">🔥 Moral &amp; Disciplin: <strong style="color:#ffd54f;">${effMorale}%</strong></div>
-                <div class="num-cell">⚡ Chockverkan: <strong style="color:#ff8a80;">${effShock}</strong></div>
-                <div class="num-cell">🛡️ Sammanhållning: <strong>${st.cohesion}%</strong></div>
-                <div class="num-cell">👟 Rörlighet / Räckvidd: <strong>${st.movePoints} hex / ${st.range} hex</strong></div>
-                <div class="num-cell">🔫 Musköter: <strong>${Math.max(0, st.muskets - prog.extraRifles)}</strong></div>
-                <div class="num-cell">🎯 Räfflade Gevär: <strong style="color:#80d8ff;">${st.rifles + prog.extraRifles}</strong></div>
-                <div class="num-cell">💥 Repeterkarbiner: <strong style="color:#ea80fc;">${(st.repeaters || 0) + prog.extraRepeaters}</strong></div>
-                <div class="num-cell">🗡️ Machetes/Lansar: <strong>${st.machetes}</strong></div>
-                <div class="num-cell">💣 Kanoner/Whitworth: <strong>${st.cannons} / ${st.whitworths}</strong></div>
-                <div class="num-cell">⚙️ Gatling / Bågar: <strong>${st.gatlings || 0} / ${st.compoundBows || 0}</strong></div>
+                <div class="num-cell">👨 Hombres: <strong>${st.men}</strong> hombres / <strong>${st.women}</strong> kvinnor</div>
+                <div class="num-cell">🎯 Puntería: <strong style="color:#69f0ae;">${effAccuracy}%</strong></div>
+                <div class="num-cell">🔥 Moral y disciplina: <strong style="color:#ffd54f;">${effMorale}%</strong></div>
+                <div class="num-cell">⚡ Efecto de choque: <strong style="color:#ff8a80;">${effShock}</strong></div>
+                <div class="num-cell">🛡️ Cohesión: <strong>${st.cohesion}%</strong></div>
+                <div class="num-cell">👟 Movilidad / alcance: <strong>${st.movePoints} hex / ${st.range} hex</strong></div>
+                <div class="num-cell">🔫 Fusiles: <strong>${Math.max(0, st.muskets - prog.extraRifles)}</strong></div>
+                <div class="num-cell">🎯 Fusiles rayados: <strong style="color:#80d8ff;">${st.rifles + prog.extraRifles}</strong></div>
+                <div class="num-cell">💥 Carabinas de repetición: <strong style="color:#ea80fc;">${(st.repeaters || 0) + prog.extraRepeaters}</strong></div>
+                <div class="num-cell">🗡️ Machetes/lanzas: <strong>${st.machetes}</strong></div>
+                <div class="num-cell">💣 Cañones/Whitworth: <strong>${st.cannons} / ${st.whitworths}</strong></div>
+                <div class="num-cell">⚙️ Gatling / arcos: <strong>${st.gatlings || 0} / ${st.compoundBows || 0}</strong></div>
             </div>
 
             ${u.faction === 'PAR' ? `
                 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-                    <button onclick="upgradeRegimentWeapons('${uk}')" style="flex:1;">🔫 Tilldela +50 Räfflade Minié-gevär &amp; +15 Spencer (15 Moderna Vapen)</button>
+                    <button onclick="upgradeRegimentWeapons('${uk}')" style="flex:1;">🔫 Asignar +50 fusiles rayados Minié y +15 Spencer (15 armas modernas)</button>
                     <button onclick="drillSingleRegiment('${uk}')">📯 Elitdrill (+60 XP, 40 Guld)</button>
                 </div>
             ` : ''}
@@ -365,43 +365,43 @@ function assignCommander(unitKey, cmdId) {
     if (window.DataTrupper && window.DataTrupper.units[unitKey]) {
         window.DataTrupper.units[unitKey].preferredCommander = cmdId;
     }
-    GameState.addLog(`BEFÄLSBYTE: ${window.DataTrupper.commanders[cmdId].name} tar befälet över ${window.DataTrupper.units[unitKey].name}!`);
+    GameState.addLog(`CAMBIO DE MANDO: ${window.DataTrupper.commanders[cmdId].name} toma el mando de ${window.DataTrupper.units[unitKey].name}!`);
     GameState.save();
     renderAll();
 }
 
 function upgradeRegimentWeapons(unitKey) {
     const s = GameState.data;
-    if (s.resources.modern_weapons < 15) return alert("Du behöver 15 Moderna Vapen i förrådet!");
+    if (s.resources.modern_weapons < 15) return alert("¡Necesitas 15 armas modernas en el depósito!");
     s.resources.modern_weapons -= 15;
     s.unitProgress[unitKey].extraRifles += 50;
     s.unitProgress[unitKey].extraRepeaters += 15;
     s.unitProgress[unitKey].xp += 25;
-    GameState.addLog(`BEVÄPNING: ${window.DataTrupper.units[unitKey].name} utrustades med nya räfflade gevär och Spencer-karbiner!`);
+    GameState.addLog(`ARMAMENTO: ${window.DataTrupper.units[unitKey].name} recibió nuevos fusiles rayados y carabinas Spencer.`);
     GameState.save();
     renderAll();
 }
 
 function drillSingleRegiment(unitKey) {
     const s = GameState.data;
-    if (s.resources.gold < 40) return alert("Kräver 40 Guld!");
+    if (s.resources.gold < 40) return alert("¡Hacen falta 40 de oro!");
     s.resources.gold -= 40;
     s.unitProgress[unitKey].xp += 60;
-    GameState.addLog(`FÄLTDRILL: ${window.DataTrupper.units[unitKey].name} drillades hårt (+60 XP)!`);
+    GameState.addLog(`INSTRUCCIÓN DE CAMPAÑA: ${window.DataTrupper.units[unitKey].name} recibió dura instrucción (+60 XP).`);
     GameState.save();
     renderAll();
 }
 
 function drillAllRegiments() {
     const s = GameState.data;
-    if (s.resources.gold < 120) return alert("Kräver 120 Guld!");
+    if (s.resources.gold < 120) return alert("¡Hacen falta 120 de oro!");
     s.resources.gold -= 120;
     for (let uk in s.unitProgress) {
         if (window.DataTrupper.units[uk] && window.DataTrupper.units[uk].faction === 'PAR') {
             s.unitProgress[uk].xp += 45;
         }
     }
-    GameState.addLog("STORMANÖVER: Alla paraguayanska regementen genomförde fältövning (+45 XP till hela armén)!");
+    GameState.addLog("GRAN MANIOBRA: ¡Todos los regimientos paraguayos hicieron ejercicios de campaña (+45 XP a todo el ejército)!");
     GameState.save();
     renderAll();
 }

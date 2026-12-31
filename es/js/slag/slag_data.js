@@ -72,7 +72,7 @@ window.SlagData = {
 
         const xp = 0;
         const expInfo = (window.DataTrupper && window.DataTrupper.getExperienceBonus) 
-            ? window.DataTrupper.getExperienceBonus(xp) : { level: 0, name: 'Rekryt', bonus: 0 };
+            ? window.DataTrupper.getExperienceBonus(xp) : { level: 0, name: 'Recluta', bonus: 0 };
 
         return {
             id: id,

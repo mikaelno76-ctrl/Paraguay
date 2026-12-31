@@ -6,54 +6,54 @@ window.EliteSquad = {
             id: 'front',
             role: 'FRENTE (punta de lanza / tú)',
             name: 'Teniente Rojas',
-            weapon: 'Machete & Enfield-gevär',
+            weapon: 'Machete y fusil Enfield',
             hp: 100,
             maxHp: 100,
             power: 28,
             cooldown: 0,
-            status: 'Spanar framåt',
+            status: 'Vigila el frente',
             flashing: 0
         },
         left: {
             id: 'left',
-            role: 'VÄNSTER FLANK (-90°)',
-            name: 'Payé Arandú (Schaman)',
-            weapon: 'Helig rök & Dubbelpipig hagelbössa',
+            role: 'FLANCO IZQUIERDO (-90°)',
+            name: 'Payé Arandú (chamán)',
+            weapon: 'Humo sagrado y escopeta de dos cañones',
             hp: 90,
             maxHp: 90,
             power: 22,
             cooldown: 0,
-            status: 'Täcker vänster sida',
+            status: 'Cubre el lado izquierdo',
             flashing: 0
         },
         right: {
             id: 'right',
-            role: 'HÖGER FLANK (+90°)',
-            name: 'Cabo Villalba (Prickskytt)',
-            weapon: 'Whitworth-karbin & Bajonett',
+            role: 'FLANCO DERECHO (+90°)',
+            name: 'Cabo Villalba (tiradora)',
+            weapon: 'Carabina Whitworth y bayoneta',
             hp: 95,
             maxHp: 95,
             power: 25,
             cooldown: 0,
-            status: 'Täcker höger sida',
+            status: 'Cubre el lado derecho',
             flashing: 0
         },
         back: {
             id: 'back',
             role: 'GUARDAESPALDAS (180° / Bloom)',
             name: 'Sargento "Bloom" Brizuela',
-            weapon: 'Järnskodda nävar & Tung machete',
+            weapon: 'Puños de hierro y machete pesado',
             hp: 125,
             maxHp: 125,
             power: 38,
             cooldown: 0,
-            status: 'Håller ryggen fri',
+            status: 'Cuida la espalda',
             flashing: 0
         }
     },
 
     audioLogs: [
-        { text: "Tät djungeldimma omsluter patrullen. Håll sektorn framåt, så sköter Bloom ryggen!", color: "#d6e8c5", time: Date.now() }
+        { text: "Una niebla espesa de selva envuelve a la patrulla. ¡Mantén el sector del frente, que Bloom se ocupa de la espalda!", color: "#d6e8c5", time: Date.now() }
     ],
 
     addAudioLog: function(msg, color) {
@@ -103,23 +103,23 @@ window.EliteSquad = {
                     if (sector === 'back') {
                         if (en.hp <= 0) {
                             en.dead = true;
-                            this.addAudioLog("🥊 [BAKIFRÅN - FATALITY!] Bloom fångar en " + en.name + " i mörkret och knäcker ryggraden på den med blotta händerna!", "#ff9e80");
+                            this.addAudioLog("🥊 [POR DETRÁS: ¡FATALITY!] Bloom atrapa en la oscuridad a este enemigo: " + en.name + " , y lo deja fuera de combate con las manos desnudas.", "#ff9e80");
                         } else {
-                            this.addAudioLog("🥊 [BAKIFRÅN] Köttiga slag och krasande ben! Bloom pucklar på en " + en.name + " som smög i ryggen!", "#ffd180");
+                            this.addAudioLog("🥊 [POR DETRÁS] ¡Golpes secos y huesos que crujen! Bloom le pega a este enemigo: " + en.name + " , que se acercaba por la espalda.", "#ffd180");
                         }
                     } else if (sector === 'left') {
                         if (en.hp <= 0) {
                             en.dead = true;
-                            this.addAudioLog("🔥 [VÄNSTER FLANK] Schamanen Arandú fäller en " + en.name + " med en hagelsalva i dimman!", "#b9f6ca");
+                            this.addAudioLog("🔥 [FLANCO IZQUIERDO] El payé Arandú derriba a este enemigo: " + en.name + " , con una perdigonada en la niebla.", "#b9f6ca");
                         } else {
-                            this.addAudioLog("💨 [VÄNSTER FLANK] Svavelrök och skott! Arandú håller tillbaka " + en.name + " på vänsterkanten!", "#e6ee9c");
+                            this.addAudioLog("💨 [FLANCO IZQUIERDO] ¡Humo de azufre y tiros! Arandú contiene a este enemigo: " + en.name + " , por la izquierda.", "#e6ee9c");
                         }
                     } else if (sector === 'right') {
                         if (en.hp <= 0) {
                             en.dead = true;
-                            this.addAudioLog("🎯 [HÖGER FLANK] Cabo Villalba sätter ett skott rakt genom pannan på " + en.name + " till höger!", "#b3e5fc");
+                            this.addAudioLog("🎯 [FLANCO DERECHO] La cabo Villalba acierta un tiro en la frente de este enemigo: " + en.name + " , por la derecha.", "#b3e5fc");
                         } else {
-                            this.addAudioLog("⚔️ [HÖGER FLANK] Stål klingar! Villalba parerar en " + en.name + " på högersidan!", "#80d8ff");
+                            this.addAudioLog("⚔️ [FLANCO DERECHO] ¡Choque de aceros! Villalba le para el golpe a este enemigo: " + en.name + " , por la derecha.", "#80d8ff");
                         }
                     }
                     this.renderHUD();
@@ -129,7 +129,7 @@ window.EliteSquad = {
                     en.attackCooldown = 1.6;
                     guard.hp = Math.max(0, guard.hp - en.dmg);
                     guard.flashing = 0.8;
-                    this.addAudioLog("⚠️ [" + guard.role + "] " + guard.name + " träffas av " + en.name + " (-" + en.dmg + " HP)!", "#ff8a80");
+                    this.addAudioLog("⚠️ [" + guard.role + "] " + guard.name + " recibe un golpe de " + en.name + " (-" + en.dmg + " HP)!", "#ff8a80");
                     this.renderHUD();
                 }
             }
@@ -154,7 +154,7 @@ window.EliteSquad = {
                     </div>
                     <div style="font-size:0.78rem; display:flex; justify-content:space-between;">
                         <span>HP: <strong>${m.hp}/${m.maxHp}</strong></span>
-                        <span style="color:#ffd584;">Styrka: ${m.power}</span>
+                        <span style="color:#ffd584;">Fuerza: ${m.power}</span>
                     </div>
                 </div>
             `;

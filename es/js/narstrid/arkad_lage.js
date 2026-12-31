@@ -84,16 +84,16 @@
     var pad = el('<div id="ark-pad">' +
         '<button id="ark-left" class="big">◀</button>' +
         '<button id="ark-right" class="big">▶</button>' +
-        '<button id="ark-block" class="sm">🛡️<small>Blockera</small></button>' +
-        '<button id="ark-punch" class="big">👊<small>Slag</small></button>' +
-        '<button id="ark-kick" class="big">🦵<small>Spark</small></button>' +
-        '<button id="ark-grab" class="sm">🦴<small>Grepp</small></button>' +
+        '<button id="ark-block" class="sm">🛡️<small>Bloquear</small></button>' +
+        '<button id="ark-punch" class="big">👊<small>Golpe</small></button>' +
+        '<button id="ark-kick" class="big">🦵<small>Patada</small></button>' +
+        '<button id="ark-grab" class="sm">🦴<small>Agarre</small></button>' +
         '<button id="ark-x" class="sm">💀<small>Liquidar</small></button>' +
-        '<button id="ark-skip">⏩ Hoppa över experterna</button>' +
+        '<button id="ark-skip">⏩ Saltar a los expertos</button>' +
         '<button id="ark-again">🔁 Revancha</button>' +
-        '<button id="ark-back">☰ Välj ny kämpe</button>' +
+        '<button id="ark-back">☰ Elegir otro luchador</button>' +
         '</div>');
-    var rot = el('<div id="ark-rotate"><span class="ph">📱</span><span>Tips: vänd telefonen – blir mycket större!</span></div>');
+    var rot = el('<div id="ark-rotate"><span class="ph">📱</span><span>Consejo: gira el teléfono, ¡se ve mucho más grande!</span></div>');
 
     function mount() { document.body.appendChild(hud); document.body.appendChild(pad); document.body.appendChild(rot); bindPad(); }
     if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
@@ -254,7 +254,7 @@
             this.phase = 'fighting'; this.targetZoom = 1.0; this.camShake = 0;
             this.cinemaBanner = ''; this.cinemaSubBanner = '';
             this.enemy.x = 700;
-            this.addLog('⚔️ Hidalgon har satt tillbaka braguetan. Nu är han arg på riktigt.', '#ffcc80');
+            this.addLog('⚔️ El hidalgo se volvió a poner la bragueta. Ahora sí que está enojado.', '#ffcc80');
             this.updateTopBars();
         }
         return r;

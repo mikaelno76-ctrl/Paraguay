@@ -1,10 +1,10 @@
   var HJALTAR = [
-    { key: 'bloom',    namn: 'Sargento "Bloom"',    bild: 'portraits/elite/bloom.jpg',    text: 'Sundar-bryn. Slår först, tänker aldrig.' },
-    { key: 'gomez',    namn: 'Capitana Gómez',      bild: 'portraits/elite/gomez.jpg',    text: '"La Residente". Dissar dig medan hon bryter ditt ben.' },
-    { key: 'villalba', namn: 'Cabo Villalba',       bild: 'portraits/elite/villalba.jpg', text: 'Liten, snabb och genuint obehaglig.' },
-    { key: 'rojas',    namn: 'Teniente Rojas',      bild: 'portraits/elite/rojas.jpg',    text: 'Officer. Har läst reglementet. Bryr sig inte.' },
-    { key: 'arandu',   namn: 'Payé Arandú',         bild: 'portraits/elite/arandu.jpg',   text: 'Schaman med kniv. Andarna är på hans sida.' },
-    { key: 'takeda',   namn: '"Sensei" Takeda',     bild: 'portraits/takeda.jpg',         text: 'Samuraj på fel kontinent. Har sake med sig.' }
+    { key: 'bloom',    namn: 'Sargento «Bloom»',    bild: 'portraits/elite/bloom.jpg',    text: 'Herrero descomunal. Primero pega, nunca piensa.' },
+    { key: 'gomez',    namn: 'Capitana Gómez',      bild: 'portraits/elite/gomez.jpg',    text: '«La Residente». Te insulta mientras te rompe la pierna.' },
+    { key: 'villalba', namn: 'Cabo Villalba',       bild: 'portraits/elite/villalba.jpg', text: 'Pequeña, rápida y de lo más temible.' },
+    { key: 'rojas',    namn: 'Teniente Rojas',      bild: 'portraits/elite/rojas.jpg',    text: 'Oficial. Leyó el reglamento. No le importa.' },
+    { key: 'arandu',   namn: 'Payé Arandú',         bild: 'portraits/elite/arandu.jpg',   text: 'Payé con cuchillo. Los espíritus están de su lado.' },
+    { key: 'takeda',   namn: '"Sensei" Takeda',     bild: 'portraits/takeda.jpg',         text: 'Samurái en el continente equivocado. Trae sake.' }
   ];
   var vald = { hjalte: 'bloom', bana: 'jungle' };
 
@@ -50,8 +50,8 @@
   Arkad.onMenu = function () { visa('s-val'); };
   Arkad.onVictory = function () {
     document.getElementById('seger-text').textContent = vald.bana === 'pampas'
-      ? 'El Lobizón är besegrad. Pampan är fri. Gauchona går hem och gråter.'
-      : 'El Pombero fick till slut sin sake. Katakomberna är tysta. Nästan.';
+      ? 'El Lobizón está vencido. La pampa es libre. Los gauchos se van a casa a llorar.'
+      : 'El Pombero al fin tuvo su sake. Las catacumbas están en silencio. Casi.';
     visa('s-seger');
   };
 

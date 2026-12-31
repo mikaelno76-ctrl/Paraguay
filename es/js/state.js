@@ -39,15 +39,15 @@ const DEFAULT_STATE = {
     britishInterventionRisk: 15,
     britishIntervened: false,
     diplomacy: {
-        bolivia: { name: "Bolivia", relation: 55, treaty: false, desc: "Granne i nordväst. Nyckeln genom Chaco och upp i Anderna." },
-        chile: { name: "Chile", relation: 65, treaty: false, desc: "Utkämpade krig mot Spanien (Chincha-öarna). Kontrollerar Stilla havshamnarna." },
-        peru: { name: "Perú", relation: 60, treaty: false, desc: "Stark Stilla havsflotta (Huáscar). Vänligt sinnad mot Paraguay." },
-        ecuador: { name: "Ecuador", relation: 50, treaty: false, desc: "Andinsk stat längs Stilla havskusten." },
-        colombia: { name: "Colombias Förenta Stater", relation: 45, treaty: false, desc: "Nordlig stormakt (Rionegro-konstitutionen 1863). Kan öppna kaparkrig mot Brasilien." },
-        venezuela: { name: "Venezuela", relation: 40, treaty: false, desc: "Kontrollerar Orinoco-bäckenet och Karibiska kusten." },
-        uk: { name: "Storbritannien (London City)", relation: 40, treaty: false, desc: "Säljer Whitworth-kanoner, men finansierar samtidigt Brasilien." },
-        france: { name: "Frankrike", relation: 45, treaty: false, desc: "Säljer räfflade gevär, uniformer och skickar militära rådgivare." },
-        usa: { name: "Nordamerika (USA)", relation: 50, treaty: false, desc: "Kan åberopa Monroedoktrinen och leverera Gatling-kulsprutor & Spencer-karbiner." }
+        bolivia: { name: "Bolivia", relation: 55, treaty: false, desc: "Vecino del noroeste. La llave del Chaco y de los Andes." },
+        chile: { name: "Chile", relation: 65, treaty: false, desc: "Peleó una guerra contra España (islas Chincha). Controla los puertos del Pacífico." },
+        peru: { name: "Perú", relation: 60, treaty: false, desc: "Fuerte escuadra del Pacífico (Huáscar). Bien dispuesto hacia el Paraguay." },
+        ecuador: { name: "Ecuador", relation: 50, treaty: false, desc: "Estado andino en la costa del Pacífico." },
+        colombia: { name: "Estados Unidos de Colombia", relation: 45, treaty: false, desc: "Potencia del norte (Constitución de Rionegro, 1863). Puede abrir una guerra de corso contra el Brasil." },
+        venezuela: { name: "Venezuela", relation: 40, treaty: false, desc: "Controla la cuenca del Orinoco y la costa del Caribe." },
+        uk: { name: "Gran Bretaña (la City de Londres)", relation: 40, treaty: false, desc: "Vende cañones Whitworth, pero al mismo tiempo financia al Brasil." },
+        france: { name: "Francia", relation: 45, treaty: false, desc: "Vende fusiles rayados y uniformes, y envía asesores militares." },
+        usa: { name: "Estados Unidos de América", relation: 50, treaty: false, desc: "Puede invocar la doctrina Monroe y entregar ametralladoras Gatling y carabinas Spencer." }
     },
     covert: {
         urquiza_loyalty: 45,
@@ -58,99 +58,99 @@ const DEFAULT_STATE = {
     },
     provinces: {
         colombia: {
-            name: "Colombias Förenta Stater (Bogotá)", owner: "COL", garrison: 350, fort: 2,
-            resources: "Kaffe, Guld & Karibiska hamnar", unrest: "Federala spänningar",
-            desc: "Styrs enligt 1863 års Rionegro-konstitution."
+            name: "Estados Unidos de Colombia (Bogotá)", owner: "COL", garrison: 350, fort: 2,
+            resources: "Café, oro y puertos del Caribe", unrest: "Tensiones federales",
+            desc: "Se gobierna según la Constitución de Rionegro de 1863."
         },
         venezuela: {
-            name: "Venezuela (Caracas & Orinoco)", owner: "VEN", garrison: 280, fort: 2,
-            resources: "Kakao, Boskap & Kaparhamnar", unrest: "Efterdyningar av Federala kriget",
-            desc: "Gränsar mot norra Brasilien genom regnskogen."
+            name: "Venezuela (Caracas y Orinoco)", owner: "VEN", garrison: 280, fort: 2,
+            resources: "Cacao, ganado y puertos corsarios", unrest: "Secuelas de la Guerra Federal",
+            desc: "Limita con el norte del Brasil a través de la selva."
         },
         ecuador: {
-            name: "Ecuador (Quito & Guayaquil)", owner: "ECU", garrison: 200, fort: 2,
-            resources: "Skeppsvarv i Guayaquil & Kakao", unrest: "Hotas av spanska flottan",
-            desc: "Allierad med Peru och Chile i Stilla havet."
+            name: "Ecuador (Quito y Guayaquil)", owner: "ECU", garrison: 200, fort: 2,
+            resources: "Astilleros de Guayaquil y cacao", unrest: "Amenazado por la escuadra española",
+            desc: "Aliado del Perú y de Chile en el Pacífico."
         },
         peru: {
-            name: "Peru (Lima & Callao)", owner: "PER", garrison: 420, fort: 3,
-            resources: "Guano-rikedomar & Pansarfregatter", unrest: "Spanska flottan vid Chincha-öarna",
-            desc: "Sympatiserar djupt med Paraguay."
+            name: "Perú (Lima y Callao)", owner: "PER", garrison: 420, fort: 3,
+            resources: "Riquezas del guano y fragatas blindadas", unrest: "La escuadra española en las islas Chincha",
+            desc: "Simpatiza profundamente con el Paraguay."
         },
         amazonas: {
-            name: "Amazonas & Grão-Pará (Manaus/Belém)", owner: "BRA", garrison: 160, fort: 1,
-            resources: "Gummi, Flodleder & Djungel", unrest: "Fria stammar i regnskogen",
-            desc: "Enorm regnskog som skiljer Colombia och Peru från Brasiliens hjärta."
+            name: "Amazonas y Grão-Pará (Manaos/Belém)", owner: "BRA", garrison: 160, fort: 1,
+            resources: "Caucho, ríos y selva", unrest: "Tribus libres en la selva",
+            desc: "Enorme selva que separa a Colombia y al Perú del corazón del Brasil."
         },
         bahia_nordeste: {
-            name: "Nordöstra Brasilien (Bahia & Recife)", owner: "BRA", garrison: 320, fort: 2,
-            resources: "Sockerplantager & Rekryter", unrest: "Slavuppror & krigströtthet",
-            desc: "Kejsardömet Brasiliens plantagekust."
+            name: "Nordeste del Brasil (Bahía y Recife)", owner: "BRA", garrison: 320, fort: 2,
+            resources: "Plantaciones de azúcar y reclutas", unrest: "Rebeliones de esclavos y cansancio de guerra",
+            desc: "La costa de plantaciones del Imperio del Brasil."
         },
         rio_janeiro: {
-            name: "Rio de Janeiro & Minas Gerais", owner: "BRA", garrison: 600, fort: 4,
-            resources: "Kejsarhovet, Guld & Brittiska lån", unrest: "Londonbankernas högborg",
-            desc: "Kejsar Pedro II:s huvudstad."
+            name: "Río de Janeiro y Minas Gerais", owner: "BRA", garrison: 600, fort: 4,
+            resources: "La corte imperial, oro y préstamos británicos", unrest: "Bastión de los banqueros de Londres",
+            desc: "La capital del emperador Pedro II."
         },
         chaco_bolivia: {
-            name: "Bolivia (La Paz, Sucre & Santa Cruz)", owner: "BOL", garrison: 240, fort: 2,
-            resources: "Silvergruvor (Potosí) & Andinska pass", unrest: "Smuggelleder mot Stilla havet",
-            desc: "Paraguays livlina västerut över Anderna."
+            name: "Bolivia (La Paz, Sucre y Santa Cruz)", owner: "BOL", garrison: 240, fort: 2,
+            resources: "Minas de plata (Potosí) y pasos andinos", unrest: "Rutas de contrabando hacia el Pacífico",
+            desc: "La vía de salvación del Paraguay hacia el oeste, a través de los Andes."
         },
         chile: {
-            name: "Chile (Santiago, Valparaíso & Antofagasta)", owner: "CHL", garrison: 380, fort: 3,
-            resources: "Koppar, Salpeter & Stilla havshamnar", unrest: "Spansk blockad vid Valparaíso",
-            desc: "Kontrollerar handelshamnarna vid Stilla havet."
+            name: "Chile (Santiago, Valparaíso y Antofagasta)", owner: "CHL", garrison: 380, fort: 3,
+            resources: "Cobre, salitre y puertos del Pacífico", unrest: "Bloqueo español en Valparaíso",
+            desc: "Controla los puertos comerciales del Pacífico."
         },
         matogrosso_nor: {
-            name: "Norra Mato Grosso (Cuiabá & Coimbra)", owner: "BRA", garrison: 180, fort: 2,
-            resources: "Guld & Krutförråd (Forte Novo de Coimbra)", unrest: "Rebelliska stammar i djungeln!",
-            desc: "Brasiliansk provins med rika krutförråd."
+            name: "Norte de Mato Grosso (Cuiabá y Coimbra)", owner: "BRA", garrison: 180, fort: 2,
+            resources: "Oro y polvorines (Forte Novo de Coimbra)", unrest: "¡Tribus rebeldes en la selva!",
+            desc: "Provincia brasileña con ricos depósitos de pólvora."
         },
         matogrosso_sur: {
-            name: "Mato Grosso del Sur (Paraguayanskt 1864!)", owner: "PAR", garrison: 200, fort: 1,
-            resources: "Boskap & Yerba Mate (+45 Varor)", unrest: "Guaraní/Guaicurú-spejare",
-            desc: "Omtvistat gränsområde mellan Río Apa och Río Miranda."
+            name: "Mato Grosso del Sur (¡paraguayo en 1864!)", owner: "PAR", garrison: 200, fort: 1,
+            resources: "Ganado y yerba mate (+45 mercancías)", unrest: "Exploradores guaraníes y guaicurúes",
+            desc: "Zona fronteriza en disputa entre el río Apa y el río Miranda."
         },
         formosa: {
-            name: "Formosa & Gran Chaco (Paraguayanskt 1864!)", owner: "PAR", garrison: 150, fort: 1,
-            resources: "Quebracho-timmer & Vildmark (+25 Varor)", unrest: "Toba/Guaicurú-krigare",
-            desc: "Paraguayanskt territorium mellan Río Pilcomayo och Río Bermejo."
+            name: "Formosa y Gran Chaco (¡paraguayo en 1864!)", owner: "PAR", garrison: 150, fort: 1,
+            resources: "Madera de quebracho y tierras vírgenes (+25 mercancías)", unrest: "Guerreros tobas y guaicurúes",
+            desc: "Territorio paraguayo entre el río Pilcomayo y el río Bermejo."
         },
         asuncion: {
-            name: "Asunción, Ybycuí & Humaitá (Paraguay)", owner: "PAR", garrison: 450, fort: 3,
-            resources: "Järnbruk (Ybycuí), Varv & Arsenaler", unrest: "Lugnt (Total mobilisering)",
-            desc: "Republikens hjärta med järngjuteriet i Ybycuí och flodlåset vid Humaitá."
+            name: "Asunción, Ybycuí y Humaitá (Paraguay)", owner: "PAR", garrison: 450, fort: 3,
+            resources: "Fundición de hierro (Ybycuí), astillero y arsenales", unrest: "Tranquila (movilización total)",
+            desc: "El corazón de la República, con la fundición de Ybycuí y el cerrojo del río en Humaitá."
         },
         misiones: {
-            name: "Misiones (Paraguayanskt 1864!)", owner: "PAR", garrison: 250, fort: 1,
-            resources: "Yerba Mate-plantager (+40 Varor)", unrest: "Gränspatruller vid Río Uruguay",
-            desc: "Strategisk korridor söder om Río Paraná."
+            name: "Misiones (¡paraguayo en 1864!)", owner: "PAR", garrison: 250, fort: 1,
+            resources: "Plantaciones de yerba mate (+40 mercancías)", unrest: "Patrullas de frontera en el río Uruguay",
+            desc: "Corredor estratégico al sur del río Paraná."
         },
         corrientes: {
             name: "Corrientes (Argentina)", owner: "ARG", garrison: 320, fort: 2,
-            resources: "Flodhamnar & Kavallerihästar", unrest: "Federala rebeller (Anti-Mitre)",
-            desc: "Argentinsk provins som kontrollerar flodkröken vid Paraná."
+            resources: "Puertos de río y caballos de caballería", unrest: "Rebeldes federales (contra Mitre)",
+            desc: "Provincia argentina que controla el recodo del Paraná."
         },
         entrerios: {
-            name: "Entre Ríos (General Urquiza)", owner: "ARG", garrison: 380, fort: 2,
-            resources: "Elitkavalleri & Boskap", unrest: "Urquiza vacklar (Lojalitet: 45%)",
-            desc: "Styrs av caudillon Justo José de Urquiza."
+            name: "Entre Ríos (general Urquiza)", owner: "ARG", garrison: 380, fort: 2,
+            resources: "Caballería de élite y ganado", unrest: "Urquiza vacila (lealtad: 45%)",
+            desc: "Gobernada por el caudillo Justo José de Urquiza."
         },
         riogrande: {
-            name: "Rio Grande do Sul (Porto Alegre & Uruguaiana)", owner: "BRA", garrison: 400, fort: 2,
-            resources: "Krigskassa, Boskap & Förråd", unrest: "Farrapos-republikens arv",
-            desc: "Brasiliens södra militära uppmarschområde."
+            name: "Rio Grande do Sul (Porto Alegre y Uruguaiana)", owner: "BRA", garrison: 400, fort: 2,
+            resources: "Caja de guerra, ganado y depósitos", unrest: "La herencia de la República Farroupilha",
+            desc: "Zona de concentración militar del sur del Brasil."
         },
         uruguay: {
-            name: "Uruguay (Montevideo & Paysandú)", owner: "ALLY", garrison: 300, fort: 3,
-            resources: "Atlantkust & Flodmynning", unrest: "Blanco-regeringen under belägring!",
-            desc: "Våra allierade i Blanco-partiet försvarar Paysandú och Montevideo."
+            name: "Uruguay (Montevideo y Paysandú)", owner: "ALLY", garrison: 300, fort: 3,
+            resources: "Costa atlántica y boca del río", unrest: "¡El gobierno blanco, sitiado!",
+            desc: "Nuestros aliados del Partido Blanco defienden Paysandú y Montevideo."
         },
         buenos_aires: {
-            name: "Buenos Aires & Pampas (Bartolomé Mitre)", owner: "ARG", garrison: 520, fort: 3,
-            resources: "Tullintäkter, Handelsflotta & Brittiskt kapital", unrest: "Mapuche/Ranquel-räder i söder",
-            desc: "President Bartolomé Mitres fäste vid Río de la Plata."
+            name: "Buenos Aires y la Pampa (Bartolomé Mitre)", owner: "ARG", garrison: 520, fort: 3,
+            resources: "Rentas de aduana, flota mercante y capital británico", unrest: "Malones mapuches y ranqueles en el sur",
+            desc: "El bastión del presidente Bartolomé Mitre en el Río de la Plata."
         }
     },
     customPolygonPoints: {},
@@ -166,13 +166,13 @@ const DEFAULT_STATE = {
     activeBattle: null,
     activeEliteMission: {
         id: "amazon_weapons",
-        title: "Djungelstigen till Mato Grosso",
-        description: "Frakta gevär genom djungeln till rebelliska stammar, spräng brasilianska depåer och undersök den uråldriga ruinen i bergen.",
+        title: "El sendero de la selva a Mato Grosso",
+        description: "Lleva fusiles por la selva a las tribus rebeldes, vuela depósitos brasileños y explora la ruina antiquísima de las montañas.",
         weaponsCarried: 15
     },
     log: [
-        "November 1864: Alla 5 huvudvyer (Storkarta, Diplomati, Teknologi/Industri, Elituppdrag 3D och Slagfältet) är nu sammankopplade!",
-        "Tips: Besök 'Teknologi & Industri' för att forska fram nya vapen och låsa upp elitförband till Slagfältet."
+        "Noviembre de 1864: ¡Las 5 pantallas principales (Gran mapa, Diplomacia, Tecnología/Industria, Misiones de élite 3D y Campo de batalla) están ahora conectadas!",
+        "Consejo: visita «Tecnología e industria» para investigar armas nuevas y desbloquear unidades de élite para el campo de batalla."
     ]
 };
 
@@ -231,9 +231,9 @@ window.GameState = {
         this.data.pacificRouteOpen = (bolOk && pacOk) || !this.data.blockadeRioDeLaPlata;
         if (this.data.provinces.entrerios) {
             if (this.data.covert.urquiza_rebelled) {
-                this.data.provinces.entrerios.unrest = "ALLIERAD (Urquiza i uppror mot Mitre!)";
+                this.data.provinces.entrerios.unrest = "ALIADA (¡Urquiza en rebelión contra Mitre!)";
             } else {
-                this.data.provinces.entrerios.unrest = "Urquiza (" + this.data.covert.urquiza_loyalty + "% mot uppror)";
+                this.data.provinces.entrerios.unrest = "Urquiza (" + this.data.covert.urquiza_loyalty + "% hacia la rebelión)";
             }
         }
     },
@@ -241,7 +241,7 @@ window.GameState = {
     addRelic: function(relicObj) {
         if (!this.data.relics.some(r => r.id === relicObj.id)) {
             this.data.relics.push(relicObj);
-            this.addLog("MYTISK RELIK BÄRGAD: " + relicObj.name + " (" + relicObj.bonus + ")!");
+            this.addLog("RELIQUIA MÍTICA RECUPERADA: " + relicObj.name + " (" + relicObj.bonus + ")!");
             this.save();
             return true;
         }
@@ -249,7 +249,7 @@ window.GameState = {
     },
 
     addLog: function(msg) {
-        const mNames = ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"];
+        const mNames = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
         const stamp = mNames[this.data.date.month - 1] + " " + this.data.date.year;
         this.data.log.unshift(stamp + ": " + msg);
         if (this.data.log.length > 35) this.data.log.pop();
@@ -287,28 +287,28 @@ window.GameState = {
         this.data.eliteSquad.hp = Math.min(this.data.eliteSquad.maxHp, this.data.eliteSquad.hp + 20);
         this.data.eliteSquad.stamina = 100;
 
-        let extraMsg = ` Industri & Jordbruk: +${weapGain} Vapen, +${rpGain} Forskning, +${foodGain} Mat.`;
+        let extraMsg = ` Industria y agricultura: +${weapGain} armas, +${rpGain} investigación, +${foodGain} alimentos.`;
         if (this.data.pacificRouteOpen) {
             this.data.resources.gold += 45;
-            extraMsg += " Andinska leden: +45 Guld.";
+            extraMsg += " Ruta andina: +45 de oro.";
         }
         if (this.data.covert.mato_grosso_tribes_armed && this.data.provinces.matogrosso_nor.owner === "BRA") {
             this.data.provinces.matogrosso_nor.garrison = Math.max(30, this.data.provinces.matogrosso_nor.garrison - 25);
-            extraMsg += " Stamräder i Mato Grosso (-25 BRA)!";
+            extraMsg += " Incursiones de tribus en Mato Grosso (-25 BRA).";
         }
         if (this.data.covert.chaco_tribes_armed && this.data.provinces.corrientes.owner === "ARG") {
             this.data.provinces.corrientes.garrison = Math.max(40, this.data.provinces.corrientes.garrison - 20);
-            extraMsg += " Guaicurú-räder i Corrientes (-20 ARG)!";
+            extraMsg += " Incursiones guaicurúes en Corrientes (-20 ARG).";
         }
 
         if (parCount >= 5 || this.data.covert.urquiza_rebelled) {
             this.data.britishInterventionRisk = Math.min(100, (this.data.britishInterventionRisk || 15) + 8);
             if (this.data.britishInterventionRisk >= 70 && !this.data.britishIntervened) {
-                extraMsg += " [VARNING: London Citys bankirer hotar med brittisk intervention (" + this.data.britishInterventionRisk + "%)]";
+                extraMsg += " [AVISO: Los banqueros de la City de Londres amenazan con una intervención británica (" + this.data.britishInterventionRisk + "%)]";
             }
         }
 
-        this.addLog("Ny månad. +" + goldGain + " Guld, +" + yerbaGain + " Varor." + extraMsg);
+        this.addLog("Nuevo mes. +" + goldGain + " de oro, +" + yerbaGain + " mercancías." + extraMsg);
         this.save();
     }
 };

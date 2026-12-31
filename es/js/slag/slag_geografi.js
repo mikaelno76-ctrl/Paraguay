@@ -12,21 +12,21 @@ window.SlagGeografi = {
     currentTheaterKey: 'corrientes',
 
     terrainTypes: {
-        plain:    { id: 'plain',    name: 'Öppen Slätt / Pampas',     moveCost: 1, defenseBonus: 0.05, closeCombatBonus: false },
-        swamp:    { id: 'swamp',    name: 'Träskmark (Estero)',       moveCost: 2, defenseBonus: 0.25, closeCombatBonus: true  },
-        jungle:   { id: 'jungle',   name: 'Tät Regnskog / Monte',     moveCost: 2, defenseBonus: 0.30, closeCombatBonus: true  },
-        river:    { id: 'river',    name: 'Segelbar Flod (Paraná)',   moveCost: 2, defenseBonus: 0.00, navalPassable: true     },
-        hill:     { id: 'hill',     name: 'Högland / Ås (Lomas)',     moveCost: 2, defenseBonus: 0.25, closeCombatBonus: false },
-        mountain: { id: 'mountain', name: 'Andinskt Bergspass',       moveCost: 3, defenseBonus: 0.45, closeCombatBonus: true  },
-        fort:     { id: 'fort',     name: 'Fästning / Skans (Trinchera)', moveCost: 1, defenseBonus: 0.50, isObjective: true, closeCombatBonus: true }
+        plain:    { id: 'plain',    name: 'Llanura abierta / pampa',     moveCost: 1, defenseBonus: 0.05, closeCombatBonus: false },
+        swamp:    { id: 'swamp',    name: 'Estero',       moveCost: 2, defenseBonus: 0.25, closeCombatBonus: true  },
+        jungle:   { id: 'jungle',   name: 'Selva densa / monte',     moveCost: 2, defenseBonus: 0.30, closeCombatBonus: true  },
+        river:    { id: 'river',    name: 'Río navegable (Paraná)',   moveCost: 2, defenseBonus: 0.00, navalPassable: true     },
+        hill:     { id: 'hill',     name: 'Tierras altas / lomas',     moveCost: 2, defenseBonus: 0.25, closeCombatBonus: false },
+        mountain: { id: 'mountain', name: 'Paso de montaña andino',       moveCost: 3, defenseBonus: 0.45, closeCombatBonus: true  },
+        fort:     { id: 'fort',     name: 'Fortaleza / trinchera', moveCost: 1, defenseBonus: 0.50, isObjective: true, closeCombatBonus: true }
     },
 
     theaters: {
         corrientes: {
             key: 'corrientes',
             bgImage: 'maps/pg2_corrientes.jpg',
-            title: 'Slaget vid Estero Bellaco & Corrientes (Träsk & Flod)',
-            subtitle: 'Försvara jordskansarna vid Curupayty och krossa Mitres och Brasiliens framryckning genom träsken!',
+            title: 'La batalla de Estero Bellaco y Corrientes (estero y río)',
+            subtitle: '¡Defiende las trincheras de tierra de Curupayty y rompe el avance de Mitre y del Brasil por los esteros!',
             map: [
                 ['river','river','swamp','plain','plain','fort','plain','swamp','plain','plain','hill','plain'],
                 ['plain','river','river','swamp','swamp','plain','plain','swamp','swamp','plain','plain','plain'],
@@ -56,8 +56,8 @@ window.SlagGeografi = {
         brazil_jungle: {
             key: 'brazil_jungle',
             bgImage: 'maps/pg2_brazil.jpg',
-            title: 'Offensiven i Mato Grosso & Brasiliens Högland (Regnskog & Fort)',
-            subtitle: 'Kämpa genom den täta regnskogen och storma de brasilianska krutfästningarna vid Coimbra!',
+            title: 'La ofensiva en Mato Grosso y las tierras altas del Brasil (selva y fuerte)',
+            subtitle: '¡Ábrete paso por la selva densa y asalta los polvorines brasileños de Coimbra!',
             map: [
                 ['jungle','jungle','hill','plain','jungle','fort','jungle','jungle','hill','hill','fort','jungle'],
                 ['jungle','plain','plain','jungle','jungle','plain','jungle','plain','plain','hill','plain','jungle'],
@@ -86,8 +86,8 @@ window.SlagGeografi = {
         andes_bolivia: {
             key: 'andes_bolivia',
             bgImage: 'maps/pg2_andes.jpg',
-            title: 'Slaget i Anderna (Paraguay & Bolivia mot Kejsardömet)',
-            subtitle: 'Paraguayanska och bolivianska trupper sammanstrålar i de snöklädda bergspassen!',
+            title: 'La batalla de los Andes (Paraguay y Bolivia contra el Imperio)',
+            subtitle: '¡Tropas paraguayas y bolivianas se unen en los pasos nevados!',
             map: [
                 ['mountain','mountain','hill','plain','fort','mountain','mountain','hill','plain','mountain','fort','mountain'],
                 ['mountain','hill','plain','plain','hill','mountain','hill','plain','plain','hill','plain','mountain'],
@@ -115,8 +115,8 @@ window.SlagGeografi = {
         chaco_war: {
             key: 'chaco_war',
             bgImage: 'maps/pg2_chaco.jpg',
-            title: 'Bakhållet i Gran Chaco & Boquerón (Quebracho & Träsk)',
-            subtitle: 'Locka in alliansens kolonner i Chacos ogenomträngliga Quebracho-snår och träskmarker!',
+            title: 'La emboscada del Gran Chaco y Boquerón (quebracho y estero)',
+            subtitle: '¡Atrae a las columnas de la alianza a los quebrachales impenetrables y los esteros del Chaco!',
             map: [
                 ['jungle','swamp','plain','jungle','fort','swamp','jungle','plain','hill','plain','fort','jungle'],
                 ['swamp','jungle','swamp','plain','plain','swamp','swamp','jungle','plain','hill','plain','jungle'],
@@ -144,8 +144,8 @@ window.SlagGeografi = {
         uruguay_plata: {
             key: 'uruguay_plata',
             bgImage: 'maps/pg2_uruguay.jpg',
-            title: 'Undsättningen av Paysandú & Montevideo (Río de la Plata)',
-            subtitle: 'Bryt belägringen av våra Blanco-allierade längs Río Uruguays stränder och krossa Flores & Brasilien!',
+            title: 'El socorro de Paysandú y Montevideo (Río de la Plata)',
+            subtitle: '¡Rompe el sitio de nuestros aliados blancos a orillas del río Uruguay y vence a Flores y al Brasil!',
             map: [
                 ['plain','hill','plain','plain','fort','plain','plain','hill','plain','plain','fort','plain'],
                 ['plain','plain','hill','plain','plain','plain','hill','plain','plain','plain','plain','plain'],

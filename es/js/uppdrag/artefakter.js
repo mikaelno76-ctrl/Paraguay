@@ -13,7 +13,7 @@ window.ArtifactSystem = {
     registerAll: function() {
         // 1. MYTISK UPPDRAGSRELIK: Tupãs Åsksten / Solsköld
         window.ArtifactRegistry['relic'] = {
-            name: "Tupãs Åsksten (Uppdragsrelik)",
+            name: "La Piedra del Trueno de Tupã (reliquia de la misión)",
             frames: [this.drawRelic(0), this.drawRelic(1)],
             onPickup: function(squad, gameState) {
                 if (gameState && gameState.addRelic) {
@@ -23,13 +23,13 @@ window.ArtifactSystem = {
                         bonus: '+30% de impacto de artillería y tormenta en slag.html'
                     });
                 }
-                squad.addAudioLog("🗿✨ [UPPDRAGSRELIK BÄRGAD!] Tupãs Åsksten pulserar av uråldrig kraft! (+30% Artillerichock i fältslag)", "#ea80fc");
+                squad.addAudioLog("🗿✨ [¡RELIQUIA RECUPERADA!] ¡La Piedra del Trueno de Tupã late con una fuerza antiquísima! (+30% de choque de artillería en las batallas)", "#ea80fc");
             }
         };
 
         // 2. AMMUNITION & KRUTKAGGAR
         window.ArtifactRegistry['ammo_crate'] = {
-            name: "Krutkagge & Minie-kulor",
+            name: "Barril de pólvora y balas Minié",
             frames: [this.drawAmmoCrate(0), this.drawAmmoCrate(1)],
             onPickup: function(squad, gameState) {
                 if (window.VapenSinne) {
@@ -40,13 +40,13 @@ window.ArtifactSystem = {
                     gameState.data.eliteSquad.ammo += 10;
                     gameState.save();
                 }
-                squad.addAudioLog("弹 [AMMUNITION] Ni bröt upp en ammunitionslåda! (+10 Gevärspatroner, +12 Pistolskott)", "#ffe082");
+                squad.addAudioLog("弹 [MUNICIÓN] ¡Abrieron un cajón de munición! (+10 cartuchos de fusil, +12 tiros de pistola)", "#ffe082");
             }
         };
 
         // 3. BRASILIANSK TEKNOLOGI (Ritningar, Telegrafkoder & Whitworth-sikten från Fort-räd!)
         window.ArtifactRegistry['brazil_tech'] = {
-            name: "Brasiliansk Teknologi (Pansarskepps-ritning & Rörsikte)",
+            name: "Tecnología brasileña (plano de acorazado y mira)",
             frames: [this.drawBrazilTech(0), this.drawBrazilTech(1)],
             onPickup: function(squad, gameState) {
                 squad.members.front.power += 8;
@@ -54,23 +54,23 @@ window.ArtifactSystem = {
                 if (gameState && gameState.data) {
                     gameState.data.resources.modern_weapons += 15;
                     gameState.data.resources.gold += 100;
-                    gameState.addLog("TEKNOLOGIRÄD: Elitstyrkan stal brasilianska pansarskeppsritningar och brittiska optiska sikten (+15 Moderna Vapen, +100 Guld)!");
+                    gameState.addLog("INCURSIÓN TECNOLÓGICA: ¡La tropa de élite robó planos de acorazados brasileños y miras ópticas británicas (+15 armas modernas, +100 de oro)!");
                     gameState.save();
                 }
-                squad.addAudioLog("⚙️🇧🇷 [BRASILIANSK TEKNOLOGI STULEN!] Optiska mässingssikten & hemliga ritningar! (+8 Skada för gruppen, +15 Moderna Vapen till Asunción!)", "#69f0ae");
+                squad.addAudioLog("⚙️🇧🇷 [¡TECNOLOGÍA BRASILEÑA ROBADA!] ¡Miras ópticas de bronce y planos secretos! (+8 de daño para el grupo, ¡+15 armas modernas para Asunción!)", "#69f0ae");
             }
         };
 
         // 4. YERBA MATE & FÄLTKIRURGI (Hälsa & Uthållighet för hela Diamantformationen)
         window.ArtifactRegistry['yerba_medkit'] = {
-            name: "Yerba Mate & Fältförband",
+            name: "Yerba mate y vendas de campaña",
             frames: [this.drawYerbaKit(0), this.drawYerbaKit(1)],
             onPickup: function(squad, gameState) {
                 for (let k in squad.members) {
                     const m = squad.members[k];
                     m.hp = Math.min(m.maxHp, m.hp + 30);
                 }
-                squad.addAudioLog("🧉❤️ [YERBA MATE & FÖRBAND] Hela patrullen inklusive Bloom återfår +30 HP!", "#b9f6ca");
+                squad.addAudioLog("🧉❤️ [YERBA MATE Y VENDAS] ¡Toda la patrulla, Bloom incluido, recupera +30 HP!", "#b9f6ca");
             }
         };
     },

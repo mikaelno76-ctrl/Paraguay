@@ -14,7 +14,7 @@ window.EliteSniper = {
 
     start: function(soldierId) {
         this.soldier = (window.EliteRoster && window.EliteRoster.getById(soldierId)) || 
-                       { name: 'Elena Villalba', role: 'Prickskytt' };
+                       { name: 'Elena Villalba', role: 'Tiradora' };
         this.active = true;
         this.phase = 'crawl';
         this.progress = 0;
@@ -22,8 +22,8 @@ window.EliteSniper = {
         this.shots = 0;
         this.hits = 0;
         this.showUI();
-        this.log('Elena andas långsamt. Geväret är redan laddat.');
-        this.log('Hon kryper fram. Varje kvist kan avslöja henne.');
+        this.log('Elena respira despacio. El fusil ya está cargado.');
+        this.log('Avanza arrastrándose. Cada rama puede delatarla.');
     },
 
     showUI: function() {
@@ -50,14 +50,14 @@ window.EliteSniper = {
                 <div style="flex:1;">
                     <h2 style="color:#c9a227;">FRANCOTIRADOR – ${s.name || 'Elena'}</h2>
                     <p>Fas: ${this.phase.toUpperCase()}</p>
-                    <p>Framsteg: ${Math.floor(this.progress)}%</p>
-                    <p>Upptäckt: ${Math.floor(this.detection)}%</p>
-                    <p>Skott: ${this.shots}/${this.maxShots} | Träffar: ${this.hits}</p>
+                    <p>Avance: ${Math.floor(this.progress)}%</p>
+                    <p>Descubierta: ${Math.floor(this.detection)}%</p>
+                    <p>Tiros: ${this.shots}/${this.maxShots} | Impactos: ${this.hits}</p>
                     <div id="sniper-log" style="margin-top:20px; height:200px; overflow:auto; background:#111; padding:10px;"></div>
                     <div style="margin-top:20px;">
-                        ${this.phase === 'crawl' ? '<button onclick="EliteSniper.crawl()">Kryp fram</button>' : ''}
-                        ${this.phase === 'aim' ? '<button onclick="EliteSniper.aim()">Sikta</button>' : ''}
-                        ${this.phase === 'shoot' ? '<button onclick="EliteSniper.shoot()">Skjut</button>' : ''}
+                        ${this.phase === 'crawl' ? '<button onclick="EliteSniper.crawl()">Arrastrarse</button>' : ''}
+                        ${this.phase === 'aim' ? '<button onclick="EliteSniper.aim()">Apuntar</button>' : ''}
+                        ${this.phase === 'shoot' ? '<button onclick="EliteSniper.shoot()">Disparar</button>' : ''}
                         <button onclick="EliteSniper.abort()">Cancelar</button>
                     </div>
                 </div>
@@ -87,13 +87,13 @@ window.EliteSniper = {
         const gain = 15 + Math.random() * 20;
         this.progress += gain;
         this.detection += Math.random() * 8;
-        this.log(`Kryper... +${Math.floor(gain)}% framsteg.`);
+        this.log(`Se arrastra... +${Math.floor(gain)}% de avance.`);
         if (this.detection > 70) {
-            this.log('Någon hörde något...');
+            this.log('Alguien oyó algo...');
         }
         if (this.progress >= 100) {
             this.phase = 'aim';
-            this.log('Position nådd. Sikta.');
+            this.log('Posición alcanzada. Apunta.');
         }
         this.updateUI();
     },
@@ -101,7 +101,7 @@ window.EliteSniper = {
     aim: function() {
         if (this.phase !== 'aim') return;
         this.phase = 'shoot';
-        this.log('Andas ut... sikte låst.');
+        this.log('Suelta el aire... mira fija.');
         this.updateUI();
     },
 
@@ -116,17 +116,17 @@ window.EliteSniper = {
         if (hit) {
             this.hits++;
             const hits = [
-                `Träff i bröstet på ${dist} meter. Han faller utan ett ljud.`,
-                `Kulan tar i halsen. Blodet sprutar. Han hinner inte ens skrika.`,
-                `Huvudskott. Hjälmen flyger av. Kroppen blir liggande.`,
-                `Träff i magen. Han viker sig dubbel och kräks blod.`
+                `Impacto en el pecho a ${dist} metros. Cae sin un sonido.`,
+                `La bala le da en el cuello. No alcanza ni a gritar.`,
+                `Tiro en la cabeza. El casco sale volando. El cuerpo queda tendido.`,
+                `Impacto en el vientre. Se dobla en dos y cae.`
             ];
             this.log(hits[Math.floor(Math.random() * hits.length)]);
         } else {
             const misses = [
-                'Miss. Kulan slår i en stam och flisorna yr.',
-                'För högt. Den visslar över huvudet.',
-                'Han rörde sig. Kulan tar i marken framför honom.'
+                'Falló. La bala pega en un tronco y vuelan astillas.',
+                'Muy alto. Le silba sobre la cabeza.',
+                'Se movió. La bala pega en el suelo delante de él.'
             ];
             this.log(misses[Math.floor(Math.random() * misses.length)]);
             this.detection += 12 + Math.random() * 10;
@@ -136,7 +136,7 @@ window.EliteSniper = {
         } else {
             this.phase = 'crawl';
             this.progress = Math.max(0, this.progress - 20);
-            this.log('Ompositionera...');
+            this.log('Cambiar de posición...');
         }
         this.updateUI();
     },
@@ -144,7 +144,7 @@ window.EliteSniper = {
     end: function() {
         this.phase = 'result';
         const success = this.hits >= 2 && this.detection < 90;
-        this.log(success ? 'Uppdraget lyckades. Elena drar sig tillbaka.' : 'Upptäckt. Reträtt under eld.');
+        this.log(success ? 'Misión cumplida. Elena se retira.' : 'Descubierta. Retirada bajo fuego.');
         setTimeout(() => {
             this.active = false;
             const ui = document.getElementById('sniper-ui');

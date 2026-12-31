@@ -15,7 +15,7 @@ window.DataTrupper = {
             portrait: 'portraits/commanders/lopez.jpg',
             traits: ['inspirerande', 'envis', 'centraliserad_kommando'],
             bonuses: { morale: +12, cohesion: +8, initiative: +1 },
-            desc: 'Paraguays överbefälhavare. Personlig närvaro höjer moralen men kan bli stelbens.'
+            desc: 'Comandante en jefe del Paraguay. Su presencia sube la moral, pero puede volverse rígido.'
         },
         diaz: {
             id: 'diaz',
@@ -23,9 +23,9 @@ window.DataTrupper = {
             faction: 'PAR',
             rank: 'Brigadier',
             portrait: 'portraits/commanders/diaz.jpg',
-            traits: ['aggressiv', 'defensiv_mästare', 'artigillerikänsla'],
+            traits: ['aggressiv', 'maestro_de_la_defensa', 'instinto_de_artillero'],
             bonuses: { defense: +15, artillery_accuracy: +10, morale: +8 },
-            desc: 'Hjälte från Curupayty. Utmärkt i försvar och koordinering av artilleri.'
+            desc: 'Héroe de Curupayty. Excelente en la defensa y en coordinar la artillería.'
         },
         robles: {
             id: 'robles',
@@ -35,27 +35,27 @@ window.DataTrupper = {
             portrait: 'portraits/commanders/robles.jpg',
             traits: ['flodkrigare', 'offensiv'],
             bonuses: { movement: +1, shock: +8, naval_support: +5 },
-            desc: 'Ledde invasionen av Corrientes. Stark på flodoperationer.'
+            desc: 'Dirigió la invasión de Corrientes. Fuerte en operaciones fluviales.'
         },
         barrios: {
             id: 'barrios',
-            name: 'Överste Vicente Barrios',
+            name: 'Coronel Vicente Barrios',
             faction: 'PAR',
             rank: 'Coronel',
             portrait: 'portraits/commanders/barrios.jpg',
-            traits: ['djungleexpert', 'snabb_manöver'],
+            traits: ['djungleexpert', 'maniobra_rápida'],
             bonuses: { movement: +1, stealth: +10, guerrilla: +5 },
-            desc: 'Ledde kolonnen mot Mato Grosso. Bra i svår terräng.'
+            desc: 'Dirigió la columna contra Mato Grosso. Bueno en terreno difícil.'
         },
         takeda: {
             id: 'takeda',
             name: '”Sensei” Takeda Hiroshi',
             faction: 'PAR',
-            rank: 'Samuraj & Närstridsmästare (Santiago)',
+            rank: 'Samurái y maestro del cuerpo a cuerpo (Santiago)',
             portrait: 'portraits/takeda.jpg',
-            traits: ['stridskonst_kenjutsu', 'tamahagane_stål', 'dödlig_närstrid'],
+            traits: ['stridskonst_kenjutsu', 'acero_tamahagane', 'cuerpo_a_cuerpo_mortal'],
             bonuses: { shock: +22, morale: +12, defense: +10 },
-            desc: 'F.d. samuraj rekryterad på en krog i Santiago via alliansen med Chile. Ger paraguayanska trupper dödlig slagkraft med machete, sabel och bajonett.'
+            desc: 'Antiguo samurái reclutado en una taberna de Santiago por la alianza con Chile. Da a las tropas paraguayas gran pegada con machete, sable y bayoneta.'
         },
         caxias: {
             id: 'caxias',
@@ -63,9 +63,9 @@ window.DataTrupper = {
             faction: 'BRA',
             rank: 'Marechal',
             portrait: 'portraits/commanders/caxias.jpg',
-            traits: ['metodisk', 'logistikmästare', 'disciplin'],
+            traits: ['metodisk', 'maestro_de_la_logística', 'disciplin'],
             bonuses: { cohesion: +12, supply_efficiency: +10, defense: +5 },
-            desc: 'Brasiliens främste fältmarskalk. Långsam men extremt pålitlig.'
+            desc: 'El principal mariscal de campo del Brasil. Lento, pero extremadamente confiable.'
         },
         osorio: {
             id: 'osorio',
@@ -73,19 +73,19 @@ window.DataTrupper = {
             faction: 'BRA',
             rank: 'General',
             portrait: 'portraits/commanders/osorio.jpg',
-            traits: ['kavallerist', 'djärv'],
+            traits: ['kavallerist', 'audaz'],
             bonuses: { shock: +12, cavalry_charge: +15, morale: +6 },
-            desc: 'Aggressiv brasiliansk befälhavare, utmärkt med kavalleri.'
+            desc: 'Comandante brasileño agresivo, excelente con la caballería.'
         },
         mitre: {
             id: 'mitre',
-            name: 'President Bartolomé Mitre',
+            name: 'Presidente Bartolomé Mitre',
             faction: 'ARG',
             rank: 'General',
             portrait: 'portraits/commanders/mitre.jpg',
-            traits: ['politisk_befälhavare', 'defensiv'],
+            traits: ['comandante_político', 'defensiv'],
             bonuses: { morale: +5, defense: +8 },
-            desc: 'Argentinas president och överbefälhavare. Mer politiker än ren fältgeneral.'
+            desc: 'Presidente y comandante en jefe de la Argentina. Más político que general de campaña.'
         },
         flores: {
             id: 'flores',
@@ -95,7 +95,7 @@ window.DataTrupper = {
             portrait: 'portraits/commanders/flores.jpg',
             traits: ['partisan', 'snabb'],
             bonuses: { movement: +1, initiative: +2, morale: +4 },
-            desc: 'Uruguays Colorado-ledare. Liten styrka men rörlig.'
+            desc: 'Líder colorado del Uruguay. Fuerza pequeña, pero ágil.'
         }
     },
 
@@ -120,11 +120,11 @@ window.DataTrupper = {
                 cohesion: 70, moraleBase: 75, experienceGain: 8,
                 foodConsumptionPerMonth: 15
             },
-            desc: 'Ryggraden i armén. Disciplinerade soldater i röda skjortor.'
+            desc: 'La columna vertebral del ejército. Soldados disciplinados de camisa roja.'
         },
         par_line_2: {
             id: 'par_line_2',
-            name: '2:a Linjebataljonen',
+            name: '2.º Batallón de Línea',
             faction: 'PAR',
             availableFromStart: true,
             requiredTech: null,
@@ -140,7 +140,7 @@ window.DataTrupper = {
                 cohesion: 68, moraleBase: 72, experienceGain: 8,
                 foodConsumptionPerMonth: 14
             },
-            desc: 'Ytterligare linjebataljon från mobiliseringen 1864.'
+            desc: 'Otro batallón de línea de la movilización de 1864.'
         },
         par_cavalry: {
             id: 'par_cavalry',
@@ -161,7 +161,7 @@ window.DataTrupper = {
                 cohesion: 60, moraleBase: 78, experienceGain: 10,
                 foodConsumptionPerMonth: 20
             },
-            desc: 'Reguljärt kavalleri med lansar och machetes. Stark chock.'
+            desc: 'Caballería regular con lanzas y machetes. Fuerte choque.'
         },
         par_aca_caraya: {
             id: 'par_aca_caraya',
@@ -182,11 +182,11 @@ window.DataTrupper = {
                 cohesion: 80, moraleBase: 85, experienceGain: 12,
                 foodConsumptionPerMonth: 22
             },
-            desc: 'Elitkavalleri och presidentens eskort med vrålapshjälmar.'
+            desc: 'Caballería de élite y escolta del presidente, con cascos de mono aullador.'
         },
         par_militia: {
             id: 'par_militia',
-            name: 'Guardia Nacional / Milis',
+            name: 'Guardia Nacional / milicia',
             faction: 'PAR',
             availableFromStart: true,
             requiredTech: null,
@@ -202,11 +202,11 @@ window.DataTrupper = {
                 cohesion: 45, moraleBase: 60, experienceGain: 6,
                 foodConsumptionPerMonth: 12
             },
-            desc: 'Mobiliserad milis. Billig men svagare än linjen. Kan bli veteraner.'
+            desc: 'Milicia movilizada. Barata, pero más débil que la línea. Puede llegar a ser veterana.'
         },
         par_artillery: {
             id: 'par_artillery',
-            name: 'Artilleribatteri Ybycuí',
+            name: 'Batería de artillería Ybycuí',
             faction: 'PAR',
             availableFromStart: true,
             requiredTech: 'smoothbore_foundry',
@@ -223,11 +223,11 @@ window.DataTrupper = {
                 cohesion: 65, moraleBase: 70, experienceGain: 9,
                 foodConsumptionPerMonth: 12
             },
-            desc: 'Inhemskt gjutna kanoner inklusive jättekanonen El Cristiano.'
+            desc: 'Cañones fundidos en el país, incluido el gigante El Cristiano.'
         },
         par_ironclad: {
             id: 'par_ironclad',
-            name: 'Ångkorvetten Tacuarí',
+            name: 'Corbeta de vapor Tacuarí',
             faction: 'PAR',
             availableFromStart: true,
             requiredTech: 'river_steamers',
@@ -245,7 +245,7 @@ window.DataTrupper = {
                 cohesion: 75, moraleBase: 80, experienceGain: 7,
                 foodConsumptionPerMonth: 14
             },
-            desc: 'Paraguays flaggskepp på floden.'
+            desc: 'El buque insignia del Paraguay en el río.'
         },
 
         // ==================== PARAGUAY RESEARCHBARA ====================
@@ -267,11 +267,11 @@ window.DataTrupper = {
                 cohesion: 70, moraleBase: 82, experienceGain: 10,
                 foodConsumptionPerMonth: 10
             },
-            desc: 'Kvinnliga försvarare och milis. Hög moral i hemlandet.'
+            desc: 'Defensoras y milicia. Alta moral en su tierra.'
         },
         par_whitworth_battery: {
             id: 'par_whitworth_battery',
-            name: 'Whitworth- & Kruppbatteri',
+            name: 'Batería Whitworth y Krupp',
             faction: 'PAR',
             availableFromStart: false,
             requiredTech: 'whitworth_rifled_artillery',
@@ -287,7 +287,7 @@ window.DataTrupper = {
                 cohesion: 72, moraleBase: 75, experienceGain: 11,
                 foodConsumptionPerMonth: 14
             },
-            desc: 'Räfflade precisionskanoner med lång räckvidd.'
+            desc: 'Cañones rayados de precisión y largo alcance.'
         },
         par_repeater_cavalry: {
             id: 'par_repeater_cavalry',
@@ -307,11 +307,11 @@ window.DataTrupper = {
                 cohesion: 75, moraleBase: 80, experienceGain: 12,
                 foodConsumptionPerMonth: 20
             },
-            desc: 'Kavalleri med repeterkarbiner. Extrem eldkraft.'
+            desc: 'Caballería con carabinas de repetición. Enorme potencia de fuego.'
         },
         par_torpedo_canoes: {
             id: 'par_torpedo_canoes',
-            name: 'Torpedkanoter & Chatas',
+            name: 'Canoas torpederas y chatas',
             faction: 'PAR',
             availableFromStart: false,
             requiredTech: 'spar_torpedoes',
@@ -328,11 +328,11 @@ window.DataTrupper = {
                 cohesion: 68, moraleBase: 78, experienceGain: 10,
                 foodConsumptionPerMonth: 8
             },
-            desc: 'Nattliga pansarskeppsjägare med stångtorpeder.'
+            desc: 'Cazadores nocturnos de acorazados con torpedos de botalón.'
         },
         par_gatling_battery: {
             id: 'par_gatling_battery',
-            name: 'Gatling-kulsprutekompaniet',
+            name: 'La compañía de ametralladoras Gatling',
             faction: 'PAR',
             availableFromStart: false,
             requiredTech: 'gatling_gun_tech',
@@ -348,13 +348,13 @@ window.DataTrupper = {
                 cohesion: 70, moraleBase: 76, experienceGain: 10,
                 foodConsumptionPerMonth: 12
             },
-            desc: 'Experimentell eldmur. Förödande i försvar.'
+            desc: 'Muro de fuego experimental. Devastador en la defensa.'
         },
 
         // ==================== TILLÄGG: ENHETER SOM TEKNIKTRÄDET LOVAR ====================
         par_true_ironclad: {
             id: 'par_true_ironclad',
-            name: 'Pansarmonitor (Paraguayansk)',
+            name: 'Monitor acorazado (paraguayo)',
             faction: 'PAR',
             availableFromStart: false,
             requiredTech: 'ironclad_hulls',
@@ -371,11 +371,11 @@ window.DataTrupper = {
                 cohesion: 80, moraleBase: 82, experienceGain: 8,
                 foodConsumptionPerMonth: 16
             },
-            desc: 'Inhemskt byggd pansarmonitor med valsad järnplåt. Tål beskjutning som träfartyg inte överlever.'
+            desc: 'Monitor acorazado construido en el país con planchas de hierro laminadas. Aguanta un fuego que los buques de madera no resisten.'
         },
         par_guardia_elite: {
             id: 'par_guardia_elite',
-            name: 'Guardia de Élite (Bakladdare)',
+            name: 'Guardia de Élite (retrocarga)',
             faction: 'PAR',
             availableFromStart: false,
             requiredTech: 'breechloading_rifles',
@@ -390,11 +390,11 @@ window.DataTrupper = {
                 cohesion: 82, moraleBase: 88, experienceGain: 11,
                 foodConsumptionPerMonth: 16
             },
-            desc: 'Handplockad elitinfanteri med bakladdningsgevär. Överlägsen eldkraft.'
+            desc: 'Infantería de élite escogida, con fusiles de retrocarga. Potencia de fuego superior.'
         },
         par_armored_train: {
             id: 'par_armored_train',
-            name: 'Pansartåg (Humaitá-linjen)',
+            name: 'Tren blindado (línea de Humaitá)',
             faction: 'PAR',
             availableFromStart: false,
             requiredTech: 'armored_war_trains',
@@ -410,11 +410,11 @@ window.DataTrupper = {
                 cohesion: 75, moraleBase: 78, experienceGain: 9,
                 foodConsumptionPerMonth: 14
             },
-            desc: 'Bepansrat artilleritåg som snabbt förflyttar eldkraft längs järnvägen.'
+            desc: 'Tren de artillería blindado que lleva rápido la potencia de fuego por el ferrocarril.'
         },
         par_rocket_corps: {
             id: 'par_rocket_corps',
-            name: 'Congreve-raketkåren',
+            name: 'El cuerpo de cohetes Congreve',
             faction: 'PAR',
             availableFromStart: false,
             requiredTech: 'congreve_hale_rockets',
@@ -429,11 +429,11 @@ window.DataTrupper = {
                 cohesion: 62, moraleBase: 72, experienceGain: 9,
                 foodConsumptionPerMonth: 10
             },
-            desc: 'Raketsalvor ger stor chockverkan på moralen även om träffsäkerheten är låg.'
+            desc: 'Las salvas de cohetes golpean mucho la moral, aunque la puntería es baja.'
         },
         par_kaaguy_ghosts: {
             id: 'par_kaaguy_ghosts',
-            name: "Ka'aguy-Spökena (Guaraní-gerilla)",
+            name: "Los fantasmas del Ka'aguy (guerrilla guaraní)",
             faction: 'PAR',
             availableFromStart: false,
             requiredTech: 'ybycui_compound_bows',
@@ -450,7 +450,7 @@ window.DataTrupper = {
                 cohesion: 85, moraleBase: 90, experienceGain: 14,
                 foodConsumptionPerMonth: 6
             },
-            desc: 'Osynliga Guaraní-spejare med compoundbågar. Kan glida in på fiendens ruta och decimera den nattetid.'
+            desc: 'Exploradores guaraníes invisibles con arcos compuestos. Pueden meterse en la casilla del enemigo y diezmarlo de noche.'
         },
 
         // ==================== BRASILIEN ====================
@@ -472,7 +472,7 @@ window.DataTrupper = {
                 cohesion: 72, moraleBase: 70, experienceGain: 7,
                 foodConsumptionPerMonth: 18
             },
-            desc: 'Brasilianskt linjeinfanteri med Minié-gevär.'
+            desc: 'Infantería de línea brasileña con fusiles Minié.'
         },
         bra_cacadores: {
             id: 'bra_cacadores',
@@ -492,7 +492,7 @@ window.DataTrupper = {
                 cohesion: 68, moraleBase: 72, experienceGain: 8,
                 foodConsumptionPerMonth: 16
             },
-            desc: 'Lätt infanteri / skarpskyttar. Bra precision.'
+            desc: 'Infantería ligera / tiradores. Buena precisión.'
         },
         bra_cavalry: {
             id: 'bra_cavalry',
@@ -512,7 +512,7 @@ window.DataTrupper = {
                 cohesion: 65, moraleBase: 75, experienceGain: 9,
                 foodConsumptionPerMonth: 24
             },
-            desc: 'Brasilianskt kavalleri från Rio Grande do Sul.'
+            desc: 'Caballería brasileña de Rio Grande do Sul.'
         },
 
         // ==================== ARGENTINA ====================
@@ -534,7 +534,7 @@ window.DataTrupper = {
                 cohesion: 60, moraleBase: 65, experienceGain: 7,
                 foodConsumptionPerMonth: 15
             },
-            desc: 'Argentinskt linjeinfanteri. Begränsad styrka 1864.'
+            desc: 'Infantería de línea argentina. Fuerza limitada en 1864.'
         },
 
         // ==================== URUGUAY ====================
@@ -556,18 +556,18 @@ window.DataTrupper = {
                 cohesion: 55, moraleBase: 70, experienceGain: 8,
                 foodConsumptionPerMonth: 10
             },
-            desc: 'Liten men motiverad uruguaysk styrka under Flores.'
+            desc: 'Fuerza uruguaya pequeña pero motivada al mando de Flores.'
         }
     },
 
     // Erfarenhetssystem
     experienceLevels: [
-        { level: 0, name: 'Rekryt', bonus: 0 },
-        { level: 1, name: 'Tränad', bonus: 5 },
-        { level: 2, name: 'Erfaren', bonus: 12 },
-        { level: 3, name: 'Veteran', bonus: 20 },
-        { level: 4, name: 'Elit', bonus: 30 },
-        { level: 5, name: 'Legendarisk', bonus: 42 }
+        { level: 0, name: 'Recluta', bonus: 0 },
+        { level: 1, name: 'Instruida', bonus: 5 },
+        { level: 2, name: 'Con experiencia', bonus: 12 },
+        { level: 3, name: 'Veterana', bonus: 20 },
+        { level: 4, name: 'Élite', bonus: 30 },
+        { level: 5, name: 'Legendaria', bonus: 42 }
     ],
 
     getExperienceBonus: function(xp) {

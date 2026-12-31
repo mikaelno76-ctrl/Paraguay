@@ -73,12 +73,12 @@ window.EliteRaycaster = {
     setEnvironment: function(envKey) {
         this.currentEnvironment = envKey;
         const envNames = {
-            jungle: "🌿 Mato Grossos Djungel & Tempelruiner",
+            jungle: "🌿 Selva de Mato Grosso y ruinas del templo",
             andes: "🏔️ Los Andes y los pasos del Altiplano",
-            city: "🏛️ Kolonial Stadsmiljö 1864 (Asunción / Corrientes / Fort)"
+            city: "🏛️ Ciudad colonial, 1864 (Asunción / Corrientes / fuerte)"
         };
         if (window.EliteSquad) {
-            window.EliteSquad.addAudioLog("🗺️ Miljö växlad till: " + (envNames[envKey] || envKey), "#ffe082");
+            window.EliteSquad.addAudioLog("🗺️ Nuevo escenario: " + (envNames[envKey] || envKey), "#ffe082");
         }
         this.updateModuleDiagnostics();
     },
@@ -96,7 +96,7 @@ window.EliteRaycaster = {
         ];
         diagEl.innerHTML = checks.map(c =>
             `<span style="padding:2px 6px; border-radius:3px; font-size:0.74rem; background:${c.ok ? '#1e4620' : '#6e1b1b'}; color:${c.ok ? '#b9f6ca' : '#ffcdd2'}; border:1px solid ${c.ok ? '#4caf50' : '#ef5350'};">` +
-            `${c.ok ? '✔' : '✖ Saknas:'} ${c.name}</span>`
+            `${c.ok ? '✔' : '✖ Falta:'} ${c.name}</span>`
         ).join(' ');
     },
 
@@ -141,7 +141,7 @@ window.EliteRaycaster = {
     },
 
     fireFrontWeapon: function() {
-        let weap = { key: 'rifle', name: 'Enfield-gevär', spread: 0.30, range: 5.5, dmgBonus: 0 };
+        let weap = { key: 'rifle', name: 'Fusil Enfield', spread: 0.30, range: 5.5, dmgBonus: 0 };
         if (window.VapenSinne) {
             if (!window.VapenSinne.canFire()) return;
             weap = window.VapenSinne.triggerAttack();
@@ -177,9 +177,9 @@ window.EliteRaycaster = {
             const verb = weap.key === 'machete' ? "🗡️ [MACHETAZO]" : "🔫 [" + weap.name.toUpperCase() + "]";
             if (bestTarget.hp <= 0) {
                 bestTarget.dead = true;
-                window.EliteSquad.addAudioLog(verb + " Du fällde " + bestTarget.name + "!", "#a7ffeb");
+                window.EliteSquad.addAudioLog(verb + " Abatiste a " + bestTarget.name + "!", "#a7ffeb");
             } else {
-                window.EliteSquad.addAudioLog(verb + " Träff på " + bestTarget.name + " (-" + dmg + " HP)!", "#e0f2f1");
+                window.EliteSquad.addAudioLog(verb + " Impacto en " + bestTarget.name + " (-" + dmg + " HP)!", "#e0f2f1");
             }
             window.EliteSquad.renderHUD();
         }
@@ -450,7 +450,7 @@ window.EliteRaycaster = {
             ctx.fillStyle = '#fff';
             ctx.font = 'bold 14px Georgia';
             ctx.textAlign = 'center';
-            ctx.fillText('🥊 BLOOM SLÅSS MOT BAKHÅLL BAKOM RYGGEN! (180°)', w / 2, h - 6);
+            ctx.fillText('🥊 ¡BLOOM PELEA CONTRA UNA EMBOSCADA A SUS ESPALDAS! (180°)', w / 2, h - 6);
         }
         if (window.EliteSquad && window.EliteSquad.members.left.flashing > 0) {
             ctx.fillStyle = 'rgba(120, 255, 140, 0.42)';

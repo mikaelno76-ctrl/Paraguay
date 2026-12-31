@@ -5,7 +5,7 @@
 window.EnemyRegistry = window.EnemyRegistry || {};
 
 window.EnemyRegistry['assassin'] = {
-    name: "Brasiliansk Lönnmördare",
+    name: "Asesino brasileño",
     defaultHp: 42,
     defaultDmg: 11,
     defaultSpeed: 0.80,

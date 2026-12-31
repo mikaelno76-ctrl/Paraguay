@@ -90,18 +90,18 @@ M.bygg = function (id) {
   L.miljo(id === 'lager' ? 'lager' : 'djungel'); W.start();
   if (id === 'lager') { ras(true); return; }
   ['bloom', 'villalba', 'gomez', 'arandu', 'takeda'].forEach(function (n, j) { W.van(n, -1.6 - j * 0.9, -0.6 + (j % 2 ? 1.3 : -0.7)); }); W.malpunkt = { x: 34, z: -4.4, nar: 5 };
-  triggers(); AV.prat(ma.djungel, function () { AV.hud(true); AV.mal('Följ stigen. Tamóis märken är tre jack i trädens bark.'); });
+  triggers(); AV.prat(ma.djungel, function () { AV.hud(true); AV.mal('Sigue el sendero. La marca del Tamói son tres muescas en la corteza de los árboles.'); });
 };
 function rop(l) { AV.ropa(l[0], l[1], { bradska: l[2] }); }
 function triggers() {
   var R = ma.djungelRop;
   W.trigg.push({ x: 18, z: -1, r: 4, fn: function () { rop(R.marke); } });
-  ridaer.forEach(function (d, j) { W.trigg.push({ x: d.x - 2.4, z: d.z, r: 3, fn: function () { if (!j) rop(R.lian); W.byt('machete'); AV.mal('Hugg er igenom lianerna' + (AV.PEK ? ' med Skjut-knappen.' : ' med vänster musknapp.')); } }); });
-  W.trigg.push({ x: 43, z: -2, r: 3.4, fn: function () { rop(R.tyst); AV.mal('Något rör sig i gläntan.'); W.malpunkt = { x: 56, z: 4, nar: 6 }; L.ryt(0.25, -0.7); } });
-  W.trigg.push({ x: 56, z: 4, r: 6.2, fn: function () { W.byt('revolver'); L.ryt(0.6, 0.8); W.om(0.9, function () { var a = W.sp.a + PI * 0.55, e = W.fiende('ava', 56 + Math.cos(a) * 11, 4 + Math.sin(a) * 11, a + PI, { l: 'strid', arg: 1 }); e.vidDod = function () { W.malpunkt = { x: 73.5, z: 6.6, nar: 5 }; AV.mal('Fortsätt längs stigen.'); W.om(1.2, function () { rop(R.avaDod); }); W.fiender.forEach(function (b) { if (b !== e && b.sort === 'ava' && b.hp > 0) W.traff(b, 999, b.x, b.y + 1, b.z, 1, 0, 'x'); }); }; W.malpunkt = null; rop([R.ava[0], R.ava[1], 1]); AV.mal('Skjut människojaguaren. Backa och håll den framför dig.'); L.ryt(1, 0.5); }); } });
+  ridaer.forEach(function (d, j) { W.trigg.push({ x: d.x - 2.4, z: d.z, r: 3, fn: function () { if (!j) rop(R.lian); W.byt('machete'); AV.mal('Ábranse paso a machetazos entre las lianas' + (AV.PEK ? ' con el botón Disparar.' : ' con el botón izquierdo del ratón.')); } }); });
+  W.trigg.push({ x: 43, z: -2, r: 3.4, fn: function () { rop(R.tyst); AV.mal('Algo se mueve en el claro.'); W.malpunkt = { x: 56, z: 4, nar: 6 }; L.ryt(0.25, -0.7); } });
+  W.trigg.push({ x: 56, z: 4, r: 6.2, fn: function () { W.byt('revolver'); L.ryt(0.6, 0.8); W.om(0.9, function () { var a = W.sp.a + PI * 0.55, e = W.fiende('ava', 56 + Math.cos(a) * 11, 4 + Math.sin(a) * 11, a + PI, { l: 'strid', arg: 1 }); e.vidDod = function () { W.malpunkt = { x: 73.5, z: 6.6, nar: 5 }; AV.mal('Sigue por el sendero.'); W.om(1.2, function () { rop(R.avaDod); }); W.fiender.forEach(function (b) { if (b !== e && b.sort === 'ava' && b.hp > 0) W.traff(b, 999, b.x, b.y + 1, b.z, 1, 0, 'x'); }); }; W.malpunkt = null; rop([R.ava[0], R.ava[1], 1]); AV.mal('Dispárale al hombre jaguar. Retrocede y mantenlo delante de ti.'); L.ryt(1, 0.5); }); } });
   W.trigg.push({ x: RAS[0] - 1, z: 4, r: 2.6, fn: function () { ras(false); } });
 }
-function huggLian(x, z) { ridaer.forEach(function (d) { if (d.hp <= 0) return; if (Math.abs(x - d.x) < 1.5 && Math.abs(z - d.z) < 4) { d.hp--; L.kottraff(0.6); W.P.moln('damm', x, golvC(x, z) + 1.4, z, 8); d.g.children.forEach(function (c, i) { c.rotation.x = (Math.random() - 0.5) * 0.3; }); if (d.hp <= 0) { d.h.av = true; W.byggRutnat(); d.fall = 0.001; W.byt('revolver'); if (d.x < 50) { W.malpunkt = { x: 45, z: -1.6, nar: 4 }; AV.mal('Fortsätt längs stigen.'); } else { W.malpunkt = { x: RAS[0], z: 4, nar: 4 }; AV.mal('Fortsätt längs stigen.'); } } } }); }
+function huggLian(x, z) { ridaer.forEach(function (d) { if (d.hp <= 0) return; if (Math.abs(x - d.x) < 1.5 && Math.abs(z - d.z) < 4) { d.hp--; L.kottraff(0.6); W.P.moln('damm', x, golvC(x, z) + 1.4, z, 8); d.g.children.forEach(function (c, i) { c.rotation.x = (Math.random() - 0.5) * 0.3; }); if (d.hp <= 0) { d.h.av = true; W.byggRutnat(); d.fall = 0.001; W.byt('revolver'); if (d.x < 50) { W.malpunkt = { x: 45, z: -1.6, nar: 4 }; AV.mal('Sigue por el sendero.'); } else { W.malpunkt = { x: RAS[0], z: 4, nar: 4 }; AV.mal('Sigue por el sendero.'); } } } }); }
 // ═════════ Raset: rakt ner i lägret ═════════
 function ras(direkt) {
   fas = 'ras'; ft = 0; var s = 0, sp = W.sp, x0 = sp.x, z0 = sp.z, v = 2; W.goma = true; W.malpunkt = null; AV.mal(''); if (!direkt) { rop([ma.djungelRop.ras[0], ma.djungelRop.ras[1], 1]); } L.port(); sp.p = -0.3;
@@ -113,7 +113,7 @@ function ras(direkt) {
 function lager() {
   fas = 'mote'; ft = 0; W.vanner.slice().forEach(function (e) { e.f.riv(); }); W.vanner.length = 0; W.sp.hp = Math.max(W.sp.hp, 80); W.sp.hojd = 1.0;
   AV.prat(ma.lager, function () {
-    fas = 'strid'; ft = 0; W.goma = false; AV.hud(true); W.byt('revolver'); AV.stor('Slåss er igenom!', 1.8); AV.mal('Slå ut jägarna. Ställ dig bakom lådor och tält när de siktar.'); M.eldvakt.forEach(function (e, i) { e.pose = 'vila'; W.vack(e, 0.5 + i * 0.35); });
+    fas = 'strid'; ft = 0; W.goma = false; AV.hud(true); W.byt('revolver'); AV.stor('¡Ábranse paso a golpes!', 1.8); AV.mal('Elimina a los cazadores. Ponte detrás de cajones y carpas cuando apunten.'); M.eldvakt.forEach(function (e, i) { e.pose = 'vila'; W.vack(e, 0.5 + i * 0.35); });
     ['bloom', 'villalba', 'gomez'].forEach(function (n, j) { W.om(0.7 + j * 1.1, function () { var e = W.van(n, 110.2, 5 + (j - 1) * 0.9); L.plask(0.5); e.bak = 2 + j * 1.8; }); }); W.om(2.4, function () { rop(ma.lagerRop.strid); }); W.om(9, function () { rop(ma.lagerRop.tunna); });
   });
 }
@@ -122,19 +122,19 @@ function traffad(e) { if (e.sort === 'kapten' && e.hp < 60 && e.l !== 'ger') { e
 function stridSteg(dt) {
   var V = M.vagor, kvar = W.kvar(), R = ma.lagerRop; if (!V.a && (ft > 7 || kvar <= 2)) { V.a = 1; spawn('jagare', 118, -10.5); spawn('jagare', 129, -12.5); spawn('sabel', 128, 17); spawn('sabel', 139, 15.5); }
   if (V.a && !V.b && (ft > 26 || kvar <= 2) && ft > 12) { V.b = 1; spawn('jagare', 137.5, -11.5); spawn('jagare', 140, 15.8); spawn('jagare', 146, 14); }
-  if (V.b && !V.k && (kvar <= 3 || ft > 60)) { V.k = 1; V.kap = spawn('kapten', 147.5, -5); spawn('sabel', 149, -3); spawn('jagare', 151, 5); rop(R.kapten); AV.mal('Slå ut officeren vid det stora tältet.'); W.malpunkt = V.kap; }
+  if (V.b && !V.k && (kvar <= 3 || ft > 60)) { V.k = 1; V.kap = spawn('kapten', 147.5, -5); spawn('sabel', 149, -3); spawn('jagare', 151, 5); rop(R.kapten); AV.mal('Elimina al oficial junto a la carpa grande.'); W.malpunkt = V.kap; }
   if (V.kapten2 && !V.v) { V.v = 1; W.malpunkt = null; vagnfas(); }
 }
 function vagnfas() {
-  var R = ma.lagerRop, b = W.vanner.filter(function (e) { return e.sort === 'bloom'; })[0] || W.van('bloom', 112, 5); fas = 'vagn'; ft = 0; rop([R.vagn[0], R.vagn[1], 1]); AV.mal('Täck Bloom medan han knuffar krutvagnen till grinden.'); W.malpunkt = vagn; b.l = 'mal'; b.fart = 5.4; b.mal = [150.6, 15.8];
+  var R = ma.lagerRop, b = W.vanner.filter(function (e) { return e.sort === 'bloom'; })[0] || W.van('bloom', 112, 5); fas = 'vagn'; ft = 0; rop([R.vagn[0], R.vagn[1], 1]); AV.mal('Cubre a Bloom mientras empuja el carro de pólvora hasta el portón.'); W.malpunkt = vagn; b.l = 'mal'; b.fart = 5.4; b.mal = [150.6, 15.8];
   b.framme = function () { fas = 'knuffa'; ft = 0; b.pose = 'knuffa'; b.fart = 1; rop(R.vagn2); [['jagare', 118, 15], ['sabel', 126, -12], ['jagare', 137, -12], ['sabel', 118.5, -10]].forEach(function (q, i) { W.om(0.5 + i * 2.6, function () { if (fas === 'knuffa' || fas === 'skjut') spawn(q[0], q[1], q[2]); }); }); }; M.bloom = b;
 }
 function knuffa(dt) { var u = kl(ft / 13, 0, 1), x = AV.mix(150, 154.6, u), z = AV.mix(14, 4.4, u), a = Math.atan2(4.4 - 14, 154.6 - 150), b = M.bloom; vagn.x = x; vagn.z = z; vagn.g.position.set(x, golvC(x, z), z); vagn.g.rotation.y = -a; vagn.h.x = x; vagn.h.z = z; vagn.h.a = a; b.mal = [x - Math.cos(a) * 1.75, z - Math.sin(a) * 1.75]; b.x = b.mal[0]; b.z = b.mal[1]; b.a = a; b.v = 0.8; if (Math.random() < dt * 3) L.steg(0.5, 'lera');
-  if (u >= 1) { fas = 'skjut'; ft = 0; b.pose = null; b.l = 'mal'; b.fart = 5.5; b.mal = [143, 6.5]; rop([ma.lagerRop.framme[0], ma.lagerRop.framme[1], 1]); AV.stor('Skjut på krutvagnen!', 2.4); AV.mal('Skjut på krutvagnen vid grinden. Stå minst tio meter bort.'); W.malpunkt = vagn; vagn.nar = 1; W.tunnor.push({ x: x, z: z, m: vagn.g, hinder: vagn.h, r: 1.1, hm: 0.8, hp: 40, R: 9, dmg: 190, vid: bom }); } }
+  if (u >= 1) { fas = 'skjut'; ft = 0; b.pose = null; b.l = 'mal'; b.fart = 5.5; b.mal = [143, 6.5]; rop([ma.lagerRop.framme[0], ma.lagerRop.framme[1], 1]); AV.stor('¡Dispárale al carro de pólvora!', 2.4); AV.mal('Dispárale al carro de pólvora junto al portón. Ponte al menos a diez metros.'); W.malpunkt = vagn; vagn.nar = 1; W.tunnor.push({ x: x, z: z, m: vagn.g, hinder: vagn.h, r: 1.1, hm: 0.8, hp: 40, R: 9, dmg: 190, vid: bom }); } }
 function bom() {
   fas = 'efter'; ft = 0; scen.remove(grind); grind.h.av = true; W.malpunkt = null; for (var i = 0; i < 26; i++) W.P.ny(156, 1 + Math.random() * 2, 4 + (Math.random() - 0.5) * 4, (Math.random() - 0.3) * 9, 3 + Math.random() * 7, (Math.random() - 0.5) * 9, 2.4, 0.16 + Math.random() * 0.2, [0.12, 0.08, 0.05], -1, { g: 10, golv: 0 }); W.small(152.5, 5.5, 4, 40); L.explosion(1); W.byggRutnat();
   W.fiender.forEach(function (e) { if (e.hp > 0 && e.l !== 'ger') { e.l = 'ger'; e.pose = 'upp'; } }); W.sp.hp = Math.max(W.sp.hp, 40); W.om(1.6, function () { rop([ma.lagerRop.bom[0], ma.lagerRop.bom[1], 1]); });
-  W.om(4.2, function () { W.kan = false; AV.prat(ma.lagerEfter, function () { W.kan = true; AV.hud(true); W.sp.hp = 100; AV.mal('Gå genom grinden och upp till templet.'); W.malpunkt = { x: 184, z: 4, y: golvC(184, 4) + 2, nar: 3 }; M.eftervapen = W.vapenKvar(); W.trigg.push({ x: 183, z: 4, r: 3, fn: function () { AV.tempelVapen = W.vapenKvar(); AV.vunnet(); } }); }); });
+  W.om(4.2, function () { W.kan = false; AV.prat(ma.lagerEfter, function () { W.kan = true; AV.hud(true); W.sp.hp = 100; AV.mal('Pasa por el portón y sube al templo.'); W.malpunkt = { x: 184, z: 4, y: golvC(184, 4) + 2, nar: 3 }; M.eftervapen = W.vapenKvar(); W.trigg.push({ x: 183, z: 4, r: 3, fn: function () { AV.tempelVapen = W.vapenKvar(); AV.vunnet(); } }); }); });
 }
 M.steg = function (dt, prat) {
   ft += dt; W.steg(dt, prat); if (!scen) return; var sp = W.sp, i;

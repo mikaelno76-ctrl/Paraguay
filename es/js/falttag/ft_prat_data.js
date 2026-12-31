@@ -132,7 +132,7 @@ D.fred = {
   // Bordet: vad som kan läggas fram, och vad det är värt för Mitre
   bord: [
     { id: 'land', namn: 'Tierra', val: [['Ninguna tierra', 0], ['Misiones, la tierra entre el Paraná y el Uruguay', 2], ['Misiones y el Chaco hasta el Pilcomayo', 4]] },
-    { id: 'flod', namn: 'Floden', val: [['Nada sobre el río', 0], ['Libre navegación para los barcos argentinos', 2], ['Libre navegación para todas las banderas, y se quita la cadena de Humaitá', 3]] },
+    { id: 'flod', namn: 'El río', val: [['Nada sobre el río', 0], ['Libre navegación para los barcos argentinos', 2], ['Libre navegación para todas las banderas, y se quita la cadena de Humaitá', 3]] },
     { id: 'lopez', namn: 'El mariscal', val: [['López se queda', 0], ['López le entrega el mando al vicepresidente y viaja a Europa', 12]] }
   ],
   // Vad Mitre kräver: 10, minus det spelaren har byggt upp. Aldrig under 3.
