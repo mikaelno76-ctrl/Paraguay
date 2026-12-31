@@ -169,6 +169,30 @@ E.bild = function (slag, nat, T) {
   return (cache[k] = cv);
 };
 
+// En kolonns platta: en stapel för varje del (fotfolk bred, rytteri en romb, kanoner och raketer en prick), fylld efter styrkan.
+// o.dolt: fiendens delar bakom linjen är inte kända, och då ritas bara den främsta och ett frågetecken.
+E.kolonn = function (c, u, x, y, o, a, f) {
+  var d = u.delar, vis = o.dolt ? d.slice(0, 1) : d, n = vis.length + (o.dolt && d.length > 1 ? 1 : 0), bw = 9, w = Math.max(24, n * (bw + 2) + 5), h = 15, px = x - w / 2, py = y + 13.5, i, st = FT.stj(u);
+  c.save(); c.globalAlpha = a;
+  c.fillStyle = 'rgba(0,0,0,0.45)'; rr(c, px + 0.8, py + 1.1, w, h, 3); c.fill();
+  c.fillStyle = f.platta; rr(c, px, py, w, h, 3); c.fill();
+  if (o.klar) { c.fillStyle = 'rgba(18,14,8,0.5)'; c.fill(); }
+  c.strokeStyle = o.vald ? '#ffe07a' : 'rgba(20,14,6,0.9)'; c.lineWidth = o.vald ? 1.7 : 0.8; c.stroke();
+  for (i = 0; i < n; i++) {
+    var bx = px + 3.5 + i * (bw + 2), by = py + 2.5, bh = h - 5, p = vis[i];
+    if (!p) { c.fillStyle = o.klar ? 'rgba(255,255,255,0.6)' : f.ptext; c.font = 'bold 10px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', bx + bw / 2, py + h / 2 + 0.6); continue; }
+    var k = Math.max(0, Math.min(1, p.str / p.str0)), kl = p.T.kl;
+    c.fillStyle = 'rgba(0,0,0,0.34)'; c.strokeStyle = 'rgba(0,0,0,0.5)'; c.lineWidth = 0.6;
+    if (kl === 'cav') { c.beginPath(); c.moveTo(bx + bw / 2, by); c.lineTo(bx + bw, by + bh / 2); c.lineTo(bx + bw / 2, by + bh); c.lineTo(bx, by + bh / 2); c.closePath(); c.fill(); c.save(); c.clip(); c.fillStyle = o.klar ? 'rgba(255,255,255,0.6)' : f.ptext; c.fillRect(bx, by + bh * (1 - k), bw, bh * k); c.restore(); }
+    else if (kl === 'art') { c.beginPath(); c.arc(bx + bw / 2, by + bh / 2, bh / 2 - 0.4, 0, 7); c.fill(); c.save(); c.clip(); c.fillStyle = o.klar ? 'rgba(255,255,255,0.6)' : p.ammo > 0 ? f.ptext : '#e2685a'; c.fillRect(bx, by + bh * (1 - k), bw, bh * k); c.restore(); }
+    else { c.fillRect(bx, by, bw, bh); c.fillStyle = o.klar ? 'rgba(255,255,255,0.6)' : f.ptext; c.fillRect(bx, by + bh * (1 - k), bw, bh * k); }
+  }
+  for (i = 0; i < st; i++) { c.fillStyle = '#ffd84a'; c.strokeStyle = '#5a4208'; c.lineWidth = 0.6; c.beginPath(); c.arc(px + 2.6 + i * 4.7, py - 2.6, 1.9, 0, 7); c.fill(); c.stroke(); }
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  if (u.ammo === 0) { c.fillStyle = '#e23a2a'; cirkel(c, px + w + 2, py + 2.5, 3.6); c.fillStyle = '#fff'; c.font = 'bold 6.5px Arial'; c.fillText('!', px + w + 2, py + 2.9); }
+  if (u.supp > 0) { c.fillStyle = '#ffb347'; c.font = 'bold 7.5px Arial'; c.fillText('▼' + u.supp, px + w + 3.5, py + h - 2.4); }
+  c.restore(); return true;
+};
 // Ritar ett förband med mitten i (x, y). o: {str, klar, vald, alpha, dx}
 E.rita = function (c, u, x, y, o) {
   o = o || {};
@@ -176,9 +200,11 @@ E.rita = function (c, u, x, y, o) {
   c.save(); c.globalAlpha = a;
   if (u.T.mt !== 3) { c.fillStyle = 'rgba(0,0,0,0.26)'; c.beginPath(); c.ellipse(x, y + 9, 21, 5, 0, 0, 7); c.fill(); }
   c.translate(x, y); if (u.face < 0) c.scale(-1, 1);
-  c.drawImage(b, -E.BW / 2, -34, E.BW, E.BH);
+  if (u.delar && !o.liten) { c.globalAlpha = a * 0.9; c.drawImage(b, -E.BW / 2 - 9, -38, E.BW, E.BH); c.globalAlpha = a; c.drawImage(b, -E.BW / 2 + 7, -32, E.BW, E.BH); }      // en kolonn: två led
+  else c.drawImage(b, -E.BW / 2, -34, E.BW, E.BH);
   c.restore();
   if (o.utanPlatta) return;
+  if (u.delar && E.kolonn(c, u, x, y, o, a, f)) return;
   c.save(); c.globalAlpha = a;
   var w = 24, h = 13, px = x - w / 2, py = y + 13.5;
   c.fillStyle = 'rgba(0,0,0,0.45)'; rr(c, px + 0.8, py + 1.1, w, h, 3); c.fill();

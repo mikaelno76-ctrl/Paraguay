@@ -55,6 +55,7 @@ function renderAll() {
                 <p style="font-size:0.86rem; color:#cbb999; margin:6px 0;">${tech.desc}</p>
                 ${tech.allyRequired ? `<div style="font-size:0.8rem; color:#90caf9; margin-bottom:4px;">🤝 Exige alianza/tratado con: <strong>${tech.allyRequired.toUpperCase()}</strong> (${allyOk ? '¡Cumplido!' : 'No firmado en Diplomacia'})</div>` : ''}
                 ${tech.effects && tech.effects.march ? `<div style="font-size:0.8rem; color:#a5d6a7; margin-bottom:4px;">⛺ Influye en las marchas de la campaña (enfermedades, comida, descanso)</div>` : ''}
+                ${tech.effects && tech.effects.battle ? `<div style="font-size:0.8rem; color:#a5d6a7; margin-bottom:4px;">⚔ Se nota en las batallas en columnas de la campaña</div>` : ''}
                 ${tech.canStealFrom ? `<div style="font-size:0.8rem; color:#ce93d8; margin-bottom:4px;">🕵️ También se puede robar en una incursión contra <strong>${tech.canStealFrom}</strong> , en Misiones de élite.</div>` : ''}
             </div>
             <div style="margin-top:10px;">

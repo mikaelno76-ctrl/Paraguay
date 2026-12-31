@@ -4,6 +4,8 @@ När spelaren anfaller en fiende i rutan intill med infanteri eller kavalleri vi
 
 **Närbilden är ett prov och är avstängd från början.** Den slås på i slagets meny (**Närbild vid anfall: på/av**), och valet sparas i webbläsaren. Adressen `falttag.html?slag=tuyuti&narbild=1` öppnar ett slag med närbilden påslagen (`narbild=0` slår av den igen). Är den av räknas anfallen som förut. Att göra den till förval är en rad: `narbild: false` överst i `js/falttag/ft_ui.js`.
 
+Slaget i kolonner (`falttag.html?slag=tuyuti_k`) bygger vidare på närbilden: där är den alltid på, och varje anfall är ett minislag med reserver, grav och förföljelse. Se [KOLONNERNA.md](KOLONNERNA.md).
+
 Prova utan att spela ett slag: `falttag.html?moment=narbild` (provbänken). Där väljer man anfallare, försvarare, terräng, väder och understöd.
 
 ## Skedena

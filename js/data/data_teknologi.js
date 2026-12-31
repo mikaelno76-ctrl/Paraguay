@@ -365,6 +365,27 @@ window.DataTeknologi = {
             desc: 'Uråldrig Guaraní-kunskap om djungelns ljud, fågellätes-signaler och osynlig förflyttning kombineras med modern militär spaning.',
             effects: { stealthInfiltration: true, unlocksBuildings: ['kaaguy_guerrilla_school'] }
         },
+        // Märks i slagen i kolonnskala (js/falttag/ft_kolonn.js): förtruppen spanar före slaget, hinderritten tar rytteriet över gravar
+        forward_scouts: {
+            id: 'forward_scouts',
+            name: 'Förtrupp (spaning före slaget)',
+            era: 1865,
+            category: 'training',
+            origin: 'PAR',
+            researchCost: 140,
+            desc: 'Ett litet förband som övas i att röra sig tyst i mörker och högt gräs, räkna fiendens led och hitta gravar före gryningen. Rapporten ligger på bordet när slaget börjar. Ibland kommer inte alla tillbaka, och då är den tunnare.',
+            effects: { battle: { scouting: true } }
+        },
+        obstacle_riding: {
+            id: 'obstacle_riding',
+            name: 'Hinderritt (rytteri som tar en grav i språnget)',
+            era: 1865,
+            category: 'training',
+            origin: 'PAR',
+            researchCost: 260,
+            desc: 'Månader av övning över diken och stockar. Rytteri som har lärt sig det stannar inte vid en grav, och det har försvararen inte räknat med. Dyrt i både hästar och tid, och några störtar alltid.',
+            effects: { battle: { jumpsDitches: true } }
+        },
         ybycui_compound_bows: {
             id: 'ybycui_compound_bows',
             name: 'Ybycuí-Guaraní Komposit- & Blockbåge (Guyrapa-Pyatã)',

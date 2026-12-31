@@ -365,6 +365,27 @@ window.DataTeknologi = {
             desc: 'El saber guaraní antiquísimo sobre los sonidos de la selva, las señales con cantos de pájaros y el movimiento invisible se combina con la exploración militar moderna.',
             effects: { stealthInfiltration: true, unlocksBuildings: ['kaaguy_guerrilla_school'] }
         },
+        // Märks i slagen i kolonnskala (js/falttag/ft_kolonn.js): förtruppen spanar före slaget, hinderritten tar rytteriet över gravar
+        forward_scouts: {
+            id: 'forward_scouts',
+            name: 'Avanzada (exploración antes de la batalla)',
+            era: 1865,
+            category: 'training',
+            origin: 'PAR',
+            researchCost: 140,
+            desc: 'Un pequeño destacamento que se ejercita en moverse en silencio en la oscuridad y el pasto alto, contar las filas del enemigo y encontrar fosos antes del amanecer. El informe está sobre la mesa cuando empieza la batalla. A veces no vuelven todos, y entonces es más pobre.',
+            effects: { battle: { scouting: true } }
+        },
+        obstacle_riding: {
+            id: 'obstacle_riding',
+            name: 'Salto de obstáculos (caballería que pasa un foso de un salto)',
+            era: 1865,
+            category: 'training',
+            origin: 'PAR',
+            researchCost: 260,
+            desc: 'Meses de ejercicio sobre zanjas y troncos. La caballería que lo aprendió no se detiene ante un foso, y con eso el defensor no contaba. Caro en caballos y en tiempo, y siempre cae alguno.',
+            effects: { battle: { jumpsDitches: true } }
+        },
         ybycui_compound_bows: {
             id: 'ybycui_compound_bows',
             name: 'Arco compuesto de poleas Ybycuí-guaraní (Guyrapa-Pyatã)',

@@ -137,6 +137,59 @@ FT.SCEN.tuyuti = {
   nasta: { lysande: 'h_patria', seger: 'curupayty', taktisk: 'curupayty', nederlag: 'curupayty' }
 };
 
+// ═══════════════ TUYUTÍ I FYRA KOLONNER (prov) ═══════════════
+/* Samma slag i kolonnskala: färre och större förband, och varje anfall är ett minislag (ft_kolonn.js, som måste vara laddad).
+   delar: [typ, namn, styrka] i ordning. Den första delen går främst. gravar: fasta finns alltid, och med chansen chans
+   ligger det en till på en av rutorna i kanske. Mallets grav fanns på riktigt, den andra är spelets tillägg.
+   OBS: kolonnernas sammansättning är ungefärlig. Källorna är inte överens om hur många bataljoner var och en hade. */
+FT.SCEN.tuyuti_k = {
+  id: 'tuyuti_k', kolonner: true, prov: true, namn: 'Tuyutí en cuatro columnas', kort: 'La misma batalla a mayor escala: cuatro columnas contra el campamento, y cada ataque es una batalla en pequeño. Una prueba.',
+  datum: FT.SCEN.tuyuti.datum, plats: FT.SCEN.tuyuti.plats, befal: 'lopez', befalNamn: FT.SCEN.tuyuti.befalNamn, hist: FT.SCEN.tuyuti.hist,
+  uppdrag: 'Toma al menos tres de los cinco objetivos antes de que termine el octavo turno. Los cinco a más tardar en el turno seis dan una victoria brillante. La columna de Barrios sale del monte por el oeste recién en el turno 2, y ese turno su gente está cansada.',
+  tips: 'Una columna es infantería en dos líneas, caballería y cohetes. Antes de cada ataque decides qué hace cada una. Guarda algo en reserva: salva un ataque que vacila. La caballería no puede con fosos ni trincheras.',
+  turer: 8, forst: 'py', prestige: { py: 60, al: 80 },
+  karta: [
+    'mm..p....p....',
+    'mmeebeeebeeebe',
+    'mm...p......p.',
+    'mm..t....p.t..',
+    'Lm....l.......',
+    'LL.c..c....c.e',
+    'eL...p....p..e',
+    'ee....c......e',
+    'eeeepLLeepeeee'],
+  vagar: [rad(4, 0, 2), rad(8, 0, 2), rad(12, 0, 2), rad(6, 5, 7)],
+  etiketter: [[0, 1, 'MONTE DEL SAUCE', 1], [4, 1, 'Paso Gómez'], [8, 1, 'Paso Fernández'], [12, 1, 'Paso Yataytí Corá'], [5, 8, 'Laguna Tuyutí', 1]],
+  gravar: { fasta: [[6, 3]], kanske: [[5, 4], [2, 4]], chans: 0.6 },
+  mal: [
+    { id: 'mallet', q: 6, r: 3, namn: 'La batería de Mallet', agare: 'al', v: 40 },
+    { id: 'flores', q: 6, r: 5, namn: 'Campamento de Flores', agare: 'al', v: 30 },
+    { id: 'osorio', q: 3, r: 5, namn: 'Campamento de Osório', agare: 'al', v: 30 },
+    { id: 'argentina', q: 11, r: 5, namn: 'Campamento argentino', agare: 'al', v: 30 },
+    { id: 'depan', q: 6, r: 7, namn: 'El depósito de la laguna', agare: 'al', v: 40 }],
+  enheter: [
+    ['kol_py', 'Columna de Díaz', 4, 0, { exp: 100, karna: 'kol_diaz', delar: [['inf_py', 'Primera línea', 10], ['inf_py', 'Segunda línea', 9], ['cav_py', 'Caballería', 5], ['art_py', 'Artillería', 5]] }],
+    ['kol_py', 'Columna de Marcó', 8, 0, { karna: 'kol_marco', delar: [['inf_py', 'Primera línea', 10], ['inf_py', 'Segunda línea', 8], ['cav_py', 'Caballería', 5], ['coh_py', 'Cohetes', 6]] }],
+    ['ryt_py', 'Columna de Resquín', 12, 0, { exp: 100, karna: 'kol_resquin', delar: [['cav_py', 'Primera línea', 10], ['cav_py', 'Segunda línea', 10], ['inf_py', 'Infantería', 6], ['coh_py', 'Cohetes', 5]] }],
+    ['div_uy', 'Vanguardia de Flores', 4, 3, { exp: 200, grav: 1, delar: [['inf_uy', 'Línea', 10], ['inf_br', 'Reserva', 5]] }],
+    ['bat_br', 'Artillería de Mallet', 6, 3, { exp: 200, grav: 2, delar: [['art_br', 'Artillería', 10], ['inf_br', 'Escolta', 6]] }],
+    ['div_br', 'División de Sampaio', 5, 4, { exp: 100, grav: 2, delar: [['inf_br', 'Línea', 10], ['inf_br', 'Reserva', 7]] }],
+    ['div_br', 'Izquierda brasileña', 2, 4, { grav: 2, delar: [['inf_br', 'Línea', 10], ['art_br', 'Batería', 5]] }],
+    ['div_br', 'Reserva de Osório', 4, 6, { res: true, grav: 1, delar: [['inf_br', 'Línea', 10], ['inf_br', 'Reserva', 6], ['art_br', 'Batería', 5]] }],
+    ['ryt_br', 'Caballería brasileña', 2, 6, { res: true, delar: [['cav_br', 'Caballería', 8]] }],
+    ['div_ar', 'Cuerpo de Paunero', 11, 3, { grav: 1, delar: [['inf_ar', 'Línea', 10], ['art_ar', 'Batería', 6], ['inf_ar', 'Reserva', 6]] }],
+    ['div_ar', 'Cuerpo de Emilio Mitre', 10, 5, { res: true, grav: 1, delar: [['inf_ar', 'Línea', 10], ['cav_ar', 'Caballería', 5]] }],
+    ['ryt_ar', 'Caballería de Cáceres', 13, 3, { delar: [['cav_ar', 'Caballería', 8]] }],
+    ['div_br', 'Guardia del depósito', 6, 7, { grav: 1, delar: [['inf_br', 'Línea', 8], ['inf_br', 'Reserva', 4]] }]],
+  forst_trupper: [
+    { tur: 2, sida: 'py', text: FT.SCEN.tuyuti.forst_trupper[0].text, enheter: [
+      ['kol_py', 'Columna de Barrios', 1, 3, { karna: 'kol_barrios', trott: 1, delar: [['inf_py', 'Primera línea', 10], ['inf_py', 'Segunda línea', 10], ['cav_py', 'Caballería', 5], ['coh_py', 'Cohetes', 8]] }]] }],
+  ai: { al: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'ta', lysande: 6, seger: 8, slut: [[3, 'seger'], [2, 'taktisk']] },
+  efter: FT.SCEN.tuyuti.efter,
+  nasta: {}
+};
+
 // ═══════════════ CURUPAYTY, 22 september 1866 ═══════════════
 FT.SCEN.curupayty = {
   id: 'curupayty', kort: 'Las trincheras de Díaz contra 20 000 atacantes y los acorazados de la escuadra. La mayor victoria del Paraguay.', namn: 'Curupayty', datum: '22 de septiembre de 1866', plats: 'Curupayty, sobre el río Paraguay', befal: 'diaz', befalNamn: 'General José Eduvigis Díaz',

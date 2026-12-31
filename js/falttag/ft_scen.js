@@ -137,6 +137,59 @@ FT.SCEN.tuyuti = {
   nasta: { lysande: 'h_patria', seger: 'curupayty', taktisk: 'curupayty', nederlag: 'curupayty' }
 };
 
+// ═══════════════ TUYUTÍ I FYRA KOLONNER (prov) ═══════════════
+/* Samma slag i kolonnskala: färre och större förband, och varje anfall är ett minislag (ft_kolonn.js, som måste vara laddad).
+   delar: [typ, namn, styrka] i ordning. Den första delen går främst. gravar: fasta finns alltid, och med chansen chans
+   ligger det en till på en av rutorna i kanske. Mallets grav fanns på riktigt, den andra är spelets tillägg.
+   OBS: kolonnernas sammansättning är ungefärlig. Källorna är inte överens om hur många bataljoner var och en hade. */
+FT.SCEN.tuyuti_k = {
+  id: 'tuyuti_k', kolonner: true, prov: true, namn: 'Tuyutí i fyra kolonner', kort: 'Samma slag i större skala: fyra kolonner mot lägret, och varje anfall är ett minislag. Ett prov.',
+  datum: FT.SCEN.tuyuti.datum, plats: FT.SCEN.tuyuti.plats, befal: 'lopez', befalNamn: FT.SCEN.tuyuti.befalNamn, hist: FT.SCEN.tuyuti.hist,
+  uppdrag: 'Ta minst tre av de fem målen före åttonde turens slut. Alla fem senast tur sex ger lysande seger. Barrios kolonn kommer ur skogen i väster först tur 2, och den turen är hans folk trötta.',
+  tips: 'En kolonn är fotfolk i två linjer, rytteri och raketer. Före varje anfall bestämmer du vad var och en ska göra. Håll något i reserv: det räddar ett anfall som vacklar. Rytteri biter inte på gravar och skansar.',
+  turer: 8, forst: 'py', prestige: { py: 60, al: 80 },
+  karta: [
+    'mm..p....p....',
+    'mmeebeeebeeebe',
+    'mm...p......p.',
+    'mm..t....p.t..',
+    'Lm....l.......',
+    'LL.c..c....c.e',
+    'eL...p....p..e',
+    'ee....c......e',
+    'eeeepLLeepeeee'],
+  vagar: [rad(4, 0, 2), rad(8, 0, 2), rad(12, 0, 2), rad(6, 5, 7)],
+  etiketter: [[0, 1, 'SAUCESKOGEN', 1], [4, 1, 'Paso Gómez'], [8, 1, 'Paso Fernández'], [12, 1, 'Paso Yataytí Corá'], [5, 8, 'Laguna Tuyutí', 1]],
+  gravar: { fasta: [[6, 3]], kanske: [[5, 4], [2, 4]], chans: 0.6 },
+  mal: [
+    { id: 'mallet', q: 6, r: 3, namn: 'Mallets batteri', agare: 'al', v: 40 },
+    { id: 'flores', q: 6, r: 5, namn: 'Flores läger', agare: 'al', v: 30 },
+    { id: 'osorio', q: 3, r: 5, namn: 'Osórios läger', agare: 'al', v: 30 },
+    { id: 'argentina', q: 11, r: 5, namn: 'Argentinska lägret', agare: 'al', v: 30 },
+    { id: 'depan', q: 6, r: 7, namn: 'Depån vid lagunen', agare: 'al', v: 40 }],
+  enheter: [
+    ['kol_py', 'Díaz kolonn', 4, 0, { exp: 100, karna: 'kol_diaz', delar: [['inf_py', 'Första linjen', 10], ['inf_py', 'Andra linjen', 9], ['cav_py', 'Rytteriet', 5], ['art_py', 'Kanonerna', 5]] }],
+    ['kol_py', 'Marcós kolonn', 8, 0, { karna: 'kol_marco', delar: [['inf_py', 'Första linjen', 10], ['inf_py', 'Andra linjen', 8], ['cav_py', 'Rytteriet', 5], ['coh_py', 'Raketerna', 6]] }],
+    ['ryt_py', 'Resquíns kolonn', 12, 0, { exp: 100, karna: 'kol_resquin', delar: [['cav_py', 'Första linjen', 10], ['cav_py', 'Andra linjen', 10], ['inf_py', 'Fotfolket', 6], ['coh_py', 'Raketerna', 5]] }],
+    ['div_uy', 'Flores förtrupp', 4, 3, { exp: 200, grav: 1, delar: [['inf_uy', 'Linjen', 10], ['inf_br', 'Reserven', 5]] }],
+    ['bat_br', 'Mallets artilleri', 6, 3, { exp: 200, grav: 2, delar: [['art_br', 'Kanonerna', 10], ['inf_br', 'Täcktruppen', 6]] }],
+    ['div_br', 'Sampaios division', 5, 4, { exp: 100, grav: 2, delar: [['inf_br', 'Linjen', 10], ['inf_br', 'Reserven', 7]] }],
+    ['div_br', 'Brasilianska vänstern', 2, 4, { grav: 2, delar: [['inf_br', 'Linjen', 10], ['art_br', 'Batteriet', 5]] }],
+    ['div_br', 'Osórios reserv', 4, 6, { res: true, grav: 1, delar: [['inf_br', 'Linjen', 10], ['inf_br', 'Reserven', 6], ['art_br', 'Batteriet', 5]] }],
+    ['ryt_br', 'Brasilianska rytteriet', 2, 6, { res: true, delar: [['cav_br', 'Rytteriet', 8]] }],
+    ['div_ar', 'Pauneros kår', 11, 3, { grav: 1, delar: [['inf_ar', 'Linjen', 10], ['art_ar', 'Batteriet', 6], ['inf_ar', 'Reserven', 6]] }],
+    ['div_ar', 'Emilio Mitres kår', 10, 5, { res: true, grav: 1, delar: [['inf_ar', 'Linjen', 10], ['cav_ar', 'Rytteriet', 5]] }],
+    ['ryt_ar', 'Cáceres rytteri', 13, 3, { delar: [['cav_ar', 'Rytteriet', 8]] }],
+    ['div_br', 'Depåvakten', 6, 7, { grav: 1, delar: [['inf_br', 'Linjen', 8], ['inf_br', 'Reserven', 4]] }]],
+  forst_trupper: [
+    { tur: 2, sida: 'py', text: FT.SCEN.tuyuti.forst_trupper[0].text, enheter: [
+      ['kol_py', 'Barrios kolonn', 1, 3, { karna: 'kol_barrios', trott: 1, delar: [['inf_py', 'Första linjen', 10], ['inf_py', 'Andra linjen', 10], ['cav_py', 'Rytteriet', 5], ['coh_py', 'Raketerna', 8]] }]] }],
+  ai: { al: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'ta', lysande: 6, seger: 8, slut: [[3, 'seger'], [2, 'taktisk']] },
+  efter: FT.SCEN.tuyuti.efter,
+  nasta: {}
+};
+
 // ═══════════════ CURUPAYTY, 22 september 1866 ═══════════════
 FT.SCEN.curupayty = {
   id: 'curupayty', kort: 'Díaz skyttegravar mot 20 000 anfallare och flottans pansarskepp. Paraguays största seger.', namn: 'Curupayty', datum: '22 september 1866', plats: 'Curupayty vid Paraguayfloden', befal: 'diaz', befalNamn: 'General José Eduvigis Díaz',

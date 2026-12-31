@@ -240,6 +240,7 @@ Allt tal i fälttåget utom närstriden (Elite Melee har egna röster i `ljud/ro
 | `../ljudbas.js` | Ljudverkstaden: räknar fram regn, bäck, hav, eld, syrsor, krita, skott och kanoner, och är den gemensamma utgången för spelets ljud |
 | `ft_ui.js` | Skärmarna, kameran, pekstyrningen, animationerna |
 | `ft_drabbning.js`, `ft_narbild.js`, `ft_narbild_ui.js` | Närbilden: sammanstötningen skede för skede när spelaren anfaller, och samordnat anfall. Se [NARBILDEN.md](NARBILDEN.md) |
+| `ft_kolonn.js`, `ft_kolonn_ui.js` | Slag i kolonnskala: förband som består av delar, anfallsplanen, minislaget, gravar, förtruppens rapport och träningen efter slaget. Se [KOLONNERNA.md](KOLONNERNA.md) |
 | `ft_marsch.js`, `ft_marsch_ui.js` | Logistikmarschen och lägret |
 | `ft_tork.js`, `ft_tork_ui.js` | Verkstaden för torkställningar |
 | `ft_jakt.js` | Kajmanjakten |

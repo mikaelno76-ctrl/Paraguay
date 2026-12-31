@@ -23,6 +23,7 @@ function visa(id) {
   if (FT.Tal) FT.Tal.tyst();
   ['s-kampanj', 's-brief', 's-resultat', 's-slut', 'spel', 's-marsch', 's-lager', 's-tork', 's-jakt', 's-maskin', 's-resa', 's-sjo'].forEach(function (s) { if (!$(s)) return; $(s).style.display = s === id ? '' : 'none'; });
   $('s-meny').style.display = 'none'; $('s-hjalp').style.display = 'none';
+  if (FT.KolUI && FT.KolUI.stang) FT.KolUI.stang();      // anfallsplanen och förtruppens rapport hör till slaget man lämnar
   if (id === 'spel') storlek();
 }
 function mscen(id) { if (!FT.M) return null; for (var k in FT.M.SCEN) if (FT.M.SCEN[k].nod === id) return FT.M.SCEN[k]; return null; }
@@ -71,6 +72,7 @@ function brief(id) {
   if ($('br-del3')) $('br-del3').style.display = moment(id) && FT.SjoUI ? '' : 'none';
   $('br-niva-rubrik').textContent = ms ? 'Dificultad (influye en cuánto resiste Paysandú)' : 'Dificultad';
   if ($('br-dokt')) { var dt = FT.SCEN[id] ? doktrinText() : ''; if (FT.KrigUI && FT.SCEN[id]) { var lr = FT.KrigUI.lageRad(id); if (lr) dt += (dt ? ' ' : '') + lr; } $('br-dokt').style.display = dt ? '' : 'none'; $('br-dokt').textContent = dt; }
+  if (FT.KolUI) FT.KolUI.brief(sc);
   nivaKnappar(); visa('s-brief');
   if (FT.Tal && $('br-tal')) { $('br-tal').setAttribute('data-tal', 'brief_' + id); FT.Tal.visaKnappar($('s-brief')); FT.Tal.spela('brief_' + id); }
 }
@@ -95,6 +97,7 @@ UI.starta = function (id) {
   var dk = puls();
   var kb = FT.KrigUI ? FT.KrigUI.bonus(id) : 0;   // läget i kriget ger fler eller färre prestige
   G = FT.nytt(sc, { niva: ov ? 0 : spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, evak: !ov && !!(FT.KrigUI && FT.KrigUI.evak && FT.KrigUI.evak()), bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null });
+  if (sc.kolonner && FT.Kol) FT.Kol.borja(G, { forsk: FT.KolUI ? FT.KolUI.forsk() : {}, traning: spar.traning || {} });      // slag i kolonnskala (ft_kolonn.js): forskning, träning, gravar och förtruppens rapport
   if (!ov && window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal(spar.res[id] ? 'slag_omspel' : 'slag_start'); if (spar.niva === 2) Pulsen.signal('niva_svar'); }
   sel = null; rv = null; mal = []; sikte = null; info = null; fx = []; las = false; slutTryck = 0;
   G.enh.forEach(synka);
@@ -106,8 +109,11 @@ UI.starta = function (id) {
   var mx = 0, my = 0, n = 0; FT.levande(G, G.spelare).forEach(function (u) { mx += u.vx; my += u.vy; n++; });
   centrera(mx / n, my / n); byggDimma(); hud();
   toast(sc.namn + ' · ' + sc.datum, 2800); L.trumma();
+  if (G.rapport && FT.KolUI && !TEST) FT.KolUI.rapport(G);
   if (G.sida !== G.spelare) { las = true; motdrag().then(efterMotdrag); }
 };
+// Ett värde i den sparade filen (för ft_kolonn_ui.js: träningen och det som provas). Med två argument sparas det.
+UI.minne = function (k, v) { if (arguments.length > 1) { spar[k] = v; spara(); } return spar[k]; };
 function centrera(x, y) { cam.x = x - vw / (2 * cam.z); cam.y = y - (vh - 40) / (2 * cam.z); klam(); }
 function klam() {
   if (!G) return;
@@ -260,7 +266,7 @@ function tryck(q, r) {
   if (u && u.sida === G.spelare) { L.klick(); valj(sel === u ? null : u); return; }
   if (u && sel && mal.indexOf(u) >= 0) {
     if (sikte && sikte.e === u) { anfall(); return; }
-    sikte = { e: u, est: FT.uppskatta(G, sel, u, 60), stod: narbildPa() && FT.Drabb.galler(G, sel, u) ? FT.Drabb.stodMojliga(G, sel, u) : [] }; L.klick(); hud(); kameraTill((sel.vx + u.vx) / 2, (sel.vy + u.vy) / 2, 90, 150); return;
+    sikte = { e: u, est: FT.uppskatta(G, sel, u, 60), stod: narbildPa() && !sel.delar && FT.Drabb.galler(G, sel, u) ? FT.Drabb.stodMojliga(G, sel, u) : [] }; L.klick(); hud(); kameraTill((sel.vx + u.vx) / 2, (sel.vy + u.vy) / 2, 90, 150); return;
   }
   if (u) { sel = null; rv = null; mal = []; sikte = null; info = { u: u }; hud(); return; }
   if (sel && rv && rv[i] && rv[i].stopp && !sel.moved) { flytta(q, r); return; }
@@ -270,6 +276,8 @@ async function flytta(q, r) { las = true; var u = sel, ev = FT.flytta(G, u, q, r
 // Närbilden (ft_narbild_ui.js): spelarens anfall på en rutas håll spelas skede för skede, med de förband som valts att gå med.
 // Den är ett prov än så länge och därför avstängd från början. Den slås på i slagets meny, eller med narbild=1 i adressen (valet sparas).
 function narbildPa() { return spar.narbild === true && !ov && !!FT.NarUI && !!FT.Drabb && G && !G.scen.ovning; }
+// Slag i kolonnskala: en kolonn som stormar en fiende intill gör det alltid som ett minislag (ft_kolonn.js, ft_kolonn_ui.js)
+function minislag(u, e) { return !!(u.delar && e.delar && FT.Kol && FT.KolUI && FT.NarUI && FT.Kol.huvud(u) && FT.dist(u.q, u.r, e.q, e.r) === 1); }
 function stodHud() {
   var e = $('stod'); if (!e) return;
   if (!sikte || !sikte.stod || !sikte.stod.length || las) { e.style.display = 'none'; e.innerHTML = ''; return; }
@@ -278,7 +286,16 @@ function stodHud() {
   e.innerHTML = h; e.style.display = '';
 }
 async function anfall() {
-  if (!sel || !sikte || las) return; las = true; var u = sel, e = sikte.e, stod = (sikte.stod || []).filter(function (s) { return s.pa; }); sikte = null; hud();
+  if (!sel || !sikte || las) return; las = true; var u = sel, e = sikte.e, stod = (sikte.stod || []).filter(function (s) { return s.pa; });
+  if (minislag(u, e)) {      // en kolonn anfaller: först anfallsplanen, sedan minislaget i närbild
+    var plan = await FT.KolUI.plan(G, u, e);
+    if (!plan) { las = false; hud(); return; }
+    sikte = null; hud();
+    var hk = await FT.NarUI.spela(G, u, e, [], { kol: plan, fart: function () { return spar.snabb ? 2 : 1; } });
+    hk.forEach(function (h) { h.tyst = true; }); await spela(hk);
+    las = false; efter(u); return;
+  }
+  sikte = null; hud();
   if (narbildPa() && FT.Drabb.galler(G, u, e)) {
     var hand = await FT.NarUI.spela(G, u, e, stod, { fart: function () { return spar.snabb ? 2 : 1; } });
     hand.forEach(function (h) { h.tyst = true; }); await spela(hand);
@@ -324,9 +341,10 @@ function hud() {
     pc.drawImage(E.bild(u.T.bild, u.nat, u.T), 0, 0, 112, 96);
     $('p-namn').textContent = u.namn + ' · ' + (window.SPRAK === 'es' ? u.T.namn + ' · ' + FT.NAT[u.nat].namn : FT.NAT[u.nat].namn + 's ' + u.T.namn.toLowerCase());
     $('p-rad').textContent = 'Fuerza ' + u.str + ' · Munición ' + u.ammo + '/' + u.T.ammo + ' · Trinchera ' + u.ent + ' · Experiencia ' + (FT.stj(u) ? '★★★★★'.slice(0, FT.stj(u)) : '–');
+    if (u.delar && FT.KolUI) $('p-rad').textContent = FT.KolUI.rad(G, u);
     var st = u.T.text;
     if (u.sida === P && minTur) {
-      if (sikte) { var a = Math.round(sikte.est.aF), d = Math.round(sikte.est.dF); st = 'Ataque contra ' + sikte.e.namn + ': pierdes más o menos ' + a + ', el enemigo ' + d + (sikte.est.dS >= 1 ? ' (y ' + Math.round(sikte.est.dS) + ' queda aplastada)' : '') + (narbildPa() && FT.Drabb.galler(G, u, sikte.e) ? '. Toca otra vez: el combate se ve en primer plano.' : '. Toca otra vez para atacar.'); }
+      if (sikte) { var a = Math.round(sikte.est.aF), d = Math.round(sikte.est.dF); st = 'Ataque contra ' + sikte.e.namn + ': pierdes más o menos ' + a + ', el enemigo ' + d + (sikte.est.dS >= 1 ? ' (y ' + Math.round(sikte.est.dS) + ' queda aplastada)' : '') + (minislag(u, sikte.e) ? '. Toca otra vez para el plan de ataque.' : narbildPa() && FT.Drabb.galler(G, u, sikte.e) ? '. Toca otra vez: el combate se ve en primer plano.' : '. Toca otra vez para atacar.'); }
       else if (u.fired && (u.moved || !u.T.mov)) st = 'Listo por este turno.';
       else if (mal.length && !u.moved) st = 'Casillas claras: adonde puedes ir. Círculos rojos: enemigos que puedes atacar.';
       else if (mal.length) st = 'Ya se movió. Círculos rojos: enemigos que puedes atacar.';
@@ -366,6 +384,7 @@ function resultat() {
     if ($('r-tal')) $('r-tal').style.display = 'none'; L.fanfar(); setTimeout(function () { visa('s-resultat'); }, TEST ? 0 : 900); return;
   }
   $('r-om').textContent = 'Repetir la batalla';
+  if (FT.KolUI) FT.KolUI.resultat(G, g);
   if (window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal('slag_klart'); Pulsen.steg(sc.namn, 'en'); }
   if (!gammal || RANG[g] > RANG[gammal.grad]) spar.res[sc.id] = { grad: g, niva: G.niva };
   var ett = FT.KrigUI && FT.KrigUI.ettForsok(sc.id), ikrig = FT.KrigUI && FT.KrigUI.rapport(sc.id, g);
@@ -408,8 +427,9 @@ function rita() {
   lista.sort(function (a, b) { return a.vy - b.vy || a.vx - b.vx; });
   lista.forEach(function (u) {
     var klar = u.sida === P && G.sida === P && u.fired && (u.moved || !u.T.mov);
-    E.rita(c, u, u.vx, u.vy, { str: u.vs, klar: klar, vald: u === sel, alpha: u.va });
+    E.rita(c, u, u.vx, u.vy, { str: u.vs, klar: klar, vald: u === sel, alpha: u.va, dolt: !!u.delar && u.sida !== P && !u.kand });
   });
+  if (G.kol && FT.KolUI) FT.KolUI.karta(c, G, tid);
   G.mal.forEach(function (m) {
     var x = K.cx(m.q) + 15, y = K.cy(m.q, m.r) - 8;
     c.strokeStyle = '#2e2216'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 22); c.stroke();

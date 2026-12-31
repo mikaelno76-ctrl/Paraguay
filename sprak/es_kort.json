@@ -383,6 +383,22 @@
   " · de ": " · ellos ",
   ", de ": ", ellos ",
   " mot ": " contra ",
-  ", och ": ", y "
+  ", och ": ", y ",
+  "=i reserv": "en reserva",
+  "=hålls": "retenida",
+  "=i linjen": "en la línea",
+  " till": " más"
+ },
+ "js/falttag/ft_kolonn_ui.js": {
+  " mot ": " contra ",
+  " som ": " como ",
+  " skott)": " tiros)",
+  "?på": "sí",
+  "?av": "no",
+  "?flankstyrka": "fuerza de flanco",
+  "?andra våg": "segunda oleada",
+  "(grav": "foso",
+  "=För": "De",
+  " · de ": " · ellos "
  }
 }

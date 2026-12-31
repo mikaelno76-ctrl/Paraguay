@@ -94,7 +94,7 @@ koll('minnena pekar på noder efter resan och på uppdrag som finns', !borta.len
 function nodSpel(id) { return K.nod(id).spel; } function uppMom(id) { return K.UPPDRAG.filter(function (u) { return u.id === id; })[0].moment; }
 function chm(id) { return CHM.filter(function (m) { return m.id === id; })[0]; }
 koll('varje minne ligger före ett moment av samma slag', chm('order').nod.every(function (n) { return nodSpel(n) === 'officer'; }) && nodSpel(chm('lakare').nod[0]) === 'kolera' && chm('maskin').nod[0] === 'riachuelo' && chm('sjo').nod[0] === 'riachuelo' &&
-  chm('slag').nod.every(function (n) { return FT.SCEN[n] && !FT.SCEN[n].ovning; }) && chm('slag').nod.length === Object.keys(FT.SCEN).filter(function (k) { return !FT.SCEN[k].ovning; }).length && nodSpel(chm('tork').nod[0]) === 'marsch' &&
+  chm('slag').nod.every(function (n) { return FT.SCEN[n] && !FT.SCEN[n].ovning; }) && chm('slag').nod.length === Object.keys(FT.SCEN).filter(function (k) { return !FT.SCEN[k].ovning && !FT.SCEN[k].prov; }).length && nodSpel(chm('tork').nod[0]) === 'marsch' &&
   uppMom(chm('kallare').upp[0]) === 'askstenen' && uppMom(chm('vakten').upp[0]) === 'askstenen' && uppMom(chm('logn').upp[0]) === 'typen');
 koll('krigsskärmen spelar minnet i fritt läge och märker ut var det erbjöds', /minne: id, fritt: true/.test(kui) && /S\.flag\.chm = var0/.test(kui) && /data-ku="chm"/.test(kui) && /data-kr="chm"/.test(kui));
 console.log(fel ? '\n' + fel + ' fel.' : '\nAllt gick igenom.');

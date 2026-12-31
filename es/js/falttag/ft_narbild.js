@@ -341,6 +341,10 @@ NB.ny = function (cv, o) {
   // Allt som väntar blir klart på en gång (den som vill hoppa över)
   N.spola = function () { N.lugn = true; var w = N.tw.splice(0), k = N.klockor.splice(0); w.forEach(function (x) { x.fn(1); x.ok(); }); k.forEach(function (x) { x.ok(); }); };
   N.bort = function (id) { var g = N.grupper[id]; if (g) { g.borta = true; g.kamera = false; } };
+  // Graven framför försvararen (minislaget). syns: känd från början. N.gravFram() visar den, N.hopp(id, pa) låter ryttarna ta den i språnget.
+  N.gravNy = function (syns) { N.grav = { a: syns ? 1 : 0 }; };
+  N.gravFram = function (ms) { if (!N.grav || N.grav.a >= 1) return Promise.resolve(); var a0 = N.grav.a; return N.tween(ms || 500, function (k) { N.grav.a = a0 + (1 - a0) * k; }); };
+  N.hopp = function (id, pa) { var g = N.grupper[id]; if (g) g.hopp = !!pa; };
   N.skrik = function (id, s, farg) { var g = N.grupper[id]; if (!g || N.lugn) return; N.text.push({ x: g.x + g.dir * 6, z: (g.z0 + g.z1) / 2, h: 36, s: s, farg: farg || '#fff3c8', t0: N.t, d: 1.6, stor: true }); };
   N.siffra = function (id, n, farg) { var g = N.grupper[id]; if (!g || !(n > 0)) return; N.text.push({ x: g.x, z: (g.z0 + g.z1) / 2 + 14, h: 27, s: '−' + n, farg: farg || '#ffd76a', t0: N.t, d: N.lugn ? 99 : 1.7 }); };
   // Kameran går till grupperna ids och stannar där tills kameraAuto anropas
@@ -397,6 +401,10 @@ NB.ny = function (cv, o) {
     if (idD === 'loma' || idD === 'fuerte') for (i = 0; i < 9; i++) { c.fillStyle = 'rgba(60,50,20,' + (0.07 * Math.sin(Math.PI * (i + 0.5) / 9)).toFixed(3) + ')'; fyrhorn(-100 + i * 10, -89.6 + i * 10, sy.z0, sy.z1); c.fill(); }      // slänten
     vatten(idA, Math.min(sy.x0, -640), -212, sy); vatten(idD, -28, Math.max(sy.x1, 210), sy);
     if (verk) { c.fillStyle = 'rgba(46,35,20,0.55)'; fyrhorn(-15.5, -9.5, sy.z0, sy.z1); c.fill(); }      // graven framför vallen
+    if (N.grav) {      // minislaget: en grav i det höga gräset. Den syns knappt förrän någon står vid kanten.
+      c.fillStyle = 'rgba(40,30,16,' + (0.07 + 0.55 * N.grav.a).toFixed(3) + ')'; fyrhorn(-16.5, -9.5, sy.z0, sy.z1); c.fill();
+      if (N.grav.a > 0.02) { c.fillStyle = 'rgba(164,134,88,' + (0.5 * N.grav.a).toFixed(3) + ')'; fyrhorn(-9.5, -7.6, sy.z0, sy.z1); c.fill(); }      // uppkastad jord på deras sida
+    }
     c.restore();
     var dis = c.createLinearGradient(0, yf, 0, yf + H * 0.2); dis.addColorStop(0, 'rgba(' + DIS.join(',') + ',' + (N.regn ? 0.3 : 0.55) + ')'); dis.addColorStop(1, 'rgba(' + DIS.join(',') + ',0)'); c.fillStyle = dis; c.fillRect(0, yf, W, H * 0.2);
   }
@@ -517,6 +525,7 @@ NB.ny = function (cv, o) {
       c.globalAlpha = g.a;
       if (e.s === 'faller') { var fk = klam((N.t - e.ts) / 0.5, 0, 1); c.save(); c.translate(p[0], p[1]); c.rotate(-dir * fk * 1.45); c.translate(-p[0], -p[1]); if (g.kl === 'cav') ryttare(c, p[0], p[1], h, dir, g.f, { g: 0, v: 'ingen', t: N.t }, 0); else man(c, p[0], p[1], h, dir, g.f, { v: 'ingen', t: N.t }, 0); c.restore(); c.globalAlpha = 1; return; }
       c.fillStyle = 'rgba(30,28,16,0.2)'; c.beginPath(); c.ellipse(p[0], p[1], h * (g.kl === 'cav' ? 0.6 : 0.2), h * 0.05, 0, 0, 7); c.fill();      // skuggan
+      if (g.hopp && g.kl === 'cav') p[1] -= Math.sin(Math.PI * klam((x + 23) / 17, 0, 1)) * h * 0.5;      // språnget över graven
       var bakom = g.skans && g.kl !== 'art' && !g.flyr;
       if (bakom) { c.save(); c.beginPath(); c.rect(p[0] - h * 2, p[1] - h * 3, h * 4, h * 3 - h * 0.3); c.clip(); }
       if (g.kl === 'cav') {
