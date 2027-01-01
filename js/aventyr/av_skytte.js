@@ -14,7 +14,7 @@ var VAPEN = {
   gevar: { namn: 'Enfieldgevär', tid: 0.3, skada: 105, spr: 0.004, mag: 1, ladd: 1.75, res: 20, max: 40, ljud: 'gevar', rek: 1.1, zoom: 30 },
   bossa: { namn: 'Elefantbössa', tid: 0.42, skada: 19, hagel: 8, spr: 0.075, mag: 2, ladd: 1.45, res: 14, max: 30, ljud: 'hagel', rek: 1.6 }
 };
-var ORD = ['machete', 'revolver', 'gevar', 'bossa'];
+var ORD = ['machete', 'revolver', 'gevar', 'bossa'], KORT = { machete: 'Machete', revolver: 'Revolver', gevar: 'Gevär', bossa: 'Bössa' };
 var SORT = {
   jagare: { hp: 72, gang: 2.5, typ: 'skytt', skada: 10 }, sabel: { hp: 88, gang: 3.7, typ: 'hugg', rack: 1.9, vind: 0.46, efter: 0.75, skada: 15 }, kapten: { hp: 300, gang: 3.1, typ: 'bada', rack: 2, vind: 0.42, efter: 0.65, skada: 17 },
   konq: { hp: 92, gang: 1.75, typ: 'hugg', rack: 2.05, vind: 0.62, efter: 0.8, skada: 15, dod: 1 }, konqKapten: { hp: 460, gang: 2.3, typ: 'hugg', rack: 2.3, vind: 0.55, efter: 0.6, skada: 24, dod: 1, st: 1.18 },
@@ -188,16 +188,25 @@ AV.Skytte = function (o) {
   }
 
   // ── varje ruta ──
-  var I = AV.in, KANS = 0.0021;
+  var I = AV.in, KANS = 0.0021, vandKvar = 0, avt = null;
+  // Skjutknappen på telefon. Ett kort tryck är ett skott. Håller man kvar och drar siktar man först, och sedan går skotten av när någon är framför siktet.
+  function framfor() { var m = 9; W.fiender.forEach(function (e) { if (e.hp <= 0 || /sover|grav|ger/.test(e.l)) return; var dx = e.x - sp.x, dz = e.z - sp.z, d = Math.hypot(dx, dz), v = Math.abs(AV.vinkel(Math.atan2(dz, dx) - sp.a)); if (v < m && d < 45 && W.sikt(sp, e, 1.3)) m = v; }); return m * 180 / PI; }
+  function avtryck(dt) {
+    if (I.tryck.avt) { avt = { t: 0, cd: 0, n: 0 }; if (sp.vapen === 'machete' || framfor() < 6) { skjut(); avt.n = 1; avt.cd = 0.35; } }
+    if (!avt) return; avt.t += dt; avt.cd -= dt;
+    if (!I.ner.avt) { if (!avt.n) skjut(); avt = null; return; }
+    if (avt.t > 0.25 && avt.cd <= 0 && (sp.vapen === 'machete' || framfor() < 6)) { skjut(); avt.n++; avt.cd = 0.35; }
+  }
   W.steg = function (dt, prat) {
     W.tid += dt; W.siktar = 0; var n = Math.min(1, dt * 60); N.tid.value = AV.tid;
     tider = tider.filter(function (t) { t[0] -= dt; if (t[0] <= 0) { t[1](); return false; } return true; });
     if (W.dod) { W.dodT += dt; sp.hojd += (0.35 - sp.hojd) * Math.min(1, dt * 3); if (W.dodT > 1.5 && !W.klarDod) { W.klarDod = true; AV.forlorat(o.dodText); return; } }
     if (!prat && !W.dod && W.kan) {
       var ks = KANS * (sp.zoom > 0.5 ? 0.45 : 1); sp.a += I.dx * ks; sp.p = kl(sp.p - I.dy * ks, -1.25, 1.25); if (AV.PEK && I.dx === 0) assist(dt);
-      var spr = (I.ner.spring || I.ner.spurt || I.spakSpurt) && I.fram > 0.3 && sp.zoom < 0.5, fart = spr ? 5.7 : 3.7 * (sp.zoom > 0.5 ? 0.55 : 1), ca = Math.cos(sp.a), sa = Math.sin(sp.a), mx = (ca * I.fram - sa * I.sid) * fart, mz = (sa * I.fram + ca * I.sid) * fart; sp.vx += (mx - sp.vx) * Math.min(1, dt * 11); sp.vz += (mz - sp.vz) * Math.min(1, dt * 11);
+      if (AV.tryckt('vand')) vandKvar = PI; if (vandKvar > 0) { var va = Math.min(vandKvar, PI * dt / 0.25); sp.a += va; vandKvar -= va; }
+      var spr = (I.ner.spring || I.ner.spurt || I.spakSpurt || I.dubbel) && I.fram > 0.3 && sp.zoom < 0.5, fart = spr ? 5.7 : 3.7 * (sp.zoom > 0.5 ? 0.55 : 1), ca = Math.cos(sp.a), sa = Math.sin(sp.a), mx = (ca * I.fram - sa * I.sid) * fart, mz = (sa * I.fram + ca * I.sid) * fart; sp.vx += (mx - sp.vx) * Math.min(1, dt * 11); sp.vz += (mz - sp.vz) * Math.min(1, dt * 11);
       if (AV.tryckt('v1')) byt('machete'); if (AV.tryckt('v2')) byt('revolver'); if (AV.tryckt('v3')) byt('gevar'); if (AV.tryckt('v4')) byt('bossa'); if (AV.tryckt('nasta') || I.hjul > 0) byt(sp.har[(sp.har.indexOf(sp.vapen) + 1) % sp.har.length]); else if (I.hjul < 0) byt(sp.har[(sp.har.indexOf(sp.vapen) + sp.har.length - 1) % sp.har.length]);
-      if (AV.tryckt('ladda')) ladda(); var nyt = I.tryck.skjut; if (nyt || (I.ner.skjut && (sp.vapen === 'revolver' || sp.vapen === 'machete'))) skjut(); sp.zoomMal = I.ner.sikta && VAPEN[sp.vapen].zoom ? 1 : I.ner.sikta ? 0.35 : 0;
+      if (AV.tryckt('ladda')) ladda(); var nyt = I.tryck.skjut; if (nyt || (I.ner.skjut && (sp.vapen === 'revolver' || sp.vapen === 'machete'))) skjut(); if (AV.PEK) avtryck(dt); sp.zoomMal = I.ner.sikta && VAPEN[sp.vapen].zoom ? 1 : I.ner.sikta ? 0.35 : 0;
     } else { sp.vx *= 0.8; sp.vz *= 0.8; sp.zoomMal = 0; }
     if (W.styr) W.styr(dt);     // banan kan ta över rörelsen (raset)
     else { var p = { x: sp.x + sp.vx * dt, z: sp.z + sp.vz * dt }; W.putt(p, 0.36); sp.x = p.x; sp.z = p.z; }
@@ -231,13 +240,15 @@ AV.Skytte = function (o) {
     flamma.visible = flT > 0; if (flT > 0) { var r2 = sp.vapen === 'revolver'; flamma.position.set(r2 ? (sp.sida ? -0.155 : 0.155) : 0.14 * (1 - z), r2 ? -0.125 : -0.13 + z * 0.09, r2 ? -0.74 : -1.15); var fs = r2 ? 0.34 : sp.vapen === 'bossa' ? 0.62 : 0.5; flamma.scale.set(fs, fs, 1); flamma.material.rotation = Math.random() * 6; } hb.intensity = flT > 0 ? 7 : 0;
   }
   function hudSteg(dt, fx) {
+    if (AV.PEK) { var nv = sp.har[(sp.har.indexOf(sp.vapen) + 1) % sp.har.length]; if (W.kt !== sp.vapen + nv) { W.kt = sp.vapen + nv; AV.knapptext('avt', VAPEN[sp.vapen].narstrid ? 'Hugg' : 'Skjut'); AV.knapptext('nasta', KORT[nv]); } }
     AV.matt('hp', sp.hp / 100); var v = VAPEN[sp.vapen], t = v.narstrid ? '<b>&nbsp;</b>' + v.namn : '<b>' + (sp.ladd > 0 ? 'laddar' : sp.mag[sp.vapen]) + '</b>' + v.namn + (isFinite(sp.res[sp.vapen]) ? ', ' + sp.res[sp.vapen] + ' kvar' : ''); if (t !== W.vt) { W.vt = t; $('av-vapen').innerHTML = t; }
     var sk = $('av-sikte'); sk.style.setProperty('--s', Math.round(4 + (sp.spr + (v.spr || 0)) * 420 * (1 - sp.zoom * 0.8)) + 'px'); sk.classList.toggle('traff', W.traffT > 0);
-    var m = W.malpunkt; if (!m || W.dod) { punkt.style.display = 'none'; return; } v3.set(m.x, (m.y === undefined ? o.golv(m.x, m.z) + 1.8 : m.y), m.z); var av = Math.hypot(m.x - sp.x, m.z - sp.z); if (av < (m.nar || 3)) { punkt.style.display = 'none'; return; } kam.updateMatrixWorld(); v3.applyMatrix4(kam.matrixWorldInverse.copy(kam.matrixWorld).invert()); var bak = v3.z > 0; v3.applyMatrix4(kam.projectionMatrix); var X = v3.x, Y = v3.y; if (bak) { X = -X; Y = -1; var mm = Math.max(Math.abs(X), 0.01); if (mm < 1) X = X / mm; } X = kl(X, -0.9, 0.9); Y = kl(Y, -0.62, 0.8); punkt.style.display = 'block'; punkt.style.transform = 'translate(' + ((X * 0.5 + 0.5) * AV.R.w).toFixed(0) + 'px,' + ((0.5 - Y * 0.5) * AV.R.h).toFixed(0) + 'px)'; punkt.firstChild.textContent = Math.round(av) + ' m';
+    var m = W.malpunkt; if (!m || W.dod) { punkt.style.display = 'none'; return; } v3.set(m.x, (m.y === undefined ? o.golv(m.x, m.z) + 1.8 : m.y), m.z); var av = Math.hypot(m.x - sp.x, m.z - sp.z); if (av < (m.nar || 3)) { punkt.style.display = 'none'; return; } kam.updateMatrixWorld(); v3.applyMatrix4(kam.matrixWorldInverse.copy(kam.matrixWorld).invert()); var bak = v3.z > 0; v3.applyMatrix4(kam.projectionMatrix); var X = v3.x, Y = v3.y; if (bak) { X = -X; Y = -1; var mm = Math.max(Math.abs(X), 0.01); if (mm < 1) X = X / mm; } X = kl(X, -0.9, 0.9); Y = kl(Y, -0.62, 0.8); var PX = (X * 0.5 + 0.5) * AV.R.w, PY = (0.5 - Y * 0.5) * AV.R.h; if (AV.PEK && PX > AV.R.w - 270) PY = Math.min(PY, AV.R.h - 250 > 90 ? AV.R.h - 250 : 90);      // målpunkten göms inte under knapparna
+    punkt.style.display = 'block'; punkt.style.transform = 'translate(' + PX.toFixed(0) + 'px,' + PY.toFixed(0) + 'px)'; punkt.firstChild.textContent = Math.round(av) + ' m';
   }
   W.rita = function (opt) { vk.aspect = kam.aspect; vk.fov = kam.aspect < 1 ? 86 : 52; vk.updateProjectionMatrix(); P.skala(AV.R.h * AV.R.r.getPixelRatio(), kam.fov); opt = opt || {}; opt.skada = Math.max(W.rod, sp.hp < 40 ? (40 - sp.hp) / 60 : 0); if (!W.egenKam) opt.ovan = { scen: vs, kam: vk }; if (sp.hp < 30) opt.matt = 0.5; AV.rita(scen, kam, opt); };
   W.handljus = function (a, b) { hs.intensity = a; hd.intensity = b; };
-  W.start = function () { AV.matare([{ id: 'hp', namn: 'Rojas', farg: 'linear-gradient(90deg,#8c1f14,#e2573a)' }]); AV.sikte(true); AV.hud(true); AV.knappar([{ k: 'skjut', t: 'Skjut', x: 0, y: 4, d: 98, blick: true }, { k: 'nasta', t: 'Vapen', x: 112, y: 0, d: 68 }, { k: 'ladda', t: 'Ladda', x: 96, y: 84, d: 62 }]); if (!AV.PEK && !AV.TEST) { try { var p = $('av-duk').requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } };
+  W.start = function () { AV.matare([{ id: 'hp', namn: 'Rojas', farg: 'linear-gradient(90deg,#8c1f14,#e2573a)' }]); AV.sikte(true); AV.hud(true); AV.knappar([{ k: 'avt', t: 'Skjut', x: 0, y: 4, d: 98, blick: true }, { k: 'nasta', t: 'Vapen', x: 110, y: 0, d: 70 }, { k: 'ladda', t: 'Ladda', x: 96, y: 80, d: 60 }, { k: 'sikta', t: 'Sikta', x: 18, y: 112, d: 62, vaxel: true }, { k: 'vand', t: 'Vänd', x: 168, y: 78, d: 66 }]); if (!AV.PEK && !AV.TEST) { try { var p = $('av-duk').requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } };
   W.vapenKvar = function () { return { har: sp.har.slice(), res: { gevar: Math.max(12, sp.res.gevar), bossa: Math.max(10, sp.res.bossa) } }; };
   W.riv = function () { W.fiender.concat(W.vanner).forEach(function (e) { e.f.riv(); }); punkt.style.display = 'none'; AV.stadaScen(vs); };
   return W;

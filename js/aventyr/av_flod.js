@@ -138,7 +138,7 @@ function handelser() {
     if (h.typ === 'rop') { var l = R[h.vad]; AV.ropa(AV.MANUS.flodVem(h.vad), l[Math.random() * l.length | 0], { bradska: /^kaj|^stock|grepp/.test(h.vad) }); }
     if (h.typ === 'dyk') { L.plask(.6); L.under(true); P.moln('stank', S.x, .1, S.z, 14); } if (h.typ === 'upp') { L.kippa(); L.under(false); P.moln('stank', S.x, .1, S.z, 16); plask = 1; }
     if (h.typ === 'anfall') { L.vas(.7, pan); P.moln('stank', h.k.x, .05, h.k.z, 10); }
-    if (h.typ === 'grepp') { L.kaft(1); L.plask(1); L.ont(); skak = 1; P.moln('stank', S.x, .1, S.z, 40); P.moln('blod', S.x, .1, S.z, 14); skadeT = 1; AV.stor(AV.PEK ? 'Tryck Kniv snabbt!' : 'Tryck F eller vänsterklick snabbt!', 1.6); }
+    if (h.typ === 'grepp') { L.kaft(1); L.plask(1); L.ont(); skak = 1; P.moln('stank', S.x, .1, S.z, 40); P.moln('blod', S.x, .1, S.z, 14); skadeT = 1; AV.stor(AV.PEK ? 'Tryck Kniv snabbt!' : 'Hugg! Vänster musknapp, snabbt!', 1.6); }
     if (h.typ === 'hugg') { L.hugg(); if (S.grepp) { L.kottraff(.8); L.plask(.35); P.moln('stank', S.x, .1, S.z, 8); P.moln('blod', S.x, .1, S.z, 4); skak = Math.max(skak, .4); } else P.moln('stank', S.x + Math.cos(S.rikt), .1, S.z + Math.sin(S.rikt), 6); }
     if (h.typ === 'fri' || h.typ === 'nos') { L.ryt(.4); L.plask(1); P.moln('stank', S.x, .1, S.z, 34); AV.ropa('bloom', R.fri[Math.random() * R.fri.length | 0], { bradska: 1 }); AV.stat().hugg++; }
     if (h.typ === 'slapp') { L.plask(1); } if (h.typ === 'grepp') AV.stat().bett++;
@@ -194,7 +194,7 @@ M.steg = function (dt, prat) {
     return;
   }
   if (fas === 'sim' || fas === 'dod') {
-    var inp = { fram: I.fram, sid: I.sid, dyk: !!I.ner.dyk, spurt: !!(I.ner.spurt || I.spakSpurt), kniv: AV.tryckt('kniv') }; if (fas === 'sim') FL.steg(S, inp, dt); handelser(); if (!S) return;
+    var inp = { fram: I.fram, sid: I.sid, dyk: !!I.ner.dyk, spurt: !!(I.ner.spurt || I.spakSpurt || I.dubbel), kniv: AV.tryckt('kniv') }; if (fas === 'sim') FL.steg(S, inp, dt); handelser(); if (!S) return;
     AV.matt('kraft', S.kraft); AV.matt('luft', S.luft); AV.matt('ork', S.ork); if (S.iStim > .1) skadeT = Math.max(skadeT, .45);
     if (fas === 'sim') AV.mal('Simma över med repet, ' + Math.max(0, Math.round(L0 + S.z)) + ' meter kvar.' + (S.z > -20 ? ' Dyk under kajmanerna, simma runt pirajerna.' : ''));
     simmare(dt); djurSteg(dt); if (S.z > -30) team.forEach(function (f, j) { F.rorelse(f, dt, { pose: j === 1 || S.grepp ? 'vink' : f.sort === 'villalba' || f.sort === 'arandu' ? 'bar' : 'vila' }); });

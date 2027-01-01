@@ -38,19 +38,23 @@
         '#ark-menu{pointer-events:auto;background:rgba(0,0,0,.5);color:#ffe9c2;border:1px solid rgba(255,220,160,.35);border-radius:8px;font-size:15px;padding:4px 9px;}',
         // Knappar
         '#ark-pad{position:fixed;inset:0;z-index:10002;display:none;pointer-events:none;font-family:Georgia,serif;}',
-        '#ark-pad button{pointer-events:auto;position:absolute;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:50%;border:2px solid rgba(255,230,190,.45);color:#fff6e6;font:700 13px/1.05 Georgia,serif;background:rgba(40,20,14,.42);box-shadow:0 4px 14px rgba(0,0,0,.5);backdrop-filter:blur(2px);}',
+        '#ark-pad button{pointer-events:auto;position:absolute;padding:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:50%;border:2px solid rgba(255,230,190,.45);color:#fff6e6;font:700 13px/1.05 Georgia,serif;background:rgba(40,20,14,.42);box-shadow:0 4px 14px rgba(0,0,0,.5);backdrop-filter:blur(2px);}',
         '#ark-pad button.on{transform:scale(.92);background:rgba(255,180,90,.45);}',
+        // på dator: knapparna på skärmen behövs inte, musen och pilarna gör allt
+        'html.styr-mus #ark-pad button:not(#ark-skip):not(#ark-again):not(#ark-back){display:none!important;}',
+        '#ark-tips{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10004;display:none;gap:6px 18px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:min(900px,94vw);padding:9px 16px;border-radius:12px;background:rgba(10,5,5,.8);border:1px solid rgba(255,210,130,.35);color:#f5e6d3;font:15px/1.4 Georgia,serif;pointer-events:none;opacity:1;transition:opacity .8s;}#ark-tips.ut{opacity:0;}#ark-tips span{white-space:nowrap;}html:not(.styr-mus) #ark-tips{display:none!important;}',
+        '#ark-hall{position:fixed;z-index:10005;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;pointer-events:none;display:none;background:conic-gradient(#ff5a3a var(--p,0%),rgba(0,0,0,.45) 0);-webkit-mask:radial-gradient(circle,transparent 19px,#000 20px);mask:radial-gradient(circle,transparent 19px,#000 20px);}',
         '#ark-pad .big{width:clamp(58px,15vh,84px);height:clamp(58px,15vh,84px);font-size:clamp(20px,5vh,28px);}',
-        '#ark-pad .sm{width:clamp(50px,12vh,70px);height:clamp(50px,12vh,70px);}',
-        '#ark-pad small{display:block;font-size:10px;opacity:.85;margin-top:1px;}',
+        '#ark-pad .sm{width:clamp(62px,14vh,74px);height:clamp(62px,14vh,74px);font-size:20px;}',
+        '#ark-pad small{display:block;font-size:10px;letter-spacing:-.2px;opacity:.95;margin-top:1px;}',
         '#ark-left{left:max(14px,env(safe-area-inset-left));bottom:18px;}',
         '#ark-right{left:calc(max(14px,env(safe-area-inset-left)) + clamp(66px,17vh,96px));bottom:18px;}',
         '#ark-block{left:calc(max(14px,env(safe-area-inset-left)) + clamp(33px,8.5vh,48px));bottom:calc(26px + clamp(58px,15vh,84px));background:rgba(20,60,90,.5)!important;}',
         '#ark-punch{right:calc(max(14px,env(safe-area-inset-right)) + clamp(66px,17vh,96px));bottom:18px;background:rgba(150,25,20,.55)!important;}',
         '#ark-kick{right:max(14px,env(safe-area-inset-right));bottom:calc(18px + clamp(30px,8vh,46px));background:rgba(180,50,30,.55)!important;}',
         '#ark-grab{right:calc(max(14px,env(safe-area-inset-right)) + clamp(60px,15vh,88px));bottom:calc(30px + clamp(58px,15vh,84px));background:rgba(100,40,140,.55)!important;}',
-        '#ark-x{right:max(14px,env(safe-area-inset-right));bottom:calc(36px + clamp(88px,23vh,130px));background:rgba(15,15,15,.7)!important;color:#ffd66e!important;border-color:#ffd66e!important;}',
-        '#ark-x.ready{animation:arkpuls .6s infinite alternate;}',
+        '#ark-x{right:max(14px,env(safe-area-inset-right));bottom:calc(36px + clamp(88px,23vh,130px));background:rgba(15,15,15,.6)!important;color:#b3a78f!important;}',
+        '#ark-x.ready{color:#ffd66e!important;border-color:#ffd66e!important;animation:arkpuls .6s infinite alternate;}',
         '@keyframes arkpuls{from{box-shadow:0 0 6px #ffd66e;}to{box-shadow:0 0 26px #ff1744;transform:scale(1.08);}}',
         '#ark-skip,#ark-again,#ark-back{border-radius:12px!important;padding:10px 16px;font-size:15px!important;left:50%;transform:translateX(-50%);}',
         '#ark-skip{bottom:16px;display:none;background:rgba(90,30,130,.75)!important;}',
@@ -95,8 +99,8 @@
         '</div>');
     var rot = el('<div id="ark-rotate"><span class="ph">📱</span><span>Tip: turn the phone – it gets much bigger!</span></div>');
 
-    function mount() { document.body.appendChild(hud); document.body.appendChild(pad); document.body.appendChild(rot); bindPad(); }
-    if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+    var tips = el('<div id="ark-tips"></div>'), ring = el('<div id="ark-hall"></div>'), ST = window.STYR;
+    function mount() { document.body.appendChild(tips); document.body.appendChild(ring); document.body.appendChild(hud); document.body.appendChild(pad); document.body.appendChild(rot); bindPad(); }
 
     // ---------- Pekknappar ----------
     function hold(id, on, off) {
@@ -137,7 +141,42 @@
         tap('ark-skip', function () { EM.skipAcademicFreeze && EM.skipAcademicFreeze(); });
         tap('ark-again', function () { A.start(A.heroKey, A.biome); });
         tap('ark-back', function () { A.toMenu(); });
-        document.getElementById('ark-menu').addEventListener('click', function () { A.toMenu(); });
+        document.getElementById('ark-menu').addEventListener('click', function () { if (ST && iStrid()) ST.paus(PAUS); else A.toMenu(); });
+        if (ST) { ST.skarm('ark-hud', PAUS); musen(); }
+    }
+
+    // ---------- Dator: vänster musknapp slår, höger sparkar ----------
+    // Vacklar fienden är vänster knapp avslutningen. Är raserimätaren full håller man in den i 0,4 sekunder för Furia, ett kort tryck är ett vanligt slag.
+    function iStrid() { return A.playing && EM.phase !== 'over'; }
+    var laddar = 0, mx = 0, my = 0;
+    function slag() {
+        if (EM.academicFreezeActive || EM.phase === 'dizzy') { attack(EM.phase === 'dizzy' ? 'fatality' : 'punch')(); return; }
+        if (EM.phase === 'fighting' && EM.hero && (EM.hero.rage || 0) >= 100) { laddar = performance.now(); ring.style.display = 'block'; ring.style.left = (mx || innerWidth / 2) + 'px'; ring.style.top = (my || innerHeight / 2) + 'px'; laddRita(); return; }
+        attack('punch')();
+    }
+    function laddRita() {
+        if (!laddar) return; var p = (performance.now() - laddar) / 400; ring.style.setProperty('--p', Math.round(Math.min(1, p) * 100) + '%');
+        if (p >= 1) { laddar = 0; ring.style.display = 'none'; attack('fatality')(); return; } requestAnimationFrame(laddRita);
+    }
+    function slapp() { if (!laddar) return; laddar = 0; ring.style.display = 'none'; attack('punch')(); }
+    function musen() {
+        window.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; });
+        window.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || !iStrid() || ST.pausad() || (e.target.closest && e.target.closest('button,a,input'))) return; mx = e.clientX; my = e.clientY; if (e.button === 0) slag(); else if (e.button === 2) attack('kick')(); });
+        window.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse' && e.button === 0) slapp(); });
+        window.addEventListener('keydown', function (e) { if (e.code !== 'Space' || e.repeat || !iStrid() || ST.pausad() || EM.academicFreezeActive) return; e.preventDefault(); if (ST.val.plan) attack('kick')(); else slag(); }, true);
+        window.addEventListener('keyup', function (e) { if (e.code === 'Space') slapp(); });
+    }
+    function rader() {
+        return ST.finger() ? ['◀ ▶ walk. Hold the shield to block.', 'Punch, kick and grapple on the right. The skull when it glows.']
+            : ['Left and right arrows walk. Down blocks, up grapples.', ST.ikon('v') + ' The left mouse button punches. When the enemy staggers it finishes him.', ST.ikon('h') + ' The right mouse button kicks.', 'When the rage meter is full: hold the left button for Furia.'];
+    }
+    var PAUS = { titel: 'The close combat', aktiv: iStrid, rader: rader, egenVila: true, lamna: function () { A.toMenu(); },
+        stanna: function () { laddar = 0; ring.style.display = 'none'; held().left = held().right = held().block = false; if (EM.animId) { cancelAnimationFrame(EM.animId); EM.animId = null; A.vila = true; } if (R && R.tyst) R.tyst(); },
+        fortsatt: function () { if (A.vila) { A.vila = false; if (EM.active) { EM.lastTime = performance.now(); EM.animId = requestAnimationFrame(function (t) { EM.lastTime = t; EM.loop(t); }); } } } };
+    document.addEventListener('visibilitychange', function () { if (document.hidden && ST && iStrid() && !ST.pausad()) ST.paus(PAUS); });
+    function visaTips() {
+        if (!ST || ST.finger()) return; tips.innerHTML = [['◀ ▶', 'Walk'], ['▼', 'Block'], ['▲', 'Grapple'], [ST.ikon('v'), 'Punch'], [ST.ikon('h'), 'Kick'], ['Esc', 'Pause']].map(function (r) { return '<span>' + r[0] + ' ' + r[1] + '</span>'; }).join('');
+        tips.classList.remove('ut'); tips.style.display = 'flex'; clearTimeout(visaTips.t); visaTips.t = setTimeout(function () { tips.classList.add('ut'); setTimeout(function () { tips.style.display = 'none'; }, 900); }, 9000);
     }
 
     // ---------- HUD-uppdatering ----------
@@ -280,13 +319,14 @@
         EM._villa = null; EM.pomberoDuration = 60;
         if (R) { R.aktiv = true; R.tyst(); }
         rot.style.animation = 'none'; void rot.offsetWidth; rot.style.animation = '';
+        A.vila = false; visaTips();
         EM.startAmbush(A.heroKey);
         if (EM.setCampaignBiome) EM.setCampaignBiome(A.biome);
         if (EM.hero && heroKey === 'takeda') EM.hero.portrait = 'portraits/takeda.jpg';
     };
 
     A.toMenu = function () {
-        A.playing = false;
+        A.playing = false; A.vila = false; tips.style.display = ring.style.display = 'none';
         EM.closeMelee && EM.closeMelee();
         hud.style.display = 'none';
         pad.style.display = 'none';
@@ -310,4 +350,6 @@
             if (A.onVictory) A.onVictory(A.heroKey);
         }
     };
+
+    if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);      // sist i filen: knapparna och pausen ska vara klara
 })();

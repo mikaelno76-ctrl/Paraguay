@@ -124,7 +124,7 @@ C.KALLARE = {
   krita: ['A chalk mark on the floor.', 'The chalk has run out.'],
   ropHjalp: ['villalba', 'Nine hundred! Up here! Walk towards the voice!'],
   slut: [['villalba', 'You made it. I had got to eight hundred and forty.'], ['rojas', 'Did it smell of wine down there?'], ['gomez', 'It smelt of three hundred years. I can smell it from here.']],
-  styrning: { pek: 'Left thumb walks, right thumb looks round. The Chalk button puts a mark on the floor where you stand.', tang: 'WASD or the arrow keys walk, the mouse looks round. Click to put a chalk mark on the floor where you stand.' },
+  styrning: { pek: 'Left thumb walks, right thumb looks round. The Chalk button puts a mark on the floor where you stand.', tang: 'The arrow keys walk and the mouse looks around. The left mouse button makes a chalk mark on the floor where you stand.' },
   efter: {
     bra: ['The President holds the bottle up to the light and looks pleased, mostly with you.', 'P: – You went the right way all the way back. Hardly anyone does that the first time.'],
     fel: ['The President holds the bottle up to the light and looks pleased.', 'P: – You came up, and that is the main thing. Did you go wrong at some point? Good. Then you know how it feels, and next time you will turn round at the fork.'],
@@ -185,7 +185,7 @@ C.VAKTEN = {
     'K: – The feet. First.'] },
   kort: { rubrik: 'Bloom against Mardones', text: ['A friendly bout on Playa Ancha. Whoever is on the ground has lost, and nobody gets hurt for real.', 'In the war close combat is something else, and there no doctor stands by counting.'],
     rad: ['Step forward and back to keep the distance. That was what Takeda meant.', 'Block when he strikes. Strike back when he has just struck.', 'Mix punches, kicks and holds. Whoever does only one thing gets read.'],
-    pek: 'The arrows move. Hold the shield to block. The buttons on the right punch, kick and grapple.', tang: 'The arrow keys move. A punches, S kicks, D grapples and Q blocks.',
+    pek: 'The arrows move. Hold the shield to block. The buttons on the right punch, kick and grapple.', tang: 'The arrow keys walk, down blocks and up grapples. The left mouse button punches and the right kicks.',
     start: 'Accept ›', hoppa: 'Spare Bloom' },
   motst: 'Sargento Mardones, the President\'s bodyguard',
   seger: ['MARDONES YIELDS', 'He slaps his palm on the grass, twice.'],

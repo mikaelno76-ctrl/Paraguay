@@ -124,7 +124,7 @@ C.KALLARE = {
   krita: ['Ett kritstreck på golvet.', 'Kritan är slut.'],
   ropHjalp: ['villalba', 'Niohundra! Här uppe! Gå mot rösten!'],
   slut: [['villalba', 'Du hann. Jag hade kommit till åttahundrafyrtio.'], ['rojas', 'Luktade det vin där nere?'], ['gomez', 'Det luktade trehundra år. Jag känner det härifrån.']],
-  styrning: { pek: 'Vänster tumme går, höger tumme ser sig om. Knappen Krita sätter ett streck på golvet där du står.', tang: 'WASD eller pilarna går, musen ser sig om. Klicka för att sätta ett kritstreck på golvet där du står.' },
+  styrning: { pek: 'Vänster tumme går, höger tumme ser sig om. Knappen Krita sätter ett streck på golvet där du står.', tang: 'Pilarna går och musen ser sig om. Vänster musknapp sätter ett kritstreck på golvet där du står.' },
   efter: {
     bra: ['Presidenten håller flaskan mot ljuset och ser nöjd ut, mest med dig.', 'P: – Ni gick rätt hela vägen hem. Det gör nästan ingen första gången.'],
     fel: ['Presidenten håller flaskan mot ljuset och ser nöjd ut.', 'P: – Ni kom upp, och det är huvudsaken. Gick ni fel någon gång? Bra. Då vet ni hur det känns, och nästa gång vänder ni er om vid vägskälet.'],
@@ -185,7 +185,7 @@ C.VAKTEN = {
     'K: – Fötterna. Först.'] },
   kort: { rubrik: 'Bloom mot Mardones', text: ['En vänskapsmatch på Playa Ancha. Den som ligger har förlorat, och ingen blir skadad på riktigt.', 'I kriget är närstriden något annat, och där står ingen läkare bredvid och räknar.'],
     rad: ['Gå fram och tillbaka för att hålla avståndet. Det var det Takeda menade.', 'Blockera när han slår. Slå tillbaka när han just har slagit.', 'Varva slag, spark och grepp. Den som bara gör en sak blir läst.'],
-    pek: 'Pilarna går. Håll skölden för att blockera. Knapparna till höger slår, sparkar och greppar.', tang: 'Piltangenterna går. A slår, S sparkar, D greppar och Q blockerar.',
+    pek: 'Pilarna går. Håll skölden för att blockera. Knapparna till höger slår, sparkar och greppar.', tang: 'Pilarna går, pil ner blockerar och pil upp greppar. Vänster musknapp slår och höger sparkar.',
     start: 'Ställ upp ›', hoppa: 'Låt Bloom slippa' },
   motst: 'Sargento Mardones, presidentens livvakt',
   seger: ['MARDONES GER SIG', 'Han slår handflatan i gräset, två gånger.'],

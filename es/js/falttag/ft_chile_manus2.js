@@ -124,7 +124,7 @@ C.KALLARE = {
   krita: ['Una marca de tiza en el suelo.', 'Se acabó la tiza.'],
   ropHjalp: ['villalba', '¡Novecientos! ¡Acá arriba! ¡Vení hacia la voz!'],
   slut: [['villalba', 'Llegaste. Yo iba por ochocientos cuarenta.'], ['rojas', '¿Olía a vino ahí abajo?'], ['gomez', 'Olía a trescientos años. Lo siento desde acá.']],
-  styrning: { pek: 'El pulgar izquierdo camina, el derecho mira alrededor. El botón Tiza hace una marca en el suelo donde estás.', tang: 'WASD o las flechas caminan, el ratón mira alrededor. Haz clic para dejar una marca de tiza en el suelo donde estás.' },
+  styrning: { pek: 'El pulgar izquierdo camina, el derecho mira alrededor. El botón Tiza hace una marca en el suelo donde estás.', tang: 'Las flechas andan y el ratón mira alrededor. El botón izquierdo del ratón hace una marca de tiza en el suelo donde estás.' },
   efter: {
     bra: ['El presidente levanta la botella a contraluz y parece satisfecho, sobre todo con usted.', 'P: – Volvió sin equivocarse una sola vez. Eso no lo hace casi nadie la primera vez.'],
     fel: ['El presidente levanta la botella a contraluz y parece satisfecho.', 'P: – Subió, y eso es lo principal. ¿Se equivocó alguna vez? Bien. Entonces ya sabe cómo se siente, y la próxima se da vuelta en la encrucijada.'],
@@ -185,7 +185,7 @@ C.VAKTEN = {
     'K: – Los pies. Primero.'] },
   kort: { rubrik: 'Bloom contra Mardones', text: ['Una pelea amistosa en Playa Ancha. Pierde el que queda en el suelo, y nadie sale herido de verdad.', 'En la guerra el cuerpo a cuerpo es otra cosa, y allí no hay ningún médico al lado contando.'],
     rad: ['Avanza y retrocede para mantener la distancia. Eso quería decir Takeda.', 'Bloquea cuando él pega. Devuelve el golpe justo después de que haya pegado.', 'Alterna golpes, patadas y agarres. Al que hace una sola cosa lo leen.'],
-    pek: 'Las flechas mueven. Mantén el escudo para bloquear. Los botones de la derecha golpean, patean y agarran.', tang: 'Las flechas del teclado mueven. A golpea, S patea, D agarra y Q bloquea.',
+    pek: 'Las flechas mueven. Mantén el escudo para bloquear. Los botones de la derecha golpean, patean y agarran.', tang: 'Las flechas andan, abajo bloquea y arriba agarra. El botón izquierdo del ratón golpea y el derecho da patadas.',
     start: 'Aceptar ›', hoppa: 'Librar a Bloom' },
   motst: 'Sargento Mardones, guardaespaldas del presidente',
   seger: ['MARDONES SE RINDE', 'Golpea el pasto con la palma, dos veces.'],

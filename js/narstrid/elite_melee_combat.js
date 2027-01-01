@@ -190,14 +190,14 @@ window.EliteMelee = window.EliteMelee || {};
             this._keyHandler = (e) => {
                 if (!this.active) return;
                 const c = e.code;
-                if (c === 'ArrowLeft' || c === 'ArrowRight' || c === 'ArrowDown') e.preventDefault();
+                if (/^Arrow/.test(c)) e.preventDefault();
                 if (c === 'ArrowLeft') this._held.left = true;
                 else if (c === 'ArrowRight') this._held.right = true;
                 else if (c === 'KeyQ' || c === 'ArrowDown') this._held.block = true;
                 else if (e.repeat) return; // håller man in A ska det inte bli kulspruta
                 else if (c === 'KeyA') this.performAttack('punch');
                 else if (c === 'KeyS') this.performAttack('kick');
-                else if (c === 'KeyD') this.performAttack('grapple');
+                else if (c === 'KeyD' || c === 'ArrowUp') this.performAttack('grapple');
                 else if (c === 'KeyX') this.performAttack('fatality');
                 else if (c === 'KeyR' && this.phase === 'over') this.restartGauntlet();
             };
