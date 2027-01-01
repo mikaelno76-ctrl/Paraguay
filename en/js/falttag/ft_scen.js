@@ -511,6 +511,121 @@ FT.SCEN.avay = {
   nasta: {}
 };
 
+// ═══════════════ LOMAS VALENTINAS, 21–27 december 1868 ═══════════════
+/* Slaget har två stormningar med några dagar emellan. Tur 1–5 är den 21 december: brasilianarna från norr, och Andrade Neves ryttare mot Potrero Mármol
+   i öster. Inför tur 6 kommer uppehållet (uppehall): brevet på julafton, och spelaren hinner med två av fyra saker. Tur 6 är bombardemanget den 25 (bomb),
+   och från tur 8, den 27, kommer argentinare och uruguayaner över Pikysyry i söder.
+   De förband som kom undan vid Avay står med i linjen (veteraner, K.FORARBETE i ft_krig.js). Utan dem är linjen tunn, som i verkligheten.
+   Pojkarna från Cerro León är historia. De blir aldrig förband som spelaren flyttar. Kartan är förenklad och förbandsnumren är ungefärliga. */
+var VET_PLATS = { inf: [[7, 6], [10, 6], [5, 6], [12, 6], [9, 8], [8, 12], [12, 12], [4, 7]], art: [[10, 7], [6, 7]], cav: [[12, 8], [6, 9], [15, 9]] };
+FT.SCEN.lomas = {
+  id: 'lomas', kort: 'The headquarters on the hill of Itá Ybaté is the last thing standing between the allies and Asunción. Hold it for seven days.', namn: 'Lomas Valentinas', datum: '21–27 December 1868', plats: 'the hill of Itá Ybaté, south of Villeta', befal: 'lopez', befalNamn: 'Marshal Francisco Solano López',
+  hist: 'The long trench along the Pikysyry stream faced south, and Caxias came from the north. On 21 December 1868 López had his brother, his brother-in-law and the bishop shot, accused of treason. The same day, at three in the afternoon, the Brazilians stormed Itá Ybaté in two columns. They took the first line and got almost all the way, but no further. On Christmas Eve the allies demanded that López surrender. He said no. On Christmas Day 46 guns fired on the hill, and on the 27th came the last attack, now with Argentines and Uruguayans. López rode away with a few men. Among those who stayed there were women, and boys of twelve and thirteen.',
+  uppdrag: 'Hold the headquarters on Itá Ybaté for twelve turns. The northern trench and the road through Potrero Mármol count too: hold all three with almost half your strength left and it is a brilliant victory.',
+  tips: 'They come from the north on the 21st and from every side on the 27th. If you lose the road in the east, nobody can refill ammunition. Save something for the south, and use the days in between well.',
+  turer: 12, forst: 'py', borja: [9, 7], prestige: { py: 50, al: 120 }, dagar: { 1: '21 Dec', 6: '25 Dec', 8: '27 Dec' },
+  karta: [
+    '..p......m....p..mmm',
+    '.p...ll......p...mmm',
+    '...p.ll....p.....mm.',
+    '..p.......p....p....',
+    'm.....p......p......',
+    '.p...p...p.......m..',
+    'm...tttttttttt..mmm.',
+    '.p..l..c.....l..mmm.',
+    'p...l....l...l......',
+    '....l..llfll.l......',
+    '.p...l...c..l.....p.',
+    'p......p......p..pmm',
+    '...tttttttttttt..mmm',
+    'aaaaaaaaaaaaaaaaaaaa',
+    '..p....p....p...p...',
+    '.....p......p....p..'],
+  vagar: [[[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 6]], [[9, 9], [9, 10], [9, 11], [9, 12]], [[9, 9], [10, 9], [11, 9], [12, 9], [13, 9], [14, 9], [15, 9], [16, 9], [17, 9], [18, 9], [19, 9]]],
+  etiketter: [[5, 0, 'CUMBARITY', 1], [3, 13, 'ARROYO PIKYSYRY', 1], [19, 8, 'To Cerro León', 1], [8, 0, 'From Villeta', 1]],
+  mal: [
+    { id: 'hog', q: 9, r: 9, namn: 'Headquarters', agare: 'py', v: 50 },
+    { id: 'grav', q: 8, r: 6, namn: 'Northern trench', agare: 'py', v: 30 },
+    { id: 'vag', q: 17, r: 9, namn: 'Potrero Mármol', agare: 'py', v: 30, egen: { ammo: true, hall: 'The road east is held', taget: 'The road east is closed', kort: 'Hold the road. The cattle, the wagons and the reinforcements from Cerro León come this way.', tillbaka: 'The allies have closed the road east. Take it back.', forlust: 'No one can resupply ammunition.', slut: 'The road through Potrero Mármol was lost' } }],
+  enheter: [
+    // Norra graven
+    ['inf_py', 'Batallón de Rifleros', 8, 6, { exp: 150, str: 8, grav: 1 }], ['inf_py', 'Batallón 6', 6, 6, { str: 7, grav: 1 }], ['inf_py', 'Batallón 23', 11, 6, { str: 7, grav: 1 }], ['inf_py', 'Batallón de Marina', 9, 6, { str: 7, grav: 1 }],
+    ['hart_py', 'The Whitworth gun', 9, 7, { str: 6, grav: 1 }], ['art_py', 'Batería Itá Ybaté', 7, 7, { str: 7, grav: 1 }],
+    // Kring högkvarteret och längs Pikysyry
+    ['inf_py', 'Batallón 46', 9, 9, { str: 6, grav: 1 }], ['cav_py', 'Acá Verá', 10, 9, { exp: 150, str: 8, res: true }],
+    ['inf_py', 'Batallón 18', 6, 12, { str: 6, grav: 1 }], ['inf_py', 'Batallón 27', 10, 12, { str: 6, grav: 1 }], ['art_py', 'Batería Pikysyry', 9, 11, { str: 6 }],
+    ['cav_py', 'Regimiento 20', 17, 9, { str: 6 }],
+    // Jacinto Machado Bittencourts kolonn (höger) och José Luís Mena Barretos (vänster)
+    ['inf_br', '1º de Linha', 7, 3, { str: 9 }], ['inf_br', '13º de Linha', 8, 3, { str: 9 }], ['inf_br', '8º de Linha', 6, 3, { str: 9 }], ['inf_br', '16º de Linha', 8, 1, { str: 9 }],
+    ['inf_br', '11º de Linha', 11, 3, { str: 9 }], ['inf_br', '36º Voluntários', 12, 3, { str: 9 }], ['inf_br', '40º Voluntários', 10, 2, { str: 8 }],
+    ['art_br', 'Mallet I', 5, 2, { str: 9, exp: 100 }], ['art_br', 'Mallet II', 6, 2, { str: 9, exp: 100 }], ['art_br', 'Battery 3', 12, 1, { str: 8 }],
+    ['cav_br', 'Câmara\'s horsemen', 14, 3, { str: 8, exp: 100 }], ['cav_br', '6º Cavalaria', 10, 0, { str: 8, res: true }]],
+  forst_trupper: [
+    { tur: 2, sida: 'al', text: 'Andrade Neves is riding round in the east, towards the cattle in Potrero Mármol!', visa: 'vag', enheter: [
+      ['cav_br', '3º Cavalaria', 18, 3, { str: 8, mot: 'vag' }]] },
+    { tur: 3, sida: 'al', text: 'Fresh battalions advance from Villeta.', enheter: [
+      ['inf_br', '2º de Linha', 7, 0, { str: 8 }], ['inf_br', '10º de Linha', 9, 0, { str: 8 }]] },
+    { tur: 8, sida: 'al', text: 'The Argentines and the Uruguayans are crossing the Pikysyry in the south!', visa: 'hog', enheter: [
+      ['inf_ar', 'Córdoba', 7, 15, { str: 9 }], ['inf_ar', 'Santa Fe', 9, 15, { str: 9 }], ['inf_ar', '4º de Línea', 11, 15, { str: 9 }], ['inf_ar', '5º de Línea', 13, 15, { str: 9 }], ['inf_uy', 'The Uruguayans', 5, 15, { str: 7 }], ['art_ar', 'The Argentine battery', 8, 15, { str: 8 }]] },
+    { tur: 9, sida: 'al', text: 'Cavalry is heading for Potrero Mármol again. The ring is closing!', visa: 'vag', enheter: [
+      ['cav_br', '1º Cavalaria', 18, 3, { str: 8, mot: 'vag' }], ['cav_ar', 'Regimiento 3', 19, 15, { str: 7, mot: 'vag' }]] }],
+  ai: { al: { stans: 'anfall', mod: 1.4 }, py: { stans: 'forsvar' } },
+  // De som kom undan vid Avay: [[namn, typ, styrka, omgångar]] → förband i linjen. Gevären från Cerrito följer med om det finns patroner kvar.
+  veteraner: function (l) {
+    var n = { inf: 0, art: 0, cav: 0 }, till = [];
+    (l || []).forEach(function (v) { var kl = FT.TYP[v[1]].kl; if (!n.hasOwnProperty(kl) || !VET_PLATS[kl][n[kl]]) return; var p = VET_PLATS[kl][n[kl]++], o = { str: Math.max(2, Math.min(10, v[2])), exp: v[0] === 'Batallón 40' || v[0] === 'Acá Carayá' ? 250 : 100, grav: 1 }; if (v[1] === 'spe_py') o.ammo = Math.max(1, v[3] || 1); if (v[0] === 'Batallón 40') o.karna = 'bat40'; if (v[0] === 'Acá Carayá') o.karna = 'carayá'; till.push([v[1], v[0], p[0], p[1], o]); });
+    return till;
+  },
+  // Den lilla skaran som följde Caballero i verkligheten
+  skaran: [['Acá Carayá', 'cav_py', 4]],
+  prova: { av: 'Try it with the corps from Avay saved', pa: '✓ The corps from Avay stands in the line', annars: function () { return { till: FT.SCEN.lomas.veteraner(FT.SCEN.lomas.skaran) }; }, med: function () { return { till: FT.SCEN.lomas.veteraner([['Batallón 40', 'inf_py', 8], ['Batallón 12', 'inf_py', 7], ['Batallón 13', 'inf_py', 7], ['Batallón 24', 'inf_py', 7], ['Batallón 3', 'inf_py', 8], ['Batallón 38', 'inf_py', 8], ['Acá Carayá', 'cav_py', 8], ['Regimiento 13', 'cav_py', 7], ['Batería Caballero', 'art_py', 7]]) }; } },
+  seger: { sida: 'py', typ: 'hall', slut: [[1, 'seger']] },
+  vader: { 4: 'regn', 6: 'klart' }, skyfall: 2,
+  bomb: { tur: 6, sida: 'al', runt: [9, 9, 6], text: 'Christmas Day. Forty-six guns open fire on the hill.' },
+  uppehall: {
+    tur: 6, antal: 2, rubrik: 'Christmas Eve 1868',
+    text: ['The assault is over. The allies pull back to Cumbarity to put their ranks in order. In the dark Caballero and Valois Rivarola have retaken the trench with what was left of the escort.',
+      'At seven in the morning a white flag comes. The letter says that López must lay down his arms within twelve hours. At three he sends his answer: no. Nobody asked you.',
+      'People have come from Cerro León, Caapucú and Ypoá. Some are old, some are barely healed, and many are boys of twelve or thirteen in caps that are too big.',
+      'You have time for two things before the guns begin.'],
+    val: [
+      { id: 'pojkar', namn: 'Send the boys and the wounded away', text: 'They leave tonight, east towards Cerro León. One of the battalions goes with them to carry.' },
+      { id: 'grav', namn: 'Dig', text: 'Deeper trenches for everyone, in the south too. It helps against the bombardment.' },
+      { id: 'kanon', namn: 'Fetch the guns between the lines', text: 'They were left behind on the 21st. One more battery, if you make it in time.' },
+      { id: 'vag', namn: 'Hold the road east', text: 'The people from Ypoá build a rampart across the road in Potrero Mármol.' }],
+    gor: function (G, v) {
+      function har(x) { return v.indexOf(x) >= 0; }
+      var plats = [[7, 2], [8, 2], [9, 2], [6, 2], [10, 2], [11, 2], [5, 3], [12, 2], [4, 2], [13, 3], [7, 0], [9, 0], [11, 0], [6, 0]], kan = [[5, 1], [6, 1], [5, 2], [12, 1]], ry = [[14, 2], [15, 2], [3, 2], [14, 0], [15, 0]], i = 0, k = 0, c = 0, egna = [];
+      G.enh.forEach(function (u) { if (!u.alive) return; u.supp = 0; u.nere = u.ligger = false; u.moved = u.fired = false; if (u.sida === 'al' && u.T.mt !== 3) { G.at[u.r * G.W + u.q] = null; u.q = u.r = -9; } else egna.push(u); });
+      G.enh.forEach(function (u) { if (!u.alive || u.sida !== 'al' || u.T.mt === 3) return; var p = u.T.kl === 'art' ? kan[k++ % kan.length] : u.T.kl === 'cav' ? ry[c++ % ry.length] : plats[i++ % plats.length]; FT.stall(G, u, p[0], p[1], true); u.str = Math.min(10, u.str + 2); u.ammo = u.T.ammo; u.ent = 0; u.mot = null; });
+      G.mal.forEach(function (m) { m.agare = 'py'; });      // graven togs tillbaka i mörkret, och ryttarna i öster red hem med boskapen
+      if (har('grav')) G.djupt = 'py';
+      egna.forEach(function (u) { u.str = Math.min(10, u.str + 1); if (!u.T.rep) u.ammo = u.T.ammo; u.ent = Math.max(u.ent, Math.min(FT.maxEnt(G, u), (FT.terr(G, u.q, u.r).ent || 0) + (har('grav') ? 3 : 0))); });
+      FT.nyEnhet(G, ['inf_py', 'The people from Cerro León', 9, 10, { str: 6 }]); if (!har('pojkar')) FT.nyEnhet(G, ['inf_py', 'The people from Caapucú', 7, 11, { str: 6 }]);
+      if (har('kanon')) FT.nyEnhet(G, ['art_py', 'The recovered guns', 8, 7, { str: 7, grav: 1 }]);
+      if (har('vag')) { var w2 = G.at[9 * G.W + 17]; if (w2) FT.stall(G, w2, 16, 10); var y = FT.nyEnhet(G, ['inf_py', 'The people from Ypoá', 17, 9, { str: 7 }]); y.ent = 4; }
+    } },
+  efterTur: function (G) { var h = G.mal[0]; G.utanHog = h.agare === 'py' ? 0 : (G.utanHog || 0) + 1; },
+  dom: function (G, helTur, x) {
+    var h = G.mal[0].agare === 'py', gr = G.mal[1].agare === 'py', v = G.mal[2].agare === 'py', s = FT.styrka(G, 'py') / G.start.py;
+    if (!x.levP) return 'nederlag';
+    if (!x.levE) return s >= 0.45 ? 'lysande' : 'seger';
+    if (!helTur) return null;
+    if (!h && G.tur !== G.scen.uppehall.tur - 1 && (G.utanHog || 0) >= 1) return v && s >= 0.25 ? 'taktisk' : 'nederlag';      // två turer i följd utan högkvarteret: det är över
+    if (G.tur < G.scen.turer) return null;
+    if (!h) return v && s >= 0.25 ? 'taktisk' : 'nederlag';
+    if (gr && v && s >= 0.45) return 'lysande';
+    return gr || v ? 'seger' : 'taktisk';
+  },
+  malText: function (G) { var n = G.mal.filter(function (m) { return m.agare === 'py'; }).length; return '⚑ ' + n + '/3' + (G.mal[0].agare === 'py' ? '' : ' · the headquarters is taken!'); },
+  efter: {
+    lysande: 'On the evening of 27 December it is quiet around Itá Ybaté. The trench holds, the road is open, and Caxias counts his dead for the third time in a month. In Rio de Janeiro someone begins to ask what the war is for.',
+    seger: 'The hill holds. Around it there is hardly anyone who is not wounded. The allies pull back towards Villeta, and the road to Asunción is still closed.',
+    taktisk: 'At dusk what is left of the army walks east, towards Cerro León. Nobody gave the order, and nobody stopped them. López has already ridden off.',
+    nederlag: 'The ring closed, just as on 27 December 1868. López rode away with a few. The others had no horses.' },
+  nasta: {}
+};
+
 // ═══════════════ FÄLTTÅGSTRÄDET ═══════════════
 // hyp = hypotetiskt slag, efter = vilket slag det grenar ut från, krav = vad som låser upp det
 FT.KAMPANJ = [
@@ -554,7 +669,7 @@ FT.KAMPANJ = [
     { id: 'ytororo' },
     { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Victory at Ytororó', namn: 'The trap at Villeta' },
     { id: 'avay' },
-    { id: 'lomas', namn: 'Lomas Valentinas (Itá Ybaté)', datum: '21–27 Dec 1868', text: 'Seven days\' fighting over López\'s headquarters. The army is crushed, and López escapes with a handful of horsemen.' },
+    { id: 'lomas' },
     { id: 'h_asuncion', hyp: true, efter: 'lomas', krav: 'Victory at Lomas Valentinas', namn: 'The defence of Asunción', text: 'In reality the capital fell without a fight. Here the allied army has to take it street by street.' }] },
   { ar: '1869–1870', rubrik: 'The Cordillera', noder: [
     { id: 'piribebuy', namn: 'Piribebuy', datum: '12 Aug 1869', text: 'The provisional capital is stormed by the Count of Eu.' },
