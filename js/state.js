@@ -108,7 +108,7 @@ const DEFAULT_STATE = {
             desc: "Brasiliansk provins med rika krutförråd."
         },
         matogrosso_sur: {
-            name: "Mato Grosso del Sur (Paraguayanskt 1864!)", owner: "PAR", garrison: 200, fort: 1,
+            name: "Landet norr om Apa (omtvistat 1864)", owner: "PAR", garrison: 200, fort: 1,
             resources: "Boskap & Yerba Mate (+45 Varor)", unrest: "Guaraní/Guaicurú-spejare",
             desc: "Omtvistat gränsområde mellan Río Apa och Río Miranda."
         },

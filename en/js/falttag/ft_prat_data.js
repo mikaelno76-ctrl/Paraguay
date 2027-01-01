@@ -24,7 +24,7 @@ D.mitre = {
     { lage: 'Mitre lights a cigar and waits. It is you who asked for the conversation. Where do you begin?',
       val: [
         { t: 'With the blood: enough of it has flowed, on both sides.', e: { v: 1 }, svar: 'Mitre nods slowly. He too has written letters to mothers. "That is true," he says. "But we have known that all along, you and I."' },
-        { t: 'With Tuyutí: the National Guard of Buenos Aires lost every third man there, in a single morning.', e: { v: 2 }, svar: 'The cigar stops halfway to his mouth. "You have counted my dead," says Mitre. "So have I. I know their names."' },
+        { t: 'With Tuyutí: the Argentines lost some six hundred men there, in a single afternoon.', e: { v: 2 }, svar: 'The cigar stops halfway to his mouth. "You have counted my dead," says Mitre. "So have I. I know their names."' },
         { t: 'With the blame: it was Brazil that began it, in Uruguay.', e: { v: -1 }, svar: 'Mitre looks away towards his own lines. This he has heard before, and answered before. "It was you who took Corrientes, Marshal."' }] },
     { lage: '"Before you say more," says Mitre, "you should know one thing. There is a paper with my signature on it. It has been in the English newspapers, so you have surely read it." He does not say what is in it.',
       val: [
@@ -36,7 +36,7 @@ D.mitre = {
         { t: 'The provinces: in Mendoza and La Rioja they are already saddling their horses against Buenos Aires\'s war.', e: { v: 2 }, svar: '"You are well informed," says Mitre. He does not touch the glass. "Every regiment I have here is missing at home."' },
         { t: 'The money: every month Argentina borrows more from the bankers in Rio. Who owns the country when the war is over?', e: { v: 2 }, svar: 'Mitre turns the glass between his fingers. "Brazil pays, and whoever pays decides," he says in a low voice. "Do you not think I have had that thought?"' },
         { t: 'Honour: Paraguay\'s army is unbeaten in the field, and he knows it.', e: { v: -1 }, svar: '"Tuyutí," is all Mitre says. He does not need to say more.' },
-        { t: 'His greatness: only a man like Mitre is great enough to make peace.', e: { v: -1 }, svar: '"Marshal," says Mitre kindly, "I have translated Dante. I recognise a fine verse when I hear one."' }] },
+        { t: 'His greatness: only a man like Mitre is great enough to make peace.', e: { v: -1 }, svar: '"Marshal," says Mitre kindly, "I am translating Dante. I recognise a fine verse when I hear one."' }] },
     { lage: 'The shadows have grown long. Mitre asks what you actually have to offer.',
       val: [
         { t: 'The borders: Misiones and the Chaco can be talked about, the day Argentina speaks for itself.', e: { v: 2 }, svar: 'Mitre leans forward. This is the first time anyone has mentioned anything concrete. "The day," he repeats. "You choose your words well."' },
@@ -77,7 +77,7 @@ D.mitre = {
   },
   // ── det fria samtalet ──
   system: 'You play Bartolomé Mitre, President of Argentina and commander-in-chief of the allied armies, on 12 September 1866 in the palm grove of Yataytí Corá between the lines in Paraguay. The President of Paraguay, Marshal Francisco Solano López, has asked for the conversation. The player speaks as López.\n' +
-    'Answer only as Mitre, in English, in two to five sentences. You are courteous, cultured, dry and a little tired. You are a historian and have translated Dante. You wear a plain coat and an old hat and smoke a cigar. You may write in a short gesture in brackets.\n' +
+    'Answer only as Mitre, in English, in two to five sentences. You are courteous, cultured, dry and a little tired. You are a historian and are translating Dante. You wear a plain coat and an old hat and smoke a cigar. You may write in a short gesture in brackets.\n' +
     'What you know but do not say straight out: you have signed the treaty of the alliance of 1 May 1865. In article 6 Argentina, Brazil and Uruguay promise never to negotiate or make peace separately, and that the war continues until López\'s government is gone. The Emperor of Brazil has forbidden his generals even to speak with López. You came all the same. Early in the conversation you mention once only, in passing, that there is "a paper with my signature on it" that binds you. You do not explain what is in it unless the Marshal asks.\n' +
     'What weighs on you: the losses (the National Guard of Buenos Aires at Tuyutí), the rebellions smouldering in the provinces, the debts to the bankers in Rio, that Brazil is growing too strong by the river, and what posterity will write about you.\n' +
     'What makes you hard: threats, ultimatums, blame, flattery and every attempt to make you break your word.\n' +
@@ -240,7 +240,7 @@ D.sandebud = { titel: 'The envoy', scen: 'kansli', turer: 5, lander: {
   peru: sb('Peru', 'Don Manuel Ugarte', 'Peru has recently fought Spain over the Chincha Islands and fears that the crowns of Europe and the Empire of Brazil will settle the continent between them. Peru protested openly against the secret treaty of the Triple Alliance.', 'a league of the republics of America, and respect for the fact that Peru has already protested against the treaty of the alliance',
     'Don Manuel puts his hat on the table and waits. "My government protested against the secret treaty," he says. "It cost us nothing. Now you want it to cost us something."', [
     { lage: 'He wants to know why Peru should care about a war on the other side of the Andes.', val: [
-      { t: '"The treaty divides a country between three neighbours. What is done to us today can be done to any republic tomorrow."', e: { v: 2 }, svar: 'Don Manuel nods slowly. "That is almost word for word what our foreign minister wrote," he says. "Go on."' },
+      { t: '"The treaty draws our borders without asking us. What is done to us today can be done to any republic tomorrow."', e: { v: 2 }, svar: 'Don Manuel nods slowly. "That is almost word for word what our foreign minister wrote," he says. "Go on."' },
       { t: '"Paraguay will win this war. Whoever stands on the right side now will have his reward."', e: { v: -1 }, svar: '"You have lost your fleet," he says kindly. "Let us talk like adults."' },
       { t: '"Peru is the largest republic on the continent. Your words weigh more than our guns."', e: { v: 0 }, svar: '"You flatter us," he says. "That usually means somebody wants something expensive."' }] },
     { lage: 'He asks what Paraguay can give in return.', val: [
@@ -277,7 +277,7 @@ D.sandebud = { titel: 'The envoy', scen: 'kansli', turer: 5, lander: {
       { t: '"He is not what the war is about."', e: { v: 1 }, svar: '"That is what he says himself," says the Father. "But perhaps you are right all the same."' }] },
     { lage: 'He is to leave at dawn. He asks what he is to carry with him.', val: [
       { t: '"A letter to every capital along the Pacific, with the same question: who will mediate, if not we?"', e: { v: 2 }, svar: '"Four letters," he says, counting on his fingers. "I can write those before Mass."' },
-      { t: '"A promise that Ecuador will break with Brazil."', e: { v: -1 }, svar: '"We sell cocoa to Brazil," he says. "Promises that starve people do not hold."' },
+      { t: '"A promise that Ecuador will break with Brazil."', e: { v: -1 }, svar: '"We live on our cocoa and our ports," he says. "Promises that starve people do not hold."' },
       { t: '"Your prayers."', e: { v: 1 }, svar: '"Those you already have," he says. "They cost nothing, and you know it."' }] }]),
   chile: sb('Chile', 'Ignacio Rojas', 'Chile controls the Pacific ports, has recently fought Spain together with Peru and does not want to be the last to know what is happening. Chile is businesslike: trade, harbour dues and a balance against Argentina.', 'trade through Valparaíso, and that Argentina does not grow too strong on the other side of the Andes',
     'The courier from Santiago stays by the door. "The consul wants to know two things," he says. "What you have said to Lima. And what is different about what you are saying to us."', [

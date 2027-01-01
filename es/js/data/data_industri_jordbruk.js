@@ -148,7 +148,7 @@ window.DataIndustriJordbruk = {
             requiredTech: 'state_estancias',
             buildCost: { gold: 120, yerba: 40 },
             monthlyOutput: { food: 120, manpower: 25, gold: 20 },
-            desc: 'Enormes rodeos con decenas de miles de vacunos y caballos en Mato Grosso del Sur y Misiones que dan al ejército carne fresca y remontas.'
+            desc: 'Enormes rodeos con decenas de miles de vacunos y caballos en la tierra en disputa al norte del Apa y en Misiones que dan al ejército carne fresca y remontas.'
         },
         chacras_mandioca: {
             id: 'chacras_mandioca',
@@ -172,7 +172,7 @@ window.DataIndustriJordbruk = {
             requiredTech: null,
             buildCost: { gold: 110, yerba: 20 },
             monthlyOutput: { yerba: 80, gold: 15 },
-            desc: 'Yerba mate de Misiones y de Mato Grosso del Sur. El principal producto de exportación de la República y fuente de mercancías y oro.'
+            desc: 'Yerba mate de Misiones y de los montes al norte del Apa. El principal producto de exportación de la República y fuente de mercancías y oro.'
         },
         mechanized_estancia: {
             id: 'mechanized_estancia',

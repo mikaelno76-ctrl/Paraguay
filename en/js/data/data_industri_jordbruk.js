@@ -148,7 +148,7 @@ window.DataIndustriJordbruk = {
             requiredTech: 'state_estancias',
             buildCost: { gold: 120, yerba: 40 },
             monthlyOutput: { food: 120, manpower: 25, gold: 20 },
-            desc: 'Enormous herds of tens of thousands of cattle and horses in Mato Grosso del Sur and Misiones that supply the army with fresh meat and remounts.'
+            desc: 'Enormous herds of tens of thousands of cattle and horses in the disputed land north of the Apa and in Misiones that supply the army with fresh meat and remounts.'
         },
         chacras_mandioca: {
             id: 'chacras_mandioca',
@@ -172,7 +172,7 @@ window.DataIndustriJordbruk = {
             requiredTech: null,
             buildCost: { gold: 110, yerba: 20 },
             monthlyOutput: { yerba: 80, gold: 15 },
-            desc: 'Yerba mate from Misiones and Mato Grosso del Sur. The Republic\'s most important export and a source of goods and gold.'
+            desc: 'Yerba mate from Misiones and from the forests north of the Apa. The Republic\'s most important export and a source of goods and gold.'
         },
         mechanized_estancia: {
             id: 'mechanized_estancia',

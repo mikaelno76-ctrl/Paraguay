@@ -129,7 +129,7 @@ function bladen(M) {
   if (K) K.NODER.forEach(function (n) { if (n.typ === 'slag' && res[n.id] && rader.length < 8) rader.push({ t: K.info(n.id).namn + (n.ym ? ', ' + n.ym[0] : ''), n: { lysande: 3, seger: 5, taktisk: 8, nederlag: 12 }[res[n.id]] }); });
   if (rader.length < 3) rader = [{ t: 'Tuyutí, 1866', n: 12 }, { t: 'Curupayty, 1866', n: 3 }, { t: 'Humaitá, 1868', n: 9 }, { t: 'Ytororó, 1868', n: 10 }, { t: 'Avay, 1868', n: 12 }, { t: 'Lomas Valentinas, 1868', n: 12 }];
   return [
-    { rubrik: 'To His Majesty the Emperor', text: ['Lists, drawn up by officers of the army of the Republic of Paraguay.', 'Handed over by the Marshal, the Duke of Caxias, January 1869.'] },
+    { rubrik: 'To His Majesty the Emperor', text: ['Lists, drawn up by officers of the army of the Republic of Paraguay.', 'Handed over by the Marshal, the Marquis of Caxias, January 1869.'] },
     { rubrik: 'Fallen', rader: rader },
     { rubrik: 'Dead in the camps', rader: [{ t: 'The cholera, 1867', n: res.koleran === 'lysande' || res.koleran === 'seger' ? 4 : 11 }, { t: 'The starvation at Humaitá, 1868', n: 9 }, { t: 'During the retreat, 1868', n: 7 }] },
     { rubrik: 'Under arms, January 1869', rader: [{ t: 'Men, 16 to 59 years', n: 3 }, { t: '60 years and older', n: 8 }, { t: 'Boys, 13 to 15 years', n: 11 }, { t: '12 years and younger', n: 9 }] },

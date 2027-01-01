@@ -350,7 +350,7 @@ function rita(M, c, S) {
 
 var SAGA = {
   id: 'typen', titel: 'Den skumma typen i hamnen', start: 'kaj', noder: NODER,
-  intro: ['December 1868. I hamnen i Asunción finns en man som kallar sig Don Nadie, herr Ingen. Han säger att han vet vilka i palatsvakten som tvivlar.', 'Teniente Rojas sköter snacket. Du avgör vad som är sant.'],
+  intro: ['December 1868. Asunción är utrymt sedan i februari, men i hamnen finns en man kvar som kallar sig Don Nadie, herr Ingen. Han säger att han vet vilka i palatsvakten som tvivlar.', 'Teniente Rojas sköter snacket. Du avgör vad som är sant.'],
   hjalp: ['Varje fråga kostar en säck yerba som annars hade gått till soldaterna.', 'Han ljuger om hälften. Lyssna på vad han säger om kriget: det var du själv med om.', 'Tre riktiga namn är målet. Ett falskt namn är värre än inget.'],
   rad: function (S) { return 'Soldaternas yerba: ' + S.yerba + ' av 6 säckar' + (S.gratis ? ' · från Cuyo: ' + S.gratis : ''); },
   init: function (S, M) {

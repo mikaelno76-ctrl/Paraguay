@@ -251,7 +251,7 @@ window.DataTrupper = {
         // ==================== PARAGUAY RESEARCHBARA ====================
         par_residentas: {
             id: 'par_residentas',
-            name: 'Batallón Las Residentas',
+            name: 'Las Residentas',
             faction: 'PAR',
             availableFromStart: false,
             requiredTech: 'womens_agrarian_brigades',
@@ -267,7 +267,7 @@ window.DataTrupper = {
                 cohesion: 70, moraleBase: 82, experienceGain: 10,
                 foodConsumptionPerMonth: 10
             },
-            desc: 'Women defenders and militia. High morale in the homeland.'
+            desc: 'The women who followed the army. They cooked, carried and nursed, and defended themselves when the camp was attacked. Units next to them get back some of their wounded every round.'
         },
         par_whitworth_battery: {
             id: 'par_whitworth_battery',

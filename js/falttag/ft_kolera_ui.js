@@ -170,7 +170,7 @@ Mo.spel.kolera = function (opt) {
     rader.push('Det var vattnet vid ' + P.kort + '. ' + (G.orsak === 'sjukhus' ? 'Sjukhusets slaskgrop låg några steg från brunnen.' : G.orsak === 'latrin1' ? 'Latrinen låg på strandbrinken ovanför, och allt rann ner i bäcken.' : 'Latrinen låg i vassen vid lagunens kant.') + ' ' + K.kompNamn(G.mate).replace(/^./, function (x) { return x.toUpperCase(); }) + ' drack samma vatten och klarade sig, för att sergeant ' + K.komp(G, G.mate).serg + ' bara tillät kokhet maté.');
     if (b.sjalv) rader.push('Du såg det innan Capitana Gómez hade hunnit räkna färdigt, på dag ' + b.dag + '.'); else if (b.dag) rader.push('Capitana Gómez räknade ut det åt dig. Då hade det gått ' + (K.sagtDag(G) - 1 === 1 ? 'en dag' : K.sagtDag(G) - 1 + ' dagar') + '.'); else rader.push(G.flyttat ? 'Lägret flyttade ifrån det, utan att någon förstod vad det var man flyttade ifrån förrän efteråt.' : 'Ingen gjorde något åt det. Koleran tog slut först när den inte hade fler att ta.');
     if (G.tjara) rader.push('Tjärtunnorna brann i ' + (G.tjara === 1 ? 'en dag' : G.tjara + ' dagar') + '. De gjorde ingen skillnad.');
-    rader.push('I verkligheten kom koleran till båda sidors läger våren 1867. Att den sprids med vattnet hade John Snow visat i London 1854, men få läkare trodde honom ännu.');
+    rader.push('I verkligheten kom koleran till båda sidors läger från slutet av mars 1867. Att den sprids med vattnet hade John Snow visat i London 1854, men få läkare trodde honom ännu.');
     vald = null; panelen(); rull.innerHTML = ''; fot.innerHTML = '';
     M.klar({ grad: b.grad, rubrik: b.grad === 'nederlag' ? 'Lägret töms' : 'Koleran har lämnat lägret', rader: rader, data: { lost: b.lost, sjalv: b.sjalv, doda: b.doda } });
     void rap;
@@ -252,7 +252,7 @@ Mo.spel.kolera = function (opt) {
   }
   var def = {
     id: 'kolera', titel: 'Koleran',
-    intro: ['Våren 1867. Koleran har kommit till lägret vid Paso Pucú, och ingen vet varför folk dör. Överläkaren säger att det är dålig luft från esteron.', 'Capitana Gómez tror inte på luften. Hon för bok över vilka som insjuknar, och hon behöver din hjälp att se mönstret.', 'Betyget är hur många som vaknar när det är över. Varje dag du väntar kostar liv.'],
+    intro: ['April 1867. Koleran har kommit till lägret vid Paso Pucú, och ingen vet varför folk dör. Överläkaren säger att det är dålig luft från esteron.', '"Det är april", säger Capitana Gómez. "Här betyder det höst, och nätterna blir kalla. Men luften är densamma som i mars."', 'Capitana Gómez tror inte på luften. Hon för bok över vilka som insjuknar, och hon behöver din hjälp att se mönstret.', 'Betyget är hur många som vaknar när det är över. Varje dag du väntar kostar liv.'],
     hjalp: ['Tryck på ett kompani för att se hur det mår. Gómez hinner fråga ut ' + (tek.hygien ? 'tre' : 'två') + ' kompanier om dagen.', 'Tryck på en vattenplats, en latrin eller sjukhuset för att sätta arbetslagen i arbete. Du har två arbetslag om dagen.', 'Siffran i färg bredvid kompaniets nummer är hur många som är sjuka just nu.', 'Se efter vart vattenbärarna går, och åt vilket håll bäcken rinner.'],
     init: function (m) {
       M = m;

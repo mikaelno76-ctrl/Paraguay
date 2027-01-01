@@ -438,7 +438,7 @@ B.KVITTO = {
   ramon: { vakt: 'If it must be done.', lucka: 'The hatches are mine.', ankare: 'I\'ll lend a hand at the bars.', roder: 'I\'ll hold the wheel.', folj: 'I\'m with you.', vanta: 'I\'ll wait.' },
   kai: { vakt: 'He\'ll never see me.', lucka: 'I\'ll run.', ankare: 'I\'m already there.', roder: 'The stern, in two breaths.', folj: 'Like a shadow.', vanta: 'Still as an island.' },
   toro: { vakt: 'That one I\'ll lift over the rail.', lucka: 'I\'ll sit on it.', ankare: 'Give me the bars.', roder: 'The wheel. I\'ve never held one.', folj: 'You go first.', vanta: 'I can wait. Not for long.' },
-  practico: { vakt: 'I\'m a pilot, not a butcher. But yes.', lucka: 'I\'ll hold it.', ankare: 'I know how the pawl sits.', roder: 'The helm is mine.', folj: 'After you.', vanta: 'I\'ll bide my time.', svara: 'Tudo bem! Foi só o gato. (All\'s well. It was only the cat.)' }
+  practico: { vakt: 'I\'m a pilot, not a butcher. But yes.', lucka: 'I\'ll hold it.', ankare: 'I know how the pawl sits.', roder: 'The helm is mine.', folj: 'After you.', vanta: 'I\'ll bide my time.', svara: 'Não foi nada! Foi só o gato. (All\'s well. It was only the cat.)' }
 };
 B.kvitto = function (id, typ) { return (B.KVITTO[id] || {})[typ] || ''; };
 // Uppdraget till AI:n som tolkar en egen order

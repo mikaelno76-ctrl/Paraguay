@@ -707,7 +707,7 @@ function slutSkarm(typ, s) {
     pris = '<p class="kr-slutp" style="font-style:italic">Det du lade på bordet i palmlunden: ' + esc(pl.join(', ')) + '.</p>';
   }
   h = '<div class="under">' + (typ === 'dolt' ? 'Efter tre krig' : 'Krigets slut · ' + (s ? s.ar : '')) + '</div><h1>' + esc(exil ? 'Exilen' : tidigt ? 'Förlorat 1867' : sl.rubrik) + '<span class="kr-marke kr-utkast">utkast</span></h1>';
-  if (tidigt) h += ['Vad om. Vintern 1867 går de allierade in i Asunción. Kriget tog slut tre år tidigare än i historien, och det tog slut med ett nederlag.', 'Fler fick leva. Pojkarna som i historien stod på slätten vid Acosta Ñu gick aldrig dit. Men skulden, gränserna och de främmande soldaterna på gatorna kom ändå, bara tidigare.', 'Ingen vet vad landet hade blivit om någon hade frågat folket i tid.'].map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join('');
+  if (tidigt) h += ['Vad om. I februari 1867 går de allierade in i Asunción. Kriget tog slut tre år tidigare än i historien, och det tog slut med ett nederlag.', 'Fler fick leva. Pojkarna som i historien stod på slätten vid Acosta Ñu gick aldrig dit. Men skulden, gränserna och de främmande soldaterna på gatorna kom ändå, bara tidigare.', 'Ingen vet vad landet hade blivit om någon hade frågat folket i tid.'].map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join('');
   ids.forEach(function (id) { h += styckaUpp(talText(id)).map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join(''); });
   h += pris;
   var stn = typ === 'dolt' ? null : typ, flicka = typ === 'mildare' && !!(s && s.sjukhus);          // flickan från Piribebuy står på perrongen

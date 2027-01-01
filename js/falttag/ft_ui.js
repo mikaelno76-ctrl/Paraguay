@@ -67,7 +67,7 @@ function brief(id) {
   if (FT.KrigUI) $('br-las').textContent = ikrig ? 'Det här står på tur i kriget. Betyget avgör vart kriget går härnäst.' : 'Fritt spel: resultatet räknas inte i kriget.';
   else if (l) $('br-las').textContent = 'Låst i fälttåget: ' + nod.krav + '. Du kan provspela det ändå.';
   var sdag = ms && FT.MUI ? FT.MUI.sparadDag(ms.id) : 0;
-  $('br-start').textContent = sdag ? 'Fortsätt marschen (dag ' + sdag + ')' : l ? 'Provspela ändå' : ms ? 'Bryt upp från Posadas' : moment(id) ? 'Del 1: Ner i maskinrummet' : 'Till slagfältet';
+  $('br-start').textContent = sdag ? 'Fortsätt marschen (dag ' + sdag + ')' : l ? 'Provspela ändå' : ms ? 'Bryt upp från Trinchera' : moment(id) ? 'Del 1: Ner i maskinrummet' : 'Till slagfältet';
   $('br-om').style.display = sdag ? '' : 'none';
   if ($('br-del2')) $('br-del2').style.display = moment(id) && FT.ResaUI ? '' : 'none';
   if ($('br-del3')) $('br-del3').style.display = moment(id) && FT.SjoUI ? '' : 'none';

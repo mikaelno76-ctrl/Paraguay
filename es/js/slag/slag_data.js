@@ -82,6 +82,7 @@ window.SlagData = {
             category: t.category,
             col: col,
             row: row,
+            menStart: t.men,
             men: t.men,
             women: t.women,
             maxPersonnel: t.men + t.women,

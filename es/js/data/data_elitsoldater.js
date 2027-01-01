@@ -26,7 +26,7 @@ window.DataElitSoldater = {
         },
         ybycui_compound_bow: {
             id: 'ybycui_compound_bow',
-            name: 'Guyrapa-Pytã (arco de poleas Ybycuí-guaraní con flechas de curare)',
+            name: 'Guyrapa-Pyatã (arco de poleas Ybycuí-guaraní con flechas de curare)',
             slot: 'primary',
             rarity: 'Prototipo híbrido secreto',
             cost: { gold: 110, modern_weapons: 8 },
@@ -313,7 +313,7 @@ window.DataElitSoldater = {
                 spiritPaye: 64
             },
             abilities: [
-                { name: 'La danza de sangre de Las Residentas', desc: 'Hace el doble de daño de cerca con sus dos facones.' },
+                { name: 'Los dos facones', desc: 'Hace el doble de daño de cerca con sus dos facones.' },
                 { name: 'Parada acrobática', desc: '40% de probabilidad de esquivar por completo el tajo enemigo y contraatacar de inmediato.' }
             ],
             equipped: {
@@ -321,7 +321,7 @@ window.DataElitSoldater = {
                 secondary: 'residenta_silver_facon',
                 relic: 'bolivian_coca_elixir'
             },
-            bio: 'Comandante de la compañía de élite de Las Residentas. Temida a lo largo de todo el Paraná por su rapidísima técnica de cuchillo en las incursiones nocturnas.'
+            bio: 'Gómez llegó al ejército como residenta, una de las mujeres que seguían a las tropas, cocinaban, cargaban y curaban. Ahora tiene mando. Los facones son invento del juego. Las otras mujeres no lo son.'
         },
 
         acosta: {

@@ -717,7 +717,7 @@ function krafter(c, S, y) {
     U.rund(c, 8 + i * 20, 7, 15, 7, 2); c.fill();
     if (i < S.uth) ruta(c, ljus, 9 + i * 20, 7.5, 13, 1.6);
   }
-  c.fillStyle = '#f4dfb9'; c.font = '12.5px Georgia, serif'; c.textAlign = 'left'; c.fillText('krafter', 8, 28);
+  c.fillStyle = '#f4dfb9'; c.font = '12.5px Georgia, serif'; c.textAlign = 'left'; c.fillText('Krafter', 8, 28);
   c.restore();
 }
 function bakgrund(c, b, gy, fy, z) {

@@ -138,7 +138,7 @@ window.DataTeknologi = {
             origin: 'CHL',
             allyRequired: 'chile',
             researchCost: 160,
-            desc: 'Nitrato de sodio puro de las minas del desierto de Chile. ¡Duplica la producción de pólvora de Valenzuela y da a la artillería +25% de potencia explosiva!',
+            desc: 'Salitre puro del desierto del Pacífico, en la costa del Perú y de Bolivia, comprado a través de las casas de comercio de Chile. ¡Duplica la producción de pólvora de Valenzuela y da a la artillería +25% de potencia explosiva!',
             effects: { ammoPerTurnBonus: 3, artilleryFirepower: 1.25, unlocksBuildings: ['modern_powder_mill'] }
         },
         spencer_repeating_rifles: {
@@ -266,13 +266,13 @@ window.DataTeknologi = {
         // === JORDBRUK, LIVSMEDEL & INDUSTRI (HEMMAFRONTEN) ===
         womens_agrarian_brigades: {
             id: 'womens_agrarian_brigades',
-            name: 'Las Destinadas y la agricultura mecanizada',
+            name: 'Las chacras de las mujeres',
             era: 1866,
             category: 'agriculture',
             origin: 'PAR',
             prereq: ['state_estancias'],
             researchCost: 140,
-            desc: 'Organiza cooperativas de mujeres con arados de hierro de Ybycuí para tres cosechas al año de maíz, mandioca y porotos mientras los hombres están en el frente.',
+            desc: 'Las mujeres ya trabajan la tierra, y el Estado decide qué se siembra. Los arados de hierro de Ybycuí alivian el trabajo y dan tres cosechas al año de maíz, mandioca y porotos.',
             effects: { foodProduction: 1.50, unlocksUnits: ['par_residentas'], unlocksBuildings: ['mechanized_estancia'] }
         },
         corn_paper_and_textiles: {
