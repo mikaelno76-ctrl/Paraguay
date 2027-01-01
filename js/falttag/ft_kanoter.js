@@ -120,7 +120,7 @@ Mo.spel.kanoter = function (opt) {
     var r = m.rnd; S.u += STROM * dt;
     while (S.ord.length && S.t >= S.ord[0][0]) { var o = S.ord.shift(); sag(o[1], o[2]); }
     // paddla i sidled mot dit spelaren pekar
-    var vill = 0; if (S.mal != null) { var d = S.mal - S.v; if (Math.abs(d) > 4) vill = d > 0 ? 1 : -1; } if (m.tangenter.ArrowLeft || m.tangenter.a || (!por && m.tangenter.ArrowUp)) vill = -1; if (m.tangenter.ArrowRight || m.tangenter.d || (!por && m.tangenter.ArrowDown)) vill = 1;
+    var vill = 0; if (S.mal != null) { var d = S.mal - S.v; if (Math.abs(d) > 4) vill = d > 0 ? 1 : -1; } if (m.tangenter.ArrowLeft || (!por && m.tangenter.ArrowUp)) vill = -1; if (m.tangenter.ArrowRight || (!por && m.tangenter.ArrowDown)) vill = 1;
     S.paddlar = vill !== 0; if (S.paddlar) S.vv += vill * 130 * dt; else S.vv -= S.vv * Math.min(1, 2.4 * dt); S.vv = U.klam(S.vv, -46, 46); S.v = U.klam(S.v + (S.vv + 9 * Math.sin(S.u / 330)) * dt, -RV + 46, RV - 46);      // strömmen drar också i sidled, än åt ena hållet och än åt andra
     S.plask += dt; if (S.paddlar && S.plask > 0.55) { S.plask = 0; m.ljud.brus(0.16, 900, 0.9, 0.035); }
     // öarna driver med
@@ -491,9 +491,9 @@ Mo.spel.kanoter = function (opt) {
   var def = {
     id: 'kanoter', titel: 'Kanoterna',
     intro: ['Natten till den 2 mars 1868. ' + (ensam ? 'Monitorn som ni sköt loss i passagen ligger för ankar, ensam och skadad. Mot den' : 'De brasilianska pansarskeppen ligger för ankar i floden. Mot dem') + ' glider kanoter nerför strömmen, två och två med ett rep emellan, täckta av grenar och vattenväxter.', 'Vid paddlarna sitter payaguá, flodens gamla kanotfolk. De som ska äntra är kapten Genes soldater. Folken slogs om floden i tvåhundra år. Sedan länge tjänar payaguá republiken, och i natt sitter de i samma båt.'],
-    hjalp: ['<b>Färden:</b> håll fingret där du vill att kanoterna ska paddla, och släpp för att driva. Paddla aldrig när en lykta lyser på er.', 'Roddbåtarna och de döda träden får ni inte driva in i. De förankrade vaktbåtarna lyser åt ett håll hela tiden och hinner se efter: lägg er på den mörka sidan i god tid, eller göm er bland de riktiga öarna. Styr så att <b>stäven hamnar mellan era två kanoter</b>: då tar repet.', 'Ju mindre misstanke, desto fler av ditt folk kommer fram bakom dig.',
+    hjalp: [{ finger: '<b>Färden:</b> håll fingret där du vill att kanoterna ska paddla, och släpp för att driva. Paddla aldrig när en lykta lyser på er.', mus: '<b>Färden:</b> pilarna styr åt sidan, eller håll vänster musknapp dit ni ska. Släpp för att driva. Paddla aldrig när en lykta lyser på er.' }, 'Roddbåtarna och de döda träden får ni inte driva in i. De förankrade vaktbåtarna lyser åt ett håll hela tiden och hinner se efter: lägg er på den mörka sidan i god tid, eller göm er bland de riktiga öarna. Styr så att <b>stäven hamnar mellan era två kanoter</b>: då tar repet.', 'Ju mindre misstanke, desto fler av ditt folk kommer fram bakom dig.',
       '<b>Ombord:</b> välj en man och ge honom en order, med knapparna eller genom att trycka på det han ska till: en vakt, en lucka, ankarspelet eller ratten. Du kan också skriva en egen order till flera på en gång.', 'Den som ligger still syns inte. En vakt som inget vet kan fällas tyst bakifrån, och korpralen gör det bäst. <b>Luckorna ska kilas</b> innan skeppet vaknar, och ankarspelet väcker det: tryck <b>Lätta ankar!</b> först när ni är redo. När kättingen har gått ska någon stå vid ratten, så att skeppet kommer mot er strand.',
-      '<b>Kniven:</b> håll för att smyga och stå still när vakten vänder sig om. Framme hos honom trycker du när ringen ligger i det ljusa bandet. Går det fel blir det kamp: tryck i samma ögonblick som bajonetten blänker.'].concat(tek.bage ? ['Ni har <b>blockbågar</b>: under stäven kan du sikta på vakterna. Håll för att spänna, dra för att sikta, släpp för att skjuta.'] : []),
+      '<b>Kniven:</b> håll för att smyga och stå still när vakten vänder sig om. Framme hos honom trycker du när ringen ligger i det ljusa bandet. Går det fel blir det kamp: tryck i samma ögonblick som bajonetten blänker.' + window.STYR.text({ finger: '', mus: ' Allt det här går med vänster musknapp eller mellanslag.' })].concat(tek.bage ? [{ finger: 'Ni har <b>blockbågar</b>: under stäven kan du sikta på vakterna. Håll för att spänna, dra för att sikta, släpp för att skjuta.', mus: 'Ni har <b>blockbågar</b>: under stäven kan du sikta på vakterna med musen eller pilarna. Håll vänster knapp för att spänna och släpp för att skjuta. Höger knapp sänker bågen.' }] : []),
     init: function (m) {
       M = m;
       if (!panel) {
@@ -511,7 +511,7 @@ Mo.spel.kanoter = function (opt) {
     },
     steg: function (m, dt) {
       S.t += dt; rostSteg(dt); S.text = S.text.filter(function (f) { f.t += dt; return f.t < f.T; }); S.fx = S.fx.filter(function (f) { f.t += dt; return f.t < f.T; });
-      if (S.sub) { S.sub.steg(m, dt); if (S.sub && S.sub.klar) { var s2 = S.sub; S.sub = null; flyt(''); s2.efter(s2.res); } m.status(S.fas === 'sikte' ? 'Under stäven · pilar: ' + S.pilar : S.fas === 'stege' ? 'Uppför repstegen' : S.fas === 'kniv' ? 'På däck' : ''); return; }
+      if (S.sub) { S.sub.steg(m, dt); if (S.sub && S.sub.klar) { var s2 = S.sub; S.sub = null; m.cv.style.cursor = ''; flyt(''); s2.efter(s2.res); } m.status(S.fas === 'sikte' ? 'Under stäven · pilar: ' + S.pilar : S.fas === 'stege' ? 'Uppför repstegen' : S.fas === 'kniv' ? 'På däck' : ''); return; }
       if (S.eftersag && S.fas !== 'dack') { S.eftersag[0] -= dt; if (S.eftersag[0] <= 0) { if (S.fas === 'plan') sag(S.eftersag[1], S.eftersag[2], 4.5); S.eftersag = null; } }
       if (S.fas === 'drift') drift(m, dt); else if (S.fas === 'plan') S.kamT = Math.min(1, S.kamT + dt / 1.2); else if (S.fas === 'dack') dack(m, dt);
       if (S.slutT >= 0) { S.slutT += dt; if (S.fas === 'forbi') S.u += STROM * dt; if (S.slutT > (Mo.TEST ? 0.05 : S.fas === 'klart' ? 2.6 : 2.4)) { if (S.fas === 'klart' && S.D && S.D.slut === 'grund' && !S.tygKlar && (!Mo.TEST || S.medScener)) { S.slutT = -1; tygscen(m); } else slut(m); } }
@@ -520,6 +520,7 @@ Mo.spel.kanoter = function (opt) {
     rita: function (m, c) { if (S.sub) S.sub.rita(m, c); else rita(m, c); },
     ner: function (m, p) { if (S.sub) { S.sub.ner(m, p); return; } if (S.fas === 'drift') S.mal = tillVarld(vyA || vy(m), p.x, p.y).v; else if (S.fas === 'dack') dackTryck(m, p); },
     dra: function (m, p, nere) { if (S.sub) { S.sub.dra(m, p, nere); return; } if (S.fas === 'drift' && nere && S.mal != null) S.mal = tillVarld(vyA || vy(m), p.x, p.y).v; },
+    hoger: function (m, p, ner) { if (S && S.sub && S.sub.hoger) S.sub.hoger(m, p, ner); },
     upp: function (m, p) { if (!S) return; if (S.sub) { S.sub.upp(m, p); return; } S.mal = null; },
     tangent: function (m, k, ner) { if (S && S.sub && S.sub.tangent) S.sub.tangent(m, k, ner); }
   };

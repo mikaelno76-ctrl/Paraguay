@@ -138,7 +138,7 @@ Mo.spel.passagen = function (opt) {
     rader.push('En la realidad, los seis pasaron esa noche. Las balas rebotaron, y la cadena estaba tan hundida que las quillas se deslizaron por encima. A uno de los monitores, el Alagoas, le cortaron el cabo a tiros y se fue a la deriva, pero pasó solo, a vapor, al amanecer.');
     m.klar({ grad: g, rubrik: n <= 2 ? 'La cadena aguanta' : n <= 4 ? 'Algunos se escurrieron' : 'El paso', rader: rader, data: { forbi: n, loss: S.loss, backat: S.backat } });
   }
-  function raketKnapp() { if (!knapp) return; knapp.textContent = '🎆 Bengala (' + S.raket.antal + ')'; knapp.disabled = S.raket.antal <= 0; }
+  function raketKnapp() { if (!knapp) return; knapp.innerHTML = '🎆 Bengala (' + S.raket.antal + ')' + window.STYR.ikon('h'); knapp.disabled = S.raket.antal <= 0; }
   function raket() {
     if (M.paus || M.slut || S.raket.antal <= 0 || S.slutT >= 0) return; S.raket.antal--; S.raket.brinner.push({ t: 0, T: 5.5, x: vx0 + vb * (0.3 + 0.4 * M.rnd()) }); raketKnapp();
     M.ljud.brus(0.9, 2400, 1.2, 0.1, 0, 'bandpass'); M.ljud.ton(500, 1500, 0.7, 'sine', 0.03);
@@ -268,13 +268,14 @@ Mo.spel.passagen = function (opt) {
   var def = {
     id: 'passagen', titel: 'El paso de Humaitá', liggande: true,
     intro: ['La noche del dieciocho al diecinueve de febrero de mil ochocientos sesenta y ocho. Seis buques blindados brasileños remontan el río, de dos en dos: un acorazado con un monitor amarrado detrás. Tú mandas las baterías de la costa.', 'Las balas rebotan en el blindaje. Apunta a lo que no es blindaje, y retenlos frente a la cadena hasta que aclare.'],
-    hjalp: ['Toca el río para disparar ahí. La bala tarda un poco en llegar, así que apunta por delante de un buque en movimiento.', 'Corta a tiros <b>los dos cabos</b>y el monitor se va a la deriva. Cada cabo aguanta un impacto y se corta con el segundo.', '<b>La chimenea</b> le quita vapor al buque. <b>La timonera</b> le hace perder el rumbo. Una <b>porta encendida</b> está por disparar: dale primero.', 'Nueve impactos seguidos en los puntos débiles hacen retroceder a un acorazado. Los daños se reparan si dejas al buque en paz.', 'Es de noche. Ves los buques cuando relampaguean los cañones, o cuando lanzas una bengala.' + diagram()],
+    hjalp: [{ finger: 'Toca el río para disparar ahí. La bala tarda un poco en llegar, así que apunta por delante de un buque en movimiento.', mus: 'El ratón o las flechas apuntan. El botón izquierdo o la barra espaciadora dispara, y el derecho lanza una bengala. Apunta por delante de un barco en movimiento.' }, 'Corta a tiros <b>los dos cabos</b>y el monitor se va a la deriva. Cada cabo aguanta un impacto y se corta con el segundo.', '<b>La chimenea</b> le quita vapor al buque. <b>La timonera</b> le hace perder el rumbo. Una <b>porta encendida</b> está por disparar: dale primero.', 'Nueve impactos seguidos en los puntos débiles hacen retroceder a un acorazado. Los daños se reparan si dejas al buque en paz.', 'Es de noche. Ves los buques cuando relampaguean los cañones, o cuando lanzas una bengala.' + diagram()],
     init: function (m) { M = m; nytt(m); kamera(m); m.dom('<div style="display:flex;justify-content:flex-end"><button class="mo-b" data-a="raket" style="min-width:150px">🎆 Bengala (2)</button></div>'); knapp = m.under.querySelector('button'); knapp.onclick = function () { m.ljud.start(); raket(); }; raketKnapp(); },
     storlek: function (m) { kamera(m); },
     borja: function (m) { m.ljud.slinga('flod', 420, 0.5, 'lowpass'); m.ljud.styrka('flod', 0.05, 1.5); },
-    steg: steg, rita: rita,
+    steg: steg, rita: rita, sikte: true,
+    hoger: function (m, p, ner) { if (ner) raket(); },
     ner: function (m, p) { skjut(p.x / sk + vx0, p.y / sk + vy0); },
-    tangent: function (m, k, ner) { if (ner && (k === ' ' || k === 'r')) raket(); }
+    tangent: function (m, k, ner) { if (ner && (k === 'r' || k === 'Enter')) raket(); }
   };
   var sc = Mo.scen(def, opt);
   if (Mo.TEST && Mo._test) { Mo._test.S = function () { return S; }; Mo._test.skjut = skjut; Mo._test.raket = raket; Mo._test.DEL = DEL; Mo._test.VY = VY; Mo._test.kam = function () { return { sk: sk, vx0: vx0, vy0: vy0, vb: vb }; }; Mo._test.tyst = function (v) { def.rita = v ? function () {} : rita; }; Mo._test.FART = FART; Mo._test.XC = XC; Mo._test.P = P; Mo._test.SS = SS; }

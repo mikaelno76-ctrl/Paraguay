@@ -21,7 +21,7 @@ K.nytt = function (o) {
   return { d: klamp(o.d, 170, 460), L: o.L, v: klamp(o.v || 0, -4.5, 4.5), stav: o.stav || 1, r: r, x: 0, t: 0, kvar: K.TID, ladd: 0, skott: [], kula: null, slut: false, skada: o.skada || 0, fas: r() * 6 };
 };
 // Däcket gungar: så mycket flyttar sig riktningen (radianer) vid tiden t
-K.gung = function (k, t) { var s = 0.0092 * (1 + 0.6 * k.skada); return { x: Math.sin(t * 1.05 + k.fas * 2) * s * 0.55, y: Math.sin(t * 1.75 + k.fas) * s + Math.sin(t * 2.9 + k.fas * 3) * s * 0.3 }; };
+K.gung = function (k, t) { var s = 0.0092 * (1 + 0.6 * k.skada) * (1 - 0.5 * (k.lug || 0)); return { x: Math.sin(t * 1.05 + k.fas * 2) * s * 0.55, y: Math.sin(t * 1.75 + k.fas) * s + Math.sin(t * 2.9 + k.fas * 3) * s * 0.3 }; };
 // Vinkeln från röret ner till strecket för avståndet r
 K.streck = function (r) { return K.FALL * r; };
 // Var hamnar en kula som skjuts med riktningen (ax i sidled, ay uppåt från horisonten) mot ett skepp vars mitt är på x meter?
@@ -52,7 +52,7 @@ K.sikte = function (k) { var n = k.sankt ? Math.max(1, k.skott.length) : K.SKOTT
 K.traffar = function (k) { return k.skott.filter(function (b) { return b.traff; }).length; };
 
 // ═════════ Målningen ═════════
-var duk, c, W = 0, H = 0, DPR = 1, k = null, O = null, lage = '', sikt = { x: 0, y: 0 }, PR = 1000, hor = 0, drag = null, rok = [], stank = [], gnist = [], hal = [], rekyl = 0, skak = 0, blixt = 0, sist = 0, kor = 0, bakT = 0, strand = null, tang = {}, rop = '', ropT = 0, fiendeT = 3;
+var duk, c, W = 0, H = 0, DPR = 1, k = null, O = null, lage = '', sikt = { x: 0, y: 0 }, PR = 1000, hor = 0, drag = null, rok = [], stank = [], gnist = [], hal = [], rekyl = 0, skak = 0, blixt = 0, sist = 0, kor = 0, bakT = 0, strand = null, mus = null, lugnar = false, ST = glob.STYR || { ner: { x: 0, y: 0 }, val: { sikta: 1 }, text: function (o) { return o.mus; } }, rop = '', ropT = 0, fiendeT = 3;
 function $(id) { return document.getElementById(id); }
 function lugnt() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 K.ROP = {
@@ -68,11 +68,11 @@ function storlek() {
 // o: { avst, L, v, stav, skada, namn, f (fartygets data), hp, ljus, dimma, ost (stranden bakom är den östra), lager (vedpatrullen syns), flagga: text, forra, seed,
 //      kanon(), plask(), krasch(), traff(bana) → true om hon sjunker, klar(resultat | null) }
 K.oppna = function (o) {
-  O = o; k = K.nytt({ d: o.avst, L: o.L, v: o.v, stav: o.stav, skada: o.skada, seed: o.seed }); lage = 'l_start'; rok = []; stank = []; gnist = []; hal = []; rekyl = 0; skak = 0; blixt = 0; drag = null; tang = {}; rop = ''; fiendeT = 4;
+  O = o; k = K.nytt({ d: o.avst, L: o.L, v: o.v, stav: o.stav, skada: o.skada, seed: o.seed }); lage = 'l_start'; rok = []; stank = []; gnist = []; hal = []; rekyl = 0; skak = 0; blixt = 0; drag = null; mus = null; lugnar = false; rop = ''; fiendeT = 4;
   $('sj-kanon').style.display = ''; $('s-sjo').classList.add('kanon'); duk = $('sk-duk'); storlek(); sikt.x = -0.03 * k.stav; sikt.y = K.streck(k.d) - 0.035;
   var m = Math.round(k.d / 50) * 50;
   $('sk-text').innerHTML = '<b>Din tur vid kanonen</b><p>Tacuarí är flaggskepp. Resten av flottan skjuter som du skjuter: ju bättre du träffar nu, desto tätare faller både Tacuarís och de andras kulor fram till nästa gång.</p>' +
-    '<p class="sk-mal"><span>Målet: <b>' + esc(o.namn) + '</b></span><span>Avstånd: <b>' + m + ' m</b></span></p><p>Dra med fingret för att rikta. Lägg det gula strecket i skrovet, helst i vattenlinjen, och tryck på Eld när däcket står rätt. Du har fyra skott.</p>' +
+    '<p class="sk-mal"><span>Målet: <b>' + esc(o.namn) + '</b></span><span>Avstånd: <b>' + m + ' m</b></span></p><p>' + ST.text({ finger: 'Dra med fingret för att rikta. Lägg det gula strecket i skrovet, helst i vattenlinjen, och tryck på Eld när däcket står rätt. Du har fyra skott.', mus: 'Det gula strecket följer musen eller pilarna. Lägg det i skrovet, helst i vattenlinjen, och skjut med vänster knapp eller mellanslag när däcket står rätt. Håll höger knapp för att lugna siktet. Du har fyra skott.' }) + '</p>' +
     '<div class="sk-knappar"><button class="knapp gron" data-sk="k_borja">Jag siktar ›</button><button class="knapp" data-sk="k_avsta">Låt kanonjären sikta</button></div>';
   $('sk-text').style.display = ''; $('sk-ner').style.display = 'none'; uppdatera();
   if (!kor) { kor = 1; sist = 0; requestAnimationFrame(ram); } else rita();
@@ -120,7 +120,10 @@ function ram(ts) {
 K._steg = function (dt) {
   if (!k) return; bakT += dt;
   if (lage === 'l_sikta') {
-    var tv = 0.05 * dt; if (tang.ArrowLeft) sikt.x -= tv; if (tang.ArrowRight) sikt.x += tv; if (tang.ArrowUp) sikt.y += tv; if (tang.ArrowDown) sikt.y -= tv;
+    var tv = 0.05 * dt * ST.val.sikta, mx1 = k.x / k.d; if (ST.ner.x || ST.ner.y) { sikt.x += ST.ner.x * tv; sikt.y -= ST.ner.y * tv; mus = null; }
+    // musen: det gula strecket följer pekaren, med lite tröghet. Höger knapp lugnar siktet en kort stund.
+    if (mus) { var f1 = 1 - Math.exp(-dt / 0.09), vx1 = klamp((mus.x - mitt()) / PR + mx1, mx1 - W * 0.5 / PR, mx1 + W * 0.5 / PR), vy1 = klamp((hor - mus.y) / PR + K.streck(Math.round(k.d / 50) * 50), -0.01, (hor - 8) / PR); sikt.x += (vx1 - sikt.x) * f1; sikt.y += (vy1 - sikt.y) * f1; }
+    if (k.andan == null || k.ladd > 0) k.andan = 3.5; if (lugnar && k.andan > 0) { k.andan -= dt; k.lug = Math.min(1, (k.lug || 0) + dt * 3); } else k.lug = Math.max(0, (k.lug || 0) - dt * 3);
     // Kameran följer fartyget: siktet hålls i förhållande till det
     sikt.x += k.v * dt / k.d; var ner = K.steg(k, dt); if (ner) slogNer(ner); if (k.slut) resultat(); uppdatera();
   } else { k.t += dt; if (lage === 'l_start' || lage === 'l_klar') { k.x += k.v * dt * 0.5; sikt.x += k.v * dt * 0.5 / k.d; } }
@@ -283,13 +286,15 @@ function ritaSikte(F) {
 // ═════════ Koppling ═════════
 function init() {
   if (!$('sj-kanon')) return; duk = $('sk-duk');
-  duk.addEventListener('pointerdown', function (e) { if (lage !== 'l_sikta') return; duk.setPointerCapture && duk.setPointerCapture(e.pointerId); drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
-  duk.addEventListener('pointermove', function (e) { if (!drag || drag.id !== e.pointerId || !k) return; var f = 0.8 / PR; sikt.x += (e.clientX - drag.x) * f; sikt.y -= (e.clientY - drag.y) * f; var mx = k.x / k.d; sikt.x = klamp(sikt.x, mx - W * 0.5 / PR, mx + W * 0.5 / PR); sikt.y = klamp(sikt.y, -0.01, (hor - 8) / PR); drag.x = e.clientX; drag.y = e.clientY; });
+  duk.addEventListener('pointerdown', function (e) { if (lage !== 'l_sikta') return; if (e.pointerType === 'mouse') { pekaren(e); if (e.button === 0) eld(); else if (e.button === 2) lugnar = true; return; } duk.setPointerCapture && duk.setPointerCapture(e.pointerId); drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
+  function pekaren(e) { var r = duk.getBoundingClientRect(); mus = { x: e.clientX - r.left, y: e.clientY - r.top }; duk.style.cursor = 'none'; }
+  glob.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse' && e.button === 2) lugnar = false; });
+  duk.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { if (lage === 'l_sikta') pekaren(e); else duk.style.cursor = ''; lugnar = !!(e.buttons & 2); return; } mus = null; if (!drag || drag.id !== e.pointerId || !k) return; var f = 0.8 / PR; sikt.x += (e.clientX - drag.x) * f; sikt.y -= (e.clientY - drag.y) * f; var mx = k.x / k.d; sikt.x = klamp(sikt.x, mx - W * 0.5 / PR, mx + W * 0.5 / PR); sikt.y = klamp(sikt.y, -0.01, (hor - 8) / PR); drag.x = e.clientX; drag.y = e.clientY; });
   function slapp(e) { if (drag && drag.id === e.pointerId) drag = null; } duk.addEventListener('pointerup', slapp); duk.addEventListener('pointercancel', slapp);
   $('sk-eld').addEventListener('pointerdown', function (e) { e.preventDefault(); eld(); }); $('sk-eld').addEventListener('click', function (e) { if (e.detail === 0) eld(); });
   $('sk-text').addEventListener('click', function (e) { var b = e.target.closest('[data-sk]'); if (!b || !k) return; var a = b.dataset.sk; if (a === 'k_borja') { lage = 'l_sikta'; $('sk-text').style.display = 'none'; $('sk-ner').style.display = ''; uppdatera(); } else if (a === 'k_avsta') stang(null); else if (a === 'k_klar') stang({ sikte: K.sikte(k), traffar: K.traffar(k), sankt: !!k.sankt }); });
-  document.addEventListener('keydown', function (e) { if (!k || lage !== 'l_sikta') return; if (/^Arrow/.test(e.key)) { tang[e.key] = 1; e.preventDefault(); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) eld(); } });
-  document.addEventListener('keyup', function (e) { delete tang[e.key]; });
+  document.addEventListener('keydown', function (e) { if (!k || lage !== 'l_sikta') return; if (ST.riktning(e)) e.preventDefault(); else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) eld(); } else if (e.key === 'Shift') lugnar = true; });
+  document.addEventListener('keyup', function (e) { if (e.key === 'Shift') lugnar = false; });
   glob.addEventListener('resize', function () { if (k) { storlek(); rita(); } });
 }
 K.avbryt = function () { if (k) { k = null; O = null; lage = ''; $('sj-kanon').style.display = 'none'; $('s-sjo').classList.remove('kanon'); } };

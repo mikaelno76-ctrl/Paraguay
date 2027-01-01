@@ -120,7 +120,7 @@ Mo.spel.kanoter = function (opt) {
     var r = m.rnd; S.u += STROM * dt;
     while (S.ord.length && S.t >= S.ord[0][0]) { var o = S.ord.shift(); sag(o[1], o[2]); }
     // paddla i sidled mot dit spelaren pekar
-    var vill = 0; if (S.mal != null) { var d = S.mal - S.v; if (Math.abs(d) > 4) vill = d > 0 ? 1 : -1; } if (m.tangenter.ArrowLeft || m.tangenter.a || (!por && m.tangenter.ArrowUp)) vill = -1; if (m.tangenter.ArrowRight || m.tangenter.d || (!por && m.tangenter.ArrowDown)) vill = 1;
+    var vill = 0; if (S.mal != null) { var d = S.mal - S.v; if (Math.abs(d) > 4) vill = d > 0 ? 1 : -1; } if (m.tangenter.ArrowLeft || (!por && m.tangenter.ArrowUp)) vill = -1; if (m.tangenter.ArrowRight || (!por && m.tangenter.ArrowDown)) vill = 1;
     S.paddlar = vill !== 0; if (S.paddlar) S.vv += vill * 130 * dt; else S.vv -= S.vv * Math.min(1, 2.4 * dt); S.vv = U.klam(S.vv, -46, 46); S.v = U.klam(S.v + (S.vv + 9 * Math.sin(S.u / 330)) * dt, -RV + 46, RV - 46);      // strömmen drar också i sidled, än åt ena hållet och än åt andra
     S.plask += dt; if (S.paddlar && S.plask > 0.55) { S.plask = 0; m.ljud.brus(0.16, 900, 0.9, 0.035); }
     // öarna driver med
@@ -491,9 +491,9 @@ Mo.spel.kanoter = function (opt) {
   var def = {
     id: 'kanoter', titel: 'The canoes',
     intro: ['The night before 2 March 1868. ' + (ensam ? 'The monitor that you shot adrift in the passage lies at anchor, alone and damaged. Towards her' : 'The Brazilian ironclads lie at anchor in the river. Towards them') + ' canoes glide down the current, two by two with a rope between them, covered with branches and water plants.', 'At the paddles sit the Payaguá, the river\'s old canoe people. Those who are to board are Captain Genes\'s soldiers. The two peoples fought over the river for two hundred years. The Payaguá have long served the Republic, and tonight they sit in the same boat.'],
-    hjalp: ['<b>The journey:</b> hold your finger where you want the canoes to paddle, and release to drift. Never paddle when a lantern is shining on you.', 'You must not drift into the rowing boats or the dead trees. The anchored guard boats shine in one direction all the time and have time to take a good look: get on the dark side in good time, or hide among the real islands. Steer so that <b>the prow ends up between your two canoes</b>: then the rope catches.', 'The less suspicion, the more of your people arrive behind you.',
+    hjalp: [{ finger: '<b>The journey:</b> hold your finger where you want the canoes to paddle, and release to drift. Never paddle when a lantern is shining on you.', mus: '<b>The journey:</b> the arrow keys steer sideways, or hold the left mouse button where you want to go. Release to drift. Never paddle when a lantern shines on you.' }, 'You must not drift into the rowing boats or the dead trees. The anchored guard boats shine in one direction all the time and have time to take a good look: get on the dark side in good time, or hide among the real islands. Steer so that <b>the prow ends up between your two canoes</b>: then the rope catches.', 'The less suspicion, the more of your people arrive behind you.',
       '<b>Aboard:</b> choose a man and give him an order, with the buttons or by tapping what he is to go to: a guard, a hatch, the capstan or the wheel. You can also write an order of your own to several at once.', 'Whoever lies still is not seen. A guard who knows nothing can be brought down quietly from behind, and the corporal does it best. <b>The hatches must be wedged</b> before the ship wakes, and the capstan wakes it: tap <b>Weigh anchor!</b> only when you are ready. Once the anchor is free, somebody must be at the wheel, so that the ship comes towards your bank.',
-      '<b>The knife:</b> hold to creep and stand still when the guard turns round. Once you reach him, tap when the ring lies in the bright band. If it goes wrong there is a struggle: tap at the very moment the bayonet glints.'].concat(tek.bage ? ['You have <b>pulley bows</b>: under the prow you can aim at the guards. Hold to draw, drag to aim, release to shoot.'] : []),
+      '<b>The knife:</b> hold to creep and stand still when the guard turns round. Once you reach him, tap when the ring lies in the bright band. If it goes wrong there is a struggle: tap at the very moment the bayonet glints.' + window.STYR.text({ finger: '', mus: ' All of this works with the left mouse button or the space bar.' })].concat(tek.bage ? [{ finger: 'You have <b>pulley bows</b>: under the prow you can aim at the guards. Hold to draw, drag to aim, release to shoot.', mus: 'You have <b>pulley bows</b>: below the bow you can aim at the sentries with the mouse or the arrow keys. Hold the left button to draw and release to shoot. The right button lowers the bow.' }] : []),
     init: function (m) {
       M = m;
       if (!panel) {
@@ -511,7 +511,7 @@ Mo.spel.kanoter = function (opt) {
     },
     steg: function (m, dt) {
       S.t += dt; rostSteg(dt); S.text = S.text.filter(function (f) { f.t += dt; return f.t < f.T; }); S.fx = S.fx.filter(function (f) { f.t += dt; return f.t < f.T; });
-      if (S.sub) { S.sub.steg(m, dt); if (S.sub && S.sub.klar) { var s2 = S.sub; S.sub = null; flyt(''); s2.efter(s2.res); } m.status(S.fas === 'sikte' ? 'Under the prow · arrows: ' + S.pilar : S.fas === 'stege' ? 'Up the rope ladder' : S.fas === 'kniv' ? 'On deck' : ''); return; }
+      if (S.sub) { S.sub.steg(m, dt); if (S.sub && S.sub.klar) { var s2 = S.sub; S.sub = null; m.cv.style.cursor = ''; flyt(''); s2.efter(s2.res); } m.status(S.fas === 'sikte' ? 'Under the prow · arrows: ' + S.pilar : S.fas === 'stege' ? 'Up the rope ladder' : S.fas === 'kniv' ? 'On deck' : ''); return; }
       if (S.eftersag && S.fas !== 'dack') { S.eftersag[0] -= dt; if (S.eftersag[0] <= 0) { if (S.fas === 'plan') sag(S.eftersag[1], S.eftersag[2], 4.5); S.eftersag = null; } }
       if (S.fas === 'drift') drift(m, dt); else if (S.fas === 'plan') S.kamT = Math.min(1, S.kamT + dt / 1.2); else if (S.fas === 'dack') dack(m, dt);
       if (S.slutT >= 0) { S.slutT += dt; if (S.fas === 'forbi') S.u += STROM * dt; if (S.slutT > (Mo.TEST ? 0.05 : S.fas === 'klart' ? 2.6 : 2.4)) { if (S.fas === 'klart' && S.D && S.D.slut === 'grund' && !S.tygKlar && (!Mo.TEST || S.medScener)) { S.slutT = -1; tygscen(m); } else slut(m); } }
@@ -520,6 +520,7 @@ Mo.spel.kanoter = function (opt) {
     rita: function (m, c) { if (S.sub) S.sub.rita(m, c); else rita(m, c); },
     ner: function (m, p) { if (S.sub) { S.sub.ner(m, p); return; } if (S.fas === 'drift') S.mal = tillVarld(vyA || vy(m), p.x, p.y).v; else if (S.fas === 'dack') dackTryck(m, p); },
     dra: function (m, p, nere) { if (S.sub) { S.sub.dra(m, p, nere); return; } if (S.fas === 'drift' && nere && S.mal != null) S.mal = tillVarld(vyA || vy(m), p.x, p.y).v; },
+    hoger: function (m, p, ner) { if (S && S.sub && S.sub.hoger) S.sub.hoger(m, p, ner); },
     upp: function (m, p) { if (!S) return; if (S.sub) { S.sub.upp(m, p); return; } S.mal = null; },
     tangent: function (m, k, ner) { if (S && S.sub && S.sub.tangent) S.sub.tangent(m, k, ner); }
   };

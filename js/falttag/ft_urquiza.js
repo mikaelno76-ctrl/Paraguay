@@ -300,7 +300,8 @@ function rita(M, c) {
 var DEF = {
   id: 'urquiza', titel: 'Urquiza i Entre Ríos',
   intro: ['Juni 1865. General Urquiza har samlat åttatusen ryttare från Entre Ríos i lägret vid Basualdo. De ska marschera mot Paraguay, och ingen av dem vill det.', 'Teniente Rojas går in ensam i natt. Först lyssnar han. Sedan talar han.'],
-  hjalp: ['Tryck dit Rojas ska smyga. Håll dig i kanten av eldskenet: där hörs samtalen, och där syns du inte.', 'För nära elden blir du sedd. Posterna med lykta ser dig också. Mätaren upptill visar hur nära det är.', 'Lyssna vid tre eldar. Gå sedan till förmannens eld uppe till vänster.', 'Officerarnas eld är bevakad men värd besväret.'],
+  pilar: true,
+  hjalp: [{ finger: 'Tryck dit Rojas ska smyga.', mus: 'Pilarna smyger, eller klicka dit Rojas ska gå. Höger musknapp stannar.' }, 'Håll dig i kanten av eldskenet: där hörs samtalen, och där syns du inte.', 'För nära elden blir du sedd. Posterna med lykta ser dig också. Mätaren upptill visar hur nära det är.', 'Lyssna vid tre eldar. Gå sedan till förmannens eld uppe till vänster.', 'Officerarnas eld är bevakad men värd besväret.'],
   init: function (M) {
     M.s = { fas: 'smyg', x: 0.06, y: 0.95, mx: 0.06, my: 0.95, sedd: 0, hort: {}, lyss: {}, sagt: {}, poang: 0, ljugit: 0, runda: 0, marg: Mo.marg(M.krig, 'rojas') };
     M.ljud.slinga('natt', 300, 0.5, 'lowpass'); M.ljud.styrka('natt', 0.05, 1); M.ljud.slinga('eld', 900, 0.8); M.ljud.styrka('eld', 0.02, 1);
@@ -311,13 +312,16 @@ var DEF = {
     }); }
     M.dom('');
   },
-  borja: function (M) { M.dom('<div class="sg-ruta"><div class="sg-text"><p>Tryck dit Rojas ska smyga. Lyssna vid tre eldar, i kanten av skenet.</p></div></div>'); },
+  borja: function (M) { M.dom('<div class="sg-ruta"><div class="sg-text"><p>' + U.esc(window.STYR.text({ finger: 'Tryck dit Rojas ska smyga.', mus: 'Smyg med pilarna, eller klicka dit Rojas ska gå.' })) + ' Lyssna vid tre eldar, i kanten av skenet.</p></div></div>'); },
   ner: function (M, p) { var S = M.s, a = yta(M); if (S.fas !== 'smyg') return; S.mx = U.klam((p.x - a.x) / a.b, 0.02, 0.98); S.my = U.klam((p.y - a.y) / a.h, 0.02, 0.98); },
   dra: function (M, p, nere) { if (nere) DEF.ner(M, p); },
+  hoger: function (M, p, ner) { var S = M.s; if (ner && S.fas === 'smyg') { S.mx = S.x; S.my = S.y; } },
+  tangent: function (M, k, ner, ev) { if (ner && M.s.fas !== 'smyg' && ev && ev.key) window.STYR.valj(ev, M.under); },
   steg: function (M, dt) {
     var S = M.s, a = yta(M), i;
     if (S.fas === 'flykt') { S.flykt += dt; S.x -= dt * 0.5; if (S.flykt > 1.8) M.klar({ grad: 'nederlag', rubrik: 'Upptäckt', rader: ['Någon ropar. Rojas springer inte mot eldarna utan från dem, till hästen han band vid bäcken, och rider utan att se sig om. Ingen skjuter efter en ensam ryttare i mörkret.', 'Lägret är varnat. I morgon marscherar ryttarna, om än motvilligt.'], data: {} }); return; }
     if (S.fas !== 'smyg') return;
+    var sn = window.STYR.ner; if (sn.x || sn.y) { S.mx = U.klam(S.x + sn.x * 0.06 * a.h / a.b, 0.02, 0.98); S.my = U.klam(S.y + sn.y * 0.06, 0.02, 0.98); S.pil = true; } else if (S.pil) { S.pil = false; S.mx = S.x; S.my = S.y; }
     var dx = (S.mx - S.x) * a.b, dy = (S.my - S.y) * a.h, d = Math.hypot(dx, dy), fart = a.s * 0.12 * dt;
     if (d > 1) { var k = Math.min(1, fart / d); S.x += (S.mx - S.x) * k; S.y += (S.my - S.y) * k; S.gar = true; } else S.gar = false;
     var fara = 0, me = px(a, [S.x, S.y]), nHort = Object.keys(S.hort).length;

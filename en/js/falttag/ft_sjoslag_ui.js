@@ -4,6 +4,7 @@
    Reglerna ligger i ft_sjoslag.js, AI-amiralen i ft_sjoslag_ai.js och stunden vid kanonen i ft_sjoslag_kanon.js. */
 (function () {
 'use strict';
+var ST = window.STYR;
 var FT = window.FT, S = FT.Sjo, SU = FT.SjoUI = {};
 function $(id) { return document.getElementById(id); }
 function klamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -240,9 +241,11 @@ function klampCam() { var b = S.KARTA.box; cam.z = klamp(cam.z, fit, fit * 8); v
 function W(x, y) { return [(x - cam.x) * cam.z + cw / 2, (y - cam.y) * cam.z + ch / 2]; }
 function V(sx, sy) { return [(sx - cw / 2) / cam.z + cam.x, (sy - ch / 2) / cam.z + cam.y]; }
 var pek = {}, nyp = null, tryck = null, sistTryck = 0;
-function pekNer(e) { ljudStart(); duk.setPointerCapture && duk.setPointerCapture(e.pointerId); var r = duk.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top; pek[e.pointerId] = { x: sx, y: sy }; var ids = Object.keys(pek); if (ids.length === 2) { tryck = null; var p1 = pek[ids[0]], p2 = pek[ids[1]]; nyp = { d: Math.hypot(p1.x - p2.x, p1.y - p2.y), z: cam.z, mx: (p1.x + p2.x) / 2, my: (p1.y + p2.y) / 2, cx: cam.x, cy: cam.y }; return; } tryck = { x: sx, y: sy, cx: cam.x, cy: cam.y, rorde: false }; }
+function pekNer(e) { ljudStart(); if (e.pointerType === 'mouse' && e.button > 0) { if (e.button === 2 && !planOppen) skjutSida('sty'); else if (e.button === 2) { valt = null; visaFlottan(); } return; } duk.setPointerCapture && duk.setPointerCapture(e.pointerId); var r = duk.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top; pek[e.pointerId] = { x: sx, y: sy }; var ids = Object.keys(pek); if (ids.length === 2) { tryck = null; var p1 = pek[ids[0]], p2 = pek[ids[1]]; nyp = { d: Math.hypot(p1.x - p2.x, p1.y - p2.y), z: cam.z, mx: (p1.x + p2.x) / 2, my: (p1.y + p2.y) / 2, cx: cam.x, cy: cam.y }; return; } tryck = { x: sx, y: sy, cx: cam.x, cy: cam.y, rorde: false }; }
 function pekFlytt(e) { if (!pek[e.pointerId]) return; var r = duk.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top; pek[e.pointerId] = { x: sx, y: sy }; var ids = Object.keys(pek); if (nyp && ids.length === 2) { var p1 = pek[ids[0]], p2 = pek[ids[1]], d = Math.hypot(p1.x - p2.x, p1.y - p2.y), mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, w0 = [(nyp.mx - cw / 2) / nyp.z + nyp.cx, (nyp.my - ch / 2) / nyp.z + nyp.cy]; cam.z = klamp(nyp.z * d / nyp.d, fit, fit * 8); cam.x = w0[0] - (mx - cw / 2) / cam.z; cam.y = w0[1] - (my - ch / 2) / cam.z; klampCam(); manuell = tid; return; } if (tryck && Math.hypot(sx - tryck.x, sy - tryck.y) > 7) { tryck.rorde = true; manuell = tid; cam.x = tryck.cx - (sx - tryck.x) / cam.z; cam.y = tryck.cy - (sy - tryck.y) / cam.z; klampCam(); } }
-function pekUpp(e) { delete pek[e.pointerId]; if (nyp) { if (Object.keys(pek).length < 2) nyp = null; tryck = null; return; } if (tryck && !tryck.rorde) { var nu = performance.now(); if (planOppen) { if (pekaFartyg(tryck.x, tryck.y)) sistTryck = 0; else if (nu - sistTryck < 330) { if (cam.z > fit * 1.05) { cam.z = fit; klampCam(); } else kameraPlan(); sistTryck = 0; } else sistTryck = nu; tryck = null; return; } if (nu - sistTryck < 330) { if (folj && cam.z > fit * 1.05) { folj = false; cam.z = fit; klampCam(); } else { folj = true; manuell = -100; } } sistTryck = nu; } tryck = null; }
+function skjutSida(sida) { ljudStart(); if (!B || B.fas !== 'strid' || paus || planOppen) return; var t = S.spelare(B); if (t && !S.eld(B, t, sida)) { var ladd = sida === 'sty' ? t.laddS : t.laddB; toast(ladd > 0 ? 'The broadside is loading: ' + Math.ceil(ladd) + ' s.' : 'No target in that arc.'); } }
+function pekUpp(e) { var mus2 = e.pointerType === 'mouse'; if (mus2 && e.button > 0) return; delete pek[e.pointerId]; if (mus2 && tryck && !tryck.rorde && !planOppen && B && B.fas === 'strid') { tryck = null; skjutSida('bab'); return; }      // vänster knapp utan att dra: babords bredsida
+  if (nyp) { if (Object.keys(pek).length < 2) nyp = null; tryck = null; return; } if (tryck && !tryck.rorde) { var nu = performance.now(); if (planOppen) { if (pekaFartyg(tryck.x, tryck.y)) sistTryck = 0; else if (nu - sistTryck < 330) { if (cam.z > fit * 1.05) { cam.z = fit; klampCam(); } else kameraPlan(); sistTryck = 0; } else sistTryck = nu; tryck = null; return; } if (nu - sistTryck < 330) { if (folj && cam.z > fit * 1.05) { folj = false; cam.z = fit; klampCam(); } else { folj = true; manuell = -100; } } sistTryck = nu; } tryck = null; }
 
 // ═════════ Terrängen ═════════
 function byggTerrang() {
@@ -612,8 +615,8 @@ function init() {
   $('sj-bb').onclick = function () { var t = S.spelare(B); if (t) roder(Math.round((t.rodMal - 0.25) * 4) / 4); };
   $('sj-sb').onclick = function () { var t = S.spelare(B); if (t) roder(Math.round((t.rodMal + 0.25) * 4) / 4); };
   $('sj-mid').onclick = function () { roder(0); };
-  $('sj-eldB').onclick = function () { ljudStart(); if (B && B.fas === 'strid') S.eld(B, S.spelare(B), 'bab'); };
-  $('sj-eldS').onclick = function () { ljudStart(); if (B && B.fas === 'strid') S.eld(B, S.spelare(B), 'sty'); };
+  $('sj-eldB').onclick = function () { skjutSida('bab'); };
+  $('sj-eldS').onclick = function () { skjutSida('sty'); };
   $('sj-loss').onclick = function () { S.backaLoss(B, S.spelare(B)); };
   $('sj-aentra').onclick = function () { if (B && B.fas === 'strid') { S.aentra(B, S.spelare(B)); panelRam(); } };
   $('sj-flottan').onclick = function () { if (B && B.fas !== 'slut') visaFlottan(); };
@@ -622,7 +625,13 @@ function init() {
   $('sj-snabb').onclick = function () { snabb = !snabb; panelRam(); };
   $('sj-ljud').onclick = function () { ljudPa = !ljudPa; try { localStorage.setItem('falttag_resa_ljud', ljudPa ? 'pa' : 'av'); } catch (e) {} if (!ljudPa && A) { A.ac.close(); A = null; } else ljudStart(); panelRam(); };
   $('sj-ut').onclick = function () { klick('ut'); };
-  document.addEventListener('keydown', function (e) { if (!B || planOppen || $('s-sjo').style.display === 'none' || $('sj-ruta').style.display !== 'none' || (FT.SjoKanon && FT.SjoKanon.oppen())) return; var t = S.spelare(B); if (!t) return; if (e.key === 'ArrowLeft') roder(t.rodMal - 0.25); else if (e.key === 'ArrowRight') roder(t.rodMal + 0.25); else if (e.key === 'ArrowUp') telegraf(Math.min(4, t.ord + 1)); else if (e.key === 'ArrowDown') telegraf(Math.max(0, t.ord - 1)); else if (e.key === 'q') S.eld(B, t, 'bab'); else if (e.key === 'e') S.eld(B, t, 'sty'); });
+  document.addEventListener('keydown', function (e) { if (!B || planOppen || $('s-sjo').style.display === 'none' || $('sj-ruta').style.display !== 'none' || (FT.SjoKanon && FT.SjoKanon.oppen())) return; var t = S.spelare(B), r = ST.riktning(e); if (!t || ST.pausad() || ST.skriver(e)) return;
+    if (r === 'vanster') roder(t.rodMal - 0.25); else if (r === 'hoger') roder(t.rodMal + 0.25); else if (r === 'upp') { if (!e.repeat) telegraf(Math.min(4, t.ord + 1)); } else if (r === 'ner') { if (!e.repeat) telegraf(Math.max(0, t.ord - 1)); }
+    else if (e.key === 'q' || e.key === ' ') skjutSida('bab'); else if (e.key === 'e') skjutSida('sty'); else if (e.key === 'Enter') { if ($('sj-aentra').style.display !== 'none') $('sj-aentra').click(); else if ($('sj-loss').style.display !== 'none') $('sj-loss').click(); } else return;
+    e.preventDefault();
+  });
+  ST.skarm('s-sjo', { titel: 'The naval battle', aktiv: function () { return B && B.fas === 'strid' && !planOppen && !(FT.SjoKanon && FT.SjoKanon.oppen()) && $('sj-ruta').style.display === 'none'; }, stanna: function () { paus = true; panelRam(); }, fortsatt: function () { paus = false; panelRam(); }, lamna: function () { klick('ut'); }, lamnaText: 'Leave the battle', egenVila: true,
+    rader: function () { return ST.finger() ? ['The helm and the telegraph steer the Tacuarí. Each broadside has its own button.', 'Drag the map to look around, pinch to zoom.'] : ['Left and right arrows: the helm. Up and down: the speed.', 'Left mouse button on the map: port broadside. Right mouse button: starboard.', 'Drag the map to look around, the wheel zooms. Enter boards an enemy or backs off the sandbar when possible.']; } });
   window.addEventListener('resize', function () { if ($('s-sjo').style.display !== 'none') { storlek(); klampCam(); } });
   if (window.ResizeObserver) new ResizeObserver(function () { if ($('s-sjo').style.display !== 'none' && ($('sj-box').clientWidth !== cw || $('sj-box').clientHeight !== ch)) { storlek(); klampCam(); } }).observe($('sj-box'));
   document.addEventListener('visibilitychange', function () { if (document.hidden && B && B.fas === 'strid') { paus = true; panelRam(); } });

@@ -40,10 +40,10 @@ function nyRunda(M) {
     val.map(function (a) { return '<button class="mo-b" data-d="ord" data-a="' + a + '">' + U.esc(ORD[a].arg) + '</button>'; }).join('') + '<button class="mo-b liten" data-d="ord" data-a="">Parera utan ord</button></div></div>');
 }
 function paradFas(M) {
-  var S = M.s; S.fas = 'parad'; S.tid = S.fonster = Math.max(1.3, 2.9 - 0.16 * S.runda - (S.variant === 'resning' ? 0.3 : 0)) * (M.test ? 100 : 1);
-  var kn = blanda(HUGG, M.rnd);
-  M.dom('<div class="sg-ruta"><div class="sg-rad">' + U.esc(S.hugg.text) + '</div><div style="height:8px;background:rgba(0,0,0,.5);border-radius:4px;margin:2px 0 10px;overflow:hidden"><div id="du-tid" style="height:100%;width:100%;background:#d9b45a"></div></div><div class="mo-kn" style="margin:0">' +
-    kn.map(function (h) { return '<button class="mo-b" style="flex:1;padding:14px 6px" data-d="parad" data-h="' + h.id + '">' + h.parad + '</button>'; }).join('') + '</div></div>');
+  var S = M.s; S.fas = 'parad'; S.tid = S.fonster = window.STYR.tid(0.35 + Math.max(1.3, 2.9 - 0.16 * S.runda - (S.variant === 'resning' ? 0.3 : 0))) * (M.test ? 100 : 1);
+  // knapparna står alltid likadant: hög parad överst, låg underst, undan emellan. Samma sak med pilarna.
+  M.dom('<div class="sg-ruta"><div class="sg-rad">' + U.esc(S.hugg.text) + '</div><div style="height:8px;background:rgba(0,0,0,.5);border-radius:4px;margin:2px 0 10px;overflow:hidden"><div id="du-tid" style="height:100%;width:100%;background:#d9b45a"></div></div><div class="mo-kn" style="margin:0;flex-direction:column;gap:8px">' +
+    [0, 2, 1].map(function (i) { var h = HUGG[i]; return '<button class="mo-b" style="padding:12px 6px;width:100%" data-d="parad" data-h="' + h.id + '"><kbd class="styr-tangent">' + ['↑', '↓', '← →'][i] + '</kbd> ' + h.parad + '</button>'; }).join('') + '</div></div>');
 }
 function efter(M, traff) {
   var S = M.s, rader = [], a = S.valt, ratt = a && a === S.ord;
@@ -69,7 +69,7 @@ function slut(M) {
 var DEF = {
   id: 'duellen', titel: 'Duellen i palatset', igen: true,
   intro: ['Palatset är tomt, så när som på vakten. López har kommit för att hämta det han inte vill lämna kvar, och du väntar på honom i stora salen med en värja.', 'Han är en bättre fäktare än du. Men det står tre människor i skuggan och lyssnar.'],
-  hjalp: ['López säger något och hugger. Svara med det argument som biter på just det han säger, om du har det. Annars parerar du utan ord.', 'Sedan paraden: tryck på den som stämmer med hugget, innan tiden är ute. Den blir kortare för varje omgång.', 'Argument gör dig inte till en bättre fäktare. Men när tillräckligt många är sagda har du vunnit över de tre.', 'Ett argument på fel ställe går inte förlorat. Det sparas.'],
+  hjalp: ['López säger något och hugger. Svara med det argument som biter på just det han säger, om du har det. Annars parerar du utan ord.', { finger: 'Sedan paraden: tryck på den som stämmer med hugget, innan tiden är ute. Den blir kortare för varje omgång.', mus: 'Sedan paraden, innan tiden är ute: pil upp är hög parad, pil ner låg, och åt sidan viker du undan. Det går att klicka också.' }, 'Argument gör dig inte till en bättre fäktare. Men när tillräckligt många är sagda har du vunnit över de tre.', 'Ett argument på fel ställe går inte förlorat. Det sparas.'],
   init: function (M) {
     var k = M.krig || {}, variant = k.variant || (M.opt && M.opt.variant) || '', fritt = !!(M.opt && M.opt.fritt), har = (k.arg || []).filter(function (a) { return ORD[a]; });
     if (fritt || variant === 'resning') har = ALLA.slice();
@@ -94,7 +94,11 @@ var DEF = {
     if (S.fas === 'parad') { S.tid -= dt; var e = document.getElementById('du-tid'); if (e) { e.style.width = Math.max(0, 100 * S.tid / S.fonster) + '%'; if (S.tid / S.fonster < 0.35) e.style.background = '#d9584a'; } if (S.tid <= 0) efter(M, true); }
     if (S.fas === 'slut') { S.slutT += dt; if (S.slutT > 2.2) slut(M); }
   },
-  rita: ritaDuell
+  rita: ritaDuell,
+  pilar: function (M) { return M.s && M.s.fas === 'parad'; },
+  tangent: function (M, k, ner) {
+    if (!ner || M.s.fas !== 'parad') return; var h = k === 'ArrowUp' ? 'hog' : k === 'ArrowDown' ? 'lag' : k === 'ArrowLeft' || k === 'ArrowRight' ? 'stot' : null, b = h && M.under.querySelector('[data-h=' + h + ']'); if (b) b.click();
+  }
 };
 
 // Bilden har egen tidshistorik och eget slumptal. Inget i ritningen skriver i M.s
