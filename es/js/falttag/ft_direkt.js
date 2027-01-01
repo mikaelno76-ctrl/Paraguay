@@ -6,6 +6,8 @@
      falttag.html?moment=chile&steg=3       resan till Chile från en viss del (1 är den första)
      falttag.html?moment=chile&minne=lakare en enda övning ur resan, så som den spelas som ett minne i kriget
      falttag.html?moment=slut&m=svard       ett av sluten (svard, bordet, folket, mildare, historia)
+     falttag.html?moment=karta&m=tuyuti     krigsskärmens karta och ruta för en nod i krigets träd (namnen i ft_krig.js)
+     falttag.html?moment=karta&m=coimbra&g=seger   berättaren efter noden (g = seger, nederlag eller alla)
      falttag.html?moment=prolog | marsch | maskin | resa | sjoslag | jakt | verkstad | lager | askstenen | narstrid | narbild
      falttag.html?slag=tuyuti               ett slag (ft_ui.js)
 
@@ -15,7 +17,7 @@
 'use strict';
 var FT = window.FT, q = location.search, m = /[?&]moment=([a-z_0-9]+)/.exec(q); if (!m || !FT) return;
 function par(n) { var r = new RegExp('[?&]' + n + '=([a-z_0-9]+)').exec(q); return r ? r[1] : null; }
-var id = m[1], mott = par('m'), steg = par('steg'), minne = par('minne');
+var id = m[1], mott = par('m'), steg = par('steg'), minne = par('minne'), grad = par('g');
 function hem() { if (FT.UI && FT.UI.tillKampanj) FT.UI.tillKampanj(); }
 var EGNA = {
   prolog: function () { FT.Krita.prolog({ knapp: 'Volver ›' }); },
@@ -29,7 +31,8 @@ var EGNA = {
   askstenen: function () { window.AV.starta({ fritt: true }); },
   narstrid: function () { window.AV.starta({ fritt: true, strid: true, klar: hem }); },
   narbild: function () { FT.NarUI.bank(hem); },
-  slut: function () { if (!FT.KrigUI.slutFritt(mott || 'svard')) okant('el final ' + mott); }
+  slut: function () { if (!FT.KrigUI.slutFritt(mott || 'svard')) okant('el final ' + mott); },
+  karta: function () { if (!FT.KrigUI.visaKarta(mott || 'prolog', grad)) okant('el nodo ' + mott); }
 };
 function namn() { return Object.keys(EGNA).concat(Object.keys(FT.Mo ? FT.Mo.FILER : {})).sort(); }
 function okant(vad) {

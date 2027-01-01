@@ -1,7 +1,9 @@
 /* Fälttåget – krigsskärmen (ft_krig_ui.js). Visar var i kriget spelaren står och det enda
    som ska göras härnäst, enligt trädet i ft_krig.js:
 
-   - Nu-kortet: en scen, ett vägval, ett slag eller moment att spela, eller en skiss som
+   - Kartan (ft_lagekarta.js) fyller skärmen och visar var trupperna stod. Spelaren ser den
+     först, och sedan kommer uppdraget upp som en ruta ovanpå. Resten ligger i högkvarteret.
+   - Nu-kortet (rutan): en scen, ett vägval, ett slag eller moment att spela, eller en skiss som
      avgörs genom att välja utfall.
    - Uppdrag knackar på (samma ruta som Pulsens besökare).
    - Sparat (teknik, diplomati, folkets stöd) och läget.
@@ -19,11 +21,12 @@ var q = location.search, TEST = /[?&]test=1/.test(q);
 // Hela spelet (GitHub) har fler sidor: teknologi, diplomati, 3D-uppdrag. Artefakten är bara den här sidan.
 var HELA = /falttag\.html$/.test(location.pathname) && !/[?&]ensam=1/.test(q);
 var NYCKEL = 'falttag_krig_v1', SETTNYCKEL = 'falttag_krig_slut', GSNYCKEL = 'PARAGUAY_CAMPAIGN_1864';
-var S = null, sett = {}, klarat = {}, extTest = null, samtal = null, hoppar = false, visarSlut = false;
+var S = null, sett = {}, klarat = {}, extTest = null, samtal = null, hoppar = false, visarSlut = false, mellan = null;
 var KLARATNYCKEL = 'falttag_klarat_v1';
 
 function las(nyckel) { if (TEST) return null; try { return JSON.parse(localStorage.getItem(nyckel)); } catch (e) { return null; } }
-function skriv(nyckel, v) { if (TEST) return; try { localStorage.setItem(nyckel, JSON.stringify(v)); } catch (e) {} }
+var frilage = false;      // kartan visas för en nod som spelaren inte står på (direktlänken ?moment=karta): då sparas ingenting
+function skriv(nyckel, v) { if (TEST || frilage) return; try { localStorage.setItem(nyckel, JSON.stringify(v)); } catch (e) {} }
 function spara() { skriv(NYCKEL, S); }
 (function () {
   var s = las(NYCKEL);
@@ -55,7 +58,7 @@ function ext() {
   if (extTest) for (var k in extTest) e[k] = extTest[k];
   return e;
 }
-function pulsPa() { return window.Pulsen && window.PulsenUI && PulsenUI.pa; }
+function pulsPa() { return !frilage && window.Pulsen && window.PulsenUI && PulsenUI.pa; }
 function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 function marken(n) {
   var st = K.status(n), h = '';
@@ -68,7 +71,7 @@ function oklartRad(t) { return t ? '<div class="kr-oklart"><b>Sin definir:</b> '
 
 // ═════════ Tiden går (bara i hela spelet): forskning och inkomster följer krigets datum ═════════
 function tid(n) {
-  var G = window.GameState; if (!HELA || TEST || !G || !G.data || !n || !n.ym) return;
+  var G = window.GameState; if (!HELA || TEST || frilage || !G || !G.data || !n || !n.ym) return;
   var d = G.data.date, vakt = 0;
   try { while ((d.year < n.ym[0] || (d.year === n.ym[0] && d.month < n.ym[1])) && vakt++ < 14) G.nextTurn(); } catch (e) {}
 }
@@ -86,9 +89,9 @@ function slutNatt() {
   if (S.slut.raknad) return;
   S.slut.raknad = true;
   sett[S.slut.typ] = (sett[S.slut.typ] || 0) + 1; skriv(SETTNYCKEL, sett);
-  if (window.Pulsen && !TEST) Pulsen.slut(S.slut.typ);
+  if (window.Pulsen && !TEST && !frilage) Pulsen.slut(S.slut.typ);
 }
-function upp() { var e = $('s-kampanj'); if (e) e.scrollTop = 0; try { window.scrollTo(0, 0); } catch (x) {} }
+function upp() { var e = $('kr-rutinne'); if (e) e.scrollTop = 0; try { window.scrollTo(0, 0); } catch (x) {} }
 function minns(nod, grad) {
   if (!grad || grad === 'nederlag') return;
   var k = nod.spel && nod.spel !== 'slag' ? nod.spel : nod.id;
@@ -98,9 +101,10 @@ function avgor(grad, spelad) {
   var nod = K.nu(S);
   K.avgor(S, grad, ext());
   efterSteg(nod, spelad);
+  mellanEfter(nod, grad);
   rita(); upp();
   if (S.slut) setTimeout(function () { U.visaSlut(); }, TEST ? 0 : 500);
-  else setTimeout(knacka, TEST ? 0 : 500, true);
+  else if (!mellan) setTimeout(knacka, TEST ? 0 : 500, true);
 }
 // Ett spelat moment rapporterar sitt betyg (anropas från ft_ui.js, marschen och sjöslaget)
 U.rapport = function (id, grad) { var ok = K.rapport(S, id, grad); if (ok) spara(); return ok; };
@@ -133,18 +137,119 @@ U.visa = function (besok) {
     minns(nod, g);
     K.avgor(S, g, ext());
     efterSteg(nod, true);
+    mellanEfter(nod, g);
   }
-  rita();
-  if (S.slut && !S.slut.visad) setTimeout(function () { U.visaSlut(); }, TEST ? 0 : 500);
-  else if (!S.slut) setTimeout(knacka, TEST ? 0 : 500, besok);
+  stangHk(); gomRuta();
+  rita(true);
+  if (S.slut && !S.slut.visad) { visaRuta(0); setTimeout(function () { U.visaSlut(); }, TEST ? 0 : 500); }
+  else visaRuta(lugnt() ? 0 : forstaKarta ? 2100 : 650, function () { if (mellan) mellanTal(); else if (!S.slut) setTimeout(knacka, TEST ? 0 : 450, besok); });
+  forstaKarta = false;
 };
-function rita() {
+function rita(in0) {
   ritaTavla();
   ritaHuvud(); ritaSenast(); ritaNu(); ritaSparat(); ritaVagen(); ritaTrad(); ritaMer();
   if (window.PulsenUI && $('k-pulsen')) PulsenUI.brev($('k-pulsen'));
+  ritaKarta(in0 === true);
 }
+
+// ═════════ Berättaren mellan uppdragen ═════════
+// När ett uppdrag är över berättar rutan först vad som hände, och sedan hur det gick i verkligheten. Under tiden flyttar
+// kartan fram trupperna till nästa läge. Texterna står i röstmanuset (ft_tal_data.js, rader som börjar på ber_), så att de
+// kan spelas in. Ett uppdrag utan sådana rader får ingen berättare, och proven (?test=1) hoppar över den.
+function berRad(id) { return FT.TAL && FT.TAL.rad ? FT.TAL.rad(id) : null; }
+function berFor(nodId, grad) {
+  var r = grad ? berRad('ber_' + nodId + '_' + grad) || (grad !== 'nederlag' ? berRad('ber_' + nodId + '_seger') : null) : null, h = berRad('ber_' + nodId + '_hist');
+  r = r || berRad('ber_' + nodId + '_alla');
+  return r || h ? { ber: r, hist: h } : null;
+}
+U.berattare = berFor;
+function mellanEfter(nod, grad) {
+  mellan = null;
+  if (TEST || !nod || S.slut) return;
+  var b = berFor(nod.id, grad);
+  if (b) mellan = { nod: nod.id, grad: grad || null, b: b, not: (S.senast || []).slice() };
+}
+function mellanIds() { return mellan ? [mellan.b.ber, mellan.b.hist].filter(Boolean).map(function (r) { return r.id; }) : []; }
+function mellanTal() { if (mellan && FT.Tal && !TEST) FT.Tal.foljd(mellanIds().filter(FT.Tal.finnsNu)); }
+function ritaMellan() {
+  var e = $('kr-nu'), inf = K.info(mellan.nod), n = K.nod(mellan.nod), b = mellan.b, h;
+  h = '<div class="kr-etik">El narrador' + (inf.datum ? ' · ' + esc(inf.datum) : '') + '</div><h2>' + esc(inf.namn) + (mellan.grad ? ' <span class="medalj m-' + mellan.grad + '">' + K.GRAD[mellan.grad] + '</span>' : '') + '</h2>';
+  if (b.ber) h += '<p class="kr-ber">' + esc(b.ber.text) + '</p>';
+  mellan.not.forEach(function (r) { h += '<div class="kr-notis">' + esc(r) + '</div>'; });
+  if (b.hist) h += '<div class="kr-hist"><div class="kr-etik">' + (n && n.hyp ? 'En la realidad' : 'Así fue en la realidad') + '</div><p>' + esc(b.hist.text) + '</p></div>';
+  h += '<button class="tal-knapp" data-kr="ber-las" style="display:none">🔊 Escuchar</button><button class="knapp gron" data-kr="ber-vidare">Seguir ›</button>';
+  e.innerHTML = h;
+  var ids = mellanIds();
+  if (FT.Tal && ids.length) FT.Tal.finns(ids[0]).then(function (f) { var k = e.querySelector('[data-kr=ber-las]'); if (f && k) k.style.display = ''; });
+}
+
+// ═════════ Kartan, rutan och högkvarteret ═════════
+// Kartan är det första spelaren ser. Rutan med uppdraget kommer upp ovanpå efter en stund, och går att fälla ner
+// för att se kartan. Allt annat (det sparade, vägen hit, fritt spel, trädet) ligger i högkvarteret.
+var karta = null, kartNod = null, forstaKarta = true, rutaTid = null;
+function lugnt() { return TEST || !!(FT.Mo && FT.Mo.lugnt && FT.Mo.lugnt()); }
+function bred() { var e = $('s-kampanj'); return !!e && (e.clientWidth >= 820 || e.clientWidth >= e.clientHeight); }      // samma gräns som i stilmallen: liggande eller bred skärm
+function kartan() {
+  if (karta || !FT.Lagekarta || !$('kr-karta')) return karta;
+  karta = FT.Lagekarta.skapa($('kr-karta'), { lugn: lugnt(), valt: ritaLage, rord: vyKnapp });
+  window.addEventListener('resize', function () { if (pakampanj()) { karta.storlek(); synka(0); karta.start(); } });
+  return karta;
+}
+// Säger till kartan vilken del av den som inte är täckt. oppen: räkna med rutan fast den inte har kommit upp än.
+function synka(sek, oppen) {
+  var k = kartan(), sk = $('s-kampanj'), r = $('kr-ruta'), o = $('kr-over'); if (!k || !sk || !r) return;
+  var B = sk.clientWidth, H = sk.clientHeight, y0 = o ? o.offsetHeight : 0, x1 = B, y1 = H;
+  if (oppen || rutaTid != null || !r.classList.contains('gomd')) { if (bred()) x1 = r.offsetLeft; else y1 = r.offsetTop; }      // en ruta som är på väg upp räknas som uppe
+  if (y1 - y0 < 150) y0 = Math.max(0, y1 - 150);
+  k.synligt(0, y0, x1, y1, sek);
+}
+function ritaKarta(in0) {
+  var k = kartan(); if (!k) return;
+  var id = visadNod().id;
+  k.lugn(lugnt()); k.storlek();
+  if (in0) { synka(0, true); k.visa(id, lugnt() ? { direkt: true } : kartNod == null ? { hela: true } : {}); }
+  else if (kartNod !== id) k.visa(id, lugnt() ? { direkt: true } : {});
+  kartNod = id;
+  k.start();
+  ritaLage(k.vald()); vyKnapp(); grepp();
+  if (!in0) setTimeout(function () { synka(0.6); }, 0);
+}
+// Raden under rubriken: läget på kartan, eller den styrka som spelaren har tryckt på
+function ritaLage(u) {
+  var e = $('kr-lage'), k = kartan(); if (!e || !k) return;
+  var f = k.fas(), fore = e.offsetHeight;
+  if (u) { e.className = 'vald'; e.innerHTML = '<button type="button" class="lank" data-kr="lage-stang" aria-label="Cerrar">×</button><span class="sida">' + esc(FT.Lagekarta.SIDNAMN[u.s] || '') + '</span><b>' + esc(u.namn) + '.</b> ' + esc(u.text); }
+  else { e.className = ''; e.innerHTML = f ? '<b>' + esc(f.nar) + '.</b> ' + esc(f.rad) : ''; }
+  if (e.offsetHeight !== fore) synka(0.5);
+}
+function vyKnapp() { var b = $('kr-vyknapp'); if (b && karta) b.textContent = karta.arHela() ? 'A la misión' : 'Todo el mapa'; }
+function grepp() {
+  var e = $('kr-grepptext'), r = $('kr-ruta'); if (!e || !r) return;
+  var et = document.querySelector('#kr-nu > .kr-etik'), h = document.querySelector('#kr-nu h2'), liten = r.classList.contains('liten');
+  e.textContent = liten && h && h.firstChild ? h.firstChild.nodeValue || h.textContent : et ? et.textContent : '';
+  $('kr-grepp').title = liten ? 'Mostrar la misión' : 'Mostrar el mapa';
+}
+// mjukt: rutan glider undan. Annars försvinner den utan rörelse, så att den inte syns fara iväg när skärmen just har kommit fram.
+function gomRuta(mjukt) {
+  var r = $('kr-ruta'); if (!r) return; clearTimeout(rutaTid); rutaTid = null;
+  if (!mjukt) r.style.transition = 'none';
+  r.classList.add('gomd'); r.classList.remove('liten');
+  if (!mjukt) { void r.offsetHeight; r.style.transition = ''; }
+}
+function visaRuta(ms, sedan) {
+  var r = $('kr-ruta'); if (!r) return;
+  clearTimeout(rutaTid); rutaTid = null;
+  function nu() { rutaTid = null; r.classList.remove('gomd'); grepp(); synka(0.6); if (sedan) sedan(); }
+  if (ms) rutaTid = setTimeout(nu, ms); else nu();
+}
+// Krigsskärmen har kommit fram igen (ft_ui.js säger till): kartan vilar medan skärmen är gömd, och telefonen kan ha vridits under tiden
+U.vaken = function () { if (!karta) return; if (karta.storlek()) synka(0); karta.start(); };
+function oppnaHk() { var h = $('kr-hk'); if (h) { h.style.display = ''; h.scrollTop = 0; } }
+function stangHk() { var h = $('kr-hk'); if (h) h.style.display = 'none'; }
+// Noden som skärmen handlar om: medan berättaren talar är det uppdraget som just tog slut, annars det som står på tur
+function visadNod() { return (mellan && !S.slut && K.nod(mellan.nod)) || K.nu(S); }
 function ritaHuvud() {
-  var n = K.nu(S), a = K.AKTER[n.akt];
+  var n = visadNod(), a = K.AKTER[n.akt];
   $('kr-akt').textContent = S.slut ? 'La guerra terminó.' : 'Acto ' + a.nr + ' · ' + a.namn + ' · ' + (K.info(n.id).datum || a.ar);
   $('kr-akter').innerHTML = K.AKTER.map(function (x, i) { return '<span class="kr-akt' + (i === n.akt ? ' nu' : i < n.akt ? ' klar' : '') + '">' + x.nr + ' ' + x.namn + '</span>'; }).join('');
 }
@@ -231,6 +336,7 @@ function startaMoment(n, spel) {
   } });
 }
 function ritaNu() {
+  if (mellan && !S.slut) { ritaMellan(); return; }
   ritaNu2(); var e = $('kr-nu'), k = sparKnapp(); if (k && e && !S.slut) e.insertAdjacentHTML('beforeend', k);
   if (e && !S.slut) { var n = K.nu(S), m = n ? chmRad(chmFor('nod', n.id), 'kr') : ''; if (m) e.insertAdjacentHTML('beforeend', m); }
 }
@@ -487,7 +593,7 @@ function slaLager(n) {
 function modalOppen() { return (window.PulsenUI && PulsenUI.oppen()) || !!document.querySelector('.pls-bak, #kr-minne, #krita:not(.ut)'); }
 function pakampanj() { var s = $('s-kampanj'); return s && s.style.display !== 'none'; }
 function knacka(besok) {
-  if (S.slut || modalOppen() || !pakampanj() || !window.PulsenUI) return;
+  if (frilage || S.slut || modalOppen() || !pakampanj() || !window.PulsenUI) return;
   var p = K.uppdragPagar(S);      // ett uppdrag som blev avbrutet, till exempel av att sidan laddades om
   if (p) {
     if (p.lage === 'fraga') visaUppdrag(p.u, true);
@@ -650,7 +756,7 @@ function visaDolt() {
 }
 // Teckningen från det dolda slutet står kvar på tavlan
 function ritaTavla() {
-  var e = $('kr-nu'); if (!e || !e.parentNode) return; var bild = null; try { bild = localStorage.getItem('falttag_tavlan_v1'); } catch (x) {}
+  var e = $('kr-akter') || $('kr-nu'); if (!e || !e.parentNode) return; var bild = null; try { bild = localStorage.getItem('falttag_tavlan_v1'); } catch (x) {}
   var d = $('kr-tavla'); if (!bild) { if (d) d.remove(); return; }
   if (!d) { d = document.createElement('div'); d.id = 'kr-tavla'; d.style.cssText = 'margin:10px 0;text-align:center'; e.parentNode.insertBefore(d, e); }
   d.innerHTML = '<img alt="Tu dibujo en el pizarrón" style="max-width:min(100%,360px);border:6px solid #5a3c20;border-radius:3px;display:block;margin:0 auto"><div class="under" style="margin-top:4px">El pizarrón del aula. Tu dibujo sigue ahí.</div>'; d.querySelector('img').src = bild;
@@ -662,11 +768,11 @@ function omFraga(el) {
     '<div><button class="knapp liten" data-kr="om-ja">Sí, empezar de nuevo</button><button class="knapp liten" data-kr="om-nej">No</button></div></div>';
 }
 function borjaOm() {
-  S = K.nytt(); samtal = null; hoppar = false; visarSlut = false; spara(); if (window.AV) AV.glom();
+  S = K.nytt(); samtal = null; hoppar = false; visarSlut = false; mellan = null; spara(); if (window.AV) AV.glom();
   if (window.Pulsen && !TEST) Pulsen.nollstall();
   if (!TEST) try { localStorage.removeItem(GSNYCKEL); localStorage.removeItem('falttag_chile_v1'); if (window.GameState) GameState.init(); } catch (e) {}
+  kartNod = null; forstaKarta = true;
   FT.UI.tillKampanj();
-  $('s-kampanj').scrollTop = 0;
 }
 function visaOklart() {
   if (!window.PulsenUI) return;
@@ -683,6 +789,19 @@ function tryck(ev) {
   var b = ev.target.closest && ev.target.closest('[data-kr]'); if (!b) return;
   var a = b.getAttribute('data-kr'), n = K.nu(S);
   if (FT.Ljud) { try { FT.Ljud.vack(); FT.Ljud.klick(); } catch (e) {} }
+  if (a === 'ruta') { var kr = $('kr-ruta'); if (kr.classList.contains('gomd')) visaRuta(0); else { kr.classList.toggle('liten'); grepp(); synka(0.7); } return; }
+  if (a === 'hk') { oppnaHk(); return; }
+  if (a === 'hk-stang') { stangHk(); if (karta) karta.start(); return; }
+  if (a === 'kartvy') { if (karta) { if (karta.arHela()) karta.uppdraget(); else karta.hela(); vyKnapp(); } return; }
+  if (a === 'lage-stang') { if (karta) karta.markera(null); return; }
+  if (a === 'ber-las') { mellanTal(); return; }
+  if (a === 'ber-vidare') {      // kartan flyttar fram trupperna, och sedan kommer nästa uppdrag upp
+    mellan = null; if (FT.Tal) FT.Tal.tyst();
+    if (!lugnt()) gomRuta(true);
+    visaRuta(lugnt() ? 0 : 1500, function () { if (!S.slut) setTimeout(knacka, TEST ? 0 : 450, true); });
+    setTimeout(function () { rita(); upp(); }, lugnt() ? 0 : 380);      // rutan byter innehåll först när den har glidit undan
+    return;
+  }
   if (a === 'fortsatt') { if (n.minne) minnesstund(n, function () { avgor(null); }); else avgor(null); }
   else if (a === 'prolog') FT.Krita.prolog({ knapp: 'Seguir ›', klar: function () { if (!S.slut && K.nu(S).krita) avgor(null); } });
   else if (a === 'prolog-igen') FT.Krita.prolog({ knapp: 'Volver ›' });
@@ -717,12 +836,12 @@ function tryck(ev) {
   else if (a === 'samtal-val') { var val = n.samtal.rundor[samtal.i].val[+b.getAttribute('data-k')]; samtal.p += val.p; samtal.svar = val.svar; samtal.i++; ritaSamtal(n); }
   else if (a === 'samtal-klar') { if (pulsPa()) Pulsen.signal('samtal'); avgor(b.getAttribute('data-g'), false); }
   else if (a === 'slut') U.visaSlut();
-  else if (a === 'slut-tillbaka') { visarSlut = false; FT.UI.tillKampanj(); if ($('kr-vagen')) $('kr-vagen').open = true; }
+  else if (a === 'slut-tillbaka') { visarSlut = false; FT.UI.tillKampanj(); if ($('kr-vagen')) $('kr-vagen').open = true; oppnaHk(); }
   else if (a === 'dolt') visaDolt();
   else if (a === 'oklart') visaOklart();
   else if (a === 'om') {
     var of = visarSlut ? $('sl-omfraga') : $('kr-omfraga');
-    if (!visarSlut && $('kr-mer')) $('kr-mer').open = true;
+    if (!visarSlut && $('kr-mer')) { $('kr-mer').open = true; oppnaHk(); }
     omFraga(of);
     try { of.scrollIntoView({ block: 'center' }); } catch (x) {}
   }
@@ -744,10 +863,20 @@ U.slutFritt = function (typ) {
   return true;
 };
 
+// Kartan och rutan för en viss nod, utan att man spelar sig dit (direktlänken ?moment=karta&m=tuyuti, se ft_direkt.js).
+// grad: visa berättaren efter noden i stället (seger, nederlag, eller alla för noder utan betyg). Ingenting sparas.
+U.visaKarta = function (nodId, grad) {
+  var n = K.nod(nodId); if (!n || n.typ === 'dorr') return false;      // en dörr är ett slut och ingen plats att stå på
+  frilage = true; S = K.nytt(); S.pos = nodId; samtal = null; hoppar = false; mellan = null;
+  if (grad) { var g = K.RANG[grad] != null ? grad : null, b = berFor(nodId, g); if (b) mellan = { nod: nodId, grad: g, b: b, not: [] }; }
+  stangHk(); gomRuta(); kartNod = null; rita(true); visaRuta(lugnt() ? 0 : 1200);
+  return true;
+};
 U.hela = HELA;
 U._test = {
   S: function () { return S; }, K: K, ext: function (o) { extTest = o; }, sparat: function () { return K.sparat(S, ext()); },
-  rita: rita, knacka: function (besok) { knacka(!!besok); }, avgor: function (g) { avgor(g, false); }, nytt: function () { S = K.nytt(); samtal = null; hoppar = false; rita(); },
+  rita: rita, knacka: function (besok) { knacka(!!besok); }, avgor: function (g) { avgor(g, false); }, nytt: function () { S = K.nytt(); samtal = null; hoppar = false; mellan = null; rita(); },
+  mellan: function () { return mellan; }, karta: function () { return karta; },
   sett: function () { return sett; }
 };
 })();

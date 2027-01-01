@@ -39,7 +39,7 @@ Bara själva ordet byts. Blanksteg runt det står kvar, så en översättning so
 
 - **Spanskan** är sydamerikansk. Berättaren och knapparna säger **tú**, personerna säger **usted** till spelaren, och flera tilltalas **ustedes**. El Pombero, Villalba och de andra i arkadläget säger **vos**. slag = batalla, elitstyrkan = la tropa de élite, tält = carpa, torkställning = tendedero, skans = trinchera, höjd = loma, träsk = estero, pråm med kanon = chata, sändebud = enviado, Åskstenen = la Piedra del Trueno.
 - **Engelskan** är brittisk: stavning (*colour*, *manoeuvre*), datum som *24 May 1866*, decimalpunkt och tusental med komma. slag = battle, elitstyrkan = the elite squad, skans = entrenchment, träsk = marsh, pråm med kanon = barge, sändebud = envoy, jägare (caçadores) = riflemen, Åskstenen = the Thunderstone. Spanska, guaraní, portugisiska och japanska repliker står kvar som de är.
-- Årstider räknas som på södra halvklotet.
+- I spanskan räknas årstider som på södra halvklotet: *hösten 1866* blir *primavera de 1866*. Svenskan och engelskan skriver som källan.
 - Spelarens egna order tolkas med nyckelord när det inte finns någon AI. De tolkarna har en egen lista per språk: `ft_officer.js`, `ft_bord_logik.js`, `ft_chile_order.js` och `ft_prat.js`.
 
 ## Rösterna

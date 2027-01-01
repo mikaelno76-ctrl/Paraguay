@@ -19,10 +19,13 @@ Spelet finns på svenska, engelska och spanska. Spanska är förvalt, och språk
 Spelarna får grenen `webbsida`, där bara själva spelet ligger. Den byggs av sig själv efter varje ändring på `main`. Planer, manus, prov och verktyg stannar här i repot. Vad som stannar hemma står i `verktyg/webbsida.sh`.
 
 ## Starta spelet
-Öppna `falttag.html` (eller `index.html`, som skickar dig dit). Det är krigsskärmen: den visar var
-i kriget du står och den enda sak som ska göras härnäst. Det finns ingen öppen karta. Kriget följer
-trädet i [docs/KRIGETS_TRAD.md](docs/KRIGETS_TRAD.md), där det också står vad som är byggt, vad som
-är skiss och vilka frågor som är öppna.
+Öppna `falttag.html` (eller `index.html`, som skickar dig dit). Det är krigsskärmen. Först ser du
+en karta över krigsskådeplatsen, med fanor där trupperna stod vid den tid i kriget som du har nått.
+Sedan kommer det enda som ska göras härnäst upp som en ruta ovanpå kartan. När ett uppdrag är över
+berättar en berättare vad som hände och hur det gick i verkligheten, och sedan flyttar kartan fram
+trupperna. Kartan är en lägesbild och ingen spelplan: kriget följer trädet i
+[docs/KRIGETS_TRAD.md](docs/KRIGETS_TRAD.md), där det också står vad som är byggt, vad som är skiss
+och vilka frågor som är öppna. Om kartan och berättaren: [docs/LAGEKARTAN.md](docs/LAGEKARTAN.md).
 
 ## Första uppdraget: resan till Chile
 
