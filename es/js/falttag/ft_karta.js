@@ -179,6 +179,7 @@ K.mala = function (G, skala) {
     if (t2.id === 'campamento') { for (k = 0; k < 6; k++) { var a = k * 1.05 + rnd() * 0.4, d = R * (0.28 + rnd() * 0.3); sak.push({ y: y2 + Math.sin(a) * d * 0.8, f: 'talt', x: x2 + Math.cos(a) * d, v: rnd() }); } sak.push({ y: y2, f: 'eld', x: x2 }); }
     if (t2.id === 'pueblo') { for (k = 0; k < 5; k++) { a = k * 1.26 + 0.4; d = R * (0.36 + rnd() * 0.2); sak.push({ y: y2 + Math.sin(a) * d * 0.8, f: 'hus', x: x2 + Math.cos(a) * d, v: rnd() }); } sak.push({ y: y2 - 2, f: 'kapell', x: x2 }); }
   });
+  G.mal.forEach(function (m) { if (m.egen) [[-11, -5], [8, -8], [0, 4]].forEach(function (p) { sak.push({ y: K.cy(m.q, m.r) + p[1], f: 'vagn', x: K.cx(m.q) + p[0] }); }); });      // ammunitionsvagnarna
   // skyttegravar och skansar före träden
   varje(function (q2, r2, t2, x2, y2) {
     if (!t2.works) return;
@@ -217,6 +218,11 @@ K.mala = function (G, skala) {
       c.fillStyle = '#f1e8d0'; c.beginPath(); c.moveTo(x2 - 5, y2 + 1); c.lineTo(x2 - 0.5, y2 - 6); c.lineTo(x2 + 1, y2 + 1); c.fill();
       c.fillStyle = '#c4b792'; c.beginPath(); c.moveTo(x2 + 1, y2 + 1); c.lineTo(x2 - 0.5, y2 - 6); c.lineTo(x2 + 5.5, y2 + 0.4); c.fill();
       c.strokeStyle = 'rgba(60,48,28,0.7)'; c.lineWidth = 0.5; c.beginPath(); c.moveTo(x2 - 5, y2 + 1); c.lineTo(x2 - 0.5, y2 - 6); c.lineTo(x2 + 5.5, y2 + 0.4); c.stroke();
+    } else if (s.f === 'vagn') {      // en carreta: två höga hjul och ett tak av hudar
+      c.fillStyle = 'rgba(30,24,12,0.35)'; ellips(x2 + 2, y2 + 4, 9, 2.6);
+      c.strokeStyle = '#5a4126'; c.lineWidth = 1.2; linje(x2 - 13, y2 + 2.4, x2 - 5, y2); c.fillStyle = '#7a5a34'; c.fillRect(x2 - 6, y2 - 2, 12, 3);
+      c.fillStyle = '#d9c79c'; c.beginPath(); c.moveTo(x2 - 6, y2 - 2); c.quadraticCurveTo(x2 - 6, y2 - 9, x2, y2 - 9); c.quadraticCurveTo(x2 + 6, y2 - 9, x2 + 6, y2 - 2); c.closePath(); c.fill(); c.strokeStyle = 'rgba(70,52,28,0.8)'; c.lineWidth = 0.6; c.stroke(); linje(x2 - 2, y2 - 8.7, x2 - 2, y2 - 2); linje(x2 + 2, y2 - 8.7, x2 + 2, y2 - 2);
+      c.strokeStyle = '#3a2a1a'; c.lineWidth = 1.1; c.beginPath(); c.arc(x2 + 0.5, y2 + 1, 3.8, 0, 7); c.stroke(); c.lineWidth = 0.6; for (k = 0; k < 3; k++) linje(x2 + 0.5 - Math.cos(k * 1.047) * 3.6, y2 + 1 - Math.sin(k * 1.047) * 3.6, x2 + 0.5 + Math.cos(k * 1.047) * 3.6, y2 + 1 + Math.sin(k * 1.047) * 3.6);
     } else if (s.f === 'eld') {
       c.fillStyle = 'rgba(40,30,20,0.6)'; cirkel(x2, y2, 2.6); c.fillStyle = '#e8842c'; cirkel(x2, y2 - 0.4, 1.6); c.fillStyle = '#ffd772'; cirkel(x2, y2 - 0.6, 0.8);
     } else if (s.f === 'hus' || s.f === 'kapell') {

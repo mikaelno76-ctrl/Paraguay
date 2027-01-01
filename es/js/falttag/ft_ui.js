@@ -99,7 +99,7 @@ UI.starta = function (id) {
   var dk = puls();
   var kb = FT.KrigUI ? FT.KrigUI.bonus(id) : 0;   // läget i kriget ger fler eller färre prestige
   var an = !ov && FT.KrigUI && FT.KrigUI.slagAndring ? FT.KrigUI.slagAndring(id) : {};      // det du har ändrat i kriget: fiender som fattas och egna som kommer till
-  G = FT.nytt(sc, { niva: ov ? 0 : spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, evak: !ov && !!(FT.KrigUI && FT.KrigUI.evak && FT.KrigUI.evak()), bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null, bort: an.bort, till: an.till, senare: an.senare });
+  G = FT.nytt(sc, { niva: ov ? 0 : spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, evak: !ov && !!(FT.KrigUI && FT.KrigUI.evak && FT.KrigUI.evak()), bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null, bort: an.bort, till: an.till, senare: an.senare, strand: an.strand });
   if (sc.kolonner && FT.Kol) FT.Kol.borja(G, { forsk: FT.KolUI ? FT.KolUI.forsk() : {}, traning: spar.traning || {} });      // slag i kolonnskala (ft_kolonn.js): forskning, träning, gravar och förtruppens rapport
   if (!ov && window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal(spar.res[id] ? 'slag_omspel' : 'slag_start'); if (spar.niva === 2) Pulsen.signal('niva_svar'); }
   sel = null; rv = null; mal = []; sikte = null; info = null; fx = []; las = false; slutTryck = 0;
@@ -207,7 +207,7 @@ var HAND = {
   },
   mal: async function (e) {
     var m = G.mal.filter(function (x) { return x.id === e.mal; })[0], u = G.at[m.r * G.W + m.q]; if (u) m.nat = u.nat;
-    if (e.sida === G.spelare) { toast('Tomado: ' + m.namn + '  (+' + e.v + ' de prestigio)', 2600); L.flagga(); } else { toast('Perdido: ' + m.namn, 2600); L.fel(); }
+    if (e.sida === G.spelare) { toast('Tomado: ' + m.namn + '  (+' + e.v + ' de prestigio)', 2600); L.flagga(); } else { toast('Perdido: ' + m.namn + (m.egen ? '. Nadie puede reponer munición.' : ''), m.egen ? 4200 : 2600); L.fel(); if (m.egen) await vanta(1600); }
     fx.push({ t: 'ring', x: K.cx(m.q), y: K.cy(m.q, m.r), t0: tid, dur: 700 }); await vanta(450);
   },
   strid: async function (e, ai) {
@@ -248,8 +248,9 @@ var HAND = {
     var ft = (G.scen.forst_trupper || []).filter(function (f) { return f.text === e.text; })[0];
     toast(e.text, ft ? 3600 : 4800); L.signal();      // utan röst som läser får texten stå längre
     if (FT.Tal) { if (ft) FT.Tal.spela('forst_' + G.scen.id + '_' + ft.tur, { avbryt: true }); }
-    var forsta = FT.enhet(G, e.ids[0]); e.ids.forEach(function (id) { var u = FT.enhet(G, id); synka(u); u.va = 0; });
-    if (forsta.sida === G.spelare || forsta.synlig) await kameraTill(forsta.vx, forsta.vy);
+    var forsta = FT.enhet(G, e.ids[0]), egenM = !ft && e.ids.some(function (id) { return FT.enhet(G, id).mot; }) && G.mal.filter(function (m) { return m.egen; })[0]; e.ids.forEach(function (id) { var u = FT.enhet(G, id); synka(u); u.va = 0; });
+    if (egenM) { await kameraTill(K.cx(egenM.q), K.cy(egenM.q, egenM.r)); fx.push({ t: 'ring', x: K.cx(egenM.q), y: K.cy(egenM.q, egenM.r), t0: tid, dur: 1400 }); }      // ryttarna är på väg mot vagnarna: visa var de står
+    else if (forsta && (forsta.sida === G.spelare || forsta.synlig)) await kameraTill(forsta.vx, forsta.vy);
     await tween(600, function (k) { e.ids.forEach(function (id) { FT.enhet(G, id).va = k; }); });
     await vanta(ft ? 500 : 3200);
   },
@@ -333,6 +334,7 @@ function efterMotdrag() {
   las = false; byggDimma(); hud();
   if (G.over) { resultat(); return; }
   toast('Turno ' + G.tur + ' de ' + G.scen.turer + ' · te toca', 2000); L.trumma();
+  if (G.strand && !G.strandKort && G.tur > G.strand.senare[0].tur) { G.strandKort = true; if (!TEST) UI.kort(G.strand.rubrik, G.strand.text); }      // valet, en gång, när kanonerna är på väg
 }
 async function slutaTur() {
   if (las || !G || G.over || G.sida !== G.spelare) return;
@@ -349,11 +351,13 @@ function nastaEnhet() {
 }
 
 // ═════════ Panel ═════════
+// Fiendens kanoner och fartyg som syns och når rutan (för dina skepp på floden)
+function skotthall(q, r) { return G.enh.filter(function (e) { return e.alive && e.sida !== G.spelare && e.synlig && e.ammo > 0 && (e.T.kl === 'art' || e.T.kl === 'nav') && FT.dist(q, r, e.q, e.r) <= e.T.rng; }); }
 function hud() {
   if (!G) return;
   var sc = G.scen, P = G.spelare, minTur = G.sida === P && !G.over;
   $('t-namn').textContent = sc.namn; $('t-tur').textContent = 'Turno ' + G.tur + '/' + sc.turer + (G.vader === 'regn' ? ' · lluvia' : G.lera ? ' · barro' : '');
-  $('t-mal').textContent = sc.malText ? sc.malText(G) : '⚑ ' + G.mal.filter(function (m) { return m.agare === P; }).length + '/' + G.mal.length;
+  $('t-mal').textContent = sc.malText ? sc.malText(G) : '⚑ ' + G.mal.filter(function (m) { return !m.egen && m.agare === P; }).length + '/' + G.mal.filter(function (m) { return !m.egen; }).length + (G.strand ? ' · ' + (FT.utanVagnar(G, P) ? 'Carretas perdidas' : 'Carretas a salvo') : '');
   $('t-pre').textContent = '★ ' + G.prestige[P];
   var u = sel || (info && info.u), pc = $('p-bild').getContext('2d'); pc.clearRect(0, 0, 112, 96);
   $('p-rad').classList.remove('kol');
@@ -371,6 +375,8 @@ function hud() {
       else if (!u.moved && u.T.mov) st = (u.T.stilla ? 'Puede moverse o disparar, no las dos cosas. ' : '') + 'Casillas claras: adonde puedes ir.';
       else if (!u.T.mov) st = u.T.text;
       else st = 'Ya se movió. Ningún enemigo al alcance.';
+      if (!sikte && G.strand && u.T.mt === 3) { var far = skotthall(u.q, u.r); st = (far.length ? 'Hay cañones que llegan hasta aquí: ' + far.map(function (e) { return e.namn; }).join(', ') + '. ' : '') + (u.moved ? far.length ? '' : st : 'Casillas rojas: a tiro de cañón.'); }
+      else if (!sikte && !u.moved && !u.fired && u.ammo < u.T.ammo && FT.utanVagnar(G, P)) st = 'Las carretas fueron tomadas: no se puede reponer munición.';
       if (!sikte && u.delar && FT.KolUI) st = FT.KolUI.status(G, u) || st;      // kolonnen: ammunitionen är slut
     }
     $('p-status').textContent = st;
@@ -378,7 +384,7 @@ function hud() {
   } else if (info) {
     var t = FT.terr(G, info.q, info.r), m = G.mal.filter(function (x) { return x.q === info.q && x.r === info.r; })[0];
     $('p-namn').textContent = (m ? m.namn + ' · ' : '') + t.namn; $('p-rad').textContent = t.info + (G.vag[info.r * G.W + info.q] && !t.bro ? ' Camino.' : '');
-    $('p-status').textContent = m ? 'Objetivo. En manos de ' + sidn(m.agare) + '.' : '';
+    $('p-status').textContent = m ? m.egen ? (m.agare === P ? 'Defiéndelas. Si el enemigo toma las carretas, nadie podrá reponer munición.' : 'El enemigo tomó las carretas. Recupéralas.') : 'Objetivo. En manos de ' + sidn(m.agare) + '.' : '';
   } else {
     $('p-rad').classList.add('kol');      // hela raden ska gå att läsa
     $('p-namn').textContent = minTur ? 'Te toca' : (G.over ? (ov ? 'La maniobra terminó' : 'La batalla terminó') : sidn(G.sida) + ' juega');
@@ -419,6 +425,7 @@ function resultat() {
   $('r-namn').textContent = sc.namn + ' · ' + sc.datum;
   $('r-text').textContent = sc.efter[g];
   $('r-stat').textContent = 'Paraguay perdió ' + G.forlust.py + ' puntos de fuerza de ' + G.start.py + ', la alianza ' + G.forlust.al + ' de ' + G.start.al + '. La batalla duró ' + G.over.tur + (G.over.tur === 1 ? ' turno' : ' turnos') + ' en el nivel ' + NIVA[G.niva].toLowerCase() + '.';
+  if (FT.utanVagnar(G, 'py')) $('r-stat').textContent += ' Las carretas de munición se perdieron' + (g === 'seger' && G.over.tur <= sc.seger.lysande ? ', y por eso la victoria no fue brillante.' : '.');
   var nid = sc.nasta && sc.nasta[g], ns = nid && FT.SCEN[nid], nn = nid && hittaNod(nid);
   $('r-nasta').style.display = ns && g !== 'nederlag' && !FT.KrigUI ? '' : 'none'; if (ns) { $('r-nasta').textContent = 'Próxima batalla: ' + ns.namn + ' ›'; $('r-nasta').dataset.id = nid; }
   $('r-kommer').textContent = FT.KrigUI ? (ikrig ? (ett ? 'En la guerra la batalla tiene un solo intento. Este resultado es el que vale.' : 'La guerra sigue con el mejor resultado que hayas logrado aquí.') : ett ? 'La batalla ya se peleó en la guerra. Esto no cuenta.' : 'Juego libre: el resultado no cuenta en la guerra.') : nid && !ns && nn && g !== 'nederlag' ? 'Esto abre ' + nn.namn + ', que todavía no está hecho.' : (ns && ns.hyp && g !== 'nederlag' ? 'Has abierto una batalla hipotética que nunca ocurrió.' : '');
@@ -443,6 +450,10 @@ function rita() {
     var egen = sel.r * W + sel.q; c.beginPath();
     for (key in rv) { i = +key; if (!rv[i].stopp || i === egen) continue; K.hex(c, K.cx(i % W), K.cy(i % W, (i / W) | 0), K.R - 1.6); }
     c.fillStyle = 'rgba(255,250,214,0.22)'; c.fill(); c.strokeStyle = 'rgba(255,246,196,0.8)'; c.lineWidth = 1.1; c.stroke();
+    if (G.strand && sel.T.mt === 3) {      // rutor där kanonerna når skeppet
+      c.beginPath(); for (key in rv) { i = +key; if (rv[i].stopp && i !== egen && skotthall(i % W, (i / W) | 0).length) K.hex(c, K.cx(i % W), K.cy(i % W, (i / W) | 0), K.R - 1.6); }
+      c.fillStyle = 'rgba(214,52,36,0.34)'; c.fill();
+    }
   }
   if (dimma) { c.fillStyle = 'rgba(8,12,22,0.4)'; c.fill(dimma); }
   G.mal.forEach(function (m) { hexKant(m.q, m.r, K.R - 3); c.setLineDash([5, 4]); c.strokeStyle = m.agare === P ? 'rgba(255,214,90,0.95)' : 'rgba(255,236,170,0.7)'; c.lineWidth = 1.6; c.stroke(); c.setLineDash([]); });
@@ -563,7 +574,7 @@ UI.init = function () {
   $('b-angra').onclick = function () { if (las || !G.angra) return; var u = FT.enhet(G, G.angra.id); if (FT.angra(G)) { synka(u); byggDimma(); valj(u); } };
   if ($('stod')) $('stod').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || !sikte || !sikte.stod) return; var s = sikte.stod[+b.dataset.i]; if (s) { s.pa = !s.pa; if (s.pa && s.roll !== 'eld') sikte.stod.forEach(function (x) { if (x !== s && x.roll === s.roll) x.pa = false; }); L.klick(); stodHud(); } });      // en andra våg och en flankstyrka åt gången
   if ($('m-narbild')) $('m-narbild').onclick = function () { spar.narbild = spar.narbild !== true; spara(); $('m-narbild').textContent = 'Primer plano al atacar: ' + (spar.narbild === true ? 'activado' : 'desactivado'); };
-  $('t-mal').onclick = function () { if (G && G.scen.uppdrag) { L.klick(); UI.kort('La misión', [G.scen.uppdrag].concat(G.scen.tips ? [G.scen.tips] : [])); } };
+  $('t-mal').onclick = function () { if (G && G.scen.uppdrag) { L.klick(); UI.kort('La misión', [G.scen.uppdrag].concat(G.scen.tips ? [G.scen.tips] : [], G.strand && G.strandKort ? G.strand.text : [])); } };
   $('b-meny').onclick = function () { $('m-ljud').textContent = 'Sonido: ' + (spar.ljud ? 'activado' : 'desactivado'); $('m-snabb').textContent = 'Velocidad: ' + (spar.snabb ? 'rápido' : 'normal'); if ($('m-narbild')) $('m-narbild').textContent = 'Primer plano al atacar: ' + (spar.narbild === true ? 'activado' : 'desactivado'); $('s-meny').style.display = ''; };
   $('m-fortsatt').onclick = function () { $('s-meny').style.display = 'none'; };
   $('m-om').onclick = function () { UI.starta(aktuell); };

@@ -617,7 +617,7 @@ K.skeppVidPatria = function (S) {
   if (i > 0) { egna.splice(i, 1); egna.unshift('Tacuarí'); }
   return egna.map(function (n) { return ['vap_py', n]; }).slice(0, 1).concat(tagna.map(function (n) { return ['tag_py', n]; }), egna.slice(1).map(function (n) { return ['vap_py', n]; })).slice(0, 2);
 };
-// slag: bort = fiendeförband som fattas, till = egna som står med från början, mer(S) = { bort, senare, rad } som beror på hur det gick: senare är egna som kommer under slaget
+// slag: bort = fiendeförband som fattas, till = egna som står med från början, mer(S) = { bort, senare, strand, rad } som beror på hur det gick: senare är egna som kommer under slaget, strand slår på fiendens svar (scen.strand)
 K.ANDRAT = [
   { id: 'blancos', nod: 'h_paysandu', krav: function (S) { return !!S.flag.blancos; }, namn: 'Blancos styr kvar i Montevideo',
     text: 'Paysandú fick undsättning. Flores kom aldrig till makten, och inbördeskriget i Uruguay är inte slut.',
@@ -637,10 +637,10 @@ K.ANDRAT = [
     uteblev: { namn: 'Flottan vände vid Goya', text: 'Segern vid Riachuelo står kvar, men längre kom ni inte. De allierades kanoner går på floden och hinner fram till både Estero Bellaco och Tuyutí.' },
     slag: { bellaco: { bort: ['Batteri Osório'], text: 'Segern vid Goya: Osórios batteri sitter fast i leran i Corrientes.' },
       tuyuti: { bort: ['Batteri Sampaio'], text: 'Segern vid Goya: Sampaios batteri sitter fast i leran i Corrientes.' },
-      h_patria: { bort: ['Batteri Sampaio'], text: 'Segern vid Goya: Sampaios batteri kom aldrig fram, och tur 4 kommer dina egna skepp uppför floden. Fotfolk och ryttare når dem inte, men de är av trä och tål inte kanoner.',
+      h_patria: { bort: ['Batteri Sampaio'], text: 'Segern vid Goya: Sampaios batteri kom aldrig fram, och tur 4 kommer dina egna skepp uppför floden. Fotfolk och ryttare når dem inte, men kanoner gör det, och fienden vet det. Håll också ett öga på ammunitionsvagnarna norr om träsket.',
         mer: function (S) {
           var sk = K.skeppVidPatria(S), iv = ((S.mom && S.mom.h_goya || {}).borta || []).indexOf('Ivaí') >= 0;      // kanonbåten Ivaí kan inte ligga här om hon togs eller sänktes vid Goya
-          return { bort: iv ? ['Ivaí'] : [], rad: iv ? 'Kanonbåten Ivaí fattas: henne blev de av med redan vid Goya.' : '', senare: [{ tur: 4, sida: 'py', text: 'Rök över floden i väster! ' + sk.map(function (s) { return s[1]; }).join(' och ') + ' kommer med Paraguays flagga i topp.', enheter: [[sk[0][0], sk[0][1], 1, 11, { str: 7 }]].concat(sk[1] ? [[sk[1][0], sk[1][1], 0, 12, { str: 7 }]] : []) }] };
+          return { strand: true, bort: iv ? ['Ivaí'] : [], rad: iv ? 'Kanonbåten Ivaí fattas: henne blev de av med redan vid Goya.' : '', senare: [{ tur: 4, sida: 'py', text: 'Rök över floden i väster! ' + sk.map(function (s) { return s[1]; }).join(' och ') + ' kommer med Paraguays flagga i topp.', enheter: [[sk[0][0], sk[0][1], 1, 11, { str: 7 }]].concat(sk[1] ? [[sk[1][0], sk[1][1], 0, 12, { str: 7 }]] : []) }] };
         } } } },
   { id: 'pansar', nod: 'kanoterna', krav: function (S) { return !!S.flag.pansar; }, namn: 'Ett eget pansarskepp',
     text: function (S) { return S.flag.pansar === 'monitor' ? 'Monitorn ligger vid er strand. I gryningen halar någon ner flaggan, och på vallarna i Humaitá ställer de sig upp för att se.' : 'Lima Barros ligger vid er strand. López beställde henne själv innan kriget, men fick henne aldrig. I gryningen halar någon ner flaggan, och på vallarna i Humaitá ställer de sig upp för att se.'; },
@@ -664,8 +664,8 @@ K.nyAndring = function (S, nodId, grad) {
 };
 // Vad ändringarna gör med ett slag: förband som fattas, egna som kommer till, och raderna som säger varför
 K.slagAndring = function (S, scen) {
-  var r = { bort: [], till: [], senare: [], rader: [] };
-  K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; var m = s.mer ? s.mer(S) : {}; s.bort.concat(m.bort || []).forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.till = r.till.concat(s.till || []); r.senare = r.senare.concat(m.senare || []); r.rader.push(s.text); if (m.rad) r.rader.push(m.rad); });
+  var r = { bort: [], till: [], senare: [], strand: false, rader: [] };
+  K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; var m = s.mer ? s.mer(S) : {}; s.bort.concat(m.bort || []).forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.till = r.till.concat(s.till || []); r.senare = r.senare.concat(m.senare || []); if (m.strand) r.strand = true; r.rader.push(s.text); if (m.rad) r.rader.push(m.rad); });
   return r;
 };
 K.valj = function (S, valId, ext) {
