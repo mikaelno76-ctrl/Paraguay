@@ -163,19 +163,10 @@ C.STRANDEN = {
   veden: { plats: 'strand', text: [
     'P: – Hay madera de deriva por toda la playa. Ustedes que han estado en campaña sabrán cómo se seca algo, ¿no?',
     'La capitana Gómez lo mira como a un paciente que ha hecho una buena pregunta.',
-    'G: – En campaña mueren más de humedad y de mugre que de balas. Un soldado con la ropa seca se mantiene sano. Por eso una compañía levanta sus tendederos antes que cualquier otra cosa.',
-    'G: – Dos postes con horqueta, un travesaño entre ellos, y los pies clavados para que el viento no se lo lleve. Después colgamos lo mojado y vemos si aguanta.'] }
+    'G: – En campaña mueren más de humedad y de mugre que de balas. Un soldado con la ropa seca se mantiene sano. Por eso una compañía levanta sus tendederos antes que cualquier otra cosa.'] }
 };
-C.OV_TORK = { t: {
-  klyka1: 'Empieza con un poste. La herramienta Horqueta está elegida: arrastra desde el suelo derecho hacia arriba, más o menos un metro y medio.',
-  klyka2: 'Otro poste, un poco separado del primero. El travesaño va apoyado en las horquetas.',
-  sla: 'Elige Rama larga o Tacuara y arrastra de una horqueta a la otra. De ahí cuelga la ropa.',
-  pala: 'Elige Clavar y toca los pies de los postes. Un poste clavado sigue en pie cuando arrecia el viento.',
-  prova: 'Ya se puede probar con ropa mojada. Si lo quieres más firme, refuérzalo antes con más ramas o con cuerda.',
-  provar: 'Se cuelga la ropa. Ahora entra el viento del mar.',
-  holl: 'Aguanta. La levita de Tomás cuelga y gotea, y Gómez asiente.',
-  rasade: 'Cedió. Fíjate dónde se rompió, reconstruye y prueba otra vez. Los postes sin clavar se caen, y un travesaño largo se quiebra por el medio.',
-  vidare: 'Cedió otra vez. Puedes reconstruirlo, o seguir de todos modos. En campaña tendrás más intentos.' } };
+// Övningen på stranden (ft_tork_ui.js). Gómez säger vad den ska klara, inte hur den ska byggas: det är ställningen som berättar det.
+C.OV_TORK = { intro: ['G', '– Cuatro prendas mojadas, y Tomás tiene frío. Armen algo donde se puedan colgar.'], t: { knapp: 'Seguir de todos modos ›' } };
 
 // ═════════ Del 4: krogen i gränden, och Takeda ═════════
 C.KROGEN = {

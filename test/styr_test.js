@@ -50,7 +50,7 @@ koll('handkontrollens fil laddas bara när en kontroll kopplas in', !/styr_kontr
 function filer(d) { return fs.readdirSync(path.join(ROT, d)).filter(function (f) { return /\.js$/.test(f); }).map(function (f) { return d + '/' + f; }); }
 var med = filer('js/falttag').concat(filer('js/aventyr')).filter(function (f) { return las(f).split('\n').some(function (r) { var t = r.replace(/\/\/.*$/, ''); return /['"`>][^'"`]*(W A S D|WASD)/.test(t); }); });
 koll('inga texter ber spelaren trycka på W A S D', !med.length, med.join(' '));
-koll('det som inte går att ångra hålls in', (las('falttag.html').match(/data-tungt/g) || []).length >= 2 && /data-tungt/.test(las('js/falttag/ft_bron.js')));
+koll('det som inte går att ångra hålls in', /data-tungt/.test(las('falttag.html')) && /data-tungt/.test(las('js/falttag/ft_bron.js')));
 var M = (las('js/aventyr/av_flod.js').match(/vanster: '(\w+)', hoger: '(\w+)'/) || []);
 koll('i floden är vänster musknapp kniven och höger dyker', M[1] === 'kniv' && M[2] === 'dyk');
 

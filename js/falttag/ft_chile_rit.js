@@ -374,7 +374,8 @@ PLATS.strand = {
     var by = gy + 150 * s;
     person(c, 'gomez', G.cx - 150 * s, by, s * 1.05, { arm: 0.1 }); person(c, 'bloom', G.cx + 190 * s, by + 8 * s, s * 1.05); person(c, 'perez', G.cx - 250 * s, by + 4 * s, s * 1.0, { hatt: 'hog' });
     person(c, 'tomas', G.cx - 70 * s, by + 4 * s, s * 1.02, { rock: '#e4dcc8', gung: Math.sin(t * 18) * 0.9 * s });
-    if (S.rack === true) {      // ställningen står, med rocken på
+    if (S.rack === true && S.rackD && FT.TorkRit && FT.TorkRit.liten(c, S.rackD, fx(G.cx + 62 * s) + (KX < 1 ? 14 * s : 0), by + 8 * s, 58 * s, { plats: 'strand', yaw: 0.28, tid: t, sorter: FT.TorkRit.VILKA.strand })) {      // spelarens egen ställning, med tvätten på
+    } else if (S.rack === true) {      // den som Gómez byggde
       var rx = fx(G.cx + 60 * s) + (KX < 1 ? 14 * s : 0); linje(c, rx - 46 * s, by + 6 * s, rx - 46 * s, by - 84 * s, '#7a5634', 5 * s); linje(c, rx + 46 * s, by + 6 * s, rx + 46 * s, by - 84 * s, '#7a5634', 5 * s); linje(c, rx - 52 * s, by - 80 * s, rx + 52 * s, by - 80 * s, '#a7a24e', 4.4 * s);
       var f = Math.sin(t * 2.2) * 5 * s; poly(c, [rx - 18 * s, by - 78 * s, rx + 18 * s, by - 78 * s, rx + 22 * s + f, by - 24 * s, rx - 14 * s + f, by - 22 * s], '#6b5a3c'); poly(c, [rx - 18 * s, by - 78 * s, rx - 34 * s + f * 0.6, by - 44 * s, rx - 24 * s + f * 0.6, by - 42 * s, rx - 12 * s, by - 64 * s], '#5e4e34');
       for (i = 0; i < 3; i++) { var d = (t * 0.9 + i / 3) % 1; ell(c, rx - 8 * s + i * 9 * s + f * 0.8, by - 22 * s + d * 26 * s, 1.3 * s, 2.6 * s, 'rgba(150,190,220,' + (0.8 * (1 - d)) + ')'); }

@@ -224,7 +224,9 @@ C.BJUD = {
     avbojt: ['Tomás går ner själv, med boken under armen. Det skramlar länge. Till slut pyser det ur skorstenen, och presidenten applåderar från kajen, lugnt, som på teatern.'],
     minne: ['Valparaíso, april 1864. Du minns ångslupen Copihue, och gudsonen som hade läst en bok om ångmaskiner. En.'] },
   tork: { namn: 'Torkställningen', plats: 'strand', iForra: true, ja: 'Bygg en torkställning på stranden ›', nej: 'Låt Gómez bygga den',
-    avbojt: ['Gómez bygger ställningen själv. Det tar henne lika lång tid som det tar presidenten att tända en cigarr, och sedan hänger rocken i vinden och droppar.',
+    // receptet hör hemma här, när hon bygger själv. Den som bygger får lista ut det (docs/TORKSTALLNINGEN.md)
+    avbojt: ['G: – Två stolpar med klyka, en slå emellan, och fötterna nedslagna så att vinden inte tar den. Sedan hänger vi på det blöta och ser om den står kvar.',
+      'Gómez bygger ställningen själv. Det tar henne lika lång tid som det tar presidenten att tända en cigarr, och sedan hänger rocken i vinden och droppar.',
       'G: – Se efter hur den står. Nästa gång är det du som bygger.'],
     minne: ['Valparaíso, april 1864. Du minns stranden, drivveden och en genomblöt rock som skulle bli torr före kvällen.'] },
   order: { namn: 'Rådgivaren', plats: 'hamn', blad: true, text: C.ORDER.intro.slice(0, 2), ja: 'Slå dig ner vid brunnen ›', nej: 'Be om ursäkt: trumpeterna väntar inte',

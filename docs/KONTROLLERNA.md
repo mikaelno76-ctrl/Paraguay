@@ -33,7 +33,8 @@ Styrningen är en och samma i hela spelet. Den ligger i `js/styr.js` (`window.ST
 | Urquizas läger | smyger | går dit | stannar | |
 | Duellen | upp hög parad, ner låg, åt sidan viker undan | väljer | | |
 | Maskinrummet | vänster och höger byter del, upp och ner väljer åtgärd | väljer | hela maskinen | |
-| Lägret, verkstaden | mellan knapparna | ställer ut, drar | tar bort | |
+| Lägret | mellan knapparna | ställer ut, drar | tar bort | |
+| Verkstaden | mellan knapparna. Siffrorna väljer delar, Z ångrar | drar i ringarna på marken och i stången | ångrar | vrider bilden |
 | Krutförrådet | vänster och höger ställer klockan | väljer | | |
 | Lägekartan | flyttar kartan | väljer | avmarkerar | zoomar |
 | Samtal, val, paneler | till närmaste knapp | väljer | | |

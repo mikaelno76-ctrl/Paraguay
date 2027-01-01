@@ -64,14 +64,9 @@ Kininets beskrivning är rättad: det hjälper mot malaria, inte mot dysenteri e
 
 ### Verkstaden: torkställningen
 
-`ft_tork.js` (fysik) och `ft_tork_ui.js` (skärmen). Spelaren drar ut klykor, grenar, långa grenar, tacuara och caraguatárep, surrar knutpunkter och slår ner fötter i marken. Sedan hängs blöt tvätt (2,6 kg per plagg) på alla nästan vågräta stänger minst 70 cm upp, och efter en stund kommer en vindby.
+`ft_tork.js` (fysik i tre dimensioner), `ft_tork_rit.js` (bilden), `ft_tork_ord.js` (orden) och `ft_tork_ui.js` (skärmen). Prov: `test/tork_test.js`. Hela tanken, platserna och talen står i [TORKSTALLNINGEN.md](TORKSTALLNINGEN.md).
 
-- Stänger tar böjmoment och knäcks om spannet är för långt för lasten.
-- Osurrade knutpunkter glider isär. En slå som ligger i en klyka håller bättre.
-- Fötter som står löst på marken håller emot med friktion, så A-ramar står men ensamma stolpar välter. En nedslagen stolpe står upprätt tills den belastas för hårt i sidled.
-- Rep tar bara drag, och när tvätten hängs på drar det ihop stolparna.
-
-Betyget (0–100) bygger på om ställningen håller, hur många plagg den bär, hur högt de hänger och hur mycket den svajar. Byggtiden räknas också: över 30 minuter för ett kompani kostar sömn. Ritningen sparas och används i varje läger, där spelaren placerar upp till två torkställningar. Kläderna blir blöta efter regn, träsk och vadställen. Finns det då ingen torkställning ger det mer feber och sämre vila.
+Spelaren ställer ut klykor, bockar eller trefötter, lägger på en stång, hänger upp blöt tvätt och ser om den står. Fem platser öppnas i tur och ordning, och varje plats har en ny svårighet. Ritningen sparas och används i varje läger, där spelaren placerar upp till två torkställningar. Betyget räknas ur vinden den tål och hur mycket tvätt som får plats. All byggtid över 20 minuter tas från sömnen. Kläderna blir blöta efter regn, träsk och vadställen. Finns det då ingen torkställning ger det mer feber och sämre vila.
 
 ### Kajmanjakt
 

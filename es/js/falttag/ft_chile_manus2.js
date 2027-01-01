@@ -224,7 +224,9 @@ C.BJUD = {
     avbojt: ['Tomás baja solo, con el libro bajo el brazo. Se oyen golpes un buen rato. Al final sale un soplido de la chimenea, y el presidente aplaude desde el muelle, tranquilo, como en el teatro.'],
     minne: ['Valparaíso, abril de 1864. Usted recuerda la lancha a vapor Copihue, y al ahijado que había leído un libro sobre máquinas de vapor. Uno.'] },
   tork: { namn: 'El tendedero', plats: 'strand', iForra: true, ja: 'Armar un tendedero en la playa ›', nej: 'Dejar que lo arme Gómez',
-    avbojt: ['Gómez arma el tendedero ella sola. Le lleva lo mismo que al presidente encender un cigarro, y después la casaca cuelga al viento, goteando.',
+    // receptet hör hemma här, när hon bygger själv. Den som bygger får lista ut det (docs/TORKSTALLNINGEN.md)
+    avbojt: ['G: – Dos postes con horqueta, un travesaño entre ellos, y los pies clavados para que el viento no se lo lleve. Después colgamos lo mojado y vemos si aguanta.',
+      'Gómez arma el tendedero ella sola. Le lleva lo mismo que al presidente encender un cigarro, y después la casaca cuelga al viento, goteando.',
       'G: – Fijate cómo queda parado. La próxima lo armás vos.'],
     minne: ['Valparaíso, abril de 1864. Usted recuerda la playa, la madera que trae el mar y una casaca empapada que tenía que estar seca antes de la noche.'] },
   order: { namn: 'El asesor', plats: 'hamn', blad: true, text: C.ORDER.intro.slice(0, 2), ja: 'Sentarse junto al pozo ›', nej: 'Disculparse: las cornetas no esperan',

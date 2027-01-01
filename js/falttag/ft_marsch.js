@@ -416,7 +416,8 @@ M.bedom = function (S, K, L) {
       else if (q >= 0.8) bra('Torkställningarna vid elden: soldaterna fick torra kläder till morgonen.');
       else if (S.regn && !vidEld) dalig('Det regnade, och torkställningarna stod långt från elden. Kläderna torkade aldrig.');
       else bra('Torkställningarna gjorde sitt, även om allt inte hann torka.');
-      if (S.torkTid > 30) { vila -= Math.min(0.15, (S.torkTid - 30) * 0.004); dalig('Torkställningarna tog lång tid att bygga. Soldaterna kom sent i säng.'); }
+      if (S.torkTid > 20) vila -= Math.min(0.15, (S.torkTid - 20) * 0.006);      // billigaste bygget tar 17–20 minuter: allt därutöver tas från sömnen
+      if (S.torkTid > 30) { dalig('Torkställningarna tog lång tid att bygga. Soldaterna kom sent i säng.'); }
     }
   }
   feber = Math.max(0.15, feber * S.T.feberRisk); mass *= S.T.massRisk; dys *= S.T.dysRisk; vila = klamp(vila, 0.2, 1.1);

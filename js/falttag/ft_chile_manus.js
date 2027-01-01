@@ -163,19 +163,10 @@ C.STRANDEN = {
   veden: { plats: 'strand', text: [
     'P: – Det ligger drivved längs hela stranden. Ni som har varit i fält vet väl hur man får något torrt?',
     'Capitana Gómez ser på honom som på en patient som har ställt en bra fråga.',
-    'G: – I fält dör fler av väta och smuts än av kulor. En soldat med torra kläder håller sig frisk. Därför bygger ett kompani sina torkställningar innan det bygger något annat.',
-    'G: – Två stolpar med klyka, en slå emellan, och fötterna nedslagna så att vinden inte tar den. Sedan hänger vi på det blöta och ser om den står kvar.'] }
+    'G: – I fält dör fler av väta och smuts än av kulor. En soldat med torra kläder håller sig frisk. Därför bygger ett kompani sina torkställningar innan det bygger något annat.'] }
 };
-C.OV_TORK = { t: {
-  klyka1: 'Börja med en stolpe. Verktyget Klyka är valt: dra från marken och rakt upp, ungefär en och en halv meter.',
-  klyka2: 'En stolpe till, en bit ifrån den första. Slån ska ligga i gafflarna.',
-  sla: 'Välj Lång gren eller Tacuara och dra från den ena gaffeln till den andra. Det är den som tvätten hänger på.',
-  pala: 'Välj Slå ner och tryck på stolparnas fötter. En nedslagen stolpe står kvar när vinden tar i.',
-  prova: 'Nu går den att prova med blöt tvätt. Vill du ha den stadigare kan du stötta med fler grenar eller rep först.',
-  provar: 'Tvätten hängs på. Nu kommer vinden in från havet.',
-  holl: 'Den står. Tomás rock hänger och droppar, och Gómez nickar.',
-  rasade: 'Den gav sig. Se efter var den brast, bygg om och prova igen. Stolpar som inte är nedslagna välter, och en lång slå knäcks på mitten.',
-  vidare: 'Den gav sig igen. Du kan bygga om, eller gå vidare ändå. I fält får du fler försök.' } };
+// Övningen på stranden (ft_tork_ui.js). Gómez säger vad den ska klara, inte hur den ska byggas: det är ställningen som berättar det.
+C.OV_TORK = { intro: ['G', '– Fyra blöta plagg, och Tomás fryser. Ställ upp något som de kan hänga på.'], t: { knapp: 'Vidare ändå ›' } };
 
 // ═════════ Del 4: krogen i gränden, och Takeda ═════════
 C.KROGEN = {
