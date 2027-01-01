@@ -15,6 +15,10 @@ koll('varje val i berättelsen leder till en nod som finns', !trasiga.length, tr
 koll('ingen nod är tom', !tomma.length, tomma.join(', '));
 koll('samtalet har fyra frågor med ett bra, ett tomt och ett dåligt svar var', C.SAMTAL.length === 4 && C.SAMTAL.every(function (Q) { return Q.val.map(function (v) { return v.p; }).sort().join() === '-1,0,2' && Q.val.every(function (v) { return v.svar.length >= 2 && /^"/.test(v.t); }); }));
 koll('presidenten säger varför efter varje svar', C.SAMTAL.every(function (Q) { return Q.val.every(function (v) { return v.svar.filter(function (s) { return C.vem(s) === 'perez'; }).length >= 2; }); }));
+(function () {      // ingen får fastna: den som lämnar en övning ska alltid få frågan om att gå vidare utan den
+  var src = require('fs').readFileSync(path.join(J, 'ft_chile.js'), 'utf8'), i = src.indexOf('function ovning(del)'), ov = src.slice(i, src.indexOf('function minnetStart()', i));
+  koll('en övning som lämnas leder till valet att gå vidare', i > 0 && ov.indexOf('lamnat()') < 0 && (ov.match(/ejKlar\(del\)/g) || []).length >= 3 && /st\.val\[g\] = 'nej'/.test(src.slice(src.indexOf('function ejKlar'), i)));
+})();
 koll('delarna växlar mellan berättelse och övning', C.DELAR.length === 12 && C.DELAR.filter(function (d) { return d.typ === 'ovning'; }).map(function (d) { return d.id; }).join() === 'maskin,tork,order,slag,sjo');
 // allt som läses upp har spanska
 var rader = []; require(path.join(__dirname, '..', 'tts', 'tillagg_chile.js'))(FT, FT.TAL.roller, function (r) { rader.push(r); });
