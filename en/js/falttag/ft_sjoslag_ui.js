@@ -44,9 +44,10 @@ function las(n) { try { return JSON.parse(localStorage.getItem(n)); } catch (e) 
 // Övningen (resan till Chile): ov = { klar(res), dag, rubrik, text: [], punkter: [], startText, tips: { fart, bage, eldB, eldS, eldNu, ladda, grund, fritt },
 //   traff(py, br), mot(py, br), stot, grans, slut(r) → { titel, text: [] } }
 var ov = null, ovS = {};
+function eget() { return B.spelareId || 'tacuari'; }
 function namnskylt() {
   var tac = B && S.spelare(B), b = document.querySelector('#sj-panel .sj-rad1 b');
-  $('sj-titel').textContent = ov ? 'Naval exercise in the bay of Valparaíso' : 'The naval battle of Riachuelo'; if (b) b.textContent = tac ? tac.namn : 'Tacuarí';
+  $('sj-titel').textContent = ov ? 'Naval exercise in the bay of Valparaíso' : B && B.slag ? B.slag.namn : 'The naval battle of Riachuelo'; if (b) b.textContent = tac ? tac.namn : 'Tacuarí';
   if ($('sj-tips') && !ov) $('sj-tips').style.display = 'none';
 }
 SU.ovning = function (o) {
@@ -106,12 +107,14 @@ function stadBukt(g, r, K) {
   // bojarna
   for (i = 0; i < 20; i++) { var ox = 170 + i * 80; g.fillStyle = 'rgba(10,30,40,0.35)'; g.beginPath(); g.ellipse(ox + 2, K.ymax + 3, 6, 3, 0, 0, 7); g.fill(); g.fillStyle = i % 2 ? '#d9d2bd' : '#c23a2a'; g.beginPath(); g.arc(ox, K.ymax, 4.5, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.arc(ox - 1.3, K.ymax - 1.3, 1.5, 0, 7); g.fill(); }
 }
+// opt.slag: 'goya' eller 'pansar', slagen som aldrig blev av (ft_sjoslag_fler.js). opt.klar(res) när slaget spelas ur kriget.
+var slagOpt = null;
 SU.starta = function (opt) {
   opt = opt || {};
-  ov = null; S.byKarta(S.KARTA_RIACHUELO);
+  ov = null; resultatVisat = false; slagOpt = opt.slag ? opt : null; if (!opt.slag) S.byKarta(S.KARTA_RIACHUELO);
   var resa = opt.resa !== undefined ? opt.resa : las('falttag_riachuelo_resa'), del1 = opt.del1 !== undefined ? opt.del1 : las('falttag_riachuelo_maskin');
-  B = S.nytt({ seed: opt.seed != null ? opt.seed : (TEST ? 4242 : undefined), resa: resa, del1: del1 });
-  B.kalla = resa ? 'resa' : del1 ? 'del1' : 'ingen';
+  B = opt.slag ? S.nyttSlag(opt.slag, { seed: opt.seed != null ? opt.seed : (TEST ? 4242 : undefined), forra: opt.forra !== undefined ? opt.forra : las('falttag_riachuelo_slag'), pansar: opt.pansar }) : S.nytt({ seed: opt.seed != null ? opt.seed : (TEST ? 4242 : undefined), resa: resa, del1: del1 });
+  B.maskin = opt.slag ? null : del1; B.kalla = resa ? 'resa' : del1 ? 'del1' : 'ingen';
   spar = {}; rok = []; fx = []; prat = []; aiLogg = []; aiForra = ''; aiTimer = 0; folj = true; manuell = -100; paus = false;
   B.skepp.forEach(function (s) { spar[s.id] = []; });
   if (FT.UI && FT.UI.visa) FT.UI.visa('s-sjo'); else $('s-sjo').style.display = '';
@@ -122,6 +125,7 @@ SU.starta = function (opt) {
   visaFlottan();
 };
 function overrText(o) {
+  if (B.slag) return B.slag.lage;
   return ['It is full daylight, just as in 1865. The Brazilian squadron is ready, with men at the guns and steam in the boilers.',
     'It is growing light. The Brazilians have seen you coming, and the stokers are throwing wood under the boilers. In a while they will weigh anchor.',
     'Dawn has not yet come. The crews have just woken, but the fires under the boilers are banked. It takes several minutes before the ships can move.',
@@ -129,14 +133,31 @@ function overrText(o) {
 }
 // Läget i ord, under kartan
 function lagetText() {
+  if (B.slag) return '<p>' + esc(B.slag.mal) + '</p><p class="m-liten">' + esc(B.slag.hist) + '</p>';
   var skadade = B.skepp.filter(function (s) { return s.sida === 'py' && (s.dmg.fart + s.dmg.eld + s.dmg.man) > 0.05; }).map(function (s) { return s.namn; });
   var kalla = B.kalla === 'resa' ? 'The situation comes from the journey down the river.' : B.kalla === 'del1' ? 'You have not played the journey, so the situation is based on the engine room.' : 'You have not played parts 1 and 2, so the battle begins at dawn with slight surprise.';
   return '<ul><li><b>Your fleet:</b> ' + B.skepp.filter(function (s) { return s.sida === 'py'; }).length + ' steamers' + (skadade.length ? ', of which damaged: ' + skadade.join(', ') : ', all sound') + '. ' + B.chator.length + ' gun barges are anchored as floating batteries' + (B.pramarFran2 ? ' (' + B.pramarFran2 + ' were lost on the way)' : '') + '. Shore troops with guns stand at the point below the anchorage.</li>' +
     '<li><b>The enemy:</b> nine Brazilian ships under Barroso, with the frigate Amazonas as flagship, at anchor along the western bank, the Chaco side.</li>' +
-    '<li><b>You steer the Tacuarí</b> with helm and telegraph and fire the broadsides yourself when the enemy is within the green arc. If you come close to a Brazilian ship at a suitable speed the Board button appears, and your soldiers throw grappling hooks.</li>' +
-    '<li><b>The gun:</b> about every third minute you aim a gun yourself. The better you hit, the tighter the Tacuarí\'s broadsides and the whole fleet\'s shot will fall until the next time.</li></ul>' +
+    '<li><b>You steer the flagship</b> with helm and telegraph and fire the broadsides yourself when the enemy is within the green arc. If you come close to a Brazilian ship at a suitable speed the Board button appears, and your soldiers throw grappling hooks.</li>' +
+    '<li><b>The gun:</b> about every third minute you aim a gun yourself. The better you hit, the closer your broadsides and the whole fleet\'s shot will fall until next time.</li></ul>' +
     '<p class="m-liten">' + kalla + ' In reality the fleet arrived in daylight. The Amazonas rammed the Paraguarí, the Marqués de Olinda, the Salto Oriental and a barge, and Paraguay lost four steamers. Brazil lost the Jequitinhonha, which ran aground.</p>';
 }
+// Det man har med sig in i slaget: vad natten i maskinrummet och krökarna gav, eller vilka skepp som är ens egna nu
+function medsig() {
+  var l = [];
+  if (B.slag) {
+    var t = B.skepp.filter(function (s) { return s.fangad; }).map(function (s) { return s.namn; });
+    if (t.length) l.push(['gron', t.length === 1 ? 'Your prize is with you' : 'Your prizes are with you', t.join(', ')]);
+    return l.length ? medRad(l) : '';
+  }
+  if (B.kalla === 'ingen') return '';
+  var min = Math.round(S.ANGA[B.overr] / 60), skad = B.skepp.filter(function (s) { return s.sida === 'py' && (s.dmg.fart + s.dmg.eld + s.dmg.man) > 0.05; }), M = B.maskin, yb = S.hitta(B, 'ybera');
+  if (M) l.push([M.grad === 'nederlag' ? 'rod' : M.grad === 'taktisk' ? 'gul' : 'gron', 'The engine room', yb ? 'The Yberá held together. You are nine steamers.' : 'The Yberá was left behind. You are eight steamers.']);
+  if (B.kalla === 'resa') l.push([B.pramarFran2 || skad.length > 1 ? 'rod' : skad.length ? 'gul' : 'gron', 'The bends', skad.length || B.pramarFran2 ? (skad.length ? 'Damaged on the way: ' + skad.map(function (s) { return s.kort; }).join(', ') + '. ' : '') + (B.pramarFran2 ? 'Gun barges lost: ' + B.pramarFran2 + '.' : '') : 'Everyone arrived in one piece.']);
+  l.push([B.overr >= 2 ? 'gron' : B.overr === 1 ? 'gul' : 'rod', 'Arrival ' + klockan(), B.overr >= 2 ? 'The enemy is at anchor and needs ' + min + ' minutes to raise steam.' : B.overr === 1 ? 'The enemy will have steam up in about two minutes.' : 'The enemy has steam up and the guns loaded. They hit harder.']);
+  return medRad(l);
+}
+function medRad(l) { return '<div class="sj-med">' + l.map(function (r) { return '<div class="' + r[0] + '"><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + '</span></div>'; }).join('') + '</div>'; }
 function ruta(h) { $('sj-ruta').innerHTML = h; $('sj-ruta').style.display = ''; }
 function stangRuta() { $('sj-ruta').style.display = 'none'; if (planOppen) { planLage(false); storlek(); folj = true; manuell = -100; kameraTac(true); } }
 function planLage(pa) { planOppen = pa; $('s-sjo').classList.toggle('plan', pa); $('sj-plan').style.display = pa ? '' : 'none'; if (!pa) valt = null; }
@@ -165,8 +186,8 @@ function visaFlottan() {
   var AI = FT.SjoAI, kalla = AI ? AI.kalla() : null, arAI = B.doktrin === 'ai', plan = B.fas === 'plan', pl = $('sj-plan'), sc = planOppen && $('sj-pin') ? $('sj-pin').scrollTop : 0, kapOppen = $('sj-kapt') && $('sj-kapt').open, lagOppen = $('sj-laget') && $('sj-laget').open;
   if (!planOppen || $('sj-ruta').style.display !== 'none') { $('sj-ruta').style.display = 'none'; planLage(true); storlek(); kameraPlan(); }
   planen = S.planen(B);
-  var h = '<div id="sj-pin"><div class="mh-dag">' + (plan ? 'Before the attack, time ' + klockan() : 'The battle is in progress (paused)') + '</div><h2>' + (plan ? 'Give the fleet its plan' : 'The fleet and orders') + '</h2>';
-  h += '<div class="sj-dok">' + S.DOKTRIN.map(function (d) { return '<button data-dok="' + d.id + '"' + (d.id === B.doktrin ? ' class="vald" aria-pressed="true"' : '') + '>' + d.namn + '</button>'; }).join('') + '</div>';
+  var h = '<div id="sj-pin"><div class="mh-dag">' + (plan ? 'Before the attack, time ' + klockan() : 'The battle is in progress (paused)') + '</div><h2>' + (plan ? (B.slag ? B.slag.rubrik : 'Give the fleet its plan') : 'The fleet and orders') + '</h2>' + (plan ? medsig() : '');
+  h += '<div class="sj-dok">' + S.DOKTRIN.filter(function (d) { return !B.slag || (B.slag.bort.indexOf(d.id) < 0 && d.id !== 'ai'); }).map(function (d) { return '<button data-dok="' + d.id + '"' + (d.id === B.doktrin ? ' class="vald" aria-pressed="true"' : '') + '>' + d.namn + '</button>'; }).join('') + '</div>';
   h += '<p class="m-liten" id="sj-dtext">' + esc(S.DOKTRIN.filter(function (d) { return d.id === B.doktrin; })[0].text) + '</p>';
   if (arAI) {
     h += '<div class="sj-ai"><div class="etikett">Orders for the AI admiral</div><textarea id="sj-aitext" rows="3" placeholder="For example: the Ygureí and the Paraguarí take the Amazonas from two sides. The small ones stay by the barges and fire.">' + esc(aiText) + '</textarea>' +
@@ -279,7 +300,7 @@ function byggTerrang() {
   // på den västra stranden, Chacosidan, där den brasilianska eskadern ligger
   if (K.bukt) { stadBukt(g, r, K); return { cv: cv, PX: PX, ljus: ljus }; }
   // en vedpatrull i land: några eldar, travar av kapad ved, och båtarna som rodde dit dem. Besättningarna sover ombord.
-  for (i = 0; i < 4; i++) {
+  for (i = 0; i < (K.riachuelo.x < 0 ? 0 : 4); i++) {
     var lx = 1260 + i * 130 + r() * 50, sp = S.stranden(lx, 1, 26 + r() * 20), v0; g.fillStyle = 'rgba(96,84,52,.55)'; g.beginPath(); g.ellipse(sp.x, sp.y + 4, 34, 15, 0, 0, 7); g.fill();
     for (v0 = 0; v0 < 3; v0++) { var tx = sp.x - 20 + v0 * 15, ty = sp.y + 9 + (v0 % 2) * 4; g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(tx - 5, ty + 2, 12, 4); g.fillStyle = '#7a5632'; g.fillRect(tx - 6, ty - 3, 12, 6); g.fillStyle = '#c79a62'; for (var kl = 0; kl < 4; kl++) { g.beginPath(); g.arc(tx - 4.4 + kl * 3, ty, 1.15, 0, 7); g.fill(); } }
     for (v0 = 0; v0 < 5; v0++) { g.fillStyle = '#20242c'; g.beginPath(); g.arc(sp.x + 6 + r() * 20, sp.y - 2 + r() * 8, 1.7, 0, 7); g.fill(); }
@@ -295,7 +316,7 @@ function nyStrom(x, liv) { var G = S.geo(), k = S.narmast(G, x, 470), lat = (Mat
 
 // ═════════ Fartygen ritas ═════════
 function ritaSkepp(sk, z) {
-  var f = sk.f, L = f.L, Bt = f.B, br = sk.sida === 'br', hjul = !br || f.hjul, bh = hjul ? Bt * 0.6 : Bt, g = c, s = W(sk.x, sk.y);
+  var f = sk.f, L = f.L, Bt = f.B, br = sk.sida === 'br', hjul = (!br && !f.skruv) || f.hjul, bh = hjul ? Bt * 0.6 : Bt, g = c, s = W(sk.x, sk.y);
   var alfa = sk.status === 'sjunker' ? Math.max(0, 1 - sk.sjunkT / 22) : sk.status === 'sjunken' ? 0 : 1; if (alfa <= 0) return;
   g.save(); g.translate(s[0], s[1]); g.rotate(sk.h + (sk.status === 'sjunker' ? sk.sjunkT * 0.015 : 0)); g.scale(z, z); g.globalAlpha = alfa;
   g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(2, 2.5, L * 0.52, bh * 0.62, 0, 0, 7); g.fill();
@@ -309,6 +330,11 @@ function ritaSkepp(sk, z) {
   var master = br ? [L * 0.3, 0, -L * 0.28] : [L * 0.27, -L * 0.22]; master.forEach(function (mx) { g.strokeStyle = '#6a4c2a'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(mx, -bh * 0.5); g.lineTo(mx, bh * 0.5); g.stroke(); g.fillStyle = '#3a2a18'; g.beginPath(); g.arc(mx, 0, 0.9, 0, 7); g.fill(); });
   g.strokeStyle = '#6a4c2a'; g.lineWidth = 0.6; g.beginPath(); g.moveTo(L / 2, 0); g.lineTo(L / 2 + L * 0.1, 0); g.stroke();
   var skx = br && !f.hjul ? -L * 0.08 : L * 0.05; g.fillStyle = '#0c0c0c'; g.beginPath(); g.arc(skx, 0, bh * 0.15, 0, 7); g.fill(); g.strokeStyle = '#4a4a4a'; g.lineWidth = 0.6; g.stroke();
+  if (f.pansar) {      // pansardäck: slät plåt, tornen och skorstenen
+    skrov(0.9); g.fillStyle = '#4f5458'; g.fill(); g.strokeStyle = 'rgba(210,220,225,0.35)'; g.lineWidth = 0.5; g.stroke(); g.fillStyle = '#0c0c0c'; g.beginPath(); g.arc(-L * 0.06, 0, bh * 0.15, 0, 7); g.fill();
+    if (f.torn) (f.torn === 2 ? [L * 0.2, -L * 0.26] : [L * 0.14]).forEach(function (tx) { g.fillStyle = '#2f3336'; g.beginPath(); g.arc(tx, 0, bh * 0.34, 0, 7); g.fill(); g.strokeStyle = '#9aa4a8'; g.lineWidth = 0.6; g.stroke(); g.fillStyle = '#15171a'; g.fillRect(tx - 1.8, -bh * 0.62, 1.3, bh * 1.24); g.fillRect(tx + 0.6, -bh * 0.62, 1.3, bh * 1.24); });
+    else { g.fillStyle = '#2f3336'; g.fillRect(-L * 0.24, -bh * 0.4, L * 0.44, bh * 0.8); g.fillStyle = '#15171a'; for (var kn = 0; kn < 4; kn++) { g.fillRect(-L * 0.2 + kn * L * 0.11, -bh * 0.5, 1.6, 2); g.fillRect(-L * 0.2 + kn * L * 0.11, bh * 0.5 - 2, 1.6, 2); } }
+  }
   // flagga i aktern: Paraguays trikolor eller kejsardömet Brasiliens gröna med gul romb
   var fx3 = -L / 2 - 1, paraguay = !br || sk.erovrad;
   if (paraguay) { g.fillStyle = '#d52b1e'; g.fillRect(fx3 - 5, -1.6, 5, 1.1); g.fillStyle = '#fff'; g.fillRect(fx3 - 5, -0.5, 5, 1.1); g.fillStyle = '#0038a8'; g.fillRect(fx3 - 5, 0.6, 5, 1.1); }
@@ -400,12 +426,12 @@ function pil(x0, y0, x1, y1, boj, farg, tjock, spets) {
 function ritaPlan() {
   var g = c, z = cam.z, K = S.KARTA, b = K.box, liten = z < 0.5, kl = 'italic ' + (liten ? 12 : 15) + 'px Georgia, serif', lf = 'rgba(240,230,196,.95)', p, i;
   // platserna
-  if (!liten) { var ra = S.stranden(K.riachuelo.x, -1, 190); p = W(ra.x + 75, ra.y); skrift('Riachuelo', p[0], p[1], kl, '#bfe0e6'); if (!K.bukt) { var ch0 = S.stranden(820, 1, 60); p = W(ch0.x, ch0.y); skrift('Chaco', p[0], p[1], kl, '#d8cfa4'); } }
-  p = W(1130, b.y0 + 60); if (!liten) skrift('The Brazilian camp', p[0], p[1], kl, lf);
+  if (!liten && K.riachuelo.x > 0) { var ra = S.stranden(K.riachuelo.x, -1, 190); p = W(ra.x + 75, ra.y); skrift('Riachuelo', p[0], p[1], kl, '#bfe0e6'); if (!K.bukt) { var ch0 = S.stranden(820, 1, 60); p = W(ch0.x, ch0.y); skrift('Chaco', p[0], p[1], kl, '#d8cfa4'); } }
+  p = W(1130, b.y0 + 60); if (!liten && !B.slag) skrift('The Brazilian camp', p[0], p[1], kl, lf);
   K.oar.forEach(function (o) { p = W(o.x, o.y); skrift(o.namn, p[0], p[1] + 4, kl, lf); });
   K.sand.forEach(function (o) { p = W(o.x, o.y); skrift('Sandbank', p[0], p[1] + (liten ? 16 : 30), kl, '#f2dca0'); });
-  p = W(K.batteri.x, S.stranden(K.batteri.x, -1, 22).y); skrift('Shore troops', p[0], p[1] - 12, kl, '#ffcf8a');
-  p = W(620, 790); skrift('Paraná', p[0], p[1], 'italic ' + (liten ? 15 : 22) + 'px Georgia, serif', '#a9ccd6'); var q = W(900, 790); pil(p[0] + (liten ? 32 : 46), p[1] - 5, Math.max(q[0], p[0] + 84), p[1] - 5, 0, 'rgba(169,204,214,.9)', 1.6, true);
+  p = W(K.batteri.x, S.stranden(K.batteri.x, -1, 22).y); skrift(K.strand || 'Shore troops', p[0], p[1] - 12, kl, '#ffcf8a');
+  p = W(620, 790); skrift(K.flod || 'Paraná', p[0], p[1], 'italic ' + (liten ? 15 : 22) + 'px Georgia, serif', '#a9ccd6'); var q = W(900, 790); pil(p[0] + (liten ? 32 : 46), p[1] - 5, Math.max(q[0], p[0] + 84), p[1] - 5, 0, 'rgba(169,204,214,.9)', 1.6, true);
   var lev = B.chator.filter(function (x) { return x.status === 'ok'; }); if (lev.length) { var cx = 0, cy = 1e9; lev.forEach(function (x) { cx += x.x; cy = Math.min(cy, x.y); }); p = W(cx / lev.length, cy); skrift('Gun barges', p[0], p[1] - 10, kl, '#ffcf8a'); }
   // vart de egna fartygen är på väg
   planen = S.planen(B); planen.forEach(function (o, n) {
@@ -444,7 +470,7 @@ function panelRam() {
   if (ss.textContent !== st2) ss.textContent = st2;
   var bs = $('sj-tel').querySelectorAll('button'); for (var k = 0; k < bs.length; k++) bs[k].classList.toggle('pa', k === tac.ord);
   $('sj-nal').style.left = nalPos(tac) + '%';
-  var d = tac.dmg, st = !S.aktiv(tac) ? 'The Tacuarí is lost' : tac.aentring ? 'Boarding ' + (S.hitta(B, tac.aentring.mal) || {}).namn + ' …' : tac.status === 'grund' ? 'Aground!' : 'Hull ' + Math.round(tac.hp * 100) + ' %' + (d.fart > 0.04 ? ' · wheel −' + Math.round(d.fart * 45) + ' %' : '') + (d.man > 0.04 ? ' · rudder damaged' : '') + (d.eld > 0.04 ? ' · guns damaged' : '') + ' · ' + tac.v.toFixed(1).replace('.', '.') + ' m/s';
+  var d = tac.dmg, st = !S.aktiv(tac) ? (B.slag ? 'The flagship is lost' : 'The Tacuarí is lost') : tac.aentring ? 'Boarding ' + (S.hitta(B, tac.aentring.mal) || {}).namn + ' …' : tac.status === 'grund' ? 'Aground!' : 'Hull ' + Math.round(tac.hp * 100) + ' %' + (d.fart > 0.04 ? ' · wheel −' + Math.round(d.fart * 45) + ' %' : '') + (d.man > 0.04 ? ' · rudder damaged' : '') + (d.eld > 0.04 ? ' · guns damaged' : '') + ' · ' + tac.v.toFixed(1).replace('.', '.') + ' m/s';
   if (B.ovning) st = tac.status === 'grund' ? 'Aground!' : 'Hits: ' + tac.namn + ' ' + B.ovning.traff.py + ' · Esmeralda ' + B.ovning.traff.br + ' · first to ' + B.ovning.mal + ' · ' + tac.v.toFixed(1).replace('.', '.') + ' m/s';
   var el = $('sj-tac'); if (el.textContent !== st) el.textContent = st;
   $('sj-hp').style.width = Math.round((B.ovning ? Math.min(1, B.ovning.traff.py / B.ovning.mal) : tac.hp) * 100) + '%';
@@ -460,6 +486,8 @@ function panelRam() {
   var br = B.skepp.filter(function (s) { return s.sida === 'br'; }), brS = br.filter(function (s) { return s.status === 'sjunker' || s.status === 'sjunken'; }).length, brE = br.filter(function (s) { return s.erovrad; }).length, brG = br.filter(function (s) { return s.permanent; }).length;
   var pyF = B.skepp.filter(function (s) { return s.sida === 'py' && (s.status === 'sjunker' || s.status === 'sjunken'); }).length;
   $('sj-lage').textContent = B.ovning ? 'Cotton sacks: ' + B.ovning.traff.py + '–' + B.ovning.traff.br + ' · ' + Math.max(0, Math.ceil((B.ovning.langd - B.t) / 60 / S.TIDSSKALA * 10) / 10).toFixed(1).replace('.', '.') + ' min left' : 'Brazil: ' + brS + ' sunk' + (brE ? ', ' + brE + ' captured' : '') + (brG ? ', ' + brG + ' aground' : '') + ' · Paraguay: ' + pyF + ' lost';
+  var vilar = B.ovning || B.slag || B.fas !== 'strid' ? [] : br.filter(function (x) { return x.ankrad && S.aktiv(x) && !x.erovrad; }), an = $('sj-anga');      // så länge de ligger för ankar: hur lång tid det är kvar
+  if (vilar.length) { var kv = Math.max(0, Math.min.apply(null, vilar.map(function (x) { return x.angaTid; })) - B.t), km = Math.ceil(kv / 60), at = vilar.length + ' ships lie' + ' at anchor. ' + (kv > 20 ? 'Steam in ' + km + (km === 1 ? ' minute.' : ' minutes.') : 'Now they have steam!'); if (an.textContent !== at) an.textContent = at; an.className = kv > 150 ? 'gron' : kv > 20 ? 'gul' : 'rod'; } else if (an.textContent) { an.textContent = ''; an.className = ''; }
   var m = Math.round(B.klocka0 + B.t / 60); $('sj-klocka').textContent = Math.floor(m / 60) + '.' + ('0' + (m % 60)).slice(-2);
   $('sj-paus').textContent = paus ? '▶' : '❚❚'; $('sj-snabb').textContent = snabb ? '×2 on' : '×2'; $('sj-snabb').classList.toggle('pa', snabb); $('sj-ljud').textContent = ljudPa ? '🔊' : '🔇'; $('sj-ljud').setAttribute('aria-label', ljudPa ? 'Sound on' : 'Sound off');
   var dok = S.DOKTRIN.filter(function (x) { return x.id === B.doktrin; })[0]; $('sj-flottan').textContent = 'The fleet: ' + (dok ? dok.namn : '') + ' ▾'; $('sj-flottan').style.display = B.ovning ? 'none' : '';
@@ -528,11 +556,11 @@ function rop(e) {
   if (!FT.Tal || B.ovning) return;
   var t = e.typ, id = null, v = 20;
   if (t === 'bredsida' && e.spelare) id = 'sjo_eld';
-  else if (t === 'traff' && e.a === 'tacuari') { id = 'sjo_traff'; v = 30; }
+  else if (t === 'traff' && e.a === eget()) { id = 'sjo_traff'; v = 30; }
   else if (t === 'aentring') id = 'sjo_aentring';
   else if (t === 'erovrad') { id = 'sjo_erovrad'; v = 10; }
   else if (t === 'sjunker' && e.sida === 'py' && !e.chata) { id = 'sjo_sjunker'; v = 30; }
-  else if (t === 'grund' && e.a === 'tacuari') id = 'sjo_grund';
+  else if (t === 'grund' && e.a === eget()) id = 'sjo_grund';
   else if (t === 'loss') { id = 'sjo_loss'; v = 90; }
   else if (t === 'barroso') { id = 'sjo_barroso'; v = 600; }
   if (id) FT.Tal.spela(id, { vanta: v, inteOver: t !== 'barroso' && t !== 'erovrad' });
@@ -552,10 +580,11 @@ function hantera() {
     else if (t === 'traff' && e.sack) { for (var bq = 0; bq < 7; bq++) rok.push({ x: e.x + (Math.random() - 0.5) * 10, y: e.y + (Math.random() - 0.5) * 10, vx: VIND.x * 0.5 + (Math.random() - 0.5) * 3, vy: VIND.y * 0.5 + (Math.random() - 0.5) * 3, r: 3 + Math.random() * 3, age: 0, liv: 4 + Math.random() * 3, a: 0.6, col: '244,240,228', vaxt: 0.7 }); if (synlig(e.x, e.y)) plaskljud(e.x, e.y); if (ov) toast(e.sida === 'py' ? ov.traff(B.ovning.traff.py, B.ovning.traff.br) : ov.mot(B.ovning.traff.py, B.ovning.traff.br), e.sida === 'py' ? '' : 'ont'); }
     else if (t === 'stot') { if (ov) toast(ov.stot, 'ont'); kraschljud(e.x, e.y, 0.4); }
     else if (t === 'grans') { if (ov) toast(ov.grans); }
-    else if (t === 'traff') { for (var q = 0; q < 10; q++) fx.push({ typ: 'flisa', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 20, vy: (Math.random() - 0.5) * 20, age: 0, liv: 1 + Math.random(), rv: (Math.random() - 0.5) * 12 }); rok.push({ x: e.x, y: e.y, vx: VIND.x, vy: VIND.y, r: 3, age: 0, liv: 6, a: 0.35, col: '60,55,50', vaxt: 1 }); if (synlig(e.x, e.y)) kraschljud(e.x, e.y, 0.3); if (e.a === 'tacuari') { skak = Math.max(skak, 0.4); toast('A hit on the Tacuarí, in ' + ZON[e.zon] + '!', 'ont'); } }
+    else if (t === 'studs') { for (var st0 = 0; st0 < 5; st0++) fx.push({ typ: 'flisa', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 34, vy: (Math.random() - 0.5) * 34, age: 0, liv: 0.5, rv: 9 }); if (FT.Ljud && FT.Ljud.klang) FT.Ljud.klang(); if (B.slag && e.a === B.spelareId && tid - (SU._studs || -99) > 12) { SU._studs = tid; toast('The shot bounces off the armour.'); } }
+    else if (t === 'traff') { for (var q = 0; q < 10; q++) fx.push({ typ: 'flisa', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 20, vy: (Math.random() - 0.5) * 20, age: 0, liv: 1 + Math.random(), rv: (Math.random() - 0.5) * 12 }); rok.push({ x: e.x, y: e.y, vx: VIND.x, vy: VIND.y, r: 3, age: 0, liv: 6, a: 0.35, col: '60,55,50', vaxt: 1 }); if (synlig(e.x, e.y)) kraschljud(e.x, e.y, 0.3); if (e.a === eget()) { skak = Math.max(skak, 0.4); toast('We are hit, in ' + (e.zon === 'fart' && S.spelare(B).f.skruv ? 'maskinen' : ZON[e.zon]) + '!', 'ont'); } }
     else if (t === 'salva') { if (!e.borta) toast(e.traff ? 'The broadside hits the ' + namn(e.mal) + ': ' + e.traff + '/' + e.antal + '. Skrov ' + Math.max(1, Math.round(e.hp * 100)) + ' %.' : 'The broadside falls in the water by the ' + namn(e.mal) + '.', e.traff ? '' : 'ont'); }
     else if (t === 'panna') { fx.push({ typ: 'blixt', x: e.x, y: e.y, age: 0, liv: 0.6, r: 70 }); for (var p2 = 0; p2 < 20; p2++) rok.push({ x: e.x, y: e.y, vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, r: 4, age: 0, liv: 8, a: 0.5, col: '230,235,240', vaxt: 2 }); toast('A shot goes through the boiler of ' + namn(e.a) + '. The steam pours out.', 'ont'); if (A) kraschljud(e.x, e.y, 1); }
-    else if (t === 'ramning') { for (var r = 0; r < 24; r++) fx.push({ typ: 'flisa', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 28, vy: (Math.random() - 0.5) * 28, age: 0, liv: 1.4 + Math.random(), rv: (Math.random() - 0.5) * 14 }); fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 1.5, str: 20 }); kraschljud(e.x, e.y, Math.min(1, e.kraft / 3)); var A2 = S.hitta(B, e.a), B2 = S.hitta(B, e.b); if (A2 && B2 && A2.sida !== B2.sida && e.kraft > 1) toast(namn(e.a) + ' and ' + namn(e.b) + ' collide with a crash!', 'ont'); if (e.a === 'tacuari' || e.b === 'tacuari') skak = Math.max(skak, Math.min(1.2, e.kraft / 2)); }
+    else if (t === 'ramning') { for (var r = 0; r < 24; r++) fx.push({ typ: 'flisa', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 28, vy: (Math.random() - 0.5) * 28, age: 0, liv: 1.4 + Math.random(), rv: (Math.random() - 0.5) * 14 }); fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 1.5, str: 20 }); kraschljud(e.x, e.y, Math.min(1, e.kraft / 3)); var A2 = S.hitta(B, e.a), B2 = S.hitta(B, e.b); if (A2 && B2 && A2.sida !== B2.sida && e.kraft > 1) toast(namn(e.a) + ' and ' + namn(e.b) + ' collide with a crash!', 'ont'); if (e.a === eget() || e.b === 'tacuari') skak = Math.max(skak, Math.min(1.2, e.kraft / 2)); }
     else if (t === 'aentring') { toast(namn(e.a) + ' lays herself alongside ' + namn(e.b) + '. The soldiers board!'); hurra(e.x, e.y); }
     else if (t === 'erovrad') { toast(namn(e.b) + ' has been captured by ' + namn(e.a) + '! Paraguay\'s flag is hoisted.'); hurra(e.x, e.y); klocka(3, panOf(e.x, e.y)); }
     else if (t === 'aentringBryts' && e.avvisad) toast('The boarding of ' + namn(e.b) + ' is beaten back.', 'ont');
@@ -573,6 +602,7 @@ function visaResultat() {
   if (!B || !B.slut || resultatVisat) return; resultatVisat = true;
   if (B.ovning) { visaResultatOv(); return; }
   var r = B.slut, g = r.grad;
+  if (B.slag) { visaResultatSlag(); return; }
   try { if (!TEST) localStorage.setItem('falttag_riachuelo_slag', JSON.stringify(r)); } catch (e) {}
   if (FT.KrigUI) FT.KrigUI.rapport('riachuelo', g);
   if (FT.UI && FT.UI.sattRes && !TEST) FT.UI.sattRes('riachuelo', g);
@@ -581,22 +611,41 @@ function visaResultat() {
   var orsak = r.orsak === 'tacuari' ? 'The Tacuarí is lost, and with her Commodore Meza. The fleet breaks off the fight.' : r.orsak === 'brborta' ? 'The Brazilian squadron is beaten.' : r.orsak === 'pyborta' ? 'The Paraguayan fleet is finished.' : 'The fighting ebbs away.';
   var text = g === 'lysande' ? 'Riachuelo becomes Paraguay\'s victory. The Paraná lies open to the south.' : g === 'seger' ? 'Paraguay wins the battle, but the blockade is not broken for good.' : g === 'taktisk' ? 'Neither side wins anything decisive. Both fleets limp home.' : 'The battle is lost, as in reality. The blockade closes round Paraguay.';
   ruta('<div class="mh-dag">' + S.MOMENT.namn + '</div><h2 class="m-' + g + '" style="border:0;font-size:28px;margin:6px 0">' + FT.GRAD[g] + '</h2>' +
-    '<p class="mh-text">' + orsak + ' ' + text + '</p>' +
+    '<p class="mh-text">' + orsak + ' ' + text + '</p>' + nattenGav(r) +
     '<ul><li><b>Brazil:</b> sunk: ' + lista(r.br.sankta, 'none') + '. Captured: ' + lista(r.br.erovrade, 'none') + '. Aground: ' + lista(r.br.grund, 'none') + (r.br.flydda.length ? '. Fled: ' + r.br.flydda.join(', ') : '') + '.</li>' +
     '<li><b>Paraguay:</b> lost: ' + lista(r.py.sankta, 'none') + '. Gun barges lost in the battle: ' + r.pramarForlorade + '.</li></ul>' +
     '<p class="m-liten">Shots: Paraguay ' + r.stat.skottPy + ' (' + r.stat.traffPy + ' hits), Brazil ' + r.stat.skottBr + ' (' + r.stat.traffBr + ' hits). In reality Paraguay lost four steamers and all the barges, and Brazil lost the Jequitinhonha. Commodore Meza was wounded and died a few days later.</p>' +
-    '<button class="knapp gron" data-sj="igen">Replay the battle</button><button class="knapp" data-sj="ut">To the war</button>');
+    '<button class="knapp gron" data-sj="ut">To the war</button><button class="knapp" data-sj="igen">Replay the battle</button>' + (r.overr < 2 && FT.MaskinUI && B.kalla !== 'ingen' ? '<button class="knapp" data-sj="natten">Replay the night in the engine room</button>' : ''));
+  if (FT.Ljud && !TEST) try { FT.Ljud[g === 'nederlag' || g === 'taktisk' ? 'sorg' : 'fanfar'](); } catch (e) {}
+}
+// Vad förarbetet gav, sagt rakt ut efter slaget
+function nattenGav(r) {
+  if (B.kalla === 'ingen') return ''; var n = r.forAnkar, min = Math.round((r.angaT || S.ANGA[r.overr]) / 60), t;
+  if (r.overr >= 2) t = n > 1 ? n + ' ships were taken or sunk before they even had steam up. It was the night in the engine room that gave you that time.' : n === 1 ? 'One ship was taken or sunk before it had steam up. It was the night in the engine room that gave you that time.' : 'You had ' + min + ' minutes before they got steam up, but no ship was taken while it lay still. Go straight at them next time.';
+  else t = r.overr === 1 ? 'You came as it was getting light, and the enemy had steam up almost at once. An hour earlier they would have been asleep.' : 'You came in full daylight, and the enemy stood at the guns. The better the engine and the bends go, the darker it is when you arrive.';
+  return '<div class="sj-natt ' + (r.overr >= 2 && n ? 'gron' : r.overr ? '' : 'rod') + '"><b>The night before the battle</b><p>' + esc(t) + '</p></div>';
+}
+function visaResultatSlag() {
+  var r = B.slut, g = r.grad, D = B.slag, t = S.spelare(B), egna = B.skepp.filter(function (s) { return s.fangad; });
+  function lista(l, tom) { return l.length ? l.join(', ') : tom; }
+  if (FT.Tal && r.orsak !== 'tacuari') FT.Tal.spela('sjo_slut', { avbryt: true });
+  ruta('<div class="mh-dag">' + esc(D.namn) + ' · ' + esc(D.datum) + '</div><h2 class="m-' + g + '" style="border:0;font-size:28px;margin:6px 0">' + FT.GRAD[g] + '</h2><p class="mh-text">' + (r.orsak === 'tacuari' ? esc(t.namn) + ' was lost. ' : '') + esc(D.slut[g]) + '</p>' +
+    '<ul><li><b>The Allies:</b> sunk: ' + lista(r.br.sankta, 'none') + '. Captured: ' + lista(r.br.erovrade, 'none') + (r.br.flydda.length ? '. Fled: ' + r.br.flydda.join(', ') : '') + '.</li><li><b>Paraguay:</b> lost: ' + lista(r.py.sankta, 'none') + '.</li>' +
+    (egna.length ? '<li><b>The prizes:</b> ' + egna.map(function (s) { return esc(s.namn) + (S.aktiv(s) ? ', skrov ' + Math.round(s.hp * 100) + ' %' : ', lost'); }).join(' · ') + '.</li>' : '') + '</ul><p class="m-liten">' + esc(D.hist) + '</p>' +
+    '<button class="knapp gron" data-sj="slagklart">To the war ›</button>' + (slagOpt && slagOpt.klar ? '' : '<button class="knapp" data-sj="igen">Replay the battle</button>'));
   if (FT.Ljud && !TEST) try { FT.Ljud[g === 'nederlag' || g === 'taktisk' ? 'sorg' : 'fanfar'](); } catch (e) {}
 }
 function klick(akt) {
   ljudStart();
   if (ov && ovKlick(akt)) return;
+  if (akt === 'slagklart') { var so = slagOpt, res = { grad: B.slut.grad }; stangRuta(); B = null; slagOpt = null; if (so && so.klar) so.klar(res); else if (FT.UI && FT.UI.tillKampanj) FT.UI.tillKampanj(); return; }
+  if (akt === 'natten') { stangRuta(); B = null; FT.MaskinUI.starta(); return; }
   if (akt === 'strategi') visaFlottan();
-  else if (akt === 'anfall') { stangRuta(); S.starta(B); resultatVisat = false; klocka(3, 0); toast('To the attack! Commodore Meza hoists the signal.'); if (FT.Tal) FT.Tal.spela('sjo_anfall', { avbryt: true }); if (B.doktrin === 'ai' && aiSamtycke) anropaAI(false); }
+  else if (akt === 'anfall') { stangRuta(); S.starta(B); resultatVisat = false; klocka(3, 0); toast(B.slag ? 'Attack! The signal goes out from the flagship.' : 'To the attack! Commodore Meza hoists the signal.'); if (FT.Tal && !B.slag) FT.Tal.spela('sjo_anfall', { avbryt: true }); if (B.doktrin === 'ai' && aiSamtycke) anropaAI(false); }
   else if (akt === 'tillbaka') { stangRuta(); if (B.doktrin === 'ai' && aiSamtycke && !aiFlyg) aiTimer = 14; }
   else if (akt === 'fritt') { S.egenOrder(B, valt, null); visaFlottan(); }
-  else if (akt === 'igen') { stangRuta(); var dok = B.doktrin, kap = B.kaptener; SU.starta({}); B.doktrin = dok; B.kaptener = kap; visaFlottan(); }
-  else if (akt === 'ut') { if (FT.SjoKanon) FT.SjoKanon.avbryt(); stangRuta(); B = null; if (FT.UI && FT.UI.tillKampanj) FT.UI.tillKampanj(); }
+  else if (akt === 'igen') { stangRuta(); var dok = B.doktrin, kap = B.kaptener; SU.starta(slagOpt || {}); B.doktrin = dok; B.kaptener = kap; visaFlottan(); }
+  else if (akt === 'ut') { var so2 = slagOpt; slagOpt = null; if (FT.SjoKanon) FT.SjoKanon.avbryt(); stangRuta(); B = null; if (so2 && so2.klar) { so2.klar(null); return; } if (FT.UI && FT.UI.tillKampanj) FT.UI.tillKampanj(); }
 }
 function telegraf(o) { var t = S.spelare(B); if (!t || !B || B.fas === 'slut') return; if (t.ord !== o) klocka(o === 0 ? 2 : o === 1 ? 1 : o - 1, 0); t.ord = o; panelRam(); }
 function roder(v) { var t = S.spelare(B); if (!t) return; t.rodMal = klamp(v, -1, 1); }

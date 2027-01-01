@@ -295,7 +295,7 @@
   #mk-toast { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); max-width: 92%; background: rgba(24,17,8,.94); border: 1px solid #b8975a; color: #ffe9b0; padding: 6px 12px; border-radius: 8px; font-size: 13.5px; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; }
   #mk-toast.pa { opacity: 1; } #mk-toast.ont { border-color: #e07a62; color: #ffd0c0; } #mk-toast.onodig { border-color: #8a8070; color: #d8d0c0; }
   #mk-res { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; }
-  @media (orientation: portrait) { #mk-kropp { flex-direction: column; } #mk-box { flex: 0 0 auto; height: 78vw; } #mk-panel { flex: 1; border-left: 0; border-top: 1px solid #3a2a14; } #mk-topp b, .mk-bar { display: none; } }
+  @media (orientation: portrait) { #mk-kropp { flex-direction: column; } #mk-box { flex: 0 0 auto; height: 78vw; } #mk-panel { flex: 1; border-left: 0; border-top: 1px solid #3a2a14; } #mk-topp b, .mk-bar { display: none; } #mk-eta { white-space: normal; line-height: 1.2; min-width: 82px; } #mk-topp { gap: 8px; } #mk-forsen { white-space: normal; line-height: 1.2; min-width: 0; } #mk-lt { margin-left: auto; } }
   /* resan nerför floden */
   #s-resa { position: fixed; inset: 0; display: flex; flex-direction: column; background: #0d1208; }
   #rs-topp { display: flex; align-items: center; gap: 8px; padding: 5px 10px; padding-top: max(5px, env(safe-area-inset-top)); background: rgba(16,20,12,.97); border-bottom: 1px solid #4d5a36; font-size: 14px; white-space: nowrap; overflow: hidden; flex: none; }
@@ -363,6 +363,9 @@
   .sj-eld.redo { background: linear-gradient(180deg, #6a5230, #4a3820); border-color: #b8975a; } .sj-eld.mal { background: linear-gradient(180deg, #3d7a3a, #26502a); border-color: #9fe08a; box-shadow: 0 0 8px rgba(140,240,140,.4); }
   #sj-flottan { display: block; width: 100%; margin: 8px 0 4px; }
   #sj-ailogg { margin-top: 4px; color: #e8d8a8; }
+  #sj-anga { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); background: rgba(16,18,10,.88); border: 1px solid #6b7a4a; color: #e9e0c2; padding: 4px 12px; border-radius: 14px; font-size: 13.5px; font-weight: bold; white-space: nowrap; pointer-events: none; z-index: 2; } #sj-anga:empty { display: none; } @media (orientation: portrait) { #sj-anga { top: 80px; } } #sj-anga.gron { border-color: #8fd08a; color: #c9f0b0; } #sj-anga.gul { border-color: #e0c050; color: #ffe9a0; } #sj-anga.rod { border-color: #e07a62; color: #ffd0c0; } #s-sjo.plan #sj-anga { display: none; }
+  .sj-med { display: flex; flex-direction: column; gap: 5px; margin: 9px 0; } .sj-med div { border-left: 4px solid #8a7a50; background: rgba(0,0,0,.25); border-radius: 0 7px 7px 0; padding: 5px 10px; font-size: 14px; line-height: 1.38; } .sj-med b { display: block; color: #f0d48a; font-size: 13px; } .sj-med .gron { border-color: #7fb069; color: #eadfc4; } .sj-med .gul { border-color: #d9b44a; color: #eadfc4; } .sj-med .rod { border-color: #d0604a; color: #eadfc4; }
+  .sj-natt { margin: 10px 0; padding: 8px 13px 9px; border-left: 4px solid #d9b44a; background: rgba(0,0,0,.24); border-radius: 0 8px 8px 0; } .sj-natt.gron { border-color: #7fb069; color: inherit; } .sj-natt.rod { border-color: #d0604a; } .sj-natt b { color: #f0d48a; } .sj-natt p { margin: 3px 0 0; font-size: 15px; line-height: 1.45; }
   #sj-toast { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); max-width: 92%; background: rgba(16,18,10,.94); border: 1px solid #b8975a; color: #ffe9b0; padding: 6px 12px; border-radius: 8px; font-size: 13.5px; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; }
   #sj-toast.pa { opacity: 1; } #sj-toast.ont { border-color: #e07a62; color: #ffd0c0; }
   #sj-ruta { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; }
@@ -524,7 +527,7 @@
 <div id="s-sjo" style="display:none">
   <div id="sj-topp"><button id="sj-ut" aria-label="Lämna">‹</button><b id="sj-titel">Sjöslaget vid Riachuelo</b><span id="sj-klocka"></span><span id="sj-lage"></span><span class="rs-fyll"></span><button id="sj-paus" class="rs-k">❚❚</button><button id="sj-snabb" class="rs-k">×2</button><button id="sj-ljud" class="rs-k">🔊</button></div>
   <div id="sj-kropp">
-    <div id="sj-box"><canvas id="sj-duk"></canvas><div id="sj-toast"></div><div id="sj-stund"><button id="sj-aentra" class="knapp gron" style="display:none">Äntra!</button><button id="sj-loss" class="knapp" style="display:none">Backa loss från grundet</button></div><div id="sj-tips" class="ov-tips" style="display:none" aria-live="polite"></div></div>
+    <div id="sj-box"><canvas id="sj-duk"></canvas><div id="sj-anga" aria-live="off"></div><div id="sj-toast"></div><div id="sj-stund"><button id="sj-aentra" class="knapp gron" style="display:none">Äntra!</button><button id="sj-loss" class="knapp" style="display:none">Backa loss från grundet</button></div><div id="sj-tips" class="ov-tips" style="display:none" aria-live="polite"></div></div>
     <div id="sj-panel">
       <div id="sj-plan" style="display:none"></div>
       <div class="sj-rad1"><b>Tacuarí</b><span class="sj-hpbar"><i id="sj-hp"></i></span></div>

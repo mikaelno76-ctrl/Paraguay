@@ -59,11 +59,11 @@ S.KAPTEN = [
 ];
 S.DOKTRIN = [
   { id: 'aentring', namn: 'Abordar a los fondeados', text: 'El plan de López: los buques grandes se ponen al costado de los brasileños fondeados y los abordan. Los pequeños tiran.' },
-  { id: 'linje', namn: 'En línea tras el Tacuarí', text: 'Todos siguen la estela del buque insignia y tiran andanadas hacia el lado al que va el Tacuarí.' },
+  { id: 'linje', namn: 'En línea detrás de ti', text: 'Todos siguen la estela del buque insignia y disparan andanadas hacia donde vas.' },
   { id: 'avstand', namn: 'Tirar a distancia', text: 'Mantener 450–550 m con el enemigo más cercano y tirar. Seguro, pero lento.' },
   { id: 'skydda', namn: 'Proteger las chatas', text: 'Quedarse cerca de las chatas cañoneras fondeadas y tirar contra todo lo que se acerque.' },
   { id: 'fritt', namn: 'Ataque libre', text: 'Cada capitán elige al enemigo más cercano y pelea según su carácter.' },
-  { id: 'retirera', namn: 'Retirarse', text: 'Todos menos el Tacuarí van río arriba, hacia Humaitá.' },
+  { id: 'retirera', namn: 'Retirarse', text: 'Todos menos tú van aguas arriba.' },
   { id: 'ai', namn: 'Almirante IA (texto libre)', text: 'Escribes o dictas lo que debe hacer la escuadra. El almirante IA lo convierte en órdenes más o menos cada 15 segundos.' }
 ];
 S.BETEENDE = ['bredsida', 'ramma', 'aentra', 'folj', 'skydda', 'avstand', 'retirera', 'fritt'];
@@ -186,7 +186,7 @@ S.nytt = function (opt) {
   // Brasilianska eskadern för ankar längs den västra stranden, Chacosidan. Den låg i verkligheten drygt sju kilometer ovanför
   // Riachuelo; kartan är hopdragen. På den östra stranden stod Bruguez med sina kanoner.
   var brIds = ['belmonte', 'jequitinhonha', 'amazonas', 'beberibe', 'parnaiba', 'ipiranga', 'araguari', 'iguatemi', 'mearim'];
-  var besattning = [1, 0.8, 0.5, 0.28][overr], anga = [15, 140, 290, 470][overr];
+  var besattning = [1, 0.8, 0.5, 0.28][overr], anga = S.ANGA[overr];
   brIds.forEach(function (id, i) {
     var f = S.BR[id], xx = S.ANKARX + i * 75, k = narmast(G, xx, 470), lat = G.ws[k] - S.ANKARE - (i % 2) * 25, p = { x: G.x[k] + G.nx[k] * lat, y: G.y[k] + G.ny[k] * lat };
     var sk = nyttSkepp(B, id, 'br', f, p.x, p.y, Math.atan2(-G.ty[k], -G.tx[k]), { fart: 0, eld: 0, man: 0 });
@@ -213,10 +213,13 @@ function nyttSkepp(B, id, sida, f, x, y, h, dmg, spelare) {
   var kan = f.kan.slice().sort(function (a, b) { return b - a; }), bab = [], sty = [];
   kan.forEach(function (c, i) { (i % 2 ? sty : bab).push(c); });
   if (kan.length === 1) sty.push(kan[0]);      // en svängbar kanon kan skjuta åt båda hållen
+  if (f.torn) { bab = kan; sty = kan; }        // kanonerna sitter i torn som vrids
   return { id: id, sida: sida, f: f, namn: f.namn, kort: f.kort || f.namn, x: x, y: y, h: h, v: sida === 'py' ? f.vmax * 0.68 : 0, ord: 3, rod: 0, rodMal: 0,
     hp: 1, dmg: dmg, status: 'ok', ankrad: false, fast: 0, bab: bab, sty: sty, laddB: 0, laddS: 0, spelare: !!spelare,
     besattning: 1, trupp: f.trupp || 0, aentring: null, order: null, mal: null, ramPaus: 0, sjunkT: 0, k: null, sagt: {} };
 }
+
+S.nyttSkepp = nyttSkepp; S.rng = rng;
 
 // ═════════ Rörelse ═════════
 function vmaxE(sk) { return sk.f.vmax * (1 - 0.45 * sk.dmg.fart) * (sk.hp < 0.35 ? 0.7 : 1); }
@@ -299,6 +302,12 @@ function segDist(ax, ay, bx, by, cx, cy, dx, dy) {
 S.segDist = segDist;
 S.RACKVIDD = 700; S.BAG = 0.72;          // max skottvidd och halva bredsidesbågen (radianer, ca 41°)
 S.LADDTID = 32;
+// Ett fartyg som ligger för ankar är ett lätt mål: det står stilla, lanternorna brinner och ingen svarar på allvar. Därför lönar det sig
+// att komma före gryningen, vilken plan flottan än har.
+S.STILLA = 0.6;
+// Överraskningen 0–3: hur många sekunder det dröjer innan den brasilianska eskadern har ånga uppe, och hur hårt dess kanoner slår.
+// Mot en flotta som kommer i fullt dagsljus har de haft morgonen på sig att ladda och rikta.
+S.ANGA = [15, 140, 350, 470]; S.BEREDD = [1.5, 1, 1, 1];
 // Hur mycket en träff tar (gånger roten ur kalibern) och hur kulorna sprider sig: meter vid mynningen, och per meter avstånd.
 // flagg är spelarens egen bredsida. Den träffar tätare och hårdare än de andras, så att den märks. docs/FALTTAGET.md har mätningarna.
 S.VERKAN = { flagg: 0.028, py: 0.0105, br: 0.01 };
@@ -319,7 +328,7 @@ S.kanonDags = function (B) {
 S.kanonKlar = function (B, sikte) { B.kanon.varv++; B.kanon.nasta = B.kanon.spelT + S.KANON.mellan; if (sikte != null) S.sattSikte(B, sikte); };
 // En egen träff från kanonen. s: 0 akterut till 1 förut, vikt: hur rent den tog.
 S.kanonTraff = function (B, mal, s, vikt) {
-  if (!mal || !aktiv(mal)) return; var v = S.VERKAN.flagg * Math.sqrt(68) * 0.75 * vikt * Math.sqrt(650 / mal.f.ton);
+  if (!mal || !aktiv(mal)) return; var v = S.VERKAN.flagg * Math.sqrt(68) * 0.75 * vikt * Math.sqrt(650 / mal.f.ton) * (mal.f.pansar ? 0.6 : 1);
   skada(B, mal, zon(s), v * 0.9, v); B.stat.traffPy++;
 };
 function aktiv(sk) { return sk.status === 'ok' || sk.status === 'grund'; }
@@ -337,7 +346,8 @@ S.eld = function (B, sk, sida) {
   var key = sida === 'sty' ? 'laddS' : 'laddB'; if (sk[key] > 0) return false;
   var mal = S.ibagen(B, sk, sida), kan = sida === 'sty' ? sk.sty : sk.bab, dir = sk.h + (sida === 'sty' ? Math.PI / 2 : -Math.PI / 2);
   var besf = sk.sida === 'br' ? sk.besattning : 1, ladd = S.LADDTID * (1 + 0.8 * sk.dmg.eld) / Math.max(0.35, besf);
-  sk[key] = ladd;
+  if (sk.ovana) { ladd *= sk.ovana; sk.ovana = Math.max(1, sk.ovana - 0.07); }      // en ny besättning lär sig för varje salva
+  sk[key] = ladd; if (sk.f.torn) sk.laddB = sk.laddS = ladd;
   var mynX = sk.x + Math.cos(dir) * sk.f.B * 0.5, mynY = sk.y + Math.sin(dir) * sk.f.B * 0.5;
   B.hand.push({ typ: 'bredsida', t: B.t, x: mynX, y: mynY, a: sk.id, sida: sida, dir: dir, n: kan.length, spelare: sk.spelare });
   var antal = Math.max(1, Math.round(kan.length * (sk.sida === 'br' ? Math.min(1, 0.3 + sk.besattning) : 1) * (1 - 0.5 * sk.dmg.eld)));
@@ -348,7 +358,7 @@ S.eld = function (B, sk, sida) {
     var d = m ? Math.hypot(m.x - sk.x, m.y - sk.y) : 420, flyg = 0.6 + d / 240;
     if (m) { tx = m.x + (m.vx || 0) * flyg; ty = m.y + (m.vy || 0) * flyg; }
     else { tx = sk.x + Math.cos(dir) * 420; ty = sk.y + Math.sin(dir) * 420; }
-    var sig = (P[0] + P[1] * d) * S.siktFaktor(B, sk) * (1 + 0.8 * sk.dmg.eld) * (B.ljus < 0.3 ? 1.35 : 1) * (1 + B.dimma) * (1 + 0.12 * Math.abs(sk.v)) * (sk.sida === 'br' ? 2 - Math.min(1, 0.3 + sk.besattning) : 1);
+    var sig = (P[0] + P[1] * d) * S.siktFaktor(B, sk) * (1 + 0.8 * sk.dmg.eld) * (m && m.ankrad ? S.STILLA : B.ljus < 0.3 ? 1.35 : 1) * (1 + B.dimma) * (1 + 0.12 * Math.abs(sk.v)) * (sk.sida === 'br' ? 2 - Math.min(1, 0.3 + sk.besattning) : 1);
     var lx = tx + gauss(B.r) * sig, ly = ty + gauss(B.r) * sig;
     var t0 = B.t + i * 0.12 + B.r() * 0.15;
     B.kulor.push({ t0: t0, t1: t0 + flyg, x0: mynX + Math.cos(sk.h) * (i - antal / 2) * 5, y0: mynY + Math.sin(sk.h) * (i - antal / 2) * 5, x1: lx, y1: ly, cal: kan[i % kan.length], fran: sk.id, sida: sk.sida, flagg: samla, salva: salva });
@@ -362,15 +372,15 @@ function kulTraff(B, k) {
   var hit = null, best = 1e9;
   B.skepp.forEach(function (sk) { if (!aktiv(sk) || sk.id === k.fran) return; if (Math.abs(sk.x - k.x1) > 50 || Math.abs(sk.y - k.y1) > 50) return; var kb = kropp(sk), q = segDist(kb.ax, kb.ay, kb.bx, kb.by, k.x1, k.y1, k.x1, k.y1); if (q.d < kb.r + 1.5 && q.d < best) { best = q.d; hit = { sk: sk, s: q.s }; } });
   B.chator.forEach(function (c) { if (c.status !== 'ok') return; if (Math.abs(c.x - k.x1) > 20 || Math.abs(c.y - k.y1) > 20) return; var kb = kropp(c), q = segDist(kb.ax, kb.ay, kb.bx, kb.by, k.x1, k.y1, k.x1, k.y1); if (q.d < kb.r + 0.5 && q.d < best) { best = q.d; hit = { c: c }; } });
-  var verkan = (k.flagg ? S.VERKAN.flagg : S.VERKAN[k.sida]) * Math.sqrt(k.cal);
+  var verkan = (k.flagg ? S.VERKAN.flagg : S.VERKAN[k.sida]) * (k.sida === 'br' && !B.ovning ? (B.slag ? B.slag.hard : S.BEREDD[B.overr]) || 1 : 1) * Math.sqrt(k.cal);
   if (B.ovning && hit && hit.sk) {      // bomullssäckar: ingen skada, bara en träff att räkna
     B.ovning.traff[k.sida]++; B.stat[k.sida === 'py' ? 'traffPy' : 'traffBr']++;
     B.hand.push({ typ: 'traff', t: B.t, x: k.x1, y: k.y1, a: hit.sk.id, sack: true, sida: k.sida, fran: k.fran }); return;
   }
   if (hit && hit.sk) {
-    var sk = hit.sk, cat = zon(hit.s), skal = Math.sqrt(650 / sk.f.ton);
+    var sk = hit.sk, cat = zon(hit.s), skal = Math.sqrt(650 / sk.f.ton); if (sk.f.pansar) { var gen = S.genom(sk.f, k.cal); verkan *= gen; if (gen < 0.2) B.hand.push({ typ: 'studs', t: B.t, x: k.x1, y: k.y1, a: sk.id }); }
     skada(B, sk, cat, verkan * 0.9 * skal, verkan * skal);
-    if (cat === 'fart' && (sk.sida === 'py' || sk.f.hjul) && B.r() < 0.05) { skada(B, sk, 'fart', 0.25, 0.22); B.hand.push({ typ: 'panna', t: B.t, x: sk.x, y: sk.y, a: sk.id }); }
+    if (cat === 'fart' && !sk.f.skruv && (sk.sida === 'py' || sk.f.hjul) && B.r() < 0.05) { skada(B, sk, 'fart', 0.25, 0.22); B.hand.push({ typ: 'panna', t: B.t, x: sk.x, y: sk.y, a: sk.id }); }
     B.stat[k.sida === 'py' ? 'traffPy' : 'traffBr']++;
     B.hand.push({ typ: 'traff', t: B.t, x: k.x1, y: k.y1, a: sk.id, zon: cat, fran: k.fran });
     salvaKlar(B, k, true); return;
@@ -600,7 +610,7 @@ function brAI(B, sk, idx, dt) {
   if (!aktiv(sk) || sk.erovrad) return;
   // besättningen ror ut från lägret och fyller på fartygen
   sk.besattning = Math.min(1, sk.besattning + dt * 0.0012);
-  if (sk.ankrad) { if (B.t >= sk.angaTid && sk.besattning > 0.45) { sk.ankrad = false; sk.v = 0; sk.ord = 3; B.hand.push({ typ: 'loss', t: B.t, a: sk.id, x: sk.x, y: sk.y }); } aiSkjut(B, sk); return; }
+  if (sk.ankrad) { if (B.t >= sk.angaTid && sk.besattning > 0.45) { sk.ankrad = false; sk.lattat = true; B.angaT = B.angaT || B.t; sk.v = 0; sk.ord = 3; B.hand.push({ typ: 'loss', t: B.t, a: sk.id, x: sk.x, y: sk.y }); } aiSkjut(B, sk); return; }
   if (sk.status === 'grund') { aiSkjut(B, sk); return; }
   if (sk.ut > B.t) { motMitten(B, sk); aiSkjut(B, sk); return; }
   var kvar = B.skepp.filter(function (s) { return s.sida === 'br' && aktiv(s) && !s.erovrad; }).reduce(function (a, s) { return a + s.hp; }, 0);
@@ -658,7 +668,7 @@ S.steg = function (B, dt) {
 function slutKoll(B) {
   if (B.ovning) { var o = B.ovning; if (o.traff.py >= o.mal || o.traff.br >= o.mal || B.t >= o.langd) { B.fas = 'slut'; B.slut = S.resultatOvning(B); } return; }
   var pyAkt = B.skepp.filter(function (s) { return s.sida === 'py' && aktiv(s); }), brAkt = B.skepp.filter(function (s) { return s.sida === 'br' && aktiv(s) && !s.erovrad && !s.permanent; });
-  var tac = hitta(B, 'tacuari'), orsak = null;
+  var tac = S.spelare(B), orsak = null;
   if (B.t >= S.LANGD) orsak = 'tid';
   else if (!brAkt.length) orsak = 'brborta';
   else if (!pyAkt.length) orsak = 'pyborta';
@@ -690,8 +700,9 @@ S.resultat = function (B, orsak) {
   function rakna(sida) { var r = { sankta: [], erovrade: [], grund: [], flydda: [], kvar: [] }; B.skepp.forEach(function (s) { if (s.sida !== sida) return; if (s.status === 'sjunker' || s.status === 'sjunken') r.sankta.push(s.namn); else if (s.erovrad) r.erovrade.push(s.namn); else if (s.status === 'grund' && s.permanent) r.grund.push(s.namn); else if (s.status === 'flytt') r.flydda.push(s.namn); else r.kvar.push(s.namn); }); return r; }
   var br = rakna('br'), py = rakna('py'), pramar = B.chator.filter(function (c) { return c.status !== 'ok'; }).length;
   var poang = 2 * br.sankta.length + 3 * br.erovrade.length + 1.5 * br.grund.length + 0.5 * br.flydda.length - 2 * py.sankta.length - 0.4 * pramar - (orsak === 'tacuari' ? 3 : 0);
-  var g = poang >= 10 && orsak !== 'tacuari' ? 'lysande' : poang >= 4 ? 'seger' : poang >= -1 ? 'taktisk' : 'nederlag';
-  return { orsak: orsak, grad: g, poang: poang, br: br, py: py, pramarForlorade: pramar, t: B.t, stat: B.stat, overr: B.overr };
+  var n0 = B.slag ? B.styrkaBr0 : 9, g = poang >= n0 * 1.11 && orsak !== 'tacuari' ? 'lysande' : poang >= n0 * 0.44 ? 'seger' : poang >= -1 ? 'taktisk' : 'nederlag';      // vid Riachuelo: 10 och 4
+  var forAnkar = B.skepp.filter(function (s) { return s.sida === 'br' && !s.lattat && s.angaTid > 0 && (s.erovrad || s.status === 'sjunker' || s.status === 'sjunken'); }).length;
+  return { orsak: orsak, grad: g, poang: poang, br: br, py: py, pramarForlorade: pramar, t: B.t, stat: B.stat, overr: B.overr, forAnkar: forAnkar, angaT: B.angaT || null };
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = FT;

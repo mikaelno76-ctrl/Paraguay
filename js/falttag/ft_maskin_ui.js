@@ -138,12 +138,20 @@ MU.steg = function (dt) {
 function toast(text, typ) { var t = $('mk-toast'); t.textContent = text; t.className = 'pa ' + (typ || ''); clearTimeout(toastT); toastT = setTimeout(function () { t.className = ''; }, 4200); }
 
 // ═════════ Panel och HUD ═════════
+// Ljuset när flottan kommer fram är det som avgör slaget. Det står efter klockslaget, och ändras det säger mannen vid luckan till.
+var LJUS = [', i dagsljus', ', när det ljusnar', ', före gryningen', ', i mörker'], ljusVisat = null, ljusT = 0;
+function ljusNu(eta) { return eta <= 180 ? 3 : eta <= 240 ? 2 : eta <= 315 ? 1 : 0; }
+function ljusKoll() {
+  if (ov || lage !== 'spel' || S.over) { ljusVisat = null; return; } var e = MK.eta(S), l = ljusNu(e); if (ljusVisat == null) { ljusVisat = l; return; } if (l === ljusVisat) { ljusT = tid; return; } if (tid - ljusT < 4) return;      // först när det har varit så en stund
+  var ner = l < ljusVisat; ljusVisat = l; ljusT = tid;
+  toast(ner ? (l === 2 ? 'I den här farten hinner ni inte fram i mörkret. De hinner vakna.' : l === 1 ? 'I den här farten ljusnar det innan ni är framme. De ser er komma.' : 'I den här farten är det fullt dagsljus när ni kommer. Ingen överraskning kvar.') : (l === 3 ? 'Ni tar igen det. Nu hinner ni fram i mörkret.' : 'Ni tar igen tid. De får mindre tid på sig att vakna.'), ner ? 'onodig' : 'bra');
+}
 function hud() {
-  if (!S) return;
+  if (!S) return; ljusKoll();
   var eta = MK.eta(S), f = MK.forsening(S);
   var st = ov ? 0 : MK.stadTid(stad.klar) - MK.STADFRI, lang = S.stracka || MK.STRACKA;
   $('mk-klocka').textContent = MK.klocka(lage === 'spel' ? S.t : lage === 'stad' ? st : Math.max(0, st), S.bas);
-  $('mk-eta').textContent = lage === 'spel' ? 'Framme ≈ ' + (eta > 600 ? '—' : MK.klocka(eta, S.bas)) : ov ? 'Provtur över bukten' : st > 0 ? 'Flottan kastade loss 02.00' : 'Avgång 02.00';
+  $('mk-eta').textContent = lage === 'spel' ? 'Framme ≈ ' + (eta > 600 ? '—' : MK.klocka(eta, S.bas)) + (ov || eta > 600 ? '' : LJUS[ljusNu(eta)]) : ov ? 'Provtur över bukten' : st > 0 ? 'Flottan kastade loss 02.00' : 'Avgång 02.00';
   if (lage !== 'spel') { $('mk-eta').className = st > 0 ? 'gul' : ''; $('mk-forsen').textContent = ''; $('mk-farg').style.width = '0%'; $('mk-ljudtext').innerHTML = ''; return; }
   $('mk-eta').className = ov ? (eta <= lang + 4 ? 'gron' : eta <= lang + 11 ? 'gul' : 'rod') : eta <= 180 ? 'gron' : eta <= 240 ? 'gul' : 'rod';
   $('mk-forsen').textContent = f > 1 ? 'Försenad ' + Math.round(f) + ' min' + (!ov && f > MK.LAMNAS - 20 ? ' · Meza otålig!' : '') : 'I tid';
@@ -214,7 +222,9 @@ function slut() {
     b.typ === 'lamnad' ? 'Yberá låg still för länge. Kommendör Meza fortsatte med de andra åtta ångarna, precis som i verkligheten. Flottan kom fram i fullt dagsljus, och elden öppnades 9.25.' :
     'Yberá och flottan når Riachuelo ' + b.ankomst + '. ' + (b.overraskning === 3 ? 'Det är fortfarande mörkt. De brasilianska besättningarna sover, och fartygen ligger med bäddade eldar. Äntring är möjlig.' : b.overraskning === 2 ? 'Gryningen har inte kommit än. Brasilianarna har just börjat vakna, men pannorna är kalla.' : b.overraskning === 1 ? 'Det ljusnar. Brasilianarna ser er komma och springer till fartygen.' : 'Det är fullt dagsljus. Ingen överraskning, precis som i verkligheten.');
   var s = b.stat, snitt = s.sekunderTillFix.length ? Math.round(s.sekunderTillFix.reduce(function (a, c) { return a + c; }, 0) / s.sekunderTillFix.length) : 0;
-  $('mk-res').innerHTML = '<div class="mh-dag">Riachuelo, del 1: Maskinrummet</div><h2 class="m-' + g + '" style="border:0;font-size:28px">' + FT.GRAD[g] + '</h2><p class="mh-text">' + text + '</p>' +
+  var gav = ['Yberá är inte med, så ni är åtta ångare mot nio. Fienden har ångan uppe och kanonerna laddade när ni kommer.', 'Yberá är med. Fienden ser er komma och har ångan uppe efter ungefär två minuter.', 'Yberá är med. Fienden ligger för ankar och behöver ungefär sex minuter för att få upp ånga.', 'Yberá är med. Fienden sover och behöver ungefär åtta minuter för att få upp ånga. Så länge ligger de stilla.'][b.typ === 'framme' ? b.overraskning : 0];
+  if (b.typ === 'framme' && !b.overraskning) gav = 'Yberá är med, men fienden har ångan uppe och kanonerna laddade när ni kommer.';
+  $('mk-res').innerHTML = '<div class="mh-dag">Riachuelo, del 1: Maskinrummet</div><h2 class="m-' + g + '" style="border:0;font-size:28px">' + FT.GRAD[g] + '</h2><p class="mh-text">' + text + '</p><div class="sj-natt ' + (b.overraskning >= 2 ? 'gron' : b.overraskning ? '' : 'rod') + '"><b>I slaget betyder det</b><p>' + gav + '</p></div>' +
     '<p class="m-liten">Fel som uppstod: ' + s.fel + ' · rätt åtgärdade: ' + s.ratt + (s.ratt ? ' · i snitt efter ' + snitt + (+snitt === 1 ? ' minut' : ' minuter') : '') + ' · onödiga åtgärder: ' + s.fel_atgard + '.</p>' +
     '<p class="m-liten">Undanröjt före avgång: ' + MK.stadTal(stad.klar) + ' av 8' + (S.sen ? ' · avgång ' + MK.klocka(S.sen) : '') + (s.stok || s.letat ? ' · det som låg kvar ställde till det ' + (s.stok + s.letat === 1 ? 'en gång' : s.stok + s.letat + ' gånger') + ' under natten' : MK.stadTal(stad.klar) < 8 ? '' : ' · ingenting låg i vägen under natten') + '.</p>' +
     '<p class="m-liten">Ankomst senast 05.00 ger full överraskning, senast 06.00 god, senast 07.15 liten. I verkligheten gick Yberás maskin sönder och elden öppnades först 9.25. I del 2 styr du flottan genom flodkrökarna, och tiden ni tappar där läggs till.</p>' +

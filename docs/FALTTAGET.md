@@ -155,9 +155,13 @@ Datorspelare (`test/resa/sim2.js` i arbetsmappen):
 | Överraskning | Brasilianarna |
 |---|---|
 | 3 (före 05.00) | 28 % av besättningen på post, bäddade eldar, lättar ankar efter ungefär 8 minuter |
-| 2 | 50 %, ungefär 5 minuter |
-| 1 | 80 %, ungefär 2,5 minuter |
-| 0 (som 1865) | Fullt bemannade, dagsljus och dimma |
+| 2 | 50 %, ungefär 6 minuter |
+| 1 | 80 %, ungefär 2 minuter |
+| 0 (som 1865) | Fullt bemannade, dagsljus och dimma. Ångan är uppe, och deras kulor slår en och en halv gång så hårt |
+
+**Natten ska löna sig.** Den 1 januari 2027 mättes ungefär 200 slag med en datorstyrd kapten. Då visade det sig att mörkret störde spelaren mer än det hjälpte: med fritt anfall gick slaget sämst för den som kom tidigast. Nu är ett fartyg som ligger för ankar lättare att träffa (`S.STILLA`), ångan kommer senare (`S.ANGA`), och en beredd eskader slår hårdare (`S.BEREDD`). Snittet i poäng med López plan är nu ungefär 3, 4, 12 och 22 för överraskning 0 till 3. `test/sjoslag_fler_test.js` vaktar ordningen.
+
+**Det syns också:** maskinrummet säger hur ljust det blir när ni är framme och säger till när det ändras, och resultatet har en ruta om vad det betyder i slaget. Planen före slaget börjar med maskinrummet, krökarna och ankomsten. Under slaget räknar en rad ner till att fienden får upp ångan. Efteråt står det vad natten gav, och kom ni sent går det att spela om natten därifrån.
 
 Besättningarna ror ut från lägret under slaget. Skador på fartygen och förlorade pråmar följer med från resan, och Yberá är med om hon klarade maskinrummet. Utan sparade resultat börjar slaget med överraskning 1.
 

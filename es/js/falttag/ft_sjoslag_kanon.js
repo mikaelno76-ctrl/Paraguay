@@ -71,7 +71,7 @@ K.oppna = function (o) {
   O = o; k = K.nytt({ d: o.avst, L: o.L, v: o.v, stav: o.stav, skada: o.skada, seed: o.seed }); lage = 'l_start'; rok = []; stank = []; gnist = []; hal = []; rekyl = 0; skak = 0; blixt = 0; drag = null; mus = null; lugnar = false; rop = ''; fiendeT = 4;
   $('sj-kanon').style.display = ''; $('s-sjo').classList.add('kanon'); duk = $('sk-duk'); storlek(); sikt.x = -0.03 * k.stav; sikt.y = K.streck(k.d) - 0.035;
   var m = Math.round(k.d / 50) * 50;
-  $('sk-text').innerHTML = '<b>Te toca a ti en el cañón</b><p>El Tacuarí es el buque insignia. El resto de la escuadra tira como tiras tú: cuanto mejor aciertes ahora, más juntas caerán sus balas y las de los demás hasta la próxima vez.</p>' +
+  $('sk-text').innerHTML = '<b>Te toca a ti en el cañón</b><p>Tu barco es el buque insignia. El resto de la flota dispara como tú: cuanto mejor apuntes ahora, más juntas caerán tus balas y las de los demás hasta la próxima vez.</p>' +
     '<p class="sk-mal"><span>El blanco: <b>' + esc(o.namn) + '</b></span><span>Distancia: <b>' + m + ' m</b></span></p><p>' + ST.text({ finger: 'Arrastra el dedo para apuntar. Pon la marca amarilla en el casco, mejor aún en la línea de flotación, y toca Fuego cuando la cubierta esté en su punto. Tienes cuatro tiros.', mus: 'La raya amarilla sigue al ratón o a las flechas. Ponla en el casco, mejor en la línea de flotación, y dispara con el botón izquierdo o la barra espaciadora cuando la cubierta esté derecha. Mantén el botón derecho para calmar la mira. Tienes cuatro tiros.' }) + '</p>' +
     '<div class="sk-knappar"><button class="knapp gron" data-sk="k_borja">Apunto yo ›</button><button class="knapp" data-sk="k_avsta">Que apunte el artillero</button></div>';
   $('sk-text').style.display = ''; $('sk-ner').style.display = 'none'; uppdatera();
@@ -86,7 +86,7 @@ function resultat() {
   function procent(p) { return p > 0 ? p + ' % más juntas' : p < 0 ? -p + ' % más dispersas' : 'como antes'; }
   $('sk-text').innerHTML = '<b>' + esc(rub) + '</b><div class="sk-matare"><i style="width:' + Math.round(s * 100) + '%"></i><span>Puntería: ' + Math.round(s * 100) + ' %</span></div>' +
     '<p>' + (s >= 0.7 ? 'Los artilleros han visto cómo se hace. La señal va del buque insignia a los demás vapores.' : s >= 0.35 ? 'Los artilleros saben mejor ahora dónde caen las balas. Los demás vapores se guían por el buque insignia.' : 'Los artilleros dudan, y los demás vapores lo ven. Desquítate la próxima vez.') + '</p>' +
-    '<p class="sk-vinst"><span>Las balas del Tacuarí caen <b>' + procent(v.egen) + '</b></span><span>Las balas de la escuadra caen <b>' + procent(v.flottan) + '</b></span></p>' +
+    '<p class="sk-vinst"><span>Tus balas caen <b>' + procent(v.egen) + '</b></span><span>Las balas de la escuadra caen <b>' + procent(v.flottan) + '</b></span></p>' +
     '<div class="sk-knappar"><button class="knapp gron" data-sk="k_klar">Al timón ›</button></div>';
   $('sk-text').style.display = ''; $('sk-ner').style.display = 'none';
 }
@@ -163,7 +163,24 @@ function strandBild(F) {      // stranden bakom: trädridå i två lager, målad
   return cv;
 }
 // Ett brasilianskt örlogsfartyg från sidan. Mått i meter, stäven åt höger, vattenlinjen vid y = 0.
+// Pansarskeppet ligger lågt: plåtklätt skrov, torn eller kasematt, en skorsten och en stump till mast
+function pansarskepp(g, f, o) {
+  var L = f.L, m = o.m, t = o.t, i, A = -L / 2, S = L / 2, D = 2.6, sx = -L * 0.07, sv = function (r, gg, b, a) { return 'rgba(' + Math.round(r * m) + ',' + Math.round(gg * m) + ',' + Math.round(b * m) + ',' + (a == null ? 1 : a) + ')'; };
+  function lin(x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+  function plat(x, y, b, h) { var q = g.createLinearGradient(x, 0, x + b, 0); q.addColorStop(0, sv(64, 68, 72)); q.addColorStop(0.35, sv(104, 110, 114)); q.addColorStop(1, sv(40, 43, 46)); g.fillStyle = q; g.fillRect(x, y, b, h); g.fillStyle = sv(22, 24, 26, 0.8); for (var n = 0.7; n < b; n += 1.5) { g.fillRect(x + n, y + 0.4, 0.22, 0.22); g.fillRect(x + n, y + h - 0.6, 0.22, 0.22); } }
+  g.strokeStyle = sv(70, 56, 40); g.lineWidth = 0.5; lin(-L * 0.3, -D, -L * 0.3, -D - 13); lin(L * 0.34, -D, L * 0.34, -D - 11); g.lineWidth = 0.13; g.strokeStyle = sv(40, 34, 28, 0.8); lin(-L * 0.3, -D - 13, A, -D); lin(-L * 0.3, -D - 13, sx, -D - 3); lin(L * 0.34, -D - 11, S, -D);
+  g.fillStyle = sv(30, 30, 32); g.fillRect(sx - 1.5, -D - 10.5, 3, 11); g.fillStyle = sv(70, 68, 66); g.fillRect(sx - 1.8, -D - 10.9, 3.6, 0.8);
+  if (f.torn) (f.torn === 2 ? [-0.24, 0.2] : [0.14]).forEach(function (u) { plat(L * u - 4, -D - 3.1, 8, 3.2); g.fillStyle = sv(8, 8, 9); [-1.5, 1.5].forEach(function (q) { g.beginPath(); g.arc(L * u + q, -D - 1.5, 0.62, 0, 7); g.fill(); }); }); else { plat(-L * 0.25, -D - 3, L * 0.46, 3.1); g.fillStyle = sv(8, 8, 9); for (i = 0; i < 4; i++) g.fillRect(-L * 0.2 + i * L * 0.11, -D - 2, 1.7, 1.2); }
+  plat(L * 0.24, -D - 2.3, 3.4, 2.3);      // styrhytten
+  g.beginPath(); g.moveTo(A - 0.6, -D); g.quadraticCurveTo(A - 0.2, -0.4, A + 2, 1.6); g.lineTo(S + 1.6, 1.6); g.lineTo(S + 0.2, -D); g.closePath(); var gr = g.createLinearGradient(0, -D, 0, 1.6); gr.addColorStop(0, sv(88, 92, 96)); gr.addColorStop(0.6, sv(44, 47, 50)); gr.addColorStop(1, sv(70, 42, 30)); g.fillStyle = gr; g.fill();
+  g.save(); g.clip(); g.strokeStyle = sv(18, 20, 22, 0.7); g.lineWidth = 0.14; for (i = 1; i < 9; i++) lin(A + L * i / 9, -D, A + L * i / 9, 1.6); lin(A, -D * 0.5, S + 2, -D * 0.5); g.fillStyle = sv(112, 54, 36); g.fillRect(A - 2, 0.1, L + 5, 1.6); g.restore();
+  (o.hal || []).forEach(function (q) { var hx = q.u * L / 2 * 0.95, hy = -klamp(q.h, 0.1, D - 0.3); g.fillStyle = sv(14, 15, 16); g.beginPath(); g.ellipse(hx, hy, 0.95, 0.62, 0, 0, 7); g.fill(); g.strokeStyle = sv(170, 176, 180, 0.8); g.lineWidth = 0.16; g.stroke(); });
+  for (i = 0; i < 6; i++) { var x = A + 4 + (i * 9.7) % (L - 9), bb = Math.sin(t * 2 + i * 2.1) * 0.1; g.fillStyle = sv(38, 46, 74); g.fillRect(x - 0.28, -D - 1.1 + bb, 0.56, 1.1); g.fillStyle = sv(132, 92, 66); g.beginPath(); g.arc(x, -D - 1.4 + bb, 0.27, 0, 7); g.fill(); }
+  var vv = Math.sin(t * 3.1) * 0.3, fx = A + 1, fy = -D - 6; g.strokeStyle = sv(86, 64, 42); g.lineWidth = 0.2; lin(fx, -D, fx, fy - 0.3); g.fillStyle = sv(30, 132, 62); g.beginPath(); g.moveTo(fx, fy); g.quadraticCurveTo(fx - 2.4, fy + vv, fx - 4.8, fy - vv); g.lineTo(fx - 4.8, fy + 3 - vv); g.quadraticCurveTo(fx - 2.4, fy + 3 + vv, fx, fy + 3); g.fill(); g.fillStyle = sv(240, 206, 60); g.beginPath(); g.moveTo(fx - 0.5, fy + 1.5); g.lineTo(fx - 2.4, fy + 0.35); g.lineTo(fx - 4.3, fy + 1.5); g.lineTo(fx - 2.4, fy + 2.7); g.fill();
+  return { sx: sx, sy: -D - 10.9 };
+}
 K.fartyg = function (g, f, o) {
+  if (f.pansar) return pansarskepp(g, f, o);
   var L = f.L, hjul = !!f.hjul, m = o.m, hp = o.hp, t = o.t, i, x, sv = function (r, gg, b, a) { return 'rgba(' + Math.round(r * m) + ',' + Math.round(gg * m) + ',' + Math.round(b * m) + ',' + (a == null ? 1 : a) + ')'; };
   var A = -L / 2, S = L / 2, D = 5.1, kan = f.typ === 'cañonera' ? 4 : hjul ? 5 : 6;
   function lin(x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
