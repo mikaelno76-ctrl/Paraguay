@@ -169,7 +169,7 @@ Mo.spel.febrar = function (opt) {
     rader.push(b.dod + ' av tolvhundra dog. ' + (b.grad === 'nederlag' ? 'Lägret är halvtomt, och de som står upp orkar inte bära dem som ligger.' : b.grad === 'lysande' ? 'Så få har ingen i den här armén förlorat på en vår med tre farsoter.' : 'Lägret står kvar.'));
     rader.push('Koleran: ' + (st.kolera ? 'vattnet vid ' + F.VATTEN[G.kalla].kort + ' stängdes.' : 'det var vattnet vid ' + F.VATTEN[G.kalla].kort + ', och det stängdes aldrig.') + ' Frossan: ' + (st.frossa ? 'ingen ligger kvar i sänkan.' : 'det står fortfarande tält i sänkan.') + ' Fläckfebern: ' + (st.flack ? 'alla filtar ur bytet är kokta.' : 'filtarna ur bytet går fortfarande från tält till tält.'));
     if (b.fel) rader.push(b.fel === 1 ? 'En gång gick ett arbetslag eller en dos kinabark till fel ställe.' : b.fel + ' gånger gick ett arbetslag eller en dos kinabark till fel ställe.');
-    if (b.evak) rader.push('Bärarlagen som bar sjuka mellan tälten hela våren följer med i fält. I varje slag bärs den första trupp som bryts till fältsjukhuset, och efter tre rundor går tre av tio i ledet igen.');
+    if (b.evak) rader.push('Bärarlagen som bar sjuka mellan tälten i april och maj följer med i fält. I varje slag bärs den första trupp som bryts till fältsjukhuset, och efter tre rundor går tre av tio i ledet igen.');
     else rader.push('Bärarlagen hann aldrig bli några lag. Evakueringen får vänta.');
     rader.push('I verkligheten dog fler i det här kriget av sjukdom än av kulor. Ingen visste då att frossan kom med myggen och fläckfebern med lössen. Men den som flyttade tälten från sumpen och kokade kläderna räddade liv ändå.');
     vald = null; bok = false; ban = ''; panelen(); rull.innerHTML = ''; fot.innerHTML = '';
@@ -263,7 +263,7 @@ Mo.spel.febrar = function (opt) {
   }
   var def = {
     id: 'febrar', titel: 'Febrarna',
-    intro: ['Våren 1867. Koleran kom först till lägret vid Paso Pucú, men den är inte ensam. Folk insjuknar på tre olika sätt, och fältskärerna säger feber om allt.', 'Capitana Gómez har en läkarbok, tolv kompanier och två arbetslag om dagen. Varje sjukdom har sin egen väg in i lägret, och den som botar fel sjukdom i fel kompani har slösat en dag.', 'Den som klarar det här har lärt lägret att bära sina sjuka. I slagen efteråt bärs den första trupp som bryts till fältsjukhuset, och den kommer tillbaka.'],
+    intro: ['April 1867. Koleran kom först till lägret vid Paso Pucú, men den är inte ensam. Folk insjuknar på tre olika sätt, och fältskärerna säger feber om allt.', 'Capitana Gómez har en läkarbok, tolv kompanier och två arbetslag om dagen. Varje sjukdom har sin egen väg in i lägret, och den som botar fel sjukdom i fel kompani har slösat en dag.', 'Den som klarar det här har lärt lägret att bära sina sjuka. I slagen efteråt bärs den första trupp som bryts till fältsjukhuset, och den kommer tillbaka.'],
     hjalp: ['Tryck på ett kompani och låt Gómez undersöka det. Då får du veta symtomen och hur de lever. Hon hinner med ' + (tek.hygien ? 'fyra' : 'tre') + ' kompanier om dagen.', 'Slå upp symtomen i läkarboken. Leta sedan efter det som de sjuka har gemensamt: vattnet, marken eller filtarna.', 'Du har två arbetslag om dagen: sätt vakt vid ett vatten, flytta tält eller koka kläder. Åtgärda också dem som lever likadant men inte har hunnit bli sjuka.', 'Se efter var tälten står, och vart vattenbärarna går.'],
     init: function (m) {
       M = m;

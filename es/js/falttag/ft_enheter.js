@@ -18,11 +18,21 @@ function linje(c, x1, y1, x2, y2) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2
 function cirkel(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
 
 // ── Flaggor ──
+// Kejsardömet Brasiliens vapen: grön sköld med armillarsfär i guld, blå ring, och kejsarkronan över. Det blå klotet med stjärnor kom först med republiken 1889.
+E.vapen = function (c, x, y, s) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  c.fillStyle = '#176b2c'; c.strokeStyle = '#8a5a14'; c.lineWidth = 1; c.beginPath(); c.moveTo(-5.4, -3.8); c.lineTo(5.4, -3.8); c.lineTo(5.4, 2.2); c.quadraticCurveTo(5, 6.6, 0, 8.2); c.quadraticCurveTo(-5, 6.6, -5.4, 2.2); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle = '#8fb0e0'; c.lineWidth = 0.5; c.beginPath(); c.arc(0, 1.4, 3.3, 0, 7); c.stroke();
+  c.strokeStyle = '#f4d98a'; c.lineWidth = 0.7; c.beginPath(); c.arc(0, 1.4, 2.1, 0, 7); c.moveTo(-2.1, 1.4); c.lineTo(2.1, 1.4); c.moveTo(0, -0.7); c.lineTo(0, 3.5); c.stroke();
+  c.fillStyle = '#a8641a'; c.beginPath(); c.moveTo(-3.6, -4.3); c.lineTo(-4.3, -7.2); c.quadraticCurveTo(-2, -9, 0, -7.4); c.quadraticCurveTo(2, -9, 4.3, -7.2); c.lineTo(3.6, -4.3); c.closePath(); c.fill();
+  c.fillStyle = '#1b6b2f'; c.beginPath(); c.arc(-1.9, -6.3, 0.9, 0, 7); c.arc(1.9, -6.3, 0.9, 0, 7); c.fill(); c.fillStyle = '#a8641a'; c.fillRect(-0.35, -9.6, 0.7, 2); c.fillRect(-0.95, -9, 1.9, 0.6);
+  c.restore();
+};
 E.flaggBild = function (nat) {
   if (flaggor[nat]) return flaggor[nat];
   var cv = duk(48, 32), c = cv.getContext('2d');
   if (nat === 'py') { c.fillStyle = '#d52b1e'; c.fillRect(0, 0, 48, 11); c.fillStyle = '#fff'; c.fillRect(0, 11, 48, 10); c.fillStyle = '#0038a8'; c.fillRect(0, 21, 48, 11); c.fillStyle = '#c9a54b'; cirkel(c, 24, 16, 3); }
-  else if (nat === 'br') { c.fillStyle = '#1f8a3b'; c.fillRect(0, 0, 48, 32); c.fillStyle = '#f4d23c'; c.beginPath(); c.moveTo(24, 4); c.lineTo(43, 16); c.lineTo(24, 28); c.lineTo(5, 16); c.fill(); c.fillStyle = '#2a4fa3'; cirkel(c, 24, 16, 5.5); }
+  else if (nat === 'br') { c.fillStyle = '#1f8a3b'; c.fillRect(0, 0, 48, 32); c.fillStyle = '#f4d23c'; c.beginPath(); c.moveTo(24, 4); c.lineTo(43, 16); c.lineTo(24, 28); c.lineTo(5, 16); c.fill(); E.vapen(c, 24, 16.6, 1.12); }
   else if (nat === 'ar') { c.fillStyle = '#74acdf'; c.fillRect(0, 0, 48, 32); c.fillStyle = '#fff'; c.fillRect(0, 11, 48, 10); c.fillStyle = '#f0b429'; cirkel(c, 24, 16, 3.4); }
   else if (nat === 'cl') { c.fillStyle = '#fff'; c.fillRect(0, 0, 48, 16); c.fillStyle = '#d52b1e'; c.fillRect(0, 16, 48, 16); c.fillStyle = '#0039a6'; c.fillRect(0, 0, 16, 16); c.fillStyle = '#fff'; c.beginPath(); for (var si = 0; si < 5; si++) { var sa = -Math.PI / 2 + si * 4 * Math.PI / 5; c.lineTo(8 + Math.cos(sa) * 5.2, 8 + Math.sin(sa) * 5.2); } c.closePath(); c.fill(); }
   else if (nat === 'cr') { c.fillStyle = '#b3261e'; c.fillRect(0, 0, 48, 32); c.fillStyle = '#fff'; c.fillRect(17, 9, 14, 14); }      // röda sidans övningsflagga

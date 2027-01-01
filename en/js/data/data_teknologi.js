@@ -114,7 +114,7 @@ window.DataTeknologi = {
             prereq: ['river_steamers', 'smoothbore_foundry'],
             researchCost: 340,
             canStealFrom: 'BRA',
-            desc: 'Rolled iron plates from Ybycuí and the yard in Asunción mean that we can build real ironclads of our own (like the Cándido López projects)!',
+            desc: 'Rolled iron plates from Ybycuí and the yard in Asunción mean that we can build real ironclads of our own!',
             effects: { unlocksUnits: ['par_true_ironclad'], unlocksBuildings: ['ironclad_shipyard'] }
         },
         observation_balloons: {
@@ -138,7 +138,7 @@ window.DataTeknologi = {
             origin: 'CHL',
             allyRequired: 'chile',
             researchCost: 160,
-            desc: 'Pure sodium nitrate from the mines of Chile\'s desert. Doubles powder production at Valenzuela and gives the artillery +25% explosive power!',
+            desc: 'Pure saltpetre from the desert by the Pacific, on the coast of Peru and Bolivia, bought through the trading houses in Chile. Doubles powder production at Valenzuela and gives the artillery +25% explosive power!',
             effects: { ammoPerTurnBonus: 3, artilleryFirepower: 1.25, unlocksBuildings: ['modern_powder_mill'] }
         },
         spencer_repeating_rifles: {
@@ -266,13 +266,13 @@ window.DataTeknologi = {
         // === JORDBRUK, LIVSMEDEL & INDUSTRI (HEMMAFRONTEN) ===
         womens_agrarian_brigades: {
             id: 'womens_agrarian_brigades',
-            name: 'Las Destinadas & Mechanised Farming',
+            name: 'The Women\'s Fields',
             era: 1866,
             category: 'agriculture',
             origin: 'PAR',
             prereq: ['state_estancias'],
             researchCost: 140,
-            desc: 'Organises women\'s cooperatives with iron ploughs from Ybycuí for three harvests a year of maize, cassava (mandioca) and beans while the men are at the front.',
+            desc: 'The women already work the land, and the state decides what is to be sown. Iron ploughs from Ybycuí make the work lighter and give three harvests a year of maize, manioc (mandioca) and beans.',
             effects: { foodProduction: 1.50, unlocksUnits: ['par_residentas'], unlocksBuildings: ['mechanized_estancia'] }
         },
         corn_paper_and_textiles: {
@@ -328,7 +328,7 @@ window.DataTeknologi = {
             origin: 'PAR',
             prereq: ['ironclad_hulls', 'whitworth_rifled_artillery'],
             researchCost: 420,
-            desc: 'We extend Paraguay\'s railway (South America\'s oldest!) all the way down to the front and mount armour plate and heavy guns on the wagons!',
+            desc: 'We extend Paraguay\'s railway (one of South America\'s first!) all the way down to the front and mount armour plate and heavy guns on the wagons!',
             effects: { unlocksUnits: ['par_armored_train'], unlocksBuildings: ['military_rail_network'] }
         },
         congreve_hale_rockets: {

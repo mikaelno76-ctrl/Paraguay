@@ -438,7 +438,7 @@ B.KVITTO = {
   ramon: { vakt: 'Si hay que hacerlo.', lucka: 'Las escotillas son mías.', ankare: 'Ayudo en las barras.', roder: 'Yo sostengo el timón.', folj: 'Voy con usted.', vanta: 'Espero.' },
   kai: { vakt: 'Ni me va a ver.', lucka: 'Voy corriendo.', ankare: 'Ya estoy allá.', roder: 'A popa, en dos respiros.', folj: 'Como una sombra.', vanta: 'Quieto como una isla.' },
   toro: { vakt: 'A ese lo levanto por la borda.', lucka: 'Me le siento encima.', ankare: 'Denme las barras.', roder: 'El timón. Nunca agarré uno.', folj: 'Vaya adelante, usted.', vanta: 'Puedo esperar. No mucho.' },
-  practico: { vakt: 'Soy práctico, no matarife. Pero sí.', lucka: 'Yo la sostengo.', ankare: 'Sé dónde está el linguete.', roder: 'El timón es mío.', folj: 'Voy detrás suyo.', vanta: 'Aguardo.', svara: 'Tudo bem! Foi só o gato. (Todo bien. Solo fue el gato.)' }
+  practico: { vakt: 'Soy práctico, no matarife. Pero sí.', lucka: 'Yo la sostengo.', ankare: 'Sé dónde está el linguete.', roder: 'El timón es mío.', folj: 'Voy detrás suyo.', vanta: 'Aguardo.', svara: 'Não foi nada! Foi só o gato. (Todo bien. Solo fue el gato.)' }
 };
 B.kvitto = function (id, typ) { return (B.KVITTO[id] || {})[typ] || ''; };
 // Uppdraget till AI:n som tolkar en egen order

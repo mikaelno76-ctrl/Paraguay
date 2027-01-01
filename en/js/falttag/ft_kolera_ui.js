@@ -170,7 +170,7 @@ Mo.spel.kolera = function (opt) {
     rader.push('It was the water at ' + P.kort + '. ' + (G.orsak === 'sjukhus' ? 'The hospital\'s slop pit lay a few steps from the well.' : G.orsak === 'latrin1' ? 'The latrine lay on the bank above, and everything ran down into the stream.' : 'The latrine lay in the reeds at the edge of the lagoon.') + ' ' + K.kompNamn(G.mate).replace(/^./, function (x) { return x.toUpperCase(); }) + ' drank the same water and came through, because Sergeant ' + K.komp(G, G.mate).serg + ' allowed only boiling hot maté.');
     if (b.sjalv) rader.push('You saw it before Capitana Gómez had finished counting, on day ' + b.dag + '.'); else if (b.dag) rader.push('Capitana Gómez worked it out for you. That took ' + (K.sagtDag(G) - 1 === 1 ? 'one day' : K.sagtDag(G) - 1 + ' days') + '.'); else rader.push(G.flyttat ? 'The camp moved away from it, without anyone understanding what it was they were moving away from until afterwards.' : 'Nobody did anything about it. The cholera ended only when it had nobody left to take.');
     if (G.tjara) rader.push('The tar barrels burned for ' + (G.tjara === 1 ? 'one day' : G.tjara + ' days') + '. They made no difference.');
-    rader.push('In reality the cholera came to the camps of both sides in the spring of 1867. That it spreads with the water John Snow had shown in London in 1854, but few doctors believed him yet.');
+    rader.push('In reality the cholera came to the camps of both sides from the end of March 1867. That it spreads with the water John Snow had shown in London in 1854, but few doctors believed him yet.');
     vald = null; panelen(); rull.innerHTML = ''; fot.innerHTML = '';
     M.klar({ grad: b.grad, rubrik: b.grad === 'nederlag' ? 'The camp empties' : 'The cholera has left the camp', rader: rader, data: { lost: b.lost, sjalv: b.sjalv, doda: b.doda } });
     void rap;
@@ -252,7 +252,7 @@ Mo.spel.kolera = function (opt) {
   }
   var def = {
     id: 'kolera', titel: 'The cholera',
-    intro: ['Spring 1867. The cholera has come to the camp at Paso Pucú, and nobody knows why people are dying. The chief physician says it is bad air from the estero.', 'Capitana Gómez does not believe in the air. She keeps a record of who falls ill, and she needs your help to see the pattern.', 'The grade is how many wake up when it is over. Every day you wait costs lives.'],
+    intro: ['April 1867. The cholera has come to the camp at Paso Pucú, and nobody knows why people are dying. The chief physician says it is bad air from the estero.', '"It is April," says Capitana Gómez. "Here that means autumn, and the nights are turning cold. But the air is the same as in March."', 'Capitana Gómez does not believe in the air. She keeps a record of who falls ill, and she needs your help to see the pattern.', 'The grade is how many wake up when it is over. Every day you wait costs lives.'],
     hjalp: ['Tap a company to see how it is faring. Gómez has time to question ' + (tek.hygien ? 'three' : 'two') + ' companies a day.', 'Tap a water source, a latrine or the hospital to set the working parties to work. You have two working parties a day.', 'The coloured figure beside the company\'s number is how many are sick right now.', 'See where the water carriers go, and which way the stream runs.'],
     init: function (m) {
       M = m;

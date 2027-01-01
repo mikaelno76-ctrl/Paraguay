@@ -339,7 +339,7 @@ FT.KAMPANJ = [
     { id: 'h_pansar', hyp: true, efter: 'kanoterna', krav: 'Victoria en el ataque de las canoas', namn: 'Segundo Riachuelo', text: 'El abordaje sale bien, y de pronto el Paraguay tiene acorazados propios.' },
     { id: 'acayuaza', namn: 'Acayuazá', datum: '18 jul 1868', text: 'Victoria paraguaya en el Chaco, frente a Humaitá, mientras la guarnición prepara la salida.' },
     { id: 'humaitas_fall', namn: 'La caída de Humaitá', datum: 'jul–ago 1868', text: 'El asalto de Osório del 16 de julio es rechazado, pero la fortaleza se evacua y los restos de la guarnición se rinden en Isla Poí el 5 de agosto.' }] },
-  { ar: 'Diciembre de 1868', rubrik: 'Dezembrada', noder: [
+  { ar: 'Diciembre de 1868', rubrik: 'Campaña de Pikysyry', noder: [
     { id: 'ytororo', namn: 'Ytororó', datum: '6 dic 1868', text: 'Caxias ha rodeado la línea del Pikysyry por el Chaco. Caballero intenta detenerlo en el puente sobre el arroyo Ytororó.' },
     { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Victoria en Ytororó', namn: 'La trampa de Villeta', text: 'El puente aguanta. El ejército de Caxias queda de espaldas al río, y detrás solo están los caminos pantanosos del Chaco.' },
     { id: 'avay', namn: 'Avay', datum: '11 dic 1868', text: 'El cuerpo de Caballero queda rodeado en campo abierto, bajo una lluvia torrencial, y es aniquilado.' },

@@ -114,7 +114,7 @@ window.DataTeknologi = {
             prereq: ['river_steamers', 'smoothbore_foundry'],
             researchCost: 340,
             canStealFrom: 'BRA',
-            desc: 'Valsade järnplåtar från Ybycuí och varvet i Asunción gör att vi kan bygga egna äkta pansarskepp (som Cándido López-projekten)!',
+            desc: 'Valsade järnplåtar från Ybycuí och varvet i Asunción gör att vi kan bygga egna äkta pansarskepp!',
             effects: { unlocksUnits: ['par_true_ironclad'], unlocksBuildings: ['ironclad_shipyard'] }
         },
         observation_balloons: {
@@ -138,7 +138,7 @@ window.DataTeknologi = {
             origin: 'CHL',
             allyRequired: 'chile',
             researchCost: 160,
-            desc: 'Ren natriumnitrat från Chiles öken gruvor. Fördubblar krutproduktionen i Valenzuela och ger artilleriet +25% sprängkraft!',
+            desc: 'Ren salpeter från öknen vid Stilla havet, på Perus och Bolivias kust, köpt genom handelshusen i Chile. Fördubblar krutproduktionen i Valenzuela och ger artilleriet +25% sprängkraft!',
             effects: { ammoPerTurnBonus: 3, artilleryFirepower: 1.25, unlocksBuildings: ['modern_powder_mill'] }
         },
         spencer_repeating_rifles: {
@@ -266,13 +266,13 @@ window.DataTeknologi = {
         // === JORDBRUK, LIVSMEDEL & INDUSTRI (HEMMAFRONTEN) ===
         womens_agrarian_brigades: {
             id: 'womens_agrarian_brigades',
-            name: 'Las Destinadas & Mekaniserat Jordbruk',
+            name: 'Kvinnornas åkrar',
             era: 1866,
             category: 'agriculture',
             origin: 'PAR',
             prereq: ['state_estancias'],
             researchCost: 140,
-            desc: 'Organiserar kvinnokooperativ med järnplogar från Ybycuí för tre skördar per år av majs, maniok (mandioca) och bönor när männen är vid fronten.',
+            desc: 'Kvinnorna brukar redan jorden, och staten bestämmer vad som ska sås. Järnplogar från Ybycuí gör arbetet lättare och ger tre skördar om året av majs, maniok (mandioca) och bönor.',
             effects: { foodProduction: 1.50, unlocksUnits: ['par_residentas'], unlocksBuildings: ['mechanized_estancia'] }
         },
         corn_paper_and_textiles: {
@@ -317,7 +317,7 @@ window.DataTeknologi = {
             origin: 'USA/FRA',
             prereq: ['breechloading_rifles', 'smoothbore_foundry'],
             researchCost: 450,
-            desc: 'Vevdrivna flerskottskanoner (200 skott/minut). Gör slarvsylta av brasilianska massanfall genom träskpassen!',
+            desc: 'Vevdrivna flerskottskanoner (200 skott/minut). Fruktansvärda mot täta led i träskpassen.',
             effects: { unlocksUnits: ['par_gatling_battery'], suppressionMultiplier: 2.0 }
         },
         armored_war_trains: {
@@ -328,7 +328,7 @@ window.DataTeknologi = {
             origin: 'PAR',
             prereq: ['ironclad_hulls', 'whitworth_rifled_artillery'],
             researchCost: 420,
-            desc: 'Vi bygger ut Paraguays järnväg (Sydamerikas äldsta!) ända ner till fronten och monterar pansarplåt och tunga kanoner på tågvagnarna!',
+            desc: 'Vi bygger ut Paraguays järnväg (en av Sydamerikas första!) ända ner till fronten och monterar pansarplåt och tunga kanoner på tågvagnarna!',
             effects: { unlocksUnits: ['par_armored_train'], unlocksBuildings: ['military_rail_network'] }
         },
         congreve_hale_rockets: {

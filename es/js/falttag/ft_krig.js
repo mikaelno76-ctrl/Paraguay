@@ -36,7 +36,7 @@ K.AKTER = [
   { nr: 'I', namn: 'La ofensiva', ar: '1864–1865' },
   { nr: 'II', namn: 'La invasión', ar: '1866' },
   { nr: 'III', namn: 'Humaitá', ar: '1867–1868' },
-  { nr: 'IV', namn: 'Dezembrada', ar: 'diciembre de 1868' },
+  { nr: 'IV', namn: 'Campaña de Pikysyry', ar: 'diciembre de 1868' },
   { nr: 'V', namn: 'La cordillera', ar: '1869–1870' }
 ];
 // Så mycket sparat som dörrarna kräver. Siffrorna är en första gissning (se K.FRAGOR).
@@ -193,7 +193,7 @@ var N = [
       return 'koleran';
     } },
   // Vad om linjen brast: antingen är kriget förlorat redan 1867, eller så reser sig folket
-  { id: 'h_genombrott', akt: 1, typ: 'scen', hyp: true, namn: 'La línea se rompe', datum: 'primavera de 1866', ym: [1866, 10],
+  { id: 'h_genombrott', akt: 1, typ: 'scen', hyp: true, namn: 'La línea se rompe', datum: 'septiembre de 1866', ym: [1866, 9],
     kort: '¿Y si Curupayty hubiera caído? Los aliados atraviesan las trincheras, y queda abierto el camino a Humaitá.',
     text: function () { return ['¿Y si…? Las trincheras de Curupayty no aguantan. Los aliados pasan el terraplén al anochecer, y en una sola tarde queda abierto el camino a Humaitá.', 'El ejército se retira al norte en desorden. En Asunción leen las listas de caídos en las gradas de la iglesia, y por primera vez alguien dice en voz alta lo que todos piensan.']; },
     tal: function () { return []; },
@@ -238,7 +238,7 @@ var N = [
   { id: 'd_bord_1866', akt: 1, typ: 'dorr', slut: 'bordet', ar: 1866, namn: 'Puerta: la Mesa, 1866', kort: 'La Argentina hace la paz, y el Brasil queda solo.' },
 
   // ── Akt III: Humaitá ──
-  { id: 'koleran', akt: 2, typ: 'moment', hist: 'taktisk', spel: 'kolera', namn: 'El cólera', datum: 'otoño de 1867', ym: [1867, 4],
+  { id: 'koleran', akt: 2, typ: 'moment', hist: 'taktisk', spel: 'kolera', namn: 'El cólera', datum: 'abril de 1867', ym: [1867, 4],
     svarBana: { spel: 'febrar', knapp: 'El nivel difícil: las fiebres ›', text: 'Tres enfermedades a la vez. Quien lo supera le enseña al campamento a cargar a sus enfermos, y habrá evacuación en las batallas.' },
     kort: 'El cólera llega a los campamentos de los dos lados. Nadie sabe por qué muere la gente. Encuentra el patrón antes de que el campamento se vacíe.',
     svar: 'En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna får högre motivation, eftersom de känner att de är de goda, och fiendens soldater förlorar 5, så att de träffar sämre. Den som tiger möter en uttunnad fiende i nästa slag. Vid sidan av finns en svår bana, febrarna: kolera, frossa och fläckfeber på en gång, som följer vattnet, marken och filtarna. Den som klarar den lär sig evakuering: i varje slag bärs den första trupp som bryts till fältsjukhuset och kommer tillbaka efter tre rundor med tre tiondelar av styrkan. Se docs/KOLERAN.md. Byggt.',
@@ -250,7 +250,7 @@ var N = [
       if (S.flag.vattnet) not.push('La Capitana Gómez tenía razón: era el agua. Del otro lado de las líneas siguen muriendo, y nadie allá sabe por qué.');
     },
     till: function (S, g, x, not) { return S.flag.vattnet ? 'val_budet' : efterKoleran(S, x, not); } },
-  { id: 'val_budet', akt: 2, typ: 'val', namn: 'El mensaje al otro lado', datum: 'otoño de 1867', ym: [1867, 5],
+  { id: 'val_budet', akt: 2, typ: 'val', namn: 'El mensaje al otro lado', datum: 'mayo de 1867', ym: [1867, 5],
     kort: 'Ahora saben que es el agua. Del otro lado de las líneas siguen muriendo.',
     text: ['Ahora saben que es el agua. Del otro lado de las líneas, a media legua, sacan a sus muertos cada mañana, y sus médicos queman barriles de brea contra el mal aire.', 'Bastaría un jinete con bandera blanca y una carta de la capitana Gómez. ¿Lo mandas?'],
     val: [
@@ -263,12 +263,12 @@ var N = [
         } },
       { id: 'tig', text: 'No decir nada', hjalp: 'El cólera hace el trabajo por ustedes. El enemigo será menos en la próxima batalla.', till: function (S, x, not) { return efterKoleran(S, x, not); }, puls: ['svard', 0.6],
         gor: function (S, x, not) { K.laga(S); S.tunn = 1; not.push('El cólera sigue haciendo estragos del otro lado. El enemigo es menos en la próxima batalla, pero los que quedan pelean con todo.'); } }] },
-  { id: 'h_bolivia', akt: 2, typ: 'slag', hyp: true, namn: 'El ejército de Bolivia', datum: 'mediados de 1867', ym: [1867, 6],
+  { id: 'h_bolivia', akt: 2, typ: 'slag', hyp: true, namn: 'El ejército de Bolivia', datum: 'junio de 1867', ym: [1867, 6],
     efter: function (S, g, x, not) { if (sg(g)) poang(S, 'dipl', 1, not, 'Bolivia pelea a su lado'); },
     till: function () { return 'taltet'; } },
   { id: 'taltet', akt: 2, typ: 'scen', spel: 'talt', namn: 'La noche en la carpa', datum: 'septiembre de 1867', ym: [1867, 9],
     kort: 'El inglés Gould ha presentado una propuesta de paz, y mañana López tiene que contestar. Esta noche arde una vela en su carpa.',
-    text: ['En mil ochocientos sesenta y siete llegan dos extranjeros a través de las líneas. Washburn, ministro de los Estados Unidos en Asunción, intenta mediar en la primavera. A fines del verano llega Gould, secretario de la legación británica en Buenos Aires, con una propuesta lista: la paz, y López se va a Europa.', 'Mañana el mariscal dará su respuesta. Esta noche arde una sola vela en su carpa, y el centinela te deja pasar.'],
+    text: ['En mil ochocientos sesenta y siete llegan dos extranjeros a través de las líneas. Washburn, ministro de los Estados Unidos en Asunción, intenta mediar en marzo. En agosto llega Gould, secretario de la legación británica en Buenos Aires, con una propuesta lista: la paz, y López se va a Europa.', 'Mañana el mariscal dará su respuesta. Esta noche arde una sola vela en su carpa, y el centinela te deja pasar.'],
     svar: 'Natten innan López ska svara Gould får spelaren tala med honom i hans tält. Han går inte med på att lämna landet, och samtalet leder inte till något där och då. Vinsten är argument för demokratin till duellen i palatset, fler ju längre samtalet hålls vid liv. Ett stearinljus mäter tiden, och man lär sig hans motargument. Vägen till Bordet 1867 finns kvar vid sidan av. Se docs/MEDLARNA.md. Byggt.',
     efter: function (S, g, x, not) {
       K.laga(S); var d = S.mom.taltet, n0 = S.arg.length;
@@ -363,7 +363,7 @@ var N = [
     kort: 'Los aliados entran en Asunción. El mariscal Caxias considera ganada la guerra y se vuelve a casa. El emperador lo ve de otra manera.',
     text: ['Enero de mil ochocientos sesenta y nueve. Los aliados entran en una Asunción casi vacía. El mariscal Caxias, enfermo y cansado de la guerra, la da por ganada: el ejército está vencido y la capital tomada. Pide dejar el mando y se vuelve a casa.', 'En Río de Janeiro el emperador lo ve de otro modo. El tratado dice que López debe irse, y López vive. En abril, el yerno del emperador, el conde de Eu, toma el mando del ejército.', 'En algún punto entre esos dos hombres se decide cómo va a terminar la guerra.'],
     till: function (S, g, x, not) { if (S.flag.brevet) return 'h_brevet'; return 'piribebuy'; } },
-  { id: 'h_brevet', akt: 4, typ: 'scen', hyp: true, spel: 'kejsaren', namn: 'El emperador escucha', datum: 'otoño de 1869', ym: [1869, 3],
+  { id: 'h_brevet', akt: 4, typ: 'scen', hyp: true, spel: 'kejsaren', namn: 'El emperador escucha', datum: 'marzo de 1869', ym: [1869, 3],
     kort: '¿Y si la carta llegó? Las listas terminan en la mesa del emperador.',
     text: ['¿Y si…? La carta llegó. Adentro estaban las listas: caídos, enfermos, muchachos con uniformes demasiado grandes, anotados por oficiales paraguayos que ya no creían en la guerra. Caxias las dejó sobre la mesa del emperador antes de retirarse.', 'El emperador cede en un punto. Cuando López esté preso, el ejército se irá a casa. No habrá cacería por las sierras de lo que queda de un pueblo.'],
     svar: 'Ett skrivbord, inte ett hov: bordet uppifrån i lampljus och av kejsaren bara händerna. Spelaren bläddrar i listorna, som handlar om det egna kriget, och sist kommer en pojkes namn, ålder och en för stor mössa. Pennan stryker en rad i ordern: jakten genom bergen. Omkring en minut, inga val. Byggt.',
@@ -465,7 +465,7 @@ K.UPPDRAG = [
     kort: 'Minar el puente antes de que cruce el cuerpo de Caxias.',
     svar: 'Ja, ett val i sista stund. Laddningarna läggs på natten; på morgonen ser man Caxias soldater komma med stubintråden i handen. Spräng i rätt ögonblick och kåren delas, eller låt bron stå så hinner fler av de egna hem (folkets stöd). Inget val är fel, och man får inte veta vad det andra hade gett. Byggt.',
     besok: { titel: 'El capitán Medina, de los ingenieros', plats: 'Con barro hasta las rodillas y un barril de pólvora bajo el brazo', figur: 'kepi', halsning: 'Señor.', halsningSv: 'Señor.',
-      text: 'Caxias nos ha rodeado por el Chaco y viene del sur. Hay un solo puente sobre el arroyo Ytororó. Deme una noche y lo mino. Si volamos en el momento justo, su cuerpo queda partido, una mitad de cada lado.',
+      text: 'Caxias nos ha rodeado por el Chaco, desembarcó a nuestra espalda y viene del norte. Hay un solo puente sobre el arroyo Ytororó. Deme una noche y lo mino. Si volamos en el momento justo, su cuerpo queda partido, una mitad de cada lado.',
       ja: 'Minar el puente', nej: 'Ahora no' },
     lyckat: { text: 'Las cargas están en su lugar antes del alba, secas y bien escondidas.', spelat: 'Fue como tú elegiste junto al arroyo.',
       fn: function (S, not, data) { if (data && data.star) { S.flag.bron_star = true; poang(S, 'folk', 1, not, 'la gente de los pueblos cruzó el puente'); } else { S.flag.bron = true; flyttaLage(S, 1, not, 'El puente de Ytororó voló.'); } } },

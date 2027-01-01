@@ -350,7 +350,7 @@ function rita(M, c, S) {
 
 var SAGA = {
   id: 'typen', titel: 'The shady character in the harbour', start: 'kaj', noder: NODER,
-  intro: ['December 1868. In the harbour at Asunción there is a man who calls himself Don Nadie, Mr Nobody. He says he knows which men in the palace guard have doubts.', 'Teniente Rojas does the talking. You decide what is true.'],
+  intro: ['December 1868. Asunción has been evacuated since February, but in the harbour there is still a man who calls himself Don Nadie, Mr Nobody. He says he knows which men in the palace guard have doubts.', 'Teniente Rojas does the talking. You decide what is true.'],
   hjalp: ['Every question costs a sack of yerba that would otherwise have gone to the soldiers.', 'He lies about half of it. Listen to what he says about the war: you were there yourself.', 'Three real names are the goal. A false name is worse than none.'],
   rad: function (S) { return 'The soldiers\' yerba: ' + S.yerba + ' of 6 sacks' + (S.gratis ? ' · from Cuyo: ' + S.gratis : ''); },
   init: function (S, M) {

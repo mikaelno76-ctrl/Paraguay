@@ -26,7 +26,7 @@ window.DataElitSoldater = {
         },
         ybycui_compound_bow: {
             id: 'ybycui_compound_bow',
-            name: 'Guyrapa-Pytã (Ybycuí-Guaraní Pulley Bow with Curare Arrows)',
+            name: 'Guyrapa-Pyatã (Ybycuí-Guaraní Pulley Bow with Curare Arrows)',
             slot: 'primary',
             rarity: 'Secret Hybrid Prototype',
             cost: { gold: 110, modern_weapons: 8 },
@@ -313,7 +313,7 @@ window.DataElitSoldater = {
                 spiritPaye: 64
             },
             abilities: [
-                { name: 'The Blood Dance of Las Residentas', desc: 'Does double damage in close combat (Lost Patrol fighting) and opens arteries with twin facón knives.' },
+                { name: 'The Two Knives', desc: 'Does double damage in close combat (Lost Patrol fighting) and opens arteries with twin facón knives.' },
                 { name: 'Acrobatic Parry', desc: '40% chance of avoiding the enemy\'s blow altogether and countering straight at the throat.' }
             ],
             equipped: {
@@ -321,7 +321,7 @@ window.DataElitSoldater = {
                 secondary: 'residenta_silver_facon',
                 relic: 'bolivian_coca_elixir'
             },
-            bio: 'Commander of the elite company of Las Residentas. Feared along the whole of the Paraná for her lightning knife work in night raids.'
+            bio: 'Gómez came to the army as a residenta, one of the women who followed the troops, cooked, carried and nursed. Now she commands. The knives are the game\'s invention. The other women are not.'
         },
 
         acosta: {

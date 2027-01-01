@@ -26,7 +26,7 @@ window.DataElitSoldater = {
         },
         ybycui_compound_bow: {
             id: 'ybycui_compound_bow',
-            name: 'Guyrapa-Pytã (Ybycuí-Guaraní Blockbåge med Curare-pilar)',
+            name: 'Guyrapa-Pyatã (Ybycuí-Guaraní Blockbåge med Curare-pilar)',
             slot: 'primary',
             rarity: 'Hemlig Hybrid-Prototyp',
             cost: { gold: 110, modern_weapons: 8 },
@@ -313,7 +313,7 @@ window.DataElitSoldater = {
                 spiritPaye: 64
             },
             abilities: [
-                { name: 'Las Residentas Blodsdans', desc: 'Gör dubbel skada i närstrid (Lost Patrol-fighting) och öppnar pulsådror med dubbla Facón-knivar.' },
+                { name: 'De två knivarna', desc: 'Gör dubbel skada i närstrid (Lost Patrol-fighting) och öppnar pulsådror med dubbla Facón-knivar.' },
                 { name: 'Akrobatisk Parering', desc: '40% chans att helt undvika fiendens hugg och kontra direkt i strupen.' }
             ],
             equipped: {
@@ -321,7 +321,7 @@ window.DataElitSoldater = {
                 secondary: 'residenta_silver_facon',
                 relic: 'bolivian_coca_elixir'
             },
-            bio: 'Befälhavare för elitkompaniet ur Las Residentas. Fruktad längs hela Paranáfloden för sin blixtsnabba knivteknik i nattliga räder.'
+            bio: 'Gómez kom till hären som residenta, en av kvinnorna som följde trupperna, lagade mat, bar och vårdade. Nu för hon befäl. Knivarna är spelets påhitt. De andra kvinnorna är det inte.'
         },
 
         acosta: {

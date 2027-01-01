@@ -2,13 +2,13 @@
 
    Natten: Bloom och kapten Medina lägger tre krutkaggar under bron. Det spelar roll var de hamnar.
    Morgonen: Caxias kår går över bron med musik. Med stubintråden i handen väljer spelaren ögonblick:
-   spränger man när halva kåren är över är den delad. Men på höjden söder om bäcken kommer folket från
+   spränger man när halva kåren är över är den delad. Men på höjden norr om bäcken, bakom kåren, kommer folket från
    byarna, och de hinner inte före. Låter man bron stå kommer de hem.
    Inget val är fel, och spelet berättar inte vad det andra hade gett. */
 (function () {
 'use strict';
 var FT = window.FT, Mo = FT.Mo, U = Mo.U;
-var PLATSER = [{ x: 0.2, namn: 'el estribo sur', v: 0 }, { x: 0.33, namn: 'el primer caballete', v: 1 }, { x: 0.44, namn: 'el caballete central sur', v: 2 }, { x: 0.56, namn: 'el caballete central norte', v: 2 }, { x: 0.67, namn: 'el último caballete', v: 1 }, { x: 0.8, namn: 'el estribo norte', v: 0 }];
+var PLATSER = [{ x: 0.2, namn: 'el estribo norte', v: 0 }, { x: 0.33, namn: 'el primer caballete', v: 1 }, { x: 0.44, namn: 'el caballete central norte', v: 2 }, { x: 0.56, namn: 'el caballete central sur', v: 2 }, { x: 0.67, namn: 'el último caballete', v: 1 }, { x: 0.8, namn: 'el estribo sur', v: 0 }];
 var ANTAL = 48;
 
 function geo(M) { var B = M.B, H = M.H, by = H * (M.portratt ? 0.34 : H < 520 ? 0.3 : 0.42); return { x0: B * 0.2, x1: B * 0.8, by: by, vy: by + Math.min(H * 0.2, 130), s: Math.max(0.7, Math.min(B / 900, H / 560)) }; }
@@ -29,7 +29,7 @@ function morgon(M, tid) {
   S.kolonn = []; for (i = 0; i < ANTAL; i++) S.kolonn.push({ p: -0.16 - Math.floor(i / 3) * 0.07 - (i % 3) * 0.007, rad: i % 3, lever: true, fall: 0 });
   S.fart = 0.045 * (S.krig.elit && S.krig.elit.skadad ? 1.12 : 1) / Mo.marg(S.krig, 'bloom');
   M.ljud.slinga('back', 700, 0.6); M.ljud.styrka('back', 0.04, 1);
-  M.dom('<div class="sg-ruta"><div class="sg-text"><p>Amanece. Tambores desde el sur, y después llegan: el cuerpo de Caxias en filas apretadas, con las banderas adelante.</p>' +
+  M.dom('<div class="sg-ruta"><div class="sg-text"><p>Amanece. Tambores desde el norte, y después llegan: el cuerpo de Caxias en filas apretadas, con las banderas adelante.</p>' +
     '<p class="sg-rost">Allá atrás, en la loma, dice Medina en voz baja. Es la gente de los pueblos. No alcanzan a llegar antes que los brasileños.</p>' +
     '<p>La mecha arde ' + (S.stubin ? 'seis segundos' : 'unos ' + (tid === 4 ? 'cuatro' : 'ocho') + ' segundos') + ' desde que la enciendes.</p></div>' +
     '<div class="sg-val"><button class="mo-b gron" data-b="tand">Encender la mecha</button><button class="mo-b" data-b="star">Arrancar la mecha. Que el puente quede en pie</button></div></div>');
@@ -44,9 +44,9 @@ function avgor(M) {
   if (S.star) return { grad: 'seger', rubrik: 'El puente está en pie', rader: ['Arrancas la mecha y te la guardas dentro de la casaca. El cuerpo de ejército cruza, bandera tras bandera, y la batalla de Ytororó tendrá que decidirse a la bayoneta.', 'Al anochecer, cuando han callado los tambores, bajan de la loma hasta el puente: mujeres, ancianos y niños con lo que pudieron cargar. Bloom levanta él mismo la última carreta.'], data: { star: true } };
   if (mitt === 0) return { grad: 'nederlag', rubrik: 'El puente sigue en pie', rader: ['El estallido levanta una columna de agua y tierra. Cuando se asienta el humo, el puente sigue ahí, tiznado pero entero, y los brasileños que están encima ya han empezado a disparar.', 'La pólvora estaba en el lugar equivocado: los caballetes de afuera se apoyan en piedra, y los estribos son de tierra. Bloom y Medina escapan siguiendo el arroyo.'], data: {} };
   S.halv = mitt < 2;
-  if (f >= 0.35 && f <= 0.65 && !S.halv) { grad = 'lysande'; rader = ['El tramo central se levanta y cae. En la orilla norte queda medio cuerpo de ejército sin camino de vuelta, y en la sur el otro medio, mirando.', 'Los jinetes de Caballero no esperan órdenes.']; }
-  else if (f >= 0.2 && f <= 0.8) { grad = 'seger'; rader = [S.halv ? 'Uno de los caballetes del medio cede, y el tramo queda colgando en el agua. Hoy nadie cruza ese puente.' : 'El tramo central se levanta y cae.', f < 0.5 ? 'La vanguardia queda sola en la orilla norte, con el arroyo a la espalda. No aguanta mucho.' : 'La mayor parte del cuerpo alcanzó a cruzar, pero quedó sin artillería y sin bagajes.']; }
-  else { grad = 'taktisk'; rader = [f < 0.2 ? 'El puente vuela demasiado temprano. Casi todo el cuerpo queda en la orilla sur, ileso, y empieza a buscar un vado.' : 'El puente vuela demasiado tarde. Casi todo el cuerpo alcanzó a cruzar.', 'Eso les compra medio día. Bloom estuvo demasiado cerca del estallido, y le zumba la cabeza una semana.']; }
+  if (f >= 0.35 && f <= 0.65 && !S.halv) { grad = 'lysande'; rader = ['El tramo central se levanta y cae. En la orilla sur queda medio cuerpo de ejército sin camino de vuelta, y en la norte el otro medio, mirando.', 'Los jinetes de Caballero no esperan órdenes.']; }
+  else if (f >= 0.2 && f <= 0.8) { grad = 'seger'; rader = [S.halv ? 'Uno de los caballetes del medio cede, y el tramo queda colgando en el agua. Hoy nadie cruza ese puente.' : 'El tramo central se levanta y cae.', f < 0.5 ? 'La vanguardia queda sola en la orilla sur, con el arroyo a la espalda. No aguanta mucho.' : 'La mayor parte del cuerpo alcanzó a cruzar, pero quedó sin artillería y sin bagajes.']; }
+  else { grad = 'taktisk'; rader = [f < 0.2 ? 'El puente vuela demasiado temprano. Casi todo el cuerpo queda en la orilla norte, ileso, y empieza a buscar un vado.' : 'El puente vuela demasiado tarde. Casi todo el cuerpo alcanzó a cruzar.', 'Eso les compra medio día. Bloom estuvo demasiado cerca del estallido, y le zumba la cabeza una semana.']; }
   return { grad: grad, rubrik: 'El puente de Ytororó', rader: rader, data: { skadad: 'bloom', delad: Math.round(f * 100) } };
 }
 
@@ -70,7 +70,7 @@ function tuss(farg) {
 }
 function moln(c, x, y, rx, ry, a, farg) { if (a <= 0.004) return; c.globalAlpha = Math.min(1, a); c.drawImage(tuss(farg), x - rx, y - ry, rx * 2, ry * 2); c.globalAlpha = 1; }
 
-// ── landskapet: höjden i söder med vägen, bäcken och stränderna ──
+// ── landskapet: höjden i norr med vägen, bäcken och stränderna ──
 function palm(c, x, y, k, farg) {
   c.strokeStyle = farg; c.lineWidth = 2.6 * k; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 4 * k, y - 18 * k, x + 1 * k, y - 34 * k); c.stroke();
   c.lineWidth = 1.5 * k; for (var i = 0; i < 7; i++) { var a = -2.9 + i * 0.46; c.beginPath(); c.moveTo(x + 1 * k, y - 34 * k); c.quadraticCurveTo(x + 1 * k + Math.cos(a) * 11 * k, y - 34 * k + Math.sin(a) * 11 * k - 4 * k, x + 1 * k + Math.cos(a) * 18 * k, y - 34 * k + Math.sin(a) * 9 * k + 5 * k); c.stroke(); }
@@ -100,7 +100,7 @@ function malaLand(c, M, g, morgon) {
   // det som speglar sig: himlen närmast horisonten, och månen eller solen
   if (morgon) { for (i = 0; i < 14; i++) { c.fillStyle = 'rgba(255,226,170,' + (0.32 - i * 0.02) + ')'; c.beginPath(); c.ellipse(B * 0.9 + (rr() - 0.5) * 30 * s, g.vy + (6 + i * 7) * s, (40 - i * 2 + rr() * 16) * s, 1.3 * s, 0, 0, TAU); c.fill(); } }
   else { for (i = 0; i < 14; i++) { c.fillStyle = 'rgba(210,222,255,' + (0.26 - i * 0.015) + ')'; c.beginPath(); c.ellipse(B * 0.82 + (rr() - 0.5) * 20 * s, g.vy + (8 + i * 8) * s, (16 - i * 0.6 + rr() * 10) * s, 1.1 * s, 0, 0, TAU); c.fill(); } }
-  // höjden i söder, med vägen ner mot bron
+  // höjden i norr, med vägen ner mot bron
   var ho = morgon ? ['#7c8a5e', '#56643f'] : ['#101a14', '#070d0a'], hl = c.createLinearGradient(0, g.by - 96 * s, 0, g.by + 10); hl.addColorStop(0, ho[0]); hl.addColorStop(1, ho[1]);
   c.beginPath(); c.moveTo(0, g.by - 70 * s); c.quadraticCurveTo(B * 0.1, g.by - 96 * s, B * 0.22, g.by); c.lineTo(0, g.by); c.closePath(); fyll(c, hl);
   c.save(); c.clip(); for (i = 0; i < 30; i++) moln(c, rr() * B * 0.22, g.by - rr() * 90 * s, (14 + rr() * 26) * s, (6 + rr() * 10) * s, 0.3, morgon ? (rr() < 0.5 ? '150,166,110' : '60,76,48') : (rr() < 0.5 ? '26,40,30' : '2,6,4'));
@@ -124,7 +124,7 @@ function malaLand(c, M, g, morgon) {
   // vass och stenar i vattenbrynet
   c.lineCap = 'round'; for (i = 0; i < 40; i++) { var vx = rr() < 0.5 ? rr() * (g.x0 - 30 * s) : g.x1 + 30 * s + rr() * (B - g.x1 - 30 * s), vh = (8 + rr() * 12) * s; c.strokeStyle = morgon ? (rr() < 0.5 ? '#4a5e30' : '#667a3c') : '#0a140d'; c.lineWidth = Math.max(0.7, s); c.beginPath(); c.moveTo(vx, g.vy + 10); c.quadraticCurveTo(vx + (rr() - 0.5) * 5 * s, g.vy + 10 - vh * 0.6, vx + (rr() - 0.5) * 9 * s, g.vy + 10 - vh); c.stroke(); }
   [[0.26, 16, 7], [0.48, 34, 9], [0.72, 22, 6], [0.6, 50, 8], [0.36, 56, 5]].forEach(function (q) { var sx = B * q[0], sy = g.vy + q[1] * s; c.beginPath(); c.ellipse(sx, sy, q[2] * s, q[2] * 0.45 * s, 0, Math.PI, TAU); c.closePath(); fyll(c, morgon ? '#5a5a52' : '#0c1014'); c.strokeStyle = morgon ? 'rgba(255,255,255,0.4)' : 'rgba(170,190,240,0.2)'; c.lineWidth = Math.max(0.6, 0.8 * s); c.beginPath(); c.ellipse(sx, sy + 1 * s, q[2] * 1.3 * s, 1.4 * s, 0, 0, TAU); c.stroke(); });
-  // snåret på norra stranden där stubinen börjar
+  // snåret på södra stranden där stubinen börjar
   if (morgon) { var bx = g.x1 + 40 * s, by2 = g.vy - 2; snar(c, bx + 14 * s, by2 - 2 * s, 1.5 * s, '#2f4026', '#3f5230', rr); snar(c, bx + 18 * s, by2 - 10 * s, 1.2 * s, '#3a4c2c', '#4c6236', rr); }
   // morgondimman över vattnet
   if (morgon) for (i = 0; i < 9; i++) moln(c, B * (0.02 + i * 0.12), g.vy + (4 + (i % 3) * 8) * s, (120 + (i % 3) * 40) * s, (12 + (i % 2) * 6) * s, 0.4, '236,226,206');
@@ -224,7 +224,7 @@ function rita(M, c) {
         c.fillStyle = '#f0d040'; c.beginPath(); c.moveTo(x - 6.5 * s, y - 33.4 * s); c.lineTo(x - 11 * s, y - 30.5 * s); c.lineTo(x - 6.5 * s, y - 27.6 * s); c.lineTo(x - 2 * s, y - 30.5 * s); c.closePath(); c.fill(); }
       c.drawImage(soldatbild(M, s, steg, fana), x - 6 * s, y - 23 * s, 14 * s, 26 * s);
     }
-    // stubinen: gnistan springer från snåret på norra stranden ut under bron
+    // stubinen: gnistan springer från snåret på södra stranden ut under bron
     var sx = g.x1 + 40 * s, sy = g.vy - 2;
     if (!S.star && !borta) { c.strokeStyle = '#2a2018'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(sx, sy - 6 * s); c.quadraticCurveTo(g.x1 - 30 * s, g.vy + 10 * s, B * 0.56, g.by + (g.vy - g.by) * 0.6); c.stroke(); }
     if (S.tand != null && !S.small) { var f = (M.t - S.tand) / S.brinn, gx = U.lerp(sx, B * 0.56, f), gy = U.lerp(sy - 6 * s, g.by + (g.vy - g.by) * 0.6, f) + Math.sin(f * 3.14) * 12 * s; U.glod(c, gx, gy, 16 * s, '255,200,90', 0.9); c.fillStyle = '#fff'; c.beginPath(); c.arc(gx, gy, 2.2 * s, 0, 6.3); c.fill();
@@ -241,7 +241,7 @@ function rita(M, c) {
 
 var DEF = {
   id: 'bron', titel: 'El puente de Ytororó', liggande: true,
-  intro: ['Diciembre de mil ochocientos sesenta y ocho. Caxias los ha rodeado por el Chaco y viene desde el sur. Hay un solo puente sobre el arroyo Ytororó.', 'Esta noche el sargento Bloom y el capitán Medina ponen pólvora debajo. Mañana temprano estarás tú con la mecha en la mano.'],
+  intro: ['Diciembre de mil ochocientos sesenta y ocho. Caxias los ha rodeado por el Chaco, desembarcó detrás de la línea de ustedes y viene desde el norte. Hay un solo puente sobre el arroyo Ytororó.', 'Esta noche el sargento Bloom y el capitán Medina ponen pólvora debajo. Mañana temprano estarás tú con la mecha en la mano.'],
   hjalp: ['La noche: toca el puente donde deben ir los barriles. Tres barriles.', 'La mañana: enciende la mecha cuando quieras, o arráncala. La mecha necesita unos segundos.', 'A la mañana no hay una respuesta correcta. Solo está lo que tú elijas.'],
   init: function (M) {
     M.s = { kaggar: [], krig: M.krig || {}, stubin: Mo.harSak(M.krig, 'stubin'), flyktingar: 0 };

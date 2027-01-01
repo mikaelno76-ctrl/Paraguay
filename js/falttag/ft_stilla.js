@@ -129,7 +129,7 @@ function bladen(M) {
   if (K) K.NODER.forEach(function (n) { if (n.typ === 'slag' && res[n.id] && rader.length < 8) rader.push({ t: K.info(n.id).namn + (n.ym ? ', ' + n.ym[0] : ''), n: { lysande: 3, seger: 5, taktisk: 8, nederlag: 12 }[res[n.id]] }); });
   if (rader.length < 3) rader = [{ t: 'Tuyutí, 1866', n: 12 }, { t: 'Curupayty, 1866', n: 3 }, { t: 'Humaitá, 1868', n: 9 }, { t: 'Ytororó, 1868', n: 10 }, { t: 'Avay, 1868', n: 12 }, { t: 'Lomas Valentinas, 1868', n: 12 }];
   return [
-    { rubrik: 'Till Hans Majestät Kejsaren', text: ['Förteckningar, upprättade av officerare i republiken Paraguays armé.', 'Överlämnade av marskalken hertigen av Caxias, januari 1869.'] },
+    { rubrik: 'Till Hans Majestät Kejsaren', text: ['Förteckningar, upprättade av officerare i republiken Paraguays armé.', 'Överlämnade av marskalken markisen av Caxias, januari 1869.'] },
     { rubrik: 'Stupade', rader: rader },
     { rubrik: 'Döda i lägren', rader: [{ t: 'Koleran, 1867', n: res.koleran === 'lysande' || res.koleran === 'seger' ? 4 : 11 }, { t: 'Svälten i Humaitá, 1868', n: 9 }, { t: 'Under reträtten, 1868', n: 7 }] },
     { rubrik: 'Under vapen, januari 1869', rader: [{ t: 'Män, 16 till 59 år', n: 3 }, { t: '60 år och äldre', n: 8 }, { t: 'Pojkar, 13 till 15 år', n: 11 }, { t: '12 år och yngre', n: 9 }] },

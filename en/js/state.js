@@ -108,7 +108,7 @@ const DEFAULT_STATE = {
             desc: "Brazilian province with rich powder stores."
         },
         matogrosso_sur: {
-            name: "Mato Grosso del Sur (Paraguayan in 1864!)", owner: "PAR", garrison: 200, fort: 1,
+            name: "The land north of the Apa (disputed in 1864)", owner: "PAR", garrison: 200, fort: 1,
             resources: "Cattle & Yerba Mate (+45 Goods)", unrest: "Guaraní/Guaicurú scouts",
             desc: "Disputed border area between the Río Apa and the Río Miranda."
         },

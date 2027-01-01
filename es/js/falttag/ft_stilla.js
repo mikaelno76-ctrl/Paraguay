@@ -129,7 +129,7 @@ function bladen(M) {
   if (K) K.NODER.forEach(function (n) { if (n.typ === 'slag' && res[n.id] && rader.length < 8) rader.push({ t: K.info(n.id).namn + (n.ym ? ', ' + n.ym[0] : ''), n: { lysande: 3, seger: 5, taktisk: 8, nederlag: 12 }[res[n.id]] }); });
   if (rader.length < 3) rader = [{ t: 'Tuyutí, 1866', n: 12 }, { t: 'Curupayty, 1866', n: 3 }, { t: 'Humaitá, 1868', n: 9 }, { t: 'Ytororó, 1868', n: 10 }, { t: 'Avay, 1868', n: 12 }, { t: 'Lomas Valentinas, 1868', n: 12 }];
   return [
-    { rubrik: 'A Su Majestad el Emperador', text: ['Listas confeccionadas por oficiales del ejército de la República del Paraguay.', 'Entregadas por el mariscal duque de Caxias, enero de 1869.'] },
+    { rubrik: 'A Su Majestad el Emperador', text: ['Listas confeccionadas por oficiales del ejército de la República del Paraguay.', 'Entregadas por el mariscal marqués de Caxias, enero de 1869.'] },
     { rubrik: 'Caídos', rader: rader },
     { rubrik: 'Muertos en los campamentos', rader: [{ t: 'El cólera, 1867', n: res.koleran === 'lysande' || res.koleran === 'seger' ? 4 : 11 }, { t: 'El hambre en Humaitá, 1868', n: 9 }, { t: 'Durante la retirada, 1868', n: 7 }] },
     { rubrik: 'En armas, enero de 1869', rader: [{ t: 'Hombres, de 16 a 59 años', n: 3 }, { t: '60 años o más', n: 8 }, { t: 'Muchachos, de 13 a 15 años', n: 11 }, { t: '12 años o menos', n: 9 }] },

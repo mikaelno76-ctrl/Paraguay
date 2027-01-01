@@ -350,7 +350,7 @@ function rita(M, c, S) {
 
 var SAGA = {
   id: 'typen', titel: 'El tipo sospechoso del puerto', start: 'kaj', noder: NODER,
-  intro: ['Diciembre de mil ochocientos sesenta y ocho. En el puerto de Asunción hay un hombre que se hace llamar Don Nadie. Dice que sabe quiénes dudan en la guardia del palacio.', 'El teniente Rojas lleva la conversación. Tú decides qué es verdad.'],
+  intro: ['Diciembre de mil ochocientos sesenta y ocho. Asunción está evacuada desde febrero, pero en el puerto queda un hombre que se hace llamar Don Nadie. Dice que sabe quiénes dudan en la guardia del palacio.', 'El teniente Rojas lleva la conversación. Tú decides qué es verdad.'],
   hjalp: ['Cada pregunta cuesta un saco de yerba que si no habría sido para los soldados.', 'Miente en la mitad. Escucha lo que dice de la guerra: en eso estuviste tú.', 'El objetivo son tres nombres verdaderos. Un nombre falso es peor que ninguno.'],
   rad: function (S) { return 'La yerba de los soldados: ' + S.yerba + ' de 6 sacos' + (S.gratis ? ' · de Cuyo: ' + S.gratis : ''); },
   init: function (S, M) {

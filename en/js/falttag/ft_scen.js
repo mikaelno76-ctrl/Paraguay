@@ -339,7 +339,7 @@ FT.KAMPANJ = [
     { id: 'h_pansar', hyp: true, efter: 'kanoterna', krav: 'Victory in the canoe attack', namn: 'Second Riachuelo', text: 'The boarding succeeds, and Paraguay suddenly has ironclads of its own.' },
     { id: 'acayuaza', namn: 'Acayuazá', datum: '18 Jul 1868', text: 'Paraguayan victory in the Chaco opposite Humaitá, while the garrison prepares the breakout.' },
     { id: 'humaitas_fall', namn: 'The fall of Humaitá', datum: 'Jul–Aug 1868', text: 'Osório\'s assault on 16 July is beaten back, but the fortress is evacuated and the remnants of the garrison surrender on Isla Poí on 5 August.' }] },
-  { ar: 'December 1868', rubrik: 'Dezembrada', noder: [
+  { ar: 'December 1868', rubrik: 'The Pikysyry Campaign', noder: [
     { id: 'ytororo', namn: 'Ytororó', datum: '6 Dec 1868', text: 'Caxias has gone round the Pikysyry line through the Chaco. Caballero tries to stop him at the bridge over the Ytororó stream.' },
     { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Victory at Ytororó', namn: 'The trap at Villeta', text: 'The bridge holds. Caxias\'s army stands with its back to the river, and behind it lie only the marsh tracks of the Chaco.' },
     { id: 'avay', namn: 'Avay', datum: '11 Dec 1868', text: 'Caballero\'s corps is surrounded in the open field in pouring rain and annihilated.' },

@@ -261,6 +261,17 @@ window.BattleController = {
             }
         });
 
+        // Las Residentas bär tillbaka sårade till förbanden som står intill dem: en tiondel av det som förbandet har förlorat
+        window.SlagData.activeUnits.forEach(r => {
+            if (r.type !== 'par_residentas' || window.SlagData.getTotalPersonnel(r) <= 0) return;
+            window.SlagData.activeUnits.forEach(u => {
+                if (u === r || u.faction !== 'PAR' || u.navalOnly || window.SlagData.getTotalPersonnel(u) <= 0) return;
+                if (window.SlagGeografi.getHexDistance(r.col, r.row, u.col, u.row) > 1) return;
+                const tillbaka = Math.min(25, Math.floor(((u.menStart || u.men) - u.men) * 0.1));
+                if (tillbaka > 0) { u.men += tillbaka; this.addLog(`🤲 Las Residentas bar tillbaka ${tillbaka} sårade till ${u.name}.`); }
+            });
+        });
+
         this.turn++;
         window.SlagData.activeUnits.forEach(u => {
             if (window.SlagData.getTotalPersonnel(u) <= 0) return;

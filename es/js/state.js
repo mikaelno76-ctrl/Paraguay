@@ -108,7 +108,7 @@ const DEFAULT_STATE = {
             desc: "Provincia brasileña con ricos depósitos de pólvora."
         },
         matogrosso_sur: {
-            name: "Mato Grosso del Sur (¡paraguayo en 1864!)", owner: "PAR", garrison: 200, fort: 1,
+            name: "La tierra al norte del Apa (en disputa en 1864)", owner: "PAR", garrison: 200, fort: 1,
             resources: "Ganado y yerba mate (+45 mercancías)", unrest: "Exploradores guaraníes y guaicurúes",
             desc: "Zona fronteriza en disputa entre el río Apa y el río Miranda."
         },
@@ -138,7 +138,7 @@ const DEFAULT_STATE = {
             desc: "Gobernada por el caudillo Justo José de Urquiza."
         },
         riogrande: {
-            name: "Rio Grande do Sul (Porto Alegre y Uruguaiana)", owner: "BRA", garrison: 400, fort: 2,
+            name: "Rio Grande do Sul (Porto Alegre y Uruguayana)", owner: "BRA", garrison: 400, fort: 2,
             resources: "Caja de guerra, ganado y depósitos", unrest: "La herencia de la República Farroupilha",
             desc: "Zona de concentración militar del sur del Brasil."
         },

@@ -24,7 +24,7 @@ D.mitre = {
     { lage: 'Mitre tänder en cigarr och väntar. Det är du som har bett om samtalet. Var börjar du?',
       val: [
         { t: 'Med blodet: det har flutit nog av det, på båda sidor.', e: { v: 1 }, svar: 'Mitre nickar långsamt. Han har också skrivit brev till mödrar. "Det är sant", säger han. "Men det har vi vetat hela tiden, ni och jag."' },
-        { t: 'Med Tuyutí: nationalgardet från Buenos Aires förlorade var tredje man där, på en enda förmiddag.', e: { v: 2 }, svar: 'Cigarren stannar halvvägs till munnen. "Ni har räknat mina döda", säger Mitre. "Det har jag också. Jag kan deras namn."' },
+        { t: 'Med Tuyutí: argentinarna förlorade omkring sexhundra man där, på en enda eftermiddag.', e: { v: 2 }, svar: 'Cigarren stannar halvvägs till munnen. "Ni har räknat mina döda", säger Mitre. "Det har jag också. Jag kan deras namn."' },
         { t: 'Med skulden: det var Brasilien som började, i Uruguay.', e: { v: -1 }, svar: 'Mitre ser bort mot sina egna linjer. Det här har han hört förut, och svarat på förut. "Det var ni som tog Corrientes, marskalk."' }] },
     { lage: '"Innan ni säger mer", säger Mitre, "bör ni veta en sak. Det finns ett papper med min namnteckning på. Det har stått i de engelska tidningarna, så ni har säkert läst det." Han säger inte vad som står i det.',
       val: [
@@ -36,7 +36,7 @@ D.mitre = {
         { t: 'Provinserna: i Mendoza och La Rioja sadlar de redan hästarna mot Buenos Aires krig.', e: { v: 2 }, svar: '"Ni är väl underrättad", säger Mitre. Han rör inte glaset. "Varje regemente jag har här saknas där hemma."' },
         { t: 'Pengarna: varje månad lånar Argentina mer av bankirerna i Rio. Vem äger landet när kriget är slut?', e: { v: 2 }, svar: 'Mitre vrider glaset mellan fingrarna. "Brasilien betalar, och den som betalar bestämmer", säger han lågt. "Tror ni inte att jag har tänkt den tanken?"' },
         { t: 'Äran: Paraguays armé är obesegrad i fält, och det vet han.', e: { v: -1 }, svar: '"Tuyutí", säger Mitre bara. Han behöver inte säga mer.' },
-        { t: 'Hans storhet: bara en man som Mitre är stor nog att sluta fred.', e: { v: -1 }, svar: '"Marskalk", säger Mitre vänligt, "jag har översatt Dante. Jag känner igen en vacker vers när jag hör den."' }] },
+        { t: 'Hans storhet: bara en man som Mitre är stor nog att sluta fred.', e: { v: -1 }, svar: '"Marskalk", säger Mitre vänligt, "jag översätter Dante. Jag känner igen en vacker vers när jag hör den."' }] },
     { lage: 'Skuggorna har blivit långa. Mitre frågar vad du egentligen har att erbjuda.',
       val: [
         { t: 'Gränserna: Misiones och Chaco går att tala om, den dag Argentina talar för sig självt.', e: { v: 2 }, svar: 'Mitre lutar sig fram. Det här är första gången någon nämner något konkret. "Den dag", upprepar han. "Ni väljer era ord väl."' },
@@ -77,7 +77,7 @@ D.mitre = {
   },
   // ── det fria samtalet ──
   system: 'Du spelar Bartolomé Mitre, Argentinas president och de allierade arméernas överbefälhavare, den 12 september 1866 i palmlunden Yataytí Corá mellan linjerna i Paraguay. Paraguays president, marskalk Francisco Solano López, har bett om samtalet. Spelaren talar som López.\n' +
-    'Svara bara som Mitre, på svenska, med två till fem meningar. Du är artig, bildad, torr och lite trött. Du är historiker och har översatt Dante. Du bär enkel rock och gammal hatt och röker cigarr. Du får gärna skriva in en kort gest inom parentes.\n' +
+    'Svara bara som Mitre, på svenska, med två till fem meningar. Du är artig, bildad, torr och lite trött. Du är historiker och håller på att översätta Dante. Du bär enkel rock och gammal hatt och röker cigarr. Du får gärna skriva in en kort gest inom parentes.\n' +
     'Det du vet men inte säger rakt ut: du har skrivit under alliansens fördrag av den 1 maj 1865. I artikel 6 lovar Argentina, Brasilien och Uruguay att aldrig förhandla eller sluta fred var för sig, och att kriget fortsätter tills López regering är borta. Kejsaren av Brasilien har förbjudit sina generaler att ens tala med López. Du kom ändå. Tidigt i samtalet nämner du en enda gång, i förbigående, att det finns "ett papper med min namnteckning på" som binder dig. Du förklarar inte vad som står i det om marskalken inte frågar.\n' +
     'Det som tynger dig: förlusterna (Buenos Aires nationalgarde vid Tuyutí), upproren som pyr i provinserna, skulderna till bankirerna i Rio, att Brasilien växer sig för starkt vid floden, och vad eftervärlden ska skriva om dig.\n' +
     'Det som gör dig hård: hot, ultimatum, skuldbeläggning, smicker och varje försök att få dig att bryta ditt ord.\n' +
@@ -240,7 +240,7 @@ D.sandebud = { titel: 'Sändebudet', scen: 'kansli', turer: 5, lander: {
   peru: sb('Peru', 'Don Manuel Ugarte', 'Peru har nyss slagits mot Spanien om Chinchaöarna och fruktar att Europas kronor och kejsardömet Brasilien gör upp om kontinenten. Peru protesterade öppet mot trippelalliansens hemliga fördrag.', 'ett förbund mellan Amerikas republiker, och respekt för att Peru redan har protesterat mot alliansens fördrag',
     'Don Manuel lägger hatten på bordet och väntar. "Min regering protesterade mot det hemliga fördraget", säger han. "Det kostade oss ingenting. Nu vill ni att det ska kosta oss något."', [
     { lage: 'Han vill veta varför Peru ska bry sig om ett krig på andra sidan Anderna.', val: [
-      { t: '"Fördraget delar ett land mellan tre grannar. Det som görs med oss i dag kan göras med vilken republik som helst i morgon."', e: { v: 2 }, svar: 'Don Manuel nickar långsamt. "Det är nästan ordagrant vad vår utrikesminister skrev", säger han. "Fortsätt."' },
+      { t: '"Fördraget drar våra gränser utan att fråga oss. Det som görs med oss i dag kan göras med vilken republik som helst i morgon."', e: { v: 2 }, svar: 'Don Manuel nickar långsamt. "Det är nästan ordagrant vad vår utrikesminister skrev", säger han. "Fortsätt."' },
       { t: '"Paraguay vinner det här kriget. Den som står på rätt sida nu får sin belöning."', e: { v: -1 }, svar: '"Ni har förlorat er flotta", säger han vänligt. "Låt oss tala som vuxna."' },
       { t: '"Peru är kontinentens största republik. Era ord väger tyngre än våra kanoner."', e: { v: 0 }, svar: '"Ni smickrar oss", säger han. "Det brukar betyda att någon vill ha något dyrt."' }] },
     { lage: 'Han frågar vad Paraguay kan ge i gengäld.', val: [
@@ -277,7 +277,7 @@ D.sandebud = { titel: 'Sändebudet', scen: 'kansli', turer: 5, lander: {
       { t: '"Det är inte honom kriget handlar om."', e: { v: 1 }, svar: '"Det är det han själv säger", säger fadern. "Men ni kanske har rätt ändå."' }] },
     { lage: 'Han ska resa i gryningen. Han frågar vad han ska bära med sig.', val: [
       { t: '"Ett brev till varje huvudstad längs Stilla havet, med samma fråga: vem medlar, om inte vi?"', e: { v: 2 }, svar: '"Fyra brev", säger han och räknar på fingrarna. "Det hinner jag skriva före mässan."' },
-      { t: '"Ett löfte om att Ecuador bryter med Brasilien."', e: { v: -1 }, svar: '"Vi säljer kakao till Brasilien", säger han. "Löften som svälter folk håller inte."' },
+      { t: '"Ett löfte om att Ecuador bryter med Brasilien."', e: { v: -1 }, svar: '"Vi lever på vår kakao och våra hamnar", säger han. "Löften som svälter folk håller inte."' },
       { t: '"Era förböner."', e: { v: 1 }, svar: '"Dem har ni redan", säger han. "De kostar ingenting, och det vet ni."' }] }]),
   chile: sb('Chile', 'Ignacio Rojas', 'Chile kontrollerar Stilla havshamnarna, har nyss slagits mot Spanien tillsammans med Peru och vill inte vara den sista att veta vad som händer. Chile är affärsmässigt: handel, hamnavgifter och jämvikt mot Argentina.', 'handel genom Valparaíso, och att Argentina inte växer sig för starkt på andra sidan Anderna',
     'Kuriren från Santiago står kvar vid dörren. "Konsuln vill veta två saker", säger han. "Vad ni har sagt till Lima. Och vad som är annorlunda med det ni säger till oss."', [

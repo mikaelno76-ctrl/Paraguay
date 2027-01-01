@@ -438,7 +438,7 @@ B.KVITTO = {
   ramon: { vakt: 'Om det måste göras.', lucka: 'Luckorna är mina.', ankare: 'Jag hjälper till vid spakarna.', roder: 'Jag håller ratten.', folj: 'Jag är med.', vanta: 'Jag väntar.' },
   kai: { vakt: 'Han ser mig aldrig.', lucka: 'Jag springer.', ankare: 'Jag är redan där.', roder: 'Aktern, på två andetag.', folj: 'Som en skugga.', vanta: 'Stilla som en ö.' },
   toro: { vakt: 'Honom lyfter jag över relingen.', lucka: 'Jag sätter mig på den.', ankare: 'Ge mig spakarna.', roder: 'Ratten. Den har jag aldrig hållit i.', folj: 'Gå före, du.', vanta: 'Jag kan vänta. Inte länge.' },
-  practico: { vakt: 'Jag är lots, inte slaktare. Men ja.', lucka: 'Jag håller den.', ankare: 'Jag vet hur spärren sitter.', roder: 'Rodret är mitt.', folj: 'Efter dig.', vanta: 'Jag avvaktar.', svara: 'Tudo bem! Foi só o gato. (Allt väl. Det var bara katten.)' }
+  practico: { vakt: 'Jag är lots, inte slaktare. Men ja.', lucka: 'Jag håller den.', ankare: 'Jag vet hur spärren sitter.', roder: 'Rodret är mitt.', folj: 'Efter dig.', vanta: 'Jag avvaktar.', svara: 'Não foi nada! Foi só o gato. (Allt väl. Det var bara katten.)' }
 };
 B.kvitto = function (id, typ) { return (B.KVITTO[id] || {})[typ] || ''; };
 // Uppdraget till AI:n som tolkar en egen order

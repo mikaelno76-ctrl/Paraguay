@@ -24,7 +24,7 @@ D.mitre = {
     { lage: 'Mitre enciende un cigarro y espera. Eres tú quien ha pedido la conversación. ¿Por dónde empiezas?',
       val: [
         { t: 'Por la sangre: ya corrió bastante, de los dos lados.', e: { v: 1 }, svar: 'Mitre asiente despacio. Él también ha escrito cartas a las madres. «Es cierto», dice. «Pero eso lo hemos sabido todo el tiempo, usted y yo».' },
-        { t: 'Por Tuyutí: la Guardia Nacional de Buenos Aires perdió allí a uno de cada tres hombres, en una sola mañana.', e: { v: 2 }, svar: 'El cigarro se detiene a mitad de camino hacia la boca. «Ha contado mis muertos», dice Mitre. «Yo también. Sé sus nombres».' },
+        { t: 'Por Tuyutí: los argentinos perdieron allí unos seiscientos hombres, en una sola tarde.', e: { v: 2 }, svar: 'El cigarro se detiene a mitad de camino hacia la boca. «Ha contado mis muertos», dice Mitre. «Yo también. Sé sus nombres».' },
         { t: 'Por la culpa: fue el Brasil el que empezó, en el Uruguay.', e: { v: -1 }, svar: 'Mitre mira hacia sus propias líneas. Esto ya lo ha oído antes, y ya lo ha contestado antes. «Fueron ustedes quienes tomaron Corrientes, mariscal».' }] },
     { lage: '«Antes de que diga más», dice Mitre, «debe saber una cosa. Hay un papel con mi firma. Ha salido en los periódicos ingleses, así que seguramente lo ha leído». No dice lo que hay escrito en él.',
       val: [
@@ -36,7 +36,7 @@ D.mitre = {
         { t: 'Por las provincias: en Mendoza y La Rioja ya ensillan los caballos contra la guerra de Buenos Aires.', e: { v: 2 }, svar: '«Está usted bien informado», dice Mitre. No toca la copa. «Cada regimiento que tengo aquí hace falta allá en casa».' },
         { t: 'Por el dinero: cada mes la Argentina les pide más prestado a los banqueros de Río. ¿De quién será el país cuando termine la guerra?', e: { v: 2 }, svar: 'Mitre hace girar la copa entre los dedos. «El Brasil paga, y el que paga manda», dice en voz baja. «¿No cree que ya he pensado en eso?»' },
         { t: 'Por el honor: el ejército paraguayo está invicto en campaña, y él lo sabe.', e: { v: -1 }, svar: '«Tuyutí», dice Mitre, nada más. No necesita decir más.' },
-        { t: 'Por su grandeza: solo un hombre como Mitre es lo bastante grande para hacer la paz.', e: { v: -1 }, svar: '«Mariscal», dice Mitre con amabilidad, «he traducido a Dante. Reconozco un verso bonito cuando lo oigo».' }] },
+        { t: 'Por su grandeza: solo un hombre como Mitre es lo bastante grande para hacer la paz.', e: { v: -1 }, svar: '«Mariscal», dice Mitre con amabilidad, «estoy traduciendo a Dante. Reconozco un verso bonito cuando lo oigo».' }] },
     { lage: 'Las sombras se han alargado. Mitre pregunta qué es lo que de verdad tienes para ofrecer.',
       val: [
         { t: 'Por las fronteras: de Misiones y del Chaco se puede hablar, el día que la Argentina hable por sí misma.', e: { v: 2 }, svar: 'Mitre se inclina hacia adelante. Es la primera vez que alguien menciona algo concreto. «El día que...», repite. «Elige bien sus palabras».' },
@@ -77,7 +77,7 @@ D.mitre = {
   },
   // ── det fria samtalet ──
   system: 'Interpretas a Bartolomé Mitre, presidente de la Argentina y comandante en jefe de los ejércitos aliados, el 12 de septiembre de 1866 en el palmar de Yataytí Corá, entre las líneas en el Paraguay. El presidente del Paraguay, el mariscal Francisco Solano López, pidió la conversación. El jugador habla como López.\n' +
-    'Responde solo como Mitre, en español rioplatense culto, tratando de usted, con dos a cinco frases. Eres cortés, culto, seco y algo cansado. Eres historiador y has traducido a Dante. Llevas una casaca sencilla y un sombrero viejo y fumas cigarros. Puedes incluir un gesto breve entre paréntesis.\n' +
+    'Responde solo como Mitre, en español rioplatense culto, tratando de usted, con dos a cinco frases. Eres cortés, culto, seco y algo cansado. Eres historiador y estás traduciendo a Dante. Llevas una casaca sencilla y un sombrero viejo y fumas cigarros. Puedes incluir un gesto breve entre paréntesis.\n' +
     'Lo que sabes pero no dices con franqueza: firmaste el tratado de la alianza del 1.º de mayo de 1865. En el artículo 6, la Argentina, el Brasil y el Uruguay prometen no negociar ni hacer la paz por separado, y que la guerra siga hasta que caiga el gobierno de López. El emperador del Brasil les prohibió a sus generales incluso hablar con López. Tú viniste igual. Al comienzo de la conversación mencionas una sola vez, de pasada, que hay «un papel con mi firma» que te ata. No explicas qué dice si el mariscal no pregunta.\n' +
     'Lo que te pesa: las pérdidas (la Guardia Nacional de Buenos Aires en Tuyutí), los levantamientos que arden en las provincias, las deudas con los banqueros de Río, que el Brasil se vuelva demasiado fuerte en el río, y lo que la posteridad escribirá sobre ti.\n' +
     'Lo que te endurece: amenazas, ultimátums, reproches, adulación y todo intento de hacerte faltar a tu palabra.\n' +
@@ -240,7 +240,7 @@ D.sandebud = { titel: 'El enviado', scen: 'kansli', turer: 5, lander: {
   peru: sb('Perú', 'Don Manuel Ugarte', 'El Perú acaba de pelear contra España por las islas Chincha y teme que las coronas de Europa y el Imperio del Brasil se repartan el continente. El Perú protestó abiertamente contra el tratado secreto de la Triple Alianza.', 'una unión de las repúblicas de América, y respeto porque el Perú ya protestó contra el tratado de la alianza',
     'Don Manuel deja el sombrero sobre la mesa y espera. «Mi gobierno protestó contra el tratado secreto», dice. «No nos costó nada. Ahora ustedes quieren que nos cueste algo».', [
     { lage: 'Quiere saber por qué al Perú le debería importar una guerra del otro lado de los Andes.', val: [
-      { t: '«El tratado reparte un país entre tres vecinos. Lo que hoy se hace con nosotros se puede hacer mañana con cualquier república».', e: { v: 2 }, svar: 'Don Manuel asiente despacio. «Es casi palabra por palabra lo que escribió nuestro ministro», dice. «Continúe».' },
+      { t: '«El tratado traza nuestras fronteras sin preguntarnos. Lo que hoy se hace con nosotros se puede hacer mañana con cualquier república».', e: { v: 2 }, svar: 'Don Manuel asiente despacio. «Es casi palabra por palabra lo que escribió nuestro ministro», dice. «Continúe».' },
       { t: '«El Paraguay va a ganar esta guerra. Quien esté ahora del lado correcto tendrá su recompensa».', e: { v: -1 }, svar: '«Ustedes perdieron su escuadra», dice con amabilidad. «Hablemos como adultos».' },
       { t: '«El Perú es la república más grande del continente. Sus palabras pesan más que nuestros cañones».', e: { v: 0 }, svar: '«Usted nos adula», dice. «Eso suele querer decir que alguien quiere algo caro».' }] },
     { lage: 'Pregunta qué puede dar el Paraguay a cambio.', val: [
@@ -277,7 +277,7 @@ D.sandebud = { titel: 'El enviado', scen: 'kansli', turer: 5, lander: {
       { t: '«La guerra no se trata de él».', e: { v: 1 }, svar: '«Eso es lo que dice él mismo», dice el padre. «Pero quizás usted tenga razón de todos modos».' }] },
     { lage: 'Viaja al amanecer. Pregunta qué debe llevar consigo.', val: [
       { t: '«Una carta a cada capital del Pacífico, con la misma pregunta: ¿quién media, si no nosotros?»', e: { v: 2 }, svar: '«Cuatro cartas», dice, y cuenta con los dedos. «Alcanzo a escribirlas antes de misa».' },
-      { t: '«La promesa de que el Ecuador rompa con el Brasil».', e: { v: -1 }, svar: '«Le vendemos cacao al Brasil», dice. «Las promesas que dejan a la gente con hambre no se sostienen».' },
+      { t: '«La promesa de que el Ecuador rompa con el Brasil».', e: { v: -1 }, svar: '«Vivimos de nuestro cacao y de nuestros puertos», dice. «Las promesas que dejan a la gente con hambre no se sostienen».' },
       { t: '«Sus oraciones».', e: { v: 1 }, svar: '«Esas ya las tienen», dice. «No cuestan nada, y usted lo sabe».' }] }]),
   chile: sb('Chile', 'Ignacio Rojas', 'Chile controla los puertos del Pacífico, acaba de pelear contra España junto con el Perú y no quiere ser el último en saber qué pasa. Chile es práctico: comercio, derechos de puerto y equilibrio frente a la Argentina.', 'el comercio por Valparaíso, y que la Argentina no se vuelva demasiado fuerte del otro lado de los Andes',
     'El correo de Santiago se queda junto a la puerta. «El cónsul quiere saber dos cosas», dice. «Qué le dijeron a Lima. Y en qué se diferencia de lo que nos dicen a nosotros».', [

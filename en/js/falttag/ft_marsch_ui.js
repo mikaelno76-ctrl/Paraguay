@@ -382,7 +382,7 @@ function ritaLager() {
 }
 
 // ═════════ Ritning: kartan över vägen ═════════
-var RP = { 'Posadas': [34, 15], 'Arroyo Chimiray': [45, 25], 'Santo Tomé': [57, 31], 'Río Aguapey': [61, 43], 'Río Miriñay': [64, 61], 'Paso de los Libres': [65, 66], 'Monte Caseros': [67, 83], 'Arroyo Mocoretá': [65, 90], 'Concordia': [64, 112], 'Colón': [61, 135] };
+var RP = { 'Trinchera': [34, 15], 'Arroyo Chimiray': [45, 25], 'Santo Tomé': [57, 31], 'Río Aguapey': [61, 43], 'Río Miriñay': [64, 61], 'Paso de los Libres': [65, 66], 'Monte Caseros': [67, 83], 'Arroyo Mocoretá': [65, 90], 'Concordia': [64, 112], 'Colón': [61, 135] };
 var URUGUAY = [[100, 4], [88, 16], [76, 25], [69, 37], [70, 52], [71, 64], [73, 78], [72, 92], [70, 108], [68, 124], [66.5, 138], [67, 156]];
 var PARANA = [[-4, 26], [10, 21], [22, 16], [33, 12], [46, 10], [58, 7], [72, 4], [86, -2]];
 var PARANA_V = [[-4, 26], [3, 46], [6, 80], [9, 112], [5, 156]];

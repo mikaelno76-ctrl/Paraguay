@@ -67,7 +67,7 @@ function brief(id) {
   if (FT.KrigUI) $('br-las').textContent = ikrig ? 'Esto es lo que sigue en la guerra. El resultado decide hacia dónde va la guerra.' : 'Juego libre: el resultado no cuenta en la guerra.';
   else if (l) $('br-las').textContent = 'Bloqueado en la campaña: ' + nod.krav + '. Puedes probarlo de todos modos.';
   var sdag = ms && FT.MUI ? FT.MUI.sparadDag(ms.id) : 0;
-  $('br-start').textContent = sdag ? 'Continuar la marcha (día ' + sdag + ')' : l ? 'Probar de todos modos' : ms ? 'Partir de Posadas' : moment(id) ? 'Parte 1: Bajar a la sala de máquinas' : 'Al campo de batalla';
+  $('br-start').textContent = sdag ? 'Continuar la marcha (día ' + sdag + ')' : l ? 'Probar de todos modos' : ms ? 'Partir de Trinchera' : moment(id) ? 'Parte 1: Bajar a la sala de máquinas' : 'Al campo de batalla';
   $('br-om').style.display = sdag ? '' : 'none';
   if ($('br-del2')) $('br-del2').style.display = moment(id) && FT.ResaUI ? '' : 'none';
   if ($('br-del3')) $('br-del3').style.display = moment(id) && FT.SjoUI ? '' : 'none';

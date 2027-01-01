@@ -339,7 +339,7 @@ FT.KAMPANJ = [
     { id: 'h_pansar', hyp: true, efter: 'kanoterna', krav: 'Seger i kanotanfallet', namn: 'Andra Riachuelo', text: 'Äntringen lyckas, och Paraguay har plötsligt egna pansarskepp.' },
     { id: 'acayuaza', namn: 'Acayuazá', datum: '18 jul 1868', text: 'Paraguayansk seger i Chaco mittemot Humaitá, medan garnisonen förbereder utbrytningen.' },
     { id: 'humaitas_fall', namn: 'Humaitás fall', datum: 'jul–aug 1868', text: 'Osórios stormning den 16 juli slås tillbaka, men fästningen utryms och resterna av garnisonen ger sig på Isla Poí den 5 augusti.' }] },
-  { ar: 'December 1868', rubrik: 'Dezembrada', noder: [
+  { ar: 'December 1868', rubrik: 'Pikysyry-fälttåget', noder: [
     { id: 'ytororo', namn: 'Ytororó', datum: '6 dec 1868', text: 'Caxias har gått runt Pikysyry-linjen genom Chaco. Caballero försöker stoppa honom vid bron över bäcken Ytororó.' },
     { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Seger vid Ytororó', namn: 'Fällan vid Villeta', text: 'Bron håller. Caxias armé står med ryggen mot floden, och bakom den ligger bara Chacos träskvägar.' },
     { id: 'avay', namn: 'Avay', datum: '11 dec 1868', text: 'Caballeros kår omringas på öppet fält i hällregn och förintas.' },
