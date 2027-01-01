@@ -239,6 +239,13 @@ C.BJUD = {
 };
 // Källaren har ett efterord: presidenten tar emot flaskan, eller blir utan
 C.BJUD.kallare.efter = function (res) { var k = res.kallare, E = C.KALLARE.efter; return !k || !k.flaska ? E.ingen : k.hjalp ? E.hjalp : k.fel ? E.fel : E.bra; };
+// Kortet när en övning lämnas halvvägs (ejKlar i ft_chile.js)
+C.EJKLAR = {
+  text: 'You did not finish. It does not matter: on this journey there is no way to fail.',
+  ater: 'You were in the middle of this exercise when you paused.',
+  minne: 'If you go on without it, it will come back as a memory of Chile when it is needed in the war.',
+  vidare: 'Go on without the exercise ›', igen: 'Try once more', borja: 'Begin the exercise', paus: 'Pause the journey'
+};
 C.MINNE = { rubrik: 'A memory from Chile', knapp: 'Back to the war ›' };
 
 // Avskedet räknar upp det man faktiskt gjorde. Har man gjort de fyra gamla övningarna och inget annat blir

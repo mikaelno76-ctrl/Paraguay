@@ -239,6 +239,13 @@ C.BJUD = {
 };
 // Källaren har ett efterord: presidenten tar emot flaskan, eller blir utan
 C.BJUD.kallare.efter = function (res) { var k = res.kallare, E = C.KALLARE.efter; return !k || !k.flaska ? E.ingen : k.hjalp ? E.hjalp : k.fel ? E.fel : E.bra; };
+// Kortet när en övning lämnas halvvägs (ejKlar i ft_chile.js)
+C.EJKLAR = {
+  text: 'No llegaron a terminar. No importa: en este viaje no se puede fracasar.',
+  ater: 'Estaban en medio de este ejercicio cuando hicieron la pausa.',
+  minne: 'Si sigues sin él, volverá como un recuerdo de Chile cuando haga falta en la guerra.',
+  vidare: 'Seguir sin el ejercicio ›', igen: 'Intentar otra vez', borja: 'Empezar el ejercicio', paus: 'Pausar el viaje'
+};
 C.MINNE = { rubrik: 'Un recuerdo de Chile', knapp: 'Volver a la guerra ›' };
 
 // Avskedet räknar upp det man faktiskt gjorde. Har man gjort de fyra gamla övningarna och inget annat blir

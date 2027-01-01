@@ -283,8 +283,7 @@ Mo.spel.febrar = function (opt) {
       if (nattFas) return; var wx = (p.x - kx) / sk, wy = (p.y - ky) / sk; if (wx < 0 || wy < 0 || wx > 1000 || wy > 1000) return;
       var b = null, bd = 1e9, minr = 24 / sk; mal().forEach(function (o) { var d = Math.hypot(o.x - wx, o.y - wy); if (d < Math.max(o.r, minr) && d < bd) { bd = d; b = o; } });
       vald = b ? { typ: b.typ, id: b.id } : null; bok = false; if (b) M.ljud.klick(); ban = ''; panelen();
-    },
-    tangent: function (m, k, ner) { if (ner && (k === 'Enter' || k === 'n')) natten(); }
+    }      // ingen tangent för nästa morgon: ett Enter för mycket kostade ett dygn och flera liv
   };
   var S = Mo.scen(def, opt);
   if (Mo.TEST && Mo._test) { Mo._test.G = function () { return G; }; Mo._test.gor = gor; Mo._test.tryck = function (wx, wy) { def.ner(M, { x: kx + wx * sk, y: ky + wy * sk }); }; Mo._test.F = F; Mo._test.pos = pos; Mo._test.natt = function () { return natt; }; Mo._test.skarm = function (wx, wy) { return [kx + wx * sk, ky + wy * sk]; }; Mo._test.PLATS = PLATS; }

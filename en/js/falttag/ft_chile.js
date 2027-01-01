@@ -216,10 +216,25 @@ Mo.spel.chile = function (opt) {
       return { start: 'b', noder: { b: { plats: B.plats, vid: function (S) { S.min = 'glad'; }, text: T(B.text), val: [ja, nej] } } };
     }, B.namn + ' · invitation', function () { spara(); kor(); });
   }
+  // Övningen lämnades innan den var klar, eller resan öppnas igen mitt i en övning. Ingen ska kunna fastna här:
+  // försök igen, gå vidare utan den (den räknas då som en inbjudan man tackat nej till), eller gör paus i resan.
+  function ejKlar(del, ater) {
+    if (minne) { lamnat(); return; }
+    var g = del.bjud, B = C.BJUD[g], E = C.EJKLAR, Bl = Mo.blad(C.TITEL + ' · ' + B.namn, { stangText: E.paus, lamna: function () { Bl.stang(); lamnat(); } });
+    Bl.inne.innerHTML = '<div style="max-width:640px;margin:0 auto;padding:6px 4px 30px"><h2 style="font-weight:normal;color:#f0d48a;font-size:21px;margin:4px 0 8px">' + U.esc(B.namn) + '</h2>' +
+      [ater ? E.ater : E.text, E.minne].map(function (x) { return '<p style="margin:9px 0;line-height:1.45;font-size:17px">' + U.esc(x) + '</p>'; }).join('') +
+      '<div class="mo-kn"><button class="mo-b gron" data-ejklar="vidare">' + U.esc(E.vidare) + '</button><button class="mo-b" data-ejklar="igen">' + U.esc(ater ? E.borja : E.igen) + '</button></div></div>';
+    Bl.inne.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-ejklar]'); if (!b) return; var v = b.getAttribute('data-ejklar'); Bl.stang();
+      if (v === 'vidare') { st.val[g] = 'nej'; spara(); } kor();
+    });
+    if (Mo.TEST) Mo._test = { ejKlar: Bl };
+    return Bl;
+  }
   // ── övningarna ──
   function ovning(del) {
     var g = del.bjud;
-    function tillbaka(nyckel) { return function (r) { hem(); if (!r) { lamnat(); return; } st.res[nyckel] = r; ovad(g); nasta(); }; }
+    function tillbaka(nyckel) { return function (r) { hem(); if (!r) { ejKlar(del); return; } st.res[nyckel] = r; ovad(g); nasta(); }; }
     if (del.id === 'maskin') FT.MaskinUI.starta(tillbaka('maskin'), { ovning: ovMaskin() });
     else if (del.id === 'tork') FT.TorkUI.oppna(tillbaka('tork'), { ovning: C.OV_TORK });
     else if (del.id === 'slag') FT.UI.ovning('ovning', { klar: tillbaka('slag'), tips: C.OV_SLAG.tips, grad: C.OV_SLAG.grad, efter: C.OV_SLAG.efter });
@@ -228,11 +243,11 @@ Mo.spel.chile = function (opt) {
     else if (del.id === 'lakare') FT.ChileLakare.oppna(tillbaka('lakare'));
     else if (del.id === 'kallare') {      // myntvalven, i äventyrets förstapersonsmotor
       if (!window.AV) { st.res.kallare = { flaska: false }; nasta(); return; }
-      AV.starta({ fritt: true, bara: 'kallare', titel: 'The cellar under La Moneda', kallare: C.KALLARE, klar: function (r) { hem(); if (!r) { lamnat(); return; } var k = (r.stat && r.stat.kallare) || {}; st.res.kallare = { flaska: !!r.lyckat, fel: k.fel || 0, hjalp: !!k.hjalp, tid: k.tid || 0, krita: k.krita || 0 }; ovad(g); nasta(); } });
+      AV.starta({ fritt: true, bara: 'kallare', titel: 'The cellar under La Moneda', kallare: C.KALLARE, klar: function (r) { hem(); if (!r) { ejKlar(del); return; } var k = (r.stat && r.stat.kallare) || {}; st.res.kallare = { flaska: !!r.lyckat, fel: k.fel || 0, hjalp: !!k.hjalp, tid: k.tid || 0, krita: k.krita || 0 }; ovad(g); nasta(); } });
     }
     else if (del.id === 'vakten') {       // Bloom mot Mardones, i närstridens motor men utan blod
       if (!window.AV) { st.res.vakten = { spelad: false }; nasta(); return; }
-      AV.starta({ fritt: true, strid: true, hjalte: 'bloom', ovning: C.VAKTEN, titel: C.VAKTEN.kort.rubrik, klar: function (r) { hem(); if (!r) { lamnat(); return; } var o = (r.stat && r.stat.ovning) || {}; st.res.vakten = { spelad: !!o.spelad, vann: !!o.vann }; if (o.spelad) ovad(g); nasta(); } });
+      AV.starta({ fritt: true, strid: true, hjalte: 'bloom', ovning: C.VAKTEN, titel: C.VAKTEN.kort.rubrik, klar: function (r) { hem(); if (!r) { ejKlar(del); return; } var o = (r.stat && r.stat.ovning) || {}; st.res.vakten = { spelad: !!o.spelad, vann: !!o.vann }; if (o.spelad) ovad(g); nasta(); } });
     }
   }
   // ── ett minne från Chile: en enda inbjudan, spelad senare ──
@@ -253,6 +268,7 @@ Mo.spel.chile = function (opt) {
   if (Mo.TEST) Mo.spel.chile._st = st;
   if (minne) return minnetStart();
   if (opt.steg != null) { st.steg = Math.max(0, Math.min(ANTAL - 1, +opt.steg || 0)); return kor(); }
+  if (sparad && C.DELAR[st.steg] && C.DELAR[st.steg].typ === 'ovning' && st.val[C.DELAR[st.steg].bjud] === 'ja') return ejKlar(C.DELAR[st.steg], true);
   return fritt ? meny() : kor();
 };
 Mo.spel.chile.sparad = function () { var p = las(); return p ? p.steg : 0; };
