@@ -38,9 +38,24 @@ O.ORD_ES = {
     fel: /\bsi (el|la|los|las|lo|le|se|no|vuelv|vira|gira|dispar|algo|fall|encuentr|hay)|de lo contrario|si no\b|repliegu|replegu|retir|retroced|vuelv\w* (atras|detras)|reagrup|reun|mand\w* aviso|inform|avis/
   }
 };
+// Och på engelska
+O.ORD_EN = {
+  dipl: {
+    mal: /find out|ask (him|them|what|about|whether|if)|learn what|sound (him|them) out|raise the|what (they|he|peru|the consul)[a-z ]* (wants?|can|needs?|offers?|gives?|wish(es)?)|support|alliance|friendship|treaty|agreement|rifles?|\barms\b|trade|negotiat|achieve|the aim|the purpose|the goal|objective/,
+    ton: /friendly|polite|courte|civil|calm|warm|respect|humbl|listen|careful|cautious|straight|frank|firm|deferen|the tone|\btone\b|well-mannered|patient|correct|gentle|tact/,
+    grans: /promise (nothing|no |not)|no promises|(do|must|may|shall|should|can|will) ?(not|n't) promise|without promising|never promise|you (may|must|shall|can) ?not|must not|at most|no more than|no (money|troops|soldiers|weapons|arms|men)|nothing binding|(do not|don't|never) (give|reveal|say|mention|sign|agree|tell|offer|commit)/,
+    fel: /\bif (he|she|they|the consul|the peruvian|it|you|anyone|someone|asked)\b|should he|\bhe asks\b|\bhe demands\b|otherwise|come back|return|report|walk away|leave the|break off|pass the question|refer|send word|consult|you do not know|you don't know/
+  },
+  strid: {
+    mal: /\bguns?\b|cannon|flag|the hill|\btake\b|attack|assault|flank|protect|cover|\bhold\b|delay|artillery|battery|\bpin\b|harass|block|pursue|capture|seize|storm/,
+    'var': /left|right|\bround\b|around|behind|the ridge|the hollow|the dip|the flank|in the rear|from the rear|the wood|the forest|the road|the crest|north|south|east|west|the slope/,
+    nar: /\bwhen\b|signal|trumpet|bugle|at once|immediately|\bwait|as soon as|\bfirst\b|after |o'clock|blasts?|\bsign\b|\buntil\b|at the same time|on my (word|order)|\bonce\b/,
+    fel: /\bif (they|the enemy|the guns|it|you|the infantry|he|that|things)\b|should (they|the)|if they turn|otherwise|fall back|withdraw|retreat|retire|go back|pull back|rally|regroup|send word|report|break off/
+  }
+};
 // Vilka led som står i texten: { mal: true, … }
 O.tolka = function (text, ovn) {
-  var es = rot.SPRAK === 'es', t = String(text || '').toLowerCase(), ut = {}, R = (es ? O.ORD_ES : O.ORD)[ovn]; if (es) t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); C()[ovn].led.forEach(function (l) { ut[l] = t.length > 3 && R[l].test(t); }); return ut;
+  var es = rot.SPRAK === 'es', t = String(text || '').toLowerCase().replace(/\u2019/g, "'"), ut = {}, R = (es ? O.ORD_ES : rot.SPRAK === 'en' ? O.ORD_EN : O.ORD)[ovn]; if (es) t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); C()[ovn].led.forEach(function (l) { ut[l] = t.length > 3 && R[l].test(t); }); return ut;
 };
 // Ett svar från en AI: { mal: true, ton: false, … }. Bara de led som hör till övningen räknas.
 O.fran = function (j, ovn) { var ut = {}; C()[ovn].led.forEach(function (l) { ut[l] = !!(j && (j[l] === true || j[l] === 'ja')); }); return ut; };

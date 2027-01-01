@@ -201,7 +201,7 @@ MK.titta = function (S, zon) {
     r.push(S.W < 35 ? ['-', 'El tubo de nivel marca apenas ' + Math.round(S.W) + ' por ciento. ¡El agua baja!'] : ['+', 'El tubo de nivel marca ' + Math.round(S.W) + ' por ciento.']);
     r.push(S.lacka.flans ? ['-', 'Sale un chorro de vapor de la brida del tubo. Los pernos se aflojaron con el temblor.'] : ['+', 'El tubo de vapor está hermético.']);
   } else if (zon === 'pump') {
-    r.push(S.pumpOK ? ['+', 'El émbolo de la bomba sube y baja, y la válvula de retención hace clic a compás.'] : ['-', 'El émbolo de la bomba está quieto. La válvula de retención se trabó con barro. Viene del ' + (S.ovning ? 'hamnvattnet' : 'flodvattnet') + '.']);
+    r.push(S.pumpOK ? ['+', 'El émbolo de la bomba sube y baja, y la válvula de retención hace clic a compás.'] : ['-', 'El émbolo de la bomba está quieto. La válvula de retención se trabó con barro. Viene del ' + (S.ovning ? 'agua del puerto' : 'agua del río') + '.']);
   } else if (zon === 'cyl') {
     r.push(S.lacka.pack ? ['-', 'Se escapa vapor alrededor del vástago en el prensaestopas. El cáñamo se secó y encogió.'] : ['+', 'El prensaestopas está hermético. El vástago brilla de sebo.']);
   } else if (zon === 'glid') {

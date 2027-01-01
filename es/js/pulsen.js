@@ -136,7 +136,7 @@ function skapa(opt) {
   // prep är prepositionen som passar etiketten i avslöjandet: 'vid Curupayty', 'i mars 1866', 'under marschen'.
   P.steg = function (etikett, prep) {
     S.moment++;
-    if (etikett) { S.etikett = etikett; S.prep = prep || (/^(januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december) /.test(etikett) ? 'en' : 'en'); }
+    if (etikett) { S.etikett = etikett; S.prep = prep || (/^\S+ \d{4}$/.test(etikett) ? 'en' : 'en'); }
     uppdateraTro();
     spara();
     return S.moment;
@@ -251,7 +251,7 @@ function skapa(opt) {
     if (!h.length) {
       ut.push('Lograste ser un enigma hasta el final. El juego lo adivinó todo y nunca te entendió, lo que ya es una especie de victoria.');
     } else {
-      ut.push((h[0].m <= 2 || !h[0].et ? 'Desde el principio' : 'Ya en ' + (h[0].prep || 'en') + ' ' + h[0].et) + ' creímos que eras ' + ROLL[h[0].till] + '.');
+      ut.push((h[0].m <= 2 || !h[0].et ? 'Desde el principio' : 'Ya ' + (h[0].prep || 'en') + ' ' + h[0].et) + ' creímos que eras ' + ROLL[h[0].till] + '.');
       for (var i = 1; i < h.length; i++) {
         ut.push('Eso creímos hasta ' + h[i].et + '. Luego ' + VANDNING[h[i].till] + ', y tuvimos que pensarlo otra vez. Ahora eras ' + ROLL[h[i].till] + '.');
       }

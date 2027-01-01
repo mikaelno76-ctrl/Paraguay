@@ -2,7 +2,7 @@
 
 Det här är spelet **Paraguay 1864** (Tredubbelalliansens krig 1864–1870), hela spelet. Repot är en verkstad där olika AI-agenter arbetar med ett moment i taget.
 
-Ägaren heter Mikael. Han kodar inte och läser svenska. Skriv därför allt han ska läsa på svenska: incheckningar, dokument och rapporter. All text i spelet är på svenska.
+Ägaren heter Mikael. Han kodar inte och läser svenska. Skriv därför allt han ska läsa på svenska: incheckningar, dokument och rapporter. All text i spelet skrivs på svenska, och engelskan och spanskan byggs ur den (regel 9).
 
 Läs den här filen först. Läs sedan [MOMENT.md](MOMENT.md). Där står varje moment med namn, vad spelaren gör, vilka filer som ritar det och adressen som startar just det momentet. [README.md](README.md) och `docs/` beskriver resten.
 
@@ -24,7 +24,7 @@ Läs den här filen först. Läs sedan [MOMENT.md](MOMENT.md). Där står varje 
 6. **Rör inte rösterna.** Mapparna `ljud/` och `tts/` och filerna under `docs/tal/` hör till röstinspelningen. Kör inga skript där.
 7. **Håll spelet lätt.** Det laddas över mobilnät, ofta via en QR-kod i en taxi. Lägg inte in stora bildfiler. Nästan allt i spelet målas i kod, och så ska det förbli om inte ägaren ber om annat.
 8. **Inget upphovsrättsskyddat material** och inga bilder av verkliga nu levande personer.
-9. **Spelet visas på spanska, byggt ur svenskan.** Det är det enda undantaget från regel 4. Kör `node verktyg/oversatt.js` efter varje ändring i `js/` eller i en html-fil och checka in `es/` tillsammans med ändringen. Annars syns den inte för spelarna. Ändra aldrig i `es/` för hand. Se [docs/SPRAK.md](docs/SPRAK.md).
+9. **Spelet finns på svenska, engelska och spanska, och de två andra byggs ur svenskan.** Spanska är förvalt. Det är det enda undantaget från regel 4. Kör `node verktyg/oversatt.js` efter varje ändring i `js/` eller i en html-fil och checka in `es/` och `en/` tillsammans med ändringen. Annars syns den inte för spelarna. Nya texter läggs i `sprak/es.json` och `sprak/en.json`. Ändra aldrig i `es/` eller `en/` för hand. Verktyget skriver också `ljud/tal/textindex_es.json` och `textindex_en.json`, och det är det enda som får ändras under `ljud/`. Se [docs/SPRAK.md](docs/SPRAK.md).
 
 ## Regler för grafikpasset
 

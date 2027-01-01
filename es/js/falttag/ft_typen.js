@@ -51,7 +51,7 @@ var NODER = {
     val: [{ t: 'Empezar a preguntar', till: 'meny' }]
   },
   meny: {
-    text: function (S) { var n = S.fragade.length; return [n === 0 ? 'Don Nadie espera, con la mano sobre la bolsa más cercana.' : 'Don Nadie acerca el saco y espera la próxima pregunta. Has oído ' + n + (n === 1 ? ' nombres.' : ' nombres.')]; },
+    text: function (S) { var n = S.fragade.length; return [n === 0 ? 'Don Nadie espera, con la mano sobre la bolsa más cercana.' : 'Don Nadie acerca el saco y espera la próxima pregunta. Has oído ' + n + (n === 1 ? ' nombre.' : ' nombres.')]; },
     val: function (S) {
       var v = S.poster.map(function (p, i) { return { t: p.q, liten: S.gratis > 0 ? 'Cuesta uno de los sacos de Cuyo.' : 'Cuesta un saco de la yerba de los soldados.', om: function () { return S.fragade.indexOf(i) < 0 && S.yerba + S.gratis > 0; }, gor: function (S, M) { S.nu = i; S.fragade.push(i); if (S.gratis > 0) S.gratis--; else S.yerba--; S.pratar = 1; M.ljud.brus(0.25, 500, 0.7, 0.12, 0, 'lowpass'); }, till: 'svar' }; });
       v.push({ t: 'Ya oí bastante', liten: 'Elige qué nombres te llevas.', om: function () { return S.fragade.length > 0; }, gron: true, till: 'valj' });

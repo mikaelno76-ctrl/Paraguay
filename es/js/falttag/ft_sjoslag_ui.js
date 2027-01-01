@@ -13,7 +13,7 @@ var tid = 0, sistT = 0, loop = 0, paus = false, snabb = false, terr = null, spar
 var aiText = '', aiTimer = 0, aiFlyg = false, aiPaus = 0, aiForra = '', aiLogg = [], aiSamtycke = false, rostObj = null, panelTick = 0;
 var ljudPa = (function () { try { return localStorage.getItem('falttag_resa_ljud') !== 'av'; } catch (e) { return true; } })();
 var VIND = { x: 0.9, y: 0.35 };
-var ZON = { eld: 'kanonerna', fart: 'skovelhjulet', man: 'rodret' };
+var ZON = { eld: 'los cañones', fart: 'la rueda de paletas', man: 'el timón' };
 
 // ═════════ Ljud ═════════
 var A = null;
@@ -488,8 +488,8 @@ function visaResultat() {
   var text = g === 'lysande' ? 'Riachuelo es una victoria del Paraguay. El Paraná queda abierto hacia el sur.' : g === 'seger' ? 'El Paraguay gana la batalla, pero el bloqueo no queda roto para siempre.' : g === 'taktisk' ? 'Ninguno de los dos lados logra nada decisivo. Las dos escuadras vuelven maltrechas.' : 'La batalla está perdida, como en la realidad. El bloqueo se cierra sobre el Paraguay.';
   ruta('<div class="mh-dag">' + S.MOMENT.namn + '</div><h2 class="m-' + g + '" style="border:0;font-size:28px;margin:6px 0">' + FT.GRAD[g] + '</h2>' +
     '<p class="mh-text">' + orsak + ' ' + text + '</p>' +
-    '<ul><li><b>Brasil:</b> hundidos: ' + lista(r.br.sankta, 'inga') + '. Tomados: ' + lista(r.br.erovrade, 'inga') + '. Varados: ' + lista(r.br.grund, 'inga') + (r.br.flydda.length ? '. Huyeron: ' + r.br.flydda.join(', ') : '') + '.</li>' +
-    '<li><b>Paraguay:</b> perdidos: ' + lista(r.py.sankta, 'inga') + '. Chatas cañoneras perdidas en la batalla: ' + r.pramarForlorade + '.</li></ul>' +
+    '<ul><li><b>Brasil:</b> hundidos: ' + lista(r.br.sankta, 'ninguno') + '. Tomados: ' + lista(r.br.erovrade, 'ninguno') + '. Varados: ' + lista(r.br.grund, 'ninguno') + (r.br.flydda.length ? '. Huyeron: ' + r.br.flydda.join(', ') : '') + '.</li>' +
+    '<li><b>Paraguay:</b> perdidos: ' + lista(r.py.sankta, 'ninguno') + '. Chatas cañoneras perdidas en la batalla: ' + r.pramarForlorade + '.</li></ul>' +
     '<p class="m-liten">Tiros: Paraguay ' + r.stat.skottPy + ' (' + r.stat.traffPy + ' impactos), Brasil ' + r.stat.skottBr + ' (' + r.stat.traffBr + ' impactos). En la realidad el Paraguay perdió cuatro vapores y todas las chatas, y el Brasil perdió el Jequitinhonha. El comandante Meza fue herido y murió unos días después.</p>' +
     '<button class="knapp gron" data-sj="igen">Repetir la batalla</button><button class="knapp" data-sj="ut">A la guerra</button>');
   if (FT.Ljud && !TEST) try { FT.Ljud[g === 'nederlag' || g === 'taktisk' ? 'sorg' : 'fanfar'](); } catch (e) {}

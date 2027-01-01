@@ -614,7 +614,7 @@ function slutSkarm(typ, s) {
     if (rak.lysande) delar.push(ant(rak.lysande, 'lysande seger', 'lysande segrar'));
     if (rak.seger) delar.push(ant(rak.seger, 'seger', 'segrar'));
     if (rak.taktisk) delar.push(ant(rak.taktisk, 'taktisk seger', 'taktiska segrar'));
-    if (rak.nederlag) delar.push(rak.nederlag + ' nederlag');
+    if (rak.nederlag) delar.push(ant(rak.nederlag, 'nederlag', 'nederlag'));
     h += '<p class="kr-facit">Ditt krig: ' + S.logg.filter(function (l) { return l.id; }).length + ' steg, ' + slag.length + ' slag och moment' + (delar.length ? ' (' + delar.join(', ') + ')' : '') +
       ' och ' + ant(lyckade, 'lyckat uppdrag', 'lyckade uppdrag') + '.</p>';
     h += '<div id="sl-brev"></div>';

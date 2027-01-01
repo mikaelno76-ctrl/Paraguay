@@ -224,7 +224,7 @@ var HAND = {
     A.vs = e.aEfter; D.vs = e.dEfter;
     (e.extra || []).forEach(function (x) { var xu = FT.enhet(G, x.id); if (xu) xu.vs = x.efter; });
     if (e.retratt && !e.dDod) {
-      var x0 = D.vx, y0 = D.vy, x1 = K.cx(D.q), y1 = K.cy(D.q, D.r); tal(D, 'viker', '#ffffff', 10);
+      var x0 = D.vx, y0 = D.vy, x1 = K.cx(D.q), y1 = K.cy(D.q, D.r); tal(D, 'cede', '#ffffff', 10);
       await tween(260, function (k) { D.vx = x0 + (x1 - x0) * k; D.vy = y0 + (y1 - y0) * k; });
     }
     if (e.fast) tal(D, '¡no cede!', '#ffffff', 10);
@@ -350,7 +350,7 @@ function hud() {
   $('p-rad').classList.remove('kol');
   if (u) {
     pc.drawImage(E.bild(u.T.bild, u.nat, u.T), 0, 0, 112, 96);
-    $('p-namn').textContent = u.namn + ' · ' + (window.SPRAK === 'es' ? u.T.namn + ' · ' + FT.NAT[u.nat].namn : FT.NAT[u.nat].namn + 's ' + u.T.namn.toLowerCase());
+    $('p-namn').textContent = u.namn + ' · ' + (window.SPRAK && window.SPRAK !== 'sv' ? u.T.namn + ' · ' + FT.NAT[u.nat].namn : FT.NAT[u.nat].namn + 's ' + u.T.namn.toLowerCase());
     $('p-rad').textContent = 'Fuerza ' + u.str + ' · Munición ' + u.ammo + '/' + u.T.ammo + ' · Trinchera ' + u.ent + ' · Experiencia ' + (FT.stj(u) ? '★★★★★'.slice(0, FT.stj(u)) : '–');
     if (u.delar && FT.KolUI) { $('p-rad').textContent = FT.KolUI.rad(G, u); $('p-rad').classList.add('kol'); }      // kolonnens rad får gå över två rader
     var st = u.T.text;
@@ -574,7 +574,7 @@ function tillKampanj(besok) {
   if (window.PulsenUI) { PulsenUI.brev($('k-pulsen')); if (besok) setTimeout(function () { if ($('s-kampanj').classList.contains('pa') || $('s-kampanj').style.display !== 'none') PulsenUI.kanske(); }, 500); }
 }
 UI.sattRes = function (id, g) { if (FT.KrigUI) FT.KrigUI.rapport(id, g); if (window.Pulsen && window.PulsenUI && PulsenUI.pa && id === 'riachuelo') { Pulsen.signal('sjoslag'); Pulsen.steg('Riachuelo', 'en'); } var gammal = spar.res[id]; if (!gammal || !gammal.del3 || RANG[g] > RANG[gammal.grad]) spar.res[id] = { grad: g, niva: spar.niva, del3: true }; spara(); };
-UI.sparaRes = function (id, g) { if (FT.KrigUI) FT.KrigUI.rapport(id, g); if (window.Pulsen && window.PulsenUI && PulsenUI.pa) { var sn = scenFor(id); Pulsen.signal(id === 'riachuelo_maskin' ? 'maskin' : 'marsch'); if (id === 'riachuelo_maskin') Pulsen.steg('la sala de máquinas del Yberá', 'en'); else { var mn = (sn && sn.namn) || 'marschen'; Pulsen.steg(mn.charAt(0).toLowerCase() + mn.slice(1), 'durante'); } } var gammal = spar.res[id]; if (!gammal || RANG[g] > RANG[gammal.grad]) spar.res[id] = { grad: g, niva: spar.niva }; spara(); };
+UI.sparaRes = function (id, g) { if (FT.KrigUI) FT.KrigUI.rapport(id, g); if (window.Pulsen && window.PulsenUI && PulsenUI.pa) { var sn = scenFor(id); Pulsen.signal(id === 'riachuelo_maskin' ? 'maskin' : 'marsch'); if (id === 'riachuelo_maskin') Pulsen.steg('la sala de máquinas del Yberá', 'en'); else { var mn = (sn && sn.namn) || 'la marcha'; Pulsen.steg(mn.charAt(0).toLowerCase() + mn.slice(1), 'durante'); } } var gammal = spar.res[id]; if (!gammal || RANG[g] > RANG[gammal.grad]) spar.res[id] = { grad: g, niva: spar.niva }; spara(); };
 UI._test = { G: function () { return G; }, spela: spela, tryck: tryck, slutaTur: slutaTur, ledig: function () { return !las; }, cam: cam, centrera: function (q, r) { centrera(K.cx(q), K.cy(q, r)); }, valj: valj, resultat: function (g) { G.over = { grad: g, tur: G.tur }; resultat(); } };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', UI.init); else UI.init();
 })();

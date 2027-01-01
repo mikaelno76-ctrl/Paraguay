@@ -298,7 +298,7 @@ window.EliteMelee = window.EliteMelee || {};
                 <div class="mkv5-bar-bg"><div class="mkv5-bar-fill" id="mk-en-bar" style="width:100%;background:linear-gradient(90deg,#8c1414,#ff5d52);"></div></div>
               </div>
               <div class="mkv5-miniinfo">
-                <div><span>Tipo</span><strong id="mk-enemy-kind">${this.enemy ? (this.enemy.type || 'fiende') : 'fiende'}</strong></div>
+                <div><span>Tipo</span><strong id="mk-enemy-kind">${this.enemy ? (this.enemy.type || 'enemigo') : 'enemigo'}</strong></div>
                 <div><span>Trauma</span><strong id="mk-en-trauma">Intacto</strong></div>
               </div>
               <div class="mkv5-panel-title">Parte de campaña</div>
@@ -358,7 +358,7 @@ window.EliteMelee = window.EliteMelee || {};
       let trauma = [];
       const inj = enemy.injuries || {};
       if (inj.armSevered) trauma.push('sin brazo');
-      if (inj.headSevered) trauma.push('halshuggning');
+      if (inj.headSevered) trauma.push('decapitación');
       if (inj.spineSnapped) trauma.push('espalda rota');
       if (inj.disemboweled) trauma.push('tripas');
       if (!trauma.length) trauma.push('intacto');

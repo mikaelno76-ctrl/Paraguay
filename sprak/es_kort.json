@@ -36,12 +36,15 @@
   "yo mismo": "yo mismo"
  },
  "js/aventyr/av_skytte.js": {
-  " kvar": " restantes"
+  " kvar": " restantes",
+  "?laddar": "recargando"
  },
  "js/falttag/ft_bord_logik.js": {
   ", kallas ": ", llamado ",
   "?sover": "duerme",
-  "?vevas": "está subiendo"
+  "?vevas": "está subiendo",
+  "mitten": "centro",
+  "aktern": "popa"
  },
  "js/falttag/ft_chile.js": {
   " · inbjudan": " · invitación"
@@ -55,7 +58,9 @@
   " stängdes.": ".",
   "fyra": "cuatro",
   "tre": "tres",
-  "?kokta": "hervidas"
+  "?kokta": "hervidas",
+  "?egna": "propias",
+  "?inga": "ninguno"
  },
  "js/falttag/ft_festen.js": {
   "§eldarna": "los fogones",
@@ -71,7 +76,10 @@
  },
  "js/falttag/ft_kanoter.js": {
   "De ": "Los ",
-  "Du": "El sargento"
+  "Du": "El sargento",
+  "?dig": "ti",
+  "?vakt": "guardia",
+  "?vakter": "guardias"
  },
  "js/falttag/ft_kolera_ui.js": {
   " · dag ": " · día ",
@@ -80,7 +88,8 @@
   " sjuka · ": " enfermos · ",
   "tre": "tres",
   "två": "dos",
-  "trä": "trä"
+  "trä": "trä",
+  " kokar": " hierve"
  },
  "js/falttag/ft_krig_ui.js": {
   "<span class=\"kr-marke kr-skiss\">skiss</span>": "<span class=\"kr-marke kr-skiss\">boceto</span>",
@@ -100,7 +109,11 @@
   "lyckades, men dyrt": "salió bien, pero caro",
   "(vid": "en",
   "(under": "durante",
-  "(i": "en"
+  "(i": "en",
+  "(seger": "victoria",
+  "(segrar": "victorias",
+  "(1:nederlag": "derrota",
+  "(2:nederlag": "derrotas"
  },
  "js/falttag/ft_lappar.js": {
   "<button class=\"mo-b\" data-l=\"ta\">Ta ": "<button class=\"mo-b\" data-l=\"ta\">Tomar ",
@@ -128,7 +141,8 @@
   "godtagbar": "aceptable",
   "?ar": "s",
   "(vind": "viento",
-  "vind": "viento"
+  "vind": "viento",
+  "Alla ": "Ya están colocados todos: "
  },
  "js/falttag/ft_natten.js": {
   "tobaken": "el tabaco",
@@ -178,12 +192,21 @@
   "(eldkraft": "potencia de fuego",
   "(vid": "en",
   "(under": "durante",
-  "(i": "en"
+  "(i": "en",
+  "(Svenska": "Traducción",
+  "beskjuts!": "¡bajo fuego!",
+  "kanonerna": "los cañones",
+  "skovelhjulet": "la rueda de paletas",
+  "rodret": "el timón",
+  "(skovelhjul": "rueda de paletas",
+  "(roder": "timón",
+  "(kanoner": "cañones"
  },
  "js/falttag/ft_scen.js": {
   "/2 · hemma ": "/2 · en casa ",
   "slutet av maj 1866 (hypotetiskt)": "fines de mayo de 1866 (hipotético)",
-  "maj–jun 1867": "may–jun 1867"
+  "maj–jun 1867": "may–jun 1867",
+  "lagun": "laguna"
  },
  "js/falttag/ft_sjoslag_ui.js": {
   " kastade ": " lanzó ",
@@ -192,12 +215,17 @@
   " (grund)": " (varado)",
   " · hjul −": " · ruedas −",
   " ligger": " está",
-  " ångare": " vapores"
+  " ångare": " vapores",
+  "kanonerna": "los cañones",
+  "skovelhjulet": "la rueda de paletas",
+  "rodret": "el timón",
+  "(inga": "ninguno"
  },
  "js/falttag/ft_sjukhus.js": {
   "snyft": "snif",
   "?tryck": "toca",
-  "?klicka": "haz clic"
+  "?klicka": "haz clic",
+  "?armen": "el brazo"
  },
  "js/falttag/ft_tork_ui.js": {
   " plagg": " prendas",
@@ -223,7 +251,9 @@
   "ANFALL": "ATACAR",
   "(vid": "en",
   "(under": "durante",
-  "(i": "en"
+  "(i": "en",
+  "(viker": "cede",
+  "marschen": "la marcha"
  },
  "js/falttag/ft_maskin_ui.js": {
   "?på": "sí",
@@ -234,7 +264,8 @@
   "redan ": "ya ",
   "?i": "en",
   "?vid": "en",
-  "vid": "en"
+  "vid": "en",
+  "=Redan": "Ya"
  },
  "falttag.html": {
   "Stäng": "Cerrar",
@@ -259,7 +290,9 @@
   "augusti–18 september 1865": "agosto–18 de septiembre de 1865",
   "slutet av maj 1866": "fines de mayo de 1866",
   "juli–augusti 1868": "julio–agosto de 1868",
-  "sommaren 1867": "mediados de 1867"
+  "sommaren 1867": "mediados de 1867",
+  "pressat": "difícil",
+  "desperat": "desesperada"
  },
  "js/falttag/ft_marsch.js": {
   "januari": "enero",
@@ -275,7 +308,8 @@
   "november": "noviembre",
   "december": "diciembre",
   "nordost": "noreste",
-  "norr": "norte"
+  "norr": "norte",
+  " kvar, och ": ", y "
  },
  "js/pulsen_ui.js": {
   "januari": "enero",
@@ -293,7 +327,9 @@
  },
  "js/falttag/ft_maskin.js": {
   "?dem": "ambas herramientas",
-  "?den": "la herramienta"
+  "?den": "la herramienta",
+  "?hamnvattnet": "agua del puerto",
+  "?flodvattnet": "agua del río"
  },
  "js/falttag/ft_urquiza.js": {
   "officerarna": "los oficiales"
@@ -348,7 +384,9 @@
  },
  "js/narstrid/elite_melee_visual_overhaul_v5.js": {
   "intakt": "intacto",
-  "Intakt": "Intacto"
+  "Intakt": "Intacto",
+  "fiende": "enemigo",
+  "halshuggning": "decapitación"
  },
  "js/narstrid/elite_melee_combat.js": {
   "(miss": "falló"
@@ -405,5 +443,23 @@
   " beskjuter ": " cañonea a ",
   " anfaller ": " ataca a ",
   ", de ": ", ellos "
+ },
+ "js/falttag/ft_sjoslag_ai.js": {
+  "sv-SE": "es-MX",
+  "?gryning": "amanecer",
+  "?dagsljus": "luz de día",
+  "?dimma": "niebla",
+  "?klart": "despejado"
+ },
+ "js/falttag/ft_bron.js": {
+  "?fyra": "cuatro"
+ },
+ "js/falttag/ft_duellen.js": {
+  "?+ argument": " argumento",
+  "?- argument": " argumentos"
+ },
+ "js/falttag/ft_typen.js": {
+  "?+ namn.": " nombre.",
+  "?- namn.": " nombres."
  }
 }

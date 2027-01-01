@@ -170,7 +170,7 @@ Mo.spel.sjukhuset = function (opt) {
     if (b.hall && b.vinkel >= 2 * Math.PI) laggVarv(b);
   }
   function laggVarv(b) {
-    var med = b.sum / Math.max(0.001, b.vikt), typ = med < TR ? 'hart' : med > LO ? 'lost' : 'bra', del = b.p.del === 'kna' ? 'la rodilla' : 'armen';
+    var med = b.sum / Math.max(0.001, b.vikt), typ = med < TR ? 'hart' : med > LO ? 'lost' : 'bra', del = b.p.del === 'kna' ? 'la rodilla' : 'el brazo';
     b.vinkel = 0; b.prov = 0; b.hall = 0; b.sum = 0; b.vikt = 0;
     if (typ === 'lost') { b.hint = 4; b.glid = 0.7; S.undertext = 'Muy floja, se resbala. Mantente más cerca de ' + del + '.'; M.ljud.brus(0.2, 900, 0.8, 0.03); ruta(); return; }
     b.lagda.push(typ); b.varv++; M.ljud.brus(0.16, 1800, 1.2, 0.05);

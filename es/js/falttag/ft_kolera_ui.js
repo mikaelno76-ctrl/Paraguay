@@ -104,7 +104,7 @@ Mo.spel.kolera = function (opt) {
   function bokHtml() {
     var bok = K.bok(G), n = 0; bok.forEach(function (b) { n += b.komp.length; });
     if (!n) return '<p class="ko-tal">El libro de Gómez está vacío. Toca una compañía en el mapa para que ella la interrogue.</p>';
-    return '<table class="ko-bok">' + bok.map(function (b) { return '<tr><td><i style="background:' + PF[b.plats] + '"></i>' + e(K.PLATS[b.plats].namn) + '</td><td>' + (b.komp.length ? b.komp.map(function (k) { return K.ORDNING[k.id - 1] + ' (' + k.sjuka + ')' + (k.mate ? ' kokar' : ''); }).join(', ') : '<span class="ko-tal">nadie interrogado</span>') + '</td></tr>'; }).join('') + '</table><p class="ko-tal">Entre paréntesis: enfermos y muertos hasta ahora.</p>';
+    return '<table class="ko-bok">' + bok.map(function (b) { return '<tr><td><i style="background:' + PF[b.plats] + '"></i>' + e(K.PLATS[b.plats].namn) + '</td><td>' + (b.komp.length ? b.komp.map(function (k) { return K.ORDNING[k.id - 1] + ' (' + k.sjuka + ')' + (k.mate ? ' hierve' : ''); }).join(', ') : '<span class="ko-tal">nadie interrogado</span>') + '</td></tr>'; }).join('') + '</table><p class="ko-tal">Entre paréntesis: enfermos y muertos hasta ahora.</p>';
   }
   function knapp(a, text, kan, m) { return '<button class="mo-b liten' + (a === 'natt' ? ' gron' : '') + '" data-a="' + a + '"' + (m != null ? ' data-m="' + m + '"' : '') + (kan ? '' : ' disabled') + '>' + e(text) + '</button>'; }
   function lag(n) { return n === 1 ? '1 cuadrilla' : n + ' cuadrillas'; }

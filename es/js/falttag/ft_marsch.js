@@ -215,7 +215,7 @@ M.HAND = [
     text: function (S) { return 'Un mensajero ha pasado las líneas brasileñas. El general Leandro Gómez resiste, pero la escuadra brasileña bombardea la ciudad desde el río y los jinetes de Flores han cortado los caminos. Según el mensaje, Paysandú aguanta hasta alrededor del ' + M.datum(S, S.frist) + '.'; },
     val: [{ text: 'Seguir', info: '', gor: function () { return []; } }] },
   { id: 'bud2', engang: true, tvingad: true, villkor: function (S) { return S.dag >= 25; }, titel: 'Más noticias de Paysandú',
-    text: function (S) { var kvar = S.frist - S.dag; return 'La ciudad arde en varios lugares. Gómez manda decir que no se rinde, pero se acaba la munición. Tiempo que queda: ' + (kvar === 1 ? 'un día' : kvar + ' días') + ' , y ' + Math.round(M.malKm(S) - S.km) + ' km hasta Colón.'; },
+    text: function (S) { var kvar = S.frist - S.dag; return 'La ciudad arde en varios lugares. Gómez manda decir que no se rinde, pero se acaba la munición. Tiempo que queda: ' + (kvar === 1 ? 'un día' : kvar + ' días') + ', y ' + Math.round(M.malKm(S) - S.km) + ' km hasta Colón.'; },
     val: [{ text: 'Seguir', info: '', gor: function () { return []; } }] }
 ];
 

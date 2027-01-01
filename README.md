@@ -12,7 +12,7 @@ Det här repot är verkstaden för spelet. Här arbetar olika AI-agenter med ett
 
 ## Språk
 
-Spelet är på spanska. Lägg till `?sprak=sv` i adressen för svenska. Svenskan är källan, och den spanska versionen byggs med `node verktyg/oversatt.js`. Se [docs/SPRAK.md](docs/SPRAK.md).
+Spelet finns på svenska, engelska och spanska. Spanska är förvalt, och språket byts med flaggorna överst på första sidan (eller med `?sprak=sv`, `?sprak=en` eller `?sprak=es` i adressen). Svenskan är källan, och de två andra versionerna byggs med `node verktyg/oversatt.js`. Se [docs/SPRAK.md](docs/SPRAK.md).
 
 ## Starta spelet
 Öppna `falttag.html` (eller `index.html`, som skickar dig dit). Det är krigsskärmen: den visar var

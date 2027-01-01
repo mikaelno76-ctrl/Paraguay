@@ -450,6 +450,28 @@ if (window.SPRAK === 'es') (function () {
   };
 })();
 
+// Och på engelska
+if (window.SPRAK === 'en') (function () {
+  function sagt(logg, k) { return logg.map(function (x) { return x[k]; }).join(' \n ').toLowerCase().replace(/\u2019/g, "'"); }
+  LOKAL.mitre = function (logg) {
+    var t = sagt(logg, 'du'), m = sagt(logg, 'han');
+    return { forluster: antal(t, [/tuyut/, /national guard|fallen|the dead|\bdead\b|losses|blood|mothers/]), provinser: antal(t, [/province/, /mendoza|rioja|rising|revolt|rebel|varela|montoner|federal/]), pengar: antal(t, [/debt|loan/, /banker|money|\bpay|credit/]),
+      eftermale: antal(t, [/histor/, /posterity|remember|write about|will be written|the books/]), brasilien: antal(t, [/brazil|emperor/, /too strong|grows|growing|the empire|the river/]), konkret: antal(t, [/misiones|chaco/, /border|frontier|navigation|shipping|trade/]),
+      respekt: antal(t, [/not .{0,30}(break|tear)|ask (you )?for no promise|do not ask you/, /bound|your word to|understand/]), hot: antal(t, [/otherwise|crush|annihilat|destroy/, /ultimatum|last warning|threat/]), skuld: antal(t, [/your fault|you started|you began|brazil (started|began)/]), smicker: antal(t, [/magnanim|the greatest|only you can|your greatness/]),
+      kravde_lofte: /promise|your word (on|that)|give me your (word|hand)|your hand on|word of honour|\bsign\b|signature/.test(t), mitre_lovade: /you have my word|i promise|my word of honour/.test(m) };
+  };
+  LOKAL.fred = function (logg) {
+    var t = sagt(logg, 'du');
+    return { odmjuk: /\blast\b|an end to|end of|enough|both|together/.test(t) && !/i set the terms|i (set|dictate) the conditions|as (the )?victor/.test(t) ? 1 : 0, kongress: /congress|show|need/.test(t) ? 1 : 0, brasilien: /brazil/.test(t) && /bread|\bports?\b|harbour|supplies|provision|alone|without argentin/.test(t) ? 1 : 0, hallbar: /lasting|\bhold|children|future|after us|two countries/.test(t) ? 1 : 0, fel: (/threat|otherwise|crush/.test(t) ? 1 : 0) + (/turn.{0,30}guns|against brazil together|(change|switch) sides/.test(t) ? 1 : 0) };
+  };
+  LOKAL.talt = function (logg) {
+    var t = sagt(logg, 'du'), a = [];
+    if (/inherit|succe(ed|ssor)|takes? over|if you fall|if you die|after you/.test(t)) a.push('arv'); if (/contradict|speaks? against|says? no to you|are wrong|mistake/.test(t)) a.push('fel'); if (/congress|vote/.test(t)) a.push('kongress'); if (/soldier/.test(t) && /\blaw|\bown\b|master/.test(t)) a.push('soldater');
+    if (/newspaper|\bpress\b/.test(t)) a.push('tidningen'); if (/wom[ae]n|\bboys?\b|children|asked/.test(t)) a.push('folket'); if (/manage without|without you|do without/.test(t)) a.push('freden'); if (/next (man|general)|laws? that (hold|appl|bind)|above the law/.test(t)) a.push('efterat');
+    return { arg: a };
+  };
+})();
+
 // ═════════ Yataytí Corá ═════════
 Mo.spel.mitre = function (opt) {
   var def = D.mitre, st = { v: 0, lofte: 0, flores: 0 }, borjat = false, klart = false, S, fl = { mal: 0, nu: 0 };

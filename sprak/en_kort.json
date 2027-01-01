@@ -1,0 +1,476 @@
+{
+ "*": {
+  " av ": " of ",
+  " och ": " and ",
+  " och $1": " and $1",
+  " minut": " minute",
+  " minuter": " minutes",
+  " kompaniet": " Company",
+  " kompanier": " companies",
+  " dag": " day",
+  " dagar": " days",
+  " sekunder": " seconds",
+  ", men ": ", but ",
+  " vid ": " at ",
+  " argument": " arguments",
+  " saknas": " is missing",
+  " namn": " names",
+  " ryttare": " horsemen",
+  " kanoner": " guns",
+  " tur": " turn",
+  " turer": " turns",
+  " vakt": " guard",
+  " vakter": " guards",
+  " kajman": " caiman",
+  " kajmaner": " caimans",
+  " av 3 · ": " of 3 · ",
+  " av 3": " of 3",
+  " av 8": " of 8",
+  " av 3.</p><div class=\"pr-bord\">": " of 3.</p><div class=\"pr-bord\">",
+  ", samt ": ", as well as ",
+  ", varav ": ", of which ",
+  "(prefers-reduced-motion: reduce)": "(prefers-reduced-motion: reduce)",
+  "top:": "top:",
+  "%;background:": "%;background:",
+  "<<<": "<<<",
+  "yo mismo": "yo mismo",
+  "sv-SE": "en-GB"
+ },
+ "js/aventyr/av_skytte.js": {
+  " kvar": " left",
+  "=Ladda": "Reload",
+  "?laddar": "reloading"
+ },
+ "js/falttag/ft_bord_logik.js": {
+  ", kallas ": ", called ",
+  "?sover": "is asleep",
+  "?vevas": "is coming up",
+  "mitten": "the waist",
+  "aktern": "the stern"
+ },
+ "js/falttag/ft_chile.js": {
+  " · inbjudan": " · invitation"
+ },
+ "js/falttag/ft_direkt.js": {
+  "slutet ": "the ending "
+ },
+ "js/falttag/ft_febrar_ui.js": {
+  " <span class=\"fe-tal\">(dag ": " <span class=\"fe-tal\">(day ",
+  " sjuka · ": " sick · ",
+  " stängdes.": " was closed.",
+  "fyra": "four",
+  "tre": "three",
+  "?kokta": "boiled",
+  "?egna": "their own",
+  "?inga": "none"
+ },
+ "js/falttag/ft_festen.js": {
+  "§eldarna": "the fires",
+  "§musiken": "the music",
+  "§kanonskotten": "the cannon shots",
+  "§och": "and",
+  "§vaktposterna": "the sentries",
+  "§storbrasor": "bonfires",
+  "§halmgubbar": "straw men",
+  "§luntor": "slow matches",
+  "plazan": "the plaza",
+  "bryggan": "the jetty"
+ },
+ "js/falttag/ft_kanoter.js": {
+  "De ": "The ",
+  "Du": "The sergeant",
+  "?dig": "you",
+  "?vakt": "guard",
+  "?vakter": "guards"
+ },
+ "js/falttag/ft_kolera_ui.js": {
+  " · dag ": " · day ",
+  " arbetslag": " working parties",
+  " friska · ": " healthy · ",
+  " sjuka · ": " sick · ",
+  "tre": "three",
+  "två": "two",
+  "trä": "trä",
+  " kokar": " boiling"
+ },
+ "js/falttag/ft_krig_ui.js": {
+  "<span class=\"kr-marke kr-skiss\">skiss</span>": "<span class=\"kr-marke kr-skiss\">sketch</span>",
+  "<span class=\"kr-marke kr-utkast\">utkast</span>": "<span class=\"kr-marke kr-utkast\">draft</span>",
+  " lagda": " placed",
+  "</b></span><span>fienden <b>": "</b></span><span>the enemy <b>",
+  " (skadad)": " (injured)",
+  "kr-klar\">spelbart": "kr-klar\">playable",
+  "kr-skiss\">skiss": "kr-skiss\">sketch",
+  "</b><span class=\"kr-marke kr-utkast\">utkast</span>": "</b><span class=\"kr-marke kr-utkast\">draft</span>",
+  "<span class=\"medalj m-lysande\">sett</span>": "<span class=\"medalj m-lysande\">seen</span>",
+  " <span class=\"kr-marke kr-skiss\">skiss</span>": " <span class=\"kr-marke kr-skiss\">sketch</span>",
+  "<span class=\"kr-marke kr-utkast\">utkast</span></h1>": "<span class=\"kr-marke kr-utkast\">draft</span></h1>",
+  "Nu": "Now",
+  "lyckades": "succeeded",
+  "misslyckades": "failed",
+  "lyckades, men dyrt": "succeeded, but at a price",
+  "(vid": "at",
+  "(under": "during",
+  "(i": "in",
+  "(seger": "victory",
+  "(segrar": "victories",
+  "(1:nederlag": "defeat",
+  "(2:nederlag": "defeats"
+ },
+ "js/falttag/ft_lappar.js": {
+  "<button class=\"mo-b\" data-l=\"ta\">Ta ": "<button class=\"mo-b\" data-l=\"ta\">Take ",
+  "\">Ta ": "\">Take "
+ },
+ "js/falttag/ft_marsch_ui.js": {
+  "</b> friska <span class=\"m-sjuk\">": "</b> healthy <span class=\"m-sjuk\">",
+  " sjuka</span></div>": " sick</span></div>",
+  "<div class=\"m-liten\">feber ": "<div class=\"m-liten\">fever ",
+  " · dysenteri ": " · dysentery ",
+  " · silver ": " · silver ",
+  " om ": " in ",
+  " · borta ": " · gone ",
+  "</b><span>nya sjuka</span><i>feber ": "</b><span>newly sick</span><i>fever ",
+  ", moral ": ", morale ",
+  ", seger ": ", victory ",
+  ", taktisk ": ", tactical ",
+  " · vid ": " · at ",
+  " krav": " required",
+  "?lugn": "calm",
+  "?orolig": "restless",
+  "?farlig": "dangerous",
+  "god": "good",
+  "godtagbar": "acceptable",
+  "?ar": "s",
+  "(vind": "wind",
+  "vind": "wind",
+  "=till": "",
+  "Alla ": "All placed: "
+ },
+ "js/falttag/ft_natten.js": {
+  "tobaken": "the tobacco",
+  "honungen": "the honey"
+ },
+ "js/falttag/ft_officer.js": {
+  " augusti": " August",
+  " september": " September"
+ },
+ "js/falttag/ft_officer_ui.js": {
+  " stranden · ": " bank · ",
+  " man": " men"
+ },
+ "js/falttag/ft_pampan.js": {
+  " timmar</div><div class=\"sg-text\">": " hours</div><div class=\"sg-text\">",
+  " · dammet ": " · the dust ",
+  "?vatten": "water",
+  "laddat": "loaded",
+  "(,": "."
+ },
+ "js/falttag/ft_passagen.js": {
+  "§trossen": "the hawser",
+  "§skorstenen": "the funnel",
+  "§styrhytten": "the wheelhouse",
+  " pansarskepp": " ironclads",
+  "trossen": "the hawser",
+  "skorstenen": "the funnel",
+  "styrhytten": "the wheelhouse",
+  "luckan": "the port",
+  "?det": "it",
+  "?de": "they",
+  "(kedjan": "the chain"
+ },
+ "js/falttag/ft_prat.js": {
+  " vill: ": " wants: ",
+  "Du": "You"
+ },
+ "js/falttag/ft_regler.js": {
+  ": kartrad ": ": map row "
+ },
+ "js/falttag/ft_resa_ui.js": {
+  " · omkring ": " · about ",
+  " fartyg": " ships",
+  " om ": " in ",
+  " klar</div><h2 style=\"border:0;margin:6px 0\">": " done</div><h2 style=\"border:0;margin:6px 0\">",
+  "?igenom": "through",
+  "(fart": "speed",
+  "(eldkraft": "firepower",
+  "(vid": "at",
+  "(under": "during",
+  "(i": "in",
+  "beskjuts!": "under fire!",
+  "kanonerna": "the guns",
+  "skovelhjulet": "the paddle wheel",
+  "rodret": "the rudder",
+  "(skovelhjul": "paddle wheel",
+  "(roder": "rudder",
+  "(kanoner": "guns",
+  "(,": "."
+ },
+ "js/falttag/ft_scen.js": {
+  "/2 · hemma ": "/2 · home ",
+  "slutet av maj 1866 (hypotetiskt)": "late May 1866 (hypothetical)",
+  "maj–jun 1867": "May–Jun 1867",
+  "lagun": "lagoon"
+ },
+ "js/falttag/ft_sjoslag_ui.js": {
+  " kastade ": " threw ",
+  " · klockan ": " · time ",
+  " (sjunker)": " (sinking)",
+  " (grund)": " (aground)",
+  " · hjul −": " · wheel −",
+  " ligger": " lies",
+  " ångare": " steamers",
+  "kanonerna": "the guns",
+  "skovelhjulet": "the paddle wheel",
+  "rodret": "the rudder",
+  "(inga": "none",
+  "(,": "."
+ },
+ "js/falttag/ft_sjukhus.js": {
+  "snyft": "sniff",
+  "?tryck": "tap",
+  "?klicka": "click",
+  "?armen": "the arm"
+ },
+ "js/falttag/ft_tork_ui.js": {
+  " plagg": " garments",
+  " av 100</b></div>": " of 100</b></div>",
+  " (max)": " (max)",
+  "=Ta bort": "Remove",
+  "(,": "."
+ },
+ "js/falttag/ft_ui.js": {
+  "De ": "The ",
+  " prestige)": " prestige)",
+  " nedtryckta": " suppressed",
+  " drar …": " is moving …",
+  " · regn": " · rain",
+  " · lera": " · mud",
+  ", fienden ": ", the enemy ",
+  " (och ": " (and ",
+  " drar": " to move",
+  ", alliansen ": ", the alliance ",
+  "på": "on",
+  "av": "off",
+  "snabbt": "fast",
+  "normalt": "normal",
+  "hypotetiskt": "hypothetical",
+  "ANFALL": "ATTACK",
+  "(vid": "at",
+  "(under": "during",
+  "(i": "in",
+  "(viker": "gives way",
+  "marschen": "the march"
+ },
+ "js/falttag/ft_maskin_ui.js": {
+  "?på": "on",
+  "?av": "off",
+  "(,": "."
+ },
+ "js/pulsen.js": {
+  "steg ": "step ",
+  "redan ": "already ",
+  "?i": "in",
+  "?vid": "at",
+  "vid": "at",
+  "=besökare": "of those who knocked",
+  " %, Bordet ": "%, the Table ",
+  " %, Folket ": "%, the People ",
+  " %.": "%."
+ },
+ "falttag.html": {
+  "Stäng": "Close",
+  "skiss": "sketch",
+  "utkast": "draft",
+  "babord": "port",
+  "styrbord": "starboard"
+ },
+ "js/falttag/ft_krig.js": {
+  "januari": "January",
+  "februari": "February",
+  "mars": "March",
+  "april": "April",
+  "maj": "May",
+  "juni": "June",
+  "juli": "July",
+  "augusti": "August",
+  "september": "September",
+  "oktober": "October",
+  "november": "November",
+  "december": "December",
+  "augusti–18 september 1865": "August–18 September 1865",
+  "slutet av maj 1866": "late May 1866",
+  "juli–augusti 1868": "July–August 1868",
+  "sommaren 1867": "summer 1867",
+  "pressat": "against you",
+  "desperat": "desperate"
+ },
+ "js/falttag/ft_marsch.js": {
+  "januari": "January",
+  "februari": "February",
+  "mars": "March",
+  "april": "April",
+  "maj": "May",
+  "juni": "June",
+  "juli": "July",
+  "augusti": "August",
+  "september": "September",
+  "oktober": "October",
+  "november": "November",
+  "december": "December",
+  "nordost": "the north-east",
+  "norr": "the north",
+  " kvar, och ": ", and "
+ },
+ "js/pulsen_ui.js": {
+  "januari": "January",
+  "februari": "February",
+  "mars": "March",
+  "april": "April",
+  "maj": "May",
+  "juni": "June",
+  "juli": "July",
+  "augusti": "August",
+  "september": "September",
+  "oktober": "October",
+  "november": "November",
+  "december": "December"
+ },
+ "js/falttag/ft_maskin.js": {
+  "?dem": "them",
+  "?den": "it",
+  "?hamnvattnet": "the harbour water",
+  "?flodvattnet": "the river water",
+  "(,": "."
+ },
+ "js/falttag/ft_urquiza.js": {
+  "officerarna": "the officers"
+ },
+ "js/falttag/ft_krut_logik.js": {
+  "klockrepet": "the bell rope",
+  "grinden": "the gate"
+ },
+ "js/aventyr/av_bas.js": {
+  "?av": "off",
+  "simma": "swim",
+  "spring": "run",
+  "=Ladda": "Reload"
+ },
+ "js/falttag/ft_kolera.js": {
+  "1:a": "1st",
+  "2:a": "2nd",
+  "3:e": "3rd",
+  "4:e": "4th",
+  "5:e": "5th",
+  "6:e": "6th",
+  "7:e": "7th",
+  "8:e": "8th",
+  "9:e": "9th",
+  "10:e": "10th",
+  "11:e": "11th",
+  "12:e": "12th",
+  "kort:lagunen": "the lagoon",
+  "kort:vadet": "the ford"
+ },
+ "js/falttag/ft_febrar.js": {
+  "1:a": "1st",
+  "2:a": "2nd",
+  "3:e": "3rd",
+  "4:e": "4th",
+  "5:e": "5th",
+  "6:e": "6th",
+  "7:e": "7th",
+  "8:e": "8th",
+  "9:e": "9th",
+  "10:e": "10th",
+  "11:e": "11th",
+  "12:e": "12th",
+  "kort:lagunen": "the lagoon",
+  "kort:vadet": "the ford"
+ },
+ "js/falttag/ft_krut.js": {
+  "klockrepet": "the bell rope",
+  "grinden": "the gate"
+ },
+ "js/falttag/ft_jakt.js": {
+  "rep": "rope"
+ },
+ "js/narstrid/elite_melee_visual_overhaul_v5.js": {
+  "intakt": "intact",
+  "Intakt": "Intact",
+  "fiende": "enemy",
+  "halshuggning": "beheading"
+ },
+ "js/narstrid/elite_melee_combat.js": {
+  "(miss": "miss"
+ },
+ "js/data/data_trupper.js": {
+  "inspirerande": "inspiring",
+  "envis": "stubborn",
+  "centraliserad_kommando": "centralised_command",
+  "aggressiv": "aggressive",
+  "flodkrigare": "river_warrior",
+  "offensiv": "offensive",
+  "djungleexpert": "jungle_expert",
+  "stridskonst_kenjutsu": "kenjutsu",
+  "metodisk": "methodical",
+  "disciplin": "discipline",
+  "kavallerist": "cavalryman",
+  "defensiv": "defensive",
+  "partisan": "partisan",
+  "snabb": "fast"
+ },
+ "js/sidor/storkarta.js": {
+  "avvaktar": "waiting"
+ },
+ "elitsoldater_trupper.html": {
+  "och": "and"
+ },
+ "teknologi_industri.html": {
+  "och": "and"
+ },
+ "js/falttag/ft_narbild_ui.js": {
+  " steg": " paces",
+  " · de ": " · they ",
+  ", de ": ", they ",
+  " mot ": " against ",
+  ", och ": ", and ",
+  "=i reserv": "in reserve",
+  "=hålls": "held",
+  "=i linjen": "in the line",
+  " till": " more",
+  " %) · vi ": " %) · we "
+ },
+ "js/falttag/ft_kolonn_ui.js": {
+  " mot ": " against ",
+  " som ": " as ",
+  " skott)": " shots)",
+  "?på": "on",
+  "?av": "off",
+  "?flankstyrka": "flanking force",
+  "?andra våg": "second wave",
+  "(grav": "ditch",
+  "=För": "For",
+  " · de ": " · they ",
+  "ovisst": "uncertain",
+  " beskjuter ": " shells ",
+  " anfaller ": " attacks ",
+  ", de ": ", they "
+ },
+ "js/falttag/ft_bron.js": {
+  "?fyra": "four"
+ },
+ "js/falttag/ft_sjoslag_ai.js": {
+  "?gryning": "dawn",
+  "?dagsljus": "daylight",
+  "?dimma": "fog",
+  "?klart": "clear"
+ },
+ "js/falttag/ft_duellen.js": {
+  "?+ argument": " argument",
+  "?- argument": " arguments"
+ },
+ "js/falttag/ft_typen.js": {
+  "?+ namn.": " name.",
+  "?- namn.": " names."
+ }
+}

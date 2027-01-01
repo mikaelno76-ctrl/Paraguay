@@ -40,7 +40,7 @@ B.FOLK = {
 B.ORDNING = ['du', 'silvestre', 'ramon', 'kai', 'toro', 'practico'];
 B.NAMNGIVNA = B.ORDNING.slice(1);
 B.SYSSLOR = ['vakt', 'lucka', 'ankare', 'roder', 'folj', 'vanta'];
-B.LUCKNAMN = ['proa', 'mitten', 'aktern'];
+B.LUCKNAMN = ['proa', 'centro', 'popa'];
 // Däckets mått: u längs skeppet från stäven (0 till 300), v tvärs över (−30 till 30)
 B.PLATS = { for: 12, spel: 26, lucka: [62, 196, 252], roder: 276 };
 B.SLINGA = [[-18, 14], [18, 14], [20, 150], [18, 286], [-18, 286], [-20, 150]];      // vakternas rond runt kasematten
@@ -352,10 +352,42 @@ function tolkaEs(text, D) {
   });
   return ut;
 }
+// Och på engelska. Engelskan har pronomen som svenskan: "then he takes the helm".
+var NAMN_EN = { du: ['myself', 'sergeant'], ramon: ['ramon', 'ayala', 'carpenter'], silvestre: ['silvestre', 'sylvester', 'corporal', 'nunez', 'butcher'], toro: ['toro', 'bull', 'vicente', 'benitez'], kai: ['ka\u2019i', 'ka\'i', 'kai', 'monkey', 'boy', 'lad'], practico: ['practico', 'pilot', 'cardozo', 'jose'] };
+var SAK_EN = [['vakt', /guard|sentr(y|ies)|kill|silence|knife|take (him|them) (out|down)|attack|bring (him|them) down|deal with|dispatch/], ['lucka', /hatch|wedge/], ['ankare', /anchor|chain|cable|capstan|windlass|crank|winch|heave|haul/], ['roder', /rudder|wheel|helm|steer/], ['folj', /follow|with me|behind me|cover me|protect me|stay (close|near|by me)|keep close/], ['vanta', /\bwait|stay (put|here|hidden|down|where)|hide|lie (still|low)|keep still|hold (still|back)|stand by/]];
+function tolkaEn(text, D) {
+  var ombord = B.uppe(D).map(function (m) { return m.id; }), ut = { order: {}, veva: null, svara: false, oklart: [] }, t = utanAccent(text).replace(/\u2019/g, "'"), senast = [];
+  if (/(do(n't| not)|not yet|wait (with|to|before)) .{0,18}(crank|heav|weigh|rais|capstan|anchor|winch)|leave the (anchor|capstan)/.test(t)) ut.veva = false;
+  else if (/start (cranking|heaving|the capstan)|crank (now|away)|heave (now|away|up|in)|weigh anchor|raise the anchor|up (with the )?anchor|man the capstan|haul (in|up)|now we go|off we go|let's go/.test(t)) ut.veva = true;
+  if (/answer|reply|portuguese|fool them|trick them|talk to them|call back|shout back/.test(t)) ut.svara = true;
+  t.split(/[.;!?\n]+|\b(?:then|afterwards|after that|meanwhile|while)\b/).forEach(function (men) {
+    var vant = [];
+    men.split(/,|\band\b/).forEach(function (tok) {
+      tok = tok.trim(); if (!tok) return;
+      var vilka = [], sak = null, alla = /\ball\b|everyone|everybody|the whole (group|party)|all hands/.test(tok), resten = /the rest|the others|everyone else|everybody else|you others/.test(tok);
+      ombord.forEach(function (id) { if (NAMN_EN[id].some(function (n) { return new RegExp('(^|[^a-z])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z])').test(tok); })) vilka.push(id); });
+      for (var i = 0; i < SAK_EN.length; i++) if (SAK_EN[i][1].test(tok)) { sak = SAK_EN[i][0]; break; }
+      if (/(^|\s)i('ll| will| shall)? (take|go|wedge|crank|steer|deal|kill)|^i\s/.test(tok) && vilka.indexOf('du') < 0 && ombord.indexOf('du') >= 0 && !/follow|with me/.test(tok)) vilka.push('du');
+      if (sak === 'folj') vilka = vilka.filter(function (id) { return id !== 'du'; });
+      if (!vilka.length && !alla && !resten && senast.length && /\b(he|him|they|them|both)\b/.test(tok)) vilka = senast.slice();
+      if (vilka.length) senast = vilka.slice();
+      if (resten) vilka = vilka.concat(ombord.filter(function (id) { return id !== 'du' && !ut.order[id] && vilka.indexOf(id) < 0 && vant.indexOf(id) < 0; }));
+      else if (alla && !vilka.length) vilka = ombord.filter(function (id) { return id !== 'du'; });
+      if (!sak) { if (vilka.length) vant = vant.concat(vilka); else if (tok.length > 12 && ut.veva == null && !ut.svara) ut.oklart.push(tok); return; }
+      vilka = vant.concat(vilka); vant = []; if (!vilka.length) { if (sak === 'ankare' && ut.veva != null) return; ut.oklart.push(tok); return; }
+      var mal = null, bak = /stern|\baft\b|after (hatch|guard)|rear|third|\blast\b/.test(tok), fram = /\bbows?\b|for'?ard|forward|\bfore\b|front|first/.test(tok);
+      if (sak === 'lucka') mal = bak ? 2 : /middle|midships|waist|second|centre|center/.test(tok) ? 1 : fram ? 0 : null;
+      if (sak === 'vakt') { var kv = B.vakterKvar(D).slice().sort(function (a, b) { return a.u - b.u; }); if (kv.length) mal = bak ? kv[kv.length - 1].id : fram ? kv[0].id : null; }
+      vilka.forEach(function (id) { ut.order[id] = { typ: sak, mal: sak === 'lucka' && mal != null && vilka.length > 1 ? null : mal }; });
+    });
+    if (vant.length && men.trim() && !/answer|reply/.test(men)) ut.oklart.push(men.trim());
+  });
+  return ut;
+}
 function liten(s) { return String(s || '').toLowerCase().replace(/[“”"]/g, ''); }
 function namnI(tok, ombord) { var ut = []; ombord.forEach(function (id) { if (NAMN[id].some(function (n) { return new RegExp('(^|[^a-zåäöéíñ])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(tok); })) ut.push(id); }); return ut; }
 B.tolka = function (text, D) {
-  if (rot.SPRAK === 'es') return tolkaEs(text, D);
+  if (rot.SPRAK === 'es') return tolkaEs(text, D); if (rot.SPRAK === 'en') return tolkaEn(text, D);
   var ombord = B.uppe(D).map(function (m) { return m.id; }), ut = { order: {}, veva: null, svara: false, oklart: [] }, t = liten(text);
   if (/vänta med (att veva|ankar|spelet)|veva inte|inte veva|rör inte (ankar|spelet)/.test(t)) ut.veva = false;
   else if (/börja veva|veva nu|vevar|veva!|lätta ankar|kör (ankar)?spelet|dra upp ankar|upp med ankar|hala (in|upp)|sätt igång spelet|nu går vi|nu kör vi/.test(t)) ut.veva = true;
@@ -391,8 +423,8 @@ B.orderFran = function (j, D) {
   (Array.isArray(j.order) ? j.order : []).forEach(function (x) {
     if (!x) return; var id = liten(x.vem).replace(/[^a-z]/g, ''); if (id === 'jag' || id === 'sergeanten') id = 'du'; if (ombord.indexOf(id) < 0) return;
     var typ = liten(x.gor); if (B.SYSSLOR.indexOf(typ) < 0 || (typ === 'folj' && id === 'du')) return; var mal = null, ms = liten(x.mal);
-    if (typ === 'lucka') mal = ms === 'for' || ms === 'proa' ? 0 : ms === 'mitt' || ms === 'mitten' ? 1 : ms === 'akter' || ms === 'aktern' ? 2 : null;
-    if (typ === 'vakt') { var kv = B.vakterKvar(D).slice().sort(function (a, b) { return a.u - b.u; }); if (kv.length) mal = ms === 'akter' || ms === 'aktern' ? kv[kv.length - 1].id : ms === 'for' || ms === 'proa' ? kv[0].id : null; }
+    if (typ === 'lucka') mal = ms === 'for' || ms === 'proa' ? 0 : ms === 'mitt' || ms === 'centro' ? 1 : ms === 'akter' || ms === 'popa' ? 2 : null;
+    if (typ === 'vakt') { var kv = B.vakterKvar(D).slice().sort(function (a, b) { return a.u - b.u; }); if (kv.length) mal = ms === 'akter' || ms === 'popa' ? kv[kv.length - 1].id : ms === 'for' || ms === 'proa' ? kv[0].id : null; }
     ut.order[id] = { typ: typ, mal: mal };
   });
   if (j.veva === true) ut.veva = true; if (j.svara === true) ut.svara = true;

@@ -217,7 +217,7 @@ FT.SCEN.curupayty = {
     { id: 'flod', q: 2, r: 3, namn: 'La batería del río', agare: 'py', v: 30 },
     { id: 'vast', q: 6, r: 4, namn: 'La trinchera oeste', agare: 'py', v: 30 },
     { id: 'ost', q: 12, r: 4, namn: 'La trinchera este', agare: 'py', v: 30 },
-    { id: 'lagun', q: 15, r: 4, namn: 'El flanco de la laguna', agare: 'py', v: 30 },
+    { id: 'laguna', q: 15, r: 4, namn: 'El flanco de la laguna', agare: 'py', v: 30 },
     { id: 'hk', q: 8, r: 0, namn: 'Cuartel general de Díaz', agare: 'py', v: 40 }],
   enheter: [
     ['hart_py', 'La batería del río', 2, 3, { exp: 100 }], ['inf_py', 'Batallón 4', 2, 4, { grav: 2 }], ['inf_py', 'Batallón 6', 3, 4, { grav: 2 }], ['art_py', 'Batería 3', 4, 4, { grav: 1 }],
@@ -274,7 +274,7 @@ FT.SCEN.h_patria = {
     '~~~~~~~~~~~~~~~~~~~~',
     '~~~~~~~~~~~~~~~~~~~~'],
   vagar: [rad(5, 0, 5), rad(10, 0, 5), rad(15, 0, 5), [[10, 6], [10, 7], [9, 8], [10, 8], [11, 9], [12, 10]]],
-  etiketter: [[9, 12, 'RÍO PARANÁ', 1], [9, 3, 'ESTERO BELLACO DEL SUR', 1], [17, 8, 'lagun', 1]],
+  etiketter: [[9, 12, 'RÍO PARANÁ', 1], [9, 3, 'ESTERO BELLACO DEL SUR', 1], [17, 8, 'laguna', 1]],
   mal: [
     { id: 'itapiru', q: 4, r: 10, namn: 'El fuerte Itapirú', agare: 'al', v: 40 },
     { id: 'sjukhus', q: 9, r: 8, namn: 'El hospital de campaña', agare: 'al', v: 20 },

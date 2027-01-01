@@ -128,7 +128,7 @@ function renderAllTabs() {
             <p style="font-size:0.9rem; color:#cbb999;">Lleva fusiles y pólvora por la selva, detrás de las líneas enemigas, a los pueblos originarios del Brasil, para que saboteen los transportes de tropas brasileños cada mes.</p>
         </div>
         <div class="actions">
-            <button class="btn-elite" onclick="launchEliteMission('amazon_weapons', 'Frakta 15 Moderna Vapen genom Mato Grossos djungler till rebelliska indianstammar och sök efter uråldriga reliker längs floden.', 15)" ${s.covert.mato_grosso_tribes_armed ? 'disabled' : ''}>
+            <button class="btn-elite" onclick="launchEliteMission('amazon_weapons', null, 15)" ${s.covert.mato_grosso_tribes_armed ? 'disabled' : ''}>
                 🗿 Enviar a la tropa de élite con 15 armas → abre elituppdrag.html
             </button>
         </div>
@@ -147,7 +147,7 @@ function renderAllTabs() {
             <p style="font-size:0.9rem; color:#cbb999;">Cruza a escondidas el río Bermejo con la tropa de élite para entregar armas y sellar un pacto de sangre con pueblos de a caballo que golpean los depósitos de Mitre en Corrientes y Santa Fe.</p>
         </div>
         <div class="actions">
-            <button class="btn-elite" onclick="launchEliteMission('chaco_raiders', 'Korsa träskmarkerna i Gran Chaco med elitgruppen för att beväpna Guaicurú-krigarna bakom argentinska linjer.', 15)" ${s.covert.chaco_tribes_armed ? 'disabled' : ''}>
+            <button class="btn-elite" onclick="launchEliteMission('chaco_raiders', null, 15)" ${s.covert.chaco_tribes_armed ? 'disabled' : ''}>
                 🗿 Enviar a la tropa de élite con 15 armas → abre elituppdrag.html
             </button>
         </div>
@@ -233,8 +233,13 @@ function triggerUrquizaRevolt() {
     renderAllTabs();
 }
 
+// Uppdragens beskrivning står här och inte i knappens onclick, så att den följer med i översättningen.
+const ELITUPPDRAG_TEXT = {
+    amazon_weapons: 'Lleva 15 armas modernas por las selvas de Mato Grosso hasta tribus indígenas rebeldes y busca reliquias antiguas a lo largo del río.',
+    chaco_raiders: 'Cruza los esteros del Gran Chaco con la tropa de élite para armar a los guerreros guaicurúes detrás de las líneas argentinas.'
+};
 function launchEliteMission(missionId, desc, weaponCost) {
-    const s = GameState.data;
+    const s = GameState.data; desc = desc || ELITUPPDRAG_TEXT[missionId] || '';
     if (s.resources.modern_weapons < weaponCost) {
         return alert("Necesitas al menos " + weaponCost + " armas modernas en el depósito para equipar la expedición y armar a las tribus.");
     }

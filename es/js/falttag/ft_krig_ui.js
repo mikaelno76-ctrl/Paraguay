@@ -612,9 +612,9 @@ function slutSkarm(typ, s) {
     slag.forEach(function (l) { rak[l.grad]++; });
     var delar = [], lyckade = S.logg.filter(function (l) { return l.upp && l.lyckat; }).length;
     if (rak.lysande) delar.push(ant(rak.lysande, 'victoria brillante', 'victorias brillantes'));
-    if (rak.seger) delar.push(ant(rak.seger, 'seger', 'segrar'));
+    if (rak.seger) delar.push(ant(rak.seger, 'victoria', 'victorias'));
     if (rak.taktisk) delar.push(ant(rak.taktisk, 'victoria táctica', 'victorias tácticas'));
-    if (rak.nederlag) delar.push(rak.nederlag + ' nederlag');
+    if (rak.nederlag) delar.push(ant(rak.nederlag, 'derrota', 'derrotas'));
     h += '<p class="kr-facit">Tu guerra: ' + S.logg.filter(function (l) { return l.id; }).length + ' pasos, ' + slag.length + ' batallas y episodios' + (delar.length ? ' (' + delar.join(', ') + ')' : '') +
       ' y ' + ant(lyckade, 'misión cumplida', 'misiones cumplidas') + '.</p>';
     h += '<div id="sl-brev"></div>';

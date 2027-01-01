@@ -37,7 +37,7 @@ AI.lage = function (B) {
   var tac = S.spelare(B);
   return {
     tid_s: Math.round(B.t), klocka: (function () { var m = Math.round(B.klocka0 + B.t / 60); return Math.floor(m / 60) + '.' + ('0' + (m % 60)).slice(-2); })(),
-    ljus: B.ljus < 0.3 ? 'oscuro' : B.ljus < 0.7 ? 'gryning' : 'dagsljus', dimma: B.dimma > 0 ? 'dimma' : 'klart',
+    ljus: B.ljus < 0.3 ? 'oscuro' : B.ljus < 0.7 ? 'amanecer' : 'luz de día', dimma: B.dimma > 0 ? 'niebla' : 'despejado',
     tacuari: tac ? { x: r10(tac.x), y: r10(tac.y), kurs: kurs(tac.h), fart: +tac.v.toFixed(1), skrov: Math.round(tac.hp * 100) + '%', status: statusText(tac) } : null,
     vara: B.skepp.filter(function (s) { return s.sida === 'py' && !s.spelare; }).map(function (s) { return { id: s.id, namn: s.namn, x: r10(s.x), y: r10(s.y), kurs: kurs(s.h), fart: +s.v.toFixed(1), skrov: Math.round(s.hp * 100) + '%', status: statusText(s), kapten: S.kaptenOf(B, s).id, order: s.order ? (s.order.beteende + (s.order.mal ? ' ' + s.order.mal : '')) : null, aentringstrupper: Math.round(s.trupp * 100) + '%' }; }),
     fiender: B.skepp.filter(function (s) { return s.sida === 'br'; }).map(function (s) { return { id: s.id, namn: s.namn, typ: s.f.typ, x: r10(s.x), y: r10(s.y), status: statusText(s), skrov: Math.round(s.hp * 100) + '%', besattning: Math.round(s.besattning * 100) + '%' }; }),
@@ -124,7 +124,7 @@ AI.rost = function (ombyt, klar, fel) {
   }
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { fel('Aquí no hay reconocimiento de voz. Usa el micrófono del teclado.'); return null; }
-  var r = new SR(), text = ''; r.lang = 'sv-SE'; r.interimResults = true; r.continuous = false;
+  var r = new SR(), text = ''; r.lang = 'es-MX'; r.interimResults = true; r.continuous = false;
   r.onresult = function (e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; text = t; ombyt(t); };
   r.onerror = function (e) { fel('Reconocimiento de voz: ' + e.error); };
   r.onend = function () { klar(text); };

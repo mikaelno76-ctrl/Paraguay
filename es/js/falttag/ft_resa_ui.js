@@ -10,7 +10,7 @@ var TEST = /[?&]test=1/.test(location.search);
 var resa = null, K = null, duk, c, DPR = 1, cw = 0, ch = 0, cam = { x: 0, y: 0, z: 1 }, fit = 1;
 var vald = 0, paus = false, snabb = false, prog = null, progT = 0, kors = [], terr = null, tid = 0, sistT = 0, loop = 0;
 var manuell = -100, spar = {}, rok = [], fx = [], strommar = [], skak = 0, toastT = 0, overTimer = 0, ogonblick = null, krokNr = 0;
-var ZON = { eld: 'kanonerna', fart: 'skovelhjulet', man: 'rodret' };
+var ZON = { eld: 'los cañones', fart: 'la rueda de paletas', man: 'el timón' };
 var ljudPa = (function () { try { return localStorage.getItem('falttag_resa_ljud') !== 'av'; } catch (e) { return true; } })();
 var VIND = { x: -0.7, y: 0.45 };
 
@@ -110,7 +110,7 @@ function visaSamtal() {
       '<span class="rs-sv">' + r.sv + '</span><span class="rs-es" lang="es">' + r.text + '</span></div>';
   }
   ruta('<div class="mh-dag">Puente de mando del vapor insignia Tacuarí · poco después de medianoche</div><h2 style="border:0;margin:6px 0">Unas palabras en el puente</h2>' +
-    '<div class="rs-tval">Texto: ' + knappTxt('sv', 'Sueco') + knappTxt('es', 'Español') + knappTxt('bada', 'Ambos') +
+    '<div class="rs-tval">Texto: ' + knappTxt('sv', 'Traducción') + knappTxt('es', 'Español') + knappTxt('bada', 'Ambos') +
     '<button class="rs-tbtn rs-lyssna" data-rs="lyssna" style="display:none">▶ Escuchar</button></div>' +
     '<div id="rs-samtal" class="rs-samtal t-' + lage + '">' + rader.map(rad).join('') + '</div>' +
     '<details class="rs-ord"><summary>Palabras de la década de 1860</summary>' + (T ? T.ordlista.map(function (o) { return '<p><b lang="es">' + o[0] + '</b> ' + o[1] + '</p>'; }).join('') +
@@ -188,9 +188,9 @@ function panelRam(alla) {
     $('rs-nal' + i).style.left = nalPos(sk) + '%';
     var skjuts = K.kanoner && K.kanoner.some(function (kn) { return kn.mal === i; });
     var st = sk.ute ? 'pasó' : sk.fast > 0 ? '¡varado!' : skjuts ? '¡bajo fuego!' : (K.fas === 'kor' && sk.st < 0.4 && Math.abs(sk.bana.kap[R.bIdx(sk.bana, sk.lam)]) > 1 / 900) ? '¡no gobierna!' : sk.st < 0.4 && K.fas === 'kor' ? 'sin velocidad de gobierno' : '';
-    var d = sk.dmg, skd = []; if (d.fart > 0.04) skd.push('rueda −' + Math.round(d.fart * 45) + '%'); if (d.man > 0.04) skd.push('roder'); if (d.eld > 0.04) skd.push('kanoner'); if (sk.chata && sk.chata.sjunken) skd.push('se hundió la chata');
+    var d = sk.dmg, skd = []; if (d.fart > 0.04) skd.push('rueda −' + Math.round(d.fart * 45) + '%'); if (d.man > 0.04) skd.push('timón'); if (d.eld > 0.04) skd.push('cañones'); if (sk.chata && sk.chata.sjunken) skd.push('se hundió la chata');
     var txt = st + (skd.length ? (st ? ' · ' : '') + skd.join(', ') : ''), el = $('rs-st' + i);
-    if (el.textContent !== txt) { el.textContent = txt; el.className = 'rs-st' + (st === '¡varado!' || st === '¡no gobierna!' || st === 'beskjuts!' ? ' fara' : ''); }
+    if (el.textContent !== txt) { el.textContent = txt; el.className = 'rs-st' + (st === '¡varado!' || st === '¡no gobierna!' || st === '¡bajo fuego!' ? ' fara' : ''); }
   });
   var l = $('rs-lots'); if (l) l.textContent = 'El baqueano: ' + mmss(K.lotsTid) + ' · ustedes: ' + mmss(K.t) + (K.skepp.some(function (s) { return s.ute; }) ? ' · pasaron: ' + K.skepp.filter(function (s) { return s.ute; }).length + ' de ' + K.skepp.length : '');
   var fors = resa.forsening, el2 = $('rs-fors'); el2.textContent = (fors >= 0 ? 'Retraso +' : 'Tiempo ganado ') + Math.abs(Math.round(fors)) + ' min'; el2.className = fors > 8 ? 'rod' : fors > 2 ? 'gul' : 'gron';
@@ -266,7 +266,7 @@ function pekFlytt(e) {
   if (drag) {
     var w = V(sx, sy), hd = R.handtag(K, drag.i, drag.ben).filter(function (h2) { return h2.j === drag.j; })[0], G = K.G, k = hd.k, val = (w[0] - G.x[k]) * G.nx[k] + (w[1] - G.y[k]) * G.ny[k];
     var res = R.satt(K, drag.i, drag.j, val);
-    if (res.begr && performance.now() - toastT > 1400) { var nm = K.skepp[drag.i].f.namn; toast(res.varfor === 'sving' ? 'Más cerrado que eso no vira: ' + nm + ' inte svänga' + (K.skepp[drag.i].chataMed ? ' con la chata a remolque.' : '.') : res.varfor === 'sand' ? 'Ahí está el banco de arena.' : 'Demasiado cerca de la orilla.', 'ont'); }
+    if (res.begr && performance.now() - toastT > 1400) { var nm = K.skepp[drag.i].f.namn; toast(res.varfor === 'sving' ? 'Demasiado cerrado: ' + nm + ' no puede virar tanto' + (K.skepp[drag.i].chataMed ? ' con la chata a remolque.' : '.') : res.varfor === 'sand' ? 'Ahí está el banco de arena.' : 'Demasiado cerca de la orilla.', 'ont'); }
     drag.begr = res.begr ? tid : drag.begr; kors = R.korsningar(K); prognos(true); return;
   }
   if (tryck && Math.hypot(sx - tryck.x, sy - tryck.y) > 7) { tryck.rorde = true; manuell = tid; cam.x = tryck.cx - (sx - tryck.x) / cam.z; cam.y = tryck.cy - (sy - tryck.y) / cam.z; klampCam(); }
@@ -651,10 +651,10 @@ function toast(t, typ) { var el = $('rs-toast'); el.textContent = t; el.classNam
 // ═════════ Krök klar, krock och resultat ═════════
 function krokKlar() {
   var r = R.krokKlar(resa, K), skd = [];
-  K.skepp.forEach(function (sk) { var d = sk.dmg, t = []; if (d.fart > 0.02) t.push('skovelhjul'); if (d.man > 0.02) t.push('roder'); if (d.eld > 0.02) t.push('kanoner'); if (sk.chata && sk.chata.sjunken) t.push('se hundió la chata'); else if (sk.chata && sk.chata.hp < 0.98) t.push('chata dañada'); if (t.length) skd.push('<b>' + sk.f.namn + '</b>: ' + t.join(', ')); });
+  K.skepp.forEach(function (sk) { var d = sk.dmg, t = []; if (d.fart > 0.02) t.push('rueda de paletas'); if (d.man > 0.02) t.push('timón'); if (d.eld > 0.02) t.push('cañones'); if (sk.chata && sk.chata.sjunken) t.push('se hundió la chata'); else if (sk.chata && sk.chata.hp < 0.98) t.push('chata dañada'); if (t.length) skd.push('<b>' + sk.f.namn + '</b>: ' + t.join(', ')); });
   var sista = resa.krok >= resa.krokar.length, ftxt = r.forseningMin > 0.05 ? 'Perdieron ' + fmtMin(r.forseningMin) + ' respecto al plan del baqueano.' : r.forseningMin < -0.05 ? 'Ganaron ' + fmtMin(-r.forseningMin) + ' respecto al plan del baqueano.' : 'Exactamente según el plan del baqueano.';
   ruta('<div class="mh-dag">Curva ' + resa.krok + ' de ' + resa.krokar.length + ' lista</div><h2 style="border:0;margin:6px 0">' + K.def.namn + '</h2>' +
-    '<p class="mh-text">Ya están colocados todos: ' + K.skepp.length + ' buques pasaron en ' + mmss(r.tid) + ' (el baqueano calculaba ' + mmss(r.lotsTid) + '). ' + ftxt + '</p>' +
+    '<p class="mh-text">Los ' + K.skepp.length + ' buques pasaron en ' + mmss(r.tid) + ' (el baqueano calculaba ' + mmss(r.lotsTid) + '). ' + ftxt + '</p>' +
     (skd.length ? '<p class="m-liten">Daños hasta ahora: ' + skd.join(' · ') + '</p>' : '<p class="m-liten">Ningún daño en esta curva.</p>') +
     '<button class="knapp gron" data-rs="' + (sista ? 'slut' : 'nasta') + '">' + (sista ? 'Ver cómo salió el viaje' : 'Próxima curva ›') + '</button>');
 }

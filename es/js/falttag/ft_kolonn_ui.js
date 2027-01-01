@@ -39,7 +39,7 @@ var OMRADE = {
   skytte: ['Tiro', 'Fuego más certero a toda distancia.'],
   fysik: ['Carrera', 'Aguanta las carreras y las cabalgatas largas. Con dos pasos, una casilla más en el mapa.'],
   narstrid: ['Bayoneta y sable', 'Más fuerte cuando chocan las líneas.'],
-  exercis: ['Instrucción', 'Más moral de combate, y la línea aguanta el fuego más tiempo.']
+  exercis: ['Instrucción', 'Más moral de combate, y la línea aguanta más sin disparar.']
 };
 
 // ═════════ Stilen ═════════

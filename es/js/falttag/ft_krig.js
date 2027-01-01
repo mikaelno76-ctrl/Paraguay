@@ -42,7 +42,7 @@ K.AKTER = [
 // Så mycket sparat som dörrarna kräver. Siffrorna är en första gissning (se K.FRAGOR).
 K.TROSKEL = { svard1867: 3, svard1868: 5, bord1866: 3, bord1867: 6, folket: 5, resning: 3 };
 var T = K.TROSKEL;
-var LAGE = { '3': 'gran ventaja', '2': 'ventaja', '1': 'ligera ventaja', '0': 'pareja', '-1': 'pressat', '-2': 'muy difícil', '-3': 'desperat' };
+var LAGE = { '3': 'gran ventaja', '2': 'ventaja', '1': 'ligera ventaja', '0': 'pareja', '-1': 'difícil', '-2': 'muy difícil', '-3': 'desesperada' };
 K.lageText = function (l) { return LAGE[String(klam(l || 0, -3, 3))]; };
 K.PRESTIGE_PER_LAGE = 8;
 // Vad varje vän i Anderna ger när fördraget är undertecknat. Ingen av dem ger samma sak.

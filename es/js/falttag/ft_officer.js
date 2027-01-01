@@ -91,8 +91,35 @@ function tolkaEs(text) {
   p.forrad = /ganado|viveres|provision|\bcarne\b|comida|alimento|vacas|\bmaiz\b|reses/.test(t);
   return p;
 }
+// Och på engelska
+var HALLN_EN = [
+  ['forena', /cross(es|ing)? (over|the river|to )|over the river|to the other (side|bank)|\bjoin\b|join (up|forces|him|them|with)|link up|unite|combine (with|forces)/],
+  ['anfall', /attack|assault|strike (at|the)|fall (up)?on|charge|surprise the enemy|storm the/],
+  ['vik', /withdraw|retreat|retire|fall back|pull (back|out)|northwards?|to the north|break camp|march (away|north|back|off)|leave (the |your )?(position|town|place|camp)|abandon|escape|get away|back towards/],
+  ['grav', /\bdig\b|dig in|entrench|trench|fortif|earthworks?|behind the stream|barricade|palisade|breastwork|parapet/],
+  ['sta', /\bstay\b|stand (fast|firm|your ground)|remain|hold (the |your )?(position|town|place|ground|line)|hold (out|on)|defend|fight/]
+];
+var UNDVIK_EN = /do(n't| not) (fight|give battle|accept battle|seek battle|offer battle|engage|attack)|avoid (all |any |a |an )?(battle|fight|fighting|combat|action|engagement)|no (battle|fight|fighting)|without (a |any )?(fight|fighting|battle)|refuse battle|decline battle|not to (fight|engage)/;
+function tolkaEn(text) {
+  var t = ' ' + String(text || '').toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ') + ' ', p = { hallning: null, nar: null, eftertrupp: false, spaning: false, kontakt: null, batar: false, forrad: false, villkor: false, list: false }, bast = 1e9;
+  var undvik = UNDVIK_EN.test(t), u = t.replace(new RegExp(UNDVIK_EN.source, 'g'), ' ');
+  HALLN_EN.forEach(function (h) { var i = forst(u, h[1]); if (i >= 0 && i < bast) { bast = i; p.hallning = h[0]; } });
+  if (/\bdig\b|dig in|entrench|trench|fortif/.test(u) && p.hallning === 'sta') p.hallning = 'grav';
+  if (/tonight|by night|at night|during the night|under cover of (darkness|night)|night march|in the dark|after dark|when it (gets|grows) dark|at nightfall|after sunset|leave the (camp)?fires|fires burning/.test(t)) p.nar = 'natt';
+  else if (/at once|immediately|straight ?away|right away|\bnow\b|today|without delay|before dawn|as soon as|this (evening|afternoon|morning)|already|shortly|within (a|a few|two|three) days?|tomorrow morning|first thing/.test(t)) p.nar = 'genast';
+  else if (/\bwait|await|when (you|the enemy|flores|canabarro)|if the enemy|only when|not until|hold off/.test(t)) p.nar = 'vanta';
+  if (/if possible|if you can|if need be|if necessary|when you (see|think|judge) fit|as you see fit|if the situation|at your (own )?discretion|if it can be done|preferably|perhaps|maybe|try to|attempt/.test(t)) p.villkor = true;
+  if (/leave the (camp)?fires|fires burning|keep the fires|quietly|silently|in silence|unseen|without drums|no drums/.test(t)) p.list = true;
+  p.eftertrupp = /rearguard|rear guard|cavalry (to |shall |will |must |should )?(cover|screen|protect|delay|last|behind|in the rear)|screen the|cover (the|your) (retreat|march|rear|back)|delay the enemy|horsemen last/.test(t);
+  p.spaning = /scout|patrol|look-?outs?|reconn|riders? (out|south|ahead|forward)|horsemen (out|south|ahead|forward)|keep (your|an) eyes?|keep watch|observe|pickets?/.test(t);
+  if (undvik) p.kontakt = 'undvik'; else if (/fight|give battle|resist|stand (fast|firm)|to the last|hold out/.test(t)) p.kontakt = 'sla';
+  p.batar = /canoe|boat|raft|ferr(y|ies)|barge/.test(t);
+  p.forrad = /cattle|stores|provisions?|supplies|\bmeat\b|food|victuals|maize|\bbeef\b/.test(t);
+  return p;
+}
 O.tolka = function (text, vem) {
-  if ((typeof window === 'object' ? window : globalThis).SPRAK === 'es') return tolkaEs(text);
+  var sprak = (typeof window === 'object' ? window : globalThis).SPRAK;
+  if (sprak === 'es') return tolkaEs(text); if (sprak === 'en') return tolkaEn(text);
   var t = ' ' + String(text || '').toLowerCase().replace(/\s+/g, ' ') + ' ', p = { hallning: null, nar: null, eftertrupp: false, spaning: false, kontakt: null, batar: false, forrad: false, villkor: false, list: false }, bast = 1e9;
   HALLN.forEach(function (h) { var i = forst(t, h[1]); if (i >= 0 && i < bast) { bast = i; p.hallning = h[0]; } });
   // "slåss inte" och "undvik strid" är inte en order om att slåss

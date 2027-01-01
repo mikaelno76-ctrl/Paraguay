@@ -3,8 +3,9 @@
 var fs = require('fs'), path = require('path'), cp = require('child_process'), rot = path.join(__dirname, '..');
 var acorn; try { acorn = require('acorn'); } catch (e) { acorn = require('./acorn.js'); }      // MIT, se acorn_LICENSE.txt
 exports.rot = rot;
+exports.SPRAK = ['es', 'en'];      // språken som byggs ur svenskan: varje språk har sprak/<språk>.json, sprak/<språk>_kort.json och en egen mapp med kopian
 exports.filer = function () {
-  return cp.execSync("git ls-files -co --exclude-standard 'js/*.js' '*.html'", { cwd: rot }).toString().trim().split('\n').filter(function (f) { return !/^js\/lib\/|^arkiv\/|^js\/sprak|^es\//.test(f); });
+  return cp.execSync("git ls-files -co --exclude-standard 'js/*.js' '*.html'", { cwd: rot }).toString().trim().split('\n').filter(function (f) { return !/^js\/lib\/|^arkiv\/|^js\/sprak|^(es|en)\//.test(f); });
 };
 var ATTR = /\b(title|aria-label|placeholder|alt|data-tips|data-tip)="([^"]*)"/g;
 // → [{t: text, i: start, n: längd}] : bitarna i en sträng, utan inledande och avslutande blanksteg

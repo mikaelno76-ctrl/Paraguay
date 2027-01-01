@@ -14,7 +14,7 @@
 'use strict';
 var AV = window.AV = window.AV || {};
 var BAS = (document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, '');   // …/js/aventyr/
-var ROT = BAS.replace(/(es\/)?js\/aventyr\/$/, ''), SPR = /es\/js\/aventyr\/$/.test(BAS) ? 'es/' : '';      // den spanska versionens skript ligger i es/js, men bilder och bibliotek är gemensamma
+var SPR = (/\/(es|en)\/js\/aventyr\/$/.exec(BAS) || ['', ''])[1]; if (SPR) SPR += '/'; var ROT = BAS.slice(0, BAS.length - (SPR + 'js/aventyr/').length);      // de översatta versionernas skript ligger i es/js och en/js, men bilder och bibliotek är gemensamma
 AV.ROT = ROT;
 var q = location.search;
 AV.TEST = /[?&]test=1/.test(q);

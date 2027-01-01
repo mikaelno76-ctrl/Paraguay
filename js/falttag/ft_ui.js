@@ -350,7 +350,7 @@ function hud() {
   $('p-rad').classList.remove('kol');
   if (u) {
     pc.drawImage(E.bild(u.T.bild, u.nat, u.T), 0, 0, 112, 96);
-    $('p-namn').textContent = u.namn + ' · ' + (window.SPRAK === 'es' ? u.T.namn + ' · ' + FT.NAT[u.nat].namn : FT.NAT[u.nat].namn + 's ' + u.T.namn.toLowerCase());
+    $('p-namn').textContent = u.namn + ' · ' + (window.SPRAK && window.SPRAK !== 'sv' ? u.T.namn + ' · ' + FT.NAT[u.nat].namn : FT.NAT[u.nat].namn + 's ' + u.T.namn.toLowerCase());
     $('p-rad').textContent = 'Styrka ' + u.str + ' · Ammunition ' + u.ammo + '/' + u.T.ammo + ' · Skans ' + u.ent + ' · Erfarenhet ' + (FT.stj(u) ? '★★★★★'.slice(0, FT.stj(u)) : '–');
     if (u.delar && FT.KolUI) { $('p-rad').textContent = FT.KolUI.rad(G, u); $('p-rad').classList.add('kol'); }      // kolonnens rad får gå över två rader
     var st = u.T.text;

@@ -128,7 +128,7 @@ function renderAllTabs() {
             <p style="font-size:0.9rem; color:#cbb999;">Frakta gevär och krut genom djungeln bakom fiendens linjer till ursprungsstammar i Brasilien så att de saboterar brasilianska trupptransporter varje månad.</p>
         </div>
         <div class="actions">
-            <button class="btn-elite" onclick="launchEliteMission('amazon_weapons', 'Frakta 15 Moderna Vapen genom Mato Grossos djungler till rebelliska indianstammar och sök efter uråldriga reliker längs floden.', 15)" ${s.covert.mato_grosso_tribes_armed ? 'disabled' : ''}>
+            <button class="btn-elite" onclick="launchEliteMission('amazon_weapons', null, 15)" ${s.covert.mato_grosso_tribes_armed ? 'disabled' : ''}>
                 🗿 Skicka Elitstyrkan med 15 Vapen &rarr; Öppnar elituppdrag.html
             </button>
         </div>
@@ -147,7 +147,7 @@ function renderAllTabs() {
             <p style="font-size:0.9rem; color:#cbb999;">Smyg över Río Bermejo med elitsoldater för att leverera vapen och sluta blodspakt med beridna stammar som slår till mot Mitres förråd i Corrientes och Santa Fe.</p>
         </div>
         <div class="actions">
-            <button class="btn-elite" onclick="launchEliteMission('chaco_raiders', 'Korsa träskmarkerna i Gran Chaco med elitgruppen för att beväpna Guaicurú-krigarna bakom argentinska linjer.', 15)" ${s.covert.chaco_tribes_armed ? 'disabled' : ''}>
+            <button class="btn-elite" onclick="launchEliteMission('chaco_raiders', null, 15)" ${s.covert.chaco_tribes_armed ? 'disabled' : ''}>
                 🗿 Skicka Elitstyrkan med 15 Vapen &rarr; Öppnar elituppdrag.html
             </button>
         </div>
@@ -233,8 +233,13 @@ function triggerUrquizaRevolt() {
     renderAllTabs();
 }
 
+// Uppdragens beskrivning står här och inte i knappens onclick, så att den följer med i översättningen.
+const ELITUPPDRAG_TEXT = {
+    amazon_weapons: 'Frakta 15 Moderna Vapen genom Mato Grossos djungler till rebelliska indianstammar och sök efter uråldriga reliker längs floden.',
+    chaco_raiders: 'Korsa träskmarkerna i Gran Chaco med elitgruppen för att beväpna Guaicurú-krigarna bakom argentinska linjer.'
+};
 function launchEliteMission(missionId, desc, weaponCost) {
-    const s = GameState.data;
+    const s = GameState.data; desc = desc || ELITUPPDRAG_TEXT[missionId] || '';
     if (s.resources.modern_weapons < weaponCost) {
         return alert("Du behöver minst " + weaponCost + " Moderna Vapen i förrådet för att utrusta expeditionen och beväpna stammarna!");
     }

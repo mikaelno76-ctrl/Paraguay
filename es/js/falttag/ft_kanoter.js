@@ -206,7 +206,7 @@ Mo.spel.kanoter = function (opt) {
       if (h.typ === 'tyst') { if (h.vem !== 'du') sag('', n + ' derriba a un guardia. No se oye nada.', 2.6); m.ljud.ton(160, 110, 0.12, 'sine', 0.05); }
       else if (h.typ === 'vakt') { if (h.vem !== 'du') sag('', n + ' derriba a su guardia.', 2.6); m.ljud.ton(200, 140, 0.1, 'triangle', 0.06); }
       else if (h.typ === 'rop') { sag('', 'El guardia alcanza a gritar antes de que ' + n + ' lo haga callar.', 3.2, 2); m.ljud.ton(330, 220, 0.3, 'sawtooth', 0.05); m.ljud.illa(); }
-      else if (h.typ === 'upptackt') { sag('', 'Un guardia ha visto a ' + (h.vem === 'du' ? 'dig' : n) + '.', 3, 2); m.ljud.illa(); }
+      else if (h.typ === 'upptackt') { sag('', 'Un guardia ha visto a ' + (h.vem === 'du' ? 'ti' : n) + '.', 3, 2); m.ljud.illa(); }
       else if (h.typ === 'skott') { sag('', '¡Un tiro! Se oye en todo el río.', 3.2, 2); m.ljud.kanon(0.5); m.ljud.brus(0.08, 2600, 0.8, 0.2); }
       else if (h.typ === 'sarad') { sag('', (h.vem === 'du' ? 'El sargento' : n) + ' está herido.', 2.8, 2); m.ljud.ton(170, 90, 0.3, 'sawtooth', 0.06); }
       else if (h.typ === 'faller') { sag('', h.vem === 'du' ? 'Caes.' : n + ' cae.', 3.2, 4); m.ljud.ton(150, 70, 0.45, 'sine', 0.09); }
@@ -264,7 +264,7 @@ Mo.spel.kanoter = function (opt) {
     if (S.fas === 'plan') {
       kvar = vakterKvar().length; var borta = BL.NAMNGIVNA.filter(function (id) { return S.folk.indexOf(id) < 0; }), med = S.folk.filter(function (id) { return id !== 'du'; });
       h = '<h3>Bajo la proa</h3><p>' + (med.length ? 'Contigo: <b class="ka-g">' + med.map(function (id) { return e(BL.FOLK[id].kort); }).join(', ') + '</b>.' : '<b class="ka-g">Estás solo.</b>') + (borta.length ? ' ' + borta.map(function (id) { return e(BL.FOLK[id].kort); }).join(' y ') + ' nunca llegó.' : '') + '</p>' +
-        '<p>En cubierta caminan <b class="ka-g">' + kvar + ' ' + (kvar === 1 ? 'vakt' : 'vakter') + '</b>.' + (S.larm ? ' Sonó la alarma, y los están esperando.' : ' Uno hace de vigía en la proa, donde tiene que subir la escala de cuerda.') + '</p>' +
+        '<p>En cubierta caminan <b class="ka-g">' + kvar + ' ' + (kvar === 1 ? 'guardia' : 'guardias') + '</b>.' + (S.larm ? ' Sonó la alarma, y los están esperando.' : ' Uno hace de vigía en la proa, donde tiene que subir la escala de cuerda.') + '</p>' +
         (tek.bage && !S.larm && S.pilar > 0 && kvar ? '<p class="ka-liten">El arco de poleas no hace ruido. Un fusil habría despertado a todo el río. Flechas que quedan: ' + S.pilar + '.' + (tek.curare ? ' Están untadas con curare: al que le dan no alcanza a gritar.' : '') + '</p>' : '') +
         '<div class="ka-rad">' + (tek.bage && !S.larm && S.pilar > 0 && kvar ? '<button class="mo-b" data-a="sikta">Tensar el arco ›</button>' : '') + '<button class="mo-b gron" data-a="borda">Subir por la escala ›</button>' + (tek.torped ? '<button class="mo-b" data-a="torped">Mejor fijar el torpedo de botalón</button>' : '') + '</div>' +
         (tek.torped ? '<p class="ka-liten">El torpedo hunde el buque. No será de ustedes, y se oirá hasta en Asunción.</p>' : '') +

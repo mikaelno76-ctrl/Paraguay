@@ -85,7 +85,7 @@ var DEF = {
   },
   borja: function (M) {
     var S = M.s;
-    M.dom('<div class="sg-ruta"><div class="sg-text"><p>' + (S.variant === 'resning' ? 'La gente de la plaza te ha dado las palabras. Tienes los ocho argumentos.' : 'Llevas ' + S.har.length + (S.har.length === 1 ? ' argumentos' : ' argumentos') + ' contigo. Para convencer a los tres hacen falta ' + S.behov + '.') + '</p>' +
+    M.dom('<div class="sg-ruta"><div class="sg-text"><p>' + (S.variant === 'resning' ? 'La gente de la plaza te ha dado las palabras. Tienes los ocho argumentos.' : 'Llevas ' + S.har.length + (S.har.length === 1 ? ' argumento' : ' argumentos') + ' contigo. Para convencer a los tres hacen falta ' + S.behov + '.') + '</p>' +
       '<p>En la sombra está ' + U.esc(S.tre.map(function (p) { return p.namn.charAt(0).toLowerCase() + p.namn.slice(1); }).join(', ').replace(/, ([^,]*)$/, ' y $1')) + '.</p><p class="sg-rost">Así que eres tú, dice López, y desenvaina su espada. Entonces di lo que tengas que decir mientras puedas.</p></div><div class="sg-val"><button class="mo-b gron" data-d="start">En garde</button></div></div>');
     M.under.querySelector('[data-d=start]').addEventListener('click', function (ev) { ev.stopPropagation(); M.ljud.start(); M.ljud.klang(0.8); nyRunda(M); });
   },

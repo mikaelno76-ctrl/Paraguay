@@ -136,7 +136,7 @@ function skapa(opt) {
   // prep är prepositionen som passar etiketten i avslöjandet: 'vid Curupayty', 'i mars 1866', 'under marschen'.
   P.steg = function (etikett, prep) {
     S.moment++;
-    if (etikett) { S.etikett = etikett; S.prep = prep || (/^(januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december) /.test(etikett) ? 'i' : 'vid'); }
+    if (etikett) { S.etikett = etikett; S.prep = prep || (/^\S+ \d{4}$/.test(etikett) ? 'i' : 'vid'); }
     uppdateraTro();
     spara();
     return S.moment;

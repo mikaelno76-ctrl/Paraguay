@@ -31,7 +31,7 @@ function morgon(M, tid) {
   M.ljud.slinga('back', 700, 0.6); M.ljud.styrka('back', 0.04, 1);
   M.dom('<div class="sg-ruta"><div class="sg-text"><p>Amanece. Tambores desde el sur, y después llegan: el cuerpo de Caxias en filas apretadas, con las banderas adelante.</p>' +
     '<p class="sg-rost">Allá atrás, en la loma, dice Medina en voz baja. Es la gente de los pueblos. No alcanzan a llegar antes que los brasileños.</p>' +
-    '<p>La mecha arde ' + (S.stubin ? 'seis segundos' : 'unos ' + (tid === 4 ? 'fyra' : 'ocho') + ' segundos') + ' desde que la enciendes.</p></div>' +
+    '<p>La mecha arde ' + (S.stubin ? 'seis segundos' : 'unos ' + (tid === 4 ? 'cuatro' : 'ocho') + ' segundos') + ' desde que la enciendes.</p></div>' +
     '<div class="sg-val"><button class="mo-b gron" data-b="tand">Encender la mecha</button><button class="mo-b" data-b="star">Arrancar la mecha. Que el puente quede en pie</button></div></div>');
 }
 // Vilken del av bron som rasar: mittbockarna bär, de yttre står på sten och landfästena är jord

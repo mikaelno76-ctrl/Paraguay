@@ -124,7 +124,7 @@ function ritaHallning(s) {
 function renderAll() {
     const s = GameState.data;
     const mNames = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
-    document.getElementById('date-display').textContent = mNames[s.date.month - 1] + " " + s.date.year + " (Rodear " + s.date.turn + ")";
+    document.getElementById('date-display').textContent = mNames[s.date.month - 1] + " " + s.date.year + " (Ronda " + s.date.turn + ")";
 
     document.getElementById('res-gold').textContent = s.resources.gold;
     document.getElementById('res-yerba').textContent = s.resources.yerba;

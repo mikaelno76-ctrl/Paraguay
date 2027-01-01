@@ -2,7 +2,7 @@
    Faller den första punkten: kör node verktyg/oversatt.js (se docs/SPRAK.md). */
 var fs = require('fs'), path = require('path'), ROT = path.join(__dirname, '..'), fel = 0;
 function koll(namn, ok, info) { console.log((ok ? '  ok   ' : '  FEL  ') + namn + (info ? '  (' + info + ')' : '')); if (!ok) fel++; }
-function filer(m) { return fs.readdirSync(path.join(ROT, m), { withFileTypes: true }).reduce(function (a, d) { return a.concat(d.isDirectory() ? (d.name === 'lib' ? [] : filer(m + '/' + d.name)) : /\.js$/.test(d.name) && d.name !== 'sprak.js' ? [m + '/' + d.name] : []); }, []); }
+function filer(m) { return fs.readdirSync(path.join(ROT, m), { withFileTypes: true }).reduce(function (a, d) { return a.concat(d.isDirectory() ? (d.name === 'lib' ? [] : filer(m + '/' + d.name)) : /\.js$/.test(d.name) && !/^sprak/.test(d.name) ? [m + '/' + d.name] : []); }, []); }      // sprak.js och sprakval.js är desamma på alla språk
 var B0 = require('../verktyg/sprak_bas.js'), S = JSON.parse(fs.readFileSync(path.join(ROT, 'es/summor.json'), 'utf8'));
 var gamla = filer('js').filter(function (f) { return !fs.existsSync(path.join(ROT, 'es', f)) || S[f] !== B0.summa(fs.readFileSync(path.join(ROT, f), 'utf8')); });
 koll('den spanska kopian är byggd efter den senaste ändringen i js/', !gamla.length, gamla.length ? 'kör node verktyg/oversatt.js: ' + gamla.slice(0, 4).join(', ') : '');
