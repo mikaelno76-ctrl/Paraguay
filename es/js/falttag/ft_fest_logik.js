@@ -14,11 +14,12 @@ var FT = rot.FT = rot.FT || {}, L = FT.FestLogik = {};
 L.POSTER = ['eld', 'musik', 'kanon', 'vakt'];
 L.P = { grupper: 120, per: 25, eldar: 6, brinn: 28, stor: 3, tand: 1 / 6, band: 6, bandFull: 3, kanoner: 3, skottTid: 40, krut: 14, lunta: [38, 55], luntorPerKanon: 2, platser: 8, gubbe: 0.7,
   batar: 2, last: 3, over: 5, vantar: 2, kikare: 8, gryning: 260, bygg: { gubbe: 5, lunta: 8, brasa: 6 }, sank: 0.11, steg: 0.03, grans: 0.3, tal: 6, forsprang: 70 };
-L.nytt = function () {
-  var P = L.P, D = { t: 0, kvar: P.grupper, over: 0, post: { eld: 2, musik: P.band, kanon: P.kanoner, vakt: P.platser }, byggen: [], eldar: [], gubbar: 0, luntor: [], krut: P.krut, skott: 0, skottT: [6, 19, 32], tro: 1, lag: 0,
+// o.batar: en tredje båt går när ett eget pansarskepp ligger i flodkröken (Andra Riachuelo, K.ANDRAT i ft_krig.js)
+L.nytt = function (o) {
+  var P = L.P, batar = (o && o.batar) || P.batar, D = { t: 0, kvar: P.grupper, over: 0, post: { eld: 2, musik: P.band, kanon: P.kanoner, vakt: P.platser }, byggen: [], eldar: [], gubbar: 0, luntor: [], krut: P.krut, skott: 0, skottT: [6, 19, 32], tro: 1, lag: 0,
     batar: [], kik: { s: 0, t: 4, forra: -1 }, slut: null, turer: [], hand: [], vind: 0, patrull: 0, hx: [70, 112, 165] };
   for (var i = 0; i < P.eldar; i++) D.eldar.push({ f: 0.75 + 0.25 * ((i * 7) % 4) / 4, stor: false });
-  for (i = 0; i < P.batar; i++) D.batar.push({ fas: 'lastar', t: i * 3, last: 0 });
+  for (i = 0; i < batar; i++) D.batar.push({ fas: 'lastar', t: i * 3, last: 0 });
   return D;
 };
 L.upptagna = function (D) { var n = D.post.eld + D.post.musik + D.post.kanon + D.post.vakt + D.byggen.length; D.batar.forEach(function (b) { if (b.fas === 'lastar') n += b.last; }); return n; };

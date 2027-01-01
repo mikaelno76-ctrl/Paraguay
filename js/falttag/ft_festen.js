@@ -28,7 +28,8 @@ function gubbe(c, x, y, farg, st) { c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(
 
 Mo.spel.festen = function (opt) {
   var M, D, panel, bg = null, bgSmuts = true, kx = 0, ky = 0, sida = 300, sk = 0.3, fx = [], text = [], noter = [], slutT = -1, spol = false, hall = { t: 0, gjort: false }, vandrare = [];
-  function nytt() { D = L.nytt(); fx = []; text = []; noter = []; slutT = -1; spol = false; vandrare = []; for (var i = 0; i < 26; i++) vandrare.push({ p: i / 26, f: 0.045 + (i % 5) * 0.004, typ: i % 4 }); }
+  var krokenAr = !!(opt && opt.krig && opt.krig.res && /^(seger|lysande)$/.test(opt.krig.res.h_pansar));      // ert eget pansarskepp ligger kvar i kröken
+  function nytt() { D = L.nytt({ batar: krokenAr ? 3 : 0 }); fx = []; text = []; noter = []; slutT = -1; spol = false; vandrare = []; for (var i = 0; i < 26; i++) vandrare.push({ p: i / 26, f: 0.045 + (i % 5) * 0.004, typ: i % 4 }); }
   function plats(m) {
     var topp = 46, por = m.H > m.B * 1.12;
     if (por) { sida = Math.floor(Math.min(m.B, (m.H - topp) * 0.48)); kx = Math.floor((m.B - sida) / 2); ky = topp; panel.className = 'fe-panel'; panel.style.cssText = 'left:0;right:0;bottom:0;top:' + (topp + sida) + 'px'; }
@@ -169,7 +170,7 @@ Mo.spel.festen = function (opt) {
   }
   var def = {
     id: 'festen', titel: 'Festen som inte finns',
-    intro: ['24 juli 1868, marskalkens födelsedag. Humaitá har svultit i månader. I natt ska fästningen utrymmas över floden, kanot för kanot, och belägrarna får inte märka något.', 'Därför ska det låta som en fest. Eldar ska brinna, musiken ska spela och en kanon ska smälla då och då, fast vallarna blir tommare för varje kanot som lägger ut.'],
+    intro: ['24 juli 1868, marskalkens födelsedag. Humaitá har svultit i månader. I natt ska fästningen utrymmas över floden, kanot för kanot, och belägrarna får inte märka något.', 'Därför ska det låta som en fest. Eldar ska brinna, musiken ska spela och en kanon ska smälla då och då, fast vallarna blir tommare för varje kanot som lägger ut.'].concat(krokenAr ? ['I kröken ligger pansarskeppet som ni tog, mellan kanoterna och fienden. I natt vågar en tredje båt gå.'] : []),
     hjalp: ['Alla som inte har en post går till kanoterna av sig själva. Plus och minus flyttar folk till och från posterna.', 'Fyra saker håller belägrarna lugna: <b>eldarna</b>, <b>musiken</b>, <b>kanonskotten</b> och <b>vaktposterna</b>.', 'Bygg i tid sådant som sköter sig självt: <b>storbrasor</b> som brinner länge, <b>halmgubbar</b> på vallen och <b>luntor</b> som fyrar av kanonerna senare. Då kan de sista också lämna.', 'Kikaren på belägrarnas torn sveper över vallen. En släckt eld eller en tom bit av vallen där den tittar kostar.', 'Krutet räcker till fjorton skott, och luntorna behöver också krut. Betyget är hur många som kommer över innan bluffen spricker, och hur långt försprång de får.'],
     init: function (m) { M = m; if (!panel) { panel = document.createElement('div'); panel.className = 'fe-panel'; panel.setAttribute('data-pilar', ''); m.el.appendChild(panel);
         panel.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-a]'); if (!b || b.disabled) return; if (hall.gjort) { hall.gjort = false; return; } m.ljud.start(); tryck(b.getAttribute('data-a'), b.getAttribute('data-p')); });

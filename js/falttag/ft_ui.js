@@ -98,7 +98,7 @@ UI.starta = function (id) {
   var sc = FT.SCEN[id]; aktuell = id; if (ov && !sc.ovning) ov = null; if (ov) { ov.steg = {}; ov.res = null; }
   var dk = puls();
   var kb = FT.KrigUI ? FT.KrigUI.bonus(id) : 0;   // läget i kriget ger fler eller färre prestige
-  G = FT.nytt(sc, { niva: ov ? 0 : spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, evak: !ov && !!(FT.KrigUI && FT.KrigUI.evak && FT.KrigUI.evak()), bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null });
+  G = FT.nytt(sc, { niva: ov ? 0 : spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, evak: !ov && !!(FT.KrigUI && FT.KrigUI.evak && FT.KrigUI.evak()), bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null, bort: !ov && FT.KrigUI && FT.KrigUI.slagAndring ? FT.KrigUI.slagAndring(id).bort : [] });
   if (sc.kolonner && FT.Kol) FT.Kol.borja(G, { forsk: FT.KolUI ? FT.KolUI.forsk() : {}, traning: spar.traning || {} });      // slag i kolonnskala (ft_kolonn.js): forskning, träning, gravar och förtruppens rapport
   if (!ov && window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal(spar.res[id] ? 'slag_omspel' : 'slag_start'); if (spar.niva === 2) Pulsen.signal('niva_svar'); }
   sel = null; rv = null; mal = []; sikte = null; info = null; fx = []; las = false; slutTryck = 0;

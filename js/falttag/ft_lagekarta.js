@@ -406,6 +406,24 @@ L.ram = function (fasId) {
   return { x: (a[0] + a[2]) / 2, y: (a[1] + a[3]) / 2, b: b, h: h };
 };
 
+// ═════════ När kriget har gått en annan väg ═════════
+// andrat är id:n ur K.ANDRAT (ft_krig.js). Lägesbilden byggs om: Blancos står kvar i Montevideo, flottan behåller floden,
+// och det erövrade pansarskeppet ligger på kartan under paraguayansk flagga.
+var ORDN = ['f_fred', 'f_corr', 'f_ria', 'f_uru', 'f_patria', 'f_bellaco', 'f_tuyuti', 'f_curu', 'f_1867', 'f_1867b', 'f_hum', 'f_hum2', 'f_dez', 'f_dez2'];
+L.styrkor = function (fasId, andrat, pansar) {
+  var f = L.FAS[fasId], l = f.styrkor.slice(), nr = ORDN.indexOf(fasId), a = andrat || [];
+  function har(id) { return a.indexOf(id) >= 0; }
+  function byt(id, u) { var i = l.map(function (x) { return x.id; }).indexOf(id); if (i >= 0) l[i] = u; else l.push(u); }
+  function fran(id) { return nr >= 0 && nr >= ORDN.indexOf(id); }
+  if (har('blancos') && fran('f_corr')) {
+    if (fasId === 'f_corr') byt('uy_arme', T('uy_arme', 'uy', 'A', -57.1, -33.0, 'Flores', 'Flores kom aldrig till makten. Han går in i alliansen med de colorados som vill följa honom.'));
+    byt('uy_reg', T('uy_reg', 'uy', 'H', -56.19, -34.9, 'Blancos', 'Blancos styr kvar i Montevideo. Det är ditt verk: kolonnen som kom fram till Paysandú i tid.'));
+  }
+  if (har('floden') && fran('f_uru') && !fran('f_hum2')) byt('py_flotta', fasId === 'f_uru' ? T('py_flotta', 'py', 'F', -59.3, har('goya') ? -29.35 : -28.2, 'Flottan', har('goya') ? 'Din flotta nedanför Goya, med de erövrade skeppen i linjen.' : 'Din flotta på Paraná, med de erövrade skeppen i linjen.') : T('py_flotta', 'py', 'F', -58.535, -27.045, 'Flottan', 'Din flotta vid Humaitá, med skeppen från Riachuelo i linjen. De allierades nya pansarskepp vågar den sig inte på.'));
+  if (har('pansar') && fran('f_hum2') && nr <= ORDN.indexOf('f_dez')) byt('py_pansar', fasId === 'f_dez' ? T('py_pansar', 'py', 'F', -57.63, -25.56, pansar === 'monitor' ? 'Monitorn' : 'Lima Barros', 'Pansarskeppet ni tog från kanoter, nu under kanonerna vid Angostura.') : T('py_pansar', 'py', 'F', -58.53, -27.055, pansar === 'monitor' ? 'Monitorn' : 'Lima Barros', 'Pansarskeppet ni tog från kanoter. Hon ligger i kröken vid Humaitá under er flagga.'));
+  return l;
+};
+
 // ═════════ Kartan på skärmen ═════════
 var FARG = { py: '#c8372b', br: '#2e8f48', ar: '#6ea6d8', uy: '#f1ead6', al: '#3a4f78', gu: '#e0b64a' };
 var SIDNAMN = { py: 'Paraguay', br: 'Brasilien', ar: 'Argentina', uy: 'Uruguay' };
@@ -419,7 +437,7 @@ L.skapa = function (cv, opt) {
   var c = cv.getContext('2d'), W = 1, H = 1, dpr = 1;
   var kam = { x: 0, y: 0, s: 1 }, fran = null, till = null, glidT = 0, glidLangd = 1;
   var syn = { x0: 0, y0: 0, x1: 1, y1: 1 };
-  var fas = null, fasId = null, enh = [], vy = null, ort = null, vald = null, ror = false;
+  var fas = null, fasId = null, enh = [], vy = null, ort = null, vald = null, ror = false, andr = [], andrP = null, omFas = false;
   var igang = false, t0 = 0, tid = 0, lugn = !!opt.lugn, papper = null, lager = null, lagerNyckel = '', traffar = [];
   var G = { floder: FLODER.map(function (f) { return [f[0], platt(f[1])]; }), havO: platt(HAV_O), havV: platt(HAV_V), kuster: [platt(KUST_O), platt(KUST_S), platt(KUST_V)], sjoar: SJOAR.map(platt), berg: BERG.map(function (b) { return [b[0], platt(b[1])]; }) };
   var KANT = (function () { var a = km(L.KANT.v, L.KANT.n), b = km(L.KANT.o, L.KANT.s); return { x0: a[0], y0: a[1], x1: b[0], y1: b[1] }; })();
@@ -474,12 +492,12 @@ L.skapa = function (cv, opt) {
   // nod: id i krigets träd. o.hela: börja med hela krigsskådeplatsen och glid sedan in. o.direkt: ingen rörelse.
   M.visa = function (nod, o) {
     o = o || {};
-    var v = L.vy(nod), nyFas = v.fas !== fasId, gamla = enh;
+    var v = L.vy(nod), nyFas = v.fas !== fasId || omFas, gamla = enh; omFas = false;
     vy = v; ort = L.ort(v); ror = false; vald = null;
     if (nyFas) {
       fasId = v.fas; fas = L.FAS[fasId];
       var forr = {}; gamla.forEach(function (e) { if (!e.ut) forr[e.u.id] = e; });
-      enh = fas.styrkor.map(function (u) {
+      enh = L.styrkor(fasId, andr, andrP).map(function (u) {
         var k = km(u.lon, u.lat), g = forr[u.id];
         if (g) delete forr[u.id];
         return { u: u, x: k[0], y: k[1], fx: g ? g.cx : k[0], fy: g ? g.cy : k[1], cx: g ? g.cx : k[0], cy: g ? g.cy : k[1], in0: g ? 1 : 0, t: tid };
@@ -493,6 +511,7 @@ L.skapa = function (cv, opt) {
     smuts(); start();
     return v;
   };
+  M.andrat = function (l, p) { var s = l.join(); if (s === andr.join() && p === andrP) return; andr = l; andrP = p; omFas = true; };      // det som spelaren har ändrat i kriget, före visa
   M.hela = function () { if (!fasId) return; ror = true; glid(malHela(), 0.9); };
   M.uppdraget = function () { if (!vy) return; ror = false; glid(malFor(vy), 0.9); };
   M.arHela = function () { return ror; };

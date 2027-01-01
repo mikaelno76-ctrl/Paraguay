@@ -243,7 +243,7 @@ Mo.spel.kanoter = function (opt) {
       else { rub = D.loss || !BL.vakterKvar(D).length ? 'La cubierta, pero no el buque' : 'Cubierta barrida'; rader.push(!BL.kan(du) ? 'Caíste en la cubierta de ' + MALNAMN + '. Los que pudieron saltaron al río.' : D.salvor ? 'Los otros acorazados llegaron y barrieron la cubierta con metralla. Los últimos saltaron al río.' : 'Los guardias y la tripulación fueron demasiados. Los últimos saltaron al río.'); if (fallna.length) rader.push(hem); rader.push('Así ocurrió también en la realidad.'); }
     }
     rader.push('En la realidad, los hombres subieron esa noche a las cubiertas del Lima Barros y del Cabral. Las tripulaciones cerraron las escotillas, y otros dos acorazados barrieron las cubiertas a cañonazos. Que los payaguá fueran a los remos es una decisión del juego. Habían dominado el río durante más de doscientos años, y en la guerra muchos sirvieron en la escuadra del Paraguay.');
-    m.klar({ grad: g, rubrik: rub, rader: rader, data: { sankt: S.sankt, tagen: g === 'seger' || g === 'lysande', man: S.D ? BL.uppe(S.D).length : 0, larm: S.larm } });
+    m.klar({ grad: g, rubrik: rub, rader: rader, data: { monitor: !!ensam, sankt: S.sankt, tagen: g === 'seger' || g === 'lysande', man: S.D ? BL.uppe(S.D).length : 0, larm: S.larm } });
   }
   // Efter en seger: scenen med tygbiten. Den spelas inte, och ingen säger vad den betyder.
   function tygscen(m) {

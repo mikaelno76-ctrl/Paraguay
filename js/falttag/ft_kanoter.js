@@ -243,7 +243,7 @@ Mo.spel.kanoter = function (opt) {
       else { rub = D.loss || !BL.vakterKvar(D).length ? 'Däcket, men inte skeppet' : 'Rent däck'; rader.push(!BL.kan(du) ? 'Du föll på däcket till ' + MALNAMN + '. De som kunde hoppade i floden.' : D.salvor ? 'De andra pansarskeppen kom fram och sköt rent däck med kartescher. De sista hoppade i floden.' : 'Vakterna och besättningen blev för många. De sista hoppade i floden.'); if (fallna.length) rader.push(hem); rader.push('Så gick det också i verkligheten.'); }
     }
     rader.push('I verkligheten kom männen upp på däcken på Lima Barros och Cabral den natten. Besättningarna stängde luckorna, och två andra pansarskepp sköt rent däck. Att payaguá satt vid paddlarna är spelets val. De hade behärskat floden i över tvåhundra år, och i kriget tjänade många av dem i Paraguays flotta.');
-    m.klar({ grad: g, rubrik: rub, rader: rader, data: { sankt: S.sankt, tagen: g === 'seger' || g === 'lysande', man: S.D ? BL.uppe(S.D).length : 0, larm: S.larm } });
+    m.klar({ grad: g, rubrik: rub, rader: rader, data: { monitor: !!ensam, sankt: S.sankt, tagen: g === 'seger' || g === 'lysande', man: S.D ? BL.uppe(S.D).length : 0, larm: S.larm } });
   }
   // Efter en seger: scenen med tygbiten. Den spelas inte, och ingen säger vad den betyder.
   function tygscen(m) {

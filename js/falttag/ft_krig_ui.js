@@ -115,6 +115,7 @@ U.vantar = function () { return K.vantar(S); };
 U.bonus = function (id) { return U.arNu(id) ? K.PRESTIGE_PER_LAGE * S.lage + 4 * S.mot.egen + K.INSATS_PRESTIGE * K.insatsNu(S) + ((ext().allierade || {}).chile ? K.CHILE_PRESTIGE : 0) : 0; };
 U.ettForsok = function (id) { return U.arNu(id) && K.ettForsok(K.nod(id)); };
 U.evak = function () { return !!(S && S.flag && S.flag.evak); };      // evakueringen, lärd i lägret med febrarna
+U.slagAndring = function (id) { return S && U.arNu(id) ? K.slagAndring(S, id) : { bort: [], rader: [] }; };
 U.mot = function (id) { return id == null || U.arNu(id) ? { egen: S.mot.egen, fiende: S.mot.fiende, tunn: S.tunn } : { egen: 0, fiende: 0, tunn: 0 }; };
 U.data = function (id, data) { var ok = K.momData(S, id, data); if (ok) spara(); return ok; };
 U.lageRad = function (id) {
@@ -125,6 +126,7 @@ U.lageRad = function (id) {
   if (S.mot.fiende) t.push('Fiendens motivation ' + S.mot.fiende + ': deras eld träffar sämre.');
   if (S.tunn) t.push('Koleran har tunnat ut fiendens led: de är färre i det här slaget.');
   if ((ext().allierade || {}).chile) t.push('Vapen över Anderna från Chile: ' + K.CHILE_PRESTIGE + ' extra prestige.');
+  U.slagAndring(id).rader.forEach(function (r) { t.push(r); });
   var ins = K.insatsNu(S); if (ins) t.push('Du har lagt ' + ins + ' sparade poäng på slaget: ' + K.INSATS_PRESTIGE * ins + ' extra prestige.');
   return t.join(' ');
 };
@@ -168,15 +170,22 @@ function mellanEfter(nod, grad) {
   mellan = null;
   if (TEST || !nod || S.slut) return;
   var b = berFor(nod.id, grad);
-  if (b) mellan = { nod: nod.id, grad: grad || null, b: b, not: (S.senast || []).slice() };
+  if (b) mellan = { nod: nod.id, grad: grad || null, b: b, not: (S.senast || []).slice(), andring: S.andring || null };
 }
 function mellanIds() { return mellan ? [mellan.b.ber, mellan.b.hist, mellan.b.mer].filter(Boolean).map(function (r) { return r.id; }) : []; }
 function mellanTal() { if (mellan && FT.Tal && !TEST) FT.Tal.foljd(mellanIds().filter(FT.Tal.finnsNu)); }
+// Det du ändrade, eller det som blev som i verkligheten: belöningen sägs rakt ut, och vad den gör med slagen som kommer
+function andringRuta(a) {
+  if (!a) return '';
+  return '<div class="kr-andring ' + a.typ + '"><div class="kr-etik">' + (a.typ === 'plus' ? 'Det här har du ändrat' : 'Det här blev inte ändrat') + '</div><h3>' + esc(a.namn) + '</h3><p>' + esc(a.text) + '</p>' +
+    (a.framat.length ? '<ul>' + a.framat.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+}
 function histRuta(r, hyp) { return r ? '<div class="kr-hist"><div class="kr-etik">' + esc(r.rubrik || (hyp ? 'I verkligheten' : 'Så gick det i verkligheten')) + '</div><p>' + esc(r.text) + '</p></div>' : ''; }
 function ritaMellan() {
   var e = $('kr-nu'), inf = K.info(mellan.nod), n = K.nod(mellan.nod), b = mellan.b, h;
   h = '<div class="kr-etik">Berättaren' + (inf.datum ? ' · ' + esc(inf.datum) : '') + '</div><h2>' + esc(inf.namn) + (mellan.grad ? ' <span class="medalj m-' + mellan.grad + '">' + K.GRAD[mellan.grad] + '</span>' : '') + '</h2>';
   if (b.ber) h += '<p class="kr-ber">' + esc(b.ber.text) + '</p>';
+  h += andringRuta(mellan.andring);
   mellan.not.forEach(function (r) { h += '<div class="kr-notis">' + esc(r) + '</div>'; });
   if (b.hist) h += histRuta(b.hist, n && n.hyp);
   if (b.mer) h += histRuta(b.mer);
@@ -210,6 +219,7 @@ function ritaKarta(in0) {
   var k = kartan(); if (!k) return;
   var id = visadNod().id; if (mellan && FT.Lagekarta.EFTER['efter_' + id]) id = 'efter_' + id;
   k.lugn(lugnt()); k.storlek();
+  k.andrat(K.andrat(S).map(function (a) { return a.id; }), S.flag.pansar);
   if (in0) { synka(0, true); k.visa(id, lugnt() ? { direkt: true } : kartNod == null ? { hela: true } : {}); }
   else if (kartNod !== id) k.visa(id, lugnt() ? { direkt: true } : {});
   kartNod = id;
@@ -311,7 +321,8 @@ function kravRad() {
 // ═════════ De nya momenten (ft_mo.js): startas ovanpå krigsskärmen och rapporterar hit ═════════
 var MOKNAPP = { officer: 'Skriv ordern ›', mitre: 'Rid ut till palmlunden ›', fred: 'Till förhandlingsbordet ›', kolera: 'Till lägret ›', talt: 'Gå in i tältet ›', passagen: 'Till strandbatterierna ›', kanoter: 'Ner till kanoterna ›', festen: 'Till fästningen ›', acosta: 'Stanna en stund', kejsaren: 'Till skrivbordet ›', duellen: 'Gå in i palatset ›' };
 var MOFORBI = { officer: 'Skicka ingen order: han står kvar som i historien', talt: 'Gå förbi tältet' };
-function nyttMoment(n) { return !!(n && n.spel && FT.Mo && FT.Mo.finns(n.spel)); }
+var SJOSLAG = { goya: 1, pansar: 1 };      // spelas i sjöslagets skärm (ft_sjoslag_fler.js), med skeppen som spelaren har tagit
+function nyttMoment(n) { return !!(n && n.spel && (SJOSLAG[n.spel] ? FT.SjoUI : FT.Mo && FT.Mo.finns(n.spel))); }
 // Resan till Chile sparar var man står. Knappen säger om det är en ny resa eller en fortsättning.
 function chileSteg() { var p = las('falttag_chile_v1'); return p && p.v === 2 && p.steg > 0 ? p.steg : 0; }      // v 2: resan med inbjudningar (ft_chile.js)
 function moKnapp(n) { if (n.spel === 'chile') return chileSteg() ? 'Fortsätt resan ›' : 'Res till Chile ›'; return MOKNAPP[n.spel] || 'Spela ›'; }
@@ -329,7 +340,8 @@ function krigInfo(n, fritt) {
     elit: fritt ? { niva: { rojas: 2, villalba: 2, bloom: 2, gomez: 2, takeda: 2 }, skadad: null, saker: Object.keys(K.SAKER), xp: {} } : K.elitNu(S), upp: fritt ? {} : JSON.parse(JSON.stringify(S.upp)), val: fritt ? {} : JSON.parse(JSON.stringify(S.val)) };
 }
 function startaMoment(n, spel) {
-  FT.Mo.starta(spel || n.spel, { nod: n.id, krig: krigInfo(n, false), klar: function (res) {
+  var sjo = SJOSLAG[spel || n.spel]; function ga(o) { if (!sjo) { FT.Mo.starta(spel || n.spel, o); return; } FT.SjoUI.starta({ slag: n.spel, pansar: S.flag.pansar, klar: function (res) { FT.UI.visa('s-kampanj'); o.klar(res); } }); }
+  ga({ nod: n.id, krig: krigInfo(n, false), klar: function (res) {
     if (!res || S.slut || S.pos !== n.id) { rita(); return; }
     if (res.fors) { K.misslyckat(S, n.id, res.fors); spara(); }
     if (res.data) { K.momData(S, n.id, res.data); spara(); }
@@ -458,6 +470,8 @@ function ritaSparat() {
     h += '<div class="kr-sp">' + (S.mot.egen || S.mot.fiende ? '<span>Motivation:</span><span>de egna <b>' + (S.mot.egen > 0 ? '+' : '') + S.mot.egen + '</b></span><span>fienden <b>' + (S.mot.fiende > 0 ? '+' : '') + String(S.mot.fiende).replace('-', '−') + '</b></span>' : '') +
       (S.tunn ? '<span>Fienden är uttunnad i nästa slag</span>' : '') + (S.arg.length ? '<span>Argument till palatset: <b>' + S.arg.length + '</b></span>' : '') + '</div>';
   }
+  var andr = K.andrat(S);
+  if (andr.length) h += '<details class="kr-forkl kr-andrat"><summary>Det här har du ändrat: ' + andr.length + '</summary><ul>' + andr.map(function (a) { return '<li><b>' + esc(a.namn) + '.</b> ' + esc(a.text) + '</li>'; }).join('') + '</ul></details>';
   var al = ext().allierade || {}, vanner = Object.keys(K.ALLIERAD).filter(function (k) { return al[k]; });
   if (vanner.length) h += '<details class="kr-forkl"><summary>Vänner i Anderna: ' + vanner.map(function (k) { return K.ALLIERAD[k].namn; }).join(', ') + '</summary><ul>' + vanner.map(function (k) { return '<li><b>' + K.ALLIERAD[k].namn + '.</b> ' + esc(K.ALLIERAD[k].ger) + '</li>'; }).join('') + '</ul></details>';
   var E = K.elitNu(S), harXp = Object.keys(E.xp).length || E.saker.length || E.skadad;

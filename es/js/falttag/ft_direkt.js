@@ -26,6 +26,8 @@ var EGNA = {
   maskin: function () { FT.MaskinUI.starta(); },
   resa: function () { FT.ResaUI.starta(); },
   sjoslag: function () { FT.SjoUI.starta(); },
+  goya: function () { FT.SjoUI.starta({ slag: 'goya' }); },
+  pansar: function () { FT.SjoUI.starta({ slag: 'pansar', pansar: mott || 'lima' }); },
   jakt: function () { FT.Jakt.starta(hem); },
   verkstad: function () { FT.TorkUI.oppna(null); },
   askstenen: function () { window.AV.starta({ fritt: true }); },
