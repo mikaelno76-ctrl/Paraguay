@@ -75,7 +75,7 @@ var CSS = [
   '#av-vapen{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));text-align:right;font-size:clamp(14px,1.3vw,18px)}',
   '#av-vapen b{display:block;font-size:clamp(26px,3.2vw,46px);line-height:1;font-weight:700;color:#ffe9b8}',
   '#av-rot.pek #av-vapen{bottom:auto;top:max(58px,calc(env(safe-area-inset-top) + 50px));right:max(16px,env(safe-area-inset-right))}#av-rot.pek #av-vapen b{font-size:26px}',
-  '#av-sikte{position:absolute;left:50%;top:50%;width:0;height:0;display:none}#av-sikte u{position:absolute;background:rgba(255,244,214,.92);box-shadow:0 0 2px #000}',
+  '#av-sikte{position:absolute;left:50%;top:50%;width:0;height:0;display:none}#av-sikte u{position:absolute;background:rgba(255,244,214,.96);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 4px #000}',
   '#av-sikte u:nth-child(1){width:2px;height:9px;left:-1px;top:calc(-13px - var(--s,0px))}#av-sikte u:nth-child(2){width:2px;height:9px;left:-1px;top:calc(4px + var(--s,0px))}#av-sikte u:nth-child(3){width:9px;height:2px;top:-1px;left:calc(-13px - var(--s,0px))}#av-sikte u:nth-child(4){width:9px;height:2px;top:-1px;left:calc(4px + var(--s,0px))}',
   '#av-sikte.traff u{background:#ff6a4a}',
   '#av-hot{position:absolute;inset:0}',
@@ -446,7 +446,8 @@ AV.styrning = function (id) {
     flod: [['Arrow keys', 'swim'], [ST.ikon('v') + ' Left mouse button', 'strike with the knife, fast when you are caught'], [ST.ikon('h') + ' Right mouse button', 'hold to dive'], ['Up arrow twice', 'keep holding to sprint, but it splashes']],
     skytte: [['Arrow keys', 'walk, up arrow twice to run'], ['The mouse', 'look and turn around'], [ST.ikon('v') + ' Left mouse button', 'fire the weapon in your hands'], [ST.ikon('h') + ' Right mouse button', 'hold to take careful aim'], [ST.ikon('r') + ' The wheel', 'change weapon']]
   };
-  var l = t[id === 'flod' ? 'flod' : 'skytte'];
+  if (id === 'kallare') t.kallare = t.skytte.slice(0, 2).concat([[ST.text({ finger: 'Chalk', mus: ST.ikon('v') + ' Left mouse button', pad: 'RT' }), 'make a chalk mark on the floor where you stand']]);
+  var l = t[id === 'flod' || id === 'kallare' ? id : 'skytte'];
   return '<table>' + l.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>';
 };
 

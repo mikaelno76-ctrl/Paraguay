@@ -90,11 +90,11 @@ function visaForord(del1) {
     'Todavía no jugaste la sala de máquinas, así que el baqueano calcula llegar a las 4.37. Se suma el tiempo que pierdan en las curvas.';
   ruta('<div class="mh-dag">' + M.namn + ' · ' + M.datum + '</div><h2 style="border:0;margin:6px 0">El viaje río abajo</h2>' +
     '<p class="mh-text">' + M.hist + '</p>' +
-    '<ul><li><b>Traza las líneas.</b> Arrastra los círculos de la línea de cada buque. Los vapores de ruedas viran con dificultad, así que las líneas no pueden ir de cualquier modo, y se cruzan entre sí.</li>' +
+    '<details class="rs-ord"><summary>Cómo se maneja</summary><ul><li><b>Traza las líneas.</b> Arrastra los círculos de la línea de cada buque. Los vapores de ruedas viran con dificultad, así que las líneas no pueden ir de cualquier modo, y se cruzan entre sí.</li>' +
     '<li><b>Regula la velocidad con el telégrafo.</b> Despacio, Media o Toda. La campana suena en la sala de máquinas, pero las ruedas se toman su tiempo. La aguja muestra la velocidad real del buque. Alto y Atrás están bloqueados, y el porqué te lo cuentan a bordo del Tacuarí.</li>' +
     '<li><b>La corriente los lleva.</b> Río abajo un buque tiene que ir más rápido que la corriente para poder gobernar. Si la velocidad baja demasiado, en las curvas se desliza hacia la orilla de afuera.</li>' +
     '<li><b>Puntos de viraje.</b> En los meandros trazas solo la primera mitad de la línea. El resto lo trazas cuando el buque llega al punto de viraje.</li>' +
-    '<li><b>Evita los choques.</b> Un choque de lleno detiene el ataque. Los golpes leves dañan ruedas, timón o cañones, y esos daños los siguen a la batalla.</li></ul>' +
+    '<li><b>Evita los choques.</b> Un choque de lleno detiene el ataque. Los golpes leves dañan ruedas, timón o cañones, y esos daños los siguen a la batalla.</li></ul></details>' +
     '<p class="m-liten">' + a1 + ' Dificultad: ' + ['Fácil', 'Normal', 'Difícil'][resa.niva] + ', ' + resa.krokar.length + ' curvas. Fácil tiene 3 curvas, Normal 5 y Difícil 6. Los niveles más difíciles también sueltan más buques a la vez y muestran menos del futuro.</p>' +
     '<button class="knapp gron" data-rs="samtal">A bordo del Tacuarí ›</button><button class="knapp" data-rs="ut">A la guerra</button>');
 }

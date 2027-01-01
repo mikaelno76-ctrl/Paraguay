@@ -59,12 +59,13 @@ S.skaka = function (ms) { if (S.val.vibration && S.sort === 'finger' && navigato
 // ═════════ Spärren: ett tryck i takt får inte träffa en ny knapp ═════════
 var forra = null, sparrad = null, KNAPP = 'button,a[href],summary,[role=button],[data-a],[data-k],[data-kr],[data-mo]';
 function nyckel(b) { return b.tagName + '|' + (b.id || '') + '|' + (b.textContent || '').trim().replace(/\d+/g, '#').slice(0, 60); }      // siffrorna räknas inte: +1 får hamras
-function synliga() { var L = document.querySelectorAll(KNAPP), m = new Map(); for (var i = 0; i < L.length && i < 400; i++) if (L[i].getClientRects().length) m.set(L[i], nyckel(L[i])); return m; }
+function plats(b) { var r = b.getClientRects()[0]; return r ? Math.round((r.left + r.width / 2) / 12) + ',' + Math.round((r.top + r.height / 2) / 12) : ''; }
+function synliga() { var L = document.querySelectorAll(KNAPP), m = new Map(); for (var i = 0; i < L.length && i < 400; i++) if (L[i].getClientRects().length) { var n = nyckel(L[i]); m.set(L[i], n); m.set(n + '@' + plats(L[i]), n); } return m; }
 function ner(ev) {
   if (!ev.isTrusted || ev.button > 0) return; satt(ev.pointerType === 'mouse' ? 'mus' : 'finger'); sparrad = null;
   var nu = performance.now(), b = ev.target.closest ? ev.target.closest(KNAPP) : null, tak = S.val.skakigt ? 900 : 600;
   if (b && forra && nu - forra.t < tak && Math.hypot(ev.clientX - forra.x, ev.clientY - forra.y) < 70) {
-    var n = nyckel(b), fanns = forra.syn.get(b);
+    var n = nyckel(b), fanns = forra.syn.get(b) || forra.syn.get(n + '@' + plats(b));      // samma knapp på samma plats är inte ny, även om panelen har ritats om
     if (fanns !== n && n !== forra.n && !b.hasAttribute('data-snabb')) { sparrad = b; ev.preventDefault(); ev.stopImmediatePropagation(); return; }      // knappen är ny eller har bytt betydelse
   }
   forra = { t: nu, x: ev.clientX, y: ev.clientY, n: b ? nyckel(b) : '', syn: synliga() };

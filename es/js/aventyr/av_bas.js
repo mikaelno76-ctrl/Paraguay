@@ -75,7 +75,7 @@ var CSS = [
   '#av-vapen{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));text-align:right;font-size:clamp(14px,1.3vw,18px)}',
   '#av-vapen b{display:block;font-size:clamp(26px,3.2vw,46px);line-height:1;font-weight:700;color:#ffe9b8}',
   '#av-rot.pek #av-vapen{bottom:auto;top:max(58px,calc(env(safe-area-inset-top) + 50px));right:max(16px,env(safe-area-inset-right))}#av-rot.pek #av-vapen b{font-size:26px}',
-  '#av-sikte{position:absolute;left:50%;top:50%;width:0;height:0;display:none}#av-sikte u{position:absolute;background:rgba(255,244,214,.92);box-shadow:0 0 2px #000}',
+  '#av-sikte{position:absolute;left:50%;top:50%;width:0;height:0;display:none}#av-sikte u{position:absolute;background:rgba(255,244,214,.96);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 4px #000}',
   '#av-sikte u:nth-child(1){width:2px;height:9px;left:-1px;top:calc(-13px - var(--s,0px))}#av-sikte u:nth-child(2){width:2px;height:9px;left:-1px;top:calc(4px + var(--s,0px))}#av-sikte u:nth-child(3){width:9px;height:2px;top:-1px;left:calc(-13px - var(--s,0px))}#av-sikte u:nth-child(4){width:9px;height:2px;top:-1px;left:calc(4px + var(--s,0px))}',
   '#av-sikte.traff u{background:#ff6a4a}',
   '#av-hot{position:absolute;inset:0}',
@@ -446,7 +446,8 @@ AV.styrning = function (id) {
     flod: [['Flechas', 'nadar'], [ST.ikon('v') + ' Botón izquierdo del ratón', 'golpea con el cuchillo, rápido cuando te tengan atrapado'], [ST.ikon('h') + ' Botón derecho del ratón', 'mantén apretada para sumergirte'], ['Flecha arriba dos veces', 'mantén para acelerar, pero chapotea']],
     skytte: [['Flechas', 'andar; flecha arriba dos veces para correr'], ['El ratón', 'mirar y darse la vuelta'], [ST.ikon('v') + ' Botón izquierdo del ratón', 'dispara el arma que llevas en las manos'], [ST.ikon('h') + ' Botón derecho del ratón', 'mantén para apuntar con cuidado'], [ST.ikon('r') + ' La rueda', 'cambiar de arma']]
   };
-  var l = t[id === 'flod' ? 'flod' : 'skytte'];
+  if (id === 'kallare') t.kallare = t.skytte.slice(0, 2).concat([[ST.text({ finger: 'Tiza', mus: ST.ikon('v') + ' Botón izquierdo del ratón', pad: 'RT' }), 'haz una marca de tiza en el suelo donde estás']]);
+  var l = t[id === 'flod' || id === 'kallare' ? id : 'skytte'];
   return '<table>' + l.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>';
 };
 

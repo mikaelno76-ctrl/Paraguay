@@ -36,7 +36,7 @@ function nyRunda(M) {
   if (FT.Tal && !M.test) FT.Tal.ko(['talt_' + S.ord + '_mot']);
   var val = S.har.filter(function (a) { return !S.sagt[a]; });
   M.dom('<div class="sg-ruta"><div class="sg-rad">Omgång ' + S.runda + ' · sagda argument: ' + S.antal + ' av ' + S.behov + '</div><div class="sg-text">' + (S.sist ? '<p class="sg-gammal">' + U.esc(S.sist) + '</p>' : '') +
-    '<p class="sg-rost">– ' + U.esc(ORD[S.ord].mot) + '</p><p>' + U.esc(S.hugg.text) + ' Vad svarar du?</p></div><div class="sg-val">' +
+    '</div><div class="sg-text" style="position:sticky;top:-12px;z-index:1;background:#14100a;padding:6px 0 1px"><p class="sg-rost">– ' + U.esc(ORD[S.ord].mot) + '</p><p>' + U.esc(S.hugg.text) + ' Vad svarar du?</p></div><div class="sg-val" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))">' +
     val.map(function (a) { return '<button class="mo-b" data-d="ord" data-a="' + a + '">' + U.esc(ORD[a].arg) + '</button>'; }).join('') + '<button class="mo-b liten" data-d="ord" data-a="">Parera utan ord</button></div></div>');
 }
 function paradFas(M) {

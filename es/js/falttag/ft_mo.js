@@ -118,7 +118,7 @@ Mo.Ljud = function () {
     '.mo-b:focus-visible,.mo-topp button:focus-visible{outline:2px solid #f3cf8a;outline-offset:2px}' +
     '.mo-medalj{display:inline-block;padding:3px 12px;border-radius:14px;font-size:15px;margin:4px 0 2px;border:1px solid}.mo-medalj.lysande{background:#6a5312;border-color:#f0d48a;color:#fff2c4}.mo-medalj.seger{background:#2f5a2a;border-color:#9fd08a;color:#e6f6da}.mo-medalj.taktisk{background:#3d4a5c;border-color:#a9bdd6;color:#e3ecf7}.mo-medalj.nederlag{background:#5c2620;border-color:#d99a8c;color:#f7dfda}' +
     '.mo-toast{position:absolute;left:50%;top:max(58px,calc(env(safe-area-inset-top) + 52px));transform:translateX(-50%);background:rgba(20,15,9,.9);border:1px solid #8a7444;border-radius:8px;padding:8px 14px;font-size:15.5px;z-index:4;max-width:min(92%,560px);text-align:center;pointer-events:none;transition:opacity .4s;line-height:1.4}' +
-    '.mo-vrid{position:absolute;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12.5px;color:#b9a87e;font-style:italic;z-index:2;pointer-events:none;white-space:nowrap}' +
+    '.mo-vrid{position:absolute;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12.5px;color:#b9a87e;font-style:italic;z-index:2;pointer-events:none;white-space:nowrap;left:12px;right:auto;transform:none;max-width:45vw;text-align:left}' +
     '#mo.mo-blad{overflow-y:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;background:radial-gradient(ellipse at top,#3a2c18,#17130d 70%)}' +
     '.mo-bladtopp{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:#1c140a;border-bottom:1px solid #6b5330}.mo-bladtopp b{flex:1;color:#f0d48a;font-weight:normal;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.mo-bladinne{max-width:760px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-right)) max(40px,calc(env(safe-area-inset-bottom) + 28px)) max(14px,env(safe-area-inset-left));font-size:16px;line-height:1.5}' +
@@ -207,7 +207,7 @@ Mo.scen = function (def, opt) {
     if (M.slut || lager) return;
     M.kort('<h2>Pausa</h2>' + hjalpHtml(), [['Sigue.', M.fortsatt, 'gron'], ['Controles', function () { ST.sida(function () { var l = document.getElementById('styr-lager'); if (l) l.remove(); }); }], ['Empezar de nuevo', function () { borjaOm(); }], ['Salir', function () { lamna(); }]]);
   }
-  function borjaOm() { stangLager(); forsok++; M.forsok = forsok; M.t = 0; M.slut = false; M.dom(''); M.status(''); def.init(M); if (def.direkt) { M.fortsatt(); if (def.borja) def.borja(M); } else intro(); }
+  function borjaOm() { stangLager(); forsok++; M.forsok = forsok; M.t = 0; M.slut = false; M.dom(''); M.status(''); def.init(M); M.fortsatt(); if (def.borja) def.borja(M); }      // den som gör om slipper läsa kortet en gång till: det står i pausen
   function lamna() { stang(); if (bast) bast.fors = fors; if (opt.klar) opt.klar(bast || (fors ? { grad: null, fors: fors } : null)); }
   // Slutkortet. res: { grad, rubrik, rader: [text], data, igen: bool, knapp, tyst: bool (betyget räknas men visas inte, och ingen fanfar) }
   M.klar = function (res) {

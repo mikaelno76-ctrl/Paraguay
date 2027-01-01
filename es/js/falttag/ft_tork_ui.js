@@ -41,9 +41,15 @@ function narmastStang(x, y) {
   return b;
 }
 function punkt(x, y) {
-  var i = narmastNod(x, y); if (i >= 0) return { i: i, x: D.noder[i].x, y: D.noder[i].y };
+  var i = narmastNod(x, y, Math.max(16, (window.STYR.finger() ? 28 : 18) / sk)); if (i >= 0) return { i: i, x: D.noder[i].x, y: D.noder[i].y };
   y = Math.max(0, y); if (y < 10) y = 0; x = Math.max(0, Math.min(420, x));
   return { i: -1, x: x, y: y };
+}
+// Går stången förbi en knut alldeles innan den slutar? Då är det knuten spelaren menade.
+function fast(a, b) {
+  var dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, bast = b, bd = 24;
+  D.noder.forEach(function (n, i) { if (i === a.i || n.y < 20) return; var u = ((n.x - a.x) * dx + (n.y - a.y) * dy) / L, d = Math.abs((n.x - a.x) * dy - (n.y - a.y) * dx) / L; if (d < bd && u > 25 && u < L && L - u < 70) { bd = d; bast = { i: i, x: n.x, y: n.y }; } });
+  return bast;
 }
 function minns() { hist.push(JSON.stringify(D)); if (hist.length > 40) hist.shift(); }
 function nyNod(p) { if (p.i >= 0) return p.i; D.noder.push({ x: Math.round(p.x), y: Math.round(p.y), surrad: false, pala: false }); return D.noder.length - 1; }
@@ -90,6 +96,8 @@ function upp(e) {
   var f = drag.fran, t = drag.till, L = Math.hypot(t.x - f.x, t.y - f.y), M = TK.MAT[verktyg];
   drag = null;
   if (L < 25) { hint = 'Arrastra de un punto a otro para colocar ' + M.namn.toLowerCase() + '.'; panel(); rita(); return; }
+  // en slå som sticker ut över klykan fäster i klykan
+  if (t.i < 0) t = fast(f, t); if (f.i < 0) f = fast(t, f);
   if (f.i >= 0 && f.i === t.i) { rita(); return; }
   minns();
   var a = nyNod(f), c = nyNod(t);

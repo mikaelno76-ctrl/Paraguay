@@ -165,6 +165,8 @@ TK.bedom = function (D, V) {
   var tid = TK.byggtid(D);
   var q = holl ? Math.max(0.35, 0.45 * kap + 0.3 * hj + 0.25 * stabil) : 0.12 + 0.2 * (kvar / Math.max(1, plagg));
   var rad = [];
+  // en slå med en ände fritt i luften är det vanligaste felet, och det syns dåligt på bilden
+  if (!holl && D.stanger.some(function (s) { var a = D.noder[s.a], b = D.noder[s.b]; return Math.abs(a.y - b.y) < Math.abs(a.x - b.x) * 0.5 && [s.a, s.b].some(function (i) { return D.noder[i].y > 20 && TK.antalI(D, i) < 2; }); })) rad.push(['-', 'Un travesaño no llega a su horqueta: la punta cuelga en el aire. Arrástralo hasta lo alto de la horqueta y quedará sujeto.']);
   if (!plagg) rad.push(['-', 'No hay dónde colgar la ropa. Las varas tienen que estar casi horizontales y al menos a 70 cm de altura.']);
   if (V.brott.length) rad.push(['-', 'Una vara se quebró bajo la ropa. Un tramo más corto o la tacuara aguantan mejor.']);
   if (V.glidit.length) rad.push(['-', 'Un nudo se soltó. Átalo, o apoya el travesaño en una horqueta.']);

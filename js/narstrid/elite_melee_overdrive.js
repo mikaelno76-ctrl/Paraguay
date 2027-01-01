@@ -53,6 +53,7 @@ window.EliteMelee = window.EliteMelee || {};
                 this.enemy = this.createGauntletEnemy('soldiers'); // FIX #7: gauchos hela vägen fram till El Lobizón
                 this.cinemaBanner = '🌾🇦🇷 ¡CAMPAÑA DE LAS PAMPAS!';
                 this.cinemaSubBanner = 'Cortadera-gräset vajar i blodvinden – akta dig för Gaucho-boleadoras och El Lobizón!';
+                if (window.AV && window.AV.lage().ovning) { this.cinemaBanner = window.AV.lage().titel || ''; this.cinemaSubBanner = ''; }      // övningen på stranden i Chile är inget fälttåg på pampan
                 this.addLog('🌾🩸 [BIOM VÄXLAD TILL PAMPAS / CORRIENTES]: Nu väntar fanatiska Pampas-gauchos med stryp-boleadoras, följt av Pampas-varulven EL LOBIZÓN!', '#80deea');
             } else {
                 this.gauntlet.stage = 'soldiers';

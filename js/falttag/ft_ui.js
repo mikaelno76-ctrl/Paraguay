@@ -2,7 +2,7 @@
    pekstyrningen, animationerna, panelen och resultatet. Reglerna ligger i ft_regler.js. */
 (function () {
 'use strict';
-var STY = window.STYR, mellanslag = false;
+var STY = window.STYR, mellanslag = false, nejTill = null;
 var FT = window.FT, K = FT.Karta, E = FT.Enh, L = FT.Ljud, UI = FT.UI = {};
 function $(id) { return document.getElementById(id); }
 var TEST = /[?&]test=1/.test(location.search);
@@ -111,6 +111,7 @@ UI.starta = function (id) {
   var mx = 0, my = 0, n = 0; FT.levande(G, G.spelare).forEach(function (u) { mx += u.vx; my += u.vy; n++; });
   centrera(mx / n, my / n); byggDimma(); hud();
   toast(sc.namn + ' · ' + sc.datum, 2800); L.trumma();
+  var gNu = G; if (!ov && !TEST && sc.uppdrag) setTimeout(function () { if (G === gNu && !overlagg() && G.tur === 1) toast(sc.uppdrag.replace(/^([^.]+\.) .*$/, '$1'), 7000, true); }, 3000);      // bara första meningen: hela uppdraget står under målet högst upp
   if (G.rapport && FT.KolUI && !TEST) FT.KolUI.rapport(G);
   if (G.sida !== G.spelare) { las = true; motdrag().then(efterMotdrag); }
 };
@@ -274,6 +275,9 @@ function tryck(q, r) {
     if (sikte && sikte.e === u) { anfall(); return; }
     sikte = { e: u, est: FT.uppskatta(G, sel, u, 60), stod: narbildPa() && !sel.delar && FT.Drabb.galler(G, sel, u) ? FT.Drabb.stodMojliga(G, sel, u) : [] }; L.klick(); hud(); kameraTill((sel.vx + u.vx) / 2, (sel.vy + u.vy) / 2, 90, 150); return;
   }
+  // en fiende som inte går att anfalla: säg varför, och behåll förbandet. Ett tryck till på samma fiende visar vem det är.
+  if (u && sel && nejTill !== u) { nejTill = u; sikte = null; hud(); L.fel(); toast(sel.fired ? sel.namn + ' har redan skjutit den här turen.' : sel.ammo <= 0 ? sel.namn + ' har ingen ammunition.' : 'För långt bort.' + (sel.moved ? '' : ' Gå närmare först.'), 2000); return; }
+  nejTill = null;
   if (u) { sel = null; rv = null; mal = []; sikte = null; info = { u: u }; hud(); return; }
   if (sel && rv && rv[i] && rv[i].stopp && !sel.moved) { flytta(q, r); return; }
   sel = null; rv = null; mal = []; sikte = null; info = { q: q, r: r }; hud();
@@ -374,6 +378,7 @@ function hud() {
     $('p-namn').textContent = (m ? m.namn + ' · ' : '') + t.namn; $('p-rad').textContent = t.info + (G.vag[info.r * G.W + info.q] && !t.bro ? ' Väg.' : '');
     $('p-status').textContent = m ? 'Mål. Hålls av ' + sidn(m.agare) + '.' : '';
   } else {
+    $('p-rad').classList.add('kol');      // hela raden ska gå att läsa
     $('p-namn').textContent = minTur ? 'Ditt drag' : (G.over ? (ov ? 'Övningen är över' : 'Slaget är över') : sidn(G.sida) + ' drar');
     $('p-rad').textContent = minTur ? STY.text({ finger: 'Tryck på ett av dina förband. Dra för att flytta kartan, nyp för att zooma.', mus: 'Klicka på ett av dina förband. Pilarna flyttar kartan, hjulet zoomar, höger knapp avmarkerar.' }) : '';
     $('p-status').textContent = '';
@@ -556,6 +561,7 @@ UI.init = function () {
   $('b-angra').onclick = function () { if (las || !G.angra) return; var u = FT.enhet(G, G.angra.id); if (FT.angra(G)) { synka(u); byggDimma(); valj(u); } };
   if ($('stod')) $('stod').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || !sikte || !sikte.stod) return; var s = sikte.stod[+b.dataset.i]; if (s) { s.pa = !s.pa; if (s.pa && s.roll !== 'eld') sikte.stod.forEach(function (x) { if (x !== s && x.roll === s.roll) x.pa = false; }); L.klick(); stodHud(); } });      // en andra våg och en flankstyrka åt gången
   if ($('m-narbild')) $('m-narbild').onclick = function () { spar.narbild = spar.narbild !== true; spara(); $('m-narbild').textContent = 'Närbild vid anfall: ' + (spar.narbild === true ? 'på' : 'av'); };
+  $('t-mal').onclick = function () { if (G && G.scen.uppdrag) { L.klick(); UI.kort('Uppdraget', [G.scen.uppdrag].concat(G.scen.tips ? [G.scen.tips] : [])); } };
   $('b-meny').onclick = function () { $('m-ljud').textContent = 'Ljud: ' + (spar.ljud ? 'på' : 'av'); $('m-snabb').textContent = 'Tempo: ' + (spar.snabb ? 'snabbt' : 'normalt'); if ($('m-narbild')) $('m-narbild').textContent = 'Närbild vid anfall: ' + (spar.narbild === true ? 'på' : 'av'); $('s-meny').style.display = ''; };
   $('m-fortsatt').onclick = function () { $('s-meny').style.display = 'none'; };
   $('m-om').onclick = function () { UI.starta(aktuell); };

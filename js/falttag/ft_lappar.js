@@ -79,7 +79,7 @@ function kost(M) { var S = M.s; S.natt++; if (S.natt >= NATT && !S.f.klar) { S.s
 function panel(M, text) {
   var S = M.s, K = KAP[S.kap], p = S.vald ? K.plats.filter(function (x) { return x.id === S.vald; })[0] : null, h, saker = Object.keys(S.har);
   if (text != null) S.text = text;
-  h = '<div class="sg-ruta"><div class="sg-rad">' + U.esc(K.namn) + ' · natten: ' + Math.max(0, NATT - S.natt) + ' handlingar kvar</div><div class="sg-text"><p>' + U.esc(S.text) + '</p></div>';
+  h = '<div class="sg-ruta" style="max-height:' + (M.portratt ? 57 : 50) + 'vh"><div class="sg-rad">' + U.esc(K.namn) + ' · natten: ' + Math.max(0, NATT - S.natt) + ' handlingar kvar</div><div class="sg-text"><p>' + U.esc(S.text) + '</p></div>';
   if (S.slutKap) h += '<div class="sg-val"><button class="mo-b gron" data-l="nasta">' + (S.kap < KAP.length - 1 ? 'Vidare ›' : 'Natten är över ›') + '</button></div>';
   else {
     h += '<div class="sg-val">';

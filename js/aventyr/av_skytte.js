@@ -144,7 +144,7 @@ AV.Skytte = function (o) {
   modell.machete = [bygg(macheteDelar, 1)]; modell.revolver = [bygg(F.revolverDelar(), 1), bygg(F.revolverDelar(), -1)]; modell.gevar = [bygg(F.gevarDelar(), 1, 1)]; modell.bossa = [bygg(F.bossaDelar(), 1, 1)];
   var fTex = (function () { var c = N.duk(128, 128), g = c.getContext('2d'), r = AV.slump(4); g.translate(64, 64); for (var i = 0; i < 11; i++) { g.rotate(TAU / 11 + (r() - 0.5) * 0.3); var gr = g.createLinearGradient(0, 0, 60, 0); gr.addColorStop(0, 'rgba(255,244,200,1)'); gr.addColorStop(0.4, 'rgba(255,180,70,.8)'); gr.addColorStop(1, 'rgba(255,90,10,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(0, -7); g.lineTo(34 + r() * 28, 0); g.lineTo(0, 7); g.fill(); } var g2 = g.createRadialGradient(0, 0, 0, 0, 0, 30); g2.addColorStop(0, 'rgba(255,255,235,1)'); g2.addColorStop(1, 'rgba(255,150,40,0)'); g.fillStyle = g2; g.fillRect(-64, -64, 128, 128); return N.tillTex(c); })(), flamma = new T.Sprite(new T.SpriteMaterial({ map: fTex, blending: T.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false, color: new T.Color(3, 2.4, 1.6) })); flamma.visible = false; hall.add(flamma); var flT = 0;
   function byt(v) { if (sp.har.indexOf(v) < 0 || v === sp.vapen) return; sp.vapen = v; sp.byt = 0; sp.ladd = 0; sp.cd = 0.28; L.klick(); }
-  W.byt = byt;
+  W.byt = function (v) { byt(v); sp.cd = Math.max(sp.cd, 0.55); };      // när spelet byter vapen åt en går inget skott av misstag
   function ladda() { var v = VAPEN[sp.vapen]; if (v.narstrid || sp.ladd > 0 || sp.mag[sp.vapen] >= v.mag || sp.res[sp.vapen] <= 0) return; sp.ladd = v.ladd; L.ladda(); }
   function skjut() {
     var n = sp.vapen, v = VAPEN[n], cy, sy, cp, i;

@@ -90,11 +90,11 @@ function visaForord(del1) {
     'You have not played the engine room yet, so the pilot reckons on arrival at 04.37. The time you lose in the bends is added.';
   ruta('<div class="mh-dag">' + M.namn + ' · ' + M.datum + '</div><h2 style="border:0;margin:6px 0">The journey downriver</h2>' +
     '<p class="mh-text">' + M.hist + '</p>' +
-    '<ul><li><b>Lay the lines.</b> Drag the rings on each ship\'s line. The paddle steamers turn sluggishly, so the lines cannot be laid just anyhow, and they cross one another.</li>' +
+    '<details class="rs-ord"><summary>How to steer</summary><ul><li><b>Lay the lines.</b> Drag the rings on each ship\'s line. The paddle steamers turn sluggishly, so the lines cannot be laid just anyhow, and they cross one another.</li>' +
     '<li><b>Control the speed with the telegraph.</b> Slow, Half or Full. The bell rings in the engine room, but the paddle wheels take their time. The needle shows the speed the ship actually has. Stop and Astern are locked, and why you will hear aboard the Tacuarí.</li>' +
     '<li><b>The current carries you.</b> Downstream a ship must go faster than the current to be able to steer. If the speed falls too low it slides towards the outer bank in the bends.</li>' +
     '<li><b>Turning points.</b> In the loops you lay only the first half of the line. The rest you lay when the ship reaches the turning point.</li>' +
-    '<li><b>Avoid collisions.</b> A square collision stops the attack. Lighter knocks damage paddle wheels, rudders or guns, and that damage carries over into the battle.</li></ul>' +
+    '<li><b>Avoid collisions.</b> A square collision stops the attack. Lighter knocks damage paddle wheels, rudders or guns, and that damage carries over into the battle.</li></ul></details>' +
     '<p class="m-liten">' + a1 + ' Difficulty: ' + ['Easy', 'Normal', 'Hard'][resa.niva] + ', ' + resa.krokar.length + ' bends. Easy has 3 bends, Normal 5 and Hard 6. Harder levels also release more ships at once and show less of the future.</p>' +
     '<button class="knapp gron" data-rs="samtal">Aboard the Tacuarí ›</button><button class="knapp" data-rs="ut">To the war</button>');
 }

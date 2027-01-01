@@ -31,7 +31,7 @@ Mo.Saga = function (def) {
     if (g.i < st.length - 1) h += '<button class="mo-b sg-fram" data-sg="fram">Seguir ›</button>';
     else g.val.forEach(function (v, k) { h += '<button class="mo-b' + (v.gron ? ' gron' : '') + '" data-sg="val" data-k="' + k + '">' + U.esc(v.t) + (v.liten ? '<small>' + U.esc(typeof v.liten === 'function' ? v.liten(g.S, M) : v.liten) + '</small>' : '') + '</button>'; });
     M.dom(h + '</div>');
-    var r = M.under.querySelector('.sg-ruta'); if (r) r.scrollTop = r.scrollHeight;
+    var r = M.under.querySelector('.sg-ruta'); if (r) { var P = r.querySelectorAll('.sg-text p'), ny = P[P.length - 1]; r.scrollTop = 0; r.scrollTop = Math.min(r.scrollHeight - r.clientHeight, ny ? ny.getBoundingClientRect().top - r.getBoundingClientRect().top - 10 : 0); }      // det som just kom till syns från början
   }
   function ga(M, id) {
     var g = M.sg; g.nod = id; g.i = 0; g.tNod = 0; g.tRad = 0; g.steg++;

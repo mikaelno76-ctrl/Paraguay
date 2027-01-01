@@ -101,7 +101,7 @@ Mo.spel.passagen = function (opt) {
     S.kanoner.forEach(function (k) { k.ladd = Math.max(0, k.ladd - dt); k.nere = Math.max(0, k.nere - dt); k.rek = Math.max(0, k.rek - dt * 3); });
     var vidKedjan = 0;
     S.par.forEach(function (p) {
-      if (p.fas === 'vantar') { if (S.t >= p.start) p.fas = 'kommer'; else return; }
+      if (p.fas === 'vantar') { if (S.t >= p.start) { p.fas = 'kommer'; if (p.i === 0) p.x = Math.max(p.x, vx0 - 260); } else return; }      // det första skeppet kommer strax, även på en smal skärm
       if (p.fas === 'borta') return;
       p.stun = Math.max(0, p.stun - dt); p.skydd = Math.max(0, p.skydd - dt); p.vila = Math.max(0, p.vila - dt); p.anga = Math.min(1, p.anga + P.angaUpp * dt); p.skada = Math.max(0, p.skada - P.lak * dt); p.gnista += dt;
       var surrad = !p.los;
@@ -269,7 +269,7 @@ Mo.spel.passagen = function (opt) {
     id: 'passagen', titel: 'Passagen vid Humaitá', liggande: true,
     intro: ['Natten till den 19 februari 1868. Sex brasilianska pansarfartyg går uppför floden, två och två: ett pansarskepp med en monitor surrad bakom sig. Du har befälet över strandbatterierna.', 'Kulorna studsar mot pansaret. Sikta på det som inte är pansar, och håll dem kvar framför kedjan tills det ljusnar.'],
     hjalp: [{ finger: 'Tryck på floden för att skjuta dit. Kulan är på väg en stund, så sikta framför ett skepp som rör sig.', mus: 'Musen eller pilarna siktar. Vänster knapp eller mellanslag skjuter, och höger knapp skickar upp en lysraket. Sikta framför ett skepp som rör sig.' }, 'Skjut av <b>båda trossarna</b>, så driver monitorn bort. Varje tross tål en träff och går av på den andra.', '<b>Skorstenen</b> tar ångan ur skeppet. <b>Styrhytten</b> får det att tappa kursen. En <b>lucka som lyser</b> ska just skjuta: träffa den först.', 'Nio träffar på de svaga punkterna i tät följd får ett pansarskepp att backa. Skadorna lagas om du låter skeppet vara.', 'Det är natt. Du ser skeppen när kanonerna blixtrar, eller när du skjuter upp en lysraket.' + diagram()],
-    init: function (m) { M = m; nytt(m); kamera(m); m.dom('<div style="display:flex;justify-content:flex-end"><button class="mo-b" data-a="raket" style="min-width:150px">🎆 Lysraket (2)</button></div>'); knapp = m.under.querySelector('button'); knapp.onclick = function () { m.ljud.start(); raket(); }; raketKnapp(); },
+    init: function (m) { M = m; nytt(m); kamera(m); m.dom('<div style="display:flex;justify-content:flex-end"><button class="mo-b" data-a="raket" style="min-width:150px;' + (m.H < 520 ? 'position:fixed;right:max(10px,env(safe-area-inset-right));top:58px' : '') + '">🎆 Lysraket (2)</button></div>'); knapp = m.under.querySelector('button'); knapp.onclick = function () { m.ljud.start(); raket(); }; raketKnapp(); },
     storlek: function (m) { kamera(m); },
     borja: function (m) { m.ljud.slinga('flod', 420, 0.5, 'lowpass'); m.ljud.styrka('flod', 0.05, 1.5); },
     steg: steg, rita: rita, sikte: true,

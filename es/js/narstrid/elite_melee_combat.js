@@ -502,7 +502,7 @@ window.EliteMelee = window.EliteMelee || {};
             this.enemy.hp = 0;
             this.slowMoTimer = 0.5; this.slowMoFactor = 0.3;
             this.cinemaBanner = '💀 ¡ACÁBALO!';
-            this.cinemaSubBanner = 'Toca X (💀 Liquidar) para terminar; si no, se desploma solo';
+            this.cinemaSubBanner = window.STYR ? window.STYR.text({ finger: 'Toca la calavera para rematarlo; si no, se desploma solo', mus: 'El botón izquierdo del ratón lo remata; si no, se desploma solo', pad: 'A lo remata; si no, se desploma solo' }) : '';
             this.speakLine && this.speakLine('¡Acábalo!', 'es-ES', 0.4, 0.8);
             this.updateTopBars();
         },
