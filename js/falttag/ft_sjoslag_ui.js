@@ -11,7 +11,7 @@ function klamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 var TEST = /[?&]test=1/.test(location.search);
 var B = null, duk, c, DPR = 1, cw = 0, ch = 0, cam = { x: 0, y: 0, z: 0.5 }, fit = 0.2, folj = true, manuell = -100;
-var tid = 0, sistT = 0, loop = 0, paus = false, snabb = false, terr = null, spar = {}, rok = [], fx = [], strom = [], skak = 0, toastT = 0, prat = [];
+var tid = 0, sistT = 0, loop = 0, paus = false, snabb = false, terr = null, spar = {}, rok = [], fx = [], strom = [], skak = 0, toastT = 0, prat = [], ropKo = [], ropSist = {};
 var aiText = '', aiTimer = 0, aiFlyg = false, aiPaus = 0, aiForra = '', aiLogg = [], aiSamtycke = false, rostObj = null, panelTick = 0;
 var planOppen = false, valt = null, planen = [];
 var ljudPa = (function () { try { return localStorage.getItem('falttag_resa_ljud') !== 'av'; } catch (e) { return true; } })();
@@ -53,7 +53,7 @@ function namnskylt() {
 SU.ovning = function (o) {
   ov = o; ovS = {}; S.byKarta(S.KARTA_BUKT);
   B = S.nyOvning({ seed: TEST ? 4242 : undefined }); B.kalla = 'ovning';
-  spar = {}; rok = []; fx = []; prat = []; aiLogg = []; aiForra = ''; aiTimer = 0; folj = true; manuell = -100; paus = false; snabb = false; resultatVisat = false;
+  spar = {}; rok = []; fx = []; prat = []; ropKo = []; ropSist = {}; aiLogg = []; aiForra = ''; aiTimer = 0; folj = true; manuell = -100; paus = false; snabb = false; resultatVisat = false;
   B.skepp.forEach(function (s) { spar[s.id] = []; });
   if (FT.UI && FT.UI.visa) FT.UI.visa('s-sjo'); else $('s-sjo').style.display = '';
   planLage(false); storlek(); terr = byggTerrang(); byggStrom(); kameraTac(true); namnskylt();
@@ -115,7 +115,7 @@ SU.starta = function (opt) {
   var resa = opt.resa !== undefined ? opt.resa : las('falttag_riachuelo_resa'), del1 = opt.del1 !== undefined ? opt.del1 : las('falttag_riachuelo_maskin');
   B = opt.slag ? S.nyttSlag(opt.slag, { seed: opt.seed != null ? opt.seed : (TEST ? 4242 : undefined), forra: opt.forra !== undefined ? opt.forra : las('falttag_riachuelo_slag'), pansar: opt.pansar }) : S.nytt({ seed: opt.seed != null ? opt.seed : (TEST ? 4242 : undefined), resa: resa, del1: del1 });
   B.maskin = opt.slag ? null : del1; B.kalla = resa ? 'resa' : del1 ? 'del1' : 'ingen';
-  spar = {}; rok = []; fx = []; prat = []; aiLogg = []; aiForra = ''; aiTimer = 0; folj = true; manuell = -100; paus = false;
+  spar = {}; rok = []; fx = []; prat = []; ropKo = []; ropSist = {}; aiLogg = []; aiForra = ''; aiTimer = 0; folj = true; manuell = -100; paus = false;
   B.skepp.forEach(function (s) { spar[s.id] = []; });
   if (FT.UI && FT.UI.visa) FT.UI.visa('s-sjo'); else $('s-sjo').style.display = '';
   if (FT.SjoKanon) FT.SjoKanon.avbryt(); valt = null;
@@ -411,8 +411,12 @@ function rita() {
   upptagna = [];
   if (tac && S.aktiv(tac)) { var ts = W(tac.x, tac.y); etikett((B.ovning ? '' : '★ ') + tac.namn + ' · ' + S.ORD[tac.ord], ts[0], ts[1] + tac.f.B * 0.7 * z + 12, '#f2c94c', true, B.ovning ? null : tac.hp); }
   B.skepp.forEach(function (sk) { if (sk.spelare || sk.status === 'flytt' || sk.status === 'sjunken') return; var s = W(sk.x, sk.y); if (s[0] < -30 || s[0] > cw + 30 || s[1] < -30 || s[1] > ch + 30) return; var br = sk.sida === 'br'; var txt = sk.kort + (sk.erovrad ? ' (erövrad)' : sk.status === 'sjunker' ? ' (sjunker)' : sk.status === 'grund' ? ' (grund)' : sk.ankrad ? ' ⚓' : ''); etikett(txt, s[0], s[1] + sk.f.B * 0.7 * z + 12, br && !sk.erovrad ? '#7fd08a' : '#e8c070', false, B.ovning || !S.aktiv(sk) ? null : sk.hp); });
-  prat = prat.filter(function (p) { return tid - p.t < 7; });
-  prat.forEach(function (p, i) { var sk = S.hitta(B, p.id); if (!sk) return; var s = W(sk.x, sk.y); bubbla(p.text, s[0], s[1] - sk.f.B * 0.6 * z - 18 - i * 4); });
+  prat = prat.filter(function (p) { return tid - p.t < (p.liv || 7); });
+  prat.forEach(function (p, i) {
+    var sk = S.hitta(B, p.id); if (!sk) return; var s = W(sk.x, sk.y), y = s[1] - sk.f.B * 0.6 * z - 18 - i * 4, el = $('sj-toast');
+    if (p.sv && el.offsetHeight && +getComputedStyle(el).opacity > 0.03) y = Math.min(y, el.getBoundingClientRect().top - duk.getBoundingClientRect().top - 8);      // ovanför meddelandet, inte bakom det
+    bubbla(p.text, s[0], y, p.sv);
+  });
   minikarta();
   g.setTransform(1, 0, 0, 1, 0, 0);
 }
@@ -450,7 +454,13 @@ function ritaPlan() {
   var m = z > 0.5 ? 200 : 500, sx = cw - 66 - m * z, sy = ch - 18; g.strokeStyle = '#f0e6c4'; g.lineWidth = 2; g.beginPath(); g.moveTo(sx, sy - 4); g.lineTo(sx, sy); g.lineTo(sx + m * z, sy); g.lineTo(sx + m * z, sy - 4); g.stroke(); skrift(m + ' m', sx + m * z / 2, sy - 6, '11px Arial', '#f0e6c4');
   if (cam.z > fit * 1.1) minikarta(ch - 8);
 }
-function bubbla(t, x, y) { var g = c; g.font = '11px Arial'; var ord = t.split(' '), rader = [], rad = ''; ord.forEach(function (w) { if ((rad + ' ' + w).length > 28) { rader.push(rad); rad = w; } else rad = rad ? rad + ' ' + w : w; }); if (rad) rader.push(rad); var w2 = Math.max.apply(null, rader.map(function (r) { return g.measureText(r).width; })) + 12, h = rader.length * 13 + 6; x = klamp(x, w2 / 2 + 4, cw - w2 / 2 - 4); y = klamp(y, h + 4, ch - 4); g.fillStyle = 'rgba(250,244,226,0.93)'; g.beginPath(); if (g.roundRect) g.roundRect(x - w2 / 2, y - h, w2, h, 6); else g.rect(x - w2 / 2, y - h, w2, h); g.fill(); g.fillStyle = '#2a1f10'; g.textAlign = 'center'; rader.forEach(function (r, i) { g.fillText(r, x, y - h + 15 + i * 13); }); }
+function bubbla(t, x, y, sv) {      // sv: översättning under ett rop på ett annat språk
+  var g = c; function bryt(t2, f, n) { g.font = f; var ut = [], rad = ''; t2.split(' ').forEach(function (w) { if (rad && (rad + ' ' + w).length > n) { ut.push(rad); rad = w; } else rad = rad ? rad + ' ' + w : w; }); if (rad) ut.push(rad); return ut.map(function (r) { return { t: r, f: f, w: g.measureText(r).width }; }); }
+  var rader = bryt(t, (sv ? 'bold ' : '') + '11px Arial', 28), nt = rader.length; if (sv) rader = rader.concat(bryt(sv, 'italic 11px Arial', 30));
+  var w2 = Math.max.apply(null, rader.map(function (r) { return r.w; })) + 12, h = rader.length * 13 + 6; x = klamp(x, w2 / 2 + 4, cw - w2 / 2 - 4); y = klamp(y, h + 4, ch - 4);
+  g.fillStyle = sv ? 'rgba(226,240,220,0.95)' : 'rgba(250,244,226,0.93)'; g.beginPath(); if (g.roundRect) g.roundRect(x - w2 / 2, y - h, w2, h, 6); else g.rect(x - w2 / 2, y - h, w2, h); g.fill(); if (sv) { g.strokeStyle = '#2e7a3c'; g.lineWidth = 1.2; g.stroke(); }
+  g.textAlign = 'center'; rader.forEach(function (r, i) { g.font = r.f; g.fillStyle = i < nt ? '#1c2a14' : '#4c5a40'; if (!sv) g.fillStyle = '#2a1f10'; g.fillText(r.t, x, y - h + 15 + i * 13); });
+}
 function minikarta(nere) {
   var g = c, b = S.KARTA.box, mw = Math.min(170, cw * 0.32), mh = mw * (b.y1 - b.y0) / (b.x1 - b.x0), x0 = 8, y0 = nere ? nere - mh : 8, sx = mw / (b.x1 - b.x0);
   g.fillStyle = 'rgba(10,12,8,0.7)'; g.fillRect(x0 - 2, y0 - 2, mw + 4, mh + 4);
@@ -521,7 +531,7 @@ function ramSteg(dtv) {
   if (kor) {
     var spel = dtv * S.TIDSSKALA * (snabb ? 2 : 1), n = Math.ceil(spel / 0.1);
     for (var i = 0; i < n && B.fas === 'strid'; i++) S.steg(B, spel / n);
-    hantera();
+    hantera(); ropSteg();
     if (B.kanon) { B.kanon.spelT += dtv; var km = S.kanonDags(B); if (km) tillKanonen(km); }
     if (B.doktrin === 'ai' && aiSamtycke) { if (aiPaus > 0) aiPaus -= dtv; else { aiTimer += dtv; if (aiTimer >= 15) anropaAI(false); } }
     if (B.fas === 'slut') setTimeout(visaResultat, 1500);
@@ -565,11 +575,39 @@ function rop(e) {
   else if (t === 'barroso') { id = 'sjo_barroso'; v = 600; }
   if (id) FT.Tal.spela(id, { vanta: v, inteOver: t !== 'barroso' && t !== 'erovrad' });
 }
+// De andra skeppen: brasilianska befäl och matroser ropar på portugisiska. Ropet syns som en bubbla vid skeppet, med översättning under, och hörs om det är inspelat.
+var LARMROP = [[0.6, 'sjo_pt_vakt'], [3.4, 'sjo_pt_kojer'], [6.2, 'sjo_pt_stovlar'], [8.6, 'sjo_pt_barfota'], [24, 'sjo_pt_anga'], [60, 'sjo_pt_eld']];
+function portug(id, skepp, vanta) {
+  if (B.ovning || ropSist[id] != null && tid - ropSist[id] < (vanta || 60)) return;
+  var r = FT.TAL && FT.TAL.rad(id), t = S.spelare(B), l = B.skepp.filter(function (s) { return s.sida === 'br' && !s.erovrad && S.aktiv(s); }); if (!r) return;
+  var s = skepp && S.hitta(B, skepp) || l.sort(function (a, b) { return Math.hypot(a.x - t.x, a.y - t.y) - Math.hypot(b.x - t.x, b.y - t.y); })[ropNr++ % Math.min(3, l.length || 1)]; if (!s) return;
+  ropSist[id] = tid; prat = prat.filter(function (p) { return !p.sv; }); prat.push({ id: s.id, text: r.text, sv: r.sv, t: tid, liv: 4.6 });      // ett rop i taget, så att de går att läsa
+  if (FT.Tal && ljudPa) FT.Tal.spela(id, { inteOver: true, volym: Math.max(0.35, Math.min(1, 1.15 - Math.hypot(s.x - t.x, s.y - t.y) / 800)) });
+}
+var ropNr = 0;
+function portugOm(id, om, skepp, vanta) { ropKo.push({ t: tid + om, id: id, skepp: skepp, vanta: vanta }); }
+// Vad de andra ropar när något händer
+function ropBr(e) {
+  if (B.ovning) return; var t = e.typ, s = e.a && S.hitta(B, e.a);
+  if (t === 'larm') LARMROP.forEach(function (r) { portugOm(r[1], r[0], null, 9999); });
+  else if (t === 'loss') portug('sjo_pt_ankar', e.a, 9999);
+  else if (t === 'bredsida' && s && s.sida === 'br' && B.larmT != null && B.t - B.larmT > 70) portug('sjo_pt_eld', e.a, 110);
+  else if (t === 'bredsida' && s && s.sida === 'br' && B.slag) portug('sjo_pt_eld', e.a, 110);
+  else if (t === 'aentring') { portugOm('sjo_pt_yxor', 2.2, e.b, 45); portugOm('sjo_pt_flagga', 9, e.b, 9999); }
+  else if (t === 'traff' && s && s.sida === 'br' && s.hp < 0.55) portug('sjo_pt_lack', e.a, 70);
+  else if (t === 'barroso') portugOm('sjo_pt_barroso', 3.4, 'amazonas', 9999);
+  else if (t === 'erovrad') portug('sjo_pt_slut', e.b, 90);
+  else if (t === 'flytt' && e.sida === 'br') portug('sjo_pt_ner', e.a, 9999);
+}
+function ropSteg() {
+  if (B.fas === 'strid' && !B.ropat && !B.ovning) { B.ropat = true; if (!S.tyst(B)) { portugOm('sjo_pt_forut', 2, B.slag ? null : 'mearim', 9999); if (!B.slag) portugOm('sjo_pt_plikt', 8, 'amazonas', 9999); } }      // kommer ni i dagsljus ser de er på långt håll
+  ropKo = ropKo.filter(function (r) { if (tid < r.t) return true; portug(r.id, r.skepp, r.vanta); return false; });
+}
 function hantera() {
   var h = B.hand; B.hand = [];
   h.forEach(function (e) {
     var t = e.typ;
-    rop(e);
+    rop(e); ropBr(e);
     if (t === 'bredsida' || t === 'pramskott' || t === 'batteri') {
       var n = e.n || (t === 'batteri' ? 5 : 1);
       fx.push({ typ: 'blixt', x: e.x, y: e.y, age: 0, liv: 0.3, r: 30 + n * 5 });
@@ -590,7 +628,7 @@ function hantera() {
     else if (t === 'aentringBryts' && e.avvisad) toast('Äntringen av ' + namn(e.b) + ' slås tillbaka.', 'ont');
     else if (t === 'sjunker') { for (var v = 0; v < 18; v++) fx.push({ typ: 'vrak', x: e.x + (Math.random() - 0.5) * 30, y: e.y + (Math.random() - 0.5) * 20, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2, age: 0, liv: 40 }); fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 3, str: 10 }); toast(e.chata ? 'En kanonpråm sjunker. Besättningen simmar mot stranden.' : namn(e.a) + ' tar in vatten och sjunker. Besättningen tar sig i land.', e.sida === 'py' ? 'ont' : ''); if (A) plaskljud(e.x, e.y); }
     else if (t === 'grund') { for (var gj = 0; gj < 6; gj++) fx.push({ typ: 'jord', x: e.x + (Math.random() - 0.5) * 16, y: e.y + (Math.random() - 0.5) * 16, age: 0, liv: 3 }); if (e.permanent) toast(namn(e.a) + ' går på grund i full fart och sitter fast!'); else if (e.a === (B.spelareId || 'tacuari')) toast(namn(e.a) + ' går på grund! Backa loss när det går.', 'ont'); }
-    else if (t === 'larm') { toast('Larm! Trummorna går ombord på brasilianarna, och eldarna kastar in ved. Ni har ungefär tre minuter.', 'ont'); klocka(4, 0); }
+    else if (t === 'larm') { toast('Larm! Trummorna går ombord på brasilianarna, och eldarna kastar in ved. Ni har ungefär tre minuter.', 'ont'); klocka(6, 0); if (FT.Ljud && FT.Ljud.trumma && ljudPa && !TEST) { FT.Ljud.trumma(); setTimeout(FT.Ljud.trumma, 900); setTimeout(FT.Ljud.trumma, 1800); } }
     else if (t === 'loss') { if (synlig(e.x, e.y) || e.a === 'amazonas') toast(namn(e.a) + ' lättar ankar.'); }
     else if (t === 'barroso') { toast('Barroso på Amazonas sätter full fart. Han tänker ramma!', 'ont'); klocka(2, 0); }
     else if (t === 'flytt') { if (e.sida === 'br') toast(namn(e.a) + ' drar sig tillbaka nedströms.'); }

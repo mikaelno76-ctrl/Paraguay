@@ -170,6 +170,8 @@ Datorspelare (`test/resa/sim2.js` i arbetsmappen):
 
 I gryningen (1) vann datorn lysande 6 av 24, och i dagsljus (0) 2 av 24. De två är oförändrade.
 
+**De andra ropar också.** När larmet går, och vid äntring, bredsidor och träffar, ropar brasilianska befäl och matroser på portugisiska (`portug` i `ft_sjoslag_ui.js`). Ropet står i en bubbla vid skeppet med översättning under, ett i taget. Raderna heter `sjo_pt_…` i `ft_tal_data.js` och är inte inspelade än: [ROSTMANUS_brasilianarna.md](ROSTMANUS_brasilianarna.md).
+
 **Det syns också:** maskinrummet säger hur ljust det blir när ni är framme och säger till när det ändras, och resultatet har en ruta om vad det betyder i slaget. Planen före slaget börjar med maskinrummet, krökarna och ankomsten. Under slaget räknar en rad ner till att fienden får upp ångan. Efteråt står det vad natten gav, och kom ni sent går det att spela om natten därifrån.
 
 Besättningarna ror ut från lägret under slaget. Skador på fartygen och förlorade pråmar följer med från resan, och Yberá är med om hon klarade maskinrummet. Utan sparade resultat börjar slaget med överraskning 1.

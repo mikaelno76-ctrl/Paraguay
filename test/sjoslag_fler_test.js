@@ -28,6 +28,13 @@ ok(forst(A) > forst(C) + 200, 'kommer ni i mörkret ligger fienden kvar för ank
   ok(!S.tyst(ny(1)) && !S.tyst(ny(0)), 'i gryningen och i dagsljus är ingen tyst'); var GG = S.nyttSlag('goya', { seed: 5 }); S.starta(GG); ok(!S.tyst(GG), 'Goya börjar med strid');
 })();
 
+// ── ropen på portugisiska: varje rop som sjöslaget spelar finns i manuset, med översättning och roll ──
+(function () {
+  require(path.join(J, 'ft_tal_data.js')); var T = globalThis.FT.TAL, kod = require('fs').readFileSync(path.join(J, 'ft_sjoslag_ui.js'), 'utf8'), ids = {}; (kod.match(/sjo_pt_[a-z]+/g) || []).forEach(function (i) { ids[i] = 1; });
+  var rader = T.rader.filter(function (r) { return /^sjo_pt_/.test(r.id); }); ok(Object.keys(ids).length === 15 && rader.length === 15 && rader.every(function (r) { return ids[r.id] && r.sprak === 'pt' && r.sv && T.roller[r.roll]; }), 'femton rop, alla med text, översättning och roll');
+  ok(rader.every(function (r) { return !/macac/i.test(r.text); }), 'inga öknamn ur kriget');
+})();
+
 // ── Goya: bytena från Riachuelo är med ──
 var R = { grad: 'seger', py: { kvar: ['Tacuarí', 'Paraguarí', 'Ygureí'], sankta: ['Jejuí'] }, br: { erovrade: ['Belmonte', 'Mearim'], kvar: [], flydda: ['Amazonas'], sankta: [] } }, B = S.nyttSlag('goya', { seed: 5, forra: R }), N = S.nyttSlag('goya', { seed: 5 });
 ok(B.skepp.filter(function (s) { return s.fangad && s.sida === 'py'; }).length === 2 && !B.skepp.some(function (s) { return s.sida === 'br' && /belmonte|mearim/.test(s.id); }), 'skeppen du tog vid Riachuelo seglar i din linje och inte i deras'); ok(N.skepp.length > 6 && S.nyttSlag('goya', { seed: 5, forra: { grad: 'seger' } }).skepp.length > 6, 'en gammal eller trasig sparning stoppar inte slaget');
