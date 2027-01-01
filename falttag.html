@@ -81,6 +81,12 @@
   .ruta .knapp { display: block; width: 100%; margin: 8px 0 0; }
   /* långa rutor: den gröna knappen syns hela tiden */
   .ruta > .knapp.gron { position: sticky; bottom: -6px; z-index: 1; min-height: 50px; box-shadow: 0 -10px 16px 4px #2a2012; }
+  .up-val { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-top: 12px; }
+  .up-v { text-align: left; font: inherit; color: #efe3c8; background: #3a2c18; border: 1px solid #7a6238; border-radius: 8px; padding: 10px 12px; min-height: 56px; cursor: pointer; }
+  .up-v b { display: block; margin-bottom: 3px; } .up-v span { font-size: 14px; line-height: 1.35; color: #d8c9a6; } .up-v[aria-pressed="true"] { background: #4c5a2c; border-color: #b9d27a; } .up-v[aria-pressed="true"] b::before { content: '✓ '; } .up-v:disabled { opacity: .5; cursor: default; }
+  #uppehall .knapp:disabled { background: #3b3a2c; border-color: #6b6748; color: #b9b394; cursor: default; } #uppehall .up-val { gap: 6px; } #uppehall .up-v { padding: 8px 12px; }
+  #uppehall h2 { margin-top: 0; } #uppehall p { margin: 0 0 8px; line-height: 1.35; }
+  @media (max-height: 520px) and (min-width: 700px) { #uppehall .ruta { max-width: 900px; display: grid; grid-template-columns: 1fr 1.15fr; column-gap: 18px; align-items: start; padding: 10px 16px; } #uppehall h2, #uppehall .knapp { grid-column: 1 / -1; } #uppehall h2 { margin-bottom: 8px; } #uppehall p { font-size: 14.5px; } #uppehall .up-val { margin-top: 0; grid-template-columns: 1fr; gap: 6px; } #uppehall .up-v { padding: 6px 10px; min-height: 48px; } #uppehall .up-v span { font-size: 13.5px; } }
   .ruta ul { padding-left: 20px; margin: 8px 0; }
   .ruta li { margin: 6px 0; line-height: 1.4; font-size: 14.5px; }
   #r-grad { font-size: 34px; margin: 4px 0 10px; border: 0; }

@@ -6,7 +6,7 @@ Förebilden är Panzer General: man väljer inte fritt var man slåss, utan spel
 
 ## Läget just nu (december 2026)
 
-Spelbart: **Estero Bellaco** (2 maj 1866), **Första Tuyutí** (24 maj 1866), **Curupayty** (22 september 1866), **Ytororó** (6 december 1868), **Avay** (11 december 1868) och de hypotetiska **Driv dem i floden** (Paso de la Patria, öppnas av lysande seger vid Tuyutí) och **Fällan vid Villeta** (december 1868, öppnas av seger vid Ytororó).
+Spelbart: **Estero Bellaco** (2 maj 1866), **Första Tuyutí** (24 maj 1866), **Curupayty** (22 september 1866), **Ytororó** (6 december 1868), **Avay** (11 december 1868), **Lomas Valentinas** (21–27 december 1868) och de hypotetiska **Driv dem i floden** (Paso de la Patria, öppnas av lysande seger vid Tuyutí) och **Fällan vid Villeta** (december 1868, öppnas av seger vid Ytororó).
 
 Dessutom spelbart: **Ilmarschen mot Paysandú** (logistikmarschen) och **Riachuelo** i tre delar.
 
@@ -322,6 +322,34 @@ Hundra slag per ruta på normal nivå, datorn på båda sidor efter den bästa a
 | Tre förband, 7 omgångar | 9/35/56/0 | 49/32/19/0 | 55/17/28/0 |
 
 **Verkligheten bakom:** drygt 5 000 man och 18 kanoner mot knappt 19 000 och 26. Ösregnet, bajonettstriden, Osórios skottskada i käken och ryttarna som möttes bakom höjden är belagda. Andrade Neves red mot den ena flygeln och João Manuel Mena Barreto mot den andra. Bara en liten skara kom undan; källorna säger mellan femtio och hundra. Också Minié-gevären hade papperspatroner och var inte regnsäkra, men det räknar spelet inte med. Förbandsnummer, kärrorna och terrängen är förenklade.
+
+## Lomas Valentinas
+
+`FT.SCEN.lomas`, 21–27 december 1868. López högkvarter ligger på kullen Itá Ybaté. Spelaren ska hålla högkvarteret i tolv turer. Norra graven och vägen genom Potrero Mármol räknas också.
+
+- **Dagarna** (`dagar`): tur 1–5 är den 21 december, tur 6–7 juldagen, tur 8–12 den 27. Datumet står bredvid turen.
+- **De som kom undan vid Avay** (`veteraner`, `K.franAvay` i `ft_krig.js`) står med i linjen med den styrka de hade kvar, plus två för de tio dagarna emellan. Har de patroner kvar till gevären från Cerrito följer de med. Kärrorna med sårade blir en liten trupp läkta. Kom ingen undan får spelaren bara Caballeros skara av ryttare, som i verkligheten. Resultatet sparas som `S.mom.avay.kvar`.
+- **Uppehållet** (`uppehall`) kommer inför tur 6. Slaget stannar (`G.paus`), ett kort berättar om brevet på julafton, och spelaren väljer två av fyra saker: skicka iväg pojkarna och de sårade (kostar en bataljon, ger Folkets stöd 1), gräv (en nivå djupare skansar resten av slaget, `G.djupt`), hämta kanonerna mellan linjerna eller håll vägen österut. `FT.uppehall(G, val)` ställer upp båda sidor på nytt.
+- **Bombardemanget** (`bomb`) kommer när de allierade drar i tur 6. Det träffar allt inom sex rutor från högkvarteret, och den som har grävt klarar sig bäst.
+- **Vägen österut** är ett eget mål: är den tagen kan ingen fylla på ammunition.
+- **Betyget:** lysande om alla tre målen hålls och minst 45 % av styrkan är kvar, seger om högkvarteret och ett mål till hålls, taktisk om bara högkvarteret hålls eller om vägen är öppen när det faller, annars nederlag. Två turer i följd utan högkvarteret avslutar slaget.
+
+Pojkarna från Cerro León är historia, och de nämns. De blir aldrig ett förband som spelaren flyttar.
+
+Prova i fritt spel med knappen i genomgången, eller med `?slag=lomas&gevar=1`.
+
+Hundra slag per ruta på normal nivå, datorn på båda sidor, med reserver som tar tomma mål (lysande/seger/taktisk/nederlag). En människa kan vara både bättre och sämre:
+
+| Från Avay | Gräv och kanonerna | Pojkarna och gräv | Vägen och gräv |
+|---|---|---|---|
+| Bara Caballeros skara | 1/10/29/60 | 0/3/23/74 | 1/11/27/61 |
+| Fyra förband | 0/46/46/8 | 1/39/50/10 | 2/46/43/9 |
+| Sju förband | 3/62/35/0 | 1/61/37/1 | 10/64/26/0 |
+| Nio förband | 0/76/24/0 | 2/65/33/0 | 14/70/16/0 |
+
+Lysande seger kräver att vägen i öster hålls också. Där måste spelaren oftast själv sätta in reserver, och det gör datorn sällan.
+
+**Verkligheten bakom:** Caxias kom från Villeta med omkring 25 000 man och stormade klockan tre den 21 december. Caballero och Valois Rivarola återställde linjen med livvakten. Brevet på julafton gav tolv timmar, och López sade nej. Den 25 sköt 46 kanoner, och den 27 gick argentinarna över Pikysyry och ledde sista anfallet. López red iväg och blev inte förföljd. Angostura gav sig den 30. Samma dag som den första stormningen sköts Benigno López, Vicente Barrios och biskop Palacios på order av López. Att de allierade står kvar norr om kullen under uppehållet, att kanonerna går att hämta och att pojkarna går att skicka iväg är spelets påhitt. Förbandsnummer och terräng är förenklade.
 
 ## Kriget: trädet som knyter ihop allt
 

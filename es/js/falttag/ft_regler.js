@@ -138,7 +138,7 @@ FT.nytt = function (scen, opt) {
 FT.maxEnt = function (G, u) {
   var t = FT.terr(G, u.q, u.r);
   if (t.bog || !land(u)) return 0;
-  return (t.ent || 0) + (u.T.kl === 'cav' ? 1 : 2);
+  return (t.ent || 0) + (u.T.kl === 'cav' ? 1 : 2) + (G.djupt === u.sida ? 1 : 0);      // G.djupt: den sida som har fått några dagar på sig att gräva
 };
 
 FT.nyEnhet = function (G, s) {
@@ -491,14 +491,16 @@ FT.slutaTur = function (G) {
   var ev = [], s = G.sida, nasta = andra(s), helTur = nasta === G.forst;
   // Vägen ut (scen.utgang): egna förband som står där när turen är slut är undan, och är inte förlorade
   var ug = G.scen.utgang;
-  if (ug && s === ug.sida) { var borta = G.enh.filter(function (u) { return u.alive && u.sida === s && ug.rutor.some(function (p) { return p[0] === u.q && p[1] === u.r; }); }); borta.forEach(function (u) { u.alive = false; u.ute = true; G.at[u.r * G.W + u.q] = null; G.ute.push({ namn: u.namn, str: u.str, typ: u.typ }); }); if (borta.length) { FT.synfalt(G); ev.push({ t: 'ute', ids: borta.map(function (u) { return u.id; }) }); } }
+  if (ug && s === ug.sida) { var borta = G.enh.filter(function (u) { return u.alive && u.sida === s && ug.rutor.some(function (p) { return p[0] === u.q && p[1] === u.r; }); }); borta.forEach(function (u) { u.alive = false; u.ute = true; G.at[u.r * G.W + u.q] = null; G.ute.push({ namn: u.namn, str: u.str, typ: u.typ, ammo: u.ammo }); }); if (borta.length) { FT.synfalt(G); ev.push({ t: 'ute', ids: borta.map(function (u) { return u.id; }) }); } }
   if (helTur && G.scen.rakna && G.mal.some(function (m) { return m.id === G.scen.rakna && m.agare === G.spelare; })) G.hallt++;      // hur många turer målet har hållits
   G.enh.forEach(function (u) { if (!u.alive) return; if (u.sida === s && !u.moved) u.ent = Math.min(FT.maxEnt(G, u), u.ent + 1); u.supp = 0; });
   G.angra = null;
   var g = FT.dom(G, helTur);
   if (g) { G.over = { grad: g, tur: G.tur }; ev.push({ t: 'slut', grad: g }); return ev; }
   if (helTur) G.enh.forEach(function (u) { if (!u.alive || !u.T.rep || !u.skjutit) return; u.skjutit = false; u.ammo--; if (u.ammo <= 0) { u.typ = 'inf_py'; u.T = FT.TYP.inf_py; u.ammo = 2; ev.push({ t: 'slutskjutet', id: u.id }); } });      // är patronerna slut tar de upp musköterna igen
-  if (helTur) { G.tur++; if (G.scen.vader && G.scen.vader[G.tur]) { G.vader = G.scen.vader[G.tur]; if (G.vader === 'regn' && G.scen.lerigt) G.lera = true; ev.push({ t: 'vader', vader: G.vader }); } }
+  if (helTur && G.scen.efterTur) G.scen.efterTur(G);
+  if (helTur) { G.tur++; if (G.scen.uppehall && G.tur === G.scen.uppehall.tur) { G.paus = true; ev.push({ t: 'uppehall' }); }      // några dagar utan strid mitt i slaget: kortet med valen visas, och FT.uppehall avgör
+  if (G.scen.vader && G.scen.vader[G.tur]) { G.vader = G.scen.vader[G.tur]; if (G.vader === 'regn' && G.scen.lerigt) G.lera = true; ev.push({ t: 'vader', vader: G.vader }); } }
   G.sida = nasta;
   G.enh.forEach(function (u) { if (u.sida === s) u.ligger = false; if (u.sida === nasta) { u.moved = u.fired = u.ligger = !!u.nere; u.nere = false; u.skott2 = false; } });
   if (G.evak && G.evak.pa && nasta === G.spelare && G.tur >= G.evak.pa.tur) {      // tillbaka från fältsjukhuset, till platsen där truppen stod när slaget började
@@ -513,6 +515,11 @@ FT.slutaTur = function (G) {
     if (f.glod) G.glod = { sida: nasta, till: G.tur + f.glod.turer - 1, v: f.glod.v, namn: f.glod.namn };      // någon leder anfallet själv: hårdare stötar i några turer
     ev.push({ t: 'forst', sida: nasta, text: f.text, ids: ids, visa: f.visa, lang: !!f.glod, tal: f.tal });
   });
+  var bo = G.scen.bomb;      // bombardemanget: många kanoner på en gång, en enda gång. Den som har grävt ner sig klarar sig bäst.
+  if (bo && bo.tur === G.tur && nasta === bo.sida) {
+    var tr = []; G.enh.forEach(function (u) { if (!u.alive || u.sida === nasta || !land(u) || u.T.tross || (bo.runt && FT.dist(u.q, u.r, bo.runt[0], bo.runt[1]) > bo.runt[2])) return; var n = Math.max(0, Math.min(u.str - 1, Math.round(3.4 - 0.6 * u.ent - 0.4 * (FT.terr(G, u.q, u.r).cover || 0) + (G.rnd() - 0.5) * 1.6))); if (!n) return; u.str -= n; G.forlust[u.sida] += n; if (u.ent > 1) u.ent--; tr.push({ id: u.id, f: n }); });
+    ev.push({ t: 'bomb', text: bo.text, traff: tr });
+  }
   var fa = G.scen.farja;      // färjorna: varannan tur kommer en bataljon till, så länge landningsplatsen hålls och inget av spelarens fartyg ligger i vägen
   if (fa && nasta === fa.sida && G.tur >= fa.fran && (G.tur - fa.fran) % 2 === 0 && fa.enheter[(G.tur - fa.fran) / 2] && G.mal.some(function (m) { return m.id === fa.mal && m.agare === fa.sida; })) {
     var stopp = FT.farjaStopp(G); ev.push({ t: 'forst', sida: nasta, text: stopp ? fa.stopp : fa.text, ids: stopp ? [] : [FT.nyEnhet(G, fa.enheter[(G.tur - fa.fran) / 2]).id], visa: fa.mal });
@@ -521,6 +528,10 @@ FT.slutaTur = function (G) {
   ev.push({ t: 'tur', sida: nasta, tur: G.tur });
   return ev;
 };
+
+// Uppehållet (scen.uppehall): det spelaren valde att göra av dagarna. gor ändrar läget på kartan, och sedan går slaget vidare.
+FT.uppehall = function (G, valda) { if (!G.paus) return false; G.paus = false; G.uppehallVal = valda.slice(); G.scen.uppehall.gor(G, valda); G.angra = null; FT.synfalt(G); return true; };
+FT.stall = function (G, u, q, r, lyft) { if (!lyft) G.at[u.r * G.W + u.q] = null; var p = narmastFri(G, u, q, r); u.q = p[0]; u.r = p[1]; G.at[p[1] * G.W + p[0]] = u; };      // ställ ett förband på (eller bredvid) en ruta. lyft: det står redan utanför kartan
 
 // Ligger ett av motståndarens fartyg i färjornas väg (på leden eller rutan intill)?
 FT.farjaStopp = function (G) { var fa = G.scen.farja; return !!fa && G.enh.some(function (u) { return u.alive && u.sida !== fa.sida && !land(u) && fa.led.some(function (p) { return FT.dist(u.q, u.r, p[0], p[1]) <= 1; }); }); };

@@ -366,7 +366,7 @@ var CHM = [
   { id: 'maskin', namn: 'The steam launch Copihue', nod: ['riachuelo'] },
   { id: 'sjo', namn: 'The cotton sacks in the bay', nod: ['riachuelo'] },
   { id: 'tork', namn: 'The drying rack on the shore', nod: ['h_paysandu'] },
-  { id: 'slag', namn: 'The field exercise on Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta', 'avay'] },
+  { id: 'slag', namn: 'The field exercise on Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta', 'avay', 'lomas'] },
   { id: 'lakare', namn: 'Three beds at San Juan de Dios', nod: ['koleran'] },
   { id: 'kallare', namn: 'The cellar under La Moneda', upp: ['templet'] },
   { id: 'vakten', namn: 'Bloom against Mardones', upp: ['templet'] },

@@ -366,7 +366,7 @@ var CHM = [
   { id: 'maskin', namn: 'La lancha a vapor Copihue', nod: ['riachuelo'] },
   { id: 'sjo', namn: 'Los fardos de algodón en la bahía', nod: ['riachuelo'] },
   { id: 'tork', namn: 'El tendedero en la playa', nod: ['h_paysandu'] },
-  { id: 'slag', namn: 'La maniobra en Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta', 'avay'] },
+  { id: 'slag', namn: 'La maniobra en Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta', 'avay', 'lomas'] },
   { id: 'lakare', namn: 'Tres camas en San Juan de Dios', nod: ['koleran'] },
   { id: 'kallare', namn: 'El sótano de La Moneda', upp: ['templet'] },
   { id: 'vakten', namn: 'Bloom contra Mardones', upp: ['templet'] },

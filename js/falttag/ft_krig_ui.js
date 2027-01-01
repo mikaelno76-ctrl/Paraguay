@@ -366,7 +366,7 @@ var CHM = [
   { id: 'maskin', namn: 'Ångslupen Copihue', nod: ['riachuelo'] },
   { id: 'sjo', namn: 'Bomullssäckarna i bukten', nod: ['riachuelo'] },
   { id: 'tork', namn: 'Torkställningen på stranden', nod: ['h_paysandu'] },
-  { id: 'slag', namn: 'Fältövningen på Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta', 'avay'] },
+  { id: 'slag', namn: 'Fältövningen på Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta', 'avay', 'lomas'] },
   { id: 'lakare', namn: 'Tre sängar på San Juan de Dios', nod: ['koleran'] },
   { id: 'kallare', namn: 'Källaren under La Moneda', upp: ['templet'] },
   { id: 'vakten', namn: 'Bloom mot Mardones', upp: ['templet'] },

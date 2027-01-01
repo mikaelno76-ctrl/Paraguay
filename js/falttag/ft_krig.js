@@ -339,8 +339,9 @@ var N = [
     svar: 'Slaget går inte att vinna i vanlig mening. Målet är att få ut så många som möjligt söderut, och varje tur som höjden hålls räknas också. Det kan se ut på två sätt: utan gevären från Cerrito slår flintlåsen klick i regnet, och då är det bäst att gå tidigt. Med dem går det att stanna och hålla anfallet nere med eld, så länge patronerna räcker. Byggt.',
     efter: function (S, g, x, not) { var d = S.mom && S.mom.avay; if (d && d.ute) not.push(d.ute.length ? 'Undan från Avay: ' + d.ute.join(', ') + '.' : 'Nästan ingen kom undan från Avay.'); delete S.flag.spencer; },
     till: function () { return 'lomas'; } },
-  { id: 'lomas', akt: 3, typ: 'slag', hist: 'nederlag', namn: 'Lomas Valentinas', datum: '21–27 december 1868', ym: [1868, 12],
-    efter: function (S, g, x, not) { if (sg(g)) not.push('Högkvarteret håller. De allierade får ta Asunción gata för gata.'); },
+  { id: 'lomas', akt: 3, typ: 'slag', hist: 'nederlag', spel: 'slag', namn: 'Lomas Valentinas', datum: '21–27 december 1868', ym: [1868, 12],
+    svar: 'Förbanden som kom undan vid Avay står med i linjen, med den styrka de hade kvar, och lite till. Har de patroner kvar till gevären från Cerrito följer de med. Slaget har två stormningar, den 21 och den 27, och däremellan några dagar då spelaren hinner med två saker av fyra. Pojkarna från Cerro León nämns, för de fanns där, men de blir aldrig förband som spelaren flyttar. Byggt.',
+    efter: function (S, g, x, not) { var d = S.mom && S.mom.lomas; if (d && d.val && d.val.indexOf('pojkar') >= 0) poang(S, 'folk', 1, not, 'pojkarna och de sårade kom fram till Cerro León'); if (sg(g)) not.push('Högkvarteret håller. De allierade får ta Asunción gata för gata.'); },
     till: function (S, g) { return sg(g) ? 'h_asuncion' : 'val_lopez'; } },
   { id: 'h_asuncion', akt: 3, typ: 'slag', hyp: true, namn: 'Försvaret av Asunción', datum: 'januari 1869', ym: [1869, 1],
     till: function () { return 'val_lopez'; } },
@@ -682,8 +683,22 @@ K.FORARBETE = [
   { slag: 'ytororo', krav: function (S) { return !!S.flag.bron_star; }, text: 'Bron står kvar. På höjden bakom Caxias väntar folket från byarna på att få komma över.' },
   { slag: 'avay', krav: function (S) { return !!S.flag.spencer; }, mer: function (S) { return FT.SCEN.avay.gevar(S.flag.spencer.n, S.flag.spencer.skott); },
     text: function (S) { var f = S.flag.spencer; return 'Räden på Cerrito: Caballero låser upp lådorna. ' + (f.n === 1 ? 'En bataljon får' : f.n === 2 ? 'Två bataljoner får' : 'Tre bataljoner får') + ' repetergevär som skjuter i regn, med patroner till ' + f.skott + (f.skott === 1 ? ' tur' : ' turer') + '. Med dem går det att stanna och hålla anfallet nere medan de andra kommer undan.'; } },
-  { slag: 'avay', krav: function (S) { return !S.flag.spencer; }, text: 'Ni har bara flintlås och lansar. När regnet kommer slår låsen klick, och då är det för sent att tänka på reträtten. Gå i tid.' }
+  { slag: 'avay', krav: function (S) { return !S.flag.spencer; }, text: 'Ni har bara flintlås och lansar. När regnet kommer slår låsen klick, och då är det för sent att tänka på reträtten. Gå i tid.' },
+  { slag: 'lomas', krav: function () { return true; }, mer: function (S) { return { till: FT.SCEN.lomas.veteraner(K.franAvay(S)) }; },
+    text: function (S) { var l = K.franAvay(S, true); return !l.length ? 'Från Avay kom Caballero och en handfull ryttare. Det är alla ni får, och de andra platserna i graven står tomma.' : 'Från Avay: ' + l.map(function (v) { return v[0]; }).join(', ') + '. De står med i linjen.' + (l.some(function (v) { return v[1] === 'spe_py'; }) ? ' Det finns patroner kvar till gevären från Cerrito.' : ''); } },
+  { slag: 'lomas', krav: function (S) { return K.karror(S) > 0; }, text: 'De sårade som kom undan på kärrorna har fått tio dagar. En del av dem står här igen.' }
 ];
+// De som kom undan vid Avay, som [[namn, typ, styrka, omgångar]]. De har fått tio dagar på sig att samla folk. Utan dem: den lilla skara som följde Caballero.
+function kvarAvay(S) { var d = S.mom && S.mom.avay; return (d && (d.kvar || (d.ute || []).map(function (n) { var e = FT.SCEN.avay.enheter.filter(function (x) { return x[1] === n; })[0]; return [n, e ? e[0] : 'inf_py', 5, 0]; }))) || []; }
+function tross(v) { return !FT.TYP[v[1]] || !!FT.TYP[v[1]].tross; }
+K.karror = function (S) { return kvarAvay(S).filter(tross).length; };
+K.franAvay = function (S, bara) {
+  var l = kvarAvay(S).filter(function (v) { return !tross(v); }), k = K.karror(S);
+  if (bara) return l;
+  l = l.length ? l.map(function (v) { return [v[0], v[1], Math.min(9, v[2] + 2), v[3]]; }) : FT.SCEN.lomas.skaran.slice();
+  if (k) l.push(['De läkta från Avay', 'inf_py', 2 + 2 * k]);
+  return l;
+};
 // Vad ändringarna gör med ett slag: förband som fattas, egna som kommer till, och raderna som säger varför
 K.slagAndring = function (S, scen) {
   var r = { bort: [], till: [], senare: [], strand: false, terr: [], rader: [] };
