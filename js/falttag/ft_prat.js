@@ -313,12 +313,12 @@ function bord(def, opt, lamna) {
     (function skriv() { if (fardig || B.stangd) return; n = Math.min(t.length, n + 3); sp.textContent = t.slice(0, n); if (n % 30 < 3) S.rulla(); if (n < t.length) setTimeout(skriv, 20); else slut(); })();
     return { el: d };
   };
-  S.tom = function () { inn.innerHTML = ''; };
+  S.tom = function () { inn.innerHTML = ''; inn.classList.remove('styr-lista'); };
   // val: [{ t, liten, grupp }]. fn(i)
   S.val = function (lista, fn, rubrik) {
     var g = null; inn.innerHTML = (rubrik ? '<p class="mo-liten" style="margin:0 0 2px">' + e(rubrik) + '</p>' : '') + lista.map(function (v, i) { var h = ''; if (v.grupp && v.grupp !== g) { g = v.grupp; h = '<div class="pr-grupp">' + e(g) + '</div>'; } return h + '<button class="mo-b mo-val" data-v="' + i + '">' + e(v.t) + (v.liten ? '<small>' + e(v.liten) + '</small>' : '') + '</button>'; }).join('');
     inn.onclick = function (ev) { var b = ev.target.closest('button[data-v]'); if (!b) return; B.ljud.start(); B.ljud.klick(); S.atmos(); inn.onclick = null; var i = +b.getAttribute('data-v'); S.tom(); fn(i); };
-    S.fokus();
+    inn.classList.add('styr-lista'); S.fokus();
   };
   // fritext: fn(text). o: { etikett, plats, kvar, slut: [text, fn], knapp }
   S.fritext = function (o, fn) {

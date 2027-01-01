@@ -221,6 +221,23 @@ function giltig(K, typ, x, y, L2) {
 function verkstad() {
   FT.TorkUI.oppna(function (r) { if (r && r.q) gor({ t: 'r', q: r.q, tid: r.tid }); oppnaLager(true); });
 }
+// Dra en sak till en ny plats, eller tryck på den för att ta upp den. Höger musknapp tar bort.
+var lagerDrag = null;
+function lagerRuta(ev) { var b = $('l-duk').getBoundingClientRect(); return { x: Math.floor((ev.clientX - b.left) / cs), y: Math.floor((ev.clientY - b.top) / cs) }; }
+function lagerVid(p) { for (var i = 0; i < lagerL.length; i++) if (lagerL[i].x === p.x && lagerL[i].y === p.y) return i; return -1; }
+function lagerNer(ev) {
+  var p = lagerRuta(ev), i = lagerVid(p); lagerDrag = null;
+  if (ev.pointerType === 'mouse' && ev.button === 2) { if (i >= 0) { valt = lagerL[i].typ; lagerL.splice(i, 1); hint = ''; ljud('klick'); lagerRendera(); } return; }
+  if (i >= 0) lagerDrag = { s: lagerL[i], x: ev.clientX, y: ev.clientY, x0: p.x, y0: p.y, ror: false }; try { $('l-duk').setPointerCapture(ev.pointerId); } catch (e) {}
+}
+function lagerRor(ev) {
+  var d = lagerDrag; if (!d) return; if (!d.ror && !window.STYR.arDrag(ev.clientX - d.x, ev.clientY - d.y, ev)) return;
+  d.ror = true; var p = lagerRuta(ev), K = M.karta(S); if (p.x < 0 || p.y < 0 || p.x >= K.W || p.y >= K.H || (p.x === d.s.x && p.y === d.s.y)) return; d.s.x = p.x; d.s.y = p.y; lagerRendera();
+}
+function lagerSlapp(ev) {
+  if (ev.pointerType === 'mouse' && ev.button > 0) return; var d = lagerDrag; lagerDrag = null; if (!d || !d.ror) { lagerTryck(ev); return; }
+  var x = d.s.x, y = d.s.y, i = lagerL.indexOf(d.s), fel; lagerL.splice(i, 1); fel = giltig(M.karta(S), d.s.typ, x, y); if (fel) { hint = fel; ljud('fel'); d.s.x = d.x0; d.s.y = d.y0; } else { hint = ''; ljud('klick'); } lagerL.splice(i, 0, d.s); valt = d.s.typ; lagerRendera();
+}
 function lagerTryck(ev) {
   var b = $('l-duk').getBoundingClientRect(), K = M.karta(S), x = Math.floor((ev.clientX - b.left) / cs), y = Math.floor((ev.clientY - b.top) / cs);
   if (x < 0 || y < 0 || x >= K.W || y >= K.H) return;
@@ -230,7 +247,7 @@ function lagerTryck(ev) {
   if (fanns >= 0) { valt = lagerL[fanns].typ; lagerL.splice(fanns, 1); ljud('klick'); lagerRendera(); return; }
   if (antal(valt) >= maxAv(valt)) {
     var nasta = ['forl', 'vat', 'lat', 'kok', 'laz', 'fal', 'vakt', 'tork'].filter(function (t) { return antal(t) < maxAv(t); })[0];
-    if (valt === 'forl' || !nasta) { hint = 'Ya están colocados todos: ' + M.SAKER[valt].namn.toLowerCase() + '. Toca uno para moverlo.'; lagerRendera(); ljud('fel'); return; }
+    if (valt === 'forl' || !nasta) { hint = 'Ya están colocados todos: ' + M.SAKER[valt].namn.toLowerCase() + '. Arrastra uno para moverlo.'; lagerRendera(); ljud('fel'); return; }
   }
   var fel = giltig(K, valt, x, y);
   if (fel) { hint = fel; ljud('fel'); lagerRendera(); return; }
@@ -471,14 +488,16 @@ MU.init = function () {
   });
   $('l-palett').addEventListener('click', function (e) { var b = e.target.closest('[data-typ]'); if (b) { valt = b.dataset.typ; hint = ''; ljud('klick'); if (valt === 'tork' && !S.torkQ) { verkstad(); return; } palett(); } });
   $('l-verkstad').onclick = verkstad;
-  $('l-duk').addEventListener('pointerup', lagerTryck);
+  $('l-duk').addEventListener('pointerdown', lagerNer); $('l-duk').addEventListener('pointermove', lagerRor); $('l-duk').addEventListener('pointerup', lagerSlapp); $('l-duk').addEventListener('pointercancel', function () { if (lagerDrag && lagerDrag.ror) { lagerDrag.s.x = lagerDrag.x0; lagerDrag.s.y = lagerDrag.y0; lagerRendera(); } lagerDrag = null; });
+  window.STYR.skarm('s-lager', { titel: 'El campamento', rader: function () { return window.STYR.finger() ? ['Elige algo de la lista y toca el sitio donde debe ir.', 'Arrastra una cosa para moverla, o tócala para recogerla.'] : ['Elige algo de la lista y haz clic en el sitio donde debe ir.', 'Arrastra una cosa para moverla. El botón derecho del ratón la quita.', 'Las flechas pasan de un botón a otro y Enter lo pulsa.']; } });
+  window.STYR.skarm('s-marsch', { escape: function () { if ($('s-mhand').style.display !== 'none') { if ($('mh-stang')) stang(); } else $('m-meny-b').click(); return true; } });
   $('l-klar').onclick = function () {
     if (antal('forl') < M.blockKrav(S)) return; ljud('klick');
     var L = lagerL.map(function (s) { return { typ: s.typ, x: s.x, y: s.y }; });
-    if (foreSlag) { var f = foreSlag, B = M.bedom(S, M.karta(S), L); foreSlag = null; S = f.gammal; $('l-tillbaka').textContent = f.tillbakaText; f.klar({ B: B, L: L }); return; }
+    if (foreSlag) { var f = foreSlag, B = M.bedom(S, M.karta(S), L); foreSlag = null; S = f.gammal; $('l-tillbaka').textContent = f.tillbakaText; $('l-tillbaka').removeAttribute('data-tungt'); f.klar({ B: B, L: L }); return; }
     natten('lager', L);
   };
-  $('l-tillbaka').onclick = function () { if (foreSlag) { var f = foreSlag; foreSlag = null; S = f.gammal; $('l-tillbaka').textContent = f.tillbakaText; f.klar(null); return; } FT.UI.visa('s-marsch'); storlek(); rendera(); };
+  $('l-tillbaka').onclick = function () { if (foreSlag) { var f = foreSlag; foreSlag = null; S = f.gammal; $('l-tillbaka').textContent = f.tillbakaText; $('l-tillbaka').removeAttribute('data-tungt'); f.klar(null); return; } FT.UI.visa('s-marsch'); storlek(); rendera(); };
   $('l-rensa').onclick = function () { lagerL = []; hint = ''; lagerRendera(); };
   $('l-igar').onclick = igar;
   $('m-meny-b').onclick = function () { ruta('<h2>La marcha</h2><p class="mh-text">La marcha se guarda después de cada decisión. Puedes salir y seguir más tarde desde la pantalla de la guerra.</p><button class="knapp gron" id="mh-stang">Sigue.</button><button class="knapp" id="mh-hjalp">Cómo funciona</button><button class="knapp" id="mh-kampanj">A la guerra</button>'); };
@@ -496,7 +515,7 @@ MU.lagerForeSlag = function (slagId, namn, klar) {
   foreSlag = { gammal: S, klar: klar, tillbakaText: $('l-tillbaka').textContent };
   S = M.nytt(id, 4000 + fro, 1); S.km = 20 + fro % 60; S.dag = 2 + fro % 9; S.regn = fro % 3 === 0; S.blot = S.regn; S.forSlag = true;
   oppnaLager(false);
-  $('l-plats').textContent = 'El campamento antes de ' + namn; $('l-tillbaka').textContent = 'Sin campamento'; $('l-igar').disabled = true;
+  $('l-plats').textContent = 'El campamento antes de ' + namn; $('l-tillbaka').textContent = 'Sin campamento'; $('l-tillbaka').setAttribute('data-tungt', ''); $('l-igar').disabled = true;
 };
 MU._fore = function () { return foreSlag; };
 MU._k = function () { var K = M.karta(S); return { W: K.W, H: K.H, t: K.t, flode: K.flode, cs: cs, krav: M.blockKrav(S) }; };

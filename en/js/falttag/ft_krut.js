@@ -20,7 +20,7 @@ function panel(M) {
     '<div class="sg-text"><p style="margin-bottom:6px"><b style="color:' + FARG[f.id] + '">' + f.namn + '</b> ' + U.esc(f.gor) + '.' + (f.id === 'bloom' ? ' He must not get there before Takeda.' : '') + '</p></div>' +
     '<div class="sg-val">' + f.vagar.map(function (w, i) { return '<button class="mo-b' + (v.vag === i ? ' gron' : '') + '" data-k="vag" data-i="' + i + '">' + U.esc(w.namn) + '<small>' + (w.rutor.length - 1) + ' strokes on the way</small></button>'; }).join('') + '</div>' +
     '<div class="mo-kn" style="align-items:center;margin:8px 0 0"><button class="mo-b liten" data-k="tid" data-d="-1" aria-label="Earlier">−</button><span style="font-size:15.5px">Sets off at stroke <b>' + v.tid + '</b>, arrives at <b>' + K.framme(f, v) + '</b></span><button class="mo-b liten" data-k="tid" data-d="1" aria-label="Later">+</button></div>' +
-    '<div class="mo-kn" style="margin:10px 0 0"><button class="mo-b gron" data-k="kor" style="flex:1">Set the plan in motion</button></div></div>';
+    '<div class="mo-kn" style="margin:10px 0 0;position:sticky;bottom:-4px"><button class="mo-b gron" data-k="kor" style="flex:1">Set the plan in motion</button></div></div>';
   M.dom(h);
 }
 function slut(M) {
@@ -206,7 +206,7 @@ var DEF = {
     var S = M.s = { fas: 'plan', klocka: 0, del: 0, gar: true, vem: 0, plan: {}, kikare: Mo.harSak(M.krig, 'kikare') };
     K.FAS = K.FASER[Math.floor(M.rnd() * K.FASER.length) % K.FASER.length]; if (M.test) K.FAS = K.FASER[0];
     K.FOLK.forEach(function (f) { S.plan[f.id] = { vag: 0, tid: 3 }; });
-    if (!M.under._krut) { M.under._krut = true; M.under.addEventListener('click', function (ev) {
+    if (!M.under._krut) { M.under._krut = true; M.under.setAttribute('data-pilar', ''); M.under.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-k]'), S = M.s; if (!b || M.paus || S.fas !== 'plan') return; var k = b.getAttribute('data-k'), f = K.FOLK[S.vem]; M.ljud.start(); M.ljud.klick();
       if (k === 'paus') S.gar = !S.gar; else if (k === 'bak') { S.gar = false; S.klocka = (S.klocka + VARV - 1) % VARV; S.del = 0; } else if (k === 'fram') { S.gar = false; S.klocka = (S.klocka + 1) % VARV; S.del = 0; }
       else if (k === 'vem') S.vem = +b.getAttribute('data-i'); else if (k === 'vag') S.plan[f.id].vag = +b.getAttribute('data-i');
@@ -217,6 +217,12 @@ var DEF = {
     M.dom('');
   },
   borja: function (M) { panel(M); },
+  // Vänster och höger pil ställer klockan, upp och ner går mellan knapparna
+  pilar: true,
+  tangent: function (M, k, ner, ev) {
+    if (!ner || M.s.fas !== 'plan' || M.paus) return; var b = k === 'ArrowLeft' ? 'bak' : k === 'ArrowRight' ? 'fram' : null;
+    if (b) { b = M.under.querySelector('[data-k=' + b + ']'); if (b) b.click(); } else if (ev && window.STYR) { if (/^Arrow/.test(k)) window.STYR.vandra(ev, M.under); else if (/^[1-9]$/.test(k)) { b = M.under.querySelectorAll('[data-k=vem]')[+k - 1]; if (b) b.click(); } else if (k === ' ') { b = M.under.querySelector('[data-k=paus]'); if (b && (!document.activeElement || document.activeElement.tagName !== 'BUTTON')) b.click(); } }
+  },
   steg: function (M, dt) {
     var S = M.s;
     if (S.fas === 'plan') { if (S.gar) { S.del += dt / 0.9; if (S.del >= 1) { S.del = 0; S.klocka = (S.klocka + 1) % VARV; var e = M.under.querySelector('.sg-rad'); if (e) e.textContent = 'Stroke ' + S.klocka + ' · the clock is running'; } } return; }

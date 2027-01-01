@@ -58,6 +58,7 @@ function stada() {
 function ned(e) {
   if (V) return;
   var b = $('t-duk').getBoundingClientRect(), w = tillVarld(e.clientX - b.left, e.clientY - b.top);
+  if (e.pointerType === 'mouse' && e.button > 0) { if (e.button === 2) { drag = null; var sb = narmastStang(w[0], w[1]); if (sb >= 0) { minns(); D.stanger.splice(sb, 1); stada(); ljud('klick'); } panel(); rita(); } return; }      // höger knapp tar bort en stång
   try { $('t-duk').setPointerCapture(e.pointerId); } catch (x) {}
   hint = '';
   if (TK.MAT[verktyg]) { drag = { fran: punkt(w[0], w[1]), till: null }; drag.till = { x: drag.fran.x, y: drag.fran.y, i: -1 }; rita(); return; }
@@ -84,8 +85,8 @@ function flytt(e) {
   if (L > M.max) { p = { i: -1, x: drag.fran.x + dx / L * M.max, y: Math.max(0, drag.fran.y + dy / L * M.max) }; drag.kort = true; } else drag.kort = false;
   drag.till = p; rita();
 }
-function upp() {
-  if (!drag) return;
+function upp(e) {
+  if (!drag || (e && e.pointerType === 'mouse' && e.button > 0)) return;
   var f = drag.fran, t = drag.till, L = Math.hypot(t.x - f.x, t.y - f.y), M = TK.MAT[verktyg];
   drag = null;
   if (L < 25) { hint = 'Drag from one point to another to lay out a ' + M.namn.toLowerCase() + '.'; panel(); rita(); return; }
@@ -229,6 +230,8 @@ TU.init = function () {
   $('t-rensa').onclick = function () { if (D.stanger.length) { minns(); D = TK.ny(); panel(); rita(); } };
   $('t-tillbaka').onclick = function () { var cb = tillbaka; V = null; res = null; ov = null; if (cb) cb(null); else FT.UI.tillKampanj(); };
   window.addEventListener('resize', function () { if ($('s-tork').style.display !== 'none') { storlek(); rita(); } });
+  window.STYR.skarm('s-tork', { titel: 'The workshop', lamna: function () { $('t-tillbaka').click(); }, rader: function () { return window.STYR.finger() ? ['Choose a pole or a rope and drag on the ground to lay it out.', 'Lash the points where the poles meet. Then test it with wet laundry.'] : ['The keys 1 to 8 choose a tool. Drag with the left mouse button to lay it out.', 'The right mouse button removes a pole and Z undoes.', 'Lash the points where the poles meet. Then test it with wet laundry.']; } });
+  window.addEventListener('keydown', function (e) { if ($('s-tork').style.display === 'none' || e.ctrlKey || e.metaKey || window.STYR.pausad()) return; var b = /^[1-8]$/.test(e.key) ? $('t-palett').children[+e.key - 1] : e.key === 'z' ? $('t-angra') : null; if (b && !b.disabled) { e.preventDefault(); b.click(); } });
 };
 TU._test = { D: function () { return D; }, satt: function (x) { D = x; panel(); rita(); }, prova: prova, res: function () { return res; }, anvand: anvand };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', TU.init); else TU.init();

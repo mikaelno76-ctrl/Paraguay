@@ -21,7 +21,7 @@ Kr.visa = function (manus, opt) {
     '<button id="kt-klar" class="knapp gron">' + esc(opt.knapp || 'Empezar la guerra ›') + '</button>';
   document.body.appendChild(d);
   function $(i) { return d.querySelector('#' + i); }
-  var cv = $('kt-duk'), p = d.querySelector('#kt-text p'), L = Kr.ljud(ljudPa() && !opt.tyst); L.start();
+  var vila = false, cv = $('kt-duk'), p = d.querySelector('#kt-text p'), L = Kr.ljud(ljudPa() && !opt.tyst); L.start();
   var B = innerWidth, H = innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   var T = Kr.tavla(cv, { paneler: 3, res: opt.res || upplosning(B, H, dpr), lugn: lugn, ljud: L }), i = -1, slut = false, kt = 0, D = 0, rost = null, sist = 0, raf = 0, over = false;
   function matt() {
@@ -53,14 +53,15 @@ Kr.visa = function (manus, opt) {
     if (opt.klar) opt.klar(over);
   }
   function steg(dt) {
-    T.steg(dt); if (i >= manus.length) return; kt += dt;
+    if (vila) return; T.steg(dt); if (i >= manus.length) return; kt += dt;
     var t = D + 1.1; if (rost === 'talar') return; if (rost === 'klar') t = Math.max(D * 0.86, kt - 0.001);
     if (kt >= t && (rost !== 'klar' || (D = 0, kt > 0.7))) nasta();
   }
   function ram(ts) { if (slut) return; raf = requestAnimationFrame(ram); var dt = sist ? Math.min(0.12, (ts - sist) / 1000) : 0.016; sist = ts; while (dt > 0) { steg(Math.min(0.034, dt)); dt -= 0.034; } T.bild(); }
   function vidare() { if (i < manus.length) nasta(); }
   function tangent(ev) {
-    if (ev.key === 'Escape') { over = true; stang(); } else if (ev.key === ' ' || ev.key === 'ArrowRight' || ev.key === 'Enter') { if (ev.target && ev.target.tagName === 'BUTTON' && ev.key !== 'ArrowRight') return; vidare(); } else if (ev.key !== 'Tab') return; else return;
+    if (window.STYR.pausad()) return;
+    if (ev.key === 'Escape') { if (i >= manus.length) stang(); else window.STYR.paus({ titel: opt.namn || 'El relato', rader: [window.STYR.finger() ? 'Toca el pizarrón para ver el dibujo siguiente.' : 'Haz clic, o pulsa la barra espaciadora o la flecha derecha, para ver el dibujo siguiente.'], stanna: function () { vila = true; if (FT.Tal) FT.Tal.tyst(); rost = null; }, fortsatt: function () { vila = false; }, lamna: function () { over = true; stang(); }, lamnaText: 'Saltar' }); } else if (ev.repeat) ; else if (ev.key === ' ' || ev.key === 'ArrowRight' || ev.key === 'Enter') { if (ev.target && ev.target.tagName === 'BUTTON' && ev.key !== 'ArrowRight') return; vidare(); } else if (ev.key !== 'Tab') return; else return;
     ev.preventDefault(); ev.stopPropagation();
   }
   addEventListener('resize', matt); addEventListener('keydown', tangent, true);

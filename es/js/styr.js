@@ -68,6 +68,9 @@ function ner(ev) {
 function klickat(ev) {
   if (!ev.isTrusted) return;
   if (sparrad && ev.target.closest && ev.target.closest(KNAPP) === sparrad) { sparrad = null; ev.preventDefault(); ev.stopImmediatePropagation(); return; }
+  // tryckt från tangentbordet: ritas panelen om ligger markeringen kvar på samma plats
+  var rot = ev.detail === 0 && ev.target.closest ? ev.target.closest('[data-pilar]') : null;
+  if (rot) { var L0 = S.knappar(rot), i0 = L0.indexOf(ev.target.closest('button')); if (i0 >= 0) setTimeout(function () { if (!syns(rot) || (document.activeElement && document.activeElement !== document.body)) return; var L1 = S.knappar(rot); if (L1.length) fokus(L1[Math.min(i0, L1.length - 1)]); }, 0); }
   // efter ett klick med musen ligger inte tangentbordet kvar på knappen
   if (ev.detail > 0) { var a = document.activeElement; if (a && (a.tagName === 'BUTTON' || a.tagName === 'SUMMARY')) a.blur(); }
 }
@@ -102,6 +105,22 @@ S.valj = function (ev, rot, opt) {
   return false;
 };
 
+// Pilarna i en panel (data-pilar): till den närmaste knappen åt det hållet. Finns ingen dit rullar panelen.
+S.vandra = function (ev, rot) {
+  var r = S.riktning(ev); if (!r || !rot) return false;
+  var L = [].filter.call(rot.querySelectorAll('button,input,select,summary,a[href]'), function (b) { return !b.disabled && b.getClientRects().length > 0; }), a = document.activeElement, i = L.indexOf(a);
+  if (i >= 0 && a.tagName === 'INPUT' && a.type === 'range' && (r === 'vanster' || r === 'hoger')) return false;
+  if (i < 0) { var g = L.filter(function (b) { return b.classList.contains('vald') || b.classList.contains('pa'); })[0] || L.filter(function (b) { return b.classList.contains('gron'); })[0] || L[0]; if (L.length > 1 && g) { fokus(g); return true; } }
+  else {
+    var q = a.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2, bast = null, bd = 1e9, dx = r === 'hoger' ? 1 : r === 'vanster' ? -1 : 0, dy = r === 'ner' ? 1 : r === 'upp' ? -1 : 0;
+    L.forEach(function (b) { if (b === a) return; var t = b.getBoundingClientRect(), fram = dx ? (dx > 0 ? t.left - q.right : q.left - t.right) : (dy > 0 ? t.top - q.bottom : q.top - t.bottom), vid = dx ? Math.max(0, t.top - y, y - t.bottom) : Math.max(0, t.left - x, x - t.right); if (fram < -6) return; var d = Math.max(0, fram) + vid * 2.5; if (d < bd) { bd = d; bast = b; } });
+    if (bast && !(dx && bd > 400)) { fokus(bast); return true; }
+  }
+  if (r === 'upp' || r === 'ner') { for (var e = rot; e && e !== document.body; e = e.parentElement) if (e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY)) { e.scrollBy(0, r === 'ner' ? 90 : -90); return true; } }
+  return false;
+};
+function fokus(b) { try { b.focus({ focusVisible: true }); } catch (e) { b.focus(); } }
+
 // ═════════ Skärmarna och pausen ═════════
 // STYR.skarm('s-jakt', { titel, rader: function () { return ['…'] }, stanna(), fortsatt(), lamna(), lamnaText })
 var skarmar = {}, paus = null;
@@ -111,7 +130,7 @@ function aktiv() { for (var id in skarmar) { var e = document.getElementById(id)
 function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function stil() {
   if (document.getElementById('styr-stil')) return; var s = document.createElement('style'); s.id = 'styr-stil';
-  s.textContent = '#styr-lager{position:fixed;inset:0;z-index:9000;background:rgba(8,7,4,.72);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}' +
+  s.textContent = '#styr-lager{position:fixed;inset:0;z-index:100000;background:rgba(8,7,4,.72);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}' +
     '#styr-lager .styr-kort{width:min(560px,100%);max-height:100%;overflow-y:auto;box-sizing:border-box;background:#1c1710;color:#f3e6c4;border:1px solid #b8975a;border-radius:12px;padding:16px 18px;font:16px/1.45 Georgia,serif}' +
     '#styr-lager h2{margin:0 0 8px;color:#f0d48a;font-size:22px;font-weight:normal;border:0}#styr-lager ul{margin:6px 0 12px;padding-left:20px}#styr-lager li{margin:5px 0}' +
     '#styr-lager button{display:block;width:100%;min-height:48px;margin:8px 0 0;padding:10px 12px;border-radius:8px;border:1px solid #8a6a40;background:#4a3620;color:#f3e6c4;font:inherit;cursor:pointer}#styr-lager button.gron{background:#2f5a30;border-color:#7fb37a;color:#dfffd8}#styr-lager button:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}' +
@@ -146,7 +165,7 @@ S.sida = function (klar) {
 
 // ═════════ Tangenterna ═════════
 // Den gröna knappen i den ruta som ligger överst, om det finns precis en
-var RUTOR = '.ruta,#kr-ruta,#sj-plan,#sk-text,.mo-kort,.mo-blad,#nb,#styr-lager,.skarm,[role=dialog]';
+var RUTOR = '.ruta,[data-pilar],#kr-ruta,#sj-plan,#sk-text,.mo-kort,.mo-blad,#nb,#styr-lager,.skarm,[role=dialog]';
 function gron() {
   var L = [].filter.call(document.querySelectorAll('button.gron'), function (b) {
     if (b.disabled || !syns(b) || b.hasAttribute('data-tungt') || !b.closest(RUTOR)) return false; var r = b.getBoundingClientRect(), m = document.elementFromPoint(klam(r.left + r.width / 2, 1, innerWidth - 2), klam(r.top + r.height / 2, 1, innerHeight - 2)); return !!m && (m === b || b.contains(m));
@@ -159,12 +178,14 @@ addEventListener('keydown', function (ev) {
   // en tangent som hålls nere ska inte trycka på knapp efter knapp
   if (ev.repeat && (ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.tagName === 'BUTTON') { ev.preventDefault(); ev.stopImmediatePropagation(); }
   if (ev.key === 'Escape' && S.pausad()) { ev.preventDefault(); ev.stopImmediatePropagation(); var e = document.getElementById('styr-lager'); if (e._klar) e._klar(); else S.fortsatt(); return; }
+  if (S.pausad() && r && S.vandra(ev, document.getElementById('styr-lager'))) { ev.preventDefault(); ev.stopImmediatePropagation(); return; }
   if (S.pausad() && ev.key !== 'Tab' && ev.key !== 'Enter' && ev.key !== ' ' && !S.skriver(ev)) ev.stopImmediatePropagation();
 }, true);
 addEventListener('keyup', function (ev) { var r = RIKT[ev.code]; if (r) S.ner[r] = false; }, true);
 addEventListener('keydown', function (ev) {      // efter momentens egna lyssnare
   if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey || S.skriver(ev)) return;
   if (ev.key === 'Escape') { var s = aktiv(); if (s) { ev.preventDefault(); if (s.escape && s.escape()) return; S.paus(s); } return; }
+  if (S.riktning(ev)) { var P = [].filter.call(document.querySelectorAll('.ruta,[data-pilar]'), syns), rot = P.filter(function (e) { return e.classList.contains('ruta'); }).pop() || P.pop(); if (rot && S.vandra(ev, rot)) { ev.preventDefault(); return; } }
   var a = document.activeElement, fri = !a || a === document.body || !/^(BUTTON|A|INPUT|SUMMARY|SELECT|TEXTAREA)$/.test(a.tagName);
   if ((ev.key === 'Enter' || ev.key === ' ') && !ev.repeat && fri) { var g = gron(); if (g) { ev.preventDefault(); g.click(); } else if (ev.key === ' ') ev.preventDefault(); return; }
   if (/^Arrow/.test(ev.key) && fri && aktiv()) ev.preventDefault();      // pilarna rullar inte sidan mitt i ett moment

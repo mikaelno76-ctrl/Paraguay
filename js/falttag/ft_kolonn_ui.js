@@ -139,7 +139,7 @@ KU.plan = function (G, A, D) {
     }
     function slut(p) { planSlut = null; el.style.display = 'none'; el.onclick = null; window.removeEventListener('keydown', tangent, true); klar(p); }
     planSlut = slut;
-    function tangent(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); slut(null); } else if (e.key === 'Enter') { e.preventDefault(); slut(plan); } }
+    function tangent(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); slut(null); } else if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && !(document.activeElement && el.contains(document.activeElement) && document.activeElement.tagName === 'BUTTON')) { e.preventDefault(); e.stopPropagation(); slut(plan); } }
     el.onclick = function (e) {
       var b = e.target.closest('button'); if (!b) { if (e.target === el) slut(null); return; }
       klick();
@@ -246,7 +246,7 @@ KU.drag = function (G, rader, tur) {
   el.innerHTML = '<div class="ruta"><h2>Fiendens drag<small>Tur ' + (tur || G.tur) + '</small></h2><ul>' + rader.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><button>Ditt drag ›</button></div>';
   el.style.display = 'flex';
   return new Promise(function (klar) {
-    function tangent(e) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); dragSlut(); } }
+    function tangent(e) { if ((e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); e.stopPropagation(); dragSlut(); } }
     dragSlut = function () { dragSlut = null; el.style.display = 'none'; el.onclick = null; window.removeEventListener('keydown', tangent, true); klar(); };
     el.onclick = function (e) { if (e.target.closest('button') || e.target === el) { klick(); dragSlut(); } };
     window.addEventListener('keydown', tangent, true);

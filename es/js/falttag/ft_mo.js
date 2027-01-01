@@ -140,7 +140,15 @@ Mo.blad = function (titel, opt) {
   var B = { el: el, inne: el.querySelector('.mo-bladinne'), stangd: false, ljud: Mo.Ljud() }, lk = el.querySelector('[data-mo=ljud]');
   function ljudKn() { lk.textContent = B.ljud.pa ? '🔊' : '🔇'; } ljudKn();
   lk.addEventListener('click', function () { B.ljud.tyst(B.ljud.pa); try { localStorage.setItem('falttag_resa_ljud', B.ljud.pa ? 'pa' : 'av'); } catch (e) {} ljudKn(); if (opt.ljudBytt) opt.ljudBytt(B.ljud.pa); });
-  B.stang = function () { if (B.stangd) return; B.stangd = true; B.ljud.stang(); el.remove(); };
+  // Siffrorna väljer svar, pilarna går mellan knapparna och rullar texten, Escape pausar
+  function tang(ev) {
+    if (B.stangd) return; if (ST.pausad() || ST.skriver(ev) && ev.key !== 'Escape') return; var r = ST.riktning(ev), L = [].filter.call(el.querySelectorAll('.styr-lista'), function (e) { return e.getClientRects().length; }).pop();
+    if (ev.key === 'Escape') ST.paus({ titel: titel, rader: [ST.finger() ? 'Toca lo que quieras decir o hacer.' : 'Los números o el ratón eligen. Las flechas pasan de una opción a otra y desplazan el texto; Enter la pulsa.'], lamna: function () { el.querySelector('[data-mo=stang]').click(); }, lamnaText: opt.stangText || 'Salir' });
+    else if (!(L && /^[1-9]$/.test(ev.key) && ST.valj(ev, L)) && !(r && ST.vandra(ev, B.inne))) return;
+    ev.preventDefault(); ev.stopPropagation();
+  }
+  addEventListener('keydown', tang, true);
+  B.stang = function () { if (B.stangd) return; B.stangd = true; removeEventListener('keydown', tang, true); B.ljud.stang(); el.remove(); };
   el.querySelector('[data-mo=stang]').addEventListener('click', function () { if (opt.lamna) opt.lamna(); else B.stang(); });
   return B;
 };
@@ -256,6 +264,8 @@ Mo.scen = function (def, opt) {
     if (ST.skriver(ev)) return;
     // knapparna under bilden: pilarna markerar, siffrorna väljer, Enter trycker. Moment som styrs med pilarna har def.pilar.
     if (!(typeof def.pilar === 'function' ? def.pilar(M) : def.pilar) && !def.sikte && ev.key !== 'Tab' && under.firstChild && under.getClientRects().length && ST.valj(ev, under, { slappMellanslag: true })) { ev.preventDefault(); ev.stopPropagation(); return; }
+    // egna paneler (data-pilar): pilarna går till den närmaste knappen
+    if (!(typeof def.pilar === 'function' ? def.pilar(M) : def.pilar) && !def.sikte) { var pan = [].filter.call(el.querySelectorAll('[data-pilar]'), function (e) { return e.getClientRects().length; }).pop(); if (pan && ST.vandra(ev, pan)) { ev.preventDefault(); ev.stopPropagation(); return; } }
     var k = tangNamn(ev); if (M.tangenter[k]) { ev.preventDefault(); return; } M.tangenter[k] = true;
     if (k === ' ' && SI) { if (!SI.satt) { SI.x = M.B / 2; SI.y = M.H * 0.5; SI.satt = true; } SI.syns = true; if (def.ner) def.ner(M, { x: SI.x, y: SI.y, id: 0, typ: 'tangent' }); ev.preventDefault(); return; }
     if (k === 'Enter' && !ev.repeat && ev.target && ev.target.tagName === 'BUTTON') return;
