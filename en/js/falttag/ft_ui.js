@@ -25,6 +25,7 @@ function visa(id) {
   $('s-meny').style.display = 'none'; $('s-hjalp').style.display = 'none';
   if (FT.KolUI && FT.KolUI.stang) FT.KolUI.stang();      // anfallsplanen och förtruppens rapport hör till slaget man lämnar
   if (id === 'spel') storlek();
+  if (id === 's-kampanj' && FT.KrigUI && FT.KrigUI.vaken) FT.KrigUI.vaken();      // kartan på krigsskärmen vaknar
 }
 function mscen(id) { if (!FT.M) return null; for (var k in FT.M.SCEN) if (FT.M.SCEN[k].nod === id) return FT.M.SCEN[k]; return null; }
 function moment(id) { return FT.Maskin && FT.Maskin.MOMENT.nod === id ? FT.Maskin.MOMENT : null; }
