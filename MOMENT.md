@@ -63,7 +63,7 @@ Delarna i ordning (`steg=`): 1 elitstyrkan, 2 samtalet med presidenten, 3 rådgi
 |---|---|---|---|
 | **Maskinrummet på Yberá** | `falttag.html?moment=maskin` | Städar före avgång, lyssnar efter fel i ångmaskinen och åtgärdar dem i rätt del. Maskinen visas i genomskärning. | `ft_maskin_rit.js` (hela bilden), `ft_maskin_ui.js` |
 | **Resan nerför floden** | `falttag.html?moment=resa` | Nattfloden uppifrån. Drar fartygens linjer genom krökarna och sköter maskintelegrafen. | `ft_resa_ui.js` |
-| **Sjöslaget** | `falttag.html?moment=sjoslag` | Styr Tacuarí med roder, telegraf och bredsidor. Resten av flottan får order. | `ft_sjoslag_ui.js` |
+| **Sjöslaget** | `falttag.html?moment=sjoslag` | Ge flottan sin plan på kartan. Styr sedan Tacuarí med roder, telegraf och bredsidor, och rikta en kanon själv ungefär var tredje minut. | `ft_sjoslag_ui.js` (kartan och striden), `ft_sjoslag_kanon.js` (kanonen, fartygen från sidan) |
 
 ## 5. Krigets moment
 

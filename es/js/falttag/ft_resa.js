@@ -33,8 +33,8 @@ R.EXT = 640;             // osynlig rak sträcka uppströms där fartyg väntar
 R.UT = 160;              // rak sträcka nedströms efter porten
 
 R.FLOTTA = [
-  { id: 'tacuari', namn: 'Tacuarí', typ: 'korvett', L: 56, B: 17, ton: 620, vmax: 4.6, farg: '#f2c94c', flagg: true },
-  { id: 'paraguari', namn: 'Paraguarí', typ: 'korvett', L: 60, B: 18, ton: 730, vmax: 4.5, farg: '#ff7a59' },
+  { id: 'tacuari', namn: 'Tacuarí', typ: 'corbeta', L: 56, B: 17, ton: 620, vmax: 4.6, farg: '#f2c94c', flagg: true },
+  { id: 'paraguari', namn: 'Paraguarí', typ: 'corbeta', L: 60, B: 18, ton: 730, vmax: 4.5, farg: '#ff7a59' },
   { id: 'ygurei', namn: 'Ygureí', typ: 'vapor', L: 58, B: 17, ton: 650, vmax: 4.5, farg: '#6fdc9a' },
   { id: 'olinda', namn: 'Marqués de Olinda', kort: 'Olinda', typ: 'vapor', L: 44, B: 14, ton: 300, vmax: 4.2, farg: '#5cc8f5' },
   { id: 'salto', namn: 'Salto Oriental', kort: 'Salto', typ: 'vapor', L: 44, B: 14, ton: 300, vmax: 4.0, farg: '#c39bff' },

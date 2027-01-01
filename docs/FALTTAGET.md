@@ -149,9 +149,11 @@ Datorspelare (`test/resa/sim2.js` i arbetsmappen):
 
 ## Riachuelo, del 3: Sjöslaget
 
-`ft_sjoslag.js` (regler), `ft_sjoslag_ai.js` (AI-amiralen) och `ft_sjoslag_ui.js` (skärmen). Startas från Riachuelo-noden (knappen Del 3) eller från resultatet av resan. Riachuelos medalj i fälttåget kommer bara från sjöslaget. Äldre sparningar där maskinrummet satte medaljen tas bort.
+`ft_sjoslag.js` (regler), `ft_sjoslag_kanon.js` (stunden vid kanonen), `ft_sjoslag_ai.js` (AI-amiralen) och `ft_sjoslag_ui.js` (skärmen). Prov: `test/sjoslag_test.js`. Startas från Riachuelo-noden (knappen Del 3) eller från resultatet av resan. Riachuelos medalj i fälttåget kommer bara från sjöslaget. Äldre sparningar där maskinrummet satte medaljen tas bort.
 
 **Kartan:** Paraná vid bäcken Riachuelo. Den brasilianska eskadern ligger för ankar längs östra stranden, med lägret på stranden. En ö ligger mitt i floden, och en sandbank nära udden där paraguayanska strandtrupper har 22 kanoner. Strömmen delar sig runt ön och sandbanken.
+
+**Planen före slaget:** slaget öppnar med hela kartan och orderna bredvid (under, på en stående telefon). Kartan visar alla fartyg med namn, pråmarna, strandtrupperna, ön, sandbanken, strömmen och norr, och den går att dra och nypa i. Dubbeltryck visar hela floden. Pilarna visar vart varje ångare är på väg med den valda doktrinen (`S.planen`) och ändras direkt när man byter. Peka på ett fartyg för att se vad det är. Peka på ett eget och sedan på ett brasilianskt, så går det mot just det (`S.egenOrder`, blå pil). En sådan order går före doktrinen tills målet är borta. Samma vy öppnas med knappen Flottan under slaget, som då är pausat.
 
 **Läget kommer från del 1 och 2:**
 
@@ -166,7 +168,27 @@ Besättningarna ror ut från lägret under slaget. Skador på fartygen och förl
 
 **Tacuarí** styrs av spelaren med roder (reglage och pilar), telegraf (alla lägen) och två bredsidesknappar. Bågen för varje bredsida är 700 m lång och ±41° från tvärs. Den lyser grön när det finns mål i den, och knappen visar laddningen. Inom 40 m från ett brasilianskt fartyg, vid högst 3,2 m/s relativ fart, dyker knappen Äntra upp.
 
-**Skytte:** varje kanon skjuter en kula. Kulan siktas dit målet är på väg, med en spridning som växer med avståndet, mörker, dimma, egen fart, skadade kanoner och (för brasilianarna) halv besättning. En träff gör 0,009·√kaliber i skada, mer på små fartyg, och tar på kanonerna (förskepp), skovelhjulet (midskepps) eller rodret (akter). Ibland slår en kula igenom pannan. Laddtiden är 32 s, längre med skadade kanoner eller liten besättning. Pråmarna och strandtrupperna skjuter själva.
+**Skytte:** varje kanon skjuter en kula. Kulan siktas dit målet är på väg, med en spridning som växer med avståndet, mörker, dimma, egen fart, skadade kanoner och (för brasilianarna) halv besättning. En träff tar på kanonerna (förskepp), skovelhjulet (midskepps) eller rodret (akter), mer på små fartyg. Ibland slår en kula igenom pannan. Laddtiden är 32 s, längre med skadade kanoner eller liten besättning. Pråmarna och strandtrupperna skjuter själva. Värdena står i `S.VERKAN` (skada per träff, gånger roten ur kalibern) och `S.SPRID` (spridning i meter):
+
+| | Skada | Spridning på 300 m |
+|---|---|---|
+| Spelarens bredsida | 0,028 | 11 m |
+| Övriga paraguayanska fartyg, pråmar och strandtrupper | 0,0105 | ungefär 22 m |
+| Brasilianarna | 0,010 | 22 m |
+
+Spelarens bredsida går samlad mot det närmaste fartyget i bågen, det med grön ring. De andra delar sin på två mål. När sista kulan har fallit säger skärmen hur många som träffade och hur mycket av skrovet som är kvar, och varje skadat fartyg har en skrovmätare under namnet.
+
+Värdena är satta för spelets skull. Med de gamla (0,009 och 22 m för alla) sköt en datorstyrd Tacuarí ungefär 13 bredsidor per slag med 4 träffar, och det första fartyget sjönk efter ungefär 640 s speltid. En stillaliggande korvett på 250 m tålde 36 av Tacuarís bredsidor. Nu sjunker hon efter ungefär 5,4 med siktet 0, 4,0 med 0,5 och 2,8 med 1, och det första fartyget i ett slag går efter 300–400 s.
+
+**Stunden vid kanonen** (`ft_sjoslag_kanon.js`): första gången efter 25 sekunder vid rodret och sedan med 150 sekunders mellanrum, så snart ett brasilianskt fartyg är inom 480 m. Med stunden själv inräknad blir det ungefär var tredje minut. Slaget står stilla under tiden. Spelaren drar för att rikta och har fyra skott. Strecken i siktet är avstånden: kulan faller på vägen, så strecket för rätt avstånd ska ligga på skrovet. Däcket gungar, målet rör sig och kulan är en till två sekunder i luften. Varje skott ger 1 i vattenlinjen eller maskinen, 0,85 i skrovet, 0,4 i riggen och 0,15 för en nära bom. Träffarna skadar fartyget på riktigt. Snittet är siktet (0–1), och det gäller till nästa stund:
+
+| Sikte | Tacuarís spridning | Övriga flottans spridning |
+|---|---|---|
+| 0 | +15 % | +8 % |
+| 0,5 | −15 % | −8 % |
+| 1 | −45 % | −25 % |
+
+Tacuarí är flaggskepp, därför följer flottan efter. Låter man kanonjären sikta ändras ingenting. Panelen visar siktet, vad det ger och när nästa stund kommer. Datorstyrda slag med Fritt anfall gav i snitt −0,4 poäng med siktet 0 och 4,3 med siktet 1 (fjorton slag var). Övningen i Valparaíso har varken sikte eller kanonstund.
 
 **Ramning:** skadan växer med kvadraten på stängningsfarten och med massan. Bogen in i en sida ger mest skada. Smällar mellan egna fartyg gör 30 procent av skadan.
 
@@ -181,7 +203,7 @@ Besättningarna ror ut från lägret under slaget. Skador på fartygen och förl
 - Annars används en egen nyckel: Anthropic, OpenAI, Google Gemini, xAI, Azure OpenAI eller en OpenAI-kompatibel adress. Nyckeln sparas i `localStorage` som `falttag_sjo_ai`.
 - Röst: claude.ai:s diktering, annars webbläsarens taligenkänning (sv-SE).
 
-**Resultat:** poäng = 2 per sänkt, 3 per erövrat, 1,5 per brasilianskt fartyg som sitter fast på grund och 0,5 per flytt. Det minus 2 per förlorad paraguayansk ångare och 0,4 per pråm, och minus 3 om Tacuarí går förlorad (då slutar slaget). Lysande vid minst 8, seger vid minst 3, taktisk vid minst −1, annars nederlag. Slaget varar högst 22 minuter speltid och sparas som `falttag_riachuelo_slag`.
+**Resultat:** poäng = 2 per sänkt, 3 per erövrat, 1,5 per brasilianskt fartyg som sitter fast på grund och 0,5 per flytt. Det minus 2 per förlorad paraguayansk ångare och 0,4 per pråm, och minus 3 om Tacuarí går förlorad (då slutar slaget). Lysande vid minst 10, seger vid minst 4, taktisk vid minst −1, annars nederlag. Slaget varar högst 22 minuter speltid och sparas som `falttag_riachuelo_slag`.
 
 Datorspelare (`test/sjo/sim.js` i arbetsmappen): med Äntra de ankrade blir det lysande seger vid full överraskning och oftast seger eller taktiskt vid överraskning 0. Linje efter Tacuarí är farligast för de egna fartygen.
 
@@ -246,7 +268,7 @@ Allt tal i fälttåget utom närstriden (Elite Melee har egna röster i `ljud/ro
 | `ft_jakt.js` | Kajmanjakten |
 | `ft_maskin.js`, `ft_maskin_ui.js` | Riachuelo del 1: maskinrummet på Yberá |
 | `ft_resa.js`, `ft_resa_ui.js` | Riachuelo del 2: resan nerför floden |
-| `ft_sjoslag.js`, `ft_sjoslag_ai.js`, `ft_sjoslag_ui.js` | Riachuelo del 3: sjöslaget och AI-amiralen |
+| `ft_sjoslag.js`, `ft_sjoslag_kanon.js`, `ft_sjoslag_ai.js`, `ft_sjoslag_ui.js` | Riachuelo del 3: sjöslaget, stunden vid kanonen och AI-amiralen |
 | `ft_tal_data.js`, `ft_tal.js` | Allt tal: manuset och uppspelningen av ljudfilerna i `ljud/tal/` |
 | `ft_krig.js`, `ft_krig_ui.js` | Kriget: trädet som knyter ihop allt, och krigsskärmen |
 

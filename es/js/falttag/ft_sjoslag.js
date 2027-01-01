@@ -39,11 +39,11 @@ S.PY = {
   ybera: { namn: 'Yberá', L: 44, B: 14, ton: 300, vmax: 4.0, kan: [18, 18, 18, 18], trupp: 0.7, uppskattad: true }
 };
 S.BR = {
-  amazonas: { namn: 'Amazonas', typ: 'fregatt', L: 66, B: 21, ton: 1050, vmax: 4.9, hjul: true, kan: [70, 68, 68, 68, 68, 68] },
-  belmonte: { namn: 'Belmonte', typ: 'korvett', L: 54, B: 10, ton: 602, vmax: 4.4, kan: [70, 68, 68, 68, 32, 32, 32, 32] },
-  jequitinhonha: { namn: 'Jequitinhonha', typ: 'korvett', L: 55, B: 10, ton: 647, vmax: 4.4, kan: [68, 68, 32, 32, 32, 32, 32] },
-  beberibe: { namn: 'Beberibe', typ: 'korvett', L: 55, B: 10, ton: 637, vmax: 4.4, kan: [68, 32, 32, 32, 32, 32, 32] },
-  parnaiba: { namn: 'Parnaíba', typ: 'korvett', L: 54, B: 10, ton: 602, vmax: 4.4, kan: [70, 68, 68, 32, 32, 32, 32] },
+  amazonas: { namn: 'Amazonas', typ: 'fragata', L: 66, B: 21, ton: 1050, vmax: 4.9, hjul: true, kan: [70, 68, 68, 68, 68, 68] },
+  belmonte: { namn: 'Belmonte', typ: 'corbeta', L: 54, B: 10, ton: 602, vmax: 4.4, kan: [70, 68, 68, 68, 32, 32, 32, 32] },
+  jequitinhonha: { namn: 'Jequitinhonha', typ: 'corbeta', L: 55, B: 10, ton: 647, vmax: 4.4, kan: [68, 68, 32, 32, 32, 32, 32] },
+  beberibe: { namn: 'Beberibe', typ: 'corbeta', L: 55, B: 10, ton: 637, vmax: 4.4, kan: [68, 32, 32, 32, 32, 32, 32] },
+  parnaiba: { namn: 'Parnaíba', typ: 'corbeta', L: 54, B: 10, ton: 602, vmax: 4.4, kan: [70, 68, 68, 32, 32, 32, 32] },
   ipiranga: { namn: 'Ipiranga', typ: 'cañonera', L: 42, B: 8, ton: 325, vmax: 4.2, kan: [30, 30, 30, 30, 30, 30, 30] },
   araguari: { namn: 'Araguari', typ: 'cañonera', L: 45, B: 8, ton: 415, vmax: 4.3, kan: [68, 68, 32, 32] },
   iguatemi: { namn: 'Iguatemi', typ: 'cañonera', L: 45, B: 8, ton: 406, vmax: 4.3, kan: [68, 68, 68, 32, 32] },
@@ -78,7 +78,7 @@ S.KARTA = {
   sand: [{ x: 2140, y: 262, rx: 72, ry: 20, rot: 0.12 }],
   riachuelo: { x: 1540 },
   batteri: { x: 2230 },
-  box: { x0: -150, y0: -150, x1: 2750, y1: 1080 }
+  box: { x0: -300, y0: -150, x1: 2750, y1: 1080 }
 };
 // Övningen i Valparaísos bukt (resan till Chile): staden längs den övre stranden, två uddar, och en rad bojar mot öppna havet.
 S.KARTA_RIACHUELO = S.KARTA;
@@ -166,7 +166,7 @@ S.nytt = function (opt) {
   var overr = resa ? resa.overraskning : d1 && d1.overraskning != null ? d1.overraskning : 1;
   var ank = resa && resa.ankomstMin != null ? resa.ankomstMin : d1 && d1.ankomst ? (function () { var p = String(d1.ankomst).split('.'); return (+p[0]) * 60 + (+p[1]) - 120; })() : 180;
   var yberaMed = resa ? !!resa.yberaMed : !!(d1 && d1.grad && d1.grad !== 'nederlag');
-  var B = { t: 0, r: r, overr: overr, ankomst: ank, fas: 'plan', skepp: [], chator: [], kulor: [], hand: [], kontakt: {}, batteri: [], doktrin: 'aentring', aiOrder: {}, slut: null, logg: [], stat: { traffPy: 0, traffBr: 0, skottPy: 0, skottBr: 0 } };
+  var B = { t: 0, r: r, overr: overr, ankomst: ank, fas: 'plan', skepp: [], chator: [], kulor: [], hand: [], kontakt: {}, batteri: [], doktrin: 'aentring', aiOrder: {}, egen: {}, sikte: null, kanon: { spelT: 0, nasta: S.KANON.forsta, varv: 0 }, slut: null, logg: [], stat: { traffPy: 0, traffBr: 0, skottPy: 0, skottBr: 0 } };
   // ljus: mörker före 05.00, gryning till 06.30, dag därefter; dimma om man kom sent (som i verkligheten)
   var klockMin = 120 + ank; B.klocka0 = klockMin;
   B.ljus = klockMin < 300 ? 0.1 : klockMin < 390 ? 0.1 + 0.6 * (klockMin - 300) / 90 : 0.85;
@@ -289,6 +289,29 @@ function segDist(ax, ay, bx, by, cx, cy, dx, dy) {
 S.segDist = segDist;
 S.RACKVIDD = 700; S.BAG = 0.72;          // max skottvidd och halva bredsidesbågen (radianer, ca 41°)
 S.LADDTID = 32;
+// Hur mycket en träff tar (gånger roten ur kalibern) och hur kulorna sprider sig: meter vid mynningen, och per meter avstånd.
+// flagg är spelarens egen bredsida. Den träffar tätare och hårdare än de andras, så att den märks. docs/FALTTAGET.md har mätningarna.
+S.VERKAN = { flagg: 0.028, py: 0.0105, br: 0.01 };
+S.SPRID = { flagg: [3.5, 0.025], py: [6, 0.055], br: [6, 0.055] };
+// Stunden vid kanonen: första gången efter så här många sekunder vid rodret, sedan med så här långa mellanrum, om ett fartyg är inom håll.
+S.KANON = { forsta: 25, mellan: 150, hall: 480 };
+// Siktet (0–1) kommer från senaste stunden vid kanonen. null = ingen har visat kanonjärerna något än.
+S.sattSikte = function (B, v) { B.sikte = v == null ? null : klamp(v, 0, 1); };
+S.siktFaktor = function (B, sk) { if (sk.sida !== 'py' || B.sikte == null || B.ovning) return 1; return sk.id === (B.spelareId || 'tacuari') ? 1.15 - 0.6 * B.sikte : 1.08 - 0.33 * B.sikte; };
+// Samma sak i ord för skärmen: så många procent tätare (eller glesare) kulorna faller
+S.siktVinst = function (B) { var t = hitta(B, B.spelareId || 'tacuari'), a = null; B.skepp.forEach(function (s) { if (s.sida === 'py' && s !== t && !a) a = s; }); return { egen: Math.round(100 * (1 - S.siktFaktor(B, t))), flottan: a ? Math.round(100 * (1 - S.siktFaktor(B, a))) : 0 }; };
+// Är det dags att gå till kanonen? Ger fartyget som ska beskjutas, eller null.
+S.kanonDags = function (B) {
+  if (B.fas !== 'strid' || B.ovning || !B.kanon || B.kanon.spelT < B.kanon.nasta) return null;
+  var t = hitta(B, B.spelareId || 'tacuari'); if (!t || !aktiv(t) || t.aentring) return null;
+  var m = narmasteFiende(B, t, function (x) { return !!x.f; }); return m && Math.hypot(m.x - t.x, m.y - t.y) <= S.KANON.hall ? m : null;
+};
+S.kanonKlar = function (B, sikte) { B.kanon.varv++; B.kanon.nasta = B.kanon.spelT + S.KANON.mellan; if (sikte != null) S.sattSikte(B, sikte); };
+// En egen träff från kanonen. s: 0 akterut till 1 förut, vikt: hur rent den tog.
+S.kanonTraff = function (B, mal, s, vikt) {
+  if (!mal || !aktiv(mal)) return; var v = S.VERKAN.flagg * Math.sqrt(68) * 0.75 * vikt * Math.sqrt(650 / mal.f.ton);
+  skada(B, mal, zon(s), v * 0.9, v); B.stat.traffPy++;
+};
 function aktiv(sk) { return sk.status === 'ok' || sk.status === 'grund'; }
 S.aktiv = aktiv;
 function fiender(B, sida) { var ut = B.skepp.filter(function (s) { return s.sida !== sida && aktiv(s) && !s.erovrad; }); if (sida === 'br') B.chator.forEach(function (c) { if (c.status === 'ok') ut.push(c); }); return ut; }
@@ -308,24 +331,28 @@ S.eld = function (B, sk, sida) {
   var mynX = sk.x + Math.cos(dir) * sk.f.B * 0.5, mynY = sk.y + Math.sin(dir) * sk.f.B * 0.5;
   B.hand.push({ typ: 'bredsida', t: B.t, x: mynX, y: mynY, a: sk.id, sida: sida, dir: dir, n: kan.length, spelare: sk.spelare });
   var antal = Math.max(1, Math.round(kan.length * (sk.sida === 'br' ? Math.min(1, 0.3 + sk.besattning) : 1) * (1 - 0.5 * sk.dmg.eld)));
+  // Spelarens bredsida samlas på det närmaste fartyget. De andra delar den på två.
+  var samla = sk.spelare && !B.ovning, P = B.ovning ? S.SPRID.br : samla ? S.SPRID.flagg : S.SPRID[sk.sida], salva = samla && mal.length ? { mal: mal[0].m.id, antal: antal, kvar: antal, traff: 0 } : null;
   for (var i = 0; i < antal; i++) {
-    var m = mal.length ? mal[i % Math.min(mal.length, 2)].m : null, tx, ty;
+    var m = mal.length ? mal[i % Math.min(mal.length, samla ? 1 : 2)].m : null, tx, ty;
     var d = m ? Math.hypot(m.x - sk.x, m.y - sk.y) : 420, flyg = 0.6 + d / 240;
     if (m) { tx = m.x + (m.vx || 0) * flyg; ty = m.y + (m.vy || 0) * flyg; }
     else { tx = sk.x + Math.cos(dir) * 420; ty = sk.y + Math.sin(dir) * 420; }
-    var sig = (6 + 0.055 * d) * (1 + 0.8 * sk.dmg.eld) * (B.ljus < 0.3 ? 1.35 : 1) * (1 + B.dimma) * (1 + 0.12 * Math.abs(sk.v)) * (sk.sida === 'br' ? 2 - Math.min(1, 0.3 + sk.besattning) : 1);
+    var sig = (P[0] + P[1] * d) * S.siktFaktor(B, sk) * (1 + 0.8 * sk.dmg.eld) * (B.ljus < 0.3 ? 1.35 : 1) * (1 + B.dimma) * (1 + 0.12 * Math.abs(sk.v)) * (sk.sida === 'br' ? 2 - Math.min(1, 0.3 + sk.besattning) : 1);
     var lx = tx + gauss(B.r) * sig, ly = ty + gauss(B.r) * sig;
     var t0 = B.t + i * 0.12 + B.r() * 0.15;
-    B.kulor.push({ t0: t0, t1: t0 + flyg, x0: mynX + Math.cos(sk.h) * (i - antal / 2) * 5, y0: mynY + Math.sin(sk.h) * (i - antal / 2) * 5, x1: lx, y1: ly, cal: kan[i % kan.length], fran: sk.id, sida: sk.sida });
+    B.kulor.push({ t0: t0, t1: t0 + flyg, x0: mynX + Math.cos(sk.h) * (i - antal / 2) * 5, y0: mynY + Math.sin(sk.h) * (i - antal / 2) * 5, x1: lx, y1: ly, cal: kan[i % kan.length], fran: sk.id, sida: sk.sida, flagg: samla, salva: salva });
   }
   B.stat[sk.sida === 'py' ? 'skottPy' : 'skottBr'] += antal;
   return true;
 };
+// En hel bredsida räknas ihop när sista kulan har fallit
+function salvaKlar(B, k, traff) { var s = k.salva; if (!s) return; if (traff) s.traff++; if (--s.kvar > 0) return; var m = hitta(B, s.mal); if (m) B.hand.push({ typ: 'salva', t: B.t, mal: s.mal, antal: s.antal, traff: s.traff, hp: m.hp, borta: !aktiv(m) }); }
 function kulTraff(B, k) {
   var hit = null, best = 1e9;
   B.skepp.forEach(function (sk) { if (!aktiv(sk) || sk.id === k.fran) return; if (Math.abs(sk.x - k.x1) > 50 || Math.abs(sk.y - k.y1) > 50) return; var kb = kropp(sk), q = segDist(kb.ax, kb.ay, kb.bx, kb.by, k.x1, k.y1, k.x1, k.y1); if (q.d < kb.r + 1.5 && q.d < best) { best = q.d; hit = { sk: sk, s: q.s }; } });
   B.chator.forEach(function (c) { if (c.status !== 'ok') return; if (Math.abs(c.x - k.x1) > 20 || Math.abs(c.y - k.y1) > 20) return; var kb = kropp(c), q = segDist(kb.ax, kb.ay, kb.bx, kb.by, k.x1, k.y1, k.x1, k.y1); if (q.d < kb.r + 0.5 && q.d < best) { best = q.d; hit = { c: c }; } });
-  var verkan = 0.009 * Math.sqrt(k.cal);
+  var verkan = (k.flagg ? S.VERKAN.flagg : S.VERKAN[k.sida]) * Math.sqrt(k.cal);
   if (B.ovning && hit && hit.sk) {      // bomullssäckar: ingen skada, bara en träff att räkna
     B.ovning.traff[k.sida]++; B.stat[k.sida === 'py' ? 'traffPy' : 'traffBr']++;
     B.hand.push({ typ: 'traff', t: B.t, x: k.x1, y: k.y1, a: hit.sk.id, sack: true, sida: k.sida, fran: k.fran }); return;
@@ -336,6 +363,7 @@ function kulTraff(B, k) {
     if (cat === 'fart' && (sk.sida === 'py' || sk.f.hjul) && B.r() < 0.05) { skada(B, sk, 'fart', 0.25, 0.22); B.hand.push({ typ: 'panna', t: B.t, x: sk.x, y: sk.y, a: sk.id }); }
     B.stat[k.sida === 'py' ? 'traffPy' : 'traffBr']++;
     B.hand.push({ typ: 'traff', t: B.t, x: k.x1, y: k.y1, a: sk.id, zon: cat, fran: k.fran });
+    salvaKlar(B, k, true); return;
   } else if (hit && hit.c) {
     hit.c.hp -= verkan * 1.6; B.hand.push({ typ: 'traff', t: B.t, x: k.x1, y: k.y1, a: hit.c.id, chata: true, fran: k.fran });
     if (hit.c.hp <= 0) { hit.c.hp = 0; hit.c.status = 'sjunken'; B.hand.push({ typ: 'sjunker', t: B.t, x: hit.c.x, y: hit.c.y, a: hit.c.id, chata: true, sida: 'py' }); }
@@ -343,7 +371,10 @@ function kulTraff(B, k) {
     var land = frihet(k.x1, k.y1).d < 0;
     B.hand.push({ typ: land ? 'jord' : 'plask', t: B.t, x: k.x1, y: k.y1, cal: k.cal });
   }
+  salvaKlar(B, k, false);
 }
+
+S._kulTraff = kulTraff;      // för test/sjoslag_test.js
 
 // ═════════ Kollisioner, ramning och äntring ═════════
 function kollisioner(B, dt) {
@@ -463,6 +494,7 @@ S.kaptenOf = kaptenOf;
 function orderFor(B, sk, idx) {
   var kap = kaptenOf(B, sk), d = B.doktrin;
   if (sk.hp < kap.reträtt && d !== 'ai') return { beteende: 'retirera' };
+  var eg = B.egen && B.egen[sk.id]; if (eg) { var em = hitta(B, eg.mal); if (em && aktiv(em) && !em.erovrad) return eg; }
   if (d === 'ai') { var o = B.aiOrder[sk.id]; if (o) return o; return { beteende: 'fritt' }; }
   if (d === 'linje') return { beteende: 'folj' };
   if (d === 'avstand') return { beteende: 'avstand' };
@@ -475,6 +507,30 @@ function orderFor(B, sk, idx) {
   }
   return { beteende: 'fritt' };
 }
+// En order spelaren har gett på kartan: det här fartyget mot just det målet. malId null tar bort den.
+S.egenOrder = function (B, id, malId) {
+  B.egen = B.egen || {}; if (!malId) { delete B.egen[id]; return null; }
+  var sk = hitta(B, id), m = hitta(B, malId); if (!sk || !m || !m.f || sk.sida !== 'py' || sk.spelare || m.sida !== 'br' || !aktiv(m) || m.erovrad) return null;
+  return (B.egen[id] = { beteende: B.doktrin === 'aentring' && m.ankrad && sk.trupp >= 0.6 && kaptenOf(B, sk).aentra > 0.2 ? 'aentra' : 'bredsida', mal: malId });
+};
+// Planen som den ser ut på kartan: för varje eget fartyg vad det tänker göra och vart det är på väg
+S.planen = function (B) {
+  var ut = [], i = 0, fore = null, pr = B.chator.filter(function (c) { return c.status === 'ok'; });
+  B.skepp.forEach(function (sk) {
+    if (sk.sida !== 'py') return; var idx = i++; if (!aktiv(sk) || sk.erovrad) return;
+    if (sk.spelare) { fore = sk; return; }
+    var o = orderFor(B, sk, idx), kap = kaptenOf(B, sk), beh = o.beteende, m = o.mal ? hitta(B, o.mal) : null, till = null; if (m && !aktiv(m)) m = null;
+    if (beh === 'retirera') till = { x: sk.x - 260, y: sk.y };
+    else if (beh === 'folj') { if (fore) { m = fore; till = { x: fore.x, y: fore.y }; } }
+    else if (beh === 'skydda') { if (pr.length) till = { x: pr.reduce(function (a, c) { return a + c.x; }, 0) / pr.length, y: pr.reduce(function (a, c) { return a + c.y; }, 0) / pr.length - 60 }; }
+    else {
+      m = m || narmasteFiende(B, sk, function (x) { return !!x.f; });
+      if (m) { var dx = sk.x - m.x, dy = sk.y - m.y, d = Math.hypot(dx, dy) || 1, h = beh === 'aentra' ? 26 : beh === 'ramma' ? 10 : beh === 'avstand' ? 500 * Math.max(0.9, kap.avst) : 280 * kap.avst; h = Math.min(h, d); till = { x: m.x + dx / d * h, y: m.y + dy / d * h }; }
+    }
+    ut.push({ id: sk.id, beteende: beh, mal: m ? m.id : null, till: till, egen: !!(B.egen && B.egen[sk.id] === o) }); fore = sk;
+  });
+  return ut;
+};
 function motMitten(B, sk) { var G = geo(), k = Math.min(G.n - 1, (sk.k || narmast(G, sk.x, sk.y)) + 30); styrMot(B, sk, G.x[k], G.y[k], 3, true); }
 function pyAI(B, sk, idx, dt) {
   if (sk.spelare || !aktiv(sk) || sk.aentring || sk.status === 'grund') return;
@@ -613,7 +669,7 @@ S.resultat = function (B, orsak) {
   function rakna(sida) { var r = { sankta: [], erovrade: [], grund: [], flydda: [], kvar: [] }; B.skepp.forEach(function (s) { if (s.sida !== sida) return; if (s.status === 'sjunker' || s.status === 'sjunken') r.sankta.push(s.namn); else if (s.erovrad) r.erovrade.push(s.namn); else if (s.status === 'grund' && s.permanent) r.grund.push(s.namn); else if (s.status === 'flytt') r.flydda.push(s.namn); else r.kvar.push(s.namn); }); return r; }
   var br = rakna('br'), py = rakna('py'), pramar = B.chator.filter(function (c) { return c.status !== 'ok'; }).length;
   var poang = 2 * br.sankta.length + 3 * br.erovrade.length + 1.5 * br.grund.length + 0.5 * br.flydda.length - 2 * py.sankta.length - 0.4 * pramar - (orsak === 'tacuari' ? 3 : 0);
-  var g = poang >= 8 && orsak !== 'tacuari' ? 'lysande' : poang >= 3 ? 'seger' : poang >= -1 ? 'taktisk' : 'nederlag';
+  var g = poang >= 10 && orsak !== 'tacuari' ? 'lysande' : poang >= 4 ? 'seger' : poang >= -1 ? 'taktisk' : 'nederlag';
   return { orsak: orsak, grad: g, poang: poang, br: br, py: py, pramarForlorade: pramar, t: B.t, stat: B.stat, overr: B.overr };
 };
 
