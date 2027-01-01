@@ -533,7 +533,7 @@ function bindPekare() {
     // Enter och mellanslag anfaller det man har siktat på. De avslutar aldrig turen: det gör bara knappen.
     if ((e.key === 'Enter' || e.key === ' ') && !paKnapp) { e.preventDefault(); if (e.key === ' ') mellanslag = true; if (sikte && !e.repeat) anfall(); }
     else if (e.key === 'n' || (e.key === 'Tab' && !paKnapp)) { e.preventDefault(); nastaEnhet(); } else if (e.key === 'z' && G.angra) $('b-angra').click();
-    else if (e.key === 'Escape') { e.preventDefault(); if (sikte || sel) { info = null; valj(null); } else $('b-meny').click(); } else if (STY.riktning(e)) e.preventDefault();
+    else if (e.key === 'Escape') { e.preventDefault(); $('b-meny').click(); } else if (STY.riktning(e)) e.preventDefault();
   });
   window.addEventListener('keyup', function (e) { if (e.key === ' ') mellanslag = false; });
 }

@@ -198,7 +198,7 @@ Mo.scen = function (def, opt) {
     return lager;
   };
   M.fortsatt = function () { stangLager(); M.paus = false; sist = 0; };
-  function hjalpHtml() { return (def.hjalp && def.hjalp.length ? '<ul>' + def.hjalp.map(function (h) { return '<li>' + (typeof h === 'object' ? ST.text(h) : h) + '</li>'; }).join('') + '</ul>' : ''); }
+  function hjalpHtml() { return (def.hjalp && def.hjalp.length ? '<ul>' + (ST.sort === 'pad' ? ST.padRader() : []).concat(def.hjalp).map(function (h) { return '<li>' + (typeof h === 'object' ? ST.text(h) : h) + '</li>'; }).join('') + '</ul>' : ''); }
   function intro() {
     if (FT.Tal && !TEST) { var inl = (def.intro || []).map(function (x, i) { return 'inl_' + def.id + '_' + (i + 1); }).filter(FT.Tal.finnsNu); if (inl.length) FT.Tal.foljd(inl); else if (FT.Tal.sagText) (def.intro || []).forEach(function (x) { FT.Tal.sagText(x); }); }
     M.kort('<h2>' + U.esc(def.titel) + '</h2>' + (def.intro || []).map(function (s) { return '<p>' + U.esc(s) + '</p>'; }).join('') + hjalpHtml(), [['Börja ›', function () { if (FT.Tal) FT.Tal.tyst(); M.fortsatt(); if (def.borja) def.borja(M); }, 'gron']].concat(opt.fritt || !opt.klar ? [] : []), opt.etikett || '');

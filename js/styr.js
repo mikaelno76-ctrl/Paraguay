@@ -17,6 +17,10 @@
 var S = window.STYR = {}, rot = document.documentElement, NYCKEL = 'paraguay_styrning', TEST = /[?&]test=1/.test(location.search);
 function klam(v, a, b) { return v < a ? a : v > b ? b : v; }
 
+// Handkontrollen har en egen fil. Den hämtas först när någon kopplar in en (js/styr_kontroll.js).
+var BAS = ((document.currentScript && document.currentScript.src) || 'js/styr.js').replace(/styr\.js.*$/, '');
+addEventListener('gamepadconnected', function () { if (S.kontroll || document.getElementById('styr-kontroll-fil')) return; var s = document.createElement('script'); s.id = 'styr-kontroll-fil'; s.src = BAS + 'styr_kontroll.js'; document.head.appendChild(s); });
+
 // ═════════ Inställningarna ═════════
 S.val = { titta: 1, sikta: 1, skakigt: false, vanster: false, omvand: false, vibration: true, plan: false };
 try { var sp = TEST ? null : JSON.parse(localStorage.getItem(NYCKEL)); if (sp) for (var k0 in S.val) if (typeof sp[k0] === typeof S.val[k0]) S.val[k0] = sp[k0]; } catch (e) {}
@@ -121,6 +125,15 @@ S.vandra = function (ev, rot) {
 };
 function fokus(b) { try { b.focus({ focusVisible: true }); } catch (e) { b.focus(); } }
 
+// En rad med knapparna när ett moment börjar, bara på dator: [[symbol, text], …]. Den tonar bort av sig själv.
+var tipsT = 0;
+S.tips = function (lista, sek, bott) {
+  var e = document.getElementById('styr-tips'); clearTimeout(tipsT); if (!lista || S.sort !== 'mus' || TEST) { if (e) e.remove(); return; }
+  if (!e) { e = document.createElement('div'); e.id = 'styr-tips'; e.setAttribute('aria-hidden', 'true'); document.body.appendChild(e); }
+  e.style.bottom = (bott || 16) + 'px'; e.style.opacity = 1; e.innerHTML = lista.map(function (r) { return '<span>' + r[0] + ' ' + esc(r[1]) + '</span>'; }).join('');
+  tipsT = setTimeout(function () { e.style.opacity = 0; tipsT = setTimeout(function () { e.remove(); }, 900); }, (sek || 9) * 1000);
+};
+
 // ═════════ Skärmarna och pausen ═════════
 // STYR.skarm('s-jakt', { titel, rader: function () { return ['…'] }, stanna(), fortsatt(), lamna(), lamnaText })
 var skarmar = {}, paus = null;
@@ -138,6 +151,7 @@ function stil() {
     '.styr-mus-ikon{width:17px;height:22px;margin-left:8px;vertical-align:-5px}kbd{display:inline-block;min-width:1.2em;padding:1px 6px;border:1px solid #b8975a;border-bottom-width:3px;border-radius:5px;background:#2c2316;color:#ffe9b0;font:bold .82em Arial,sans-serif;text-align:center;white-space:nowrap}.styr-finger .styr-tangent,.styr-pad .styr-tangent{display:none}' +
     '.styr-mus .sg-val,.styr-mus .styr-lista{counter-reset:val}.styr-mus .sg-val>button:not(:only-child)::before,.styr-mus .styr-lista>button:not(:only-child)::before{counter-increment:val;content:counter(val);display:inline-block;min-width:1.25em;margin-right:9px;padding:0 4px;border:1px solid rgba(216,192,138,.55);border-radius:5px;color:#ffe9b0;font:bold .76em Arial,sans-serif;text-align:center;box-sizing:border-box}' +
     '[data-tungt]{position:relative;overflow:hidden;touch-action:none}[data-tungt]::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:0;background:#ffd76a}[data-tungt].styr-hall::after{width:100%;transition:width .6s linear}[data-tungt].styr-hint{outline:2px solid #ffd76a;outline-offset:-3px}' +
+    '#styr-tips{position:fixed;left:50%;transform:translateX(-50%);z-index:99999;display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:min(900px,94vw);box-sizing:border-box;padding:9px 16px;border-radius:12px;background:rgba(14,10,6,.85);border:1px solid rgba(255,210,130,.4);color:#f5e6d3;font:15px/1.4 Georgia,serif;pointer-events:none;transition:opacity .8s}#styr-tips span{white-space:nowrap}' +
     '@keyframes styrPuls{50%{box-shadow:0 0 0 5px rgba(255,215,106,.45)}}.styr-nu{animation:styrPuls .7s infinite}';
   document.head.appendChild(s);
 }
@@ -146,11 +160,13 @@ function stang() { var e = document.getElementById('styr-lager'); if (e) e.remov
 S.pausad = function () { return !!document.getElementById('styr-lager'); };
 S.paus = function (o) {
   if (S.pausad()) return; paus = o; if (o.stanna) o.stanna(); slapp();
-  var r = (typeof o.rader === 'function' ? o.rader() : o.rader) || [];
+  var r = (typeof o.rader === 'function' ? o.rader() : o.rader) || []; if (S.sort === 'pad') r = S.padRader().concat(r);
   var e = lager('<h2>' + esc(o.titel ? o.titel + ': paus' : 'Paus') + '</h2>' + (r.length ? '<ul>' + r.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
     '<button class="gron" data-styr="ga">Fortsätt</button><button data-styr="kontroll">Kontroller</button>' + (o.lamna ? '<button data-styr="ut">' + esc(o.lamnaText || 'Lämna') + '</button>' : ''));
   e.onclick = function (ev) { var b = ev.target.closest('[data-styr]'); if (!b) return; var a = b.getAttribute('data-styr'); if (a === 'ga') S.fortsatt(); else if (a === 'kontroll') S.sida(function () { var p = paus; paus = null; stang(); if (p) { var st = p.stanna; p.stanna = null; S.paus(p); p.stanna = st; } }); else if (a === 'ut') { var p = paus; paus = null; stang(); p.lamna(); } };
 };
+// Med handkontroll: samma sak som raderna under, men så här hittar man dem på kontrollen
+S.padRader = function () { return ['Vänster spak är pilarna. Knappen A eller höger avtryckare är vänster musknapp, B eller vänster avtryckare är höger.', 'Höger spak är blicken eller en pekare som A klickar med. Start pausar.']; };
 S.fortsatt = function () { var p = paus; paus = null; stang(); if (p && p.fortsatt) p.fortsatt(); };
 // Sidan Kontroller: samma för hela spelet
 S.sida = function (klar) {

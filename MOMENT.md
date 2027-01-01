@@ -2,7 +2,7 @@
 
 Spelet är ett krig i fem akter som består av många olika sorters moment. Den här filen listar dem ett i taget: vad momentet heter, vad spelaren gör där, vilka filer som ritar det och adressen som startar just det momentet.
 
-Regler för arbetet står i [AGENTS.md](AGENTS.md).
+Regler för arbetet står i [AGENTS.md](AGENTS.md). Hur tangentbord, mus, finger och handkontroll fungerar i alla moment står i [docs/KONTROLLERNA.md](docs/KONTROLLERNA.md).
 
 ## Så startar du ett moment
 

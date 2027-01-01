@@ -106,6 +106,8 @@ var CSS = [
   '#av-titta{position:absolute;right:0;top:0;bottom:0;width:56%}',
   '#av-knappar{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:236px;height:216px;pointer-events:none}',
   '#av-knappar button{position:absolute;pointer-events:auto;border-radius:50%!important;padding:0!important;min-height:0!important;font-size:13px!important;line-height:1.1;background:rgba(58,38,18,.55)!important;border:2px solid rgba(255,236,190,.5)!important;touch-action:none}#av-knappar button.pa{background:rgba(230,170,80,.65)!important}',
+  // vänsterhänt: spaken till höger och knapparna till vänster
+  'html.styr-vanster #av-spak{left:auto;right:0}html.styr-vanster #av-spak i{left:calc(100% - 90px)}html.styr-vanster #av-titta{right:auto;left:0}html.styr-vanster #av-knappar{right:auto;left:max(14px,env(safe-area-inset-left));transform:scaleX(-1)}html.styr-vanster #av-knappar button{transform:scaleX(-1)}html.styr-vanster.styr-finger #av-vapen{right:max(70px,env(safe-area-inset-right))}',
   '#av-tips{position:absolute;left:50%;top:max(60px,env(safe-area-inset-top));transform:translateX(-50%);background:rgba(14,10,5,.9);border:1px solid #b8955a;border-radius:10px;padding:10px 14px;font-size:15px;display:none;pointer-events:none;text-align:center;max-width:86vw}',
   '@media (orientation:portrait){#av-rot.pek #av-tips.vand{display:block;top:30%;animation:avut 6s forwards}@keyframes avut{0%,80%{opacity:1}100%{opacity:0;visibility:hidden}}#av-mal{max-width:70vw}#av-rot.pek #av-replik{width:92vw;bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 118px)}#av-stor{top:18%}}',
   'body.av-pa{overflow:hidden}body.av-pa #melee-ui{position:fixed;inset:0;z-index:9500}#av-rot:not(.pek)~#ark-pad button:not(#ark-skip):not(#ark-again):not(#ark-back){display:none}'
@@ -250,7 +252,7 @@ AV.stadaScen = function (scen) {
 // AV.in: fram/sid −1..1, dx/dy = blickens rörelse sedan sist, ner{} = nedtryckta knappar, tryck{} = nya tryck
 var I = AV.in = { fram: 0, sid: 0, dx: 0, dy: 0, ner: {}, tryck: {}, spak: null };
 var tang = {}, KARTA = {}, ST = window.STYR, upptryck = 0;
-AV.TANG = { spring: ['ShiftLeft', 'ShiftRight'], skjut: ['Space'], ladda: ['KeyR'], bruk: ['KeyE'], dyk: ['Space'], kniv: ['KeyF', 'KeyE', 'Enter'], spurt: ['ShiftLeft', 'ShiftRight'], v1: ['Digit1'], v2: ['Digit2'], v3: ['Digit3'], v4: ['Digit4'], nasta: ['KeyQ'] };
+AV.TANG = { spring: ['ShiftLeft', 'ShiftRight', 'padlb'], skjut: ['Space', 'padrt', 'pada'], sikta: ['padlt'], vand: ['padb'], ladda: ['KeyR', 'padx'], bruk: ['KeyE'], dyk: ['Space', 'padlt', 'padb'], kniv: ['KeyF', 'KeyE', 'Enter', 'pada', 'padx', 'padrt'], spurt: ['ShiftLeft', 'ShiftRight', 'padlb', 'padrb'], v1: ['Digit1'], v2: ['Digit2'], v3: ['Digit3'], v4: ['Digit4'], nasta: ['KeyQ', 'pady', 'padrb'] };
 Object.keys(AV.TANG).forEach(function (k) { AV.TANG[k].forEach(function (c) { (KARTA[c] = KARTA[c] || []).push(k); }); });
 function ner(k) { if (!I.ner[k]) I.tryck[k] = true; I.ner[k] = true; }
 function upp(k) { I.ner[k] = false; }
@@ -367,7 +369,7 @@ function repliker(dt) {
 AV.pil = function (v) { var h = $('av-hot'), p = document.createElement('div'); p.className = 'av-pil'; p.style.transform = 'rotate(' + v + 'rad)'; h.appendChild(p); if (p.animate) p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1500 }).onfinish = function () { p.remove(); }; else setTimeout(function () { p.remove(); }, 1500); };
 
 // Samtal mellan momenten. lista: [[vem, text], …]
-var pratar = null;
+var pratar = null, radVisad = '';
 function tala(text, avbryt) {
   var id = AV.MANUS && AV.MANUS.tal && AV.MANUS.tal(text); if (!L_pa() || !window.FT || !FT.Tal || AV.TEST) return;
   if (id) FT.Tal.spela(id, { avbryt: avbryt }); else if (FT.Tal.sagText) { if (avbryt && FT.Tal.tyst) FT.Tal.tyst(); FT.Tal.sagText(text); }      // övningarna på Chileresan har sina repliker i resans manus: de slås upp på texten
@@ -398,6 +400,7 @@ function slutaPrata() {
   var k = pratar.klar; pratar = null; $('av-prat').classList.remove('syns'); $('av-pek').style.visibility = '';
   if (window.FT && FT.Tal) FT.Tal.tyst();
   AV.nollaIn(); if (k) k();
+  if (AV.nu && AV.nu.pekarlas && AV.momentId !== 'kallare' && radVisad !== AV.momentId && !pratar) { radVisad = AV.momentId; AV.knapprad('skytte'); }      // en gång per bana, när det första samtalet är över
 }
 
 // ═════════ Kort (paus, förlust, val) ═════════
@@ -430,8 +433,13 @@ AV.sattKval = function (k, spara) {
   if (AV.nu && AV.nu.kval) AV.nu.kval();
   AV.storlek();
 };
+// Samma sak som en rad nertill när momentet börjar (bara på dator)
+AV.knapprad = function (id) { ST.tips(id === 'flod' ? [['▲ ▼ ◀ ▶', 'Nadar'], [ST.ikon('v'), 'El cuchillo'], [ST.ikon('h'), 'Sumergirse'], ['▲ ▲', 'Acelerar'], ['Esc', 'Pausa']] : [['▲ ▼ ◀ ▶', 'Andar'], ['▲ ▲', 'Correr'], [ST.ikon('v'), 'Disparar'], [ST.ikon('h'), 'Apuntar'], [ST.ikon('r'), 'Cambiar de arma'], ['Esc', 'Pausa']], 10, id === 'flod' ? 16 : 128); };
 AV.styrning = function (id) {
-  var t = AV.PEK ? {
+  var t = ST.sort === 'pad' ? {
+    flod: [['Palanca izquierda', 'nadar'], ['A', 'golpea con el cuchillo, rápido cuando te tengan atrapado'], ['B', 'mantén apretada para sumergirte'], ['LB', 'nadar con impulso, pero salpica']],
+    skytte: [['Palanca izquierda', 'andar; hasta el fondo hacia delante para correr'], ['Palanca derecha', 'mirar y darse la vuelta'], ['RT', 'dispara el arma que llevas en las manos'], ['LT', 'mantén para apuntar con cuidado'], ['Y', 'cambiar de arma'], ['B', 'da media vuelta']]
+  } : AV.PEK ? {
     flod: [['Pulgar izquierdo', 'nadar'], ['Sumergirse', 'mantén apretado, suelta para subir'], ['Cuchillo', 'cortar; toca rápido cuando te agarren'], ['Impulso', 'más rápido, pero salpica']],
     skytte: [['Pulgar izquierdo', 'caminar; arrastra lejos para correr'], ['Pulgar derecho', 'mirar alrededor'], ['Disparar', 'un toque es un disparo. Mantén y arrastra para apuntar: Rojas dispara cuando alguien está en la mira'], ['Girar', 'da media vuelta'], ['Apuntar', 'apunta con cuidado; toca otra vez para dejarlo'], ['Arma', 'cambia de arma; el botón muestra la siguiente']]
   } : {
@@ -522,7 +530,7 @@ function slut(lyckat) {
     [{ t: opt.fristaende ? 'Al principio' : opt.fritt ? 'Listo' : 'Volver a la guerra', ja: 1, f: function () { stang({ lyckat: true, stat: s }); } }]);
 }
 function stang(res) {
-  if (AV.nu && AV.nu.riv) AV.nu.riv(); AV.nu = null; AV.aktiv = false; AV.iFinal = false; AV.stangKort(); AV.hud(false); AV.knappar(null);
+  if (AV.nu && AV.nu.riv) AV.nu.riv(); AV.nu = null; AV.aktiv = false; AV.iFinal = false; ST.tips(null); AV.stangKort(); AV.hud(false); AV.knappar(null);
   if (AV.Ljud) AV.Ljud.stopp(); if (document.exitPointerLock && document.pointerLockElement) document.exitPointerLock();
   if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
   AV.slappRenderare(); dolj(false); rot.style.display = 'none'; document.body.classList.remove('av-pa');

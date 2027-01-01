@@ -41,8 +41,7 @@
         '#ark-pad button{pointer-events:auto;position:absolute;padding:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:50%;border:2px solid rgba(255,230,190,.45);color:#fff6e6;font:700 13px/1.05 Georgia,serif;background:rgba(40,20,14,.42);box-shadow:0 4px 14px rgba(0,0,0,.5);backdrop-filter:blur(2px);}',
         '#ark-pad button.on{transform:scale(.92);background:rgba(255,180,90,.45);}',
         // på dator: knapparna på skärmen behövs inte, musen och pilarna gör allt
-        'html.styr-mus #ark-pad button:not(#ark-skip):not(#ark-again):not(#ark-back){display:none!important;}',
-        '#ark-tips{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10004;display:none;gap:6px 18px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:min(900px,94vw);padding:9px 16px;border-radius:12px;background:rgba(10,5,5,.8);border:1px solid rgba(255,210,130,.35);color:#f5e6d3;font:15px/1.4 Georgia,serif;pointer-events:none;opacity:1;transition:opacity .8s;}#ark-tips.ut{opacity:0;}#ark-tips span{white-space:nowrap;}html:not(.styr-mus) #ark-tips{display:none!important;}',
+        'html.styr-mus #ark-pad button:not(#ark-skip):not(#ark-again):not(#ark-back),html.styr-pad #ark-pad button:not(#ark-skip):not(#ark-again):not(#ark-back){display:none!important;}',
         '#ark-hall{position:fixed;z-index:10005;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;pointer-events:none;display:none;background:conic-gradient(#ff5a3a var(--p,0%),rgba(0,0,0,.45) 0);-webkit-mask:radial-gradient(circle,transparent 19px,#000 20px);mask:radial-gradient(circle,transparent 19px,#000 20px);}',
         '#ark-pad .big{width:clamp(58px,15vh,84px);height:clamp(58px,15vh,84px);font-size:clamp(20px,5vh,28px);}',
         '#ark-pad .sm{width:clamp(62px,14vh,74px);height:clamp(62px,14vh,74px);font-size:20px;}',
@@ -54,6 +53,8 @@
         '#ark-kick{right:max(14px,env(safe-area-inset-right));bottom:calc(18px + clamp(30px,8vh,46px));background:rgba(180,50,30,.55)!important;}',
         '#ark-grab{right:calc(max(14px,env(safe-area-inset-right)) + clamp(60px,15vh,88px));bottom:calc(30px + clamp(58px,15vh,84px));background:rgba(100,40,140,.55)!important;}',
         '#ark-x{right:max(14px,env(safe-area-inset-right));bottom:calc(36px + clamp(88px,23vh,130px));background:rgba(15,15,15,.6)!important;color:#b3a78f!important;}',
+        // vänsterhänt: gå till höger, slå till vänster
+        'html.styr-vanster #ark-right{left:auto;right:max(14px,env(safe-area-inset-right));}html.styr-vanster #ark-left{left:auto;right:calc(max(14px,env(safe-area-inset-right)) + clamp(66px,17vh,96px));}html.styr-vanster #ark-block{left:auto;right:calc(max(14px,env(safe-area-inset-right)) + clamp(33px,8.5vh,48px));}html.styr-vanster #ark-punch{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + clamp(66px,17vh,96px));}html.styr-vanster #ark-kick,html.styr-vanster #ark-x{right:auto;left:max(14px,env(safe-area-inset-left));}html.styr-vanster #ark-grab{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + clamp(60px,15vh,88px));}',
         '#ark-x.ready{color:#ffd66e!important;border-color:#ffd66e!important;animation:arkpuls .6s infinite alternate;}',
         '@keyframes arkpuls{from{box-shadow:0 0 6px #ffd66e;}to{box-shadow:0 0 26px #ff1744;transform:scale(1.08);}}',
         '#ark-skip,#ark-again,#ark-back{border-radius:12px!important;padding:10px 16px;font-size:15px!important;left:50%;transform:translateX(-50%);}',
@@ -99,8 +100,8 @@
         '</div>');
     var rot = el('<div id="ark-rotate"><span class="ph">📱</span><span>Tips: vänd telefonen – blir mycket större!</span></div>');
 
-    var tips = el('<div id="ark-tips"></div>'), ring = el('<div id="ark-hall"></div>'), ST = window.STYR;
-    function mount() { document.body.appendChild(tips); document.body.appendChild(ring); document.body.appendChild(hud); document.body.appendChild(pad); document.body.appendChild(rot); bindPad(); }
+    var ring = el('<div id="ark-hall"></div>'), ST = window.STYR;
+    function mount() { document.body.appendChild(ring); document.body.appendChild(hud); document.body.appendChild(pad); document.body.appendChild(rot); bindPad(); }
 
     // ---------- Pekknappar ----------
     function hold(id, on, off) {
@@ -174,10 +175,7 @@
         stanna: function () { laddar = 0; ring.style.display = 'none'; held().left = held().right = held().block = false; if (EM.animId) { cancelAnimationFrame(EM.animId); EM.animId = null; A.vila = true; } if (R && R.tyst) R.tyst(); },
         fortsatt: function () { if (A.vila) { A.vila = false; if (EM.active) { EM.lastTime = performance.now(); EM.animId = requestAnimationFrame(function (t) { EM.lastTime = t; EM.loop(t); }); } } } };
     document.addEventListener('visibilitychange', function () { if (document.hidden && ST && iStrid() && !ST.pausad()) ST.paus(PAUS); });
-    function visaTips() {
-        if (!ST || ST.finger()) return; tips.innerHTML = [['◀ ▶', 'Gå'], ['▼', 'Blockera'], ['▲', 'Grepp'], [ST.ikon('v'), 'Slag'], [ST.ikon('h'), 'Spark'], ['Esc', 'Paus']].map(function (r) { return '<span>' + r[0] + ' ' + r[1] + '</span>'; }).join('');
-        tips.classList.remove('ut'); tips.style.display = 'flex'; clearTimeout(visaTips.t); visaTips.t = setTimeout(function () { tips.classList.add('ut'); setTimeout(function () { tips.style.display = 'none'; }, 900); }, 9000);
-    }
+    function visaTips() { if (ST) ST.tips([['◀ ▶', 'Gå'], ['▼', 'Blockera'], ['▲', 'Grepp'], [ST.ikon('v'), 'Slag'], [ST.ikon('h'), 'Spark'], ['Esc', 'Paus']], 9); }
 
     // ---------- HUD-uppdatering ----------
     function show(id, on) { var e = document.getElementById(id); if (e) e.style.display = on ? 'block' : 'none'; }
@@ -326,7 +324,7 @@
     };
 
     A.toMenu = function () {
-        A.playing = false; A.vila = false; tips.style.display = ring.style.display = 'none';
+        A.playing = false; A.vila = false; ring.style.display = 'none'; if (ST) ST.tips(null);
         EM.closeMelee && EM.closeMelee();
         hud.style.display = 'none';
         pad.style.display = 'none';

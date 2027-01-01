@@ -190,7 +190,7 @@ M.steg = function (dt, prat) {
   if (fas === 'hopp') {   // Gómez hoppar i
     var u = Math.min(1, ft / 1.5); gomez.visaKniv = false; kniv1.visible = true; kniv2.visible = false; F.rorelse(gomez, dt, { pose: 'dyk', k: .2 }); gomez.rot.rotation.set(0, PI / 2, 0); gomez.rot.position.set(0, AV.mix(.55, -.25, u * u) + Math.sin(u * PI) * 1.1, AV.mix(.9, -3.4, u)); gomez.mesh.rotation.z = -PI / 2 * AV.mjuk(0, .55, u) - Math.sin(u * PI) * .1; gomez.mesh.position.x = -1.15 * AV.mjuk(0, .6, u); team.forEach(function (f) { F.rorelse(f, dt, {}); });
     ks.x = 0; ks.y = AV.mix(2.3, 3.1, u); ks.z = AV.mix(5.2, 3.6, u); kam.position.set(1.4 * (1 - u), ks.y, ks.z); kam.lookAt(0, .3, -7); djurSteg(dt); P.steg(dt);
-    if (u >= 1) { fas = 'sim'; S.x = 0; S.z = -4; S.rikt = -PI / 2; P.moln('stank', 0, .1, -3.6, 50); L.plask(1); plask = .8; AV.hud(true); AV.mal('Cruza a nado con la cuerda. Pasa por debajo de los yacarés y rodea las pirañas.'); }
+    if (u >= 1) { fas = 'sim'; S.x = 0; S.z = -4; S.rikt = -PI / 2; P.moln('stank', 0, .1, -3.6, 50); L.plask(1); plask = .8; AV.hud(true); AV.knapprad('flod'); AV.mal('Cruza a nado con la cuerda. Pasa por debajo de los yacarés y rodea las pirañas.'); }
     return;
   }
   if (fas === 'sim' || fas === 'dod') {

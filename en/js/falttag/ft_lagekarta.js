@@ -790,7 +790,7 @@ L.skapa = function (cv, opt) {
   function bild(nu) {
     if (!igang) return;
     if (!cv.getClientRects().length) { igang = false; return; }      // krigsskärmen är gömd: vila
-    var dt = Math.min(0.1, (nu - t0) / 1000); t0 = nu; tid += dt;
+    var dt = Math.max(0, Math.min(0.1, (nu - t0) / 1000)); t0 = nu; tid += dt;      // bildens klockslag kan ligga före t0 när det är trångt: då står tiden still
     // pilarna flyttar kartan
     var pil = root.STYR && root.STYR.ner, pilar = !!pil && (pil.x || pil.y) && !!opt.pilar && opt.pilar();
     if (pilar) { fran = till = null; M._vantar = null; ror = true; kam.x += pil.x * 620 * dt / kam.s; kam.y += pil.y * 620 * dt / kam.s; tam(kam); smutsig = true; if (opt.rord) opt.rord(); }
