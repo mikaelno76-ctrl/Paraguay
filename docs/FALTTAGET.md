@@ -264,7 +264,7 @@ Allt tal i fälttåget utom närstriden (Elite Melee har egna röster i `ljud/ro
 - **Omfattning:** fler egna förband runt samma fiende ger anfallsbonus.
 - **Reträtt:** den som blir helt nedtryckt eller förlorar tungt viker en ruta. Finns ingen väg ut ger förbandet sig. Paraguayaner ger sig inte, de står kvar och tar en extra förlust.
 - **Terräng:** träsk och vad tar hela draget och ger sämre strid. Skyttegrav och skans ger starkt skydd. Kavalleri får bonus mot oskyddat fotfolk på öppet fält och avdrag mot skyttegrav, skog och träsk.
-- **Underhåll:** "Fyll på" ger ammunition, "Förstärk" köper styrka för prestige. Prestige får man för erövrade mål och utslagna fiender.
+- **Underhåll:** "Fyll på" ger ammunition, "Förstärk" köper styrka för prestige. Prestige får man för erövrade mål och utslagna fiender. I slaget i kolonner är förstärkningen snålare: högst två steg per tur och aldrig över sju av tio (se [KOLONNERNA.md](KOLONNERNA.md)).
 - **Segergrader:** lysande seger, seger, taktisk seger, nederlag. Vad som krävs står i varje slags uppdrag.
 - **Kärnförband:** Batallón 40 och Acá Carayá tar med sig sin erfarenhet till nästa slag.
 - **Svårighet:** lätt (fienden börjar svagare, du får mer prestige), normal, svår (fienden börjar med erfarenhet).

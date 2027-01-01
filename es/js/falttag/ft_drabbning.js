@@ -343,6 +343,7 @@ function kontakt(S, ut) {
   var fo = S.fo, rnd = S.rnd, oppet = !(S.tD.close || S.tD.works || S.tD.bog);
   var b0 = S.band; S.band = 3;
   if (klar(S, ut)) { if (S.lage === 'kris') S.band = Math.min(b0, 2); return ut; }
+  S.vidKanten = true;      // anfallarna har nått fram till ställningen: ligger det en grav framför den har de sett den nu (minislaget minns det)
   if (S.grav && !S.gravKlar && gravSteg(S, ut)) { if (S.lage === 'kris') S.band = Math.min(b0, 2); return ut; }
   S.an.forEach(function (p) {      // rytteriet på flygeln
     if (p.roll !== 'flank' || p.str <= 0 || p.utanfor) return;
@@ -535,16 +536,22 @@ Dr.kopia = function (S, rnd) {
   return C;
 };
 // Vad väntar om den här ordern ges, och resten sköts som en försiktig överste skulle? Ändrar ingenting.
+// Svaret bär både medeltal (aF, dF) och spann (a, d): mellan vilka hela tal förlusterna hamnar i åtta försök av tio.
 Dr.utsikt = function (S, id, n) {
-  n = n || 40; var s = { aF: 0, dF: 0, viker: 0, avslag: 0 }, a0 = 0, d0 = S.fo.F + (S.fres ? S.fres.F : 0); S.an.forEach(function (p) { a0 += p.F; });
+  n = n || 40; var s = { aF: 0, dF: 0, viker: 0, avslag: 0 }, a0 = 0, d0 = S.fo.F + (S.fres ? S.fres.F : 0), va = [], vd = []; S.an.forEach(function (p) { a0 += p.F; });
   for (var i = 0; i < n; i++) {
     var C = Dr.kopia(S, S.G.prnd), a1 = 0;
     if (C.grav && !C.grav.kand) C.grav = null; if (C.batt && !C.batt.kand && !C.batt.skjutit) C.batt = null; if (C.fres && !C.fres.kand && !C.fresIn) C.fres = null;
     if (S.slut) { C.slut = kopiera(S.slut); Dr.efter(C, id); } else { Dr.gor(C, id); Dr.auto(C, 'standard'); } C.an.forEach(function (p) { a1 += p.F; });      // efter striden gäller frågan förföljelsen
-    s.aF += a1 - a0; s.dF += C.fo.F + (C.fres ? C.fres.F : 0) - d0; if (C.slut && (C.slut.retratt || C.slut.utplanad)) s.viker++; else if (C.slut && C.slut.vinner === 'd') s.avslag++;
+    var da = a1 - a0, dd = C.fo.F + (C.fres ? C.fres.F : 0) - d0; va.push(da); vd.push(dd);
+    s.aF += da; s.dF += dd; if (C.slut && (C.slut.retratt || C.slut.utplanad)) s.viker++; else if (C.slut && C.slut.vinner === 'd') s.avslag++;
   }
-  s.aF /= n; s.dF /= n; s.viker /= n; s.avslag /= n; return s;
+  s.aF /= n; s.dF /= n; s.viker /= n; s.avslag /= n; s.a = Dr.spann(va); s.d = Dr.spann(vd); return s;
 };
+// Utsikten i fem grader, ur sannolikheten att försvararen ger vika. Skärmarna sätter ord på dem.
+Dr.grad = function (v) { return v >= 0.85 ? 'saker' : v >= 0.6 ? 'god' : v >= 0.35 ? 'oviss' : v >= 0.1 ? 'liten' : 'ingen'; };
+// Spannet i en rad utfall: det lägsta och högsta när den yttersta tiondelen åt varje håll är borträknad
+Dr.spann = function (v) { if (!v.length) return [0, 0]; v = v.slice().sort(function (x, y) { return x - y; }); var n = v.length - 1; return [v[Math.floor(n * 0.1)], v[Math.ceil(n * 0.9)]]; };
 
 // ── För in utfallet i slaget. Ger händelserna som kartan ska visa (förberedande eld först). ──
 Dr.verkstall = function (S) {

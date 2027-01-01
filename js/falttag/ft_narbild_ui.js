@@ -15,7 +15,6 @@ var TEST = /[?&]test=1/.test(location.search);
 var el = null, N = null, raf = 0, sist = 0, haller = false, fort = false, oppen = false, auto = false, fartFn = null, sagt = {}, valOk = null, stannat = false;
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-function tal(x) { return x < 0.05 ? '0' : '−' + x.toFixed(1).replace('.', ','); }
 function enh(G, id) { return typeof id === 'string' && Kol ? Kol.hitta(G, id) : FT.enhet(G, id); }      // en kolonns delar har namn som k3_1
 function ute(p) { return p.roll === 'reserv' || p.roll === 'jakt'; }
 function delI(S, id) { return S.an ? S.an.filter(function (q) { return q.id === id; })[0] : null; }
@@ -62,6 +61,10 @@ var FAKTA = {
   reserv: 'En reserv är till för det oväntade. Den som har satt in allt har ingenting kvar att svara med.',
   forfolj: 'När ett led har lösts upp är det rytteriet som gör förlusterna stora. Den som flyr kan inte försvara sig.'
 };
+// Utsikten på knapparna, i ord och hela tal: hur troligt det är att de ger vika, och vad det kostar i åtta försök av tio
+var UTSIKT = { saker: 'Mycket goda utsikter', god: 'Goda utsikter', oviss: 'Ovisst', liten: 'Små utsikter', ingen: 'Hopplöst' };
+function spannText(r) { return r[0] === r[1] ? String(r[0]) : r[0] + '–' + r[1]; }
+function utsikt(u) { var g = Dr.grad(u.viker); return '<em class="u-' + g + '">' + UTSIKT[g] + ' (' + Math.round(u.viker * 100) + ' %) · vi ' + spannText(u.a) + ', de ' + spannText(u.d) + '</em>'; }
 var ROP = {
   py: { eld: '¡Fuego!', baj: '¡A la bayoneta!', chock: '¡A la carga!', fyr: '¡Formen cuadro!' },
   ar: { eld: '¡Fuego!', baj: '¡A la bayoneta!', chock: '¡A la carga!', fyr: '¡Formen cuadro!' },
@@ -94,7 +97,7 @@ function bygg() {
     '#nb-text{margin:0;font-size:15px;line-height:1.35;min-height:1.35em}' +
     '#nb-logg{overflow:hidden;margin-top:5px;font-size:12.5px;line-height:1.4;color:#a3967a}#nb-logg div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#nb-logg div+div{opacity:.75}#nb-logg div+div+div{opacity:.5}#nb-val:not(:empty)+#nb-logg{display:none}' +
     '#nb-val{display:flex;gap:7px;flex-wrap:wrap}#nb-val:not(:empty){margin-top:6px}#nb-val button{flex:1 1 150px;text-align:left;background:linear-gradient(180deg,#6a5230,#4a3820);color:#f6e7bf;border:1px solid #a8884e;border-radius:8px;padding:7px 10px;font-family:inherit;font-size:14.5px;min-height:46px}' +
-    '#nb-val button b{display:block;font-weight:normal}#nb-val button small{display:block;font-size:11.5px;color:#d6c79a;font-style:italic;margin-top:1px}#nb-val button small.vikt{color:#f3e2a0;font-style:normal}#nb-val button em{display:block;font-size:11.5px;color:#bfe3a8;font-style:normal;margin-top:1px}' +
+    '#nb-val button b{display:block;font-weight:normal}#nb-val button small{display:block;font-size:11.5px;color:#d6c79a;font-style:italic;margin-top:1px}#nb-val button small.vikt{color:#f3e2a0;font-style:normal}#nb-val button em{display:block;font-size:11.5px;color:#bfe3a8;font-style:normal;margin-top:1px}#nb-val button em.u-oviss{color:#f3e2a0}#nb-val button em.u-liten,#nb-val button em.u-ingen{color:#f7c4b4}' +
     '#nb-val button.in{flex:1 1 100%;min-height:34px;padding:5px 10px;background:linear-gradient(180deg,#34506a,#223649);border-color:#8fb4d6}#nb-val button.in small{display:inline;margin-left:8px}#nb-val button.in em{display:inline;margin-left:8px}' +
     '#nb-val button.rod{background:linear-gradient(180deg,#b3382c,#7c1f17);border-color:#f0a08a}#nb-val button.gra{background:linear-gradient(180deg,#4a4334,#353024);border-color:#8a8064}#nb-val button.gron{background:linear-gradient(180deg,#3d6b3a,#27482a);border-color:#8fbf7c;text-align:center}' +
     '@media (max-height:480px){#nb-text{font-size:13.5px}#nb-val button{min-height:40px;padding:5px 9px;font-size:13.5px}#nb-val button small{display:none}#nb-val button small.vikt{display:block}#nb-fakta{font-size:11.5px;padding:4px 8px}#nb-panel{padding-top:5px}#nb-rad{padding-bottom:4px}}' +
@@ -126,7 +129,7 @@ var minst = 0;
 function matt() {
   var box = $('nb-val'), f = $('nb-fakta'), t = $('nb-text'), pan = $('nb-panel'), v0 = box.innerHTML, f0 = f.textContent, t0 = t.textContent;
   pan.style.minHeight = '';
-  box.innerHTML = ['salva', 'fram2', 'bajonett', 'ater'].map(function (n) { return '<button><b>' + esc(ORDER[n][0]) + '</b><small' + (n === 'fram2' ? ' class="vikt">88' + ' % att leden håller elden' : '>' + esc(ORDER[n][1])) + '</small>' + (n === 'ater' ? '' : '<em>Väntat: vi ' + tal(2.4) + ' · de ' + tal(3.6) + ' · ' + 100 + ' % att de viker</em>') + '</button>'; }).join('');
+  box.innerHTML = ['salva', 'fram2', 'bajonett', 'ater'].map(function (n) { return '<button><b>' + esc(ORDER[n][0]) + '</b><small' + (n === 'fram2' ? ' class="vikt">88' + ' % att leden håller elden' : '>' + esc(ORDER[n][1])) + '</small>' + (n === 'ater' ? '' : utsikt({ viker: 1, a: [2, 4], d: [3, 6] })) + '</button>'; }).join('');
   f.textContent = FAKTA.flinta; t.textContent = 'Leden stannade utan order och började skjuta. ' + 'De förlorar ' + 1 + '.';
   minst = $('nb-nere').offsetHeight + 4; pan.style.minHeight = pan.offsetHeight + 'px'; $('nb-logg').style.maxHeight = Math.max(0, box.offsetHeight - 2) + 'px';
   box.innerHTML = v0; f.textContent = f0; t.textContent = t0;
@@ -386,11 +389,11 @@ function fraga(S) {
   var h = '';
   if (kris && hall.length) {      // i krisen: allt som hålls tillbaka på en gång, eller en del i taget
     v = ['ater'];
-    if (hall.length > 1) { var ua = Dr.utsikt(S, 'reserv', 30); h += '<button data-id="reserv" class="rod"><b>Sätt in allt som hålls tillbaka</b><small>' + esc(hall.map(function (x) { return delI(S, x.id).u.namn; }).join(' och ')) + '</small><em>Väntat: vi ' + tal(ua.aF) + ' · de ' + tal(ua.dF) + ' · ' + Math.round(ua.viker * 100) + ' % att de viker</em></button>'; }
+    if (hall.length > 1) { var ua = Dr.utsikt(S, 'reserv', 30); h += '<button data-id="reserv" class="rod"><b>Sätt in allt som hålls tillbaka</b><small>' + esc(hall.map(function (x) { return delI(S, x.id).u.namn; }).join(' och ')) + '</small>' + utsikt(ua) + '</button>'; }
   }
   hall.forEach(function (x) {      // minislaget: det som hålls tillbaka kan sättas in nu
     var p = delI(S, x.id), u = Dr.utsikt(S, 'in:' + x.id, 30);
-    h += '<button data-id="in:' + x.id + '"' + (kris ? '' : ' class="in"') + '><b>' + esc(x.roll === 'flank' ? p.u.namn + ' mot flanken nu' : 'Sätt in ' + p.u.namn) + ' (' + p.str + ')</b>' + (kris ? '<small>' + esc(x.roll === 'flank' ? 'In i sidan på dem' : 'Färska led i striden') + '</small>' : '') + '<em>Väntat: vi ' + tal(u.aF) + ' · de ' + tal(u.dF) + ' · ' + Math.round(u.viker * 100) + ' % att de viker</em></button>';
+    h += '<button data-id="in:' + x.id + '"' + (kris ? '' : ' class="in"') + '><b>' + esc(x.roll === 'flank' ? p.u.namn + ' mot flanken nu' : 'Sätt in ' + p.u.namn) + ' (' + p.str + ')</b>' + (kris ? '<small>' + esc(x.roll === 'flank' ? 'In i sidan på dem' : 'Färska led i striden') + '</small>' : '') + utsikt(u) + '</button>';
   });
   v.forEach(function (id) {
     var n = id === 'fram' ? (S.band === 1 ? 'fram1' : 'fram2') : id === 'ater' && S.kav ? 'om' : id, o = ORDER[n], rad = o[1], vikt = false, u = Dr.utsikt(S, id, 36);
@@ -399,7 +402,7 @@ function fraga(S) {
     else if (id === 'flank') { rad = Math.round(Dr.flankchans(S) * 100) + ' % att hinna runt'; vikt = true; }
     else if (id === 'eld' && Dr.gevar(S.A) !== 'minie') rad = 'Slätborrat träffar dåligt på det här hållet';
     else if (id === 'chock' && S.fo.form === 'fyrkant') { rad = u.viker < 0.4 ? 'Mot en fyrkant: nästan hopplöst' : 'De står i fyrkant, men de vacklar'; vikt = true; }
-    var ut = id === 'ater' ? '' : '<em>Väntat: vi ' + tal(u.aF) + ' · de ' + tal(u.dF) + ' · ' + Math.round(u.viker * 100) + ' % att de viker</em>';
+    var ut = id === 'ater' ? '' : utsikt(u);
     h += '<button data-id="' + id + '" class="' + (id === 'ater' ? 'gra' : id === 'storm' || id === 'bajonett' || id === 'chock' ? 'rod' : '') + '"><b>' + esc(o[0]) + '</b><small' + (vikt ? ' class="vikt"' : '') + '>' + esc(rad) + '</small>' + ut + '</button>';
   });
   box.innerHTML = h; botten();
@@ -410,7 +413,7 @@ function fragaEfter(S) {
   var v = Dr.efterVal(S), box = $('nb-val'); if (!v.length) return Promise.resolve(null);
   if (auto) return Promise.resolve('forfolj');
   var u = Dr.utsikt(S, 'forfolj', 40), risk = Math.round((S.jaktRisk || 0) * 100);
-  box.innerHTML = '<button data-id="forfolj" class="rod"><b>' + esc(ORDER.forfolj[0]) + '</b><small class="vikt">' + (risk ? risk + ' % risk att de rider för långt' : esc(ORDER.forfolj[1])) + '</small><em>Väntat: de ' + tal(u.dF) + ' till</em></button>' +
+  box.innerHTML = '<button data-id="forfolj" class="rod"><b>' + esc(ORDER.forfolj[0]) + '</b><small class="vikt">' + (risk ? risk + ' % risk att de rider för långt' : esc(ORDER.forfolj[1])) + '</small><em>De förlorar ' + spannText(u.d) + ' till</em></button>' +
     '<button data-id="ordna" class="gra"><b>' + esc(ORDER.ordna[0]) + '</b><small>' + esc(ORDER.ordna[1]) + '</small></button>';
   botten();
   return new Promise(function (ok) { valOk = function (id) { box.innerHTML = ''; botten(); ok(id || 'ordna'); }; });

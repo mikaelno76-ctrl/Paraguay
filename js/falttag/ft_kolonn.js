@@ -12,8 +12,9 @@
      Kol.ny           ett minislag: ger samma S som FT.Drabb.ny, med delarna i stället för förbanden
      Kol.verkstall    för in utfallet: förlusterna skrivs på delarna, och kartans följder sköts av FT.verkstall som vanligt
 
-   Datorn anfaller med samma regler men utan frågor (Kol.strid). FT.strid, FT.uppskatta, FT.nyEnhet och FT.fyllPa får här ett
-   skal som skickar kolonner hit och låter alla andra förband gå den gamla vägen, så att de vanliga slagen är orörda.
+   Datorn anfaller med samma regler men utan frågor (Kol.strid). FT.strid, FT.uppskatta, FT.nyEnhet, FT.fyllPa, FT.forstarkAntal
+   och FT.forstark får här ett skal som skickar kolonner hit och låter alla andra förband gå den gamla vägen, så att de vanliga
+   slagen är orörda.
 
    Graven (G.gravar): en ruta kan ha en grav framför sig. Den stoppar rytteri som inte har lärt sig hinderritt och tar farten
    ur fotfolk. Spelaren känner inte till den förrän någon har stått vid kanten, eller förtruppen har sett den (Kol.spana).
@@ -94,6 +95,39 @@ FT.nyEnhet = function (G, s) {
   return u;
 };
 
+// ── Förstärkning i kolonnskala ──
+// Ett slag i kolonner varar en dag. Det som kommer tillbaka är spridda led som samlas, inte nya bataljoner, så det går långsamt och
+// aldrig hela vägen: högst två steg per tur (ett med fienden intill) och aldrig över sju av tio. Pjäser som har gått förlorade
+// kommer inte tillbaka. Samma regel gäller datorn. Utan taket kunde en kolonn gå från 2 till 10 på en tur, och ett vunnet minislag
+// var borta nästa tur.
+Kol.FORST = { steg: 2, nara: 1, tak: 7 };
+// Hur många steg går att samla nu (n), och hur många man i delarnas skala det är (d). Räknat så att plattan visar just det knappen lovar.
+function samla(G, u) {
+  jamka(u);
+  var F = Kol.FORST, s0 = summa0(u), nu = summa(u), finns = 0, rad = Math.floor(G.prestige[u.sida] / (u.T.kost / 2));
+  if (!u.alive || u.str >= F.tak) return { n: 0, d: 0 };
+  u.delar.forEach(function (p) { if (kl(p) !== 'art') finns += p.str0 - Math.max(0, p.str); });
+  for (var mal = Math.min(F.tak, u.str + (FT.fiendeIntill(G, u) ? F.nara : F.steg), u.str + rad); mal > u.str; mal--) {
+    var d = Math.ceil((mal - 0.5) * s0 / 10) - nu;      // så många fattas för att kartans styrka ska bli mal
+    if (d >= 1 && d <= finns && Math.round(10 * (nu + d) / s0) === mal) return { n: mal - u.str, d: d };
+  }
+  return { n: 0, d: 0 };
+}
+var antal0 = FT.forstarkAntal, forst0 = FT.forstark;
+FT.forstarkAntal = function (G, u) { return u.delar ? samla(G, u).n : antal0(G, u); };
+FT.forstark = function (G, u) {
+  if (!u.delar) return forst0(G, u);
+  var x = samla(G, u), pris = Math.ceil(x.n * u.T.kost / 2), kvar = x.d, tot = 0;
+  if (x.n <= 0) { u.moved = u.fired = true; G.angra = null; return { t: 'forstark', id: u.id, n: 0, pris: 0 }; }
+  var lista = u.delar.filter(function (p) { return kl(p) !== 'art' && Math.max(0, p.str) < p.str0; });
+  lista.forEach(function (p) { p.str = Math.max(0, p.str); tot += p.str0 - p.str; });
+  lista.forEach(function (p) { var a = Math.floor(x.d * (p.str0 - p.str) / tot); p._lucka = p.str0 - p.str - a; p.str += a; kvar -= a; });      // leden samlas där de fattas: varje del får sin andel
+  while (kvar > 0) { var b = null; lista.forEach(function (p) { if (p._lucka > 0 && (!b || p._lucka > b._lucka)) b = p; }); if (!b) break; b.str++; b._lucka--; kvar--; }      // och resten går dit luckan är störst
+  lista.forEach(function (p) { delete p._lucka; });
+  G.prestige[u.sida] -= pris; u.exp = Math.round(u.exp * u.str / (u.str + x.n)); synk(u); u.moved = u.fired = true; G.angra = null;
+  return { t: 'forstark', id: u.id, n: x.n, pris: pris };
+};
+
 // ── Slaget börjar: forskning, träning, gravar och förtruppens rapport. o: { forsk: { fortrupp, hinderritt }, traning: { karna: { skytte, … } } } ──
 Kol.borja = function (G, o) {
   o = o || {}; G.kolForsk = o.forsk || {}; G.gravar = {};
@@ -128,6 +162,16 @@ Kol.grav = function (G, A, D) {
   var g = G.gravar && G.gravar[D.q + ',' + D.r]; if (!g) return null;
   var egen = A.sida === G.spelare;
   return { kand: !egen || !!g.kand, hopp: egen && !!(G.kolForsk && G.kolForsk.hinderritt), forsta: !G.hoppSett };
+};
+
+// Kan det, så vitt spelaren vet, ligga en grav framför den här fienden som ingen har sett? Ja, om marken är öppen, ingen har stått
+// vid kanten, och antingen ingen förtrupp har varit ute eller förtruppen bara såg uppkastad jord. Anfallsplanen säger då att marken
+// inte är spanad. Graven räknas inte in i utsikten: den är slagets överraskning, och förtruppen är sättet att slippa den.
+Kol.gravMojlig = function (G, D) {
+  var k = D.q + ',' + D.r, g = G.gravar && G.gravar[k], t = FT.terr(G, D.q, D.r);
+  if ((g && g.kand) || (G.markSedd && G.markSedd[k]) || t.works || t.close || t.bog) return false;
+  if (!G.rapport) return true;
+  return G.rapport.gravar.some(function (x) { return x.q === D.q && x.r === D.r && !x.saker; });
 };
 
 // ── Anfallsplanen ──
@@ -174,8 +218,23 @@ function rusta(G, u, anfaller) {
 }
 function klon(u) { var c = {}, k; for (k in u) c[k] = u[k]; c.delar = u.delar.map(function (p) { var q = {}; for (var j in p) q[j] = p[j]; return q; }); return c; }
 
+// Det värsta som rimligen står bakom en linje som spelaren inte har sett bakom: en reserv, och kanoner om linjen är fotfolk.
+// Används bara i utsikten (o.tank), och bygger bara på det som syns (vilket vapenslag som står främst), så att den inte röjer något.
+Kol.TANKT = { res: 6, batt: 5, ryt: 5 };
+function tankt(D, fram) {
+  function ny(typ, str, i) {
+    var T = FT.TYP[typ];
+    return { id: 'x' + D.id + '_' + i, del: 90 + i, typ: typ, T: T, nat: T.nat, sida: D.sida, namn: '', str: str, str0: str, exp: fram.exp, ammo: T.ammo, ent: fram.ent, supp: 0, q: D.q, r: D.r,
+      alive: true, fired: false, moved: false, face: fram.face, eplus: 0, nplus: 0, mplus: 0, uthallig: false };
+  }
+  function typ(slag, annars) { return FT.TYP[slag + '_' + fram.nat] ? slag + '_' + fram.nat : annars; }
+  var k = kl(fram), N = Kol.TANKT;
+  return { res: k === 'cav' ? ny(typ('cav', fram.typ), N.ryt, 0) : ny(typ('inf', 'inf_br'), N.res, 0), batt: k === 'inf' ? ny(typ('art', 'art_br'), N.batt, 1) : null };
+}
+
 /* Ett minislag. plan: { roller: { delens id: roll }, med: [grannkolonner] }.
-   o.sim: räkna på kopior, så att ingenting ändras (utsikten). o.vet: räkna bara med det spelaren vet om fienden. */
+   o.sim: räkna på kopior, så att ingenting ändras (utsikten). o.vet: räkna bara med det spelaren vet om fienden.
+   o.tank: som o.vet, men med det värsta som rimligen står bakom en okänd linje (se tankt). */
 Kol.ny = function (G, A, D, plan, o) {
   o = o || {}; plan = plan || Kol.plan0(G, A, D, A.sida !== G.spelare);
   jamka(A); jamka(D);
@@ -194,8 +253,9 @@ Kol.ny = function (G, A, D, plan, o) {
     if (v === 'eld') eld.push(r.del); else if (v) stod.push({ u: r.del, roll: v });
   });
   var g = Kol.grav(G, a0, d0); if (g && o.vet && !g.kand) g = null;
+  var okant = o.vet && !vetAllt, tk = okant && o.tank ? tankt(D, fd.fram) : null;
   var S = Dr.ny(G, h, fd.fram, { stod: stod, rnd: o.rnd, grav: g, kolA: a0, kolD: d0,
-    fdel: { batt: o.vet && !vetAllt ? null : fd.batt, res: o.vet && !vetAllt ? null : fd.res, battKand: vetAllt, resKand: vetAllt } });
+    fdel: { batt: tk ? tk.batt : okant ? null : fd.batt, res: tk ? tk.res : okant ? null : fd.res, battKand: vetAllt, resKand: vetAllt } });
   S.prep = []; S.kol = { A: A, D: D, plan: plan, eld: eld, med: med, sim: !!o.sim, a0: summa(A), d0: summa(D), vetAllt: vetAllt, fd: fd };
   var runt = 0; FT.nb(G, d0.q, d0.r).forEach(function (p) { var e = G.at[p[1] * G.W + p[0]]; if (e && e.alive && e.sida === d0.sida) runt++; });
   S.jaktRisk = Math.min(0.5, KONST.jaktRisk * runt + (fd.res && kl(fd.res) === 'cav' ? 0.2 : 0));
@@ -248,11 +308,22 @@ Kol.verkstall = function (S) {
   G.forlust[A.sida] = fl0[A.sida] + realA; G.forlust[D.sida] = fl0[D.sida] + realD;
   if (S.fresIn && r) r.u.insatt = G.tur + G.sida;
   if (A.sida === G.spelare) D.kand = true;
+  if (A.sida === G.spelare && S.vidKanten) (G.markSedd = G.markSedd || {})[ev.dq + ',' + ev.dr] = true;      // vi har stått vid deras ställning: marken framför den är känd
   if (S.gravSedd && G.gravar[ev.dq + ',' + ev.dr]) { if (A.sida === G.spelare) G.gravar[ev.dq + ',' + ev.dr].kand = true; if (S.grav && S.grav.hopp) G.hoppSett = true; }
   if (S.slut.vinner === 'd' && !hallna && A.alive) A.oreda = G.tur + (A.sida === G.forst ? 0 : 1);      // allt var insatt och anfallet slogs tillbaka: kolonnen är i oordning när motanfallet kommer
-  ev.aEfter = A.str; ev.dEfter = D.str; ev.real = { a: realA, d: realD };
+  ev.aEfter = A.str; ev.dEfter = D.str; ev.real = { a: realA, d: realD }; ev.kort = Kol.kort(S);
   if (ev.extra.length) FT.synfalt(G);
   return [ev];
+};
+// Minislaget i korthet, för den som inte såg det i närbild (fiendens drag berättas i ord): vad som hände och hur det slutade
+Kol.kort = function (S) {
+  var s = S.slut, L = S.logg || [];
+  function har(k, f) { for (var i = 0; i < L.length; i++) if (L[i].k === k && (!f || f(L[i]))) return true; return false; }
+  var jaktD = har('jakt', function (h) { return h.vem === 'd'; });
+  return { slut: s.tom ? 'tom' : s.gerSig ? 'gersig' : s.utplanad ? 'upplost' : s.retratt ? 'vek' : s.avbrot ? 'brot' : 'holl', hand: !!s.kontakt,
+    reserv: !!S.fresIn && !jaktD,      // försvararens reserv gick in i striden (eller tog emot den som kom runt flanken)
+    grav: har('grav', function (h) { return !h.hopp; }),      // graven hejdade anfallaren
+    jaktA: har('jakt', function (h) { return h.vem === 'a'; }), jaktD: jaktD };      // anfallarens rytteri förföljde, eller försvararens satte efter den som slogs tillbaka
 };
 
 // ── Datorns anfall, och eld på håll ──
@@ -280,19 +351,22 @@ Kol.strid = function (G, A, D, o) {
   return ev2[ev2.length - 1];
 };
 // Vad väntar om kolonnen anfaller? Räknar på kopior, och för spelaren bara med det som är känt om fienden.
+// o.tank: räkna i stället med det värsta som rimligen står bakom en okänd linje. o.sant: räkna med det som verkligen står där (proven).
 Kol.utsikt = function (G, A, D, plan, n, o) {
   n = n || 30; o = o || {}; var s = { aF: 0, dF: 0, viker: 0, avslag: 0, dS: 0, dod: 0, adod: 0 }, egen = A.sida === G.spelare;
-  var rnd = o.fro == null ? G.prnd : FT.rng(o.fro);      // fro: eget frö, så att samma plan ger samma tal varje gång den visas
+  var rnd = o.fro == null ? G.prnd : FT.rng(o.fro), va = [], vd = [];      // fro: eget frö, så att samma plan ger samma tal varje gång den visas
   for (var i = 0; i < n; i++) {
-    var S = Kol.ny(G, A, D, plan, { sim: true, vet: egen && !o.sant, rnd: rnd, aq: o.aq, ar: o.ar }); if (!S) return s;
+    var S = Kol.ny(G, A, D, plan, { sim: true, vet: egen && !o.sant, tank: !!o.tank, rnd: rnd, aq: o.aq, ar: o.ar }); if (!S) { s.a = [0, 0]; s.d = [0, 0]; return s; }
     var pre = Kol.forbered(S), pf = 0; pre.forEach(function (h) { pf += h.f; });
     Kol.oppna(S); Dr.auto(S, 'standard');
     var a = 0; if (S.an) S.an.forEach(function (p) { a += p.F; });
-    var df = pf + (S.fo ? S.fo.F : 0) + (S.fres ? S.fres.F : 0);
+    var df = pf + (S.fo ? S.fo.F : 0) + (S.fres ? S.fres.F : 0); va.push(a); vd.push(df);
     s.aF += a; s.dF += df; if (S.slut && (S.slut.retratt || S.slut.utplanad)) s.viker++; else if (S.slut && S.slut.vinner === 'd') s.avslag++;
     if (S.fo && S.fo.str <= 0 && !S.fres) s.dod++; if (S.an && S.an[0].str <= 0) s.adod++;
   }
-  for (var k in s) s[k] /= n; return s;
+  for (var k in s) s[k] /= n;
+  s.a = Dr.spann(va); s.d = Dr.spann(vd);      // spannet i hela tal: mellan vilka förluster det hamnar i åtta försök av tio
+  return s;
 };
 Kol.uppskatta = function (G, A, D, n, o) {
   o = o || {}; jamka(A); jamka(D);

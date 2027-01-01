@@ -5,6 +5,8 @@
    FT.KolUI.status(G, u)    en rad om den egna kolonnen när något hindrar den (ammunitionen är slut), annars null
    FT.KolUI.brief(sc)       genomgången före slaget: forskningen som märks här, med knappar för att prova med och utan
    FT.KolUI.rapport(G)      förtruppens rapport när slaget börjar
+   FT.KolUI.dragOrd(G, ev)  fiendens drag i ord: en rad per anfall, [{ fore, kort, text }]
+   FT.KolUI.drag(G, rader, tur)  sammanfattningen när fiendens drag är över. Löfte som uppfylls när spelaren har läst
    FT.KolUI.karta(c, G, t)  det som ritas på slagkartan: kända gravar och förband som förtruppen har sett
    FT.KolUI.resultat(G, g)  efter slaget: varje kolonn som finns kvar väljer vad den ska öva
 
@@ -12,11 +14,10 @@
    sparas i slagens egen fil genom FT.UI.minne. */
 (function () {
 'use strict';
-var FT = window.FT, Kol = FT.Kol, K = FT.Karta, E = FT.Enh, KU = FT.KolUI = {};
+var FT = window.FT, Kol = FT.Kol, Dr = FT.Drabb, K = FT.Karta, E = FT.Enh, KU = FT.KolUI = {};
 if (!Kol) return;
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-function tal(x) { return x < 0.05 ? '0' : '−' + x.toFixed(1).replace('.', ','); }
 function klick() { if (FT.Ljud) FT.Ljud.klick(); }
 var TEST = /[?&]test=1/.test(location.search);
 var TEK = { fortrupp: 'forward_scouts', hinderritt: 'obstacle_riding' };
@@ -30,6 +31,10 @@ var ROLL = {
   flank: ['Al flanco', 'Se abre y entra por el costado'],
   jakt: ['Se retiene', 'Para la persecución, o para cubrir una retirada']
 };
+// Utsikten i anfallsplanen: fem grader ur sannolikheten att de ger vika (FT.Drabb.grad)
+var UTSIKT = { saker: 'Muy buenas perspectivas de quebrarlos', god: 'Buenas perspectivas de quebrarlos', oviss: 'Incierto si ceden', liten: 'Pocas perspectivas de quebrarlos', ingen: 'Con esto no ceden' };
+var UTSIKT_KORT = { saker: 'muy buenas perspectivas', god: 'buenas perspectivas', oviss: 'incierto', liten: 'pocas perspectivas', ingen: 'sin esperanza' };
+function spann(r) { return r[0] === r[1] ? String(r[0]) : r[0] + '–' + r[1]; }
 var OMRADE = {
   skytte: ['Tiro', 'Fuego más certero a toda distancia.'],
   fysik: ['Carrera', 'Aguanta las carreras y las cabalgatas largas. Con dos pasos, una casilla más en el mapa.'],
@@ -49,13 +54,13 @@ function bygg() {
     '.kp-pip{display:inline-flex;gap:2px;vertical-align:middle;margin-left:6px}.kp-pip i{width:7px;height:9px;background:#3a2e1c;border:1px solid #5d4a2c;border-radius:1px}.kp-pip i.pa{background:#e0c46a;border-color:#f3e2a0}.kp-pip.r i{border-radius:50%}.kp-pip.c i{transform:rotate(45deg) scale(.82)}' +
     '#kp .val{display:flex;gap:5px;flex:none}#kp .val button{background:#3a2e1c;color:#e9dcb6;border:1px solid #6b5330;border-radius:7px;padding:7px 9px;font-family:inherit;font-size:13px;min-height:36px}#kp .val button.pa{background:#6a5230;border-color:#e0c46a;color:#fff3c8}' +
     '#kp .vet{font-size:12.5px;line-height:1.4;color:#e2d5b0;background:rgba(24,17,8,.6);border-left:3px solid #b8975a;border-radius:4px;padding:5px 9px;margin:7px 0 0}#kp .vet.varn{border-left-color:#d2644f;color:#f4c9bd}' +
-    '#kp .utsikt{font-size:14px;color:#bfe3a8;margin:8px 0 2px}#kp .utsikt small{display:block;font-size:11.5px;color:#a3967a;font-style:italic}' +
+    '#kp .utsikt{font-size:14.5px;color:#bfe3a8;margin:8px 0 2px}#kp .utsikt.u-oviss{color:#f3e2a0}#kp .utsikt.u-liten,#kp .utsikt.u-ingen{color:#f7c4b4}#kp .utsikt span{display:block;font-size:13.5px;color:#e9dcb6}#kp .utsikt small{display:block;font-size:11.5px;color:#a3967a;font-style:italic;line-height:1.35}' +
     '#kp .knappar{display:flex;gap:8px;margin-top:8px}#kp .knappar button{flex:1;font-family:inherit;font-size:15px;min-height:44px;border-radius:8px;border:1px solid #8a8064;background:linear-gradient(180deg,#4a4334,#353024);color:#f6e7bf}#kp .knappar button.ga{flex:2;background:linear-gradient(180deg,#b3382c,#7c1f17);border-color:#f0a08a}' +
     '@media (max-height:480px){#kp .ruta{max-width:880px;padding-top:7px}#kp .delar{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}#kp .del .n small{display:none}#kp .val button{min-height:32px;padding:5px 8px}#kp .knappar button{min-height:38px}#kp .under{margin-bottom:3px}}' +
     '@media (max-width:420px){#kp .del{flex-wrap:wrap;gap:4px}#kp .val{width:100%}#kp .val button{flex:1}}' +
-    '#kr{position:fixed;inset:0;z-index:57;background:rgba(10,7,3,.6);display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;font-family:Georgia,"Times New Roman",serif;color:#f1e6c8}' +
-    '#kr .ruta{max-width:520px;max-height:100%;overflow-y:auto;background:linear-gradient(180deg,#33271a,#221a10);border:1px solid #8a7044;border-radius:12px;padding:14px 16px}#kr h2{margin:0 0 6px;font-size:18px;font-weight:normal;color:#f3e2a0}#kr p{font-size:14.5px;line-height:1.45;margin:6px 0}#kr ul{margin:6px 0;padding-left:20px;font-size:14.5px;line-height:1.45}#kr li{margin:4px 0}' +
-    '#kr button{margin-top:8px;width:100%;font-family:inherit;font-size:15px;min-height:44px;border-radius:8px;border:1px solid #8fbf7c;background:linear-gradient(180deg,#3d6b3a,#27482a);color:#f6e7bf}' +
+    '#kr,#kd{position:fixed;inset:0;z-index:57;background:rgba(10,7,3,.6);display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;font-family:Georgia,"Times New Roman",serif;color:#f1e6c8}' +
+    '#kr .ruta,#kd .ruta{max-width:520px;max-height:100%;overflow-y:auto;background:linear-gradient(180deg,#33271a,#221a10);border:1px solid #8a7044;border-radius:12px;padding:14px 16px}#kr h2,#kd h2{margin:0 0 6px;font-size:18px;font-weight:normal;color:#f3e2a0}#kr p{font-size:14.5px;line-height:1.45;margin:6px 0}#kr ul,#kd ul{margin:6px 0;padding-left:20px;font-size:14.5px;line-height:1.45}#kr li,#kd li{margin:4px 0}#kd li{margin:7px 0}#kd h2 small{font-size:13px;color:#c9b98e;margin-left:8px}' +
+    '#kr button,#kd button{margin-top:8px;width:100%;font-family:inherit;font-size:15px;min-height:44px;border-radius:8px;border:1px solid #8fbf7c;background:linear-gradient(180deg,#3d6b3a,#27482a);color:#f6e7bf}' +
     '.kol-prov{margin:8px 0;padding:8px 10px;background:rgba(24,17,8,.5);border-left:3px solid #b8975a;border-radius:4px;font-size:14px;line-height:1.4}.kol-prov b{display:block;font-weight:normal;color:#f3e2a0;margin-bottom:3px}.kol-prov .rad{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}' +
     '.kol-prov button{background:#3a2e1c;color:#e9dcb6;border:1px solid #6b5330;border-radius:7px;padding:7px 11px;font-family:inherit;font-size:13.5px}.kol-prov button.pa{background:#6a5230;border-color:#e0c46a;color:#fff3c8}.kol-prov small{display:block;color:#b9aa82;font-size:12.5px}' +
     '#r-tran{margin:10px 0;text-align:left}#r-tran h3{font-size:15px;font-weight:normal;color:#f3e2a0;margin:0 0 3px}#r-tran p{font-size:13.5px;margin:3px 0 6px}#r-tran .kol{padding:6px 0;border-top:1px solid rgba(138,112,68,.35)}#r-tran .kol b{font-weight:normal}#r-tran .kol small{color:#b9aa82;margin-left:6px;font-size:12.5px}' +
@@ -84,9 +89,9 @@ KU.status = function (G, u) {
 function tranText(tr) { return Kol.OMRADEN.filter(function (k) { return tr && tr[k]; }).map(function (k) { return OMRADE[k][0].toLowerCase() + (tr[k] > 1 ? ' ×2' : ''); }).join(', '); }
 
 // ═════════ Anfallsplanen ═════════
-var planSlut = null;
+var planSlut = null, dragSlut = null;
 // Stänger det som ligger över slagkartan, när spelaren lämnar slaget
-KU.stang = function () { if ($('kr')) $('kr').style.display = 'none'; if (planSlut) planSlut(null); };
+KU.stang = function () { if ($('kr')) $('kr').style.display = 'none'; if (planSlut) planSlut(null); if (dragSlut) dragSlut(); };
 // Vad som är känt om graven framför fienden: 'kand', 'trolig' (förtruppen tror det) eller ''
 function gravVet(G, D) {
   var g = G.gravar && G.gravar[D.q + ',' + D.r]; if (g && g.kand) return 'kand';
@@ -124,8 +129,11 @@ KU.plan = function (G, A, D) {
       else if (gv === 'trolig') h += '<div class="vet' + (flank && !hopp ? ' varn' : '') + '">La avanzada vio tierra removida aquí. Quizá un foso. ' + (hopp ? 'La caballería aprendió a saltar obstáculos.' : 'En ese caso, la caballería se detiene en el borde.') + '</div>';
       if (!roller.some(function (r) { return r.val.indexOf('flank') >= 0; }) && huvud.T.kl !== 'cav' && roller.some(function (r) { return r.del.T.kl === 'cav'; })) h += '<div class="vet">La caballería no los alcanza aquí: ' + (tD.works ? 'están detrás de un parapeto' : tD.bog ? 'el terreno es pantanoso' : 'el terreno es demasiado cerrado') + '.</div>';
       if (huvud.T.kl === 'cav' && Kol.fram(D).T.kl !== 'cav' && (tD.works || tD.bog || tD.close || D.ent >= 2)) h += '<div class="vet varn">La caballería va al frente, pero aquí se pierde el choque: ' + (tD.works ? 'están detrás de un parapeto' : tD.bog ? 'el terreno es pantanoso' : tD.close ? 'el terreno es demasiado cerrado' : 'se han atrincherado') + '.</div>';
-      var u = Kol.utsikt(G, A, D, plan, 50, { fro: fro });
-      h += '<div class="utsikt">Nosotros ' + tal(u.aF) + ' · ellos ' + tal(u.dF) + ' · ' + Math.round(u.viker * 100) + ' % de que cedan<small>' + (D.kand ? 'Calculado con lo que sabemos de ellos.' : 'Calculado sin lo que pueda haber detrás de la línea.') + '</small></div>';
+      // Utsikten i ord och hela tal. Är det okänt vad som står bakom linjen visas också det värsta rimliga fallet (Kol.utsikt med tank).
+      var u = Kol.utsikt(G, A, D, plan, 60, { fro: fro }), gr = Dr.grad(u.viker), under = 'Calculado con lo que sabemos de ellos.';
+      if (!D.kand) { var w = Kol.utsikt(G, A, D, plan, 60, { fro: fro, tank: true }); under = (Kol.fram(D).T.kl === 'inf' ? 'Vale si la línea está sola. Si tienen una reserva y cañones detrás: ' : 'Vale si están solos. Si tienen una reserva detrás: ') + UTSIKT_KORT[Dr.grad(w.viker)] + ', y perdemos ' + spann(w.a) + '.'; }
+      if (!G.rapport && Kol.gravMojlig(G, D)) under += ' Nadie ha explorado el terreno que tienen delante.';      // ingen förtrupp har varit ute, och ingen har stått vid deras ställning
+      h += '<div class="utsikt u-' + gr + '">' + UTSIKT[gr] + ' (' + Math.round(u.viker * 100) + ' %)<span>Perdemos ' + spann(u.a) + ', ellos ' + spann(u.d) + '.</span><small>' + under + '</small></div>';
       h += '<div class="knappar"><button data-k="av">Cancelar</button><button data-k="ga" class="ga">Al ataque ›</button></div></div>';
       el.innerHTML = h;
     }
@@ -191,6 +199,58 @@ KU.rapport = function (G) {
   el.innerHTML = '<div class="ruta"><h2>Informe de la avanzada</h2><p>La avanzada salió en la oscuridad y se acercó al campamento todo lo que pudo.</p><ul>' + KU.rapportRader(G).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
     '</ul><p style="color:#c9b98e;font-size:13px">Lo que vieron tiene unas horas. Las reservas pueden haberse movido.</p><button>A la batalla ›</button></div>';
   el.style.display = 'flex'; el.onclick = function (e) { if (e.target.closest('button')) { klick(); el.style.display = 'none'; } };
+};
+
+// ═════════ Fiendens drag i ord ═════════
+// Fiendens anfall visas inte i närbild. I stället berättas varje anfall med en rad: vem som slog vem och hur det gick.
+// KU.dragOrd ger raderna för det datorn just gjorde, [{ fore, kort, text }]: fore visas på kartan när anfallet börjar, kort när det
+// är över (utfallet och förlusterna), och text är hela raden till sammanfattningen.
+function stridOrd(G, e) {
+  var A = FT.enhet(G, e.a), D = FT.enhet(G, e.d); if (!A || !D || A.sida === G.spelare || D.sida !== G.spelare) return null;
+  var vi = e.real ? e.real.d : e.res.dF, de = e.real ? e.real.a : e.res.aF, k = e.kort, eld = !k && (e.res.fjarr || FT.dist(e.aq, e.ar, e.dq, e.dr) > 1);
+  var fore = A.namn + (eld ? ' cañonea a ' : ' ataca a ') + D.namn + '.', mitt = '', ut = '';
+  if (eld) ut = (vi > 0 ? 'Perdimos ' + vi + '.' : 'Sin efecto.') + (e.retratt && !e.dDod ? ' La columna se retiró.' : '');
+  else {
+    if (k && k.grav) mitt += 'El foso los detuvo. ';
+    if (k && k.reserv) mitt += 'Entró nuestra reserva. ';
+    if (k && k.hand) mitt += 'Se llegó al cuerpo a cuerpo. ';
+    if (!e.dDod) ut += e.retratt ? 'La columna se retiró. ' : e.fast ? 'La columna no tenía salida, pero aguantó. ' : k && k.slut === 'brot' ? 'El ataque se quebró antes del choque. ' : 'La columna mantuvo la posición. ';
+    if (k && k.jaktA) ut += 'Su caballería nos persiguió. ';
+    if (k && k.jaktD) ut += 'Nuestra caballería los persiguió. ';
+    ut += 'Perdimos ' + vi + ', ellos ' + de + '.';
+  }
+  ut += slutOrd(G, e, A, D);
+  return { fore: fore, kort: ut, text: fore + ' ' + mitt + ut };
+}
+function slutOrd(G, e, A, D) {
+  var t = '';
+  if (e.dDod) t += ' ' + D.namn + (e.evak === D.id ? ' se quiebra, y los camilleros llevan a los heridos al hospital de campaña.' : e.kapitulerar ? ' no tenía salida y se rindió.' : ' se deshizo.');
+  if (e.aDod) t += ' ' + A.namn + ' se deshizo.';
+  return t;
+}
+KU.dragOrd = function (G, ev) {
+  var ut = [];
+  (ev || []).forEach(function (e) {
+    if (!e) return;
+    if (e.t === 'strid') { var s = stridOrd(G, e); if (s) ut.push(s); }
+    else if (e.t === 'mal' && e.sida !== G.spelare) { var m = G.mal.filter(function (x) { return x.id === e.mal; })[0]; if (m) { var t1 = (m.forst === e.sida ? 'Recuperaron: ' : 'Tomaron: ') + m.namn + '.'; ut.push({ fore: '', kort: t1, text: t1 }); } }
+    else if (e.t === 'forstark' && e.n > 0) { var u = FT.enhet(G, e.id); if (u && u.sida !== G.spelare && u.synlig) { var t2 = u.namn + ' reunió sus filas y vuelve a tener más fuerza (+' + e.n + ').'; ut.push({ fore: '', kort: t2, text: t2 }); } }
+  });
+  return ut;
+};
+// Sammanfattningen när fiendens drag är över. Löfte som uppfylls när spelaren har läst.
+KU.drag = function (G, rader, tur) {
+  if (TEST || !rader || !rader.length) return Promise.resolve();
+  bygg();
+  var el = $('kd'); if (!el) { el = document.createElement('div'); el.id = 'kd'; document.body.appendChild(el); }
+  el.innerHTML = '<div class="ruta"><h2>El turno enemigo<small>Turno ' + (tur || G.tur) + '</small></h2><ul>' + rader.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><button>Te toca ›</button></div>';
+  el.style.display = 'flex';
+  return new Promise(function (klar) {
+    function tangent(e) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); dragSlut(); } }
+    dragSlut = function () { dragSlut = null; el.style.display = 'none'; el.onclick = null; window.removeEventListener('keydown', tangent, true); klar(); };
+    el.onclick = function (e) { if (e.target.closest('button') || e.target === el) { klick(); dragSlut(); } };
+    window.addEventListener('keydown', tangent, true);
+  });
 };
 
 // ═════════ På slagkartan ═════════

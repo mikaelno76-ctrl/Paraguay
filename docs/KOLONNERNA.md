@@ -30,7 +30,13 @@ Före varje anfall väljer spelaren vad varje del utom den främsta ska göra:
 - **Rytteriet:** gå mot flanken, eller hållas tillbaka.
 - **En kolonn som står intill målet** kan gå med. Dess främsta del blir andra våg (rytteri går mot flanken), och den har sedan gjort sitt för turen.
 
-Under planen står vad som väntas. Utsikten räknar bara med det spelaren vet. En okänd reserv, ett okänt batteri och en okänd grav finns inte med, och det står utskrivet.
+Under planen står utsikten i ord och hela tal, till exempel "Goda utsikter att bryta dem (72 %). Vi förlorar 2–4, de 3–6." Orden har fem grader efter hur troligt det är att fienden ger vika: mycket goda utsikter (85 % eller mer), goda (60), ovisst (35), små (10) och hopplöst. Talen är ett spann: mellan vilka förluster det hamnar i åtta försök av tio. Samma plan visar alltid samma tal så länge kortet är öppet, och två planer jämförs på lika villkor.
+
+Utsikten räknar med det spelaren vet. Är det okänt vad som står bakom linjen står också det värsta rimliga fallet: "Gäller om linjen står ensam. Har de en reserv och kanoner bakom sig: små utsikter, och vi förlorar 5–9." Det tänkta fallet är en reserv på 6 och ett batteri på 5 bakom fotfolk, en reserv på 6 bakom ett batteri och en reserv av rytteri på 5 bakom rytteri. Det bygger bara på vilket vapenslag som syns främst, så det röjer inte vad som verkligen står där.
+
+En okänd grav räknas inte in i något av fallen. Den är slagets överraskning, och förtruppen är sättet att slippa den. Men har ingen förtrupp varit ute och ingen har stått vid fiendens ställning, säger planen det: "Marken framför dem är inte spanad."
+
+Närbildens knappar har samma ord och spann: "Goda utsikter (72 %) · vi 1–2, de 4–6".
 
 ## Minislaget
 
@@ -42,6 +48,27 @@ Skedena är närbildens (se [NARBILDEN.md](NARBILDEN.md)), med de här tillägge
 - **Försvararens batteri** skjuter jämsides med linjen.
 - **Förföljelsen.** Rytteri som har hållits tillbaka kan sättas efter den som viker. Det kostar fienden mer, och pjäser som inte hinner undan blir tagna. Står andra fiender nära finns en risk att ryttarna rider för långt.
 - **Återtåget.** Det som hålls tillbaka täcker ett återtåg: halva förlusterna, och fiendens rytteri förföljer inte. En kolonn som satte in allt och slogs tillbaka är i oordning när motanfallet kommer.
+
+## Förstärkningen
+
+Ett slag i kolonner varar en dag. Det som kommer tillbaka är spridda led som samlas, inte nya bataljoner. Därför är Förstärk snålare här än i de vanliga slagen:
+
+- högst två steg per tur, och ett om fienden står intill,
+- aldrig över sju av tio,
+- pjäser som har gått förlorade kommer inte tillbaka,
+- priset är detsamma som förut (halva förbandets pris per steg), och det tar kolonnens hela tur.
+
+Samma regel gäller datorn. Utan taket kunde en kolonn gå från 2 till 10 på en tur, och ett vunnet minislag var borta nästa tur. Knappen lovar nu också det brickan sedan visar: förut kunde "+5" bli sex steg, eftersom delarna och kartan har olika skala.
+
+## Fiendens drag
+
+Fiendens anfall visas inte i närbild. I stället berättas de i ord:
+
+- När ett anfall börjar står det överst på kartan vem som anfaller vem, och när det är över hur det gick: "Kolonnen höll ställningen. Vi förlorade 4, de 2."
+- Talen som stiger över förbanden är samma tal som i orden (delarnas skala), inte kartans steg.
+- När draget är över kommer en sammanfattning med en rad per anfall: "Flores förtrupp anfaller Díaz kolonn. Vår reserv gick in. Det kom till handgemäng. Kolonnen drog sig tillbaka. Vi förlorade 8, de 4." Där står också om fienden tog tillbaka ett mål och om ett förband som syns samlade sina led.
+
+Raderna bygger på en kort sammanfattning som varje minislag lämnar efter sig (`Kol.kort`: hur det slutade, om det kom till handgemäng, om försvararens reserv gick in, om graven hejdade anfallaren och om någon förföljde).
 
 ## Graven
 
@@ -75,10 +102,12 @@ Tal ur `test/kolonn_test.js` och ur provspel med datorn på båda sidor (100 sla
 
 | Nivå | Nederlag | Taktisk seger | Seger eller lysande |
 |---|---|---|---|
-| Lätt | 21 | 20 | 59 |
-| Normal | 42 | 26 | 32 |
-| Svår | 56 | 17 | 27 |
-| Normal med hinderritt | 36 | 17 | 47 |
+| Lätt | 17 | 21 | 62 |
+| Normal | 44 | 29 | 27 |
+| Svår | 52 | 28 | 20 |
+| Normal med hinderritt | 33 | 30 | 37 |
+
+Talen är mätta efter att förstärkningen fick sitt tak. Före det var de 21/20/59, 42/26/32, 56/17/27 och 36/17/47. Datorn förstärker nu oftare men mindre: de allierade ungefär 3,5 gånger per slag med två steg åt gången, mot förut 2,3 gånger med drygt fyra steg.
 
 Ett anfall mot en division på öppet fält som har grävt ner sig (skans 2), 300 försök per rad:
 
@@ -99,9 +128,33 @@ En skyttegrav med skans 4 går inte att ta rakt framifrån (0 % i alla planer). 
 - Den andra graven är påhittad, som det står ovan.
 - Träningens fyra områden och deras tal är valda för spelets skull.
 
+## Provspelet den 1 januari 2027
+
+Två virtuella provspelare spelade det vanliga Tuyutí och kolonnslaget i en riktig webbläsare, drag för drag, och satte betyg. De såg stillbilder, hörde inget ljud och spelade inget slag till slut.
+
+| | Vanliga slaget | Kolonnslaget |
+|---|---|---|
+| Strategen (van och kräsen), helhet | 5 | 6 |
+| Historikern (läser historia, spelar sällan strategi), helhet | 5 | 7 |
+
+Båda föredrog kolonnslaget. Strategen: besluten fattas i själva striden, men kartspelet har tunnats ut (strategiskt djup 7 mot 5). Historikern: fyra kolonner med befälhavarnas namn går att följa, och varje minislag blir en berättelse (historisk känsla 5 mot 8).
+
+Det båda slog ner på är rättat: fiendens drag var stumt, förluster fäste inte (förstärkningen), ammunitionen syntes inte, och utsikten stod i decimaler och sprack när något okänt stod bakom linjen. Sex mindre fel rättades samtidigt (se incheckningen "sex fel som två provspelare hittade").
+
+Kvar från provspelet:
+
+- Strategen saknar ordningspusslet från det vanliga slaget: raketer som trycker ner innan fotfolket går in, rytteri som eget förband, trängseln i passen.
+- Historikern saknar förbandsnamnen (Acá Carayá, Batallón 40, Florida) och vill ha "Så gick det i verkligheten" på resultatskärmen.
+- Det som står bakom fiendens linjer är likadant varje gång. Strategen vill att det slumpas.
+- Eldförberedelse är nästan alltid rätt val, och ett anfall som avbryts före sammanstötningen nöter ändå ner skansen ett steg.
+- "Batteriet är taget" säger inte att rutan måste besättas för att målet ska räknas.
+- I ett gemensamt anfall går den egna reserven inte att sätta in förrän i krisen, och det förklaras inte. "Tätt efter" flyttar tyst en annan del till att hållas tillbaka.
+- I stående telefon står den tillbakahållna reserven halvt utanför närbildens vänsterkant.
+- I liggande telefon visas inte förklaringarna under delarna i anfallsplanen.
+
 ## Det som inte är gjort
 
-- Fiendens anfall visas med den vanliga snabba animationen på kartan, inte i närbild, och spelaren gör inga val som försvarare.
+- Fiendens anfall berättas i ord men visas inte i närbild, och spelaren gör inga val som försvarare.
 - Datorn väljer alltid samma plan (allt in) och förföljer alltid.
 - Rösterna i genomgången saknas för det här slaget.
 - Bara Tuyutí finns i kolonnskala.
@@ -111,8 +164,8 @@ En skyttegrav med skans 4 går inte att ta rakt framifrån (0 % i alla planer). 
 
 | Fil | Vad |
 |---|---|
-| `js/falttag/ft_kolonn.js` | Regler: delarna, anfallsplanen, minislaget in och ut, gravar, förtruppens rapport, träningen |
-| `js/falttag/ft_kolonn_ui.js` | Anfallsplanen, rapporten, forskningsknapparna i genomgången, skyltarna på kartan, träningen efter slaget |
+| `js/falttag/ft_kolonn.js` | Regler: delarna, anfallsplanen, minislaget in och ut, gravar, förtruppens rapport, träningen, förstärkningen, utsikten |
+| `js/falttag/ft_kolonn_ui.js` | Anfallsplanen, rapporten, forskningsknapparna i genomgången, skyltarna på kartan, träningen efter slaget, fiendens drag i ord |
 | `js/falttag/ft_drabbning.js` | Minislagets skeden: reserven, krisen, försvararens reserv och batteri, graven, förföljelsen |
 | `js/falttag/ft_narbild.js`, `ft_narbild_ui.js` | Bilden och frågorna |
 | `js/falttag/ft_enheter.js` | Kolonnens bricka på kartan |

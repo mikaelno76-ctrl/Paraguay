@@ -19,6 +19,8 @@
   #b-meny { background: none; border: 1px solid #6b5330; color: #f0d48a; border-radius: 6px; font-size: 17px; padding: 3px 10px; }
   #toast { position: absolute; left: 50%; top: 48px; transform: translateX(-50%) translateY(-8px); background: rgba(24,17,8,.94); border: 1px solid #b8975a; color: #ffe9b0; padding: 7px 16px; border-radius: 8px; font-size: 15px; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; max-width: 92vw; text-align: center; }
   #toast.pa { opacity: 1; transform: translateX(-50%); }
+  #toast.bred { left: 4vw; right: 4vw; max-width: none; transform: translateY(-8px); line-height: 1.3; }      /* berättande rader (fiendens drag i slaget i kolonner) får hela bredden */
+  #toast.pa.bred { transform: none; }
   .ov-tips { background: rgba(28,44,30,.94); border: 1px solid #8fbf73; color: #eaf6dc; border-radius: 10px; padding: 7px 12px; font-size: 14.5px; line-height: 1.4; margin: 0 0 8px; }
   #sj-tips { position: absolute; right: 8px; top: 8px; width: min(64%, 440px); box-sizing: border-box; margin: 0; pointer-events: none; z-index: 5; box-shadow: 0 4px 16px rgba(0,0,0,.45); }
   #ov-tips { position: absolute; left: 50%; top: 46px; transform: translateX(-50%); width: min(92%, 560px); box-sizing: border-box; margin: 0; pointer-events: none; z-index: 5; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,.45); }
@@ -478,7 +480,7 @@
     <li>Tryck på ett förband. Ljusa rutor visar vart det kan gå, röda ringar vilka fiender det kan anfalla. Varje förband får flytta en gång och anfalla en gång per tur, i valfri ordning.</li>
     <li>Tryck på en fiende för att se väntat utfall. Tryck en gång till för att anfalla.</li>
     <li>När infanteri eller kavalleri anfaller en fiende i rutan intill visas striden i närbild, och du bestämmer hur den förs. Under raden Samordna anfallet väljer du vilka förband intill som går med: batterier skjuter först, infanteri följer som andra våg och kavalleri går mot flanken. Närbilden är ett prov och slås på i menyn.</li>
-    <li>I slaget i kolonner är varje förband en hel kolonn: fotfolk i två linjer, rytteri och raketer eller kanoner. Före varje anfall bestämmer du i anfallsplanen vad var och en ska göra. Det som hålls tillbaka kan sättas in under striden, och rytteri som har hållits tillbaka kan förfölja den som viker.</li>
+    <li>I slaget i kolonner är varje förband en hel kolonn: fotfolk i två linjer, rytteri och raketer eller kanoner. Före varje anfall bestämmer du i anfallsplanen vad var och en ska göra. Det som hålls tillbaka kan sättas in under striden, och rytteri som har hållits tillbaka kan förfölja den som viker. En kolonn som har blött kan samla sina led med Förstärk, men bara två steg per tur och aldrig över sju av tio: de som har fallit kommer inte tillbaka.</li>
     <li>Siffran under förbandet är styrkan, 10 som mest. Guldprickar är erfarenhet.</li>
     <li>Artilleri och raketer skjuter på avstånd utan att få svarseld. De dödar sällan nedgrävda förband men trycker ner dem (▼), och nedtryckta soldater skjuter inte tillbaka den turen. Skjut först, storma sedan.</li>
     <li>Ett batteri som står intill en vän som anfalls skjuter understödseld mot anfallaren.</li>

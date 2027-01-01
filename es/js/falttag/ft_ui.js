@@ -148,7 +148,7 @@ function blixt(x, y, r) { fx.push({ t: 'blixt', x: x, y: y, r: r, t0: tid, dur: 
 function tal(u, text, farg, dy) { fx.push({ t: 'tal', x: u.vx, y: u.vy - 30 - (dy || 0), text: text, farg: farg || '#ffe07a', t0: tid, dur: 1200 }); }
 function kula(x0, y0, x1, y1, dur, raket) { fx.push({ t: 'kula', x0: x0, y0: y0, x1: x1, y1: y1, t0: tid, dur: dur / fartNu(), raket: raket }); }
 function small(x, y) { fx.push({ t: 'small', x: x, y: y, t0: tid, dur: 520 }); rokMoln(x, y, 5, 14); }
-function toast(text, ms) { var t = $('toast'); t.textContent = text; t.className = 'pa'; clearTimeout(toastT); toastT = setTimeout(function () { t.className = ''; }, ms || 2200); }
+function toast(text, ms, bred) { var t = $('toast'); t.textContent = text; t.className = 'pa'; if (bred) t.classList.add('bred'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('pa'); }, ms || 2200); }      // bred: en berättande rad över hela bredden
 function baner(text) { var b = $('baner'); b.textContent = text; b.style.display = text ? '' : 'none'; }
 async function kameraTill(x, y, topp, bott) {
   var sx = (x - cam.x) * cam.z, sy = (y - cam.y) * cam.z;
@@ -157,7 +157,7 @@ async function kameraTill(x, y, topp, bott) {
   await tween(260, function (k) { var e = k * k * (3 - 2 * k); cam.x = x0 + (x1 - x0) * e; cam.y = y0 + (y1 - y0) * e; });
 }
 
-async function skjut(X, Y, f) {
+async function skjut(X, Y, f, visa) {      // visa: talet som ska stå över förbandet, om det är ett annat än f (kolonnernas förluster räknas i delarnas skala)
   var x0 = X.vx, y0 = X.vy - 8, x1 = Y.vx, y1 = Y.vy - 6, dx = x1 - x0, dy = y1 - y0, l = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / l, uy = dy / l, i;
   if (X.T.kl === 'inf') {
     L.salva();
@@ -174,7 +174,8 @@ async function skjut(X, Y, f) {
     L.kanon(); blixt(x0 + ux * 15, y0 + uy * 15, 8); rokMoln(x0 + ux * 17, y0 + uy * 17, 7, 12);
     kula(x0 + ux * 15, y0 + uy * 15, x1, y1, 320); await vanta(320); L.small(); small(x1, y1);
   }
-  tal(Y, f > 0 ? '−' + f : '0', f > 0 ? (Y.sida === G.spelare ? '#ff7a6b' : '#ffe07a') : 'rgba(230,230,230,0.8)');
+  var tf = visa == null ? f : visa;
+  tal(Y, tf > 0 ? '−' + tf : '0', tf > 0 ? (Y.sida === G.spelare ? '#ff7a6b' : '#ffe07a') : 'rgba(230,230,230,0.8)');
   Y.vs = Math.max(0, Y.vs - f);
   await vanta(230);
 }
@@ -211,13 +212,14 @@ var HAND = {
     if (!e.tyst) {      // tyst: striden har redan visats i närbild (ft_narbild_ui.js), här förs bara följderna in på kartan
       await kameraTill((A.vx + D.vx) / 2, (A.vy + D.vy) / 2, 90, 150);
       if (e.bakhall) { toast('¡Emboscada! ' + A.namn + ' estaba escondida.', 2400); await vanta(300); }
+      if (e.ord && !TEST) { toast(e.ord.fore, 6000, true); await vanta(1500); }      // slaget i kolonner, fiendens drag: först vem som anfaller vem
       for (i = 0; i < res.stod.length; i++) { var S = FT.enhet(G, res.stod[i].id); stodF += res.stod[i].f; tal(S, 'apoyo', '#c8e6ff', 8); await skjut(S, A, res.stod[i].f); }
-      var aF = res.aF - stodF;
+      var aF = res.aF - stodF, vA = e.real ? Math.max(0, e.real.a - stodF) : null, vD = e.real ? e.real.d : null;      // e.real: kolonnernas verkliga förluster, samma tal som orden och närbilden ger
       if (res.seg) { tal(D, '¡Defensa tenaz!', '#ffffff', 12); await vanta(200); }
-      if (res.fjarr) { await skjut(A, D, res.dF); if (res.dS) tal(D, '▼ ' + res.dS + ' aplastada', '#ffb347', 13); }
-      else if (res.forst === 'D') { if (res.svar) await skjut(D, A, aF); if (A.vs > 0) await skjut(A, D, res.dF); }
-      else if (res.forst === 'A') { await skjut(A, D, res.dF); if (res.svar && D.vs > 0) await skjut(D, A, aF); }
-      else { if (res.svar) { var p = skjut(D, A, aF); await skjut(A, D, res.dF); await p; } else await skjut(A, D, res.dF); }
+      if (res.fjarr) { await skjut(A, D, res.dF, vD); if (res.dS) tal(D, '▼ ' + res.dS + ' aplastada', '#ffb347', 13); }
+      else if (res.forst === 'D') { if (res.svar) await skjut(D, A, aF, vA); if (A.vs > 0) await skjut(A, D, res.dF, vD); }
+      else if (res.forst === 'A') { await skjut(A, D, res.dF, vD); if (res.svar && D.vs > 0) await skjut(D, A, aF, vA); }
+      else { if (res.svar) { var p = skjut(D, A, aF, vA); await skjut(A, D, res.dF, vD); await p; } else await skjut(A, D, res.dF, vD); }
     }
     A.vs = e.aEfter; D.vs = e.dEfter;
     (e.extra || []).forEach(function (x) { var xu = FT.enhet(G, x.id); if (xu) xu.vs = x.efter; });
@@ -234,6 +236,7 @@ var HAND = {
       await tween(420, function (k) { u.va = 1 - k; }); u._dor = false;
     }
     A._visa = D._visa = false; await vanta(120);
+    if (e.ord && !TEST) { toast(e.ord.kort, 6000, true); await vanta(2400); }      // och sedan hur det gick. Hela raden kommer i sammanfattningen efter draget
   },
   forst: async function (e) {
     if (e.evak) baner('');      // motståndarens drag är över, och skylten skulle täcka texten
@@ -302,13 +305,20 @@ async function anfall() {
   } else await spela([FT.strid(G, u, e)]);
   las = false; if (ov) { ov.steg.anfall = 1; ov.steg.flytt = 1; } efter(u); }
 async function motdrag() {
+  var rader = [], ord = G.kol && FT.KolUI ? FT.KolUI : null, tur0 = G.tur;      // slaget i kolonner: fiendens drag berättas i ord (ft_kolonn_ui.js)
   while (!G.over && G.sida !== G.spelare) {
-    baner(sidn(G.sida) + ' juega…');
+    if (!ord) baner(sidn(G.sida) + ' juega…');      // i slaget i kolonner står raderna om anfallen där skylten annars sitter, och panelen säger vem som drar
     var n = 0;
-    while (!G.over) { var ev = FT.AI.nasta(G); if (!ev) break; await spela(ev, true); if (++n > 300) break; }
+    while (!G.over) {
+      var ev = FT.AI.nasta(G); if (!ev) break;
+      if (ord) ev.forEach(function (e) { var x = ord.dragOrd(G, [e])[0]; if (x) { rader.push(x.text); if (e.t === 'strid') e.ord = x; } });      // e.ord: orden som kartan visar medan anfallet spelas
+      await spela(ev, true);
+      if (++n > 300) break;
+    }
     await spela(FT.slutaTur(G), true);
   }
   baner('');
+  if (ord && rader.length && !G.over) await ord.drag(G, rader, tur0);
 }
 function efterMotdrag() {
   las = false; byggDimma(); hud();
