@@ -502,7 +502,7 @@ window.EliteMelee = window.EliteMelee || {};
             this.enemy.hp = 0;
             this.slowMoTimer = 0.5; this.slowMoFactor = 0.3;
             this.cinemaBanner = '💀 ¡ACÁBALO!';
-            this.cinemaSubBanner = 'Tryck X (💀 Liquidar) för att avsluta – annars segnar han ner av sig själv';
+            this.cinemaSubBanner = window.STYR ? window.STYR.text({ finger: 'Tryck på dödskallen för att avsluta – annars segnar han ner av sig själv', mus: 'Vänster musknapp avslutar – annars segnar han ner av sig själv', pad: 'A avslutar – annars segnar han ner av sig själv' }) : '';
             this.speakLine && this.speakLine('¡Acábalo!', 'es-ES', 0.4, 0.8);
             this.updateTopBars();
         },

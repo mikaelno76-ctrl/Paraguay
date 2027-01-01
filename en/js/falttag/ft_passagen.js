@@ -101,7 +101,7 @@ Mo.spel.passagen = function (opt) {
     S.kanoner.forEach(function (k) { k.ladd = Math.max(0, k.ladd - dt); k.nere = Math.max(0, k.nere - dt); k.rek = Math.max(0, k.rek - dt * 3); });
     var vidKedjan = 0;
     S.par.forEach(function (p) {
-      if (p.fas === 'vantar') { if (S.t >= p.start) p.fas = 'kommer'; else return; }
+      if (p.fas === 'vantar') { if (S.t >= p.start) { p.fas = 'kommer'; if (p.i === 0) p.x = Math.max(p.x, vx0 - 260); } else return; }      // det första skeppet kommer strax, även på en smal skärm
       if (p.fas === 'borta') return;
       p.stun = Math.max(0, p.stun - dt); p.skydd = Math.max(0, p.skydd - dt); p.vila = Math.max(0, p.vila - dt); p.anga = Math.min(1, p.anga + P.angaUpp * dt); p.skada = Math.max(0, p.skada - P.lak * dt); p.gnista += dt;
       var surrad = !p.los;
@@ -269,7 +269,7 @@ Mo.spel.passagen = function (opt) {
     id: 'passagen', titel: 'The passage of Humaitá', liggande: true,
     intro: ['The night before 19 February 1868. Six Brazilian armoured vessels go up the river, two by two: an ironclad with a monitor lashed behind her. You command the shore batteries.', 'The shot bounces off the armour. Aim at what is not armour, and keep them in front of the chain until it grows light.'],
     hjalp: [{ finger: 'Tap the river to fire there. The shot is on its way for a while, so aim ahead of a ship that is moving.', mus: 'The mouse or the arrow keys aim. The left button or the space bar fires, and the right button sends up a flare. Aim ahead of a moving ship.' }, 'Shoot away <b>both hawsers</b>, and the monitor drifts off. Each hawser stands one hit and parts at the second.', '<b>The funnel</b> takes the steam out of the ship. <b>The wheelhouse</b> makes her lose her course. A <b>port that is lit</b> is just about to fire: hit it first.', 'Nine hits on the weak points in quick succession make an ironclad back off. The damage is repaired if you leave the ship alone.', 'It is night. You see the ships when the guns flash, or when you send up a flare.' + diagram()],
-    init: function (m) { M = m; nytt(m); kamera(m); m.dom('<div style="display:flex;justify-content:flex-end"><button class="mo-b" data-a="raket" style="min-width:150px">🎆 Flare (2)</button></div>'); knapp = m.under.querySelector('button'); knapp.onclick = function () { m.ljud.start(); raket(); }; raketKnapp(); },
+    init: function (m) { M = m; nytt(m); kamera(m); m.dom('<div style="display:flex;justify-content:flex-end"><button class="mo-b" data-a="raket" style="min-width:150px;' + (m.H < 520 ? 'position:fixed;right:max(10px,env(safe-area-inset-right));top:58px' : '') + '">🎆 Flare (2)</button></div>'); knapp = m.under.querySelector('button'); knapp.onclick = function () { m.ljud.start(); raket(); }; raketKnapp(); },
     storlek: function (m) { kamera(m); },
     borja: function (m) { m.ljud.slinga('flod', 420, 0.5, 'lowpass'); m.ljud.styrka('flod', 0.05, 1.5); },
     steg: steg, rita: rita, sikte: true,

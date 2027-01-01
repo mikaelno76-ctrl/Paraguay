@@ -53,6 +53,7 @@ window.EliteMelee = window.EliteMelee || {};
                 this.enemy = this.createGauntletEnemy('soldiers'); // FIX #7: gauchos hela vägen fram till El Lobizón
                 this.cinemaBanner = '🌾🇦🇷 ¡CAMPAÑA DE LAS PAMPAS!';
                 this.cinemaSubBanner = 'Las cortaderas se mecen con el viento: ¡cuidado con las boleadoras de los gauchos y con El Lobizón!';
+                if (window.AV && window.AV.lage().ovning) { this.cinemaBanner = window.AV.lage().titel || ''; this.cinemaSubBanner = ''; }      // övningen på stranden i Chile är inget fälttåg på pampan
                 this.addLog('🌾🩸 [NUEVO ESCENARIO: PAMPA / CORRIENTES]: ¡Ahora te esperan gauchos fanáticos con boleadoras, y después el lobo de la pampa, EL LOBIZÓN!', '#80deea');
             } else {
                 this.gauntlet.stage = 'soldiers';

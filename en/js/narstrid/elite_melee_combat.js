@@ -502,7 +502,7 @@ window.EliteMelee = window.EliteMelee || {};
             this.enemy.hp = 0;
             this.slowMoTimer = 0.5; this.slowMoFactor = 0.3;
             this.cinemaBanner = '💀 ¡ACÁBALO!';
-            this.cinemaSubBanner = 'Press X (💀 Liquidar) to finish – otherwise he will sink down by himself';
+            this.cinemaSubBanner = window.STYR ? window.STYR.text({ finger: 'Tap the skull to finish him – otherwise he collapses on his own', mus: 'The left mouse button finishes him – otherwise he collapses on his own', pad: 'A finishes him – otherwise he collapses on his own' }) : '';
             this.speakLine && this.speakLine('¡Acábalo!', 'es-ES', 0.4, 0.8);
             this.updateTopBars();
         },

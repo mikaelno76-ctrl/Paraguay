@@ -165,6 +165,8 @@ TK.bedom = function (D, V) {
   var tid = TK.byggtid(D);
   var q = holl ? Math.max(0.35, 0.45 * kap + 0.3 * hj + 0.25 * stabil) : 0.12 + 0.2 * (kvar / Math.max(1, plagg));
   var rad = [];
+  // en slå med en ände fritt i luften är det vanligaste felet, och det syns dåligt på bilden
+  if (!holl && D.stanger.some(function (s) { var a = D.noder[s.a], b = D.noder[s.b]; return Math.abs(a.y - b.y) < Math.abs(a.x - b.x) * 0.5 && [s.a, s.b].some(function (i) { return D.noder[i].y > 20 && TK.antalI(D, i) < 2; }); })) rad.push(['-', 'En slå når inte fram till sin klyka: änden hänger fritt i luften. Dra den ända till klykans topp, så fäster den.']);
   if (!plagg) rad.push(['-', 'Det finns ingenstans att hänga tvätten. Torkstängerna måste vara nästan vågräta och minst 70 cm upp.']);
   if (V.brott.length) rad.push(['-', 'En stång knäcktes under tvätten. Kortare spann eller tacuara håller bättre.']);
   if (V.glidit.length) rad.push(['-', 'En knutpunkt gled isär. Surra den, eller lägg slån i en klyka.']);

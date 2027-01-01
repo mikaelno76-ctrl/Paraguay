@@ -101,7 +101,7 @@ Mo.spel.passagen = function (opt) {
     S.kanoner.forEach(function (k) { k.ladd = Math.max(0, k.ladd - dt); k.nere = Math.max(0, k.nere - dt); k.rek = Math.max(0, k.rek - dt * 3); });
     var vidKedjan = 0;
     S.par.forEach(function (p) {
-      if (p.fas === 'vantar') { if (S.t >= p.start) p.fas = 'kommer'; else return; }
+      if (p.fas === 'vantar') { if (S.t >= p.start) { p.fas = 'kommer'; if (p.i === 0) p.x = Math.max(p.x, vx0 - 260); } else return; }      // det första skeppet kommer strax, även på en smal skärm
       if (p.fas === 'borta') return;
       p.stun = Math.max(0, p.stun - dt); p.skydd = Math.max(0, p.skydd - dt); p.vila = Math.max(0, p.vila - dt); p.anga = Math.min(1, p.anga + P.angaUpp * dt); p.skada = Math.max(0, p.skada - P.lak * dt); p.gnista += dt;
       var surrad = !p.los;
@@ -269,7 +269,7 @@ Mo.spel.passagen = function (opt) {
     id: 'passagen', titel: 'El paso de Humaitá', liggande: true,
     intro: ['La noche del dieciocho al diecinueve de febrero de mil ochocientos sesenta y ocho. Seis buques blindados brasileños remontan el río, de dos en dos: un acorazado con un monitor amarrado detrás. Tú mandas las baterías de la costa.', 'Las balas rebotan en el blindaje. Apunta a lo que no es blindaje, y retenlos frente a la cadena hasta que aclare.'],
     hjalp: [{ finger: 'Toca el río para disparar ahí. La bala tarda un poco en llegar, así que apunta por delante de un buque en movimiento.', mus: 'El ratón o las flechas apuntan. El botón izquierdo o la barra espaciadora dispara, y el derecho lanza una bengala. Apunta por delante de un barco en movimiento.' }, 'Corta a tiros <b>los dos cabos</b>y el monitor se va a la deriva. Cada cabo aguanta un impacto y se corta con el segundo.', '<b>La chimenea</b> le quita vapor al buque. <b>La timonera</b> le hace perder el rumbo. Una <b>porta encendida</b> está por disparar: dale primero.', 'Nueve impactos seguidos en los puntos débiles hacen retroceder a un acorazado. Los daños se reparan si dejas al buque en paz.', 'Es de noche. Ves los buques cuando relampaguean los cañones, o cuando lanzas una bengala.' + diagram()],
-    init: function (m) { M = m; nytt(m); kamera(m); m.dom('<div style="display:flex;justify-content:flex-end"><button class="mo-b" data-a="raket" style="min-width:150px">🎆 Bengala (2)</button></div>'); knapp = m.under.querySelector('button'); knapp.onclick = function () { m.ljud.start(); raket(); }; raketKnapp(); },
+    init: function (m) { M = m; nytt(m); kamera(m); m.dom('<div style="display:flex;justify-content:flex-end"><button class="mo-b" data-a="raket" style="min-width:150px;' + (m.H < 520 ? 'position:fixed;right:max(10px,env(safe-area-inset-right));top:58px' : '') + '">🎆 Bengala (2)</button></div>'); knapp = m.under.querySelector('button'); knapp.onclick = function () { m.ljud.start(); raket(); }; raketKnapp(); },
     storlek: function (m) { kamera(m); },
     borja: function (m) { m.ljud.slinga('flod', 420, 0.5, 'lowpass'); m.ljud.styrka('flod', 0.05, 1.5); },
     steg: steg, rita: rita, sikte: true,

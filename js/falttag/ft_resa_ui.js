@@ -90,11 +90,11 @@ function visaForord(del1) {
     'Du har inte spelat maskinrummet än, så lotsen räknar med ankomst 04.37. Tiden ni tappar i krökarna läggs till.';
   ruta('<div class="mh-dag">' + M.namn + ' · ' + M.datum + '</div><h2 style="border:0;margin:6px 0">Resan nerför floden</h2>' +
     '<p class="mh-text">' + M.hist + '</p>' +
-    '<ul><li><b>Lägg linjerna.</b> Dra i ringarna på varje fartygs linje. Hjulångarna svänger trögt, så linjerna kan inte läggas hur som helst, och de korsar varandra.</li>' +
+    '<details class="rs-ord"><summary>Så styr du</summary><ul><li><b>Lägg linjerna.</b> Dra i ringarna på varje fartygs linje. Hjulångarna svänger trögt, så linjerna kan inte läggas hur som helst, och de korsar varandra.</li>' +
     '<li><b>Styr farten med telegrafen.</b> Sakta, Halv eller Full. Klockan ringer i maskinrummet, men skovelhjulen tar tid på sig. Nålen visar farten fartyget faktiskt har. Stopp och Back är spärrade, och varför får du höra ombord på Tacuarí.</li>' +
     '<li><b>Strömmen bär er.</b> Nedströms måste ett fartyg gå fortare än strömmen för att kunna styra. Om farten sjunker för lågt glider det mot ytterstranden i krökarna.</li>' +
     '<li><b>Vändpunkter.</b> I slingorna lägger du bara första halvan av linjen. Resten lägger du när fartyget kommer fram till vändpunkten.</li>' +
-    '<li><b>Undvik krockar.</b> En klockren krock stoppar anfallet. Lättare smällar skadar skovelhjul, roder eller kanoner, och de skadorna följer med in i slaget.</li></ul>' +
+    '<li><b>Undvik krockar.</b> En klockren krock stoppar anfallet. Lättare smällar skadar skovelhjul, roder eller kanoner, och de skadorna följer med in i slaget.</li></ul></details>' +
     '<p class="m-liten">' + a1 + ' Svårighet: ' + ['Lätt', 'Normal', 'Svår'][resa.niva] + ', ' + resa.krokar.length + ' krökar. Lätt har 3 krökar, Normal 5 och Svår 6. Svårare nivåer släpper också ut fler fartyg samtidigt och visar mindre av framtiden.</p>' +
     '<button class="knapp gron" data-rs="samtal">Ombord på Tacuarí ›</button><button class="knapp" data-rs="ut">Till kriget</button>');
 }
