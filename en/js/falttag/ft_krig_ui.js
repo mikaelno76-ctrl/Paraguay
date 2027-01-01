@@ -366,7 +366,7 @@ var CHM = [
   { id: 'maskin', namn: 'The steam launch Copihue', nod: ['riachuelo'] },
   { id: 'sjo', namn: 'The cotton sacks in the bay', nod: ['riachuelo'] },
   { id: 'tork', namn: 'The drying rack on the shore', nod: ['h_paysandu'] },
-  { id: 'slag', namn: 'The field exercise on Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta'] },
+  { id: 'slag', namn: 'The field exercise on Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta', 'avay'] },
   { id: 'lakare', namn: 'Three beds at San Juan de Dios', nod: ['koleran'] },
   { id: 'kallare', namn: 'The cellar under La Moneda', upp: ['templet'] },
   { id: 'vakten', namn: 'Bloom against Mardones', upp: ['templet'] },
@@ -534,7 +534,7 @@ function ritaFritt() {
   var k = $('k-snabb'); if (!k || !FT.Mo || $('kr-mofritt')) return;
   var d = document.createElement('div'); d.id = 'kr-mofritt';
   var L = [['kolera', 'The cholera'], ['febrar', 'The fevers (the hard level)'], ['passagen', 'The passage of Humaitá'], ['kanoter', 'The canoes'], ['festen', 'The party that is not there'], ['sjukhuset', 'The hospital at Piribebuy'], ['mitre', 'The talk with Mitre'], ['fred', 'The peace with Argentina'], ['talt', 'The night in the tent'], ['officer', 'Orders for Duarte', 'duarte'], ['officer', 'Orders for Estigarribia', 'estigarribia'],
-    ['urquiza', 'Urquiza in Entre Ríos'], ['natten', 'The night in the Chaco forest'], ['pampan', 'Down to the pampa'], ['lappar', 'The slips of paper'], ['krut', 'The powder store at Tuyutí'], ['bron', 'The bridge at Ytororó'], ['typen', 'The character in the harbour'], ['brevet', 'The letter to Caxias'],
+    ['urquiza', 'Urquiza in Entre Ríos'], ['natten', 'The night in the Chaco forest'], ['pampan', 'Down to the pampa'], ['lappar', 'The slips of paper'], ['krut', 'The powder store at Tuyutí'], ['cerrito', 'The raid on Cerrito'], ['bron', 'The bridge at Ytororó'], ['typen', 'The character in the harbour'], ['brevet', 'The letter to Caxias'],
     ['duellen', 'The duel in the palace'], ['kejsaren', 'The Emperor listens'], ['acosta', 'Acosta Ñu'], ['chile', 'The journey to Chile (the exercise)'],
     ['sandebud', 'The envoy from Peru', 'peru'], ['sandebud', 'The envoy from Bolivia', 'bolivia'], ['sandebud', 'The envoy from Chile', 'chile'], ['sandebud', 'The envoy from Ecuador', 'ecuador']].filter(function (x) { return FT.Mo.finns(x[0]); });
   d.innerHTML = '<div class="under" style="margin-top:10px">Episodes and conversations. In free play the result does not count in the war.</div>' + L.map(function (x) { return '<button class="knapp liten" data-kr="mofritt" data-s="' + x[0] + '"' + (x[2] ? ' data-m="' + x[2] + '"' : '') + '>' + esc(x[1]) + ' ›</button>'; }).join('') +

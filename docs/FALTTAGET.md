@@ -6,7 +6,7 @@ Förebilden är Panzer General: man väljer inte fritt var man slåss, utan spel
 
 ## Läget just nu (december 2026)
 
-Spelbart: **Estero Bellaco** (2 maj 1866), **Första Tuyutí** (24 maj 1866), **Curupayty** (22 september 1866), **Ytororó** (6 december 1868) och de hypotetiska **Driv dem i floden** (Paso de la Patria, öppnas av lysande seger vid Tuyutí) och **Fällan vid Villeta** (december 1868, öppnas av seger vid Ytororó).
+Spelbart: **Estero Bellaco** (2 maj 1866), **Första Tuyutí** (24 maj 1866), **Curupayty** (22 september 1866), **Ytororó** (6 december 1868), **Avay** (11 december 1868) och de hypotetiska **Driv dem i floden** (Paso de la Patria, öppnas av lysande seger vid Tuyutí) och **Fällan vid Villeta** (december 1868, öppnas av seger vid Ytororó).
 
 Dessutom spelbart: **Ilmarschen mot Paysandú** (logistikmarschen) och **Riachuelo** i tre delar.
 
@@ -299,6 +299,29 @@ Tvåhundra slag per rad, datorn på båda sidor (lysande/seger/taktisk/nederlag)
 | Svår | 9/20/57/114 | 41/33/49/77 | 25/44/54/77 |
 
 **Verkligheten bakom:** Caxias landsteg vid San Antonio i början av december med omkring 19 000 man, och rytteriet kom över vid Ypané. Brasiliens pansarskepp låg ovanför Angostura. 1º och 13º de Linha och 34º och 48º Voluntários stormade bron vid Ytororó den 6 december. Övriga förbandsnummer, exakta platser och styrkor är ungefärliga. Kartan är hopdragen.
+
+## Avay
+
+`FT.SCEN.avay`, 11 december 1868. Caballero står på en höjd söder om bäcken, och kåren går inte att rädda genom att vinna fältet. Spelaren ska få ut så många som möjligt söderut och samtidigt hålla höjden så länge det går. Nio turer.
+
+- **Vägen ut** (`utgang`): den som står på någon av de tre gröna rutorna i söder när turen är slut är undan och räknas inte som förlorad. Högst tre förband per tur, så det gäller att börja i tid.
+- **Betyget:** lysande om minst 45 % är undan och höjden hölls i fyra turer, eller 33 % och sju turer. Seger vid 50 %, vid 40 % och fyra turer eller vid 25 % och sju turer. Taktisk från 25 %. Annars nederlag, som i verkligheten.
+- **Regnet** (`vader`, `skyfall`, `lerigt`) kommer tur 3. Flintlåsen slår klick och marken blir lera.
+- **Ryttarna** kommer runt från väster tur 3 och från öster tur 4. De är på väg mot vägen ut (`mot: 'vag'`), och det sägs en tur i förväg.
+- **Kärrorna med sårade** (`tro_py`): långsamma, kan inte slåss, och ingen skjuter på dem. När en fiende fram blir de tagna, utan strid.
+- **Gevären från Cerrito** (`spe_py`, `K.FORARBETE` i `ft_krig.js`): en till tre bataljoner får repetergevär. De skjuter två rutor, på två mål per tur, och regnet spelar ingen roll. Den som blir beskjuten och den som stormar dem ligger nere nästa tur: kan varken gå eller skjuta. Varje tur de skjuter går en omgång åt, och patronerna går inte att fylla på. När de är slut tar bataljonen upp musköterna igen.
+
+Prova båda sätten i fritt spel med knappen i genomgången, eller med `?slag=avay&gevar=1`.
+
+Hundra slag per ruta på normal nivå, datorn på båda sidor efter den bästa av de planer som provades (lysande/seger/taktisk/nederlag). En människa kan vara både bättre och sämre:
+
+| | Gå tidigt, tre i taget | Gevären vaktar vägen ut | Stanna till tur 7 |
+|---|---|---|---|
+| Utan gevär | 2/35/63/0 | 0/1/99/0 (med musköter) | 1/8/87/4 |
+| Tre förband, 4 omgångar | 4/38/58/0 | 52/29/19/0 | 44/14/42/0 |
+| Tre förband, 7 omgångar | 9/35/56/0 | 49/32/19/0 | 55/17/28/0 |
+
+**Verkligheten bakom:** drygt 5 000 man och 18 kanoner mot knappt 19 000 och 26. Ösregnet, bajonettstriden, Osórios skottskada i käken och ryttarna som möttes bakom höjden är belagda. Andrade Neves red mot den ena flygeln och João Manuel Mena Barreto mot den andra. Bara en liten skara kom undan; källorna säger mellan femtio och hundra. Också Minié-gevären hade papperspatroner och var inte regnsäkra, men det räknar spelet inte med. Förbandsnummer, kärrorna och terrängen är förenklade.
 
 ## Kriget: trädet som knyter ihop allt
 

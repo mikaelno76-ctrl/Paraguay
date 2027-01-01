@@ -19,6 +19,9 @@ FT.TAL = {
     br_batsman: { namn: 'Contramaestre brasileño', rost: 'Algenib', stil: 'in Brazilian Portuguese, a gruff old boatswain in 1865, bellowing at sleepy sailors, hoarse' },
     br_matros: { namn: 'Marinero brasileño', rost: 'Zubenelgenubi', stil: 'in Brazilian Portuguese, a sailor in 1865, shouting, out of breath' },
     br_officer: { namn: 'Oficial naval brasileño', rost: 'Orus', stil: 'in Brazilian Portuguese, a sharp and disciplined naval officer in 1865, shouting orders over cannon noise' },
+    br_post: { namn: 'Centinela brasileño (Cerrito)', rost: 'Umbriel', stil: 'in Brazilian Portuguese, a young and tired sentry on a river island at night in 1868' },
+    br_sergeant: { namn: 'Sargento brasileño (Cerrito)', rost: 'Rasalgethi', stil: 'in Brazilian Portuguese, an old and good-natured sergeant on his night round in 1868, low voice' },
+    rojas_pt: { namn: 'Teniente Rojas en portugués (Cerrito)', rost: 'Orus', stil: 'in Portuguese with a faint Spanish accent he is trying to hide, dry and laconic, very calm' },
     caxias: { namn: 'El mariscal Caxias', rost: 'Algieba', stil: 'in Brazilian Portuguese, a sixty-five-year-old marshal in 1868, hoarse but commanding, shouting to his troops with his sword drawn' },
     barroso: { namn: 'Barroso, jefe de la escuadra brasileña', rost: 'Charon', stil: 'in Portuguese, an old and calm naval commander in 1865, loud and steady, with gravity' },
     eldare: { namn: 'El fogonero', rost: 'Umbriel', stil: 'defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way' },
@@ -104,6 +107,16 @@ FT.TAL = {
     { id: 'sjo_pt_lack', scen: 'La batalla naval', roll: 'br_matros', sprak: 'pt', text: 'Água no porão! Às bombas, depressa!', sv: '¡Agua en la bodega! ¡A las bombas, rápido!' },
     { id: 'sjo_pt_barroso', scen: 'La batalla naval', roll: 'barroso', sprak: 'pt', text: 'Sustentar o fogo, que a vitória é nossa!', sv: '¡Sostengan el fuego, que la victoria es nuestra!' },
     { id: 'sjo_pt_ner', scen: 'La batalla naval', roll: 'br_officer', sprak: 'pt', text: 'Rio abaixo! Salvem o navio!', sv: '¡Río abajo! ¡Salven el barco!' },
+    // ── Räden på Cerrito: vaktposternas rop om natten. "Sentinela, alerta!" och "Alerta estou!" var så posterna höll varandra vakna. ──
+    { id: 'cer_pt_alerta', scen: 'La incursión en Cerrito', roll: 'br_post', sprak: 'pt', stil: 'in Brazilian Portuguese, a young sentry in 1868 calling out across an island at night, long drawn-out, sing-song', text: 'Sentinela, alerta!', sv: 'Centinela, ¡alerta!' },
+    { id: 'cer_pt_estou', scen: 'La incursión en Cerrito', roll: 'br_post', sprak: 'pt', stil: 'in Brazilian Portuguese, a young sentry in 1868 answering a call from far away at night, long drawn-out', text: 'Alerta estou!', sv: '¡Alerta estoy!' },
+    { id: 'cer_pt_quem', scen: 'La incursión en Cerrito', roll: 'br_post', sprak: 'pt', stil: 'in Brazilian Portuguese, a young sentry in 1868, half aloud, unsure whether he heard something', text: 'Quem vem lá?', sv: '¿Quién vive?' },
+    { id: 'cer_pt_larm', scen: 'La incursión en Cerrito', roll: 'br_post', sprak: 'pt', stil: 'in Brazilian Portuguese, a young sentry in 1868 shouting the alarm at the top of his lungs', text: 'Às armas! Ladrões no armazém!', sv: '¡A las armas! ¡Ladrones en el almacén!' },
+    { id: 'cer_pt_kaj', scen: 'La incursión en Cerrito', roll: 'br_post', sprak: 'pt', text: 'Que umidade, meu Deus. Até os ossos.', sv: 'Qué humedad, Dios mío. Hasta los huesos.' },
+    { id: 'cer_pt_mor', scen: 'La incursión en Cerrito', roll: 'br_post', sprak: 'pt', text: 'Lá em casa, a esta hora, a mãe já acendeu o fogo.', sv: 'En casa, a esta hora, mamá ya prendió el fuego.' },
+    { id: 'cer_pt_mate', scen: 'La incursión en Cerrito', roll: 'br_post', sprak: 'pt', text: 'O que eu não dava por um café.', sv: 'Lo que no daría por un café.' },
+    { id: 'cer_pt_sarg', scen: 'La incursión en Cerrito', roll: 'br_sergeant', sprak: 'pt', text: 'Tudo calmo por aqui, rapaz?', sv: '¿Todo tranquilo por acá, muchacho?' },
+    { id: 'cer_pt_lugnt', scen: 'La incursión en Cerrito', roll: 'rojas_pt', sprak: 'pt', text: 'Tudo calmo, meu sargento. Só os mosquitos.', sv: 'Todo tranquilo, mi sargento. Solo los mosquitos.' },
     { id: 'sjo_pt_slut', scen: 'La batalla naval', roll: 'br_officer', sprak: 'pt', stil: 'in Brazilian Portuguese, a naval officer or sailor in 1865, tired and dignified, not shouting', text: 'Basta, rapazes. Baixem as armas.', sv: 'Basta, muchachos. Bajen las armas.' },
 
     // ── Sluten (utkast) ──

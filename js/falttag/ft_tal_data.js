@@ -19,6 +19,9 @@ FT.TAL = {
     br_batsman: { namn: 'Brasiliansk båtsman', rost: 'Algenib', stil: 'in Brazilian Portuguese, a gruff old boatswain in 1865, bellowing at sleepy sailors, hoarse' },
     br_matros: { namn: 'Brasiliansk matros', rost: 'Zubenelgenubi', stil: 'in Brazilian Portuguese, a sailor in 1865, shouting, out of breath' },
     br_officer: { namn: 'Brasiliansk sjöofficer', rost: 'Orus', stil: 'in Brazilian Portuguese, a sharp and disciplined naval officer in 1865, shouting orders over cannon noise' },
+    br_post: { namn: 'Brasiliansk vaktpost (Cerrito)', rost: 'Umbriel', stil: 'in Brazilian Portuguese, a young and tired sentry on a river island at night in 1868' },
+    br_sergeant: { namn: 'Brasiliansk sergeant (Cerrito)', rost: 'Rasalgethi', stil: 'in Brazilian Portuguese, an old and good-natured sergeant on his night round in 1868, low voice' },
+    rojas_pt: { namn: 'Teniente Rojas på portugisiska (Cerrito)', rost: 'Orus', stil: 'in Portuguese with a faint Spanish accent he is trying to hide, dry and laconic, very calm' },
     caxias: { namn: 'Marskalk Caxias', rost: 'Algieba', stil: 'in Brazilian Portuguese, a sixty-five-year-old marshal in 1868, hoarse but commanding, shouting to his troops with his sword drawn' },
     barroso: { namn: 'Barroso, chef för den brasilianska eskadern', rost: 'Charon', stil: 'in Portuguese, an old and calm naval commander in 1865, loud and steady, with gravity' },
     eldare: { namn: 'Eldaren', rost: 'Umbriel', stil: 'defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way' },
@@ -104,6 +107,16 @@ FT.TAL = {
     { id: 'sjo_pt_lack', scen: 'Sjöslaget', roll: 'br_matros', sprak: 'pt', text: 'Água no porão! Às bombas, depressa!', sv: 'Vatten i lastrummet! Till pumparna, fort!' },
     { id: 'sjo_pt_barroso', scen: 'Sjöslaget', roll: 'barroso', sprak: 'pt', text: 'Sustentar o fogo, que a vitória é nossa!', sv: 'Håll elden uppe, för segern är vår!' },
     { id: 'sjo_pt_ner', scen: 'Sjöslaget', roll: 'br_officer', sprak: 'pt', text: 'Rio abaixo! Salvem o navio!', sv: 'Nedför floden! Rädda skeppet!' },
+    // ── Räden på Cerrito: vaktposternas rop om natten. "Sentinela, alerta!" och "Alerta estou!" var så posterna höll varandra vakna. ──
+    { id: 'cer_pt_alerta', scen: 'Räden på Cerrito', roll: 'br_post', sprak: 'pt', stil: 'in Brazilian Portuguese, a young sentry in 1868 calling out across an island at night, long drawn-out, sing-song', text: 'Sentinela, alerta!', sv: 'Vaktpost, är du vaken?' },
+    { id: 'cer_pt_estou', scen: 'Räden på Cerrito', roll: 'br_post', sprak: 'pt', stil: 'in Brazilian Portuguese, a young sentry in 1868 answering a call from far away at night, long drawn-out', text: 'Alerta estou!', sv: 'Jag är vaken!' },
+    { id: 'cer_pt_quem', scen: 'Räden på Cerrito', roll: 'br_post', sprak: 'pt', stil: 'in Brazilian Portuguese, a young sentry in 1868, half aloud, unsure whether he heard something', text: 'Quem vem lá?', sv: 'Vem där?' },
+    { id: 'cer_pt_larm', scen: 'Räden på Cerrito', roll: 'br_post', sprak: 'pt', stil: 'in Brazilian Portuguese, a young sentry in 1868 shouting the alarm at the top of his lungs', text: 'Às armas! Ladrões no armazém!', sv: 'Till vapen! Tjuvar i magasinet!' },
+    { id: 'cer_pt_kaj', scen: 'Räden på Cerrito', roll: 'br_post', sprak: 'pt', text: 'Que umidade, meu Deus. Até os ossos.', sv: 'Herregud, vad rått det är. Ända in i benen.' },
+    { id: 'cer_pt_mor', scen: 'Räden på Cerrito', roll: 'br_post', sprak: 'pt', text: 'Lá em casa, a esta hora, a mãe já acendeu o fogo.', sv: 'Hemma har mor redan tänt i spisen vid den här tiden.' },
+    { id: 'cer_pt_mate', scen: 'Räden på Cerrito', roll: 'br_post', sprak: 'pt', text: 'O que eu não dava por um café.', sv: 'Vad jag inte hade gett för en kopp kaffe.' },
+    { id: 'cer_pt_sarg', scen: 'Räden på Cerrito', roll: 'br_sergeant', sprak: 'pt', text: 'Tudo calmo por aqui, rapaz?', sv: 'Allt lugnt här, pojk?' },
+    { id: 'cer_pt_lugnt', scen: 'Räden på Cerrito', roll: 'rojas_pt', sprak: 'pt', text: 'Tudo calmo, meu sargento. Só os mosquitos.', sv: 'Allt lugnt, sergeant. Bara myggen.' },
     { id: 'sjo_pt_slut', scen: 'Sjöslaget', roll: 'br_officer', sprak: 'pt', stil: 'in Brazilian Portuguese, a naval officer or sailor in 1865, tired and dignified, not shouting', text: 'Basta, rapazes. Baixem as armas.', sv: 'Det räcker, pojkar. Lägg ner vapnen.' },
 
     // ── Sluten (utkast) ──

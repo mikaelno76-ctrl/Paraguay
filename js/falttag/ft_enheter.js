@@ -137,6 +137,14 @@ var RITA = {
     c.strokeStyle = '#b3202a'; c.lineWidth = 2.6; linje(c, 40.6, 17.4, 44.6, 12.6); c.strokeStyle = '#2a2a2a'; c.lineWidth = 1.6; linje(c, 44.6, 12.6, 45.8, 11.2);
     c.strokeStyle = '#b3202a'; c.lineWidth = 2; linje(c, 27, 40.4, 31, 39.6);
   },
+  tross: function (c) {      // en oxkärra med sårade: två höga hjul, ett tak av hudar och två som sitter längst bak
+    c.fillStyle = '#4a3a28'; [[41, 35], [47, 37]].forEach(function (p) { c.beginPath(); c.ellipse(p[0], p[1] - 3, 6, 3.4, 0, 0, 7); c.fill(); c.fillRect(p[0] - 4.6, p[1] - 1, 1.5, 5); c.fillRect(p[0] + 3, p[1] - 1, 1.5, 5); cirkel(c, p[0] + 6.6, p[1] - 4.6, 2.1); c.strokeStyle = '#d8ccb0'; c.lineWidth = 0.7; linje(c, p[0] + 6.4, p[1] - 6.4, p[0] + 8.4, p[1] - 7.8); c.fillStyle = '#7a6448'; });
+    c.strokeStyle = '#5a4126'; c.lineWidth = 1.6; linje(c, 28, 35.4, 40, 33.6);
+    c.fillStyle = '#7a5a34'; c.fillRect(7, 31.6, 24, 4); c.strokeStyle = '#4a3420'; c.lineWidth = 0.6; c.strokeRect(7, 31.6, 24, 4);
+    c.fillStyle = '#d9c79c'; c.beginPath(); c.moveTo(14, 31.6); c.quadraticCurveTo(14, 19, 22.5, 19); c.quadraticCurveTo(31, 19, 31, 31.6); c.closePath(); c.fill(); c.strokeStyle = '#8a7448'; c.lineWidth = 0.7; c.stroke(); linje(c, 19, 20, 19, 31.4); linje(c, 26, 20, 26, 31.4);
+    [[10, 29.4], [13.6, 28.6]].forEach(function (p) { c.fillStyle = '#e4dcc4'; rr(c, p[0] - 2.2, p[1] - 1.4, 4.4, 5, 1.2); c.fill(); c.fillStyle = '#a07550'; cirkel(c, p[0], p[1] - 3, 2); c.strokeStyle = '#f4f0e4'; c.lineWidth = 1; linje(c, p[0] - 1.8, p[1] - 3.8, p[0] + 1.8, p[1] - 3.4); });
+    c.strokeStyle = '#3a2a1a'; c.lineWidth = 1.5; c.beginPath(); c.arc(19, 36, 6, 0, 7); c.stroke(); c.lineWidth = 0.7; for (var i = 0; i < 4; i++) linje(c, 19 - Math.cos(i * 0.785) * 6, 36 - Math.sin(i * 0.785) * 6, 19 + Math.cos(i * 0.785) * 6, 36 + Math.sin(i * 0.785) * 6);
+  },
   vapor: function (c, f, nat) {
     rok(c, 25, 11);
     c.strokeStyle = '#3a2a1c'; c.lineWidth = 0.8; linje(c, 11, 34, 11, 13); linje(c, 44, 34, 44, 16); E.flagga(c, nat, 11.4, 13, 9.5, 6.4);
@@ -226,8 +234,12 @@ E.rita = function (c, u, x, y, o) {
   c.fillText(String(Math.max(0, Math.round(o.str == null ? u.str : o.str))), x, py + h / 2 + 0.7);
   var st = FT.stj(u);
   for (var i = 0; i < st; i++) { c.fillStyle = '#ffd84a'; c.strokeStyle = '#5a4208'; c.lineWidth = 0.6; c.beginPath(); c.arc(px + 2.6 + i * 4.7, py - 2.6, 1.9, 0, 7); c.fill(); c.stroke(); }
-  if (u.ammo === 0) { c.fillStyle = '#e23a2a'; cirkel(c, px + w + 2, py + 2.5, 3.6); c.fillStyle = '#fff'; c.font = 'bold 6.5px Arial'; c.fillText('!', px + w + 2, py + 2.9); }
+  if (u.ammo === 0 && !u.T.tross) { c.fillStyle = '#e23a2a'; cirkel(c, px + w + 2, py + 2.5, 3.6); c.fillStyle = '#fff'; c.font = 'bold 6.5px Arial'; c.fillText('!', px + w + 2, py + 2.9); }
   if (u.supp > 0) { c.fillStyle = '#ffb347'; c.font = 'bold 7.5px Arial'; c.fillText('▼' + u.supp, px + w + 3.5, py + h - 2.4); }
+  // repetergevären från Cerrito: en patron av mässing för varje omgång som är kvar
+  if (u.T.rep) for (i = 0; i < u.ammo; i++) { c.fillStyle = '#e0b040'; c.strokeStyle = '#4a3408'; c.lineWidth = 0.5; rr(c, px - 4.4 - (i >> 2) * 3.4, py + h - 3.2 - (i % 4) * 3.3, 2.8, 2.6, 0.6); c.fill(); c.stroke(); }
+  // ligger nere under elden: två vinklar nedåt
+  if (u.nere || u.ligger) { c.fillStyle = 'rgba(24,16,8,0.85)'; cirkel(c, x + 17, y - 24, 7.2); c.strokeStyle = '#ffb347'; c.lineWidth = 1.8; [-2.6, 1.4].forEach(function (d) { c.beginPath(); c.moveTo(x + 13.6, y - 24 + d); c.lineTo(x + 17, y - 21 + d); c.lineTo(x + 20.4, y - 24 + d); c.stroke(); }); }
   c.restore();
 };
 })();

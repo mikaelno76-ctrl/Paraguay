@@ -335,7 +335,9 @@ var N = [
       return 'avay';
     } },
   { id: 'd_svard_1868', akt: 3, typ: 'dorr', slut: 'svard', ar: 1868, namn: 'Puerta: la Espada, 1868', kort: 'El cuerpo de Caxias queda atrapado en Villeta.' },
-  { id: 'avay', akt: 3, typ: 'slag', hist: 'nederlag', namn: 'Avay', datum: '11 de diciembre de 1868', ym: [1868, 12],
+  { id: 'avay', akt: 3, typ: 'slag', hist: 'nederlag', spel: 'slag', namn: 'Avay', datum: '11 de diciembre de 1868', ym: [1868, 12],
+    svar: 'Slaget går inte att vinna i vanlig mening. Målet är att få ut så många som möjligt söderut, och varje tur som höjden hålls räknas också. Det kan se ut på två sätt: utan gevären från Cerrito slår flintlåsen klick i regnet, och då är det bäst att gå tidigt. Med dem går det att stanna och hålla anfallet nere med eld, så länge patronerna räcker. Byggt.',
+    efter: function (S, g, x, not) { var d = S.mom && S.mom.avay; if (d && d.ute) not.push(d.ute.length ? 'Se salvaron de Avay: ' + d.ute.join(', ') + '.' : 'Casi nadie se salvó de Avay.'); delete S.flag.spencer; },
     till: function () { return 'lomas'; } },
   { id: 'lomas', akt: 3, typ: 'slag', hist: 'nederlag', namn: 'Lomas Valentinas', datum: '21–27 de diciembre de 1868', ym: [1868, 12],
     efter: function (S, g, x, not) { if (sg(g)) not.push('El cuartel general resiste. Los aliados tienen que tomar Asunción calle por calle.'); },
@@ -462,6 +464,16 @@ K.UPPDRAG = [
       ja: 'Darle la noche', nej: 'Ahora no' },
     lyckat: { text: 'El estruendo se oye hasta Humaitá. Cuando Barrios ataca al amanecer, la mitad de la artillería aliada está sin pólvora.', fn: function (S, not) { S.flag.krut = true; poang(S, 'teknik', 1, not, 'la pólvora aliada ya no existe'); flyttaLage(S, 1, not, 'El campamento de Tuyutí se queda sin pólvora.'); } },
     misslyckat: { text: 'Un centinela tose en el momento equivocado. Villalba trae a todos de vuelta, pero el polvorín sigue en pie.' } },
+  { id: 'cerrito', akt: 2, axel: 'svard', namn: 'La incursión en Cerrito', vid: ['kanoterna', 'humaitas_fall'], status: 'klar', moment: 'cerrito', langd: 'unos diez minutos', med: ['takeda', 'rojas', 'bloom'],
+    dyrt: 'Los cajones llegaron, pero no todos, y alguien tuvo que pagarlo.',
+    kort: 'Desembarca en silencio en la isla donde se juntan los ríos y saca tantos fusiles de repetición como aguanten las canoas.',
+    svar: 'Vad om. Ön tas aldrig och blockaden består. Takeda smyger och slår ut rätt vakter: fyra ropar till varandra, och bara en av dem går att ersätta. Sedan bär kanotfolket lådor medan spelaren säger ner och upp, väljer gevär eller patroner och bestämmer när det är nog. Sist en flykt i kanot, där varje låda gör dem långsammare. Gevären används vid Avay. Cerrito var Brasiliens bas från 1866, med arsenal, varv, kyrka och sjukstuga, och Spencers karbiner fanns i den brasilianska armén. Att de låg just där är påhittat. Byggt.',
+    besok: { titel: 'Doña Jacinta', plats: 'Vivandera de Corrientes. Vende tabaco a todo el que pueda pagar', figur: 'sjal', halsning: 'Buenas noches, señor.', halsningSv: 'Buenas noches, señor.',
+      text: 'Yo vendo tabaco en Cerrito, la isla donde se juntan los dos ríos. La semana pasada desembarcaron cajones de Boston. Carabinas que se cargan por atrás, con siete tiros en el depósito y cartuchos de metal. Los centinelas son muchachos cansados que se llaman entre sí para no dormirse. La isla no la van a tomar nunca. Pero en una noche oscura el almacén no queda tan lejos del juncal.',
+      ja: 'Enviar a la tropa de élite', nej: 'Ahora no' },
+    lyckat: { text: 'Al amanecer la gente de las canoas lleva cajones por el juncal. Bloom abre el primero, carga, apunta a una palmera y dispara siete veces sin recargar. Por un rato nadie dice nada.', spelat: 'Los cajones ya están en casa. Bloom dispara siete tiros a una palmera sin recargar, y por un rato nadie dice nada.',
+      fn: function (S, not, data) { var d = data && data.forband ? data : { forband: 2, skott: 4 }; S.flag.spencer = { n: Math.max(1, Math.min(3, d.forband)), skott: Math.max(1, Math.min(8, d.skott)) }; not.push((S.flag.spencer.n === 1 ? 'Un batallón' : S.flag.spencer.n === 2 ? 'Dos batallones' : 'Tres batallones') + ' podrá tener fusiles de repetición. Los cartuchos alcanzan para una sola batalla, y en Paraguay no se pueden hacer nuevos. El general Caballero los guarda bajo llave. Piensa esperar a que llueva.'); } },
+    misslyckat: { text: 'Las canoas vuelven vacías. Doña Jacinta se encoge de hombros y dice que al menos el tabaco está seco.' } },
   { id: 'bron', akt: 3, axel: 'svard', namn: 'El puente de Ytororó', vid: ['ytororo'], status: 'klar', moment: 'bron', langd: 'unos minutos', med: ['bloom'],
     dyrt: 'Bloom estaba demasiado cerca cuando estalló.',
     kort: 'Minar el puente antes de que cruce el cuerpo de Caxias.',
@@ -667,13 +679,16 @@ K.nyAndring = function (S, nodId, grad) {
 K.FORARBETE = [
   { slag: 'ytororo', krav: function (S) { return !!S.flag.bron; }, text: 'El puente está volado. La vanguardia de Caxias quedó cortada de tu lado del arroyo, y el resto del cuerpo tiene que vadear.', terr: [[10, 5, 'a', 'El puente volado']],
     bort: ['1º de Linha', '13º de Linha'], till: [['inf_br', '1º de Linha', 10, 7, { str: 5 }], ['inf_br', '13º de Linha', 9, 7, { str: 5 }]] },
-  { slag: 'ytororo', krav: function (S) { return !!S.flag.bron_star; }, text: 'El puente sigue en pie. En la altura, detrás de Caxias, la gente de las aldeas espera para poder cruzar.' }
+  { slag: 'ytororo', krav: function (S) { return !!S.flag.bron_star; }, text: 'El puente sigue en pie. En la altura, detrás de Caxias, la gente de las aldeas espera para poder cruzar.' },
+  { slag: 'avay', krav: function (S) { return !!S.flag.spencer; }, mer: function (S) { return FT.SCEN.avay.gevar(S.flag.spencer.n, S.flag.spencer.skott); },
+    text: function (S) { var f = S.flag.spencer; return 'La incursión en Cerrito: Caballero abre los cajones. ' + (f.n === 1 ? 'Un batallón recibe' : f.n === 2 ? 'Dos batallones reciben' : 'Tres batallones reciben') + ' fusiles de repetición que disparan con lluvia, con cartuchos para ' + f.skott + (f.skott === 1 ? ' turno' : ' turnos') + '. Con ellos es posible quedarse y tener clavado el ataque mientras los demás se salvan.'; } },
+  { slag: 'avay', krav: function (S) { return !S.flag.spencer; }, text: 'Solo tienen fusiles de chispa y lanzas. Cuando llegue la lluvia las llaves no van a dar fuego, y entonces será tarde para pensar en la retirada. Váyanse a tiempo.' }
 ];
 // Vad ändringarna gör med ett slag: förband som fattas, egna som kommer till, och raderna som säger varför
 K.slagAndring = function (S, scen) {
   var r = { bort: [], till: [], senare: [], strand: false, terr: [], rader: [] };
   K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; var m = s.mer ? s.mer(S) : {}; s.bort.concat(m.bort || []).forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.till = r.till.concat(s.till || [], m.till || []); r.senare = r.senare.concat(m.senare || []); if (m.strand) r.strand = true; r.rader.push(s.text); if (m.rad) r.rader.push(m.rad); });
-  K.FORARBETE.forEach(function (f) { if (f.slag !== scen || !f.krav(S)) return; r.bort = r.bort.concat(f.bort || []); r.till = r.till.concat(f.till || []); r.terr = r.terr.concat(f.terr || []); r.rader.push(f.text); });
+  K.FORARBETE.forEach(function (f) { if (f.slag !== scen || !f.krav(S)) return; var m = f.mer ? f.mer(S) : f; r.bort = r.bort.concat(m.bort || []); r.till = r.till.concat(m.till || []); r.terr = r.terr.concat(m.terr || []); r.rader.push(ut(f.text, S)); });
   return r;
 };
 K.valj = function (S, valId, ext) {

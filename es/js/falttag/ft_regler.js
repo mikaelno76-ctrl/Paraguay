@@ -41,6 +41,8 @@ function typ(id, nat, namn, kl, bild, mt, mov, ini, rng, spot, sa, ha, gd, cd, a
 }
 //   id        nat   namn                       kl     bild     mt mov ini rng spot sa  ha  gd  cd  amm kost
 typ('inf_py', 'py', 'Infantería',               'inf', 'inf',    0, 3,  3,  1,  2,   7,  2,  6,  8,  5, 10, { flinta: true, blank: true, tenaz: true, text: 'Mosquetes de chispa y bayoneta. Duros en el cuerpo a cuerpo, débiles bajo la lluvia.' });
+typ('spe_py', 'py', 'Infantería con carabinas Spencer', 'inf', 'inf',  0, 3,  6,  2,  2,   8,  2,  6,  8,  8, 14, { rep: true, blank: true, tenaz: true, text: 'Siete tiros en el depósito y cartuchos metálicos que aguantan la lluvia. Pueden disparar a dos blancos por turno. El que recibe su fuego, y el que los asalta, queda clavado el turno siguiente. Cada turno que disparan gastan una carga, y los cartuchos no se pueden reponer.' });
+typ('tro_py', 'py', 'Carretas con heridos',      'tross', 'tross', 2, 2,  0,  1,  1,   0,  0,  3,  2,  0, 10, { tross: true, text: 'Carretas de bueyes con los que no pueden caminar. No pueden pelear. Nadie les dispara, pero si el enemigo las alcanza las captura.' });
 typ('cav_py', 'py', 'Caballería',               'cav', 'cav',    1, 6,  6,  1,  3,   7,  1,  4,  5,  5, 12, { tenaz: true, text: 'Lanceros. Arrollan a la infantería desprotegida en campo abierto, inútiles contra trincheras.' });
 typ('art_py', 'py', 'Batería de campaña',             'art', 'art',    2, 2,  2,  2,  2,   7,  5,  3,  2,  6, 15, { stilla: true, tenaz: true, text: 'Cañones lisos. Disparan a dos casillas, apoyan a los vecinos atacados.' });
 typ('hart_py', 'py', 'Batería pesada',          'art', 'tung',   2, 0,  2,  3,  3,  9, 10,  5,  3,  9, 20, { stilla: true, tung: true, tenaz: true, text: 'Cañones de fortaleza. No se pueden mover. Peligrosos también para los buques.' });
@@ -102,7 +104,7 @@ FT.nytt = function (scen, opt) {
     niva: opt.niva == null ? 1 : opt.niva, lera: !!scen.lera, vader: (scen.vader && scen.vader[1]) || 'klart', over: null, nid: 1, angra: null, forstKlar: {},
     prestige: { py: (scen.prestige && scen.prestige.py) || 0, al: (scen.prestige && scen.prestige.al) || 0 },
     rnd: FT.rng(opt.seed == null ? (Date.now() & 0xffffff) : opt.seed), prnd: FT.rng(777), forlust: { py: 0, al: 0 }, start: { py: 0, al: 0 } };
-  G.sida = G.forst;
+  G.sida = G.forst; G.ute = []; G.hallt = 0;
   if (opt.evak) G.evak = { kvar: 1, pa: null, nyss: null };      // evakueringen, lärd i lägret med febrarna: högst en trupp per slag
   for (r = 0; r < H; r++) {
     if (scen.karta[r].length !== W) throw new Error(scen.id + ': fila del mapa ' + r + ' tiene un largo equivocado (' + scen.karta[r].length + ' en vez de ' + W + ')');
@@ -144,6 +146,7 @@ FT.nyEnhet = function (G, s) {
   if (!T) throw new Error('Tipo de unidad desconocido ' + s[0]);
   var u = { id: G.nid++, typ: s[0], T: T, nat: T.nat, sida: FT.NAT[T.nat].sida, namn: s[1], q: s[2], r: s[3], str: o.str || 10, exp: o.exp || 0, ent: 0,
     str0: o.str || 10, ammo: T.ammo, moved: false, fired: false, supp: 0, alive: true, face: FT.NAT[T.nat].sida === 'py' ? 1 : -1, res: !!o.res, kol: o.kol || '', karna: o.karna || null, synlig: false };
+  if (o.ammo != null) u.ammo = o.ammo;      // gevären från Cerrito: så många omgångar som patronerna räcker till
   if (o.mot) { u.mot = o.mot; u.motTur = o.motTur || 0; }      // datorns förband med ett eget uppdrag: id för det mål det är på väg mot, och från vilken tur
   if (u.sida !== G.spelare) { if (G.niva === 0) u.str = Math.max(3, u.str - 2); if (G.niva === 2) u.exp += 100; }
   var p = narmastFri(G, u, u.q, u.r); u.q = p[0]; u.r = p[1]; u.post = [u.q, u.r];
@@ -273,6 +276,7 @@ FT.angra = function (G) {
 FT.kanSkjuta = function (A, D) { return A.T.kl === 'art' || A.T.kl === 'nav' || land(D); };
 FT.kanAnfalla = function (G, A, D, aq, ar) {
   if (!A.alive || !D.alive || A.sida === D.sida || A.fired || A.ammo <= 0 || !D.synlig || !FT.kanSkjuta(A, D)) return false;
+  if (D.T.tross && FT.dist(aq == null ? A.q : aq, ar == null ? A.r : ar, D.q, D.r) > 1) return false;      // ingen skjuter på kärror med sårade
   var flyttar = aq != null && (aq !== A.q || ar !== A.r);
   if (A.T.stilla && (A.moved || flyttar)) return false;
   return FT.dist(aq == null ? A.q : aq, ar == null ? A.r : ar, D.q, D.r) <= A.T.rng;
@@ -282,7 +286,7 @@ FT.malFor = function (G, u) { return G.enh.filter(function (e) { return FT.kanAn
 function anfall(G, X, Y, k) {   // X skjuter på Y
   var T = X.T, v = (Y.T.hard ? T.ha : T.sa) + stj(X);
   if (k.tX.bog && land(X)) v -= 2;
-  if (G.vader === 'regn' && T.flinta) v -= 2;
+  if (G.vader === 'regn' && T.flinta) v -= G.scen.skyfall || 2;      // skyfall: fängkrutet är blött i vartenda lås
   if (k.d === 1 && !k.svar && !k.stod) {
     if (T.kl === 'cav') { if (k.tY.close || k.tY.works || k.tY.bog || Y.ent >= 3) v -= 3; else if (Y.ent <= 1 && Y.T.kl !== 'cav') v += 3; }
     if (T.blank) v += (k.tY.close || k.tY.works) ? 2 : 1;
@@ -354,7 +358,8 @@ FT.strid_sim = function (G, A, D, rnd, o) {
   var knip = !fjarr && !o.bakhall && G.dokt && G.dokt.knip && A.sida === G.spelare && land(A) && kniptang(G, A, D, aq, ar);
   res.knip = !!knip;
   var vA = anfall(G, A, D, { d: d, tX: tA, tY: tD, bakhall: o.bakhall, omf: fjarr ? 0 : omfattning(G, A, D, aq, ar), knip: knip }), fD = forsvar(G, D, A, { d: d, tY: tD, tX: tA });
-  var dodA = fjarr ? (A.T.raket ? 19 : 18) : 14, tryckA = fjarr ? (A.T.raket ? 8 : 9) : 11;
+  var dodA = fjarr ? (A.T.raket ? 19 : A.T.rep ? 17 : 18) : 14, tryckA = fjarr ? (A.T.raket ? 8 : 9) : 11;
+  if (D.T.tross) { res.dF = dStr; res.taget = true; res.forst = 'A'; return res; }      // kärrorna blir tagna, utan strid
   if (fjarr) {
     var a0 = eld(Math.max(0, aStr - A.supp), vA - fD, rnd, dodA, tryckA);
     res.dF = Math.min(a0.f, dStr); res.dS = Math.min(a0.s, dStr - res.dF); res.forst = 'A';
@@ -416,16 +421,20 @@ FT.verkstall = function (G, A, D, res, o) {
   o = o || {};
   var W = G.W;
   var ev = { t: 'strid', a: A.id, d: D.id, res: res, aq: A.q, ar: A.r, dq: D.q, dr: D.r, bakhall: !!o.bakhall, aFore: A.str, dFore: D.str };
-  res.stod.forEach(function (s) { var e = FT.enhet(G, s.id); e.ammo--; e.exp = Math.min(500, e.exp + 5 * s.f + 2); });
+  function dra(u) { if (u.T.rep) u.skjutit = true; else u.ammo = Math.max(0, u.ammo - 1); }      // repetergevären räknas per tur: en omgång räcker till allt de skjuter under en tur (slutaTur)
+  res.stod.forEach(function (s) { var e = FT.enhet(G, s.id); dra(e); e.exp = Math.min(500, e.exp + 5 * s.f + 2); });
   A.str -= res.aF; D.str -= res.dF; G.forlust[A.sida] += res.aF; G.forlust[D.sida] += res.dF;
   if (res.fjarr) D.supp = Math.min(Math.max(0, D.str), D.supp + res.dS);
-  if (!res.sparad) A.ammo = Math.max(0, A.ammo - 1);      // sparad: närbildens bajonettanfall utan ett skott
-  if (res.svar && D.ammo > 0) D.ammo--;
-  if (!o.bakhall) { A.fired = true; if (A.T.stilla) A.moved = true; }
+  if (!res.sparad) dra(A);      // sparad: närbildens bajonettanfall utan ett skott
+  if (res.svar && D.ammo > 0) dra(D);
+  if (!o.bakhall) { A.fired = true; if (A.T.stilla) A.moved = true; if (A.T.rep && !A.skott2 && A.alive) { A.skott2 = true; A.fired = false; } }      // repetergevären hinner med två mål per tur
   A.exp = Math.min(500, A.exp + 6 * res.dF + 3); D.exp = Math.min(500, D.exp + 6 * res.aF + 2);
   var golv = FT.terr(G, D.q, D.r).works ? 1 : 0; if (D.ent > golv) D.ent--;
   if (A.q !== D.q) { A.face = D.q > A.q ? 1 : -1; D.face = -A.face; }
-  if (D.str <= 0) { doda(G, D); ev.dDod = true; }
+  if (D.str <= 0) { doda(G, D, !!res.taget); ev.dDod = true; if (res.taget) ev.kapitulerar = true; }
+  // Repetergevären: den som blir beskjuten får ligga nere och kan varken gå eller skjuta nästa tur.
+  if (A.T.rep && !o.bakhall && D.alive && land(D)) { D.nere = true; ev.nere = D.id; }
+  else if (D.T.rep && res.svar && A.alive && land(A)) { A.nere = true; ev.nere = A.id; }      // och den som stormar dem kommer inte längre
   if (A.str <= 0) { doda(G, A); ev.aDod = true; }
   if (res.retratt && D.alive) {
     var bast = FT.vikruta(G, D, ev.aq, ev.ar);
@@ -446,7 +455,7 @@ FT.verkstall = function (G, A, D, res, o) {
 // Har sidan tappat ett eget mål, och är det i så fall ammunitionen?
 FT.tappat = function (G, sida) { return G.mal.filter(function (m) { return m.egen && m.forst === sida && m.agare !== sida; })[0] || null; };
 FT.utanVagnar = function (G, sida) { var m = FT.tappat(G, sida); return !!m && !!m.egen.ammo; };
-FT.kanFyllaPa = function (G, u) { return u.alive && !FT.utanVagnar(G, u.sida) && !u.moved && !u.fired && u.ammo < u.T.ammo; };
+FT.kanFyllaPa = function (G, u) { return u.alive && !u.T.rep && !FT.utanVagnar(G, u.sida) && !u.moved && !u.fired && u.ammo < u.T.ammo; };
 FT.fyllPa = function (G, u) {
   var n = u.T.ammo - u.ammo; if (FT.fiendeIntill(G, u)) n = Math.ceil(n / 2);
   u.ammo += n; u.moved = u.fired = true; G.angra = null;
@@ -480,13 +489,18 @@ FT.dom = function (G, helTur) {
 };
 FT.slutaTur = function (G) {
   var ev = [], s = G.sida, nasta = andra(s), helTur = nasta === G.forst;
+  // Vägen ut (scen.utgang): egna förband som står där när turen är slut är undan, och är inte förlorade
+  var ug = G.scen.utgang;
+  if (ug && s === ug.sida) { var borta = G.enh.filter(function (u) { return u.alive && u.sida === s && ug.rutor.some(function (p) { return p[0] === u.q && p[1] === u.r; }); }); borta.forEach(function (u) { u.alive = false; u.ute = true; G.at[u.r * G.W + u.q] = null; G.ute.push({ namn: u.namn, str: u.str, typ: u.typ }); }); if (borta.length) { FT.synfalt(G); ev.push({ t: 'ute', ids: borta.map(function (u) { return u.id; }) }); } }
+  if (helTur && G.scen.rakna && G.mal.some(function (m) { return m.id === G.scen.rakna && m.agare === G.spelare; })) G.hallt++;      // hur många turer målet har hållits
   G.enh.forEach(function (u) { if (!u.alive) return; if (u.sida === s && !u.moved) u.ent = Math.min(FT.maxEnt(G, u), u.ent + 1); u.supp = 0; });
   G.angra = null;
   var g = FT.dom(G, helTur);
   if (g) { G.over = { grad: g, tur: G.tur }; ev.push({ t: 'slut', grad: g }); return ev; }
-  if (helTur) { G.tur++; if (G.scen.vader && G.scen.vader[G.tur]) { G.vader = G.scen.vader[G.tur]; ev.push({ t: 'vader', vader: G.vader }); } }
+  if (helTur) G.enh.forEach(function (u) { if (!u.alive || !u.T.rep || !u.skjutit) return; u.skjutit = false; u.ammo--; if (u.ammo <= 0) { u.typ = 'inf_py'; u.T = FT.TYP.inf_py; u.ammo = 2; ev.push({ t: 'slutskjutet', id: u.id }); } });      // är patronerna slut tar de upp musköterna igen
+  if (helTur) { G.tur++; if (G.scen.vader && G.scen.vader[G.tur]) { G.vader = G.scen.vader[G.tur]; if (G.vader === 'regn' && G.scen.lerigt) G.lera = true; ev.push({ t: 'vader', vader: G.vader }); } }
   G.sida = nasta;
-  G.enh.forEach(function (u) { if (u.sida === nasta) { u.moved = false; u.fired = false; } });
+  G.enh.forEach(function (u) { if (u.sida === s) u.ligger = false; if (u.sida === nasta) { u.moved = u.fired = u.ligger = !!u.nere; u.nere = false; u.skott2 = false; } });
   if (G.evak && G.evak.pa && nasta === G.spelare && G.tur >= G.evak.pa.tur) {      // tillbaka från fältsjukhuset, till platsen där truppen stod när slaget började
     var ev0 = G.evak.pa, ny = FT.nyEnhet(G, ev0.s); ny.aterkom = true; ny.str0 = ny.str; G.evak.pa = null;
     G.start[ny.sida] -= ny.str; G.forlust[ny.sida] = Math.max(0, G.forlust[ny.sida] - ny.str);      // de räknades som förlorade när truppen bröts

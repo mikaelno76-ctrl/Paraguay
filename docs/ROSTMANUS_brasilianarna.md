@@ -47,3 +47,35 @@ Femton rop på portugisiska till sjöslaget vid Riachuelo, och några av dem ock
 | sjo_pt_ner | Brasiliansk sjöofficer | Nedför floden! Rädda skeppet! | Det första skeppet flyr |
 | sjo_pt_slut | Brasiliansk sjöofficer | Det räcker, pojkar. Lägg ner vapnen. | Ett skepp är taget |
 | slag_pt_caxias | Marskalk Caxias | Följ mig, ni som är brasilianare! | Slaget vid Ytororó, tur 6 |
+
+# Vakterna på Cerrito
+
+Nio repliker till uppdraget Räden på Cerrito. Vakterna är unga, trötta och långt hemifrån, inga skurkar. Rojas talar portugisiska med en spansk brytning som han försöker dölja.
+
+## Att klistra in i AI Voice Studio
+
+| filnamn | replik | regi | röst |
+|---|---|---|---|
+| cer_pt_alerta | Sentinela, alerta! | in Brazilian Portuguese, a young sentry in 1868 calling out across an island at night, long drawn-out, sing-song | Umbriel |
+| cer_pt_estou | Alerta estou! | in Brazilian Portuguese, a young sentry in 1868 answering a call from far away at night, long drawn-out | Umbriel |
+| cer_pt_quem | Quem vem lá? | in Brazilian Portuguese, a young sentry in 1868, half aloud, unsure whether he heard something | Umbriel |
+| cer_pt_larm | Às armas! Ladrões no armazém! | in Brazilian Portuguese, a young sentry in 1868 shouting the alarm at the top of his lungs | Umbriel |
+| cer_pt_kaj | Que umidade, meu Deus. Até os ossos. | in Brazilian Portuguese, a young and tired sentry on a river island at night in 1868 | Umbriel |
+| cer_pt_mor | Lá em casa, a esta hora, a mãe já acendeu o fogo. | in Brazilian Portuguese, a young and tired sentry on a river island at night in 1868 | Umbriel |
+| cer_pt_mate | O que eu não dava por um café. | in Brazilian Portuguese, a young and tired sentry on a river island at night in 1868 | Umbriel |
+| cer_pt_sarg | Tudo calmo por aqui, rapaz? | in Brazilian Portuguese, an old and good-natured sergeant on his night round in 1868, low voice | Rasalgethi |
+| cer_pt_lugnt | Tudo calmo, meu sargento. Só os mosquitos. | in Portuguese with a faint Spanish accent he is trying to hide, dry and laconic, very calm | Orus |
+
+## Vad de betyder och när de hörs
+
+| filnamn | vem | svenska | när |
+|---|---|---|---|
+| cer_pt_alerta | Brasiliansk vaktpost (Cerrito) | Vaktpost, är du vaken? | Var tjugofjärde sekund, från kajen |
+| cer_pt_estou | Brasiliansk vaktpost (Cerrito) | Jag är vaken! | Svaren i kedjan, en i taget |
+| cer_pt_quem | Brasiliansk vaktpost (Cerrito) | Vem där? | En vakt tycker sig se något |
+| cer_pt_larm | Brasiliansk vaktpost (Cerrito) | Till vapen! Tjuvar i magasinet! | Larmet går |
+| cer_pt_kaj | Brasiliansk vaktpost (Cerrito) | Herregud, vad rått det är. Ända in i benen. | Småprat mellan ropen |
+| cer_pt_mor | Brasiliansk vaktpost (Cerrito) | Hemma har mor redan tänt i spisen vid den här tiden. | Småprat mellan ropen |
+| cer_pt_mate | Brasiliansk vaktpost (Cerrito) | Vad jag inte hade gett för en kopp kaffe. | Småprat mellan ropen |
+| cer_pt_sarg | Brasiliansk sergeant (Cerrito) | Allt lugnt här, pojk? | Sergeanten kommer förbi magasinet |
+| cer_pt_lugnt | Teniente Rojas på portugisiska (Cerrito) | Allt lugnt, sergeant. Bara myggen. | Rojas svarar honom, i vaktens mössa |
