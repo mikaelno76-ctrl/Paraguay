@@ -9,6 +9,7 @@ E.FARG = {
   br: { rock: '#26406f', byx: '#e9e3d0', hatt: '#26406f', hud: '#a47a52', rem: '#f1ecdd', platta: '#1d7a3a', ptext: '#ffe14a', band: '#e2c044', hast: '#3d2a1a' },
   ar: { rock: '#3d68a8', byx: '#b83a33', hatt: '#b83a33', hud: '#c49a74', rem: '#f1ecdd', platta: '#6fb3e6', ptext: '#0f2c4a', band: '#f1ecdd', hast: '#8a8272' },
   uy: { rock: '#39424f', byx: '#e9e3d0', hatt: '#39424f', hud: '#c49a74', rem: '#f1ecdd', platta: '#f2f2ee', ptext: '#1c4a9c', band: '#6fb3e6', hast: '#59391f' },
+  ub: { rock: '#39424f', byx: '#e9e3d0', hatt: '#39424f', hud: '#c49a74', rem: '#f1ecdd', platta: '#a81f27', ptext: '#ffffff', band: '#ffffff', hast: '#59391f' },      // Blancos: vitt band om hatten, och röd platta för att de går på din sida
   cl: { rock: '#22346a', byx: '#e9e3d0', hatt: '#22346a', hud: '#c49a74', rem: '#f1ecdd', platta: '#2a4fa3', ptext: '#ffffff', band: '#f1ecdd', hast: '#5a3a20' },
   cr: { rock: '#22346a', byx: '#b3372f', hatt: '#b3372f', hud: '#c49a74', rem: '#f1ecdd', platta: '#b3261e', ptext: '#ffffff', band: '#f1ecdd', hast: '#3d2a1a' }
 };

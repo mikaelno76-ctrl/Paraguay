@@ -25,6 +25,7 @@ FT.TERR = {
 FT.NAT = {
   py: { namn: 'Paraguay', sida: 'py' }, br: { namn: 'Brasil', sida: 'al' },
   ar: { namn: 'Argentina', sida: 'al' }, uy: { namn: 'Uruguay', sida: 'al' },
+  ub: { namn: 'Uruguay', sida: 'py' },      // Blancos: bara om Paysandú fick undsättning (K.ANDRAT i ft_krig.js)
   // Fältövningen i Chile (resan till Chile): två chilenska sidor med blå och röda band
   cl: { namn: 'El lado azul', sida: 'py' }, cr: { namn: 'El lado rojo', sida: 'al' }
 };
@@ -46,6 +47,7 @@ typ('hart_py', 'py', 'Batería pesada',          'art', 'tung',   2, 0,  2,  3, 
 typ('coh_py', 'py', 'Cohetes Congreve',         'art', 'raket',  0, 3,  3,  2,  2,   6,  1,  3,  3,  4,  9, { raket: true, tenaz: true, text: 'Lanzacohetes. Rara vez matan, pero aplastan al enemigo contra el suelo antes de un ataque.' });
 typ('cha_py', 'py', 'Chata (lanchón con cañón)',       'nav', 'chata',  3, 1,  2,  3,  3,   7, 11,  9,  4,  6, 14, { hard: true, tenaz: true, text: 'Lanchón bajo con un solo cañón grueso. Difícil de acertar.' });
 typ('vap_py', 'py', 'Vapor de ruedas',              'nav', 'vapor',  3, 5,  4,  2,  3,   6,  6,  6,  4,  6, 16, { hard: true, tenaz: true, text: 'Vapor fluvial armado, de madera.' });
+typ('tag_py', 'py', 'Cañonera',                'nav', 'vapor',  3, 5,  4,  2,  3,   7,  7,  7,  4,  8, 18, { hard: true, tenaz: true, text: 'Cañonera de madera, tomada a los brasileños en el Paraná.' });
 typ('inf_br', 'br', 'Infantería',               'inf', 'inf',    0, 3,  4,  1,  2,   7,  2,  6,  6,  7, 12, { text: 'Voluntários da Pátria con fusiles rayados Minié.' });
 typ('cav_br', 'br', 'Caballería',               'cav', 'cav',    1, 6,  6,  1,  3,   7,  1,  5,  5,  6, 13, { text: 'Jinetes de Rio Grande do Sul.' });
 typ('art_br', 'br', 'Batería rayada',         'art', 'art',    2, 2,  3,  3,  2,  8,  6,  3,  3,  7, 18, { stilla: true, text: 'Cañones La Hitte. Disparan a tres casillas.' });
@@ -56,6 +58,7 @@ typ('cav_ar', 'ar', 'Caballería',               'cav', 'cav',    1, 6,  5,  1, 
 typ('art_ar', 'ar', 'Batería de campaña',             'art', 'art',    2, 2,  2,  2,  2,   7,  5,  3,  2,  6, 15, { stilla: true, text: 'Artillería de campaña argentina.' });
 typ('cav_uy', 'uy', 'Caballería',               'cav', 'cav',    1, 6,  6,  1,  3,   7,  1,  4,  5,  5, 12, { text: 'La escolta de Flores, jinetes curtidos en la guerra civil.' });
 typ('inf_uy', 'uy', 'Infantería',               'inf', 'inf',    0, 3,  4,  1,  2,   7,  2,  6,  7,  6, 12, { text: 'Los veteranos de Flores de la guerra civil.' });
+typ('inf_ub', 'ub', 'Infantería',               'inf', 'inf',    0, 3,  4,  1,  2,   7,  2,  6,  7,  6, 12, { text: 'Blancos que defendieron Paysandú. Voluntarios, con una cinta blanca en el sombrero.' });
 typ('inf_cl', 'cl', 'Infantería',               'inf', 'inf',    0, 3,  4,  1,  2,   7,  2,  6,  7,  6, 12, { text: 'Infantería de línea chilena con cinta azul en el brazo. Anda tres casillas, ataca la casilla vecina.' });
 typ('cav_cl', 'cl', 'Caballería',               'cav', 'cav',    1, 6,  6,  1,  3,   7,  1,  4,  5,  5, 12, { text: 'Jinetes. Rápidos en campo abierto, débiles contra quien está en una altura.' });
 typ('art_cl', 'cl', 'Batería de campaña',             'art', 'art',    2, 2,  2,  2,  2,   7,  5,  3,  2,  6, 15, { stilla: true, text: 'Cañones. Disparan a dos casillas, y pueden moverse o disparar, pero no las dos cosas.' });
@@ -107,6 +110,8 @@ FT.nytt = function (scen, opt) {
   (scen.mal || []).forEach(function (m, i) { G.mal.push({ id: m.id || ('m' + i), q: m.q, r: m.r, namn: m.namn, agare: m.agare, v: m.v || 20, tagen: false, forst: m.agare }); });
   G.bort = opt.bort || [];      // fiendeförband som fattas för att kriget har gått en annan väg (K.slagAndring i ft_krig.js)
   (scen.enheter || []).forEach(function (s) { if (G.bort.indexOf(s[1]) < 0) FT.nyEnhet(G, s); });
+  (opt.till || []).forEach(function (s) { FT.nyEnhet(G, s); });      // egna förband som kommer till av samma skäl
+  G.senare = opt.senare || [];      // och de som kommer under slaget: [{ tur, sida, text, enheter }], som scen.forst_trupper
   if (opt.karna) G.enh.forEach(function (u) { if (u.karna && opt.karna[u.karna]) u.exp = Math.max(u.exp, opt.karna[u.karna]); });
   if (opt.bonus) G.prestige[G.spelare] += opt.bonus;
   G.dokt = opt.dokt || {};   // doktriner från Pulsen (pulsen.js): knip, natt, spaning
@@ -371,7 +376,7 @@ FT.uppskatta = function (G, A, D, n, o) {
 FT.EVAK = { rundor: 3, andel: 0.3 };
 FT._doda = function (G, u, kapit) { doda(G, u, kapit); };      // för provspelarna
 function doda(G, u, kapit) {
-  if (G.evak && G.evak.kvar > 0 && u.sida === G.spelare && !kapit && !u.aterkom) {
+  if (G.evak && G.evak.kvar > 0 && land(u) && u.sida === G.spelare && !kapit && !u.aterkom) {
     G.evak.kvar--; G.evak.nyss = u.id;
     G.evak.pa = { tur: G.tur + FT.EVAK.rundor, namn: u.namn, s: [u.typ, u.namn, u.post ? u.post[0] : u.q, u.post ? u.post[1] : u.r, { str: Math.max(1, Math.round(FT.EVAK.andel * (u.str0 || 10))), exp: u.exp, kol: u.kol, karna: u.karna }] };
   }
@@ -469,10 +474,10 @@ FT.slutaTur = function (G) {
     G.start[ny.sida] -= ny.str; G.forlust[ny.sida] = Math.max(0, G.forlust[ny.sida] - ny.str);      // de räknades som förlorade när truppen bröts
     ev.push({ t: 'forst', sida: nasta, text: ev0.namn + ' vuelve del hospital de campaña: tres de cada diez están otra vez en la fila.', ids: [ny.id], evak: true });
   }
-  (G.scen.forst_trupper || []).forEach(function (f, i) {
+  (G.scen.forst_trupper || []).concat(G.senare || []).forEach(function (f, i) {
     if (f.tur !== G.tur || f.sida !== nasta || G.forstKlar[i]) return;
     G.forstKlar[i] = true;
-    var ids = f.enheter.filter(function (s2) { return G.bort.indexOf(s2[1]) < 0; }).map(function (s2) { return FT.nyEnhet(G, s2).id; });
+    var ids = f.enheter.filter(function (s2) { return (G.senare || []).indexOf(f) >= 0 || G.bort.indexOf(s2[1]) < 0; }).map(function (s2) { return FT.nyEnhet(G, s2).id; });
     ev.push({ t: 'forst', sida: nasta, text: f.text, ids: ids });
   });
   FT.synfalt(G);

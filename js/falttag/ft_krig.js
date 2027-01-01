@@ -608,26 +608,40 @@ K.avgor = function (S, grad, ext) {
 // opt.bort) och raden som står i genomgången. Kartan läser samma lista (K.andrat) och flyttar styrkorna (ft_lagekarta.js).
 function pansarnamn(S) { return S.flag.pansar === 'monitor' ? 'monitorn' : 'Lima Barros'; }
 K.pansarnamn = pansarnamn;
+// Blancos frivilliga (typen inf_ub i ft_regler.js), samma förband i båda slagen
+var PAYSANDU = 'Voluntarios de Paysandú';
+// Skeppen som kommer till Paso de la Patria: Tacuarí om hon flyter, och ett taget skepp om det finns något (S.mom.h_goya, skrivet av ft_sjoslag_ui.js).
+// Utan uppgifter, när slaget hoppades över eller vanns före det här fanns, kommer två av Paraguays egna.
+K.skeppVidPatria = function (S) {
+  var d = (S.mom && S.mom.h_goya) || {}, egna = d.egna && d.egna.length ? d.egna.slice() : ['Tacuarí', 'Ygureí'], tagna = (d.tagna || []).slice(), i = egna.indexOf('Tacuarí');
+  if (i > 0) { egna.splice(i, 1); egna.unshift('Tacuarí'); }
+  return egna.map(function (n) { return ['vap_py', n]; }).slice(0, 1).concat(tagna.map(function (n) { return ['tag_py', n]; }), egna.slice(1).map(function (n) { return ['vap_py', n]; })).slice(0, 2);
+};
+// slag: bort = fiendeförband som fattas, till = egna som står med från början, mer(S) = { bort, senare, rad } som beror på hur det gick: senare är egna som kommer under slaget
 K.ANDRAT = [
   { id: 'blancos', nod: 'h_paysandu', krav: function (S) { return !!S.flag.blancos; }, namn: 'Blancos styr kvar i Montevideo',
     text: 'Paysandú fick undsättning. Flores kom aldrig till makten, och inbördeskriget i Uruguay är inte slut.',
-    framat: ['Flores måste lämna folk hemma. Vid Estero Bellaco fattas två av hans tre bataljoner, och vid Tuyutí en av två.', 'Kolonnen du inte leder vid Uruguayfloden får en svagare fiende.'],
+    framat: ['Flores måste lämna folk hemma. Vid Estero Bellaco fattas två av hans tre bataljoner, och vid Tuyutí en av två.', 'Frivilliga från Paysandú slåss i dina led vid Estero Bellaco och Tuyutí. Sedan reser de hem: Flores har folk kvar.', 'Kolonnen du inte leder vid Uruguayfloden får en svagare fiende.'],
     uteblev: { namn: 'Flores tog makten i Uruguay', text: 'Det blev som i verkligheten. Ett år senare står hans division främst vid Estero Bellaco, med alla tre bataljonerna.' },
-    slag: { bellaco: { bort: ['24 de Abril', 'Libertad'], text: 'Blancos styr i Montevideo: Flores har fått lämna två bataljoner hemma.' },
-      tuyuti: { bort: ['24 de Abril'], text: 'Blancos styr i Montevideo: en av Flores bataljoner fattas.' } } },
+    slag: { bellaco: { bort: ['24 de Abril', 'Libertad'], till: [['inf_ub', PAYSANDU, 10, 1, { str: 6, exp: 100 }]], text: 'Blancos styr i Montevideo: Flores har fått lämna två bataljoner hemma, och frivilliga från Paysandú står i dina led.' },
+      tuyuti: { bort: ['24 de Abril'], till: [['inf_ub', PAYSANDU, 9, 1, { str: 6, exp: 100, kol: 'Díaz' }]], text: 'Blancos styr i Montevideo: en av Flores bataljoner fattas, och frivilliga från Paysandú går med Díaz kolonn.' } } },
   { id: 'floden', nod: 'riachuelo', krav: function (S) { return !!S.flag.floden; }, namn: 'Floden Paraná är er',
-    text: 'Blockaden som skulle ha varat kriget ut blev aldrig av. Brasiliens eskader är slagen.',
+    text: 'Brasiliens eskader är slagen, och blockaden får vänta. Men vapnen från Europa kommer inte fram ändå: nere vid mynningen håller fienden ön Martín García.',
     framat: ['Flottan går mot Goya, och de skepp du tog går med under din flagga.', 'Brasilien måste bygga en ny flotta. Vid Curupayty möter du två pansarskepp i stället för tre, och vid Paso de la Patria fattas en kanonbåt.'],
     uteblev: { namn: 'Blockaden sluter sig', text: 'Det blev som i verkligheten. Inga vapen når landet den vägen, och vid Curupayty ligger alla tre pansarskeppen på floden.' },
     slag: { curupayty: { bort: ['Barroso'], text: 'Segern vid Riachuelo: pansarskeppet Barroso får stanna och vakta Buenos Aires.' },
       h_patria: { bort: ['Araguari'], text: 'Segern vid Riachuelo: en av kanonbåtarna fattas på floden.' } } },
   { id: 'goya', nod: 'h_goya', krav: function (S) { return sg(S.res.h_goya); }, namn: 'Floden är öppen ner mot Rosario',
     text: 'De allierades förråd kan inte längre gå på vattnet. Allt tungt måste dras med oxar genom Corrientes.',
-    framat: ['Kanonerna kommer inte fram i tid. Osórios batteri fattas vid Estero Bellaco, och Sampaios vid Tuyutí.'],
+    framat: ['Kanonerna kommer inte fram i tid. Osórios batteri fattas vid Estero Bellaco, och Sampaios vid Tuyutí.', 'Bryter du armén vid Tuyutí går dina egna skepp upp till Paso de la Patria och skjuter från floden.'],
     uteblev: { namn: 'Flottan vände vid Goya', text: 'Segern vid Riachuelo står kvar, men längre kom ni inte. De allierades kanoner går på floden och hinner fram till både Estero Bellaco och Tuyutí.' },
     slag: { bellaco: { bort: ['Batteri Osório'], text: 'Segern vid Goya: Osórios batteri sitter fast i leran i Corrientes.' },
       tuyuti: { bort: ['Batteri Sampaio'], text: 'Segern vid Goya: Sampaios batteri sitter fast i leran i Corrientes.' },
-      h_patria: { bort: ['Batteri Sampaio'], text: 'Segern vid Goya: Sampaios batteri kom aldrig fram.' } } },
+      h_patria: { bort: ['Batteri Sampaio'], text: 'Segern vid Goya: Sampaios batteri kom aldrig fram, och tur 4 kommer dina egna skepp uppför floden. Fotfolk och ryttare når dem inte, men de är av trä och tål inte kanoner.',
+        mer: function (S) {
+          var sk = K.skeppVidPatria(S), iv = ((S.mom && S.mom.h_goya || {}).borta || []).indexOf('Ivaí') >= 0;      // kanonbåten Ivaí kan inte ligga här om hon togs eller sänktes vid Goya
+          return { bort: iv ? ['Ivaí'] : [], rad: iv ? 'Kanonbåten Ivaí fattas: henne blev de av med redan vid Goya.' : '', senare: [{ tur: 4, sida: 'py', text: 'Rök över floden i väster! ' + sk.map(function (s) { return s[1]; }).join(' och ') + ' kommer med Paraguays flagga i topp.', enheter: [[sk[0][0], sk[0][1], 1, 11, { str: 7 }]].concat(sk[1] ? [[sk[1][0], sk[1][1], 0, 12, { str: 7 }]] : []) }] };
+        } } } },
   { id: 'pansar', nod: 'kanoterna', krav: function (S) { return !!S.flag.pansar; }, namn: 'Ett eget pansarskepp',
     text: function (S) { return S.flag.pansar === 'monitor' ? 'Monitorn ligger vid er strand. I gryningen halar någon ner flaggan, och på vallarna i Humaitá ställer de sig upp för att se.' : 'Lima Barros ligger vid er strand. López beställde henne själv innan kriget, men fick henne aldrig. I gryningen halar någon ner flaggan, och på vallarna i Humaitá ställer de sig upp för att se.'; },
     framat: ['Du för befäl över henne i nästa slag: Andra Riachuelo.', 'Vinner du där ligger hon kvar i flodkröken när Humaitá utryms.'],
@@ -648,10 +662,10 @@ K.nyAndring = function (S, nodId, grad) {
   if (a.krav(S)) return { typ: 'plus', namn: ut(a.namn, S), text: ut(a.text, S), framat: a.framat.slice() };
   var u = ut(a.uteblev, S); return { typ: 'minus', namn: u.namn, text: ut(u.text, S), framat: [] };
 };
-// Vad ändringarna gör med ett slag: förband som fattas, och raderna som säger varför
+// Vad ändringarna gör med ett slag: förband som fattas, egna som kommer till, och raderna som säger varför
 K.slagAndring = function (S, scen) {
-  var r = { bort: [], rader: [] };
-  K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; s.bort.forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.rader.push(s.text); });
+  var r = { bort: [], till: [], senare: [], rader: [] };
+  K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; var m = s.mer ? s.mer(S) : {}; s.bort.concat(m.bort || []).forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.till = r.till.concat(s.till || []); r.senare = r.senare.concat(m.senare || []); r.rader.push(s.text); if (m.rad) r.rader.push(m.rad); });
   return r;
 };
 K.valj = function (S, valId, ext) {

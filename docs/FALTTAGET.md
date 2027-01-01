@@ -216,15 +216,26 @@ Datorspelare (`test/sjo/sim.js` i arbetsmappen): med Äntra de ankrade blir det 
 
 ## Det du har ändrat
 
-`K.ANDRAT` i `ft_krig.js` är listan över moment som byter historiens väg, med vad det betyder framåt. Efter varje sådant moment visar berättaren en ruta: **Det här har du ändrat**, eller **Det här blev inte ändrat** när det gick som i verkligheten. Hela listan finns i Högkvarteret. Ändringarna är inte bara text: `K.slagAndring` tar bort förband ur de slag som kommer, och uppdragets ruta säger vilka och varför.
+`K.ANDRAT` i `ft_krig.js` är listan över moment som byter historiens väg, med vad det betyder framåt. Efter varje sådant moment visar berättaren en ruta: **Det här har du ändrat**, eller **Det här blev inte ändrat** när det gick som i verkligheten. Hela listan finns i Högkvarteret. Ändringarna är inte bara text: `K.slagAndring` tar bort fiendeförband ur de slag som kommer (`bort`), ställer dit egna från början (`till`) eller låter dem komma under slaget (`senare`), och uppdragets ruta säger vilka och varför.
 
 | Moment | Lyckas det | Senare |
 |---|---|---|
-| Ilmarschen mot Paysandú | Blancos styr kvar i Montevideo | Flores saknar två bataljoner vid Estero Bellaco och en vid Tuyutí. På storkartan står Blancos kvar i Montevideo |
+| Ilmarschen mot Paysandú | Blancos styr kvar i Montevideo | Flores saknar två bataljoner vid Estero Bellaco och en vid Tuyutí. Voluntarios de Paysandú (styrka 6, Blancos med vitt band om hatten) står på din sida i båda slagen. På storkartan står Blancos kvar i Montevideo |
 | Riachuelo | Floden Paraná är er | De tagna skeppen är med vid Goya. Ett pansarskepp fattas vid Curupayty och en kanonbåt vid Paso de la Patria |
-| Goya | Floden är öppen mot Rosario | Osórios batteri fattas vid Estero Bellaco och Sampaios vid Tuyutí och Paso de la Patria |
+| Goya | Floden är öppen mot Rosario | Osórios batteri fattas vid Estero Bellaco och Sampaios vid Tuyutí och Paso de la Patria. Där kommer också två egna skepp på floden tur 4 |
 | Kanoterna | Ett eget pansarskepp | Du för befäl över det i Andra Riachuelo, och det ligger på storkartan |
 | Andra Riachuelo | Kröken vid Humaitá är er | En tredje båt vågar gå när Humaitá utryms, och fler hinner över |
+
+**Skeppen vid Paso de la Patria.** `K.skeppVidPatria` väljer Tacuarí och ett skepp som är taget vid Riachuelo eller Goya, om det flöt när slaget vid Goya var slut (`S.mom.h_goya`, skrivet av `bytet()` i `ft_sjoslag_ui.js`). Finns inget taget kommer två egna. De har styrka 7 och når två rutor. Fotfolk och ryttare kan inte skjuta på dem, men kanoner kan. De kommer tur 4 och är bara två, för att tre skepp från början gav datorn 59 lysande segrar av 60. Sextio slag per rad, datorn på båda sidor, med segrarna vid Riachuelo och Goya:
+
+| | Lysande | Seger | Taktisk | Nederlag |
+|---|---|---|---|---|
+| Normal, utan skeppen | 14 | 29 | 16 | 1 |
+| Normal, med skeppen | 47 | 11 | 2 | 0 |
+| Svår, utan skeppen | 0 | 2 | 39 | 19 |
+| Svår, med skeppen | 5 | 27 | 24 | 4 |
+
+**Ingen vapenhandel med Europa.** Segrarna på floden räcker inte för att öppna vägen till havet: ön Martín García vid mynningen var argentinsk. Det står i rutan efter Riachuelo. Ett uppdrag förbi ön valdes bort, så att kanoterna och Lima Barros står kvar som de är.
 
 ## Kriget: trädet som knyter ihop allt
 

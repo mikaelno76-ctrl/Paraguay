@@ -70,6 +70,7 @@ var ROP = {
   py: { eld: '¡Fuego!', baj: '¡A la bayoneta!', chock: '¡A la carga!', fyr: '¡Formen cuadro!' },
   ar: { eld: '¡Fuego!', baj: '¡A la bayoneta!', chock: '¡A la carga!', fyr: '¡Formen cuadro!' },
   uy: { eld: '¡Fuego!', baj: '¡A la bayoneta!', chock: '¡A la carga!', fyr: '¡Formen cuadro!' },
+  ub: { eld: '¡Fuego!', baj: '¡A la bayoneta!', chock: '¡A la carga!', fyr: '¡Formen cuadro!' },
   br: { eld: 'Fogo!', baj: 'À baioneta!', chock: 'Carregar!', fyr: 'Formar quadrado!' }
 };
 function rop(u, k) { return (ROP[u.nat] || ROP.py)[k]; }
