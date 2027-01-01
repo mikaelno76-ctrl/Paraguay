@@ -26,8 +26,8 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
 
 ## Vad som är byggt
 
-- **Spelbart nu (20 slag och moment, 10 uppdrag):** Resan till Chile, Ilmarschen mot Paysandú, Riachuelo, Order till major Duarte, Order till överstelöjtnant Estigarribia, Estero Bellaco, Första Tuyutí, Driv dem i floden, Yataytí Corá: samtalet med Mitre, Curupayty, Resningen, Fred med Argentina, Koleran, Natten i tältet, Passagen vid Humaitá, Kanoterna mot pansarskeppen, Humaitás fall, Duellen i palatset, Kejsaren lyssnar, Acosta Ñu, Shamanen och templet, Urquiza i Entre Ríos, Natten i Chacoskogen, Ner till pampan, Papperslapparna, Krutförrådet i Tuyutí, Bron vid Ytororó, Den skumma typen i hamnen, Brevet till Caxias, Sjukhuset i Piribebuy.
-- **Skisser (23 slag, moment och samtal, och 0 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
+- **Spelbart nu (22 slag och moment, 10 uppdrag):** Resan till Chile, Ilmarschen mot Paysandú, Riachuelo, Flodslaget vid Goya, Order till major Duarte, Order till överstelöjtnant Estigarribia, Estero Bellaco, Första Tuyutí, Driv dem i floden, Yataytí Corá: samtalet med Mitre, Curupayty, Resningen, Fred med Argentina, Koleran, Natten i tältet, Passagen vid Humaitá, Kanoterna mot pansarskeppen, Andra Riachuelo, Humaitás fall, Duellen i palatset, Kejsaren lyssnar, Acosta Ñu, Shamanen och templet, Urquiza i Entre Ríos, Natten i Chacoskogen, Ner till pampan, Papperslapparna, Krutförrådet i Tuyutí, Bron vid Ytororó, Den skumma typen i hamnen, Brevet till Caxias, Sjukhuset i Piribebuy.
+- **Skisser (21 slag, moment och samtal, och 0 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
 - **Utkast (2 scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.
 - Märkningen syns i spelet som SKISS, UTKAST och VAD OM, och varje oklar punkt står under sin nod.
 
@@ -64,8 +64,8 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
   Krigets avgörande flodslag i tre delar: maskinrummet på Yberá, resan nerför Paraná i mörkret och sjöslaget där du styr Tacuarí.
     - lysande seger, seger → Flodslaget vid Goya
     - taktisk seger, nederlag (som i historien) → Vilken kolonn?
-- **Flodslaget vid Goya** (juli 1865) · slag · SKISS · vad om  
-  Med den brasilianska eskadern slagen ligger Paraná öppen. Robles armé och flottan går söderut tillsammans.
+- **Flodslaget vid Goya** (juli 1865) · slag · **SPELBART** · vad om  
+  Det som är kvar av den brasilianska eskadern har samlat sig nedanför Goya. Du går mot dem med din egen flotta, och skeppen du tog vid Riachuelo ligger i din linje.
     - alla utfall → Vilken kolonn?
 - *Under tiden: Paso de Cuevas (12 aug 1865). Bruguez strandbatterier beskjuter den brasilianska flottan när den går nedför Paraná.*
 - **Vilken kolonn?** (augusti 1865) · vägval  
@@ -133,7 +133,7 @@ Uppdrag som kan knacka på i akten: Shamanen och templet, Urquiza i Entre Ríos.
     - seger (som i historien) → Koleran (eller Förfölja eller förhandla? när villkoret är uppfyllt)
     - taktisk seger → Koleran
     - nederlag → Linjen brister
-- **Linjen brister** (hösten 1866) · scen · vad om  
+- **Linjen brister** (september 1866) · scen · vad om  
   Vad om Curupayty föll: de allierade går genom skansarna, och vägen till Humaitá ligger öppen.
     - → Dörr: förlorat 1867 (eller Resningen när villkoret är uppfyllt)
 - **Resningen** (januari 1867) · samtal · **SPELBART** · vad om  
@@ -167,16 +167,16 @@ Uppdrag som kan knacka på i akten: Natten i Chacoskogen, Ner till pampan.
 
 ### Akt III: Humaitá (1867–1868)
 
-- **Koleran** (våren 1867) · moment · **SPELBART**  
+- **Koleran** (april 1867) · moment · **SPELBART**  
   Koleran kommer till lägren på båda sidor om linjerna. Ingen vet varför folk dör. Hitta mönstret innan lägret töms.
     - lysande seger, seger → Budet över linjerna
     - taktisk seger (som i historien), nederlag → Natten i tältet (eller Bolivias armé när villkoret är uppfyllt)
     - **Bestämt:** En deckare i lägret där mördaren är vattnet. Spelaren ska se mönstret i vilka tält som blir sjuka och hinner bara med ett par saker om dagen. Fältmedicin ger ledtrådarna tidigare, och betyget är hur många som överlever. Efteråt kan man skicka ett bud om vattnet över linjerna: Mitre blir välvilligare, de egna får högre motivation, eftersom de känner att de är de goda, och fiendens soldater förlorar 5, så att de träffar sämre. Den som tiger möter en uttunnad fiende i nästa slag. Vid sidan av finns en svår bana, febrarna: kolera, frossa och fläckfeber på en gång, som följer vattnet, marken och filtarna. Den som klarar den lär sig evakuering: i varje slag bärs den första trupp som bryts till fältsjukhuset och kommer tillbaka efter tre rundor med tre tiondelar av styrkan. Se docs/KOLERAN.md. Byggt.
-- **Budet över linjerna** (våren 1867) · vägval  
+- **Budet över linjerna** (maj 1867) · vägval  
   Ni vet nu att det är vattnet. På andra sidan linjerna dör de fortfarande.
     - *Skicka budet om vattnet* → function (S, x, not) { return efterKoleran(S, x, not); }. Det räddar fiendens soldater. Fundera på vad det gör med dem, och med era egna.
     - *Säg ingenting* → function (S, x, not) { return efterKoleran(S, x, not); }. Koleran gör arbetet åt er. Fienden blir färre i nästa slag.
-- **Bolivias armé** (sommaren 1867) · slag · SKISS · vad om  
+- **Bolivias armé** (juni 1867) · slag · SKISS · vad om  
   Om alliansen går i lås kommer en boliviansk kår ner genom Chaco och öppnar en ny front i Mato Grosso.
     - alla utfall → Natten i tältet
 - **Natten i tältet** (september 1867) · scen  
@@ -207,8 +207,8 @@ Uppdrag som kan knacka på i akten: Natten i Chacoskogen, Ner till pampan.
     - lysande seger, seger → Andra Riachuelo
     - taktisk seger, nederlag (som i historien) → Humaitás fall
     - **Bestämt:** Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Den som har forskat fram blockbågen får ett ljudlöst skjutmoment före äntringen. Se docs/HUMAITA.md. Byggt.
-- **Andra Riachuelo** (mars 1868) · slag · SKISS · vad om  
-  Äntringen lyckas, och Paraguay har plötsligt egna pansarskepp.
+- **Andra Riachuelo** (mars 1868) · slag · **SPELBART** · vad om  
+  Brasilianerna kommer för att hämta skeppet som ni tog. I kröken vid Humaitá möter pansar pansar, och den här gången står du själv på bryggan.
     - alla utfall → Humaitás fall
 - *Under tiden: Acayuazá (18 jul 1868). Paraguayansk seger i Chaco mittemot Humaitá, medan garnisonen förbereder utbrytningen.*
 - **Humaitás fall** (juli–augusti 1868) · slag · **SPELBART**  
@@ -218,7 +218,7 @@ Uppdrag som kan knacka på i akten: Natten i Chacoskogen, Ner till pampan.
 
 Uppdrag som kan knacka på i akten: Papperslapparna, Krutförrådet i Tuyutí.
 
-### Akt IV: Dezembrada (december 1868)
+### Akt IV: Pikysyry-fälttåget (december 1868)
 
 - **Ytororó** (6 december 1868) · slag · SKISS  
   Caxias har gått runt Pikysyry-linjen genom Chaco. Caballero försöker stoppa honom vid bron över bäcken Ytororó.
@@ -262,7 +262,7 @@ Uppdrag som kan knacka på i akten: Bron vid Ytororó, Den skumma typen i hamnen
 - **Caxias går** (januari 1869) · scen · UTKAST  
   De allierade går in i Asunción. Marskalk Caxias anser att kriget är vunnet och reser hem. Kejsaren ser det annorlunda.
     - → Piribebuy (eller Kejsaren lyssnar när villkoret är uppfyllt)
-- **Kejsaren lyssnar** (våren 1869) · scen · vad om  
+- **Kejsaren lyssnar** (mars 1869) · scen · vad om  
   Vad om brevet nådde fram: listorna hamnar på kejsarens bord.
     - → Piribebuy
     - **Bestämt:** Ett skrivbord, inte ett hov: bordet uppifrån i lampljus och av kejsaren bara händerna. Spelaren bläddrar i listorna, som handlar om det egna kriget, och sist kommer en pojkes namn, ålder och en för stor mössa. Pennan stryker en rad i ordern: jakten genom bergen. Omkring en minut, inga val. Byggt.

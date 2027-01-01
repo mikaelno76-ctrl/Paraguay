@@ -168,6 +168,15 @@ R = K.nytt(); R.pos = 'koleran'; koll('läger slås bara före slag på kartan',
 K.uppdragUtfall(R, 'pampan', 'misslyckat'); koll('ett avslutat elituppdrag ger rätt att spara, hur det än gick', K.farSpara(R) && K.farSpara(R).typ === 'uppdrag');
 K.avgor(R, 'seger', {}); koll('rätten gäller tills kriget går vidare', K.farSpara(R) === null);
 
+console.log('\n== Det du har ändrat märks i de slag som kommer');
+(function () {
+  var S = K.nytt(); Object.assign(S.flag, { blancos: 1, floden: 1, pansar: 'lima' }); S.res.h_goya = 'seger'; S.res.h_pansar = 'lysande';
+  koll('fem ändringar går att göra, och alla syns i högkvarteret', K.ANDRAT.length === 5 && K.andrat(S).length === 5 && K.andrat(K.nytt()).length === 0);
+  K.ANDRAT.forEach(function (a) { koll(a.id + ': hör till ett uppdrag som finns', K.NODER.some(function (n) { return n.id === a.nod; })); var t = K.nyAndring(K.nytt(), a.nod, 'nederlag'), v = K.nyAndring(S, a.nod, 'seger'); koll(a.id + ': både vinst och förlust säger något', v.typ === 'plus' && v.framat.length > 0 && t.typ === 'minus' && !!t.namn && !!t.text); });
+  K.ANDRAT.forEach(function (a) { Object.keys(a.slag).forEach(function (sc) { var d = globalThis.FT.SCEN[sc] || globalThis.FT.KAMPANJ && (globalThis.FT.KAMPANJ[sc] || {}).scen, namn = JSON.stringify(d); koll(a.id + ' i ' + sc + ': förbanden som fattas finns i slaget', !!d && a.slag[sc].bort.every(function (n) { return namn.indexOf('"' + n + '"') >= 0; }), a.slag[sc].bort.join(', ')); }); });
+  koll('utan ändringar fattas ingen', K.slagAndring(K.nytt(), 'bellaco').bort.length === 0); var b = K.slagAndring(S, 'bellaco'); koll('ändringarna läggs ihop i samma slag', b.bort.length === 3 && b.rader.length === 2, b.bort.join(', '));
+})();
+
 console.log('\n== Oklart');
 var ok = K.oklart();
 console.log('    ' + ok.length + ' frågor, varav ' + ok.filter(function (o) { return o.var !== 'Hela spelet'; }).length + ' hör till en nod, ett uppdrag eller ett slut');

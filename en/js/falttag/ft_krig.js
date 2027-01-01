@@ -126,9 +126,10 @@ var N = [
     till: function () { return 'riachuelo'; } },
   { id: 'riachuelo', akt: 0, typ: 'moment', hist: 'nederlag', spel: 'riachuelo', namn: 'Riachuelo', datum: '11 June 1865', ym: [1865, 6],
     kort: 'The decisive river battle of the war in three parts: the engine room of the Yberá, the journey down the Paraná in the dark and the naval battle where you steer the Tacuarí.',
-    efter: function (S, g, x, not) { if (sg(g)) { poang(S, 'teknik', 1, not, 'captured Brazilian ships'); not.push('Victory at Riachuelo: the Paraná lies open, and the fleet heads for Goya.'); } },
+    efter: function (S, g, x, not) { if (sg(g)) { S.flag.floden = true; poang(S, 'teknik', 1, not, 'captured Brazilian ships'); } },
     till: function (S, g) { return sg(g) ? 'h_goya' : 'val_kolonn'; } },
-  { id: 'h_goya', akt: 0, typ: 'slag', hyp: true, namn: 'The river battle at Goya', datum: 'July 1865', ym: [1865, 7],
+  { id: 'h_goya', akt: 0, typ: 'slag', hyp: true, spel: 'goya', namn: 'The river battle at Goya', datum: 'July 1865', ym: [1865, 7],
+    kort: 'What is left of the Brazilian squadron has gathered below Goya. You go against it with your own fleet, and the ships you took at Riachuelo are in your line.',
     till: function () { return 'val_kolonn'; } },
   { id: 'val_kolonn', akt: 0, typ: 'val', namn: 'Which column?', datum: 'August 1865', ym: [1865, 8], fore: ['cuevas'],
     kort: 'Two columns go south along the River Uruguay, one on each bank. You can lead only one.',
@@ -305,11 +306,12 @@ var N = [
     svar: 'Ett eget moment. Flodens ursprungsfolk i kanoter, sämst beväpnade av alla, är de enda som klarar av Brasiliens mest avancerade skepp. De gör det för att de kan floden. Den som har forskat fram blockbågen får ett ljudlöst skjutmoment före äntringen. Se docs/HUMAITA.md. Byggt.',
     efter: function (S, g, x, not) {
       var d = S.mom.kanoterna || {};
-      if (sg(g)) not.push('The boarding succeeds. The current carries the ship to your bank, and Paraguay suddenly has an ironclad of its own.');
+      if (sg(g)) S.flag.pansar = d.monitor || (d.monitor == null && S.flag.loss) ? 'monitor' : 'lima';
       else if (g === 'taktisk') not.push(d.sankt ? 'The ship lies on the bottom of the river. She did not become yours, but she will never fire again.' : 'You took the deck but not the ship. The Brazilians sleep worse after this night.');
     },
     till: function (S, g) { return sg(g) ? 'h_pansar' : 'humaitas_fall'; } },
-  { id: 'h_pansar', akt: 2, typ: 'slag', hyp: true, namn: 'Second Riachuelo', datum: 'March 1868', ym: [1868, 3],
+  { id: 'h_pansar', akt: 2, typ: 'slag', hyp: true, spel: 'pansar', namn: 'Second Riachuelo', datum: 'March 1868', ym: [1868, 3],
+    kort: 'The Brazilians are coming to fetch the ship you took. In the bend at Humaitá armour meets armour, and this time you stand on the bridge yourself.',
     efter: function (S, g, x, not) { if (sg(g)) poang(S, 'teknik', 1, not, 'ironclads of our own'); },
     till: function () { return 'humaitas_fall'; } },
   { id: 'humaitas_fall', akt: 2, typ: 'slag', hist: 'taktisk', spel: 'festen', namn: 'The fall of Humaitá', datum: 'July–August 1868', ym: [1868, 8], fore: ['acayuaza'],
@@ -592,12 +594,65 @@ K.avgor = function (S, grad, ext) {
     }
   }
   if (n.efter) n.efter(S, grad, xav(S, ext), not);
+  S.andring = K.nyAndring(S, n.id, grad);
   var till = n.till(S, grad, xav(S, ext), not);
   S.logg.push({ id: n.id, grad: grad, not: not.slice() });
   S.steg++; delete S.rapp[n.id];
   ga(S, till);
   S.senast = not;
   return not;
+};
+// ═════════ Det du har ändrat ═════════
+// Varje rad är något som gick annorlunda än i verkligheten, och vad det gör med slagen som kommer. nod är uppdraget som avgjorde
+// saken, uteblev är det som sägs när det blev som i historien. slag: vilka fiendeförband som fattas i ett senare slag (ft_regler.js,
+// opt.bort) och raden som står i genomgången. Kartan läser samma lista (K.andrat) och flyttar styrkorna (ft_lagekarta.js).
+function pansarnamn(S) { return S.flag.pansar === 'monitor' ? 'monitorn' : 'Lima Barros'; }
+K.pansarnamn = pansarnamn;
+K.ANDRAT = [
+  { id: 'blancos', nod: 'h_paysandu', krav: function (S) { return !!S.flag.blancos; }, namn: 'The Blancos still govern in Montevideo',
+    text: 'Paysandú was relieved. Flores never came to power, and the civil war in Uruguay is not over.',
+    framat: ['Flores must leave men at home. At Estero Bellaco two of his three battalions are missing, and at Tuyutí one of two.', 'The column you do not lead on the Uruguay river faces a weaker enemy.'],
+    uteblev: { namn: 'Flores took power in Uruguay', text: 'It went as it did in reality. A year later his division stands foremost at Estero Bellaco, with all three battalions.' },
+    slag: { bellaco: { bort: ['24 de Abril', 'Libertad'], text: 'The Blancos govern in Montevideo: Flores has had to leave two battalions at home.' },
+      tuyuti: { bort: ['24 de Abril'], text: 'The Blancos govern in Montevideo: one of Flores\'s battalions is missing.' } } },
+  { id: 'floden', nod: 'riachuelo', krav: function (S) { return !!S.flag.floden; }, namn: 'The river Paraná is yours',
+    text: 'The blockade that would have lasted the whole war never came about. Brazil\'s squadron is beaten.',
+    framat: ['The fleet heads for Goya, and the ships you took sail with it under your flag.', 'Brazil must build a new fleet. At Curupayty you face two ironclads instead of three, and at Paso de la Patria a gunboat is missing.'],
+    uteblev: { namn: 'The blockade closes', text: 'It went as it did in reality. No weapons reach the country that way, and at Curupayty all three ironclads are on the river.' },
+    slag: { curupayty: { bort: ['Barroso'], text: 'The victory at Riachuelo: the ironclad Barroso has to stay and guard Buenos Aires.' },
+      h_patria: { bort: ['Araguari'], text: 'The victory at Riachuelo: one of the gunboats is missing from the river.' } } },
+  { id: 'goya', nod: 'h_goya', krav: function (S) { return sg(S.res.h_goya); }, namn: 'The river is open down towards Rosario',
+    text: 'The Allies\' supplies can no longer go by water. Everything heavy has to be hauled by oxen through Corrientes.',
+    framat: ['The guns do not arrive in time. Osório\'s battery is missing at Estero Bellaco, and Sampaio\'s at Tuyutí.'],
+    uteblev: { namn: 'The fleet turned back at Goya', text: 'The victory at Riachuelo still stands, but you got no further. The Allies\' guns go by river and arrive in time for both Estero Bellaco and Tuyutí.' },
+    slag: { bellaco: { bort: ['Osório Battery'], text: 'The victory at Goya: Osório\'s battery is stuck in the mud in Corrientes.' },
+      tuyuti: { bort: ['Sampaio Battery'], text: 'The victory at Goya: Sampaio\'s battery is stuck in the mud in Corrientes.' },
+      h_patria: { bort: ['Sampaio Battery'], text: 'The victory at Goya: Sampaio\'s battery never arrived.' } } },
+  { id: 'pansar', nod: 'kanoterna', krav: function (S) { return !!S.flag.pansar; }, namn: 'An ironclad of our own',
+    text: function (S) { return S.flag.pansar === 'monitor' ? 'The monitor lies at your bank. At dawn someone hauls down the flag, and on the ramparts of Humaitá they stand up to see.' : 'The Lima Barros lies at your bank. López ordered her himself before the war but never got her. At dawn someone hauls down the flag, and on the ramparts of Humaitá they stand up to see.'; },
+    framat: ['You command her in the next battle: Second Riachuelo.', 'Win there, and she will still lie in the bend of the river when Humaitá is evacuated.'],
+    uteblev: function (S) { var d = (S.mom && S.mom.kanoterna) || {}; return d.sankt ? { namn: 'One ironclad fewer', text: 'She lies on the riverbed and will never fire again. But the river still belongs to the others, and Humaitá is cut off.' } : { namn: 'The ironclads are still there', text: 'It went as it did in reality. The river is Brazil\'s both above and below Humaitá, and the fortress gets no supplies.' }; },
+    slag: {} },
+  { id: 'kroken', nod: 'h_pansar', krav: function (S) { return sg(S.res.h_pansar); }, namn: 'The bend at Humaitá is yours',
+    text: 'Armour against armour, and it was theirs that turned back. No Brazilian admiral will enter the bend again of his own free will.',
+    framat: ['When Humaitá is evacuated your ironclad lies between the canoes and the enemy. A third boat dares to go, and more people get across.'],
+    uteblev: { namn: 'The river closed again', text: function (S) { return S.flag.pansar === 'monitor' ? 'The monitor is lost, and Humaitá is cut off. For a single night she was yours.' : 'The Lima Barros is lost, and Humaitá is cut off. For a short time she was yours.'; } },
+    slag: {} }
+];
+function ut(v, S) { return typeof v === 'function' ? v(S) : v; }
+// Allt som har gått annorlunda hittills
+K.andrat = function (S) { return K.ANDRAT.filter(function (a) { return a.krav(S); }).map(function (a) { return { id: a.id, namn: ut(a.namn, S), text: ut(a.text, S), framat: a.framat.slice() }; }); };
+// Det som just avgjordes: plus när historien tog en annan väg, minus när den gick som den gick. null när uppdraget inte rör listan.
+K.nyAndring = function (S, nodId, grad) {
+  var a = K.ANDRAT.filter(function (x) { return x.nod === nodId; })[0]; if (!a || !grad) return null;
+  if (a.krav(S)) return { typ: 'plus', namn: ut(a.namn, S), text: ut(a.text, S), framat: a.framat.slice() };
+  var u = ut(a.uteblev, S); return { typ: 'minus', namn: u.namn, text: ut(u.text, S), framat: [] };
+};
+// Vad ändringarna gör med ett slag: förband som fattas, och raderna som säger varför
+K.slagAndring = function (S, scen) {
+  var r = { bort: [], rader: [] };
+  K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; s.bort.forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.rader.push(s.text); });
+  return r;
 };
 K.valj = function (S, valId, ext) {
   var n = K.nu(S), x = xav(S, ext), not = [];

@@ -55,7 +55,7 @@ Delarna i ordning (`steg=`): 1 elitstyrkan, 2 samtalet med presidenten, 3 rådgi
 | **Lägret före slaget** | `falttag.html?moment=lager` | Lägger ut förläggningar, lasarett, kök, latriner och vattenplats på en liten rutkarta. | `ft_marsch_ui.js` |
 | **Ilmarschen mot Paysandú** | `falttag.html?moment=marsch` | Ger dagens order (takt, de sjuka, furagering), möter händelser längs vägen och slår läger om kvällen. | `ft_marsch_ui.js` |
 | **Kajmanjakten** | `falttag.html?moment=jakt` | En kväll vid lagunen. Facklan bländar kajmanen, lazon fångar den, harpunen avslutar. | `ft_jakt.js` *(regler i samma fil)* |
-| **Verkstaden: torkställningen** | `falttag.html?moment=verkstad` | Ritar stänger genom att dra, surrar knutpunkter, hänger på blöt tvätt och ser om ställningen håller i vinden. | `ft_tork_ui.js` |
+| **Verkstaden** | `falttag.html?moment=verkstad` | Torkställningen i tre dimensioner: ställ ut stöd, lägg på stången, häng upp blöt tvätt och se om den står. Fem platser med stigande svårighet. När den ger sig stannar bilden, och raset visas sakta. Se docs/TORKSTALLNINGEN.md. | `ft_tork.js` (fysiken), `ft_tork_rit.js` (bilden), `ft_tork_ord.js` (orden), `ft_tork_ui.js` (spelet) |
 
 ## 4. Riachuelo: tre moment i följd
 
@@ -64,6 +64,8 @@ Delarna i ordning (`steg=`): 1 elitstyrkan, 2 samtalet med presidenten, 3 rådgi
 | **Maskinrummet på Yberá** | `falttag.html?moment=maskin` | Städar före avgång, lyssnar efter fel i ångmaskinen och åtgärdar dem i rätt del. Maskinen visas i genomskärning. | `ft_maskin_rit.js` (hela bilden), `ft_maskin_ui.js` |
 | **Resan nerför floden** | `falttag.html?moment=resa` | Nattfloden uppifrån. Drar fartygens linjer genom krökarna och sköter maskintelegrafen. | `ft_resa_ui.js` |
 | **Sjöslaget** | `falttag.html?moment=sjoslag` | Ge flottan sin plan på kartan. Styr sedan Tacuarí med roder, telegraf och bredsidor, och rikta en kanon själv ungefär var tredje minut. | `ft_sjoslag_ui.js` (kartan och striden), `ft_sjoslag_kanon.js` (kanonen, fartygen från sidan) |
+| **Goya** | `falttag.html?moment=goya` | Vad om: efter en seger vid Riachuelo går din flotta mot Goya, och fartygen du tog ligger i din linje. Byter flotta efter hur Riachuelo gick senast i den här webbläsaren. | `ft_sjoslag_fler.js` (flottorna och reglerna), samma skärm som sjöslaget |
+| **Andra Riachuelo** | `falttag.html?moment=pansar` (`&m=monitor`) | Vad om: pansarskeppet som togs från kanoterna är ditt. Pansar mot pansar i kröken vid Humaitá. | `ft_sjoslag_fler.js`, samma skärm som sjöslaget |
 
 ## 5. Krigets moment
 

@@ -67,5 +67,5 @@ När filerna finns spelas berättaren upp av sig själv när rutan kommer fram, 
 
 - Floderna och höjderna är ritade för hand efter ungefärliga grader. På nära håll (Humaitá, Tuyutí) stämmer de i stora drag, inte i detalj.
 - På en stående telefon täcker en lång ruta (ett vägval eller fyra utfall) mer än halva skärmen. Fäll ner rutan för att se kartan.
-- Kartan visar alltid det historiska läget. Har spelaren till exempel vunnit vid Riachuelo står Brasiliens eskader ändå kvar på Paraná i nästa lägesbild.
+- Kartan visar det historiska läget utom på tre punkter, som följer spelaren (`M.andrat`): vilka som styr i Montevideo, flottan efter en seger vid Riachuelo, och ett taget pansarskepp. Allt annat står kvar som det gjorde i verkligheten.
 - Styrkornas antal är ungefärliga och tagna ur den vanliga litteraturen om kriget. De är inte granskade av någon historiker.

@@ -206,6 +206,26 @@ Tacuarí är flaggskepp, därför följer flottan efter. Låter man kanonjären 
 
 Datorspelare (`test/sjo/sim.js` i arbetsmappen): med Äntra de ankrade blir det lysande seger vid full överraskning och oftast seger eller taktiskt vid överraskning 0. Linje efter Tacuarí är farligast för de egna fartygen.
 
+
+## Flodslaget vid Goya och Andra Riachuelo
+
+`ft_sjoslag_fler.js`, samma regler och samma skärm som Riachuelo (`SU.starta({ slag: 'goya' })` och `{ slag: 'pansar', pansar: 'lima' | 'monitor' }`). Prov: `test/sjoslag_fler_test.js`. Båda är vad om: de ägde aldrig rum, och det står på resultatet.
+
+- **Goya** öppnas av en seger vid Riachuelo. Skeppen som spelaren tog där seglar i den egna linjen, och det som sänktes är borta på båda sidor.
+- **Andra Riachuelo** öppnas när kanoterna har tagit ett pansarskepp. Spelaren för befäl över just det skeppet, Lima Barros eller en monitor. Små kulor studsar på pansar och de stora går igenom. Tornen skjuter åt båda håll, och besättningen laddar långsamt tills den har lärt sig skeppet.
+
+## Det du har ändrat
+
+`K.ANDRAT` i `ft_krig.js` är listan över moment som byter historiens väg, med vad det betyder framåt. Efter varje sådant moment visar berättaren en ruta: **Det här har du ändrat**, eller **Det här blev inte ändrat** när det gick som i verkligheten. Hela listan finns i Högkvarteret. Ändringarna är inte bara text: `K.slagAndring` tar bort förband ur de slag som kommer, och uppdragets ruta säger vilka och varför.
+
+| Moment | Lyckas det | Senare |
+|---|---|---|
+| Ilmarschen mot Paysandú | Blancos styr kvar i Montevideo | Flores saknar två bataljoner vid Estero Bellaco och en vid Tuyutí. På storkartan står Blancos kvar i Montevideo |
+| Riachuelo | Floden Paraná är er | De tagna skeppen är med vid Goya. Ett pansarskepp fattas vid Curupayty och en kanonbåt vid Paso de la Patria |
+| Goya | Floden är öppen mot Rosario | Osórios batteri fattas vid Estero Bellaco och Sampaios vid Tuyutí och Paso de la Patria |
+| Kanoterna | Ett eget pansarskepp | Du för befäl över det i Andra Riachuelo, och det ligger på storkartan |
+| Andra Riachuelo | Kröken vid Humaitá är er | En tredje båt vågar gå när Humaitá utryms, och fler hinner över |
+
 ## Kriget: trädet som knyter ihop allt
 
 Förlagan är tavlan Krigets träd. Hela trädet, uppdragen, sluten och alla öppna frågor står i [KRIGETS_TRAD.md](KRIGETS_TRAD.md), som skrivs ur koden med `node verktyg/krigets_trad.js`.
@@ -268,6 +288,8 @@ Allt tal i fälttåget utom närstriden (Elite Melee har egna röster i `ljud/ro
 | `ft_maskin.js`, `ft_maskin_ui.js` | Riachuelo del 1: maskinrummet på Yberá |
 | `ft_resa.js`, `ft_resa_ui.js` | Riachuelo del 2: resan nerför floden |
 | `ft_sjoslag.js`, `ft_sjoslag_kanon.js`, `ft_sjoslag_ai.js`, `ft_sjoslag_ui.js` | Riachuelo del 3: sjöslaget, stunden vid kanonen och AI-amiralen |
+| `ft_sjoslag_fler.js` | Flodslaget vid Goya och Andra Riachuelo |
+| `ft_tork.js`, `ft_tork_rit.js`, `ft_tork_ord.js`, `ft_tork_ui.js` | Verkstaden: torkställningen |
 | `ft_tal_data.js`, `ft_tal.js` | Allt tal: manuset och uppspelningen av ljudfilerna i `ljud/tal/` |
 | `ft_krig.js`, `ft_krig_ui.js` | Kriget: trädet som knyter ihop allt, och krigsskärmen |
 

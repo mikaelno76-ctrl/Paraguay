@@ -28,7 +28,8 @@ function gubbe(c, x, y, farg, st) { c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(
 
 Mo.spel.festen = function (opt) {
   var M, D, panel, bg = null, bgSmuts = true, kx = 0, ky = 0, sida = 300, sk = 0.3, fx = [], text = [], noter = [], slutT = -1, spol = false, hall = { t: 0, gjort: false }, vandrare = [];
-  function nytt() { D = L.nytt(); fx = []; text = []; noter = []; slutT = -1; spol = false; vandrare = []; for (var i = 0; i < 26; i++) vandrare.push({ p: i / 26, f: 0.045 + (i % 5) * 0.004, typ: i % 4 }); }
+  var krokenAr = !!(opt && opt.krig && opt.krig.res && /^(seger|lysande)$/.test(opt.krig.res.h_pansar));      // ert eget pansarskepp ligger kvar i kröken
+  function nytt() { D = L.nytt({ batar: krokenAr ? 3 : 0 }); fx = []; text = []; noter = []; slutT = -1; spol = false; vandrare = []; for (var i = 0; i < 26; i++) vandrare.push({ p: i / 26, f: 0.045 + (i % 5) * 0.004, typ: i % 4 }); }
   function plats(m) {
     var topp = 46, por = m.H > m.B * 1.12;
     if (por) { sida = Math.floor(Math.min(m.B, (m.H - topp) * 0.48)); kx = Math.floor((m.B - sida) / 2); ky = topp; panel.className = 'fe-panel'; panel.style.cssText = 'left:0;right:0;bottom:0;top:' + (topp + sida) + 'px'; }
@@ -169,7 +170,7 @@ Mo.spel.festen = function (opt) {
   }
   var def = {
     id: 'festen', titel: 'La fiesta que no existe',
-    intro: ['Veinticuatro de julio de mil ochocientos sesenta y ocho, cumpleaños del mariscal. Humaitá lleva meses pasando hambre. Esta noche hay que evacuar la fortaleza cruzando el río, canoa por canoa, y los sitiadores no deben notar nada.', 'Por eso tiene que sonar como una fiesta. Deben arder las fogatas, debe tocar la música y un cañón debe tronar de vez en cuando, aunque los parapetos se vacíen con cada canoa que sale.'],
+    intro: ['Veinticuatro de julio de mil ochocientos sesenta y ocho, cumpleaños del mariscal. Humaitá lleva meses pasando hambre. Esta noche hay que evacuar la fortaleza cruzando el río, canoa por canoa, y los sitiadores no deben notar nada.', 'Por eso tiene que sonar como una fiesta. Deben arder las fogatas, debe tocar la música y un cañón debe tronar de vez en cuando, aunque los parapetos se vacíen con cada canoa que sale.'].concat(krokenAr ? ['En el recodo está el acorazado que tomaron, entre las canoas y el enemigo. Esta noche se atreve a salir una tercera barca.'] : []),
     hjalp: ['Todos los que no tienen puesto van solos a las canoas. Más y menos mueven gente hacia los puestos y desde ellos.', 'Cuatro cosas mantienen tranquilos a los sitiadores: <b>los fogones</b>, <b>la música</b>, <b>los cañonazos</b> y <b>los centinelas</b>.', 'Construye a tiempo lo que se cuida solo: <b>hogueras grandes</b> que arden mucho tiempo, <b>muñecos de paja</b> en la muralla y <b>mechas</b> que disparan los cañones más tarde. Así también pueden irse los últimos.', 'El catalejo de la torre de los sitiadores recorre la muralla. Un fuego apagado o un tramo vacío donde mira sale caro.', 'La pólvora alcanza para catorce tiros, y las mechas también necesitan pólvora. La nota es cuántos cruzan antes de que se descubra el engaño, y cuánta ventaja consiguen.'],
     init: function (m) { M = m; if (!panel) { panel = document.createElement('div'); panel.className = 'fe-panel'; panel.setAttribute('data-pilar', ''); m.el.appendChild(panel);
         panel.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-a]'); if (!b || b.disabled) return; if (hall.gjort) { hall.gjort = false; return; } m.ljud.start(); tryck(b.getAttribute('data-a'), b.getAttribute('data-p')); });

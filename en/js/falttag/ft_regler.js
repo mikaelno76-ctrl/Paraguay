@@ -105,7 +105,8 @@ FT.nytt = function (scen, opt) {
   }
   (scen.vagar || []).forEach(function (v) { v.forEach(function (p) { G.vag[p[1] * W + p[0]] = 1; }); });
   (scen.mal || []).forEach(function (m, i) { G.mal.push({ id: m.id || ('m' + i), q: m.q, r: m.r, namn: m.namn, agare: m.agare, v: m.v || 20, tagen: false, forst: m.agare }); });
-  (scen.enheter || []).forEach(function (s) { FT.nyEnhet(G, s); });
+  G.bort = opt.bort || [];      // fiendeförband som fattas för att kriget har gått en annan väg (K.slagAndring i ft_krig.js)
+  (scen.enheter || []).forEach(function (s) { if (G.bort.indexOf(s[1]) < 0) FT.nyEnhet(G, s); });
   if (opt.karna) G.enh.forEach(function (u) { if (u.karna && opt.karna[u.karna]) u.exp = Math.max(u.exp, opt.karna[u.karna]); });
   if (opt.bonus) G.prestige[G.spelare] += opt.bonus;
   G.dokt = opt.dokt || {};   // doktriner från Pulsen (pulsen.js): knip, natt, spaning
@@ -471,7 +472,7 @@ FT.slutaTur = function (G) {
   (G.scen.forst_trupper || []).forEach(function (f, i) {
     if (f.tur !== G.tur || f.sida !== nasta || G.forstKlar[i]) return;
     G.forstKlar[i] = true;
-    var ids = f.enheter.map(function (s2) { return FT.nyEnhet(G, s2).id; });
+    var ids = f.enheter.filter(function (s2) { return G.bort.indexOf(s2[1]) < 0; }).map(function (s2) { return FT.nyEnhet(G, s2).id; });
     ev.push({ t: 'forst', sida: nasta, text: f.text, ids: ids });
   });
   FT.synfalt(G);

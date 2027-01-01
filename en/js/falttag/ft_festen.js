@@ -28,7 +28,8 @@ function gubbe(c, x, y, farg, st) { c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(
 
 Mo.spel.festen = function (opt) {
   var M, D, panel, bg = null, bgSmuts = true, kx = 0, ky = 0, sida = 300, sk = 0.3, fx = [], text = [], noter = [], slutT = -1, spol = false, hall = { t: 0, gjort: false }, vandrare = [];
-  function nytt() { D = L.nytt(); fx = []; text = []; noter = []; slutT = -1; spol = false; vandrare = []; for (var i = 0; i < 26; i++) vandrare.push({ p: i / 26, f: 0.045 + (i % 5) * 0.004, typ: i % 4 }); }
+  var krokenAr = !!(opt && opt.krig && opt.krig.res && /^(seger|lysande)$/.test(opt.krig.res.h_pansar));      // ert eget pansarskepp ligger kvar i kröken
+  function nytt() { D = L.nytt({ batar: krokenAr ? 3 : 0 }); fx = []; text = []; noter = []; slutT = -1; spol = false; vandrare = []; for (var i = 0; i < 26; i++) vandrare.push({ p: i / 26, f: 0.045 + (i % 5) * 0.004, typ: i % 4 }); }
   function plats(m) {
     var topp = 46, por = m.H > m.B * 1.12;
     if (por) { sida = Math.floor(Math.min(m.B, (m.H - topp) * 0.48)); kx = Math.floor((m.B - sida) / 2); ky = topp; panel.className = 'fe-panel'; panel.style.cssText = 'left:0;right:0;bottom:0;top:' + (topp + sida) + 'px'; }
@@ -169,7 +170,7 @@ Mo.spel.festen = function (opt) {
   }
   var def = {
     id: 'festen', titel: 'The party that is not there',
-    intro: ['24 July 1868, the Marshal\'s birthday. Humaitá has starved for months. Tonight the fortress is to be evacuated across the river, canoe by canoe, and the besiegers must not notice anything.', 'That is why it has to sound like a party. Fires must burn, the music must play and a gun must go off now and then, though the ramparts grow emptier with every canoe that puts out.'],
+    intro: ['24 July 1868, the Marshal\'s birthday. Humaitá has starved for months. Tonight the fortress is to be evacuated across the river, canoe by canoe, and the besiegers must not notice anything.', 'That is why it has to sound like a party. Fires must burn, the music must play and a gun must go off now and then, though the ramparts grow emptier with every canoe that puts out.'].concat(krokenAr ? ['In the bend lies the ironclad you took, between the canoes and the enemy. Tonight a third boat dares to go.'] : []),
     hjalp: ['Everyone who has no post goes to the canoes of their own accord. Plus and minus move people to and from the posts.', 'Four things keep the besiegers calm: <b>the fires</b>, <b>the music</b>, <b>the cannon shots</b> and <b>the sentries</b>.', 'Build in good time things that look after themselves: <b>bonfires</b> that burn for a long time, <b>straw men</b> on the rampart and <b>slow matches</b> that fire the guns later. Then the last ones can leave too.', 'The spyglass on the besiegers\' tower sweeps over the rampart. A dead fire or an empty stretch of rampart where it is looking costs you.', 'The powder will do for fourteen shots, and the slow matches need powder too. The grade is how many get across before the bluff falls apart, and how long a head start they get.'],
     init: function (m) { M = m; if (!panel) { panel = document.createElement('div'); panel.className = 'fe-panel'; panel.setAttribute('data-pilar', ''); m.el.appendChild(panel);
         panel.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-a]'); if (!b || b.disabled) return; if (hall.gjort) { hall.gjort = false; return; } m.ljud.start(); tryck(b.getAttribute('data-a'), b.getAttribute('data-p')); });

@@ -243,7 +243,7 @@ Mo.spel.kanoter = function (opt) {
       else { rub = D.loss || !BL.vakterKvar(D).length ? 'The deck, but not the ship' : 'Deck swept clean'; rader.push(!BL.kan(du) ? 'You fell on the deck of ' + MALNAMN + '. Those who could jumped into the river.' : D.salvor ? 'The other ironclads came up and swept the deck clean with canister. The last ones jumped into the river.' : 'The guards and the crew became too many. The last ones jumped into the river.'); if (fallna.length) rader.push(hem); rader.push('That is how it went in reality too.'); }
     }
     rader.push('In reality the men got up on the decks of the Lima Barros and the Cabral that night. The crews closed the hatches, and two other ironclads swept the decks clean. That the Payaguá sat at the paddles is the game\'s choice. They had mastered the river for over two hundred years, and in the war many of them served in Paraguay\'s fleet.');
-    m.klar({ grad: g, rubrik: rub, rader: rader, data: { sankt: S.sankt, tagen: g === 'seger' || g === 'lysande', man: S.D ? BL.uppe(S.D).length : 0, larm: S.larm } });
+    m.klar({ grad: g, rubrik: rub, rader: rader, data: { monitor: !!ensam, sankt: S.sankt, tagen: g === 'seger' || g === 'lysande', man: S.D ? BL.uppe(S.D).length : 0, larm: S.larm } });
   }
   // Efter en seger: scenen med tygbiten. Den spelas inte, och ingen säger vad den betyder.
   function tygscen(m) {
