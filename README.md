@@ -14,6 +14,10 @@ Det här repot är verkstaden för spelet. Här arbetar olika AI-agenter med ett
 
 Spelet finns på svenska, engelska och spanska. Spanska är förvalt, och språket byts med flaggorna överst på första sidan (eller med `?sprak=sv`, `?sprak=en` eller `?sprak=es` i adressen). Svenskan är källan, och de två andra versionerna byggs med `node verktyg/oversatt.js`. Se [docs/SPRAK.md](docs/SPRAK.md).
 
+## Spelsidan
+
+Spelarna får grenen `webbsida`, där bara själva spelet ligger. Den byggs av sig själv efter varje ändring på `main`. Planer, manus, prov och verktyg stannar här i repot. Vad som stannar hemma står i `verktyg/webbsida.sh`.
+
 ## Starta spelet
 Öppna `falttag.html` (eller `index.html`, som skickar dig dit). Det är krigsskärmen: den visar var
 i kriget du står och den enda sak som ska göras härnäst. Det finns ingen öppen karta. Kriget följer

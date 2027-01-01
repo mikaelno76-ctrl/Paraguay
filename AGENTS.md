@@ -25,6 +25,7 @@ Läs den här filen först. Läs sedan [MOMENT.md](MOMENT.md). Där står varje 
 7. **Håll spelet lätt.** Det laddas över mobilnät, ofta via en QR-kod i en taxi. Lägg inte in stora bildfiler. Nästan allt i spelet målas i kod, och så ska det förbli om inte ägaren ber om annat.
 8. **Inget upphovsrättsskyddat material** och inga bilder av verkliga nu levande personer.
 9. **Spelet finns på svenska, engelska och spanska, och de två andra byggs ur svenskan.** Spanska är förvalt. Det är det enda undantaget från regel 4. Kör `node verktyg/oversatt.js` efter varje ändring i `js/` eller i en html-fil och checka in `es/` och `en/` tillsammans med ändringen. Annars syns den inte för spelarna. Nya texter läggs i `sprak/es.json` och `sprak/en.json`. Ändra aldrig i `es/` eller `en/` för hand. Verktyget skriver också `ljud/tal/textindex_es.json` och `textindex_en.json`, och det är det enda som får ändras under `ljud/`. Se [docs/SPRAK.md](docs/SPRAK.md).
+10. **Spelarna ser grenen `webbsida`, inte `main`.** Den byggs av sig själv efter varje ändring på `main` (arbetsflödet *Spelsidan*, `verktyg/webbsida.sh`). Skriv aldrig i `webbsida` för hand. Planer, idéer och slut som inte ska avslöjas hör hemma i `docs/`, som aldrig följer med ut. Spelet får därför inte hämta något från `docs/`, `tts/`, `sprak/`, `test/`, `verktyg/` eller `arkiv/` när det körs.
 
 ## Regler för grafikpasset
 

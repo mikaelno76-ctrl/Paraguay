@@ -1,0 +1,30 @@
+name: Spelsidan
+# Lägger det färdiga spelet i grenen webbsida, som GitHub visar som webbsida.
+# Planer, manus, prov och verktyg följer inte med. Vad som stannar hemma står i verktyg/webbsida.sh.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'arkiv/**', 'test/**', 'tts/**', 'sprak/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: spelsidan
+  cancel-in-progress: true
+jobs:
+  lagg-upp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bygg sidan
+        run: bash verktyg/webbsida.sh /tmp/sida
+      - name: Lägg upp
+        run: |
+          git fetch -q --depth 1 origin webbsida
+          git worktree add -q --detach /tmp/gren FETCH_HEAD
+          cd /tmp/gren
+          git rm -rq . && cp -r /tmp/sida/. . && git add -A
+          if git diff --cached --quiet; then echo "Inget har ändrats"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Spelsidan, byggd från ${GITHUB_SHA::7}"
+          git push -q origin HEAD:webbsida
