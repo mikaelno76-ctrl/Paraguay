@@ -104,6 +104,8 @@
   #kr-ruta #kr-nu { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; } #kr-ruta #kr-nu > .kr-etik:first-child { display: none; }
   .kr-ber { font-size: 16.5px !important; line-height: 1.62 !important; color: #f3e6c4; }
   .kr-hist { margin: 14px 0 4px; padding: 9px 13px 10px; border-left: 3px solid #d9b45a; background: rgba(0,0,0,.2); border-radius: 0 9px 9px 0; }
+  #kr-nu > [data-kr=ber-vidare] { position: sticky; bottom: 4px; display: block; width: 100%; z-index: 2; box-shadow: 0 0 0 6px rgba(50,37,20,.88); }
+  .kr-facitlada { margin: 12px 0 6px; } .kr-facitlada summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: #f0d48a; font-size: 16px; } .kr-facitlada summary::before { content: '▸'; margin-right: 8px; } .kr-facitlada[open] summary::before { content: '▾'; } .p-vilka { min-height: 32px; padding: 2px 6px; font-size: inherit; color: #f0d48a; text-decoration: underline; background: none; border: 0; cursor: pointer; }
   .kr-hist .kr-etik { font-size: 11px; } .kr-hist p { font-size: 14.5px !important; line-height: 1.55 !important; margin: 4px 0 0 !important; color: #e3d6b4; }
   #kr-nu .kr-notis { margin-left: 0; }
   @media (prefers-reduced-motion: no-preference) { .kr-ber, .kr-hist { animation: krBer .9s ease both; } .kr-hist { animation-delay: .5s; } }

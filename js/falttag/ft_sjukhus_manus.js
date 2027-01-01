@@ -65,6 +65,7 @@ FT.SJUKHUS = {
     fange2: [null, 'Villalba, som nyss förbannade alla brasilianare, står länge och ser på honom.'],
     fange3: ['villalba', 'Du också.', null, 'in Swedish, hoarse and flat, almost reluctant, two words; a slight Spanish accent'],
     fange4: [null, 'Hon sveper sin rock om flickan, sätter henne på höften, lägger hans arm över sina axlar och reser honom.'],
+    fange5: [null, 'Han var slav tills armén behövde honom. Han har burit andra hela sitt liv. Ingen har burit honom förut.'],
     // ── bakdörren ──
     port1: [null, 'Det är sista vändan. Utanför bakdörren står en brasiliansk förtrupp: fyra man, genomblöta, med gevären höjda.'],
     alto: ['sergeant', 'Alto! Ninguém passa!', 'Halt! Ingen kommer förbi!', 'in Brazilian Portuguese, a sergeant shouting a sharp order in heavy rain, tense'],

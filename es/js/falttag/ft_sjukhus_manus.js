@@ -65,6 +65,7 @@ FT.SJUKHUS = {
     fange2: [null, 'Villalba, que hace un momento maldecía a todos los brasileños, se queda largo rato mirándolo.'],
     fange3: ['villalba', 'Tú también.', null, 'in Swedish, hoarse and flat, almost reluctant, two words; a slight Spanish accent'],
     fange4: [null, 'Envuelve a la niña en su casaca, se la acomoda en la cadera, pasa el brazo de él sobre sus hombros y lo levanta.'],
+    fange5: [null, 'Fue esclavo hasta que el ejército lo necesitó. Toda su vida ha cargado a otros. Nadie lo había cargado a él.'],
     // ── bakdörren ──
     port1: [null, 'Es la última vuelta. Frente a la puerta de atrás hay una avanzada brasileña: cuatro hombres, empapados, con los fusiles en alto.'],
     alto: ['sergeant', 'Alto! Ninguém passa!', '¡Alto! ¡Nadie pasa!', 'in Brazilian Portuguese, a sergeant shouting a sharp order in heavy rain, tense'],

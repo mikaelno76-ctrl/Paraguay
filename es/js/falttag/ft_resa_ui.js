@@ -678,7 +678,7 @@ function slut() {
     function bar(v, t) { return '<span class="rs-bar" title="' + t + '"><i style="width:' + Math.round((1 - v) * 100) + '%"></i></span>'; }
     return '<tr><td><i class="rs-prick" style="background:' + f.farg + '"></i>' + f.namn + '</td><td>' + bar(d.fart, 'velocidad') + '</td><td>' + bar(d.man, 'maniobra') + '</td><td>' + bar(d.eld, 'potencia de fuego') + '</td><td class="m-liten">' + (ch2 ? (ch2.sjunken ? 'se hundió' : Math.round(ch2.hp * 100) + ' %') : '–') + '</td></tr>';
   }).join('');
-  var ov = ['Ninguna sorpresa. Es pleno día cuando llegan.', 'Poca sorpresa. Está aclarando, y los brasileños los ven llegar.', 'Buena sorpresa. Los brasileños recién empiezan a despertar, y las calderas están frías.', 'Sorpresa completa. Todavía está oscuro, las tripulaciones duermen en tierra y los buques tienen las calderas frías.'][bt.overraskning];
+  var ov = ['Ninguna sorpresa. Es pleno día cuando llegan.', 'Poca sorpresa. Está aclarando, y los brasileños los ven llegar.', 'Buena sorpresa. Los brasileños recién empiezan a despertar, y las calderas están frías.', 'Sorpresa completa. Todavía está oscuro, las tripulaciones duermen y los buques tienen los fuegos cubiertos.'][bt.overraskning];
   var text = g === 'lysande' ? 'La escuadra se desliza hacia el Riachuelo en buen orden, casi sin un rasguño.' : g === 'seger' ? 'La escuadra llega, con algunas abolladuras y un poco de tiempo perdido.' : 'La escuadra llega, pero dañada y tarde. Se va a notar en la batalla.';
   ruta('<div class="mh-dag">' + R.MOMENT.namn + '</div><h2 class="m-' + g + '" style="border:0;font-size:28px;margin:6px 0">' + FT.GRAD[g] + '</h2>' +
     '<p class="mh-text">' + text + ' Llegada al Riachuelo ' + bt.ankomst + '. ' + ov + '</p>' +

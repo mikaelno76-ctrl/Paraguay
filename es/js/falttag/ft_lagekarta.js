@@ -130,7 +130,7 @@ L.ORTER = {
   o_sanestanislao: O('San Estanislao', -56.43, -24.65, 3), o_paraguari: O('Paraguarí', -57.15, -25.62, 4), o_luque: O('Luque', -57.49, -25.27, 4), o_curuzu: O('Curuzú', -58.605, -27.18, 4, 'b'), o_itapiru: O('Itapirú', -58.6, -27.272, 4, 'b'),
   o_pasopucu: O('Paso Pucú', -58.5, -27.13, 4, 'l'), o_yataity: O('Yataytí Corá', -58.455, -27.18, 4, 'f'), o_tuyucue: O('Tuyú Cué', -58.41, -27.13, 4), o_tayi: O('Tayí', -58.42, -26.95, 4), o_timbo: O('Timbó', -58.555, -27.01, 4, 'b'),
   o_angostura: O('Angostura', -57.61, -25.585, 4, 'b'), o_ytororo: O('Ytororó', -57.52, -25.45, 4, 'f'), o_avay: O('Avay', -57.5, -25.535, 4, 'f'), o_lomas: O('Lomas Valentinas', -57.46, -25.6, 4, 'f'), o_sanantonio: O('San Antonio', -57.55, -25.42, 4),
-  o_palmas: O('Palmas', -57.62, -25.68, 4), o_azcurra: O('Azcurra', -57.13, -25.36, 4, 'l'), o_acosta: O('Acosta Ñu', -56.93, -25.38, 4, 'f'), o_caraguatay: O('Caraguatay', -56.83, -25.23, 4), o_valenzuela: O('Valenzuela', -56.87, -25.6, 4)
+  o_palmas: O('Palmas', -57.62, -25.68, 4), o_azcurra: O('Azcurra', -57.13, -25.36, 4, 'l'), o_acosta: O('Acosta Ñu', -56.93, -25.38, 4, 'f'), o_yhu: O('Yhú', -55.92, -25.05, 3), o_espadin: O('Espadín', -55.4, -24.1, 4, 'l'), o_caraguatay: O('Caraguatay', -56.83, -25.23, 4), o_valenzuela: O('Valenzuela', -56.87, -25.6, 4)
 };
 // Rangens tröskel i bildpunkter per kilometer
 var RANG = [0, 0, 0.3, 0.7, 4.2];
@@ -219,7 +219,7 @@ L.FAS = {
     pilar: [{ s: 'py', p: [[-58.6, -27.22], [-58.7, -27.38], [-58.8, -27.46]] }, { s: 'py', p: [[-58.8, -27.55], [-58.78, -28.0], [-58.98, -28.5], [-59.2, -29.05]] }] },
   f_ria: { nar: 'Junio de 1865', rad: 'La escuadra del Brasil está fondeada aguas abajo de Corrientes y cierra el río. La escuadra paraguaya va a sorprenderla al amanecer.',
     styrkor: [
-      T('br_flotta', 'br', 'F', -58.905, -27.555, 'Barroso', 'La escuadra de Barroso: nueve vapores fondeados frente a la boca del Riachuelo.'),
+      T('br_flotta', 'br', 'F', -58.905, -27.555, 'Barroso', 'La escuadra de Barroso: nueve vapores fondeados del lado del Chaco, aguas arriba del Riachuelo.'),
       T('py_flotta', 'py', 'F', -58.6, -27.16, 'Meza', 'El comandante Meza baja el río esta noche con los vapores y las chatas.'),
       T('py_bat', 'py', 'B', -58.85, -27.6, 'Bruguez', 'Bruguez ha llevado cañones hasta la barranca del Riachuelo.'),
       T('py_arme', 'py', 'A', -59.2, -29.0, 'Robles', 'Robles está muy al sur con el ejército del sur, en Goya.'),
@@ -390,7 +390,9 @@ L.VY = {
   caxias: V('f_cord', -57.3, -25.38, 90, 'o_asuncion'), h_brevet: V('f_cord', -51.0, -25.0, 1750, 'o_rio'), piribebuy: V('f_cord2', -57.03, -25.47, 44, 'o_piribebuy'), d_mildare: V('f_cord2', -57.1, -25.42, 70, null),
   acosta: V('f_cord2', -56.97, -25.4, 40, 'o_acosta'), cerro: V('f_cerro', -56.45, -23.5, 420, 'o_cerrocora'), h_cerro: V('f_cerro', -56.2, -23.0, 300, 'o_cerrocora'), d_historia: V('f_cerro', -56.45, -23.5, 420, 'o_cerrocora')
 };
-L.vy = function (nod) { return L.VY[nod] || L.VY.prolog; };
+// När berättaren efter en nod talar om en annan plats än noden själv: las destinadas vid Espadín. Platsen är ungefärlig.
+L.EFTER = { efter_acosta: V('f_cord2', -55.9, -24.62, 175, 'o_espadin') };
+L.vy = function (nod) { return L.VY[nod] || L.EFTER[nod] || L.VY.prolog; };
 L.ort = function (v) {      // → { lon, lat, namn } för stället som märks ut, eller null
   if (!v || !v.ort) return null;
   if (typeof v.ort === 'string') { var o = L.ORTER[v.ort]; return o ? { lon: o.lon, lat: o.lat, namn: o.n, id: v.ort } : null; }

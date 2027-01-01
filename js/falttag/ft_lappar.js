@@ -9,6 +9,7 @@
 (function () {
 'use strict';
 var FT = window.FT, Mo = FT.Mo, U = Mo.U;
+var PAHITT = 'Rörelsen är spelets påhitt. De organiserade motståndarna satt i Buenos Aires, och omkring 800 av dem kom till Asunción med hären som ockuperade staden.';
 var NATT = 22;                    // så många handlingar räcker natten till i varje kapitel
 
 var SAKER = {
@@ -115,7 +116,7 @@ function efter(M, text) {
 function slut(M) {
   var S = M.s, n = S.hjalpta.length, namn = KAP.filter(function (k) { return S.hjalpta.indexOf(k.arg) >= 0; }).map(function (k) { return k.vem; });
   M.klar({ grad: n === 3 ? (S.snabbt ? 'lysande' : 'seger') : n === 2 ? 'taktisk' : 'nederlag', rubrik: 'Papperslapparna',
-    rader: n === 3 ? ['Tre nätter, tre människor: en tryckare, en kvinna på torget och en löjtnant vid porten. Ingen av dem vet vad de andra heter.', 'Du går därifrån med tre argument och en känsla av att det här inte går att stoppa.'] : n === 2 ? ['Två av tre: ' + namn.join(' och ') + '. Rörelsen finns, men den haltar, och du har fått springa för mycket på för få nätter.'] : ['Natten räckte inte. ' + (n ? namn[0] + ' finns kvar, men en ensam röst blir ingen rörelse.' : 'Lapparna ligger kvar i din rock, och ingen har läst dem.')],
+    rader: n === 3 ? ['Tre nätter, tre människor: en tryckare, en kvinna på torget och en löjtnant vid porten. Ingen av dem vet vad de andra heter.', 'Du går därifrån med tre argument och en känsla av att det här inte går att stoppa.', PAHITT] : n === 2 ? ['Två av tre: ' + namn.join(' och ') + '. Rörelsen finns, men den haltar, och du har fått springa för mycket på för få nätter.', PAHITT] : ['Natten räckte inte. ' + (n ? namn[0] + ' finns kvar, men en ensam röst blir ingen rörelse.' : 'Lapparna ligger kvar i din rock, och ingen har läst dem.')],
     data: { hjalpta: S.hjalpta.slice(), skadad: 'gomez', saker: n === 3 ? ['sigill'] : [] } });
 }
 
