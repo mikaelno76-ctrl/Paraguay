@@ -163,19 +163,10 @@ C.STRANDEN = {
   veden: { plats: 'strand', text: [
     'P: – There is driftwood all along the shore. You who have been in the field surely know how to get something dry?',
     'Capitana Gómez looks at him as at a patient who has asked a good question.',
-    'G: – In the field more die of wet and dirt than of bullets. A soldier with dry clothes stays healthy. That is why a company builds its drying racks before it builds anything else.',
-    'G: – Two posts with a fork, a rail between them, and the feet driven in so the wind does not take it. Then we hang the wet things on it and see whether it stays up.'] }
+    'G: – In the field more die of wet and dirt than of bullets. A soldier with dry clothes stays healthy. That is why a company builds its drying racks before it builds anything else.'] }
 };
-C.OV_TORK = { t: {
-  klyka1: 'Begin with a post. The tool Fork is selected: drag from the ground and straight up, about a metre and a half.',
-  klyka2: 'One more post, some way from the first. The rail is to lie in the forks.',
-  sla: 'Choose Long branch or Tacuara and drag from one fork to the other. That is what the washing hangs on.',
-  pala: 'Choose Drive in and tap the feet of the posts. A post that is driven in stays up when the wind takes hold.',
-  prova: 'Now it can be tried with wet washing. If you want it steadier you can brace it with more branches or rope first.',
-  provar: 'The washing is hung on. Now the wind comes in from the sea.',
-  holl: 'It stands. Tomás\'s coat hangs dripping, and Gómez nods.',
-  rasade: 'It gave way. See where it broke, rebuild and try again. Posts that are not driven in topple, and a long rail snaps in the middle.',
-  vidare: 'It gave way again. You can rebuild, or go on anyway. In the field you get more tries.' } };
+// Övningen på stranden (ft_tork_ui.js). Gómez säger vad den ska klara, inte hur den ska byggas: det är ställningen som berättar det.
+C.OV_TORK = { intro: ['G', '– Four wet garments, and Tomás is freezing. Put up something they can hang on.'], t: { knapp: 'On anyway ›' } };
 
 // ═════════ Del 4: krogen i gränden, och Takeda ═════════
 C.KROGEN = {

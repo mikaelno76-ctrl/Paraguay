@@ -200,7 +200,12 @@ function palett() {
   });
   $('l-palett').innerHTML = h;
   Array.prototype.forEach.call($('l-palett').querySelectorAll('canvas'), function (cv) { var c = cv.getContext('2d'); c.clearRect(0, 0, 56, 56); ikon(c, cv.dataset.ikon, 28, 30, 44); });
-  $('l-hjalp').innerHTML = hint ? '<span class="brad">' + hint + '</span>' : M.SAKER[valt].text + (valt === 'tork' ? (S.torkQ ? ' Your drawing has the grade ' + Math.round(S.torkQ * 100) + '.' : ' You have no drawing yet: tap The workshop.') : '');
+  $('l-hjalp').innerHTML = hint ? '<span class="brad">' + hint + '</span>' : M.SAKER[valt].text + (valt === 'tork' ? torkRad() : '');
+}
+// Spelarens egen ritning i ord: vad den tål, vad som får plats och hur lång tid den tar
+function torkRad() {
+  var r = FT.TorkUI && FT.TorkUI.sparad(); if (!S.torkQ) return ' You have no drawing yet: tap The workshop.';
+  return r && r.tal ? ' Your own design withstands ' + String(r.tal).replace('.', ',') + ' m/s, holds ' + r.plagg + ' garments and is built in ' + r.tid + ' minutes.' : ' You have a design from the workshop.';
 }
 function prognos() {
   var B = M.bedom(S, M.karta(S), lagerL), krav = M.blockKrav(S), n = antal('forl');
@@ -360,6 +365,7 @@ function ikon(c, typ, x, y, s) {
   } else if (typ === 'fal') {
     c.strokeStyle = '#6b4c2a'; c.lineWidth = 1.6; c.beginPath(); c.ellipse(0, 3, 17, 11, 0, 0, 7); c.stroke(); c.lineWidth = 1; c.beginPath(); c.ellipse(0, 1, 17, 11, 0, 0, 7); c.stroke();
     [[-7, 1, '#6b4423'], [5, -2, '#2e2218'], [3, 7, '#a8693a'], [-4, 7, '#e8e0cc']].forEach(function (p) { c.fillStyle = p[2]; c.beginPath(); c.ellipse(p[0], p[1], 4.2, 2.4, 0, 0, 7); c.fill(); c.beginPath(); c.arc(p[0] + 4, p[1] - 1.2, 1.6, 0, 7); c.fill(); });
+  } else if (typ === 'tork' && FT.TorkRit && FT.TorkUI.sparad() && FT.TorkRit.liten(c, FT.TorkUI.sparad().D, 0, 9, 11, { yaw: 0.35, pitch: 0.3, sorter: FT.TorkRit.VILKA.uniform })) {      // spelarens egen ritning
   } else if (typ === 'tork') {
     c.strokeStyle = '#7a5634'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(-14, 12); c.lineTo(-10, -12); c.moveTo(14, 12); c.lineTo(10, -12); c.stroke();
     c.strokeStyle = '#a7a24e'; c.lineWidth = 2; c.beginPath(); c.moveTo(-14, -11); c.lineTo(14, -11); c.stroke();

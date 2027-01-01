@@ -416,7 +416,8 @@ M.bedom = function (S, K, L) {
       else if (q >= 0.8) bra('The drying racks by the fire: the soldiers had dry clothes by morning.');
       else if (S.regn && !vidEld) dalig('It rained, and the drying racks stood far from the fire. The clothes never dried.');
       else bra('The drying racks did their work, even if not everything had time to dry.');
-      if (S.torkTid > 30) { vila -= Math.min(0.15, (S.torkTid - 30) * 0.004); dalig('The drying racks took a long time to build. The soldiers got to bed late.'); }
+      if (S.torkTid > 20) vila -= Math.min(0.15, (S.torkTid - 20) * 0.006);      // billigaste bygget tar 17–20 minuter: allt därutöver tas från sömnen
+      if (S.torkTid > 30) { dalig('The drying racks took a long time to build. The soldiers got to bed late.'); }
     }
   }
   feber = Math.max(0.15, feber * S.T.feberRisk); mass *= S.T.massRisk; dys *= S.T.dysRisk; vila = klamp(vila, 0.2, 1.1);

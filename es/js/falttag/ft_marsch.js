@@ -416,7 +416,8 @@ M.bedom = function (S, K, L) {
       else if (q >= 0.8) bra('Los tendederos junto al fuego: los soldados tuvieron ropa seca por la mañana.');
       else if (S.regn && !vidEld) dalig('Llovió, y los tendederos estaban lejos del fuego. La ropa no se secó.');
       else bra('Los tendederos cumplieron, aunque no todo alcanzó a secarse.');
-      if (S.torkTid > 30) { vila -= Math.min(0.15, (S.torkTid - 30) * 0.004); dalig('Los tendederos llevaron mucho tiempo. Los soldados se acostaron tarde.'); }
+      if (S.torkTid > 20) vila -= Math.min(0.15, (S.torkTid - 20) * 0.006);      // billigaste bygget tar 17–20 minuter: allt därutöver tas från sömnen
+      if (S.torkTid > 30) { dalig('Los tendederos llevaron mucho tiempo. Los soldados se acostaron tarde.'); }
     }
   }
   feber = Math.max(0.15, feber * S.T.feberRisk); mass *= S.T.massRisk; dys *= S.T.dysRisk; vila = klamp(vila, 0.2, 1.1);

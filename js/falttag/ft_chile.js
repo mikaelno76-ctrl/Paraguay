@@ -84,7 +84,7 @@ var SAGA = {
     return { start: 'plask', noder: { plask: { plats: 'hamn', vid: function (S) { S.plask = true; S.kall = false; }, text: T(plask), val: C.STRANDEN.plask.val }, veden: { plats: 'strand', vid: function (S) { S.rack = null; }, text: T(C.STRANDEN.veden.text), val: bjud('tork') } } };
   },
   krogen: function (st, vidare) {
-    var K = C.KROGEN, nej = st.val.tork === 'nej', holl = nej || !!(st.res.tork && st.res.tork.holl), N = { rocken: { plats: 'strand', vid: function (S) { S.rack = holl; }, text: T(nej ? C.BJUD.tork.avbojt : holl ? K.rocken.holl : K.rocken.inte), val: K.rocken.val },
+    var K = C.KROGEN, nej = st.val.tork === 'nej', holl = nej || !!(st.res.tork && st.res.tork.holl), N = { rocken: { plats: 'strand', vid: function (S) { S.rack = holl; S.rackD = !nej && st.res.tork ? st.res.tork.D : null; }, text: T(nej ? C.BJUD.tork.avbojt : holl ? K.rocken.holl : K.rocken.inte), val: K.rocken.val },
       granden: { plats: 'krog', vid: function (S) { S.fylld = false; S.bugar = 0; }, text: T(K.granden.text), val: K.granden.val.map(function (v) { return { t: v.t, liten: v.liten, gor: function (S, M) { st.res.sake = v.sake; S.fylld = true; S.bugar = M.t + 1.2; }, till: v.till }; }) } };
     ['ratt', 'sjalv', 'nej', 'stalet'].forEach(function (id) { N[id] = { plats: 'krog', text: T(K[id].text), val: K[id].val }; });
     N.foljer = { plats: 'krog', text: T(K.foljer.text), val: [vidare('Till härbärget. I morgon är det övning ›')] };

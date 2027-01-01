@@ -224,7 +224,9 @@ C.BJUD = {
     avbojt: ['Tomás goes down by himself, with the book under his arm. There is a long clatter. At last the funnel hisses, and the President applauds from the quay, calmly, as at the theatre.'],
     minne: ['Valparaíso, April 1864. You remember the steam launch Copihue, and the godson who had read a book about steam engines. One.'] },
   tork: { namn: 'The drying rack', plats: 'strand', iForra: true, ja: 'Build a drying rack on the shore ›', nej: 'Let Gómez build it',
-    avbojt: ['Gómez builds the rack herself. It takes her as long as it takes the President to light a cigar, and then the coat hangs in the wind and drips.',
+    // receptet hör hemma här, när hon bygger själv. Den som bygger får lista ut det (docs/TORKSTALLNINGEN.md)
+    avbojt: ['G: – Two posts with a fork, a rail between them, and the feet driven in so the wind does not take it. Then we hang the wet things on it and see whether it stays up.',
+      'Gómez builds the rack herself. It takes her as long as it takes the President to light a cigar, and then the coat hangs in the wind and drips.',
       'G: – See how it stands. Next time it is you who builds.'],
     minne: ['Valparaíso, April 1864. You remember the shore, the driftwood and a soaking wet coat that had to be dry before evening.'] },
   order: { namn: 'The adviser', plats: 'hamn', blad: true, text: C.ORDER.intro.slice(0, 2), ja: 'Sit down by the well ›', nej: 'Make your excuses: the trumpets will not wait',
