@@ -167,6 +167,7 @@ TK.bedom = function (D, V) {
   var rad = [];
   // en slå med en ände fritt i luften är det vanligaste felet, och det syns dåligt på bilden
   if (!holl && D.stanger.some(function (s) { var a = D.noder[s.a], b = D.noder[s.b]; return Math.abs(a.y - b.y) < Math.abs(a.x - b.x) * 0.5 && [s.a, s.b].some(function (i) { return D.noder[i].y > 20 && TK.antalI(D, i) < 2; }); })) rad.push(['-', 'A crossbar does not reach its forked pole: the end hangs free in the air. Drag it all the way to the top of the fork and it will hold.']);
+  if (!holl && V.maxSvaj > 45 && D.noder.some(function (n) { return n.y <= 1 && !n.pala; })) rad.push(['-', 'The rack tipped over. The feet stood loose: drive them into the ground, or brace it with a slanting branch.']);
   if (!plagg) rad.push(['-', 'There is nowhere to hang the washing. The drying rails must be nearly horizontal and at least 70 cm up.']);
   if (V.brott.length) rad.push(['-', 'A rail snapped under the washing. Shorter spans or tacuara hold better.']);
   if (V.glidit.length) rad.push(['-', 'A joint slipped apart. Lash it, or lay the rail in a fork.']);
