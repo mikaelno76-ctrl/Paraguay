@@ -128,7 +128,7 @@ function overrText(o) {
   if (B.slag) return B.slag.lage;
   return ['It is full daylight, just as in 1865. The Brazilian squadron is ready, with men at the guns and steam in the boilers.',
     'It is growing light. The Brazilians have seen you coming, and the stokers are throwing wood under the boilers. In a while they will weigh anchor.',
-    'Dawn has not yet come. The crews have just woken, but the fires under the boilers are banked. It takes several minutes before the ships can move.',
+    'Dawn has not come yet. Most of those aboard are asleep, and the fires under the boilers are banked. It will be several minutes before the ships can move.',
     'It is still dark. The Brazilian crews are asleep on board, the fires under the boilers are banked, and a wood party is ashore on the Chaco side. It takes a long time before they can weigh anchor.'][B.overr];
 }
 // Läget i ord, under kartan
@@ -151,10 +151,10 @@ function medsig() {
     return l.length ? medRad(l) : '';
   }
   if (B.kalla === 'ingen') return '';
-  var min = Math.round(S.ANGA[B.overr] / 60), skad = B.skepp.filter(function (s) { return s.sida === 'py' && (s.dmg.fart + s.dmg.eld + s.dmg.man) > 0.05; }), M = B.maskin, yb = S.hitta(B, 'ybera');
+  var skad = B.skepp.filter(function (s) { return s.sida === 'py' && (s.dmg.fart + s.dmg.eld + s.dmg.man) > 0.05; }), M = B.maskin, yb = S.hitta(B, 'ybera');
   if (M) l.push([M.grad === 'nederlag' ? 'rod' : M.grad === 'taktisk' ? 'gul' : 'gron', 'The engine room', yb ? 'The Yberá held together. You are nine steamers.' : 'The Yberá was left behind. You are eight steamers.']);
   if (B.kalla === 'resa') l.push([B.pramarFran2 || skad.length > 1 ? 'rod' : skad.length ? 'gul' : 'gron', 'The bends', skad.length || B.pramarFran2 ? (skad.length ? 'Damaged on the way: ' + skad.map(function (s) { return s.kort; }).join(', ') + '. ' : '') + (B.pramarFran2 ? 'Gun barges lost: ' + B.pramarFran2 + '.' : '') : 'Everyone arrived in one piece.']);
-  l.push([B.overr >= 2 ? 'gron' : B.overr === 1 ? 'gul' : 'rod', 'Arrival ' + klockan(), B.overr >= 2 ? 'The enemy is at anchor and needs ' + min + ' minutes to raise steam.' : B.overr === 1 ? 'The enemy will have steam up in about two minutes.' : 'The enemy has steam up and the guns loaded. They hit harder.']);
+  l.push([B.overr >= 2 ? 'gron' : B.overr === 1 ? 'gul' : 'rod', 'Arrival ' + klockan(), B.overr >= 2 ? 'The enemy lies asleep at anchor. You can steal up on them, but the first shot wakes everyone. After that they have steam in about three minutes.' : B.overr === 1 ? 'The enemy will have steam up in about two minutes.' : 'The enemy has steam up and the guns loaded. They hit harder.']);
   return medRad(l);
 }
 function medRad(l) { return '<div class="sj-med">' + l.map(function (r) { return '<div class="' + r[0] + '"><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + '</span></div>'; }).join('') + '</div>'; }
@@ -466,7 +466,7 @@ var ORDPOS = [10, 30, 50, 70, 90];
 function nalPos(sk) { var v = sk.v / S.vmaxE(sk), O = S.ORD_V; if (v <= O[0]) return ORDPOS[0]; for (var k = 0; k < 4; k++) if (v <= O[k + 1]) return ORDPOS[k] + (ORDPOS[k + 1] - ORDPOS[k]) * (v - O[k]) / (O[k + 1] - O[k]); return ORDPOS[4]; }
 function panelRam() {
   if (!B) return; var tac = S.spelare(B); if (!tac) return;
-  var ss = $('sj-sikte'), sv = S.siktVinst(B), kv = B.ovning ? 0 : Math.max(0, Math.ceil(B.kanon.nasta - B.kanon.spelT)), st2 = B.ovning ? '' : '★ Flagship. ' + (B.sikte == null ? 'The fleet shoots as you shoot. ' : 'Aim ' + Math.round(B.sikte * 100) + ' %: your shot ' + tatare(sv.egen) + ', the fleet\'s ' + tatare(sv.flottan) + '. ') + (kv ? 'The gun in ' + Math.floor(kv / 60) + ':' + ('0' + kv % 60).slice(-2) + '.' : 'The gun is waiting for a ship within ' + S.KANON.hall + ' m.');
+  var ss = $('sj-sikte'), sv = S.siktVinst(B), kv = B.ovning ? 0 : Math.max(0, Math.ceil(B.kanon.nasta - B.kanon.spelT)), st2 = B.ovning ? '' : '★ Flagship. ' + (B.sikte == null ? 'The fleet shoots as you shoot. ' : 'Aim ' + Math.round(B.sikte * 100) + ' %: your shot ' + tatare(sv.egen) + ', the fleet\'s ' + tatare(sv.flottan) + '. ') + (kv ? 'The gun in ' + Math.floor(kv / 60) + ':' + ('0' + kv % 60).slice(-2) + '.' : S.tyst(B) ? 'The gun waits until the alarm is raised.' : 'The gun is waiting for a ship within ' + S.KANON.hall + ' m.');
   if (ss.textContent !== st2) ss.textContent = st2;
   var bs = $('sj-tel').querySelectorAll('button'); for (var k = 0; k < bs.length; k++) bs[k].classList.toggle('pa', k === tac.ord);
   $('sj-nal').style.left = nalPos(tac) + '%';
@@ -487,7 +487,7 @@ function panelRam() {
   var pyF = B.skepp.filter(function (s) { return s.sida === 'py' && (s.status === 'sjunker' || s.status === 'sjunken'); }).length;
   $('sj-lage').textContent = B.ovning ? 'Cotton sacks: ' + B.ovning.traff.py + '–' + B.ovning.traff.br + ' · ' + Math.max(0, Math.ceil((B.ovning.langd - B.t) / 60 / S.TIDSSKALA * 10) / 10).toFixed(1).replace('.', '.') + ' min left' : 'Brazil: ' + brS + ' sunk' + (brE ? ', ' + brE + ' captured' : '') + (brG ? ', ' + brG + ' aground' : '') + ' · Paraguay: ' + pyF + ' lost';
   var vilar = B.ovning || B.slag || B.fas !== 'strid' ? [] : br.filter(function (x) { return x.ankrad && S.aktiv(x) && !x.erovrad; }), an = $('sj-anga');      // så länge de ligger för ankar: hur lång tid det är kvar
-  if (vilar.length) { var kv = Math.max(0, Math.min.apply(null, vilar.map(function (x) { return x.angaTid; })) - B.t), km = Math.ceil(kv / 60), at = vilar.length + ' ships lie' + ' at anchor. ' + (kv > 20 ? 'Steam in ' + km + (km === 1 ? ' minute.' : ' minutes.') : 'Now they have steam!'); if (an.textContent !== at) an.textContent = at; an.className = kv > 150 ? 'gron' : kv > 20 ? 'gul' : 'rod'; } else if (an.textContent) { an.textContent = ''; an.className = ''; }
+  if (vilar.length) { var kv = Math.max(0, Math.min.apply(null, vilar.map(function (x) { return x.angaTid; })) - B.t), km = Math.ceil(kv / 60), at = vilar.length + ' ships lie' + ' at anchor. ' + (S.tyst(B) ? 'They are asleep. The first shot will wake them.' : kv > 20 ? 'Steam in ' + km + (km === 1 ? ' minute.' : ' minutes.') : 'Now they have steam!'); if (an.textContent !== at) an.textContent = at; an.className = kv > 150 ? 'gron' : kv > 20 ? 'gul' : 'rod'; } else if (an.textContent) { an.textContent = ''; an.className = ''; }
   var m = Math.round(B.klocka0 + B.t / 60); $('sj-klocka').textContent = Math.floor(m / 60) + '.' + ('0' + (m % 60)).slice(-2);
   $('sj-paus').textContent = paus ? '▶' : '❚❚'; $('sj-snabb').textContent = snabb ? '×2 on' : '×2'; $('sj-snabb').classList.toggle('pa', snabb); $('sj-ljud').textContent = ljudPa ? '🔊' : '🔇'; $('sj-ljud').setAttribute('aria-label', ljudPa ? 'Sound on' : 'Sound off');
   var dok = S.DOKTRIN.filter(function (x) { return x.id === B.doktrin; })[0]; $('sj-flottan').textContent = 'The fleet: ' + (dok ? dok.namn : '') + ' ▾'; $('sj-flottan').style.display = B.ovning ? 'none' : '';
@@ -590,6 +590,7 @@ function hantera() {
     else if (t === 'aentringBryts' && e.avvisad) toast('The boarding of ' + namn(e.b) + ' is beaten back.', 'ont');
     else if (t === 'sjunker') { for (var v = 0; v < 18; v++) fx.push({ typ: 'vrak', x: e.x + (Math.random() - 0.5) * 30, y: e.y + (Math.random() - 0.5) * 20, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2, age: 0, liv: 40 }); fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 3, str: 10 }); toast(e.chata ? 'A gun barge sinks. The crew swim for the bank.' : namn(e.a) + ' takes in water and sinks. The crew get ashore.', e.sida === 'py' ? 'ont' : ''); if (A) plaskljud(e.x, e.y); }
     else if (t === 'grund') { for (var gj = 0; gj < 6; gj++) fx.push({ typ: 'jord', x: e.x + (Math.random() - 0.5) * 16, y: e.y + (Math.random() - 0.5) * 16, age: 0, liv: 3 }); if (e.permanent) toast(namn(e.a) + ' runs aground at full speed and is stuck fast!'); else if (e.a === (B.spelareId || 'tacuari')) toast(namn(e.a) + ' runs aground! Back off when you can.', 'ont'); }
+    else if (t === 'larm') { toast('Alarm! The drums are beating aboard the Brazilian ships, and the stokers are throwing on wood. You have about three minutes.', 'ont'); klocka(4, 0); }
     else if (t === 'loss') { if (synlig(e.x, e.y) || e.a === 'amazonas') toast(namn(e.a) + ' weighs anchor.'); }
     else if (t === 'barroso') { toast('Barroso on the Amazonas puts on full speed. He means to ram!', 'ont'); klocka(2, 0); }
     else if (t === 'flytt') { if (e.sida === 'br') toast(namn(e.a) + ' falls back downstream.'); }
