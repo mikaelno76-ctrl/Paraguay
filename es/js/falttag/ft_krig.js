@@ -608,26 +608,40 @@ K.avgor = function (S, grad, ext) {
 // opt.bort) och raden som står i genomgången. Kartan läser samma lista (K.andrat) och flyttar styrkorna (ft_lagekarta.js).
 function pansarnamn(S) { return S.flag.pansar === 'monitor' ? 'monitorn' : 'Lima Barros'; }
 K.pansarnamn = pansarnamn;
+// Blancos frivilliga (typen inf_ub i ft_regler.js), samma förband i båda slagen
+var PAYSANDU = 'Voluntarios de Paysandú';
+// Skeppen som kommer till Paso de la Patria: Tacuarí om hon flyter, och ett taget skepp om det finns något (S.mom.h_goya, skrivet av ft_sjoslag_ui.js).
+// Utan uppgifter, när slaget hoppades över eller vanns före det här fanns, kommer två av Paraguays egna.
+K.skeppVidPatria = function (S) {
+  var d = (S.mom && S.mom.h_goya) || {}, egna = d.egna && d.egna.length ? d.egna.slice() : ['Tacuarí', 'Ygureí'], tagna = (d.tagna || []).slice(), i = egna.indexOf('Tacuarí');
+  if (i > 0) { egna.splice(i, 1); egna.unshift('Tacuarí'); }
+  return egna.map(function (n) { return ['vap_py', n]; }).slice(0, 1).concat(tagna.map(function (n) { return ['tag_py', n]; }), egna.slice(1).map(function (n) { return ['vap_py', n]; })).slice(0, 2);
+};
+// slag: bort = fiendeförband som fattas, till = egna som står med från början, mer(S) = { bort, senare, rad } som beror på hur det gick: senare är egna som kommer under slaget
 K.ANDRAT = [
   { id: 'blancos', nod: 'h_paysandu', krav: function (S) { return !!S.flag.blancos; }, namn: 'Los blancos siguen gobernando en Montevideo',
     text: 'Paysandú recibió auxilio. Flores nunca llegó al poder, y la guerra civil en Uruguay no ha terminado.',
-    framat: ['Flores tiene que dejar gente en casa. En Estero Bellaco faltan dos de sus tres batallones, y en Tuyutí uno de dos.', 'La columna que no mandas en el río Uruguay tendrá un enemigo más débil.'],
+    framat: ['Flores tiene que dejar gente en casa. En Estero Bellaco faltan dos de sus tres batallones, y en Tuyutí uno de dos.', 'Voluntarios de Paysandú pelean en tus filas en Estero Bellaco y Tuyutí. Después vuelven a casa: a Flores todavía le queda gente.', 'La columna que no mandas en el río Uruguay tendrá un enemigo más débil.'],
     uteblev: { namn: 'Flores tomó el poder en Uruguay', text: 'Fue como en la realidad. Un año después su división está al frente en Estero Bellaco, con los tres batallones.' },
-    slag: { bellaco: { bort: ['24 de Abril', 'Libertad'], text: 'Los blancos gobiernan en Montevideo: Flores tuvo que dejar dos batallones en casa.' },
-      tuyuti: { bort: ['24 de Abril'], text: 'Los blancos gobiernan en Montevideo: falta uno de los batallones de Flores.' } } },
+    slag: { bellaco: { bort: ['24 de Abril', 'Libertad'], till: [['inf_ub', PAYSANDU, 10, 1, { str: 6, exp: 100 }]], text: 'Los blancos gobiernan en Montevideo: Flores tuvo que dejar dos batallones en casa, y voluntarios de Paysandú están en tus filas.' },
+      tuyuti: { bort: ['24 de Abril'], till: [['inf_ub', PAYSANDU, 9, 1, { str: 6, exp: 100, kol: 'Díaz' }]], text: 'Los blancos gobiernan en Montevideo: falta uno de los batallones de Flores, y voluntarios de Paysandú marchan con la columna de Díaz.' } } },
   { id: 'floden', nod: 'riachuelo', krav: function (S) { return !!S.flag.floden; }, namn: 'El río Paraná es de ustedes',
-    text: 'El bloqueo que habría durado toda la guerra nunca llegó a ser. La escuadra de Brasil está vencida.',
+    text: 'La escuadra de Brasil está vencida, y el bloqueo tendrá que esperar. Pero las armas de Europa igual no llegan: allá abajo, en la desembocadura, el enemigo tiene la isla Martín García.',
     framat: ['La flota va hacia Goya, y los barcos que tomaste van con ella bajo tu bandera.', 'Brasil tiene que construir una flota nueva. En Curupayty enfrentas dos acorazados en vez de tres, y en Paso de la Patria falta una cañonera.'],
     uteblev: { namn: 'El bloqueo se cierra', text: 'Fue como en la realidad. Por ese camino no entran armas al país, y en Curupayty los tres acorazados están en el río.' },
     slag: { curupayty: { bort: ['Barroso'], text: 'La victoria de Riachuelo: el acorazado Barroso tiene que quedarse a cuidar Buenos Aires.' },
       h_patria: { bort: ['Araguari'], text: 'La victoria de Riachuelo: falta una de las cañoneras en el río.' } } },
   { id: 'goya', nod: 'h_goya', krav: function (S) { return sg(S.res.h_goya); }, namn: 'El río está abierto hacia Rosario',
     text: 'Los pertrechos de los aliados ya no pueden ir por agua. Todo lo pesado tiene que ir con bueyes por Corrientes.',
-    framat: ['Los cañones no llegan a tiempo. Falta la batería de Osório en Estero Bellaco, y la de Sampaio en Tuyutí.'],
+    framat: ['Los cañones no llegan a tiempo. Falta la batería de Osório en Estero Bellaco, y la de Sampaio en Tuyutí.', 'Si quiebras al ejército en Tuyutí, tus propios barcos suben hasta Paso de la Patria y disparan desde el río.'],
     uteblev: { namn: 'La flota dio la vuelta en Goya', text: 'La victoria de Riachuelo sigue en pie, pero no llegaron más lejos. Los cañones de los aliados van por el río y llegan a tiempo a Estero Bellaco y a Tuyutí.' },
     slag: { bellaco: { bort: ['Batería Osório'], text: 'La victoria de Goya: la batería de Osório está atascada en el barro de Corrientes.' },
       tuyuti: { bort: ['Batería Sampaio'], text: 'La victoria de Goya: la batería de Sampaio está atascada en el barro de Corrientes.' },
-      h_patria: { bort: ['Batería Sampaio'], text: 'La victoria de Goya: la batería de Sampaio nunca llegó.' } } },
+      h_patria: { bort: ['Batería Sampaio'], text: 'La victoria de Goya: la batería de Sampaio nunca llegó, y en el turno 4 tus propios barcos suben por el río. Ni la infantería ni la caballería los alcanzan, pero son de madera y no aguantan los cañones.',
+        mer: function (S) {
+          var sk = K.skeppVidPatria(S), iv = ((S.mom && S.mom.h_goya || {}).borta || []).indexOf('Ivaí') >= 0;      // kanonbåten Ivaí kan inte ligga här om hon togs eller sänktes vid Goya
+          return { bort: iv ? ['Ivaí'] : [], rad: iv ? 'Falta la cañonera Ivaí: ya la perdieron en Goya.' : '', senare: [{ tur: 4, sida: 'py', text: '¡Humo sobre el río, al oeste! ' + sk.map(function (s) { return s[1]; }).join(' y ') + ' con la bandera del Paraguay en el tope.', enheter: [[sk[0][0], sk[0][1], 1, 11, { str: 7 }]].concat(sk[1] ? [[sk[1][0], sk[1][1], 0, 12, { str: 7 }]] : []) }] };
+        } } } },
   { id: 'pansar', nod: 'kanoterna', krav: function (S) { return !!S.flag.pansar; }, namn: 'Un acorazado propio',
     text: function (S) { return S.flag.pansar === 'monitor' ? 'El monitor está en la orilla de ustedes. Al amanecer alguien arría la bandera, y en los terraplenes de Humaitá se ponen de pie para ver.' : 'El Lima Barros está en la orilla de ustedes. El propio López lo encargó antes de la guerra, pero nunca lo recibió. Al amanecer alguien arría la bandera, y en los terraplenes de Humaitá se ponen de pie para ver.'; },
     framat: ['Tú lo mandas en la próxima batalla: Segundo Riachuelo.', 'Si ganas ahí, seguirá en el recodo del río cuando se evacúe Humaitá.'],
@@ -648,10 +662,10 @@ K.nyAndring = function (S, nodId, grad) {
   if (a.krav(S)) return { typ: 'plus', namn: ut(a.namn, S), text: ut(a.text, S), framat: a.framat.slice() };
   var u = ut(a.uteblev, S); return { typ: 'minus', namn: u.namn, text: ut(u.text, S), framat: [] };
 };
-// Vad ändringarna gör med ett slag: förband som fattas, och raderna som säger varför
+// Vad ändringarna gör med ett slag: förband som fattas, egna som kommer till, och raderna som säger varför
 K.slagAndring = function (S, scen) {
-  var r = { bort: [], rader: [] };
-  K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; s.bort.forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.rader.push(s.text); });
+  var r = { bort: [], till: [], senare: [], rader: [] };
+  K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; var m = s.mer ? s.mer(S) : {}; s.bort.concat(m.bort || []).forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.till = r.till.concat(s.till || []); r.senare = r.senare.concat(m.senare || []); r.rader.push(s.text); if (m.rad) r.rader.push(m.rad); });
   return r;
 };
 K.valj = function (S, valId, ext) {

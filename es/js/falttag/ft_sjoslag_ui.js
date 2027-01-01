@@ -635,10 +635,16 @@ function visaResultatSlag() {
     '<button class="knapp gron" data-sj="slagklart">A la guerra ›</button>' + (slagOpt && slagOpt.klar ? '' : '<button class="knapp" data-sj="igen">Repetir la batalla</button>'));
   if (FT.Ljud && !TEST) try { FT.Ljud[g === 'nederlag' || g === 'taktisk' ? 'sorg' : 'fanfar'](); } catch (e) {}
 }
+// Skeppen som flyter efter Goya: de egna, och de som är tagna vid Riachuelo och Goya. De kommer till Paso de la Patria (K.skeppVidPatria i ft_krig.js).
+function bytet() {
+  function namnen(l) { return l.map(function (s) { return s.namn; }); }
+  var flyter = B.skepp.filter(function (s) { return S.aktiv(s) && s.hp > 0; });
+  return { egna: namnen(flyter.filter(function (s) { return s.sida === 'py' && !s.fangad; })), tagna: namnen(flyter.filter(function (s) { return s.sida === 'py' && s.fangad; })).concat(B.slut.br.erovrade), borta: B.slut.br.erovrade.concat(B.slut.br.sankta) };
+}
 function klick(akt) {
   ljudStart();
   if (ov && ovKlick(akt)) return;
-  if (akt === 'slagklart') { var so = slagOpt, res = { grad: B.slut.grad }; stangRuta(); B = null; slagOpt = null; if (so && so.klar) so.klar(res); else if (FT.UI && FT.UI.tillKampanj) FT.UI.tillKampanj(); return; }
+  if (akt === 'slagklart') { var so = slagOpt, res = { grad: B.slut.grad }; if (B.slag.id === 'goya') res.data = bytet(); stangRuta(); B = null; slagOpt = null; if (so && so.klar) so.klar(res); else if (FT.UI && FT.UI.tillKampanj) FT.UI.tillKampanj(); return; }
   if (akt === 'natten') { stangRuta(); B = null; FT.MaskinUI.starta(); return; }
   if (akt === 'strategi') visaFlottan();
   else if (akt === 'anfall') { stangRuta(); S.starta(B); resultatVisat = false; klocka(3, 0); toast(B.slag ? '¡Al ataque! La señal sale del buque insignia.' : '¡Al ataque! El comandante Meza iza la señal.'); if (FT.Tal && !B.slag) FT.Tal.spela('sjo_anfall', { avbryt: true }); if (B.doktrin === 'ai' && aiSamtycke) anropaAI(false); }

@@ -25,6 +25,7 @@ FT.TERR = {
 FT.NAT = {
   py: { namn: 'Paraguay', sida: 'py' }, br: { namn: 'Brasilien', sida: 'al' },
   ar: { namn: 'Argentina', sida: 'al' }, uy: { namn: 'Uruguay', sida: 'al' },
+  ub: { namn: 'Uruguay', sida: 'py' },      // Blancos: bara om Paysandú fick undsättning (K.ANDRAT i ft_krig.js)
   // Fältövningen i Chile (resan till Chile): två chilenska sidor med blå och röda band
   cl: { namn: 'Blå sidan', sida: 'py' }, cr: { namn: 'Röda sidan', sida: 'al' }
 };
@@ -46,6 +47,7 @@ typ('hart_py', 'py', 'Tungt batteri',          'art', 'tung',   2, 0,  2,  3,  3
 typ('coh_py', 'py', 'Congreveraketer',         'art', 'raket',  0, 3,  3,  2,  2,   6,  1,  3,  3,  4,  9, { raket: true, tenaz: true, text: 'Raketställ. Dödar sällan men trycker ner fienden inför ett anfall.' });
 typ('cha_py', 'py', 'Chata (kanonpråm)',       'nav', 'chata',  3, 1,  2,  3,  3,   7, 11,  9,  4,  6, 14, { hard: true, tenaz: true, text: 'Låg pråm med en enda grov kanon. Svår att träffa.' });
 typ('vap_py', 'py', 'Hjulångare',              'nav', 'vapor',  3, 5,  4,  2,  3,   6,  6,  6,  4,  6, 16, { hard: true, tenaz: true, text: 'Beväpnad flodångare av trä.' });
+typ('tag_py', 'py', 'Kanonbåt',                'nav', 'vapor',  3, 5,  4,  2,  3,   7,  7,  7,  4,  8, 18, { hard: true, tenaz: true, text: 'Kanonbåt av trä, tagen från brasilianarna på Paraná.' });
 typ('inf_br', 'br', 'Infanteri',               'inf', 'inf',    0, 3,  4,  1,  2,   7,  2,  6,  6,  7, 12, { text: 'Voluntários da Pátria med räfflade Minié-gevär.' });
 typ('cav_br', 'br', 'Kavalleri',               'cav', 'cav',    1, 6,  6,  1,  3,   7,  1,  5,  5,  6, 13, { text: 'Ryttare från Rio Grande do Sul.' });
 typ('art_br', 'br', 'Räfflat batteri',         'art', 'art',    2, 2,  3,  3,  2,  8,  6,  3,  3,  7, 18, { stilla: true, text: 'La Hitte-kanoner. Skjuter tre rutor.' });
@@ -56,6 +58,7 @@ typ('cav_ar', 'ar', 'Kavalleri',               'cav', 'cav',    1, 6,  5,  1,  3
 typ('art_ar', 'ar', 'Fältbatteri',             'art', 'art',    2, 2,  2,  2,  2,   7,  5,  3,  2,  6, 15, { stilla: true, text: 'Argentinskt fältartilleri.' });
 typ('cav_uy', 'uy', 'Kavalleri',               'cav', 'cav',    1, 6,  6,  1,  3,   7,  1,  4,  5,  5, 12, { text: 'Flores eskort, vana ryttare från inbördeskriget.' });
 typ('inf_uy', 'uy', 'Infanteri',               'inf', 'inf',    0, 3,  4,  1,  2,   7,  2,  6,  7,  6, 12, { text: 'Flores veteraner från inbördeskriget.' });
+typ('inf_ub', 'ub', 'Infanteri',               'inf', 'inf',    0, 3,  4,  1,  2,   7,  2,  6,  7,  6, 12, { text: 'Blancos som höll Paysandú. Frivilliga, med vitt band om hatten.' });
 typ('inf_cl', 'cl', 'Infanteri',               'inf', 'inf',    0, 3,  4,  1,  2,   7,  2,  6,  7,  6, 12, { text: 'Chilenskt linjeinfanteri med blått band om armen. Går tre rutor, anfaller rutan intill.' });
 typ('cav_cl', 'cl', 'Kavalleri',               'cav', 'cav',    1, 6,  6,  1,  3,   7,  1,  4,  5,  5, 12, { text: 'Ryttare. Snabba över öppet fält, svaga mot den som står på en höjd.' });
 typ('art_cl', 'cl', 'Fältbatteri',             'art', 'art',    2, 2,  2,  2,  2,   7,  5,  3,  2,  6, 15, { stilla: true, text: 'Kanoner. Skjuter två rutor bort, och kan flytta eller skjuta men inte båda.' });
@@ -107,6 +110,8 @@ FT.nytt = function (scen, opt) {
   (scen.mal || []).forEach(function (m, i) { G.mal.push({ id: m.id || ('m' + i), q: m.q, r: m.r, namn: m.namn, agare: m.agare, v: m.v || 20, tagen: false, forst: m.agare }); });
   G.bort = opt.bort || [];      // fiendeförband som fattas för att kriget har gått en annan väg (K.slagAndring i ft_krig.js)
   (scen.enheter || []).forEach(function (s) { if (G.bort.indexOf(s[1]) < 0) FT.nyEnhet(G, s); });
+  (opt.till || []).forEach(function (s) { FT.nyEnhet(G, s); });      // egna förband som kommer till av samma skäl
+  G.senare = opt.senare || [];      // och de som kommer under slaget: [{ tur, sida, text, enheter }], som scen.forst_trupper
   if (opt.karna) G.enh.forEach(function (u) { if (u.karna && opt.karna[u.karna]) u.exp = Math.max(u.exp, opt.karna[u.karna]); });
   if (opt.bonus) G.prestige[G.spelare] += opt.bonus;
   G.dokt = opt.dokt || {};   // doktriner från Pulsen (pulsen.js): knip, natt, spaning
@@ -371,7 +376,7 @@ FT.uppskatta = function (G, A, D, n, o) {
 FT.EVAK = { rundor: 3, andel: 0.3 };
 FT._doda = function (G, u, kapit) { doda(G, u, kapit); };      // för provspelarna
 function doda(G, u, kapit) {
-  if (G.evak && G.evak.kvar > 0 && u.sida === G.spelare && !kapit && !u.aterkom) {
+  if (G.evak && G.evak.kvar > 0 && land(u) && u.sida === G.spelare && !kapit && !u.aterkom) {
     G.evak.kvar--; G.evak.nyss = u.id;
     G.evak.pa = { tur: G.tur + FT.EVAK.rundor, namn: u.namn, s: [u.typ, u.namn, u.post ? u.post[0] : u.q, u.post ? u.post[1] : u.r, { str: Math.max(1, Math.round(FT.EVAK.andel * (u.str0 || 10))), exp: u.exp, kol: u.kol, karna: u.karna }] };
   }
@@ -469,10 +474,10 @@ FT.slutaTur = function (G) {
     G.start[ny.sida] -= ny.str; G.forlust[ny.sida] = Math.max(0, G.forlust[ny.sida] - ny.str);      // de räknades som förlorade när truppen bröts
     ev.push({ t: 'forst', sida: nasta, text: ev0.namn + ' kommer tillbaka från fältsjukhuset: tre av tio går i ledet igen.', ids: [ny.id], evak: true });
   }
-  (G.scen.forst_trupper || []).forEach(function (f, i) {
+  (G.scen.forst_trupper || []).concat(G.senare || []).forEach(function (f, i) {
     if (f.tur !== G.tur || f.sida !== nasta || G.forstKlar[i]) return;
     G.forstKlar[i] = true;
-    var ids = f.enheter.filter(function (s2) { return G.bort.indexOf(s2[1]) < 0; }).map(function (s2) { return FT.nyEnhet(G, s2).id; });
+    var ids = f.enheter.filter(function (s2) { return (G.senare || []).indexOf(f) >= 0 || G.bort.indexOf(s2[1]) < 0; }).map(function (s2) { return FT.nyEnhet(G, s2).id; });
     ev.push({ t: 'forst', sida: nasta, text: f.text, ids: ids });
   });
   FT.synfalt(G);
