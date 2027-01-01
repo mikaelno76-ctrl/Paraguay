@@ -138,12 +138,20 @@ MU.steg = function (dt) {
 function toast(text, typ) { var t = $('mk-toast'); t.textContent = text; t.className = 'pa ' + (typ || ''); clearTimeout(toastT); toastT = setTimeout(function () { t.className = ''; }, 4200); }
 
 // ═════════ Panel och HUD ═════════
+// Ljuset när flottan kommer fram är det som avgör slaget. Det står efter klockslaget, och ändras det säger mannen vid luckan till.
+var LJUS = [', in daylight', ', as it gets light', ', before dawn', ', in the dark'], ljusVisat = null, ljusT = 0;
+function ljusNu(eta) { return eta <= 180 ? 3 : eta <= 240 ? 2 : eta <= 315 ? 1 : 0; }
+function ljusKoll() {
+  if (ov || lage !== 'spel' || S.over) { ljusVisat = null; return; } var e = MK.eta(S), l = ljusNu(e); if (ljusVisat == null) { ljusVisat = l; return; } if (l === ljusVisat) { ljusT = tid; return; } if (tid - ljusT < 4) return;      // först när det har varit så en stund
+  var ner = l < ljusVisat; ljusVisat = l; ljusT = tid;
+  toast(ner ? (l === 2 ? 'At this speed you will not arrive in the dark. They will have time to wake.' : l === 1 ? 'At this speed it gets light before you arrive. They will see you coming.' : 'At this speed it is full daylight when you come. No surprise left.') : (l === 3 ? 'You are catching up. Now you will arrive in the dark.' : 'You are making up time. They get less time to wake.'), ner ? 'onodig' : 'bra');
+}
 function hud() {
-  if (!S) return;
+  if (!S) return; ljusKoll();
   var eta = MK.eta(S), f = MK.forsening(S);
   var st = ov ? 0 : MK.stadTid(stad.klar) - MK.STADFRI, lang = S.stracka || MK.STRACKA;
   $('mk-klocka').textContent = MK.klocka(lage === 'spel' ? S.t : lage === 'stad' ? st : Math.max(0, st), S.bas);
-  $('mk-eta').textContent = lage === 'spel' ? 'Arrival ≈ ' + (eta > 600 ? '—' : MK.klocka(eta, S.bas)) : ov ? 'Trial run across the bay' : st > 0 ? 'The fleet cast off at 02.00' : 'Departure 02.00';
+  $('mk-eta').textContent = lage === 'spel' ? 'Arrival ≈ ' + (eta > 600 ? '—' : MK.klocka(eta, S.bas)) + (ov || eta > 600 ? '' : LJUS[ljusNu(eta)]) : ov ? 'Trial run across the bay' : st > 0 ? 'The fleet cast off at 02.00' : 'Departure 02.00';
   if (lage !== 'spel') { $('mk-eta').className = st > 0 ? 'gul' : ''; $('mk-forsen').textContent = ''; $('mk-farg').style.width = '0%'; $('mk-ljudtext').innerHTML = ''; return; }
   $('mk-eta').className = ov ? (eta <= lang + 4 ? 'gron' : eta <= lang + 11 ? 'gul' : 'rod') : eta <= 180 ? 'gron' : eta <= 240 ? 'gul' : 'rod';
   $('mk-forsen').textContent = f > 1 ? 'Delayed ' + Math.round(f) + ' min' + (!ov && f > MK.LAMNAS - 20 ? ' · Meza impatient!' : '') : 'On time';
@@ -214,7 +222,9 @@ function slut() {
     b.typ === 'lamnad' ? 'The Yberá lay still too long. Commodore Meza carried on with the other eight steamers, just as in reality. The fleet arrived in full daylight, and fire was opened at 9.25.' :
     'The Yberá and the fleet reach Riachuelo ' + b.ankomst + '. ' + (b.overraskning === 3 ? 'It is still dark. The Brazilian crews are asleep, and the ships lie with banked fires. Boarding is possible.' : b.overraskning === 2 ? 'Dawn has not yet come. The Brazilians have just begun to wake, but the boilers are cold.' : b.overraskning === 1 ? 'It is growing light. The Brazilians see you coming and run to the ships.' : 'It is full daylight. No surprise, just as in reality.');
   var s = b.stat, snitt = s.sekunderTillFix.length ? Math.round(s.sekunderTillFix.reduce(function (a, c) { return a + c; }, 0) / s.sekunderTillFix.length) : 0;
-  $('mk-res').innerHTML = '<div class="mh-dag">Riachuelo, part 1: The engine room</div><h2 class="m-' + g + '" style="border:0;font-size:28px">' + FT.GRAD[g] + '</h2><p class="mh-text">' + text + '</p>' +
+  var gav = ['The Yberá is not with you, so you are eight steamers against nine. The enemy has steam up and the guns loaded when you come.', 'The Yberá is with you. The enemy sees you coming and has steam up after about two minutes.', 'The Yberá is with you. The enemy is at anchor and needs about six minutes to raise steam.', 'The Yberá is with you. The enemy is asleep and needs about eight minutes to raise steam. Until then they lie still.'][b.typ === 'framme' ? b.overraskning : 0];
+  if (b.typ === 'framme' && !b.overraskning) gav = 'The Yberá is with you, but the enemy has steam up and the guns loaded when you come.';
+  $('mk-res').innerHTML = '<div class="mh-dag">Riachuelo, part 1: The engine room</div><h2 class="m-' + g + '" style="border:0;font-size:28px">' + FT.GRAD[g] + '</h2><p class="mh-text">' + text + '</p><div class="sj-natt ' + (b.overraskning >= 2 ? 'gron' : b.overraskning ? '' : 'rod') + '"><b>What it means in the battle</b><p>' + gav + '</p></div>' +
     '<p class="m-liten">Faults that arose: ' + s.fel + ' · correctly fixed: ' + s.ratt + (s.ratt ? ' · on average after ' + snitt + (+snitt === 1 ? ' minute' : ' minutes') : '') + ' · unnecessary actions: ' + s.fel_atgard + '.</p>' +
     '<p class="m-liten">Cleared before departure: ' + MK.stadTal(stad.klar) + ' of 8' + (S.sen ? ' · departure ' + MK.klocka(S.sen) : '') + (s.stok || s.letat ? ' · what was left lying caused trouble ' + (s.stok + s.letat === 1 ? 'once' : s.stok + s.letat + ' times') + ' during the night' : MK.stadTal(stad.klar) < 8 ? '' : ' · nothing was in the way during the night') + '.</p>' +
     '<p class="m-liten">Arrival by 05.00 gives full surprise, by 06.00 good, by 07.15 slight. In reality the Yberá\'s engine broke down and fire was not opened until 9.25. In part 2 you steer the fleet through the bends of the river, and the time you lose there is added.</p>' +

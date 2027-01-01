@@ -138,12 +138,20 @@ MU.steg = function (dt) {
 function toast(text, typ) { var t = $('mk-toast'); t.textContent = text; t.className = 'pa ' + (typ || ''); clearTimeout(toastT); toastT = setTimeout(function () { t.className = ''; }, 4200); }
 
 // ═════════ Panel och HUD ═════════
+// Ljuset när flottan kommer fram är det som avgör slaget. Det står efter klockslaget, och ändras det säger mannen vid luckan till.
+var LJUS = [', de día', ', al clarear', ', antes del alba', ', a oscuras'], ljusVisat = null, ljusT = 0;
+function ljusNu(eta) { return eta <= 180 ? 3 : eta <= 240 ? 2 : eta <= 315 ? 1 : 0; }
+function ljusKoll() {
+  if (ov || lage !== 'spel' || S.over) { ljusVisat = null; return; } var e = MK.eta(S), l = ljusNu(e); if (ljusVisat == null) { ljusVisat = l; return; } if (l === ljusVisat) { ljusT = tid; return; } if (tid - ljusT < 4) return;      // först när det har varit så en stund
+  var ner = l < ljusVisat; ljusVisat = l; ljusT = tid;
+  toast(ner ? (l === 2 ? 'A esta velocidad no llegan de noche. Les dará tiempo de despertar.' : l === 1 ? 'A esta velocidad clarea antes de que lleguen. Los verán venir.' : 'A esta velocidad es pleno día cuando lleguen. No queda sorpresa.') : (l === 3 ? 'Están recuperando. Ahora llegan a oscuras.' : 'Están recuperando tiempo. Ellos tendrán menos para despertar.'), ner ? 'onodig' : 'bra');
+}
 function hud() {
-  if (!S) return;
+  if (!S) return; ljusKoll();
   var eta = MK.eta(S), f = MK.forsening(S);
   var st = ov ? 0 : MK.stadTid(stad.klar) - MK.STADFRI, lang = S.stracka || MK.STRACKA;
   $('mk-klocka').textContent = MK.klocka(lage === 'spel' ? S.t : lage === 'stad' ? st : Math.max(0, st), S.bas);
-  $('mk-eta').textContent = lage === 'spel' ? 'Llegada ≈ ' + (eta > 600 ? '—' : MK.klocka(eta, S.bas)) : ov ? 'Viaje de prueba por la bahía' : st > 0 ? 'La escuadra zarpó a las 2.00' : 'Salida 2.00';
+  $('mk-eta').textContent = lage === 'spel' ? 'Llegada ≈ ' + (eta > 600 ? '—' : MK.klocka(eta, S.bas)) + (ov || eta > 600 ? '' : LJUS[ljusNu(eta)]) : ov ? 'Viaje de prueba por la bahía' : st > 0 ? 'La escuadra zarpó a las 2.00' : 'Salida 2.00';
   if (lage !== 'spel') { $('mk-eta').className = st > 0 ? 'gul' : ''; $('mk-forsen').textContent = ''; $('mk-farg').style.width = '0%'; $('mk-ljudtext').innerHTML = ''; return; }
   $('mk-eta').className = ov ? (eta <= lang + 4 ? 'gron' : eta <= lang + 11 ? 'gul' : 'rod') : eta <= 180 ? 'gron' : eta <= 240 ? 'gul' : 'rod';
   $('mk-forsen').textContent = f > 1 ? 'Con retraso ' + Math.round(f) + ' min' + (!ov && f > MK.LAMNAS - 20 ? ' · ¡Meza está impaciente!' : '') : 'A tiempo';
@@ -214,7 +222,9 @@ function slut() {
     b.typ === 'lamnad' ? 'El Yberá estuvo parado demasiado tiempo. El comandante Meza siguió con los otros ocho vapores, igual que en la realidad. La escuadra llegó a plena luz del día, y el fuego se abrió a las 9.25.' :
     'El Yberá y la escuadra llegan al Riachuelo ' + b.ankomst + '. ' + (b.overraskning === 3 ? 'Todavía está oscuro. Las tripulaciones brasileñas duermen, y los buques tienen los fuegos cubiertos. El abordaje es posible.' : b.overraskning === 2 ? 'Todavía no amanece. Los brasileños recién empiezan a despertar, pero las calderas están frías.' : b.overraskning === 1 ? 'Está aclarando. Los brasileños los ven llegar y corren a los buques.' : 'Es pleno día. Ninguna sorpresa, igual que en la realidad.');
   var s = b.stat, snitt = s.sekunderTillFix.length ? Math.round(s.sekunderTillFix.reduce(function (a, c) { return a + c; }, 0) / s.sekunderTillFix.length) : 0;
-  $('mk-res').innerHTML = '<div class="mh-dag">Riachuelo, parte 1: La sala de máquinas</div><h2 class="m-' + g + '" style="border:0;font-size:28px">' + FT.GRAD[g] + '</h2><p class="mh-text">' + text + '</p>' +
+  var gav = ['El Yberá no está, así que son ocho vapores contra nueve. El enemigo tiene vapor y los cañones cargados cuando llegan.', 'El Yberá está con ustedes. El enemigo los ve venir y tiene vapor en unos dos minutos.', 'El Yberá está con ustedes. El enemigo está fondeado y necesita unos seis minutos para levantar vapor.', 'El Yberá está con ustedes. El enemigo duerme y necesita unos ocho minutos para levantar vapor. Hasta entonces no se mueve.'][b.typ === 'framme' ? b.overraskning : 0];
+  if (b.typ === 'framme' && !b.overraskning) gav = 'El Yberá está con ustedes, pero el enemigo tiene vapor y los cañones cargados cuando llegan.';
+  $('mk-res').innerHTML = '<div class="mh-dag">Riachuelo, parte 1: La sala de máquinas</div><h2 class="m-' + g + '" style="border:0;font-size:28px">' + FT.GRAD[g] + '</h2><p class="mh-text">' + text + '</p><div class="sj-natt ' + (b.overraskning >= 2 ? 'gron' : b.overraskning ? '' : 'rod') + '"><b>Lo que significa en la batalla</b><p>' + gav + '</p></div>' +
     '<p class="m-liten">Fallas que hubo: ' + s.fel + ' · bien arregladas: ' + s.ratt + (s.ratt ? ' · en promedio a los ' + snitt + (+snitt === 1 ? ' minuto' : ' minutos') : '') + ' · arreglos innecesarios: ' + s.fel_atgard + '.</p>' +
     '<p class="m-liten">Ordenado antes de zarpar: ' + MK.stadTal(stad.klar) + ' de 8' + (S.sen ? ' · salida ' + MK.klocka(S.sen) : '') + (s.stok || s.letat ? ' · lo que quedó tirado causó problemas ' + (s.stok + s.letat === 1 ? 'una vez' : s.stok + s.letat + ' veces') + ' durante la noche' : MK.stadTal(stad.klar) < 8 ? '' : ' · nada estorbó durante la noche') + '.</p>' +
     '<p class="m-liten">Llegar a más tardar a las 5.00 da sorpresa completa, a las 6.00 buena, a las 7.15 poca. En la realidad la máquina del Yberá se rompió y el fuego se abrió recién a las 9.25. En la parte 2 gobiernas la escuadra por las curvas del río, y el tiempo que pierdan ahí se suma.</p>' +
