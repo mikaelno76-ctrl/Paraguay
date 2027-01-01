@@ -124,14 +124,14 @@ function overrText(o) {
   return ['Es pleno día, igual que en 1865. La escuadra brasileña está lista, con gente en los cañones y vapor en las calderas.',
     'Aclara. Los brasileños los han visto venir, y los fogoneros echan leña bajo las calderas. En un rato levan anclas.',
     'El amanecer todavía no llegó. Las tripulaciones acaban de despertarse y subir a bordo, pero las calderas están frías. Pasarán varios minutos antes de que los buques puedan moverse.',
-    'Todavía está oscuro. La mayoría de los marineros brasileños duerme en el campamento junto al Riachuelo, los buques están fondeados con solo guardias a bordo, y las calderas están frías. Tardarán mucho en poder levar anclas.'][B.overr];
+    'Todavía está oscuro. Las tripulaciones brasileñas duermen a bordo, los fuegos de las calderas están cubiertos, y una partida de leña está en tierra, del lado del Chaco. Tardarán mucho en poder levar anclas.'][B.overr];
 }
 // Läget i ord, under kartan
 function lagetText() {
   var skadade = B.skepp.filter(function (s) { return s.sida === 'py' && (s.dmg.fart + s.dmg.eld + s.dmg.man) > 0.05; }).map(function (s) { return s.namn; });
   var kalla = B.kalla === 'resa' ? 'La situación viene del viaje río abajo.' : B.kalla === 'del1' ? 'No jugaste el viaje, así que la situación se basa en la sala de máquinas.' : 'No jugaste las partes 1 y 2, así que la batalla empieza al amanecer con poca sorpresa.';
   return '<ul><li><b>Su escuadra:</b> ' + B.skepp.filter(function (s) { return s.sida === 'py'; }).length + ' vapores' + (skadade.length ? ', dañados entre ellos: ' + skadade.join(', ') : ', todos enteros') + '. ' + B.chator.length + ' chatas cañoneras fondeadas como baterías flotantes' + (B.pramarFran2 ? ' (' + B.pramarFran2 + ' perdidas en el camino)' : '') + '. Hay tropas de costa con cañones en la punta, más abajo del fondeadero.</li>' +
-    '<li><b>El enemigo:</b> nueve buques brasileños al mando de Barroso, con la fragata Amazonas como buque insignia, fondeados a lo largo de la orilla oriental.</li>' +
+    '<li><b>El enemigo:</b> nueve buques brasileños al mando de Barroso, con la fragata Amazonas como buque insignia, fondeados a lo largo de la orilla occidental, del lado del Chaco.</li>' +
     '<li><b>Tú gobiernas el Tacuarí</b> con timón y telégrafo, y disparas las andanadas cuando el enemigo está dentro del arco verde. Si te acercas a un buque brasileño a velocidad moderada aparece el botón Abordar, y tus soldados lanzan los garfios.</li>' +
     '<li><b>El cañón:</b> más o menos cada tres minutos apuntas tú mismo un cañón. Cuanto mejor aciertes, más juntas caerán las andanadas del Tacuarí y las balas de toda la escuadra hasta la próxima vez.</li></ul>' +
     '<p class="m-liten">' + kalla + ' En la realidad la escuadra llegó a plena luz del día. El Amazonas embistió al Paraguarí, al Marqués de Olinda, al Salto Oriental y a una chata, y el Paraguay perdió cuatro vapores. El Brasil perdió el Jequitinhonha, que encalló.</p>';
@@ -273,10 +273,15 @@ function byggTerrang() {
   trad.forEach(function (t) { g.fillStyle = 'rgba(15,20,8,0.45)'; g.beginPath(); g.arc(t[0] + 3, t[1] + 3, t[2], 0, 7); g.fill(); });
   trad.forEach(function (t) { if (t[3] < 0.1) { g.strokeStyle = '#4f6a2c'; g.lineWidth = 1.5; for (var a3 = 0; a3 < 7; a3++) { var an = a3 * 0.9 + t[0]; g.beginPath(); g.moveTo(t[0], t[1]); g.lineTo(t[0] + Math.cos(an) * t[2] * 1.3, t[1] + Math.sin(an) * t[2] * 1.3); g.stroke(); } return; } g.fillStyle = 'rgb(' + (32 + (t[3] * 18 | 0)) + ',' + (50 + (t[3] * 40 | 0)) + ',' + (22 + (t[3] * 10 | 0)) + ')'; g.beginPath(); g.arc(t[0], t[1], t[2], 0, 7); g.fill(); g.fillStyle = 'rgba(140,170,90,0.18)'; g.beginPath(); g.arc(t[0] - t[2] * 0.3, t[1] - t[2] * 0.3, t[2] * 0.55, 0, 7); g.fill(); });
   var ljus = [];
-  // brasilianska lägret: tält och lägereldar på östra stranden
+  // på den västra stranden, Chacosidan, där den brasilianska eskadern ligger
   if (K.bukt) { stadBukt(g, r, K); return { cv: cv, PX: PX, ljus: ljus }; }
-  for (i = 0; i < 70; i++) { var lx = 1200 + r() * 620, sp = S.stranden(lx, -1, 25 + r() * 80); if (S.frihet(sp.x, sp.y).d > -10) continue; g.save(); g.translate(sp.x, sp.y); g.rotate((r() - 0.5) * 0.4); g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(-4, -3, 10, 8); g.fillStyle = '#d9d2bd'; g.beginPath(); g.moveTo(-5, 3); g.lineTo(0, -5); g.lineTo(5, 3); g.closePath(); g.fill(); g.fillStyle = '#b8b09a'; g.fillRect(-0.5, -5, 1, 8); g.restore(); if (r() < 0.18) ljus.push([sp.x, sp.y + 8, 0.7, 'eld']); }
-  for (i = 0; i < 10; i++) { var bx = 1240 + i * 55, bs = S.stranden(bx, -1, -6); g.save(); g.translate(bs.x, bs.y); g.rotate(0.2); g.fillStyle = '#5b4126'; g.beginPath(); g.ellipse(0, 0, 6, 2, 0, 0, 7); g.fill(); g.restore(); }
+  // en vedpatrull i land: några eldar, travar av kapad ved, och båtarna som rodde dit dem. Besättningarna sover ombord.
+  for (i = 0; i < 4; i++) {
+    var lx = 1260 + i * 130 + r() * 50, sp = S.stranden(lx, 1, 26 + r() * 20), v0; g.fillStyle = 'rgba(96,84,52,.55)'; g.beginPath(); g.ellipse(sp.x, sp.y + 4, 34, 15, 0, 0, 7); g.fill();
+    for (v0 = 0; v0 < 3; v0++) { var tx = sp.x - 20 + v0 * 15, ty = sp.y + 9 + (v0 % 2) * 4; g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(tx - 5, ty + 2, 12, 4); g.fillStyle = '#7a5632'; g.fillRect(tx - 6, ty - 3, 12, 6); g.fillStyle = '#c79a62'; for (var kl = 0; kl < 4; kl++) { g.beginPath(); g.arc(tx - 4.4 + kl * 3, ty, 1.15, 0, 7); g.fill(); } }
+    for (v0 = 0; v0 < 5; v0++) { g.fillStyle = '#20242c'; g.beginPath(); g.arc(sp.x + 6 + r() * 20, sp.y - 2 + r() * 8, 1.7, 0, 7); g.fill(); }
+    ljus.push([sp.x - 2, sp.y, 0.7, 'eld']); var bs = S.stranden(lx - 16, 1, -6); g.save(); g.translate(bs.x, bs.y); g.rotate(0.2); g.fillStyle = '#5b4126'; g.beginPath(); g.ellipse(0, 0, 7, 2.3, 0, 0, 7); g.fill(); g.restore();
+  }
   // strandtrupperna vid udden
   var bat = []; for (i = 0; i < 4; i++) { var sp2 = S.stranden(K.batteri.x - 60 + i * 45, -1, 22); bat.push(sp2); g.fillStyle = '#7a5a3a'; g.beginPath(); g.ellipse(sp2.x, sp2.y + 6, 20, 6, 0, 0, 7); g.fill(); g.fillStyle = '#5a4028'; g.beginPath(); g.ellipse(sp2.x, sp2.y + 8, 18, 3, 0, 0, 7); g.fill(); g.fillStyle = '#1a1a1a'; for (var gk = -10; gk <= 10; gk += 5) { g.beginPath(); g.arc(sp2.x + gk, sp2.y + 3, 1.5, 0, 7); g.fill(); } }
   var fl = bat[1]; g.strokeStyle = '#5a4028'; g.lineWidth = 1; g.beginPath(); g.moveTo(fl.x, fl.y - 2); g.lineTo(fl.x, fl.y - 18); g.stroke(); g.fillStyle = '#d52b1e'; g.fillRect(fl.x, fl.y - 18, 10, 2.2); g.fillStyle = '#fff'; g.fillRect(fl.x, fl.y - 15.8, 10, 2.2); g.fillStyle = '#0038a8'; g.fillRect(fl.x, fl.y - 13.6, 10, 2.2);
@@ -392,7 +397,7 @@ function pil(x0, y0, x1, y1, boj, farg, tjock, spets) {
 function ritaPlan() {
   var g = c, z = cam.z, K = S.KARTA, b = K.box, liten = z < 0.5, kl = 'italic ' + (liten ? 12 : 15) + 'px Georgia, serif', lf = 'rgba(240,230,196,.95)', p, i;
   // platserna
-  if (!liten) { var ra = S.stranden(K.riachuelo.x, -1, 190); p = W(ra.x + 75, ra.y); skrift('Riachuelo', p[0], p[1], kl, '#bfe0e6'); }
+  if (!liten) { var ra = S.stranden(K.riachuelo.x, -1, 190); p = W(ra.x + 75, ra.y); skrift('Riachuelo', p[0], p[1], kl, '#bfe0e6'); if (!K.bukt) { var ch0 = S.stranden(820, 1, 60); p = W(ch0.x, ch0.y); skrift('Chaco', p[0], p[1], kl, '#d8cfa4'); } }
   p = W(1130, b.y0 + 60); if (!liten) skrift('Campamento brasileño', p[0], p[1], kl, lf);
   K.oar.forEach(function (o) { p = W(o.x, o.y); skrift(o.namn, p[0], p[1] + 4, kl, lf); });
   K.sand.forEach(function (o) { p = W(o.x, o.y); skrift('Banco de arena', p[0], p[1] + (liten ? 16 : 30), kl, '#f2dca0'); });
@@ -465,7 +470,7 @@ function tillKanonen(m) {
   var t = S.spelare(B), Kn = FT.SjoKanon; if (!Kn || !t || !m) return; var dx = m.x - t.x, dy = m.y - t.y, d = Math.hypot(dx, dy) || 1, hx = -dy / d, hy = dx / d;      // h: åt höger i bilden
   var k = Math.cos(m.h) * hx + Math.sin(m.h) * hy, v = ((m.vx || 0) - (t.vx || 0)) * hx + ((m.vy || 0) - (t.vy || 0)) * hy; if (Math.abs(v) < 0.5) v = v < 0 ? -0.5 : 0.5;
   klocka(2, 0);
-  Kn.oppna({ avst: d, L: m.f.L * Math.max(0.74, Math.abs(k)), v: v, stav: k < 0 ? -1 : 1, skada: t.dmg.eld, seed: TEST ? 7 : undefined, namn: m.namn, f: m.f, hp: m.hp, hpNu: function () { return m.hp; }, ankrad: m.ankrad, ljus: B.ljus, dimma: B.dimma, ost: dy < 0, lager: dy < 0 && m.x > 1000 && m.x < 1950,
+  Kn.oppna({ avst: d, L: m.f.L * Math.max(0.74, Math.abs(k)), v: v, stav: k < 0 ? -1 : 1, skada: t.dmg.eld, seed: TEST ? 7 : undefined, namn: m.namn, f: m.f, hp: m.hp, hpNu: function () { return m.hp; }, ankrad: m.ankrad, ljus: B.ljus, dimma: B.dimma, ost: dy < 0, lager: dy > 0 && m.x > 1000 && m.x < 1950,
     kanon: function () { kanonljud(t.x, t.y, 1, true); }, plask: function () { plaskljud(t.x, t.y); }, krasch: function () { kraschljud(t.x, t.y, 0.8); },
     traff: function (b) { S.kanonTraff(B, m, b.s, b.q); return !S.aktiv(m); },
     vinst: function (s) { var gm = B.sikte; S.sattSikte(B, s); var r = S.siktVinst(B); B.sikte = gm; return r; },

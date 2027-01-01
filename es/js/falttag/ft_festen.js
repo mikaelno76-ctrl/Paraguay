@@ -113,7 +113,7 @@ Mo.spel.festen = function (opt) {
     if (b.kvar > 0) rader.push(b.kvar.toLocaleString('sv-SE').replace(/\u00a0/g, ' ') + ' quedaron en la fortaleza cuando los sitiadores pasaron la muralla. Se rindieron sin combatir.');
     rader.push(b.fram >= b.over && b.over > 0 ? 'Todos los que cruzaron atravesaron los esteros del Chaco antes de que se cerrara el camino.' : b.fram.toLocaleString('sv-SE').replace(/\u00a0/g, ' ') + ' de ellos atravesaron los esteros del Chaco hasta el ejército. Para los demás la ventaja fue demasiado corta.');
     if (b.over - b.fram > 0) rader.push('Termina en calma. En Isla Poí, una franja de tierra seca en el estero, los últimos quedan bajo el fuego de las cañoneras, sin comida y sin pólvora. Un capellán brasileño vadea hasta ellos con una cruz en la mano y les pide que se entreguen. Les dan pan, y nadie los toca.');
-    rader.push('En la realidad, los últimos cruzaron el río el veinticuatro de julio sin que los sitiadores notaran nada. El cinco de agosto, el coronel Martínez se rindió en Laguna Verá con algo más de mil trescientos hombres, mujeres y niños. El mariscal lo llamó traición, y fue la esposa del coronel quien pagó por ello.');
+    rader.push('En la realidad, los últimos cruzaron el río el veinticuatro de julio sin que los sitiadores notaran nada. El cinco de agosto, el coronel Martínez se rindió en Laguna Verá con algo más de mil trescientos hombres, y con mujeres y niños. El mariscal lo llamó traición, y fue la esposa del coronel quien pagó por ello.');
     panel.innerHTML = '';
     M.klar({ grad: b.grad, rubrik: b.grad === 'nederlag' ? 'Se descubrió el engaño' : b.over >= b.alla ? 'Una fortaleza vacía' : 'La fiesta que no existió', rader: rader, data: { over: b.over, alla: b.alla, fram: b.fram } });
   }

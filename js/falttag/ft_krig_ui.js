@@ -161,7 +161,7 @@ function berRad(id) { return FT.TAL && FT.TAL.rad ? FT.TAL.rad(id) : null; }
 function berFor(nodId, grad) {
   var r = grad ? berRad('ber_' + nodId + '_' + grad) || (grad !== 'nederlag' ? berRad('ber_' + nodId + '_seger') : null) : null, h = berRad('ber_' + nodId + '_hist');
   r = r || berRad('ber_' + nodId + '_alla');
-  return r || h ? { ber: r, hist: h } : null;
+  return r || h ? { ber: r, hist: h, mer: berRad('ber_' + nodId + '_mer') } : null;
 }
 U.berattare = berFor;
 function mellanEfter(nod, grad) {
@@ -170,14 +170,16 @@ function mellanEfter(nod, grad) {
   var b = berFor(nod.id, grad);
   if (b) mellan = { nod: nod.id, grad: grad || null, b: b, not: (S.senast || []).slice() };
 }
-function mellanIds() { return mellan ? [mellan.b.ber, mellan.b.hist].filter(Boolean).map(function (r) { return r.id; }) : []; }
+function mellanIds() { return mellan ? [mellan.b.ber, mellan.b.hist, mellan.b.mer].filter(Boolean).map(function (r) { return r.id; }) : []; }
 function mellanTal() { if (mellan && FT.Tal && !TEST) FT.Tal.foljd(mellanIds().filter(FT.Tal.finnsNu)); }
+function histRuta(r, hyp) { return r ? '<div class="kr-hist"><div class="kr-etik">' + esc(r.rubrik || (hyp ? 'I verkligheten' : 'Så gick det i verkligheten')) + '</div><p>' + esc(r.text) + '</p></div>' : ''; }
 function ritaMellan() {
   var e = $('kr-nu'), inf = K.info(mellan.nod), n = K.nod(mellan.nod), b = mellan.b, h;
   h = '<div class="kr-etik">Berättaren' + (inf.datum ? ' · ' + esc(inf.datum) : '') + '</div><h2>' + esc(inf.namn) + (mellan.grad ? ' <span class="medalj m-' + mellan.grad + '">' + K.GRAD[mellan.grad] + '</span>' : '') + '</h2>';
   if (b.ber) h += '<p class="kr-ber">' + esc(b.ber.text) + '</p>';
   mellan.not.forEach(function (r) { h += '<div class="kr-notis">' + esc(r) + '</div>'; });
-  if (b.hist) h += '<div class="kr-hist"><div class="kr-etik">' + (n && n.hyp ? 'I verkligheten' : 'Så gick det i verkligheten') + '</div><p>' + esc(b.hist.text) + '</p></div>';
+  if (b.hist) h += histRuta(b.hist, n && n.hyp);
+  if (b.mer) h += histRuta(b.mer);
   h += '<button class="tal-knapp" data-kr="ber-las" style="display:none">🔊 Läs upp</button><button class="knapp gron" data-kr="ber-vidare">Vidare ›</button>';
   e.innerHTML = h;
   var ids = mellanIds();
@@ -206,7 +208,7 @@ function synka(sek, oppen) {
 }
 function ritaKarta(in0) {
   var k = kartan(); if (!k) return;
-  var id = visadNod().id;
+  var id = visadNod().id; if (mellan && FT.Lagekarta.EFTER['efter_' + id]) id = 'efter_' + id;
   k.lugn(lugnt()); k.storlek();
   if (in0) { synka(0, true); k.visa(id, lugnt() ? { direkt: true } : kartNod == null ? { hela: true } : {}); }
   else if (kartNod !== id) k.visa(id, lugnt() ? { direkt: true } : {});
@@ -710,6 +712,11 @@ function slutSkarm(typ, s) {
   if (tidigt) h += ['Vad om. I februari 1867 går de allierade in i Asunción. Kriget tog slut tre år tidigare än i historien, och det tog slut med ett nederlag.', 'Fler fick leva. Pojkarna som i historien stod på slätten vid Acosta Ñu gick aldrig dit. Men skulden, gränserna och de främmande soldaterna på gatorna kom ändå, bara tidigare.', 'Ingen vet vad landet hade blivit om någon hade frågat folket i tid.'].map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join('');
   ids.forEach(function (id) { h += styckaUpp(talText(id)).map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join(''); });
   h += pris;
+  // Hur det gick i verkligheten: efter det historiska slutet, och efter ett mildare, står det öppet. Efter de andra sluten får den som vill fälla ut det.
+  if (typ !== 'dolt' && s) {
+    var sist = S.logg.filter(function (l) { return l.id; }).pop(), sf = sist ? berFor(sist.id, sist.grad) : null, sn = sist && K.nod(sist.id), facit = (sf && sf.hist && !tidigt ? histRuta(sf.hist, sn && sn.hyp) : '') + ((!sf || !sf.hist || sist.id.indexOf('cerro') < 0) ? histRuta(berRad('ber_cerro_hist')) : '') + histRuta(berRad('slut_efterat')) + histRuta(berRad('slut_brasilien'));
+    if (typ === 'historia' && !tidigt) h += facit + '<p class="kr-slutp" style="font-style:italic">' + esc(talText('slut_dolores')) + '</p>'; else h += '<details class="kr-facitlada"><summary>Hur gick det i verkligheten?</summary>' + facit + '</details>';
+  }
   var stn = typ === 'dolt' ? null : typ, flicka = typ === 'mildare' && !!(s && s.sjukhus);          // flickan från Piribebuy står på perrongen
   if (exil && FT.Krita) { stn = 'exil'; h += '<div class="kt-slutbild" id="sl-station"></div>'; }
   else if (stn && FT.Krita) { ids.push('slut_station_' + stn); if (flicka) ids.push('slut_station_flickan'); h += '<div class="kt-slutbild" id="sl-station"></div>'; }

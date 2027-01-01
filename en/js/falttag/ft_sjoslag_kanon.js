@@ -65,7 +65,7 @@ function storlek() {
   var andel = klamp(0.64 * Math.sqrt(250 / k.d), 0.42, 0.72); PR = Math.min(W * andel / (k.L / k.d), hor * 0.74 / (K.streck(k.d) + 0.012));
   strand = null;
 }
-// o: { avst, L, v, stav, skada, namn, f (fartygets data), hp, ljus, dimma, ost (stranden bakom är den östra), lager (tälten syns), flagga: text, forra, seed,
+// o: { avst, L, v, stav, skada, namn, f (fartygets data), hp, ljus, dimma, ost (stranden bakom är den östra), lager (vedpatrullen syns), flagga: text, forra, seed,
 //      kanon(), plask(), krasch(), traff(bana) → true om hon sjunker, klar(resultat | null) }
 K.oppna = function (o) {
   O = o; k = K.nytt({ d: o.avst, L: o.L, v: o.v, stav: o.stav, skada: o.skada, seed: o.seed }); lage = 'l_start'; rok = []; stank = []; gnist = []; hal = []; rekyl = 0; skak = 0; blixt = 0; drag = null; tang = {}; rop = ''; fiendeT = 4;
@@ -152,7 +152,11 @@ function strandBild(F) {      // stranden bakom: trädridå i två lager, målad
   g.globalAlpha = 0.5; for (x = 0; x < B; x += 9) { h = Hh * (0.20 + 0.06 * Math.sin(x * 0.011) + 0.05 * r()); trad(x, Hh * 0.9, h, F.strand, false); }
   g.globalAlpha = 1; for (x = 0; x < B; x += 8) { h = Hh * (0.24 + 0.08 * Math.sin(x * 0.006 + 2) + 0.1 * r()); trad(x, Hh * 0.96, h, F.strand, r() < 0.07); }
   g.fillStyle = F.strand; g.fillRect(0, Hh * 0.9, B, Hh * 0.08); g.fillStyle = 'rgba(190,160,110,' + 0.5 * F.m + ')'; g.fillRect(0, Hh * 0.965, B, Hh * 0.035);
-  if (O.lager) for (i = 0; i < 26; i++) { x = B * 0.2 + r() * B * 0.5; h = Hh * 0.085; var y = Hh * 0.965; g.fillStyle = 'rgba(' + Math.round(226 * F.m) + ',' + Math.round(218 * F.m) + ',' + Math.round(196 * F.m) + ',1)'; g.beginPath(); g.moveTo(x - h, y); g.lineTo(x, y - h * 1.3); g.lineTo(x + h, y); g.closePath(); g.fill(); g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.moveTo(x, y - h * 1.3); g.lineTo(x + h, y); g.lineTo(x + h * 0.2, y); g.closePath(); g.fill(); if (F.natt > 0.2 && r() < 0.5) { g.fillStyle = 'rgba(255,170,80,.9)'; g.beginPath(); g.arc(x + h * 1.5, y - 2, 2, 0, 7); g.fill(); } }
+  if (O.lager) for (i = 0; i < 5; i++) {      // vedpatrullen: några travar och en eld
+    x = B * 0.16 + i * B * 0.15 + r() * B * 0.05; h = Hh * 0.045; var y = Hh * 0.965, tv; for (tv = 0; tv < 3; tv++) { g.fillStyle = 'rgba(' + Math.round(150 * F.m) + ',' + Math.round(108 * F.m) + ',' + Math.round(66 * F.m) + ',1)'; g.fillRect(x + tv * h * 2.3, y - h, h * 2, h); g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x + tv * h * 2.3, y - h * 0.3, h * 2, h * 0.3); }
+    g.fillStyle = 'rgba(20,20,24,.9)'; for (tv = 0; tv < 3; tv++) { g.fillRect(x - h * (1.4 + tv * 0.9), y - h * 1.5, h * 0.42, h * 1.5); g.beginPath(); g.arc(x - h * (1.19 + tv * 0.9), y - h * 1.7, h * 0.24, 0, 7); g.fill(); }
+    if (F.natt > 0.2 || i % 2) { g.fillStyle = 'rgba(255,170,80,.9)'; g.beginPath(); g.arc(x - h * 4, y - h * 0.4, Math.max(1.6, h * 0.3), 0, 7); g.fill(); }
+  }
   return cv;
 }
 // Ett brasilianskt örlogsfartyg från sidan. Mått i meter, stäven åt höger, vattenlinjen vid y = 0.

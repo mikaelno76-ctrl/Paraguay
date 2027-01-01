@@ -73,7 +73,7 @@ S.BETEENDE = ['bredsida', 'ramma', 'aentra', 'folj', 'skydda', 'avstand', 'retir
 S.KARTA = {
   pts: [[-500, 470], [0, 470], [600, 458], [1200, 452], [1700, 468], [2200, 505], [2800, 545], [3300, 560]],
   wp: [430, 430, 420, 400, 335, 300, 380, 400],      // avstånd till övre (östra) stranden
-  ws: [430, 430, 440, 450, 470, 480, 450, 440],      // avstånd till nedre (västra) stranden
+  ws: [430, 450, 505, 520, 500, 480, 450, 440],      // avstånd till nedre (västra) stranden, Chaco
   oar: [{ x: 1960, y: 650, rx: 285, ry: 118, rot: 0.05, namn: 'The island' }],
   sand: [{ x: 2140, y: 262, rx: 72, ry: 20, rot: 0.12 }],
   riachuelo: { x: 1540 },
@@ -155,6 +155,9 @@ function vatten(x, y, k) {
 S.vatten = vatten;
 function vidLat(xRef, lat) { var G = geo(), k = narmast(G, xRef, G.y[Math.round((xRef + 500) / DS)] || 470); return { x: G.x[k] + G.nx[k] * lat, y: G.y[k] + G.ny[k] * lat, k: k, h: Math.atan2(G.ty[k], G.tx[k]) }; }
 S.vidLat = vidLat;
+S.ANKARX = 1180;     // den främsta i linjen, mitt för bäckens mynning och uppströms
+S.ANKARE = 150;      // så långt från stranden ligger eskadern för ankar
+S.PRAM = 170;        // så långt öster om farledens mitt ligger pråmarna
 S.stranden = function (x, sida, extra) { var G = geo(), k = narmast(G, x, 470); var o = sida < 0 ? -(G.wp[k] + (extra || 0)) : G.ws[k] + (extra || 0); return { x: G.x[k] + G.nx[k] * o, y: G.y[k] + G.ny[k] * o, k: k }; };
 
 // ═════════ Nytt slag ═════════
@@ -176,26 +179,27 @@ S.nytt = function (opt) {
   var x = 380;
   ids.forEach(function (id, i) {
     var f = S.PY[id], dmg = resa && resa.skador && resa.skador[id] ? resa.skador[id] : { fart: 0, eld: 0, man: 0 };
-    var p = vidLat(x, (i % 2 ? 70 : -40));
+    var p = vidLat(x, (i % 2 ? -70 : 40));
     B.skepp.push(nyttSkepp(B, id, 'py', f, p.x, p.y, p.h, { fart: dmg.fart || 0, eld: dmg.eld || 0, man: dmg.man || 0 }, i === 0));
     x -= f.L + 32;
   });
-  // Brasilianska eskadern för ankar längs östra stranden
+  // Brasilianska eskadern för ankar längs den västra stranden, Chacosidan. Den låg i verkligheten drygt sju kilometer ovanför
+  // Riachuelo; kartan är hopdragen. På den östra stranden stod Bruguez med sina kanoner.
   var brIds = ['belmonte', 'jequitinhonha', 'amazonas', 'beberibe', 'parnaiba', 'ipiranga', 'araguari', 'iguatemi', 'mearim'];
   var besattning = [1, 0.8, 0.5, 0.28][overr], anga = [15, 140, 290, 470][overr];
   brIds.forEach(function (id, i) {
-    var f = S.BR[id], xx = 1180 + i * 75, k = narmast(G, xx, 450), lat = -(G.wp[k] - 85 - (i % 2) * 25), p = { x: G.x[k] + G.nx[k] * lat, y: G.y[k] + G.ny[k] * lat };
+    var f = S.BR[id], xx = S.ANKARX + i * 75, k = narmast(G, xx, 470), lat = G.ws[k] - S.ANKARE - (i % 2) * 25, p = { x: G.x[k] + G.nx[k] * lat, y: G.y[k] + G.ny[k] * lat };
     var sk = nyttSkepp(B, id, 'br', f, p.x, p.y, Math.atan2(-G.ty[k], -G.tx[k]), { fart: 0, eld: 0, man: 0 });
     sk.ankrad = true; sk.besattning = besattning; sk.angaTid = anga + r() * 80 + (id === 'amazonas' ? -20 : 0); sk.ord = 1; sk.v = 0;
     B.skepp.push(sk);
   });
   B.felnavigerar = 'jequitinhonha';    // den som i verkligheten gick på grund
-  // pråmarna ankras som flytande batterier på västra sidan
+  // pråmarna släpps mitt för eskadern och ligger som flytande batterier närmast den östra stranden
   var chator = resa && resa.chator ? resa.chator : null, cal = [80, 80, 68, 68, 68, 68, 68], ci = 0;
   var agare = chator ? Object.keys(chator) : ['paraguari', 'ygurei', 'olinda', 'salto', 'jejui', 'ypora', 'pirabebe'];
   agare.slice(0, 7).forEach(function (a) {
     var c = chator ? chator[a] : { hp: 1, sjunken: false };
-    if (!c.sjunken) { var p = vidLat(880 + ci * 62, 170 + (ci % 2) * 60); B.chator.push({ id: 'chata' + ci, agare: a, x: p.x, y: p.y, h: p.h + Math.PI, hp: c.hp != null ? c.hp : 1, cal: cal[ci], ladd: r() * 10, status: 'ok' }); }
+    if (!c.sjunken) { var p = vidLat(880 + ci * 62, -S.PRAM - (ci % 2) * 60); B.chator.push({ id: 'chata' + ci, agare: a, x: p.x, y: p.y, h: p.h + Math.PI, hp: c.hp != null ? c.hp : 1, cal: cal[ci], ladd: r() * 10, status: 'ok' }); }
     ci++;
   });
   B.pramarFran2 = ci - B.chator.length;
@@ -242,7 +246,13 @@ function rorelse(B, sk, dt) {
 }
 function loss(B, sk) {
   // backa ut från stranden: vänd bort och flytta ut till fritt vatten
-  for (var t = 0; t < 30; t++) { var fr = frihet(sk.x, sk.y, sk.k); if (fr.d > sk.f.B) break; var G = geo(), k = fr.k, lat = fr.lat, mot = lat < 0 ? 1 : -1; sk.x += G.nx[k] * mot * 4; sk.y += G.ny[k] * mot * 4; S.KARTA.oar.concat(S.KARTA.sand).forEach(function (o) { if (ellDist(o, sk.x, sk.y) < sk.f.B) { var dx = sk.x - o.x, dy = sk.y - o.y, l = Math.hypot(dx, dy) || 1; sk.x += dx / l * 4; sk.y += dy / l * 4; } }); }
+  var hinder = S.KARTA.oar.concat(S.KARTA.sand);
+  for (var t = 0; t < 30; t++) {
+    var fr = frihet(sk.x, sk.y, sk.k); if (fr.d > sk.f.B + 14) break;
+    var o = hinder.filter(function (q) { return ellDist(q, sk.x, sk.y) < sk.f.B + 14; })[0], G = geo(), k = fr.k, mot = fr.lat < 0 ? 1 : -1;
+    if (o) { var dx = sk.x - o.x, dy = sk.y - o.y, l = Math.hypot(dx, dy) || 1; sk.x += dx / l * 4 - G.tx[k] * 1.5; sk.y += dy / l * 4 - G.ty[k] * 1.5; if (!sk.spelare) sk.h = Math.atan2(dy / l - G.ty[k] * 0.8, dx / l - G.tx[k] * 0.8); }      // från ön: ut och uppströms, annars driver strömmen på den igen
+    else { var med = Math.cos(sk.h) * G.tx[k] + Math.sin(sk.h) * G.ty[k] >= 0 ? 0.7 : -0.7; sk.x += G.nx[k] * mot * 4; sk.y += G.ny[k] * mot * 4; if (!sk.spelare) sk.h = Math.atan2(G.ny[k] * mot + G.ty[k] * med, G.nx[k] * mot + G.tx[k] * med); }      // från stranden: snett ut, inte rakt in i den igen
+  }
   sk.v = 0;
 }
 function grund(B, sk, fart) {
@@ -454,7 +464,18 @@ function hitta(B, id) { for (var i = 0; i < B.skepp.length; i++) if (B.skepp[i].
 S.hitta = hitta;
 
 // ═════════ Styrning för datorns fartyg ═════════
+// Ligger ön mellan fartyget och målet? Ta vägen runt den närmaste änden i stället för rakt på.
+function runtOn(sk, mx, my) {
+  for (var i = 0; i < S.KARTA.oar.length; i++) {
+    var o = S.KARTA.oar[i], rx = o.rx + 55, ry = o.ry + 55, ax = (sk.x - o.x) / rx, ay = (sk.y - o.y) / ry, bx = (mx - o.x) / rx, by = (my - o.y) / ry, dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+    if (L2 < 1e-6) continue; var t = klamp(-(ax * dx + ay * dy) / L2, 0, 1); if (Math.hypot(ax + dx * t, ay + dy * t) >= 1) continue;
+    var sida = ay + by >= 0 ? 1 : -1, hx = ax < -0.75 ? -0.55 : ax > 0.75 ? 0.55 : klamp(ax + (bx > ax ? 0.7 : -0.7), -1.25, 1.25), px = o.x + hx * (o.rx + 30), py = o.y + sida * (o.ry + 95) * Math.sqrt(Math.max(0.35, 1 - hx * hx * 0.45));
+    return { x: px, y: py };
+  }
+  return null;
+}
 function styrMot(B, sk, mx, my, ord, undvikVanner) {
+  var om = runtOn(sk, mx, my); if (om) { mx = om.x; my = om.y; }
   var mh = Math.atan2(my - sk.y, mx - sk.x), d = Math.hypot(mx - sk.x, my - sk.y);
   // känselspröt: undvik land (längre fram ju fortare fartyget går)
   var bast = mh, bpo = -1e9, rakFara = false, ignorera = sk.id === B.felnavigerar && B.r() < 0.5, marg = sk.f.B + 16, lang = 1 + Math.max(0, sk.v - 2) * 0.25;

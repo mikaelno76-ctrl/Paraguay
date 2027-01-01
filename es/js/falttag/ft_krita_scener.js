@@ -301,13 +301,23 @@ Kr.PROLOG = function () {
       T.rita(1, G(30, floder), 1.4, D * 0.3, 1); T.rita(1, G(31, kusten), 1.8, D * 0.24, 1, { tyst: true });
       m.hav = T.sprite({ panel: 1, x: 0, y: 0, b: 1600, h: 1000, ox: 0, oy: 0, fro: 5, fart: 1.6, skarpa: 0.7, z: 0, n: 2, t0: D * 0.24, dur: D * 0.2, tyst: true, rita: function (P) { vagor(P, HAV); } });
       T.rita(1, G(33, function (P) { fonster(P, 1488, 236, 0.92); fonster(P, 1408, 446, 0.92); fonster(P, 1282, 640, 0.92); fonster(P, 1090, 846, 0.92); }), D * 0.3, D * 0.24);
-      m.br = elev(T, { x: 1168, y: 312, s: 1.14, fro: 51, har: 'kalufs', bred: 1.16, skjorta: 'gron', kors: true, min: 'sur', blick: [0.95, 0.2], t0: D * 0.4, dur: D * 0.27 });
-      m.ar = elev(T, { x: 468, y: 700, s: 1.14, fro: 52, har: 'sida', bred: 1.16, rand: 'bla', kors: true, min: 'sur', blick: [-0.95, 0.2], t0: D * 0.46, dur: D * 0.27, tyst: true });
+      m.br = elev(T, { x: 1168, y: 312, s: 1.14, fro: 51, har: 'kalufs', bred: 1.16, skjorta: 'gron', min: 'lugn', blick: [0.95, 0.2], t0: D * 0.4, dur: D * 0.27 });
+      m.ar = elev(T, { x: 468, y: 700, s: 1.14, fro: 52, har: 'sida', bred: 1.16, rand: 'bla', min: 'lugn', blick: [-0.95, 0.2], t0: D * 0.46, dur: D * 0.27, tyst: true });
       m.ur = elev(T, { x: 872, y: 846, s: 0.62, fro: 53, har: 'tofs', skjorta: 'gul', min: 'lugn', blick: [0, -0.6], t0: D * 0.6, dur: D * 0.2, tyst: true });
       m.bo = elev(T, { x: 372, y: 250, s: 0.6, a: 0.5, fro: 54, har: 'rak', min: 'lugn', t0: D * 0.66, dur: D * 0.2, tyst: true }); m.ch = elev(T, { x: 150, y: 470, s: 0.6, a: 0.5, fro: 55, har: 'krull', min: 'lugn', t0: D * 0.7, dur: D * 0.2, tyst: true });
       T.vid(D * 0.66, function () { m.bat = batPapper(T, 632, 800, 0.62, 10); m.bat2 = batPapper(T, 776, 150, 0.5, 5); m.bat3 = batPapper(T, 936, 838, 0.5, 0); });
       // de tål inte varandra: en blick, och så bort igen
-      T.vid(D * 0.84, function () { m.br.titta(m.ar.x, m.ar.y); m.ar.titta(m.br.x, m.br.y); m.br.min('arg'); m.ar.min('arg'); }); T.vid(D * 0.96, function () { m.br.blick = [0.95, 0.1]; m.ar.blick = [-0.95, 0.1]; m.br.min('sur'); m.ar.min('sur'); });
+      T.vid(D * 0.84, function () { m.br.titta(m.ar.x, m.ar.y); m.ar.titta(m.br.x, m.br.y); m.br.min('sur'); m.ar.min('sur'); }); T.vid(D * 0.96, function () { m.br.blick = [0.95, 0.1]; m.ar.blick = [-0.95, 0.1]; m.br.min('lugn'); m.ar.min('lugn'); });
+    } },
+    // Kejsardömets hus: ett ljust fönster åt framsidan, och på baksidan en dörr med bom och ansikten bakom gallret
+    { id: 'intro_03b', kam: { x: 1600 + 900, y: 10, b: 660, h: 450 }, kamP: { x: 1600 + 1062, y: 14, b: 430, h: 430 }, tid: 2.2, gor: function (T, D) {
+      m.br.blick = [0.7, 0.5];
+      m.hus = T.sprite({ panel: 1, x: 1364, y: 218, s: 0.62, b: 230, h: 170, ox: 115, oy: 150, skarpa: 1.3, fro: 57, fart: 2, z: 0, t0: 0.5, dur: D * 0.34, rita: function (P) {
+        P.farg('vit').bredd(4.6).tryck(0.82).poly([20, 150, 20, 74, 210, 74, 210, 150], true).poly([8, 76, 48, 30, 184, 30, 222, 76]); P.bredd(3).tryck(0.5).linje(28, 62, 202, 62).linje(38, 48, 194, 48);
+        P.farg('gul').bredd(3.4).tryck(0.8).poly([36, 92, 66, 92, 66, 120, 36, 120], true).linje(51, 92, 51, 120); P.farg('vit').bredd(3.6).tryck(0.76).poly([82, 150, 82, 98, 106, 98, 106, 150]);
+        P.bredd(4.2).tryck(0.86).poly([126, 92, 196, 92, 196, 130, 126, 130], true); } });
+      T.vid(D * 0.5, function () { m.galler = T.sprite({ panel: 1, x: 1392, y: 194, s: 0.62, b: 90, h: 56, ox: 45, oy: 28, skarpa: 1.3, fro: 58, fart: 2, z: 1, dur: D * 0.2, tyst: true, rita: function (P) {
+        P.farg('vit').bredd(3).tryck(0.74);[24, 46, 67].forEach(function (x, i) { P.ring(x, 26 + (i % 2) * 3, 8, 9); P.prick(x - 3, 25 + (i % 2) * 3, 1.7).prick(x + 3, 25 + (i % 2) * 3, 1.7); }); P.bredd(3.2).tryck(0.9); for (var i = 0; i < 6; i++) P.linje(14 + i * 12.5, 8, 14 + i * 12.5, 46); } }); });
     } },
     { id: 'intro_04', kam: { x: 1600 + 480, y: 60, b: 760, h: 480 }, kamP: { x: 1600 + 640, y: 90, b: 420, h: 420 }, tid: 2, gor: function (T, D) {
       m.pa = elev(T, { x: 852, y: 300, s: 0.8, fro: 56, har: 'rak', duk: 'rod', min: 'lugn', blick: [0, 0.7], t0: 0.6, dur: D * 0.16 });
@@ -410,7 +420,7 @@ Kr.PROLOG = function () {
     } },
     { id: 'intro_11', kam: { x: 1600 + 90, y: 20, b: 1470, h: 970 }, kamP: { x: 1600 + 330, y: 70, b: 900, h: 900 }, tid: 2.4, gor: function (T, D) {
       m.stilla = 1; if (m.gnista) m.gnista.slut = 1;
-      T.vid(D * 0.2, function () { [m.br, m.ar, m.ur, m.pa, m.bo, m.ch].forEach(function (e) { e.fast(); });[m.bat, m.bat2, m.bat3].forEach(function (b) { b && T.fast(b); }); });
+      T.vid(D * 0.2, function () { [m.br, m.ar, m.ur, m.pa, m.bo, m.ch].forEach(function (e) { e.fast(); });[m.bat, m.bat2, m.bat3, m.hus, m.galler].forEach(function (b) { b && T.fast(b); }); });
       T.svamp(1, [70, 90, 800, 110, 1530, 95, 1540, 280, 800, 290, 70, 270, 60, 470, 800, 480, 1540, 470, 1540, 670, 800, 670, 60, 660, 70, 860, 800, 880, 1520, 860], D * 0.2, D * 0.58, 235, { kraft: 1.25 });
       T.rita(1, G(140, floder), D * 0.8, D * 0.2, 1); T.rita(1, G(141, kusten), D * 0.8, D * 0.18, 1, { tyst: true });
     } },

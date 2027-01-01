@@ -61,7 +61,7 @@ Mo.spel.sjukhuset = function (opt) {
       { scen: 'kok', kam: 640, in: function () { S.kok = 'reser'; S.kt = 0; }, rader: ['reser'] },
       { scen: 'kok', kam: function () { return 660 + S.lyft * 150; }, in: function () { S.kok = 'lyft'; S.kt = 0; S.lyft = 0; }, rader: ['lyft1', 'lofte1', 'lofte2', 'lofte3', 'lyft2'] },
       { del: 'fange', scen: 'sal', kam: 660, in: function () { S.fange = 1; }, rader: ['fange1', 'fange2', 'fange3'] },
-      { scen: 'sal', kam: 660, in: function () { S.fange = 2; }, rader: ['fange4'] },
+      { scen: 'sal', kam: 660, in: function () { S.fange = 2; }, rader: ['fange4', 'fange5'] },
       { del: 'port', scen: 'port', in: function () { S.port = 0; S.rsteg = 0; S.sett = 0; S.sida = 0; }, rader: ['port1', 'alto'] },
       { scen: 'port', spel: 'rojas', instr: 'Eres Rojas. ' + HALL + ' para avanzar hacia ellos.' },
       { scen: 'port', in: function () { S.port = 1; S.rsteg = 1; }, rader: ['port2'] },
@@ -133,7 +133,7 @@ Mo.spel.sjukhuset = function (opt) {
     if (M.slut) return; glom(); tystna(); M.dom('');
     M.klar({ grad: 'seger', tyst: true, rubrik: 'Nadie se quedó atrás', igen: false, vanta: 900, data: { tystForst: S.tystForst, halkat: S.halkat }, rader: [
       S.tystForst ? 'La capitana Gómez vio al que callaba.' : 'El que callaba tuvo que esperar. Aun así salió adelante.',
-      'En la realidad, el hospital de Piribebuy ardió el 12 de agosto de 1869, con heridos adentro. En el Paraguay se cuenta que la orden la dio el conde d\'Eu. Historiadores brasileños sostienen que el fuego se extendió desde el combate.',
+      'En la realidad, el hospital de Piribebuy ardió el 12 de agosto de 1869, con heridos adentro. En el Paraguay se cuenta que la orden la dio el conde d\'Eu. Otros sostienen que el fuego vino del bombardeo, y también lo creyó un oficial del propio Paraguay.',
       'Esta noche nunca existió. Es el deseo del juego de cómo pudo haber sido.'] });
   }
 

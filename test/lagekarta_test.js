@@ -47,7 +47,7 @@ koll('varje ort ligger inom kartan och har ett namn', orter.filter(function (o) 
 
 console.log('Berättaren mellan uppdragen');
 var ber = T.rader.filter(function (r) { return /^ber_/.test(r.id); }), KN = require(path.join(ROT, 'tts/kanslor.js'));
-function delar(id) { var m = /^ber_(.+)_(seger|nederlag|alla|hist|lysande|taktisk)$/.exec(id); return m ? { nod: m[1], slag: m[2] } : null; }
+function delar(id) { var m = /^ber_(.+)_(seger|nederlag|alla|hist|mer|lysande|taktisk)$/.exec(id); return m ? { nod: m[1], slag: m[2] } : null; }
 koll('varje rad hör till en nod som finns', ber.filter(function (r) { var d = delar(r.id); return !d || !K.nod(d.nod); }).map(function (r) { return r.id; }), ber.length + ' rader');
 koll('varje rad går igenom röstexportens kontroller (roll, text, känsla)', ber.filter(function (r) { return r.roll !== 'berattare' || !T.roller[r.roll] || !r.text || /\s{2,}/.test(r.text.trim()) || !r.kansla || !KN.K[r.kansla]; }).map(function (r) { return r.id; }));
 var medBer = {}; ber.forEach(function (r) { var d = delar(r.id); if (d) (medBer[d.nod] = medBer[d.nod] || {})[d.slag] = 1; });

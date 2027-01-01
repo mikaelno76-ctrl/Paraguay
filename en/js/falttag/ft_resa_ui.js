@@ -678,7 +678,7 @@ function slut() {
     function bar(v, t) { return '<span class="rs-bar" title="' + t + '"><i style="width:' + Math.round((1 - v) * 100) + '%"></i></span>'; }
     return '<tr><td><i class="rs-prick" style="background:' + f.farg + '"></i>' + f.namn + '</td><td>' + bar(d.fart, 'speed') + '</td><td>' + bar(d.man, 'manoeuvre') + '</td><td>' + bar(d.eld, 'firepower') + '</td><td class="m-liten">' + (ch2 ? (ch2.sjunken ? 'sank' : Math.round(ch2.hp * 100) + ' %') : '–') + '</td></tr>';
   }).join('');
-  var ov = ['No surprise. It is full daylight when you arrive.', 'Slight surprise. It is growing light, and the Brazilians see you coming.', 'Good surprise. The Brazilians have just begun to wake, and the boilers are cold.', 'Full surprise. It is still dark, the crews are asleep ashore and the ships lie with cold boilers.'][bt.overraskning];
+  var ov = ['No surprise. It is full daylight when you arrive.', 'Slight surprise. It is growing light, and the Brazilians see you coming.', 'Good surprise. The Brazilians have just begun to wake, and the boilers are cold.', 'Full surprise. It is still dark, the crews are asleep and the ships lie with banked fires.'][bt.overraskning];
   var text = g === 'lysande' ? 'The fleet glides down towards Riachuelo in good order, without a scratch to speak of.' : g === 'seger' ? 'The fleet arrives, with a few dents and a little lost time.' : 'The fleet arrives, but damaged and late. It will show in the battle.';
   ruta('<div class="mh-dag">' + R.MOMENT.namn + '</div><h2 class="m-' + g + '" style="border:0;font-size:28px;margin:6px 0">' + FT.GRAD[g] + '</h2>' +
     '<p class="mh-text">' + text + ' Arrival at Riachuelo ' + bt.ankomst + '. ' + ov + '</p>' +

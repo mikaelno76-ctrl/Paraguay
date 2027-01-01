@@ -9,6 +9,7 @@
 (function () {
 'use strict';
 var FT = window.FT, Mo = FT.Mo, U = Mo.U;
+var PAHITT = 'El movimiento es invento del juego. Los opositores organizados estaban en Buenos Aires, y unos ochocientos de ellos llegaron a Asunción con el ejército que ocupó la ciudad.';
 var NATT = 22;                    // så många handlingar räcker natten till i varje kapitel
 
 var SAKER = {
@@ -115,7 +116,7 @@ function efter(M, text) {
 function slut(M) {
   var S = M.s, n = S.hjalpta.length, namn = KAP.filter(function (k) { return S.hjalpta.indexOf(k.arg) >= 0; }).map(function (k) { return k.vem; });
   M.klar({ grad: n === 3 ? (S.snabbt ? 'lysande' : 'seger') : n === 2 ? 'taktisk' : 'nederlag', rubrik: 'Los papelitos',
-    rader: n === 3 ? ['Tres noches, tres personas: un impresor, una mujer en la plaza y un teniente en el portón. Ninguno sabe cómo se llaman los otros.', 'Te vas con tres argumentos y la sensación de que esto no se puede detener.'] : n === 2 ? ['Dos de tres: ' + namn.join(' y ') + '. El movimiento existe, pero cojea, y tuviste que correr demasiado en muy pocas noches.'] : ['La noche no alcanzó. ' + (n ? namn[0] + ' sigue ahí, pero una voz sola no es un movimiento.' : 'Los papeles siguen en tu casaca, y nadie los ha leído.')],
+    rader: n === 3 ? ['Tres noches, tres personas: un impresor, una mujer en la plaza y un teniente en el portón. Ninguno sabe cómo se llaman los otros.', 'Te vas con tres argumentos y la sensación de que esto no se puede detener.', PAHITT] : n === 2 ? ['Dos de tres: ' + namn.join(' y ') + '. El movimiento existe, pero cojea, y tuviste que correr demasiado en muy pocas noches.', PAHITT] : ['La noche no alcanzó. ' + (n ? namn[0] + ' sigue ahí, pero una voz sola no es un movimiento.' : 'Los papeles siguen en tu casaca, y nadie los ha leído.')],
     data: { hjalpta: S.hjalpta.slice(), skadad: 'gomez', saker: n === 3 ? ['sigill'] : [] } });
 }
 

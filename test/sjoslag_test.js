@@ -88,4 +88,11 @@ ok(b5 > 2.5 && b5 < 7, 'en korvett sjunker efter ungefär fyra bredsidor med hyg
 // ── de byggda språken har samma id:n ──
 ['en', 'es'].forEach(function (l) { var t = require('fs').readFileSync(path.join(__dirname, '..', l, 'js', 'falttag', 'ft_sjoslag_kanon.js'), 'utf8'); ok(/z_vatten: '/.test(t) && /'z_vatten'/.test(t) && /data-sk="k_borja"/.test(t) && /'k_borja'/.test(t) && !/Träff i skrovet/.test(t), 'kanonen är översatt och hel på ' + l); });
 
+(function () {      // uppställningen: eskadern på Chacosidan, pråmarna och Bruguez kanoner på den östra
+  S.byKarta(S.KARTA_RIACHUELO); var B = S.nytt({ seed: 3, resa: { overraskning: 1, ankomstMin: 200, yberaMed: true } }), lat = function (o) { return S.frihet(o.x, o.y).lat; };
+  ok(B.skepp.filter(function (s) { return s.sida === 'br'; }).every(function (s) { return lat(s) > 250 && S.frihet(s.x, s.y).d > 40; }), 'Brasiliens eskader ligger för ankar längs den västra stranden, på fritt vatten');
+  ok(B.chator.every(function (c) { return lat(c) < -100; }) && B.batteri.every(function (b) { return lat(b) < -250; }), 'pråmarna och strandkanonerna ligger på den östra sidan');
+  var g = 0, n = 0; for (var i = 0; i < 4; i++) { var C = S.nytt({ seed: 500 + i * 13, resa: { overraskning: 1, ankomstMin: 200, yberaMed: true } }); C.doktrin = 'fritt'; S.hitta(C, 'tacuari').spelare = false; S.starta(C); while (C.fas === 'strid') { S.steg(C, 0.2); C.hand.forEach(function (e) { if (e.typ === 'grund') g++; }); C.hand = []; } n++; }
+  ok(g / n < 30, 'kaptenerna går runt ön och inte upp på den (' + (g / n).toFixed(1) + ' grundstötningar per slag)');
+})();
 console.log((antal - fel) + ' av ' + antal + ' prov gick bra.'); if (fel) process.exit(1);

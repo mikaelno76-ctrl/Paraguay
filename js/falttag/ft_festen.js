@@ -113,7 +113,7 @@ Mo.spel.festen = function (opt) {
     if (b.kvar > 0) rader.push(b.kvar.toLocaleString('sv-SE').replace(/\u00a0/g, ' ') + ' var kvar i fästningen när belägrarna gick över vallen. De gav sig utan strid.');
     rader.push(b.fram >= b.over && b.over > 0 ? 'Alla som kom över hann genom Chacos träsk innan vägen stängdes.' : b.fram.toLocaleString('sv-SE').replace(/\u00a0/g, ' ') + ' av dem hann genom Chacos träsk till armén. För de andra var försprånget för kort.');
     if (b.over - b.fram > 0) rader.push('Det slutar stilla. På Isla Poí, en remsa torr mark i träsket, ligger de sista under kanonbåtarnas eld, utan mat och utan krut. En brasiliansk fältpräst vadar ut till dem med ett kors i handen och ber dem ge sig. De får bröd, och ingen rör dem.');
-    rader.push('I verkligheten var de sista över floden den 24 juli utan att belägrarna hade märkt något. Den 5 augusti gav sig överste Martínez vid Laguna Verá med drygt 1 300 man, kvinnor och barn. Marskalken kallade det förräderi, och det var överstens hustru som fick betala för det.');
+    rader.push('I verkligheten var de sista över floden den 24 juli utan att belägrarna hade märkt något. Den 5 augusti gav sig överste Martínez vid Laguna Verá med drygt 1 300 man, och med kvinnor och barn. Marskalken kallade det förräderi, och det var överstens hustru som fick betala för det.');
     panel.innerHTML = '';
     M.klar({ grad: b.grad, rubrik: b.grad === 'nederlag' ? 'Bluffen sprack' : b.over >= b.alla ? 'En tom fästning' : 'Festen som inte fanns', rader: rader, data: { over: b.over, alla: b.alla, fram: b.fram } });
   }

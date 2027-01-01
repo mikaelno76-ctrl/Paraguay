@@ -61,7 +61,7 @@ Mo.spel.sjukhuset = function (opt) {
       { scen: 'kok', kam: 640, in: function () { S.kok = 'reser'; S.kt = 0; }, rader: ['reser'] },
       { scen: 'kok', kam: function () { return 660 + S.lyft * 150; }, in: function () { S.kok = 'lyft'; S.kt = 0; S.lyft = 0; }, rader: ['lyft1', 'lofte1', 'lofte2', 'lofte3', 'lyft2'] },
       { del: 'fange', scen: 'sal', kam: 660, in: function () { S.fange = 1; }, rader: ['fange1', 'fange2', 'fange3'] },
-      { scen: 'sal', kam: 660, in: function () { S.fange = 2; }, rader: ['fange4'] },
+      { scen: 'sal', kam: 660, in: function () { S.fange = 2; }, rader: ['fange4', 'fange5'] },
       { del: 'port', scen: 'port', in: function () { S.port = 0; S.rsteg = 0; S.sett = 0; S.sida = 0; }, rader: ['port1', 'alto'] },
       { scen: 'port', spel: 'rojas', instr: 'Du är Rojas. ' + HALL + ' för att gå fram mot dem.' },
       { scen: 'port', in: function () { S.port = 1; S.rsteg = 1; }, rader: ['port2'] },
@@ -133,7 +133,7 @@ Mo.spel.sjukhuset = function (opt) {
     if (M.slut) return; glom(); tystna(); M.dom('');
     M.klar({ grad: 'seger', tyst: true, rubrik: 'Ingen blev kvar', igen: false, vanta: 900, data: { tystForst: S.tystForst, halkat: S.halkat }, rader: [
       S.tystForst ? 'Capitana Gómez såg den som var tyst.' : 'Den som var tyst fick vänta. Han klarade sig ändå.',
-      'I verkligheten brann sjukhuset i Piribebuy den 12 augusti 1869, med sårade kvar därinne. I Paraguay berättas det att greven av Eu gav ordern. Brasilianska historiker menar att elden spred sig från striden.',
+      'I verkligheten brann sjukhuset i Piribebuy den 12 augusti 1869, med sårade kvar därinne. I Paraguay berättas det att greven av Eu gav ordern. Andra menar att elden kom av bombardemanget, och det trodde också en av Paraguays egna officerare.',
       'Den här kvällen har aldrig funnits. Den är spelets önskan om hur det kunde ha gått.'] });
   }
 

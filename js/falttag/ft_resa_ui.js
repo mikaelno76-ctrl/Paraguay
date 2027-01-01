@@ -678,7 +678,7 @@ function slut() {
     function bar(v, t) { return '<span class="rs-bar" title="' + t + '"><i style="width:' + Math.round((1 - v) * 100) + '%"></i></span>'; }
     return '<tr><td><i class="rs-prick" style="background:' + f.farg + '"></i>' + f.namn + '</td><td>' + bar(d.fart, 'fart') + '</td><td>' + bar(d.man, 'manöver') + '</td><td>' + bar(d.eld, 'eldkraft') + '</td><td class="m-liten">' + (ch2 ? (ch2.sjunken ? 'sjönk' : Math.round(ch2.hp * 100) + ' %') : '–') + '</td></tr>';
   }).join('');
-  var ov = ['Ingen överraskning. Det är fullt dagsljus när ni kommer fram.', 'Liten överraskning. Det ljusnar, och brasilianarna ser er komma.', 'God överraskning. Brasilianarna har just börjat vakna, och pannorna är kalla.', 'Full överraskning. Det är fortfarande mörkt, besättningarna sover i land och fartygen ligger med kalla pannor.'][bt.overraskning];
+  var ov = ['Ingen överraskning. Det är fullt dagsljus när ni kommer fram.', 'Liten överraskning. Det ljusnar, och brasilianarna ser er komma.', 'God överraskning. Brasilianarna har just börjat vakna, och pannorna är kalla.', 'Full överraskning. Det är fortfarande mörkt, besättningarna sover och fartygen ligger med bäddade eldar.'][bt.overraskning];
   var text = g === 'lysande' ? 'Flottan glider ner mot Riachuelo i god ordning, utan en skråma att tala om.' : g === 'seger' ? 'Flottan kommer fram, med några bucklor och lite förlorad tid.' : 'Flottan kommer fram, men skadad och sen. Det kommer att märkas i slaget.';
   ruta('<div class="mh-dag">' + R.MOMENT.namn + '</div><h2 class="m-' + g + '" style="border:0;font-size:28px;margin:6px 0">' + FT.GRAD[g] + '</h2>' +
     '<p class="mh-text">' + text + ' Ankomst till Riachuelo ' + bt.ankomst + '. ' + ov + '</p>' +

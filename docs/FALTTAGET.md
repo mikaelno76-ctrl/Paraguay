@@ -151,7 +151,7 @@ Datorspelare (`test/resa/sim2.js` i arbetsmappen):
 
 `ft_sjoslag.js` (regler), `ft_sjoslag_kanon.js` (stunden vid kanonen), `ft_sjoslag_ai.js` (AI-amiralen) och `ft_sjoslag_ui.js` (skärmen). Prov: `test/sjoslag_test.js`. Startas från Riachuelo-noden (knappen Del 3) eller från resultatet av resan. Riachuelos medalj i fälttåget kommer bara från sjöslaget. Äldre sparningar där maskinrummet satte medaljen tas bort.
 
-**Kartan:** Paraná vid bäcken Riachuelo. Den brasilianska eskadern ligger för ankar längs östra stranden, med lägret på stranden. En ö ligger mitt i floden, och en sandbank nära udden där paraguayanska strandtrupper har 22 kanoner. Strömmen delar sig runt ön och sandbanken.
+**Kartan:** Paraná vid bäcken Riachuelo. Den brasilianska eskadern ligger för ankar längs den västra stranden, Chacosidan, med en vedpatrull i land. Så säger tre källor, och på den östra stranden stod Bruguez med sina kanoner. I verkligheten låg ankarplatsen drygt sju kilometer ovanför bäcken; kartan är hopdragen. Kanonpråmarna ligger närmast den östra stranden. Datorns kaptener tar vägen runt ön (`runtOn`) i stället för rakt på. En ö ligger mitt i floden, och en sandbank nära udden där paraguayanska strandtrupper har 22 kanoner. Strömmen delar sig runt ön och sandbanken.
 
 **Planen före slaget:** slaget öppnar med hela kartan och orderna bredvid (under, på en stående telefon). Kartan visar alla fartyg med namn, pråmarna, strandtrupperna, ön, sandbanken, strömmen och norr, och den går att dra och nypa i. Dubbeltryck visar hela floden. Pilarna visar vart varje ångare är på väg med den valda doktrinen (`S.planen`) och ändras direkt när man byter. Peka på ett fartyg för att se vad det är. Peka på ett eget och sedan på ett brasilianskt, så går det mot just det (`S.egenOrder`, blå pil). En sådan order går före doktrinen tills målet är borta. Samma vy öppnas med knappen Flottan under slaget, som då är pausat.
 
@@ -159,7 +159,7 @@ Datorspelare (`test/resa/sim2.js` i arbetsmappen):
 
 | Överraskning | Brasilianarna |
 |---|---|
-| 3 (före 05.00) | 28 % av besättningen ombord, kalla pannor, lättar ankar efter ungefär 8 minuter |
+| 3 (före 05.00) | 28 % av besättningen på post, bäddade eldar, lättar ankar efter ungefär 8 minuter |
 | 2 | 50 %, ungefär 5 minuter |
 | 1 | 80 %, ungefär 2,5 minuter |
 | 0 (som 1865) | Fullt bemannade, dagsljus och dimma |

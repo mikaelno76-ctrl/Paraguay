@@ -366,6 +366,7 @@ function hud() {
       if (!sikte && u.delar && FT.KolUI) st = FT.KolUI.status(G, u) || st;      // kolonnen: ammunitionen är slut
     }
     $('p-status').textContent = st;
+    if (u.sida !== P && /Volunt/.test(u.namn) && FT.TAL.rad('ber_curupayty_mer')) { var fr = document.createElement('button'); fr.classList.add('lank', 'p-vilka'); fr.textContent = 'Vilka var de?'; fr.onclick = function () { var r = FT.TAL.rad('ber_curupayty_mer'); UI.kort(r.rubrik, [r.text]); }; $('p-status').appendChild(document.createTextNode(' ')); $('p-status').appendChild(fr); }
   } else if (info) {
     var t = FT.terr(G, info.q, info.r), m = G.mal.filter(function (x) { return x.q === info.q && x.r === info.r; })[0];
     $('p-namn').textContent = (m ? m.namn + ' · ' : '') + t.namn; $('p-rad').textContent = t.info + (G.vag[info.r * G.W + info.q] && !t.bro ? ' Väg.' : '');
@@ -557,6 +558,12 @@ UI.init = function () {
   slinga();
 };
 UI.visa = visa;
+// Ett kort med läsning ovanpå slaget: rubrik, stycken och en knapp
+UI.kort = function (rubrik, stycken) {
+  var d = document.createElement('div'); d.classList.add('skarm', 'lager'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.innerHTML = '<div class="ruta"><h2></h2><div></div><button class="knapp gron">Stäng</button></div>';
+  d.querySelector('h2').textContent = rubrik; stycken.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; d.querySelector('.ruta > div').appendChild(p); });
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.tagName === 'BUTTON') d.remove(); }); document.body.appendChild(d); return d;
+};
 UI.brief = brief;
 UI.niva = function () { return spar.niva; };
 UI.tillKampanj = function () { tillKampanj(true); };

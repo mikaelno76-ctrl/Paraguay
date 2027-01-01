@@ -2,7 +2,8 @@
 
    Acosta Ñu: en enda stilla bild. Slätten i gryningen, högt gräs, inga lik och inga kors. I gräset
    ligger en för stor mössa. Rojas och Bloom står långt borta med ryggen till och mössorna i handen.
-   Ingen säger något. Sist en rad om barnens dag. Inga namn, inga val, inget betyg.
+   Ingen säger något. Sist en rad om barnens dag. Inga namn, inga val, inget betyg. Orden om barnen i krig
+   står på ett eget mörkt blad efteråt, aldrig på bilden.
 
    Kejsaren lyssnar: ett skrivbord uppifrån i lampljus, och av kejsaren bara händerna. Spelaren
    bläddrar i listorna, som handlar om det egna kriget. Sist en pojkes namn, ålder och en för stor
@@ -27,15 +28,25 @@ function stilla(def, opt) {
     if (M.klart) return; M.klart = true;
     under.innerHTML = '<button class="mo-b" style="opacity:0;transition:opacity 1.6s">' + U.esc(knapp || 'Seguir adelante') + '</button>';
     var b = under.querySelector('button'); setTimeout(function () { b.style.opacity = 1; }, 30);
-    b.addEventListener('click', function () { stang(); if (opt.klar) opt.klar({ grad: null, data: def.data ? def.data(M) : null }); });
+    b.addEventListener('click', function () { if (def.efter) { efterat(def.efter); return; } klar(); });
   };
+  function klar() { stang(); if (opt.klar) opt.klar({ grad: null, data: def.data ? def.data(M) : null }); }
+  // Ord som inte hör hemma på bilden: ett eget mörkt blad, utan bild och utan ljud, ett stycke i taget
+  function efterat(stycken) {
+    M.ljud.stang(); M.morkt = true; cancelAnimationFrame(raf); cv.style.transition = 'opacity ' + (M.lugn ? 0 : 1.6) + 's'; cv.style.opacity = 0; el.style.background = '#090807';
+    under.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:24px;box-sizing:border-box;overflow-y:auto;text-align:center';
+    under.innerHTML = stycken.map(function (t) { return '<p style="margin:0;max-width:34em;font:clamp(16px,2.4vmin + 8px,21px)/1.6 Georgia,serif;color:#d9ccb0;opacity:0;transition:opacity 1.8s">' + U.esc(t) + '</p>'; }).join('') + '<button class="mo-b" style="opacity:0;transition:opacity 1.6s;margin-top:10px;flex:none">Seguir adelante</button>';
+    var b = under.querySelector('button'), p = under.querySelectorAll('p'), takt = M.lugn ? 0 : 3200; b.disabled = true;
+    [].forEach.call(p, function (x, i) { setTimeout(function () { x.style.opacity = 1; }, M.lugn ? 20 : 1200 + i * takt); });
+    setTimeout(function () { b.disabled = false; b.style.opacity = 1; }, M.lugn ? 30 : 1200 + p.length * takt); b.addEventListener('click', klar);
+  }
   function tryck() { M.ljud.start(); if (def.tryck && !M.klart) def.tryck(M); }
   function tangent(ev) { if (stangd) return; if (ev.key === ' ' || ev.key === 'Enter' || ev.key === 'ArrowRight') { if (document.activeElement && document.activeElement.tagName === 'BUTTON') return; tryck(); ev.preventDefault(); } }
   cv.addEventListener('pointerdown', function (ev) { tryck(); ev.preventDefault(); });
   addEventListener('resize', matt); addEventListener('keydown', tangent, true);
   function bild() { c.setTransform(M.dpr, 0, 0, M.dpr, 0, 0); def.rita(M, c); }
   function ett(dt) { M.t += dt; def.steg(M, dt); }
-  function ram(ts) { if (stangd) return; raf = requestAnimationFrame(ram); var dt = sist ? Math.min(0.1, (ts - sist) / 1000) : 0.016; sist = ts; ett(dt); bild(); }
+  function ram(ts) { if (stangd || M.morkt) return; raf = requestAnimationFrame(ram); var dt = sist ? Math.min(0.1, (ts - sist) / 1000) : 0.016; sist = ts; ett(dt); bild(); }
   matt(); def.init(M); M.ljud.start();
   if (Mo.TEST) { Mo._test = { M: M, steg: function (n, dt) { for (var i = 0; i < (n || 1); i++) ett(dt || 1 / 30); bild(); }, tryck: tryck, stang: stang }; bild(); }
   else raf = requestAnimationFrame(ram);
@@ -52,6 +63,8 @@ var ACOSTA = {
     M.stra.sort(function (a, b) { return a.d - b.d; });
     M.ljud.slinga('vind', 420, 0.5, 'lowpass');
   },
+  // Historikerna i Asunción och Rio de Janeiro har skrivit det här tillsammans. Inga namn och inga siffror.
+  efter: ['Los niños son lo más querido que tiene un país, y son su futuro. Aquí fueron los suyos quienes los pusieron en las filas, y el ejército que los enfrentó vio quiénes eran. Un oficial brasileño recordaba que los soldados decían que no daba gusto pelear contra tantos niños. Tenían sus órdenes, y lo hicieron igual.', 'Ninguno de esos niños había elegido la guerra.', 'No fue la primera vez que mandaron niños a pelear, y no fue la última. Cada vez hubo adultos que podrían haber dicho que no.'],
   steg: function (M) {
     M.ljud.styrka('vind', 0.05 + 0.02 * Math.sin(M.t * 0.3), 1.5);
     if (M.t > 17 || (M.lugn && M.t > 0.2)) M.slut('Seguir adelante');
@@ -133,6 +146,8 @@ function bladen(M) {
     { rubrik: 'Caídos', rader: rader },
     { rubrik: 'Muertos en los campamentos', rader: [{ t: 'El cólera, 1867', n: res.koleran === 'lysande' || res.koleran === 'seger' ? 4 : 11 }, { t: 'El hambre en Humaitá, 1868', n: 9 }, { t: 'Durante la retirada, 1868', n: 7 }] },
     { rubrik: 'En armas, enero de 1869', rader: [{ t: 'Hombres, de 16 a 59 años', n: 3 }, { t: '60 años o más', n: 8 }, { t: 'Muchachos, de 13 a 15 años', n: 11 }, { t: '12 años o menos', n: 9 }] },
+    { rubrik: 'Anexo: los nuestros', text: ['Cólera. Viruela. Curupayty.', 'Han pedido volver a casa: no se cuentan.'] },
+    { rubrik: 'Liberados para servir', text: ['Nombre: uno. Apellido: falta.', 'Nota: el dueño ya cobró.'] },
     { rubrik: 'N.º 4112', pojke: true, text: ['Ramón. 12 años. Tambor.', 'Obs.: uniforme demasiado grande. Quepis relleno con papel de diario.'] },
     { rubrik: 'Orden para el conde d\'Eu', order: ['1. Capturar a López o expulsarlo del país.', '2. Ocupar Asunción hasta que haya un gobierno.', '3. Perseguir al enemigo por la cordillera hasta que el último deponga las armas.', '4. Después, el ejército vuelve a casa.'] }
   ];
@@ -150,7 +165,7 @@ var KEJSAREN = {
   steg: function (M, dt) {
     M.stilla += dt;
     if (M.vand > 0) { M.vand += dt / (M.lugn ? 0.05 : 0.7); if (M.vand >= 1) { M.vand = 0; M.i++; M.stilla = 0; } }
-    if (!M.vand && M.i < M.blad.length - 1 && M.stilla > (M.blad[M.i].pojke ? 16 : 11)) KEJSAREN.tryck(M);      // bladet vänds ändå till sist
+    if (!M.vand && M.i < M.blad.length - 1 && M.stilla > (M.blad[M.i].pojke ? 16 : M.blad[M.i].text ? 8 : 11)) KEJSAREN.tryck(M);      // bladet vänds ändå till sist
     if (M.i === M.blad.length - 1 && !M.vand) {                 // ordern: pennan väntar, och stryker sedan en rad
       if (M.stilla > 4 && M.streck < 1) { if (M.streck === 0) M.ljud.brus(1.1, 3400, 3, 0.05); M.streck = Math.min(1, M.streck + dt / (M.lugn ? 0.05 : 1.3)); }
       if (M.streck >= 1 && !M.strukit) { M.strukit = true; M.stilla = 0; }
@@ -205,7 +220,7 @@ function papper(c, x, y, b, h, vink, blad, M, strek) {
     c.strokeStyle = 'rgba(42,32,24,0.5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(b * 0.09, yy + fs * 0.5); c.lineTo(b * 0.91, yy + fs * 0.5); c.stroke(); yy += fs * 2.3;
     c.font = 'italic ' + fs + 'px ' + HANDSTIL + ', Georgia, serif'; c.fillStyle = '#2d2420';
     if (blad.text) blad.text.forEach(function (t) { yy += U.text(c, t, b * 0.09, yy, b * 0.82, fs * 1.55) + fs * 0.7; });
-    if (blad.rader) blad.rader.forEach(function (r, k) { c.fillStyle = '#2d2420'; c.fillText(r.t, b * 0.09, yy); streck(c, b * 0.12, yy + fs * 1.5, r.n, fs * 0.95, 31 + k * 7 + r.n); yy += fs * 3.3; });
+    if (blad.rader) var steg = Math.min(fs * 3.3, (h * 0.9 - yy) / Math.max(1, blad.rader.length - 1) * 0.98); if (blad.rader) blad.rader.forEach(function (r, k) { c.fillStyle = '#2d2420'; c.fillText(r.t, b * 0.09, yy); streck(c, b * 0.12, yy + steg * 0.45, r.n, Math.min(fs * 0.95, steg * 0.3), 31 + k * 7 + r.n); yy += steg; });
     if (blad.pojke) {                                    // en blyertsteckning av mössan i marginalen
       c.save(); c.translate(b * 0.66, h * 0.72); c.rotate(-0.12); c.strokeStyle = 'rgba(60,54,50,0.8)'; c.lineWidth = Math.max(1.2, b * 0.004); var s = b * 0.2;
       c.beginPath(); c.moveTo(-s * 0.6, s * 0.2); c.lineTo(-s * 0.54, -s * 0.34); c.quadraticCurveTo(0, -s * 0.56, s * 0.5, -s * 0.36); c.lineTo(s * 0.6, s * 0.2); c.closePath(); c.stroke();
