@@ -64,7 +64,7 @@ BU.Sikte = function (x) {
     var a = 8.5 - 5.5 * st.drag + Math.max(0, st.hall - 2.1) * 7; a = Math.min(a, 24); var dr = st.hall > 2.1 ? Math.min(1, (st.hall - 2.1) / 2) : 0;
     st.sv = [Math.sin(st.t * 1.3) * a + Math.sin(st.t * 2.9 + 1) * a * 0.5 + Math.sin(st.t * 23) * 3 * dr, Math.cos(st.t * 1.1) * a * 0.8 + Math.sin(st.t * 3.7) * a * 0.4 + Math.cos(st.t * 19) * 3 * dr];
     // tangenterna
-    var k = mm.tangenter, f = 150 * dt; if (k.ArrowLeft || k.a) st.ax -= f; if (k.ArrowRight || k.d) st.ax += f; if (k.ArrowUp || k.w) st.ay -= f; if (k.ArrowDown || k.s) st.ay += f; st.ax = U.klam(st.ax, -60, 1010); st.ay = U.klam(st.ay, -150, 50);
+    var k = mm.tangenter, f = 150 * dt * window.STYR.val.sikta; if (k.ArrowLeft) st.ax -= f; if (k.ArrowRight) st.ax += f; if (k.ArrowUp) st.ay -= f; if (k.ArrowDown) st.ay += f; st.ax = U.klam(st.ax, -60, 1010); st.ay = U.klam(st.ay, -150, 50);
     st.pilar = st.pilar.filter(function (p) { if (p.k < 1) { p.k = Math.min(1, p.k + dt / p.T); p.x = U.lerp(p.x0, p.x1, p.k); p.y = U.lerp(p.y0, p.y1, p.k) - Math.sin(p.k * 3.14) * 10; if (p.k >= 1) { nedslag(p); if (!p.kvar) return false; } } return true; });
     if (st.tyg) { st.tyg.k += dt / 1.3; if (st.tyg.k >= 1) st.tyg = null; }
     var sk = skala(), g2 = traffad(st.ax + st.sv[0] / sk, st.ay + st.sv[1] / sk); st.mal = g2; st.ser = g2 ? S.vakter.some(function (o) { return o !== g2 && !o.nere && !o.faller && x.ser(o, g2); }) : false;
@@ -79,11 +79,12 @@ BU.Sikte = function (x) {
     c.font = '13px Georgia, serif'; c.fillStyle = 'rgba(240,212,138,.95)'; c.textAlign = 'center'; c.fillText('Arrows: ' + S.pilar + '  ·  Guards on deck: ' + S.vakter.filter(function (v) { return !v.nere && !v.faller; }).length, g.B / 2, 104);
     if (st.mal && st.drag > 0.3) skylt(c, g, st.ser ? 'Another guard sees him.' : 'Nobody sees him.', { y: 132, px: 14, farg: st.ser ? '#ffb4a0' : '#cfe6c8' });
     else if (st.textT > 0) skylt(c, g, st.text, { y: 132, a: Math.min(1, st.textT * 2) });
-    else if (st.tips > 0) skylt(c, g, 'Hold to draw the bow and drag to aim. Release to shoot. Hold too long and your arm begins to shake.', { y: 132, px: 14, a: Math.min(1, st.tips) });
+    else if (st.tips > 0) skylt(c, g, window.STYR.text({ finger: 'Hold to draw the bow and drag to aim. Release to shoot. Hold too long and your arm begins to shake.', mus: 'Aim with the mouse. Hold the left button to draw the bow and release to shoot. The right button lowers it.' }), { y: 132, px: 14, a: Math.min(1, st.tips) });
   };
-  sc.ner = function (mm, p) { st.sist = p; if (!(st.trott > 0)) st.nere = true; };
-  sc.dra = function (mm, p, nere) { if (!nere || !st.sist) { st.sist = p; return; } var sk = skala(); st.ax = U.klam(st.ax + (p.x - st.sist.x) / sk, -60, 1010); st.ay = U.klam(st.ay + (p.y - st.sist.y) / sk, -150, 50); st.sist = p; };
-  sc.upp = function () { if (st.nere && st.drag >= 0.9) skjut(); st.nere = false; st.sist = null; };
+  sc.hoger = function (mm, p, ner) { if (ner) st.nere = false; };      // sänk bågen utan att skjuta
+  sc.ner = function (mm, p) { if (p.typ !== 'mouse' || !st.sist) st.sist = p; if (!(st.trott > 0)) st.nere = true; };
+  sc.dra = function (mm, p, nere) { if ((!nere && p.typ !== 'mouse') || !st.sist) { st.sist = p; return; } var sk = skala() / window.STYR.val.sikta / (p.typ === 'mouse' ? 1.25 : 1); mm.cv.style.cursor = p.typ === 'mouse' ? 'none' : ''; st.ax = U.klam(st.ax + (p.x - st.sist.x) / sk, -60, 1010); st.ay = U.klam(st.ay + (p.y - st.sist.y) / sk, -150, 50); st.sist = p; };
+  sc.upp = function (mm, p) { if (st.nere && st.drag >= 0.9) skjut(); st.nere = false; if (!p || p.typ !== 'mouse') st.sist = null; };
   sc.tangent = function (mm, k, ner) { if (k === ' ' || k === 'Enter') { if (ner) st.nere = true; else sc.upp(); } };
   sc.avsluta = function () { st.klar = true; st.res = {}; };
   sc.namn = 'sikte';
@@ -98,7 +99,7 @@ BU.Stege = function (x) {
     st.t += dt; if (st.tips > 0) st.tips -= dt * (st.nere ? 1.6 : 0.5);
     var ljus = S.larm ? 0.05 : x.harVakt ? Math.sin(st.t * 0.52 + st.fas) * 0.95 + Math.sin(st.t * 1.21 + st.fas * 2) * 0.12 : null; st.ljus = ljus;
     st.lyst = ljus == null ? 0 : U.klam(1 - Math.abs(ljus) / 0.36, 0, 1);
-    var ror = st.nere || mm.tangenter[' '] || mm.tangenter.ArrowUp || mm.tangenter.w;
+    var ror = st.nere || mm.tangenter[' '] || mm.tangenter.ArrowUp;
     if (ror) { st.h = Math.min(1, st.h + dt * 0.19); st.kl += dt * 7; st.knarrT -= dt; if (st.knarrT <= 0) { st.knarrT = 0.45; m.ljud.brus(0.07, 420, 2, 0.03, 0, 'bandpass'); } if (!S.larm && st.lyst > 0.25) S.misst = Math.min(1, S.misst + 1.0 * st.lyst * dt); }
     if (S.misst >= 1 && !S.larm) { S.larm = true; m.ljud.illa(); st.upptackt = true; }
     if (st.h >= 1) { st.klar = true; st.res = { upptackt: !!st.upptackt || S.larm }; }

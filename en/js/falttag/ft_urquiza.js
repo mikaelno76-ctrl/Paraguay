@@ -300,7 +300,8 @@ function rita(M, c) {
 var DEF = {
   id: 'urquiza', titel: 'Urquiza in Entre Ríos',
   intro: ['June 1865. General Urquiza has gathered eight thousand horsemen from Entre Ríos in the camp at Basualdo. They are to march against Paraguay, and none of them wants to.', 'Teniente Rojas goes in alone tonight. First he listens. Then he speaks.'],
-  hjalp: ['Tap where Rojas is to creep. Keep to the edge of the firelight: there the talk can be heard, and there you are not seen.', 'Too close to the fire and you are seen. The sentries with lanterns see you too. The gauge at the top shows how close it is.', 'Listen at three fires. Then go to the foreman\'s fire at the top left.', 'The officers\' fire is guarded but worth the trouble.'],
+  pilar: true,
+  hjalp: [{ finger: 'Tap where Rojas should sneak.', mus: 'The arrow keys sneak, or click where Rojas should go. The right mouse button stops him.' }, 'Keep to the edge of the firelight: there you can hear the talk without being seen.', 'Too close to the fire and you are seen. The sentries with lanterns see you too. The gauge at the top shows how close it is.', 'Listen at three fires. Then go to the foreman\'s fire at the top left.', 'The officers\' fire is guarded but worth the trouble.'],
   init: function (M) {
     M.s = { fas: 'smyg', x: 0.06, y: 0.95, mx: 0.06, my: 0.95, sedd: 0, hort: {}, lyss: {}, sagt: {}, poang: 0, ljugit: 0, runda: 0, marg: Mo.marg(M.krig, 'rojas') };
     M.ljud.slinga('natt', 300, 0.5, 'lowpass'); M.ljud.styrka('natt', 0.05, 1); M.ljud.slinga('eld', 900, 0.8); M.ljud.styrka('eld', 0.02, 1);
@@ -311,13 +312,16 @@ var DEF = {
     }); }
     M.dom('');
   },
-  borja: function (M) { M.dom('<div class="sg-ruta"><div class="sg-text"><p>Tap where Rojas is to creep. Listen at three fires, at the edge of the light.</p></div></div>'); },
+  borja: function (M) { M.dom('<div class="sg-ruta"><div class="sg-text"><p>' + U.esc(window.STYR.text({ finger: 'Tap where Rojas should sneak.', mus: 'Sneak with the arrow keys, or click where Rojas should go.' })) + ' Listen at three fires, at the edge of the light.</p></div></div>'); },
   ner: function (M, p) { var S = M.s, a = yta(M); if (S.fas !== 'smyg') return; S.mx = U.klam((p.x - a.x) / a.b, 0.02, 0.98); S.my = U.klam((p.y - a.y) / a.h, 0.02, 0.98); },
   dra: function (M, p, nere) { if (nere) DEF.ner(M, p); },
+  hoger: function (M, p, ner) { var S = M.s; if (ner && S.fas === 'smyg') { S.mx = S.x; S.my = S.y; } },
+  tangent: function (M, k, ner, ev) { if (ner && M.s.fas !== 'smyg' && ev && ev.key) window.STYR.valj(ev, M.under); },
   steg: function (M, dt) {
     var S = M.s, a = yta(M), i;
     if (S.fas === 'flykt') { S.flykt += dt; S.x -= dt * 0.5; if (S.flykt > 1.8) M.klar({ grad: 'nederlag', rubrik: 'Discovered', rader: ['Somebody shouts. Rojas does not run towards the fires but away from them, to the horse he tied by the stream, and rides without looking back. Nobody fires after a lone rider in the dark.', 'The camp is warned. Tomorrow the horsemen march, albeit reluctantly.'], data: {} }); return; }
     if (S.fas !== 'smyg') return;
+    var sn = window.STYR.ner; if (sn.x || sn.y) { S.mx = U.klam(S.x + sn.x * 0.06 * a.h / a.b, 0.02, 0.98); S.my = U.klam(S.y + sn.y * 0.06, 0.02, 0.98); S.pil = true; } else if (S.pil) { S.pil = false; S.mx = S.x; S.my = S.y; }
     var dx = (S.mx - S.x) * a.b, dy = (S.my - S.y) * a.h, d = Math.hypot(dx, dy), fart = a.s * 0.12 * dt;
     if (d > 1) { var k = Math.min(1, fart / d); S.x += (S.mx - S.x) * k; S.y += (S.my - S.y) * k; S.gar = true; } else S.gar = false;
     var fara = 0, me = px(a, [S.x, S.y]), nHort = Object.keys(S.hort).length;

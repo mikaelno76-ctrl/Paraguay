@@ -9,7 +9,7 @@
    - FT.Mo.Ljud() är en liten synt (toner, brus och slingor), inga ljudfiler. */
 (function () {
 'use strict';
-var FT = window.FT = window.FT || {}, Mo = FT.Mo = {};
+var FT = window.FT = window.FT || {}, Mo = FT.Mo = {}, ST = window.STYR;
 var q = location.search, TEST = /[?&]test=1/.test(q);
 Mo.TEST = TEST;
 var BAS = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/[^\/]*$/, '') : 'js/falttag/'; })();
@@ -155,7 +155,10 @@ Mo.lasFlera = function (texter) { if (!FT.Tal || !FT.Tal.sagFlera || TEST) retur
 Mo.lugnt = function () { return TEST || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
 
 // ═════════ Helskärmsmoment på canvas ═════════
-// def: { id, titel, intro: [stycken], hjalp: [punkter], init(M), steg(M, dt), rita(M, c), ner/dra/upp(M, p), tangent(M, k, ner, ev), storlek(M), liggande: bool }
+// def: { id, titel, intro: [stycken], hjalp: [punkter], init(M), steg(M, dt), rita(M, c), ner/dra/upp(M, p), hoger(M, p, ner), tangent(M, k, ner, ev), storlek(M), liggande: bool, sikte: bool }
+// Styrningen är lika i alla moment (js/styr.js): ner/dra/upp är fingret eller vänster musknapp, hoger är höger musknapp. Pilarna
+// och W A S D kommer båda som ArrowLeft … i tangent(). En hjälppunkt som skiljer sig skrivs { finger: '…', mus: '…' }.
+// sikte: momentet har ett hårkors. Det följer musen utan att man trycker, pilarna flyttar det, och mellanslag är vänster knapp.
 Mo.scen = function (def, opt) {
   opt = opt || {};
   var gammal = document.getElementById('mo'); if (gammal) gammal.remove();
@@ -187,14 +190,14 @@ Mo.scen = function (def, opt) {
     return lager;
   };
   M.fortsatt = function () { stangLager(); M.paus = false; sist = 0; };
-  function hjalpHtml() { return (def.hjalp && def.hjalp.length ? '<ul>' + def.hjalp.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul>' : ''); }
+  function hjalpHtml() { return (def.hjalp && def.hjalp.length ? '<ul>' + def.hjalp.map(function (h) { return '<li>' + (typeof h === 'object' ? ST.text(h) : h) + '</li>'; }).join('') + '</ul>' : ''); }
   function intro() {
     if (FT.Tal && !TEST) { var inl = (def.intro || []).map(function (x, i) { return 'inl_' + def.id + '_' + (i + 1); }).filter(FT.Tal.finnsNu); if (inl.length) FT.Tal.foljd(inl); else if (FT.Tal.sagText) (def.intro || []).forEach(function (x) { FT.Tal.sagText(x); }); }
     M.kort('<h2>' + U.esc(def.titel) + '</h2>' + (def.intro || []).map(function (s) { return '<p>' + U.esc(s) + '</p>'; }).join('') + hjalpHtml(), [['Empezar ›', function () { if (FT.Tal) FT.Tal.tyst(); M.fortsatt(); if (def.borja) def.borja(M); }, 'gron']].concat(opt.fritt || !opt.klar ? [] : []), opt.etikett || '');
   }
   function pausa() {
     if (M.slut || lager) return;
-    M.kort('<h2>Pausa</h2>' + hjalpHtml(), [['Sigue.', M.fortsatt, 'gron'], ['Empezar de nuevo', function () { borjaOm(); }], ['Salir', function () { lamna(); }]]);
+    M.kort('<h2>Pausa</h2>' + hjalpHtml(), [['Sigue.', M.fortsatt, 'gron'], ['Controles', function () { ST.sida(function () { var l = document.getElementById('styr-lager'); if (l) l.remove(); }); }], ['Empezar de nuevo', function () { borjaOm(); }], ['Salir', function () { lamna(); }]]);
   }
   function borjaOm() { stangLager(); forsok++; M.forsok = forsok; M.t = 0; M.slut = false; M.dom(''); M.status(''); def.init(M); if (def.direkt) { M.fortsatt(); if (def.borja) def.borja(M); } else intro(); }
   function lamna() { stang(); if (bast) bast.fors = fors; if (opt.klar) opt.klar(bast || (fors ? { grad: null, fors: fors } : null)); }
@@ -219,28 +222,57 @@ Mo.scen = function (def, opt) {
   function stang() { if (stangd) return; stangd = true; cancelAnimationFrame(raf); removeEventListener('resize', matt); removeEventListener('keydown', tned, true); removeEventListener('keyup', tupp, true); document.removeEventListener('visibilitychange', syns); if (def.stang) def.stang(M); M.ljud.stang(); el.remove(); if (Mo._test && Mo._test.M === M) Mo._test = null; }
   M.stang = stang;
   function pos(ev) { var r = cv.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top, id: ev.pointerId, typ: ev.pointerType }; }
-  cv.addEventListener('pointerdown', function (ev) { M.ljud.start(); if (M.paus || M.slut) return; try { cv.setPointerCapture(ev.pointerId); } catch (e) {} if (def.ner) def.ner(M, pos(ev)); ev.preventDefault(); });
-  cv.addEventListener('pointermove', function (ev) { if (M.paus || M.slut) return; if (def.dra) def.dra(M, pos(ev), ev.buttons > 0 || ev.pointerType === 'touch'); });
-  function slapp(ev) { if (def.upp) def.upp(M, pos(ev)); }
+  var hogerNer = false;
+  cv.addEventListener('pointerdown', function (ev) {
+    M.ljud.start(); if (M.paus || M.slut) return; try { cv.setPointerCapture(ev.pointerId); } catch (e) {} ev.preventDefault(); sikta(ev);
+    if (ev.pointerType === 'mouse' && ev.button === 2) { hogerNer = true; if (def.hoger) def.hoger(M, pos(ev), true); return; } if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    if (def.ner) def.ner(M, pos(ev));
+  });
+  cv.addEventListener('pointermove', function (ev) {
+    if (M.paus || M.slut) return; sikta(ev);
+    // två musknappar samtidigt: webbläsaren skickar den andra som en rörelse
+    if (ev.pointerType === 'mouse' && ev.button === 2) { var h = !!(ev.buttons & 2); if (h !== hogerNer) { hogerNer = h; if (def.hoger) def.hoger(M, pos(ev), h); } return; }
+    if (ev.pointerType === 'mouse' && ev.button === 0) { if (ev.buttons & 1) { if (def.ner) def.ner(M, pos(ev)); } else if (def.upp) def.upp(M, pos(ev)); return; }
+    if (def.dra) def.dra(M, pos(ev), ev.pointerType === 'mouse' ? (ev.buttons & 1) > 0 : true);
+  });
+  function slapp(ev) { if (ev.pointerType === 'mouse' && ev.button === 2) { hogerNer = false; if (def.hoger) def.hoger(M, pos(ev), false); if (!(ev.buttons & 1)) return; return; } if (def.upp) def.upp(M, pos(ev)); }
+  // Hårkorset: musen flyttar det utan att man trycker. Fingret pekar själv, så då syns det inte.
+  var SI = M.sikte = def.sikte ? { x: 0, y: 0, syns: false, satt: false } : null;
+  function sikta(ev) { if (!SI) return; if (ev.pointerType !== 'mouse') { SI.syns = false; cv.style.cursor = ''; return; } var p = pos(ev); SI.x = p.x; SI.y = p.y; SI.syns = SI.satt = true; cv.style.cursor = 'none'; }
+  function siktSteg(dt) { if (!SI || M.paus || M.slut || !(ST.ner.x || ST.ner.y)) return; if (!SI.satt) { SI.x = M.B / 2; SI.y = M.H * 0.5; SI.satt = true; } SI.syns = true; cv.style.cursor = 'none'; var f = Math.min(M.B, M.H * 1.6) * 0.62 * ST.val.sikta * dt; SI.x = U.klam(SI.x + ST.ner.x * f, 8, M.B - 8); SI.y = U.klam(SI.y + ST.ner.y * f, 8, M.H - 8); if (def.dra) def.dra(M, { x: SI.x, y: SI.y, id: 0, typ: 'tangent' }, !!M.tangenter[' ']); }
+  function ritaSikte() {
+    if (!SI || !SI.syns || M.paus || M.slut) return; var r = 15; c.save(); c.translate(SI.x, SI.y); c.lineCap = 'round';
+    for (var v = 0; v < 2; v++) { c.strokeStyle = v ? '#ffe9b0' : 'rgba(0,0,0,.7)'; c.lineWidth = v ? 1.8 : 4.2; c.beginPath(); c.arc(0, 0, r, 0, 7); for (var i = 0; i < 4; i++) { var a = i * Math.PI / 2; c.moveTo(Math.cos(a) * (r - 5), Math.sin(a) * (r - 5)); c.lineTo(Math.cos(a) * (r + 7), Math.sin(a) * (r + 7)); } c.stroke(); }
+    c.fillStyle = '#ffe9b0'; c.beginPath(); c.arc(0, 0, 1.8, 0, 7); c.fill(); c.restore();
+  }
   cv.addEventListener('pointerup', slapp); cv.addEventListener('pointercancel', slapp);
   cv.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
   function tned(ev) {
     if (stangd) return;
+    if (ST.pausad()) return;
     if (ev.key === 'Escape') { if (lager && M.paus && !M.slut && M.t > 0) M.fortsatt(); else pausa(); ev.preventDefault(); return; }
-    if (lager || M.slut) return;
-    if (ev.target && /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) return;
-    var k = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key; if (M.tangenter[k]) { ev.preventDefault(); return; } M.tangenter[k] = true;
-    if (def.tangent && def.tangent(M, k, true, ev) !== false && /^(Arrow| $)/.test(ev.key)) ev.preventDefault();
+    if (lager) { if (ev.key !== 'Tab' && ST.valj(ev, lager)) ev.preventDefault(); return; }
+    if (M.slut) return;
+    if (ST.skriver(ev)) return;
+    // knapparna under bilden: pilarna markerar, siffrorna väljer, Enter trycker. Moment som styrs med pilarna har def.pilar.
+    if (!(typeof def.pilar === 'function' ? def.pilar(M) : def.pilar) && !def.sikte && ev.key !== 'Tab' && under.firstChild && under.getClientRects().length && ST.valj(ev, under, { slappMellanslag: true })) { ev.preventDefault(); ev.stopPropagation(); return; }
+    var k = tangNamn(ev); if (M.tangenter[k]) { ev.preventDefault(); return; } M.tangenter[k] = true;
+    if (k === ' ' && SI) { if (!SI.satt) { SI.x = M.B / 2; SI.y = M.H * 0.5; SI.satt = true; } SI.syns = true; if (def.ner) def.ner(M, { x: SI.x, y: SI.y, id: 0, typ: 'tangent' }); ev.preventDefault(); return; }
+    if (k === 'Enter' && !ev.repeat && ev.target && ev.target.tagName === 'BUTTON') return;
+    if (def.tangent) def.tangent(M, k, true, ev); if (/^(Arrow| $)/.test(k) || ev.key === ' ') ev.preventDefault();
   }
-  function tupp(ev) { var k = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key; delete M.tangenter[k]; if (!stangd && def.tangent && !lager) def.tangent(M, k, false, ev); }
+  // W A S D är alltid samma sak som pilarna
+  var PILNAMN = { ArrowUp: 'upp', ArrowDown: 'ner', ArrowLeft: 'vanster', ArrowRight: 'hoger' };
+  function tangNamn(ev) { var r = ST.riktning(ev); if (r) for (var n in PILNAMN) if (PILNAMN[n] === r) return n; return ev.key.length === 1 ? ev.key.toLowerCase() : ev.key; }
+  function tupp(ev) { var k = tangNamn(ev); if (k === ' ' && SI && M.tangenter[' '] && !lager && def.upp) def.upp(M, { x: SI.x, y: SI.y, id: 0, typ: 'tangent' }); delete M.tangenter[k]; if (!stangd && def.tangent && !lager) def.tangent(M, k, false, ev); }
   function syns() { if (document.hidden && !M.paus) pausa(); }
   addEventListener('resize', matt); addEventListener('keydown', tned, true); addEventListener('keyup', tupp, true); document.addEventListener('visibilitychange', syns);
   el.querySelector('.mo-topp').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return; var a = b.getAttribute('data-mo'); M.ljud.start();
     if (a === 'paus') pausa(); else if (a === 'ljud') { M.ljud.tyst(M.ljud.pa); try { localStorage.setItem('falttag_resa_ljud', M.ljud.pa ? 'pa' : 'av'); } catch (e) {} ljudKnapp(); }
   });
-  function bild() { c.setTransform(M.dpr, 0, 0, M.dpr, 0, 0); def.rita(M, c); }
-  function ett(dt) { if (!M.paus && !M.slut) { M.t += dt; def.steg(M, dt); } else if (M.slut && def.efterSteg) def.efterSteg(M, dt); if (toastT > 0) { toastT -= dt; if (toastT <= 0 && toastEl) toastEl.style.opacity = 0; } }
+  function bild() { c.setTransform(M.dpr, 0, 0, M.dpr, 0, 0); def.rita(M, c); if (SI) { c.setTransform(M.dpr, 0, 0, M.dpr, 0, 0); ritaSikte(); } }
+  function ett(dt) { siktSteg(dt); if (!M.paus && !M.slut) { M.t += dt; def.steg(M, dt); } else if (M.slut && def.efterSteg) def.efterSteg(M, dt); if (toastT > 0) { toastT -= dt; if (toastT <= 0 && toastEl) toastEl.style.opacity = 0; } }
   function ram(ts) { if (stangd) return; raf = requestAnimationFrame(ram); var dt = sist ? Math.min(0.1, (ts - sist) / 1000) : 0.016; sist = ts; while (dt > 0.0001) { var d = Math.min(1 / 30, dt); ett(d); dt -= d; } bild(); }
   ljudKnapp(); matt(); def.init(M);
   if (def.direkt) { M.fortsatt(); if (def.borja) def.borja(M); } else intro();      // def.direkt: en fortsättning utan inledningskort (resan till Chile)

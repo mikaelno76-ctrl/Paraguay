@@ -138,7 +138,7 @@ Mo.spel.passagen = function (opt) {
     rader.push('I verkligheten gick alla sex förbi den natten. Kulorna studsade, och kedjan låg så djupt att kölarna gled över den. En av monitorerna, Alagoas, fick trossen avskjuten och drev bort, men ångade förbi ensam i gryningen.');
     m.klar({ grad: g, rubrik: n <= 2 ? 'Kedjan håller' : n <= 4 ? 'Några slank förbi' : 'Passagen', rader: rader, data: { forbi: n, loss: S.loss, backat: S.backat } });
   }
-  function raketKnapp() { if (!knapp) return; knapp.textContent = '🎆 Lysraket (' + S.raket.antal + ')'; knapp.disabled = S.raket.antal <= 0; }
+  function raketKnapp() { if (!knapp) return; knapp.innerHTML = '🎆 Lysraket (' + S.raket.antal + ')' + window.STYR.ikon('h'); knapp.disabled = S.raket.antal <= 0; }
   function raket() {
     if (M.paus || M.slut || S.raket.antal <= 0 || S.slutT >= 0) return; S.raket.antal--; S.raket.brinner.push({ t: 0, T: 5.5, x: vx0 + vb * (0.3 + 0.4 * M.rnd()) }); raketKnapp();
     M.ljud.brus(0.9, 2400, 1.2, 0.1, 0, 'bandpass'); M.ljud.ton(500, 1500, 0.7, 'sine', 0.03);
@@ -268,13 +268,14 @@ Mo.spel.passagen = function (opt) {
   var def = {
     id: 'passagen', titel: 'Passagen vid Humaitá', liggande: true,
     intro: ['Natten till den 19 februari 1868. Sex brasilianska pansarfartyg går uppför floden, två och två: ett pansarskepp med en monitor surrad bakom sig. Du har befälet över strandbatterierna.', 'Kulorna studsar mot pansaret. Sikta på det som inte är pansar, och håll dem kvar framför kedjan tills det ljusnar.'],
-    hjalp: ['Tryck på floden för att skjuta dit. Kulan är på väg en stund, så sikta framför ett skepp som rör sig.', 'Skjut av <b>båda trossarna</b>, så driver monitorn bort. Varje tross tål en träff och går av på den andra.', '<b>Skorstenen</b> tar ångan ur skeppet. <b>Styrhytten</b> får det att tappa kursen. En <b>lucka som lyser</b> ska just skjuta: träffa den först.', 'Nio träffar på de svaga punkterna i tät följd får ett pansarskepp att backa. Skadorna lagas om du låter skeppet vara.', 'Det är natt. Du ser skeppen när kanonerna blixtrar, eller när du skjuter upp en lysraket.' + diagram()],
+    hjalp: [{ finger: 'Tryck på floden för att skjuta dit. Kulan är på väg en stund, så sikta framför ett skepp som rör sig.', mus: 'Musen eller pilarna siktar. Vänster knapp eller mellanslag skjuter, och höger knapp skickar upp en lysraket. Sikta framför ett skepp som rör sig.' }, 'Skjut av <b>båda trossarna</b>, så driver monitorn bort. Varje tross tål en träff och går av på den andra.', '<b>Skorstenen</b> tar ångan ur skeppet. <b>Styrhytten</b> får det att tappa kursen. En <b>lucka som lyser</b> ska just skjuta: träffa den först.', 'Nio träffar på de svaga punkterna i tät följd får ett pansarskepp att backa. Skadorna lagas om du låter skeppet vara.', 'Det är natt. Du ser skeppen när kanonerna blixtrar, eller när du skjuter upp en lysraket.' + diagram()],
     init: function (m) { M = m; nytt(m); kamera(m); m.dom('<div style="display:flex;justify-content:flex-end"><button class="mo-b" data-a="raket" style="min-width:150px">🎆 Lysraket (2)</button></div>'); knapp = m.under.querySelector('button'); knapp.onclick = function () { m.ljud.start(); raket(); }; raketKnapp(); },
     storlek: function (m) { kamera(m); },
     borja: function (m) { m.ljud.slinga('flod', 420, 0.5, 'lowpass'); m.ljud.styrka('flod', 0.05, 1.5); },
-    steg: steg, rita: rita,
+    steg: steg, rita: rita, sikte: true,
+    hoger: function (m, p, ner) { if (ner) raket(); },
     ner: function (m, p) { skjut(p.x / sk + vx0, p.y / sk + vy0); },
-    tangent: function (m, k, ner) { if (ner && (k === ' ' || k === 'r')) raket(); }
+    tangent: function (m, k, ner) { if (ner && (k === 'r' || k === 'Enter')) raket(); }
   };
   var sc = Mo.scen(def, opt);
   if (Mo.TEST && Mo._test) { Mo._test.S = function () { return S; }; Mo._test.skjut = skjut; Mo._test.raket = raket; Mo._test.DEL = DEL; Mo._test.VY = VY; Mo._test.kam = function () { return { sk: sk, vx0: vx0, vy0: vy0, vb: vb }; }; Mo._test.tyst = function (v) { def.rita = v ? function () {} : rita; }; Mo._test.FART = FART; Mo._test.XC = XC; Mo._test.P = P; Mo._test.SS = SS; }

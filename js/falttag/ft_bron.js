@@ -32,7 +32,7 @@ function morgon(M, tid) {
   M.dom('<div class="sg-ruta"><div class="sg-text"><p>Gryning. Trummor norrifrån, och sedan kommer de: Caxias kår i täta led, med fanorna först.</p>' +
     '<p class="sg-rost">– Där bakom, på höjden, säger Medina lågt. Det är folket från byarna. De hinner inte före brasilianarna.</p>' +
     '<p>Stubinen brinner ' + (S.stubin ? 'sex sekunder' : 'ungefär ' + (tid === 4 ? 'fyra' : 'åtta') + ' sekunder') + ' från det att du tänder.</p></div>' +
-    '<div class="sg-val"><button class="mo-b gron" data-b="tand">Tänd stubinen</button><button class="mo-b" data-b="star">Riv stubinen. Bron får stå</button></div></div>');
+    '<div class="sg-val"><button class="mo-b gron" data-b="tand">Tänd stubinen</button><button class="mo-b" data-b="star" data-tungt>Riv stubinen. Bron får stå</button></div></div>');
 }
 // Vilken del av bron som rasar: mittbockarna bär, de yttre står på sten och landfästena är jord
 function ras(S) { var a = S.kaggar.indexOf(2) >= 0, b = S.kaggar.indexOf(3) >= 0; return a && b ? [0.33, 0.67] : a ? [0.33, 0.56] : b ? [0.44, 0.67] : null; }
@@ -257,7 +257,7 @@ var DEF = {
   ner: function (M, p) {
     var S = M.s, g = geo(M); if (S.fas !== 'natt' || S.kaggar.length >= 3) return;
     var b = -1, bd = 46 * g.s; PLATSER.forEach(function (pl, i) { var d = Math.hypot(p.x - M.B * pl.x, p.y - (g.by + (g.vy - g.by) * 0.55)); if (d < bd && S.kaggar.indexOf(i) < 0) { bd = d; b = i; } });
-    if (b < 0) return; S.kaggar.push(b); M.ljud.plask(0.5); M.toast('En kagge vid ' + PLATSER[b].namn + '.', 1.8); S.knappar();
+    if (b < 0) { if (PLATSER.some(function (pl, i) { return S.kaggar.indexOf(i) >= 0 && Math.hypot(p.x - M.B * pl.x, p.y - (g.by + (g.vy - g.by) * 0.55)) < 46 * g.s; })) M.toast('Där ligger redan en kagge. Välj en annan plats.', 1.8); return; } S.kaggar.push(b); M.ljud.plask(0.5); M.toast('En kagge vid ' + PLATSER[b].namn + '.', 1.8); S.knappar();
   },
   steg: function (M, dt) {
     var S = M.s; if (S.fas !== 'morgon') return;

@@ -2,6 +2,7 @@
    pekstyrningen, animationerna, panelen och resultatet. Reglerna ligger i ft_regler.js. */
 (function () {
 'use strict';
+var STY = window.STYR, mellanslag = false;
 var FT = window.FT, K = FT.Karta, E = FT.Enh, L = FT.Ljud, UI = FT.UI = {};
 function $(id) { return document.getElementById(id); }
 var TEST = /[?&]test=1/.test(location.search);
@@ -136,7 +137,8 @@ function byggDimma() {
 }
 
 // ═════════ Tid och effekter ═════════
-function fartNu() { var f = TEST ? 40 : (spar.snabb ? 2.6 : 1); if (las && G && G.sida !== G.spelare) f *= 1.5; if (Object.keys(pekare).length && las) f *= 4; return f; }
+function fartNu() { var f = TEST ? 40 : (spar.snabb ? 2.6 : 1); if (las && G && G.sida !== G.spelare) f *= 1.5; if ((Object.keys(pekare).length || mellanslag) && las) f *= 4;      // håll fingret, musknappen eller mellanslag för att snabbspola
+  return f; }
 function vanta(ms) { return new Promise(function (ok) { setTimeout(ok, ms / fartNu()); }); }
 function tween(ms, fn) {
   return new Promise(function (ok) {
@@ -373,7 +375,7 @@ function hud() {
     $('p-status').textContent = m ? 'Mål. Hålls av ' + sidn(m.agare) + '.' : '';
   } else {
     $('p-namn').textContent = minTur ? 'Ditt drag' : (G.over ? (ov ? 'Övningen är över' : 'Slaget är över') : sidn(G.sida) + ' drar');
-    $('p-rad').textContent = minTur ? 'Tryck på ett av dina förband. Dra för att flytta kartan, nyp för att zooma.' : '';
+    $('p-rad').textContent = minTur ? STY.text({ finger: 'Tryck på ett av dina förband. Dra för att flytta kartan, nyp för att zooma.', mus: 'Klicka på ett av dina förband. Pilarna flyttar kartan, hjulet zoomar, höger knapp avmarkerar.' }) : '';
     $('p-status').textContent = '';
   }
   function knapp(id, pa, text) { var b = $(id); b.style.display = pa ? '' : 'none'; if (text) b.textContent = text; }
@@ -382,6 +384,7 @@ function hud() {
   knapp('b-fyll', eget && FT.kanFyllaPa(G, sel) && !sikte, 'Fyll på');
   knapp('b-forst', eget && FT.kanForstarka(G, sel) && !sikte, eget && FT.kanForstarka(G, sel) ? 'Förstärk +' + FT.forstarkAntal(G, sel) + ' (' + FT.forstarkPris(G, sel) + '★)' : '');
   knapp('b-angra', eget && G.angra && G.angra.id === sel.id, 'Ångra');
+  $('kn-forband').style.display = ['b-anfall', 'b-fyll', 'b-forst', 'b-angra'].some(function (id) { return $(id).style.display !== 'none'; }) ? '' : 'none';
   knapp('b-nasta', minTur && !las, 'Nästa');
   knapp('b-slut', minTur && !las, 'Avsluta tur');
   stodHud(); ovHud();
@@ -486,14 +489,22 @@ function rita() {
     c.stroke();
   }
 }
-function slinga() { rita(); requestAnimationFrame(slinga); }
+var sistRam = 0;
+function slinga(ts) {      // pilarna flyttar kartan
+  var dt = sistRam ? Math.min(0.05, (ts - sistRam) / 1000) : 0; sistRam = ts || 0;
+  if (G && dt && (STY.ner.x || STY.ner.y) && $('spel').style.display !== 'none' && !STY.pausad() && !overlagg()) { cam.x += STY.ner.x * 720 * dt / cam.z; cam.y += STY.ner.y * 720 * dt / cam.z; klam(); }
+  rita(); requestAnimationFrame(slinga);
+}
+// Ligger något kort ovanpå slaget? Då hör tangenterna till det.
+function overlagg() { return !!document.querySelector('#mo,#krita,#nb') || [].some.call(document.querySelectorAll('.skarm.lager'), function (e) { return e.style.display !== 'none' && e.getClientRects().length > 0; }); }
 
 // ═════════ Pekare ═════════
 function tillVarld(e) { var b = duk.getBoundingClientRect(); return [(e.clientX - b.left) / cam.z + cam.x, (e.clientY - b.top) / cam.z + cam.y]; }
 function zooma(nz, sx, sy) { nz = Math.max(0.5, Math.min(1.9, nz)); var wx = sx / cam.z + cam.x, wy = sy / cam.z + cam.y; cam.z = nz; cam.x = wx - sx / nz; cam.y = wy - sy / nz; klam(); }
 function bindPekare() {
   duk.addEventListener('pointerdown', function (e) {
-    L.vack(); try { duk.setPointerCapture(e.pointerId); } catch (x) {}
+    L.vack(); if (e.pointerType === 'mouse' && e.button === 2) { if (!las) { L.klick(); info = null; valj(null); } return; } if (e.button > 0) return;      // höger knapp avmarkerar
+    try { duk.setPointerCapture(e.pointerId); } catch (x) {}
     pekare[e.pointerId] = { x: e.clientX, y: e.clientY, flyttad: false, ned: Date.now() };
     var ids = Object.keys(pekare);
     if (ids.length === 2) { var a = pekare[ids[0]], b = pekare[ids[1]]; nyp = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z: cam.z }; a.flyttad = b.flyttad = true; }
@@ -505,7 +516,7 @@ function bindPekare() {
       p.x = e.clientX; p.y = e.clientY; var a = pekare[ids[0]], b = pekare[ids[1]];
       zooma(nyp.z * Math.hypot(a.x - b.x, a.y - b.y) / nyp.d, (a.x + b.x) / 2, (a.y + b.y) / 2); return;
     }
-    if (!p.flyttad && Math.abs(dx) + Math.abs(dy) < 9) return;
+    if (!p.flyttad && !STY.arDrag(dx, dy, e)) return;
     p.flyttad = true; p.x = e.clientX; p.y = e.clientY; cam.x -= dx / cam.z; cam.y -= dy / cam.z; klam();
   });
   function upp(e) {
@@ -517,9 +528,14 @@ function bindPekare() {
   duk.addEventListener('wheel', function (e) { e.preventDefault(); zooma(cam.z * (e.deltaY < 0 ? 1.12 : 0.89), e.clientX, e.clientY); }, { passive: false });
   window.addEventListener('resize', storlek);
   window.addEventListener('keydown', function (e) {
-    if (!G || $('spel').style.display === 'none') return;
-    if (e.key === 'Enter') slutaTur(); else if (e.key === 'n' || e.key === 'Tab') { e.preventDefault(); nastaEnhet(); } else if (e.key === ' ' && sikte) anfall(); else if (e.key === 'z' && G.angra) $('b-angra').click();
+    if (!G || $('spel').style.display === 'none' || STY.skriver(e) || overlagg()) { if (e.key === 'Escape' && $('s-meny').style.display !== 'none') { e.preventDefault(); $('s-meny').style.display = 'none'; } return; }
+    var paKnapp = document.activeElement && document.activeElement.tagName === 'BUTTON';
+    // Enter och mellanslag anfaller det man har siktat på. De avslutar aldrig turen: det gör bara knappen.
+    if ((e.key === 'Enter' || e.key === ' ') && !paKnapp) { e.preventDefault(); if (e.key === ' ') mellanslag = true; if (sikte && !e.repeat) anfall(); }
+    else if (e.key === 'n' || (e.key === 'Tab' && !paKnapp)) { e.preventDefault(); nastaEnhet(); } else if (e.key === 'z' && G.angra) $('b-angra').click();
+    else if (e.key === 'Escape') { e.preventDefault(); if (sikte || sel) { info = null; valj(null); } else $('b-meny').click(); } else if (STY.riktning(e)) e.preventDefault();
   });
+  window.addEventListener('keyup', function (e) { if (e.key === ' ') mellanslag = false; });
 }
 
 // ═════════ Start ═════════

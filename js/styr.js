@@ -72,9 +72,35 @@ function klickat(ev) {
   if (ev.detail > 0) { var a = document.activeElement; if (a && (a.tagName === 'BUTTON' || a.tagName === 'SUMMARY')) a.blur(); }
 }
 addEventListener('pointerdown', ner, true); addEventListener('click', klickat, true);
+// Det som inte går att ångra (data-tungt) hålls in 0,6 sekunder. Från tangentbordet trycker man två gånger.
+addEventListener('pointerdown', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('[data-tungt]') : null; if (!b || ev.button > 0 || b.disabled) return; b.classList.add('styr-hall');
+  var t = setTimeout(function () { slut(); b._hallt = true; S.skaka(30); b.click(); b._hallt = false; }, 600);
+  function slut() { clearTimeout(t); b.classList.remove('styr-hall'); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { b.removeEventListener(n, slapptes); }); }
+  function slapptes() { slut(); if (b.isConnected) { b.classList.add('styr-hint'); setTimeout(function () { b.classList.remove('styr-hint'); }, 1400); } }
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { b.addEventListener(n, slapptes); });
+}, true);
+addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('[data-tungt]') : null; if (!b || b._hallt || !ev.isTrusted) return;
+  if (ev.detail === 0) { if (b._tva && performance.now() - b._tva < 3000) { b._tva = 0; return; } b._tva = performance.now(); b.classList.add('styr-hint'); setTimeout(function () { b.classList.remove('styr-hint'); }, 1400); }
+  ev.preventDefault(); ev.stopImmediatePropagation();
+}, true);
 addEventListener('pointerup', function () { var a = document.activeElement; if (a && a.tagName === 'INPUT' && a.type === 'range') setTimeout(function () { a.blur(); }, 0); }, true);      // ett reglage som släppts äter inte pilarna
 addEventListener('contextmenu', function (ev) { if (S.skriver(ev) || (ev.target.closest && ev.target.closest('a[href]'))) return; ev.preventDefault(); });
 addEventListener('blur', slapp);
+
+// ═════════ Val med tangenterna ═════════
+// Pil upp och ner går mellan knapparna i rot, siffrorna väljer, Enter trycker på den markerade. Mellanslag väljer aldrig när det finns flera svar.
+S.knappar = function (rot) { return [].filter.call(rot.querySelectorAll('button'), function (b) { return !b.disabled && b.getClientRects().length > 0 && b.getAttribute('aria-hidden') !== 'true'; }); };
+S.valj = function (ev, rot, opt) {
+  if (!rot || S.skriver(ev)) return false; opt = opt || {}; var k = ev.key, r = S.riktning(ev), L = S.knappar(rot), i = L.indexOf(document.activeElement);
+  if (!L.length) return false;
+  if (/^[1-9]$/.test(k) && !ev.ctrlKey && !ev.metaKey && !ev.altKey) { var b = L[+k - 1]; if (!b || ev.repeat) return !!b; b.click(); return true; }
+  if (r && (L.length > 1 || i < 0)) { var d = r === 'ner' || r === 'hoger' ? 1 : -1, n = L[i < 0 ? (d > 0 ? 0 : L.length - 1) : (i + d + L.length) % L.length]; try { n.focus({ focusVisible: true }); } catch (e) { n.focus(); } return true; }
+  if (k === 'Enter' && i < 0 && !ev.repeat) { var g = L.filter(function (b) { return b.classList.contains('gron'); }); g = g.length === 1 ? g[0] : L.length === 1 ? L[0] : null; if (g) { g.click(); return true; } if (L.length > 1) { L[0].focus(); return true; } }
+  if (k === ' ' && !ev.repeat) { if (L.length === 1) { L[0].click(); return true; } return !opt.slappMellanslag; }
+  return false;
+};
 
 // ═════════ Skärmarna och pausen ═════════
 // STYR.skarm('s-jakt', { titel, rader: function () { return ['…'] }, stanna(), fortsatt(), lamna(), lamnaText })
@@ -91,6 +117,8 @@ function stil() {
     '#styr-lager button{display:block;width:100%;min-height:48px;margin:8px 0 0;padding:10px 12px;border-radius:8px;border:1px solid #8a6a40;background:#4a3620;color:#f3e6c4;font:inherit;cursor:pointer}#styr-lager button.gron{background:#2f5a30;border-color:#7fb37a;color:#dfffd8}#styr-lager button:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}' +
     '#styr-lager .styr-rad{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid #3a2f1e}#styr-lager .styr-rad span{flex:1}#styr-lager .styr-rad small{display:block;color:#c9b98e;font-size:13px;line-height:1.3}#styr-lager .styr-rad input[type=range]{width:130px;accent-color:#d8b060}#styr-lager .styr-rad input[type=checkbox]{width:26px;height:26px;accent-color:#7fb37a}' +
     '.styr-mus-ikon{width:17px;height:22px;margin-left:8px;vertical-align:-5px}kbd{display:inline-block;min-width:1.2em;padding:1px 6px;border:1px solid #b8975a;border-bottom-width:3px;border-radius:5px;background:#2c2316;color:#ffe9b0;font:bold .82em Arial,sans-serif;text-align:center;white-space:nowrap}.styr-finger .styr-tangent,.styr-pad .styr-tangent{display:none}' +
+    '.styr-mus .sg-val,.styr-mus .styr-lista{counter-reset:val}.styr-mus .sg-val>button:not(:only-child)::before,.styr-mus .styr-lista>button:not(:only-child)::before{counter-increment:val;content:counter(val);display:inline-block;min-width:1.25em;margin-right:9px;padding:0 4px;border:1px solid rgba(216,192,138,.55);border-radius:5px;color:#ffe9b0;font:bold .76em Arial,sans-serif;text-align:center;box-sizing:border-box}' +
+    '[data-tungt]{position:relative;overflow:hidden;touch-action:none}[data-tungt]::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:0;background:#ffd76a}[data-tungt].styr-hall::after{width:100%;transition:width .6s linear}[data-tungt].styr-hint{outline:2px solid #ffd76a;outline-offset:-3px}' +
     '@keyframes styrPuls{50%{box-shadow:0 0 0 5px rgba(255,215,106,.45)}}.styr-nu{animation:styrPuls .7s infinite}';
   document.head.appendChild(s);
 }

@@ -300,7 +300,8 @@ function rita(M, c) {
 var DEF = {
   id: 'urquiza', titel: 'Urquiza en Entre Ríos',
   intro: ['Junio de mil ochocientos sesenta y cinco. El general Urquiza ha reunido ocho mil jinetes de Entre Ríos en el campamento de Basualdo. Deben marchar contra el Paraguay, y ninguno quiere.', 'El teniente Rojas entra solo esta noche. Primero escucha. Después habla.'],
-  hjalp: ['Toca adonde Rojas debe acercarse a escondidas. Quédate en el borde de la luz del fuego: ahí se oyen las conversaciones, y ahí no te ven.', 'Demasiado cerca del fuego te ven. Los centinelas con farol también te ven. El medidor de arriba muestra qué tan cerca estás.', 'Escucha junto a tres fuegos. Después ve al fuego del capataz, arriba a la izquierda.', 'El fuego de los oficiales está vigilado, pero vale la pena.'],
+  pilar: true,
+  hjalp: [{ finger: 'Toca adonde deba deslizarse Rojas.', mus: 'Las flechas lo mueven con sigilo, o haz clic adonde deba ir Rojas. El botón derecho del ratón lo detiene.' }, 'Quédate en el borde de la luz de la hoguera: ahí se oyen las conversaciones y no te ven.', 'Demasiado cerca del fuego te ven. Los centinelas con farol también te ven. El medidor de arriba muestra qué tan cerca estás.', 'Escucha junto a tres fuegos. Después ve al fuego del capataz, arriba a la izquierda.', 'El fuego de los oficiales está vigilado, pero vale la pena.'],
   init: function (M) {
     M.s = { fas: 'smyg', x: 0.06, y: 0.95, mx: 0.06, my: 0.95, sedd: 0, hort: {}, lyss: {}, sagt: {}, poang: 0, ljugit: 0, runda: 0, marg: Mo.marg(M.krig, 'rojas') };
     M.ljud.slinga('natt', 300, 0.5, 'lowpass'); M.ljud.styrka('natt', 0.05, 1); M.ljud.slinga('eld', 900, 0.8); M.ljud.styrka('eld', 0.02, 1);
@@ -311,13 +312,16 @@ var DEF = {
     }); }
     M.dom('');
   },
-  borja: function (M) { M.dom('<div class="sg-ruta"><div class="sg-text"><p>Toca adonde Rojas debe acercarse a escondidas. Escucha junto a tres fuegos, en el borde de la luz.</p></div></div>'); },
+  borja: function (M) { M.dom('<div class="sg-ruta"><div class="sg-text"><p>' + U.esc(window.STYR.text({ finger: 'Toca adonde deba deslizarse Rojas.', mus: 'Avanza con sigilo con las flechas, o haz clic adonde deba ir Rojas.' })) + ' Escucha junto a tres hogueras, en el borde de la luz.</p></div></div>'); },
   ner: function (M, p) { var S = M.s, a = yta(M); if (S.fas !== 'smyg') return; S.mx = U.klam((p.x - a.x) / a.b, 0.02, 0.98); S.my = U.klam((p.y - a.y) / a.h, 0.02, 0.98); },
   dra: function (M, p, nere) { if (nere) DEF.ner(M, p); },
+  hoger: function (M, p, ner) { var S = M.s; if (ner && S.fas === 'smyg') { S.mx = S.x; S.my = S.y; } },
+  tangent: function (M, k, ner, ev) { if (ner && M.s.fas !== 'smyg' && ev && ev.key) window.STYR.valj(ev, M.under); },
   steg: function (M, dt) {
     var S = M.s, a = yta(M), i;
     if (S.fas === 'flykt') { S.flykt += dt; S.x -= dt * 0.5; if (S.flykt > 1.8) M.klar({ grad: 'nederlag', rubrik: 'Descubierto', rader: ['Alguien grita. Rojas no corre hacia los fogones sino lejos de ellos, hasta el caballo que ató junto al arroyo, y cabalga sin mirar atrás. Nadie le dispara a un jinete solo en la oscuridad.', 'El campamento está avisado. Mañana los jinetes marchan, aunque sea de mala gana.'], data: {} }); return; }
     if (S.fas !== 'smyg') return;
+    var sn = window.STYR.ner; if (sn.x || sn.y) { S.mx = U.klam(S.x + sn.x * 0.06 * a.h / a.b, 0.02, 0.98); S.my = U.klam(S.y + sn.y * 0.06, 0.02, 0.98); S.pil = true; } else if (S.pil) { S.pil = false; S.mx = S.x; S.my = S.y; }
     var dx = (S.mx - S.x) * a.b, dy = (S.my - S.y) * a.h, d = Math.hypot(dx, dy), fart = a.s * 0.12 * dt;
     if (d > 1) { var k = Math.min(1, fart / d); S.x += (S.mx - S.x) * k; S.y += (S.my - S.y) * k; S.gar = true; } else S.gar = false;
     var fara = 0, me = px(a, [S.x, S.y]), nHort = Object.keys(S.hort).length;

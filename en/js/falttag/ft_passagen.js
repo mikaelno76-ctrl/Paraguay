@@ -138,7 +138,7 @@ Mo.spel.passagen = function (opt) {
     rader.push('In reality all six got past that night. The shot bounced off, and the chain lay so deep that the keels slid over it. One of the monitors, the Alagoas, had her hawser shot away and drifted off, but steamed past alone at dawn.');
     m.klar({ grad: g, rubrik: n <= 2 ? 'The chain holds' : n <= 4 ? 'A few slipped past' : 'The passage', rader: rader, data: { forbi: n, loss: S.loss, backat: S.backat } });
   }
-  function raketKnapp() { if (!knapp) return; knapp.textContent = '🎆 Flare (' + S.raket.antal + ')'; knapp.disabled = S.raket.antal <= 0; }
+  function raketKnapp() { if (!knapp) return; knapp.innerHTML = '🎆 Flare (' + S.raket.antal + ')' + window.STYR.ikon('h'); knapp.disabled = S.raket.antal <= 0; }
   function raket() {
     if (M.paus || M.slut || S.raket.antal <= 0 || S.slutT >= 0) return; S.raket.antal--; S.raket.brinner.push({ t: 0, T: 5.5, x: vx0 + vb * (0.3 + 0.4 * M.rnd()) }); raketKnapp();
     M.ljud.brus(0.9, 2400, 1.2, 0.1, 0, 'bandpass'); M.ljud.ton(500, 1500, 0.7, 'sine', 0.03);
@@ -268,13 +268,14 @@ Mo.spel.passagen = function (opt) {
   var def = {
     id: 'passagen', titel: 'The passage of Humaitá', liggande: true,
     intro: ['The night before 19 February 1868. Six Brazilian armoured vessels go up the river, two by two: an ironclad with a monitor lashed behind her. You command the shore batteries.', 'The shot bounces off the armour. Aim at what is not armour, and keep them in front of the chain until it grows light.'],
-    hjalp: ['Tap the river to fire there. The shot is on its way for a while, so aim ahead of a ship that is moving.', 'Shoot away <b>both hawsers</b>, and the monitor drifts off. Each hawser stands one hit and parts at the second.', '<b>The funnel</b> takes the steam out of the ship. <b>The wheelhouse</b> makes her lose her course. A <b>port that is lit</b> is just about to fire: hit it first.', 'Nine hits on the weak points in quick succession make an ironclad back off. The damage is repaired if you leave the ship alone.', 'It is night. You see the ships when the guns flash, or when you send up a flare.' + diagram()],
+    hjalp: [{ finger: 'Tap the river to fire there. The shot is on its way for a while, so aim ahead of a ship that is moving.', mus: 'The mouse or the arrow keys aim. The left button or the space bar fires, and the right button sends up a flare. Aim ahead of a moving ship.' }, 'Shoot away <b>both hawsers</b>, and the monitor drifts off. Each hawser stands one hit and parts at the second.', '<b>The funnel</b> takes the steam out of the ship. <b>The wheelhouse</b> makes her lose her course. A <b>port that is lit</b> is just about to fire: hit it first.', 'Nine hits on the weak points in quick succession make an ironclad back off. The damage is repaired if you leave the ship alone.', 'It is night. You see the ships when the guns flash, or when you send up a flare.' + diagram()],
     init: function (m) { M = m; nytt(m); kamera(m); m.dom('<div style="display:flex;justify-content:flex-end"><button class="mo-b" data-a="raket" style="min-width:150px">🎆 Flare (2)</button></div>'); knapp = m.under.querySelector('button'); knapp.onclick = function () { m.ljud.start(); raket(); }; raketKnapp(); },
     storlek: function (m) { kamera(m); },
     borja: function (m) { m.ljud.slinga('flod', 420, 0.5, 'lowpass'); m.ljud.styrka('flod', 0.05, 1.5); },
-    steg: steg, rita: rita,
+    steg: steg, rita: rita, sikte: true,
+    hoger: function (m, p, ner) { if (ner) raket(); },
     ner: function (m, p) { skjut(p.x / sk + vx0, p.y / sk + vy0); },
-    tangent: function (m, k, ner) { if (ner && (k === ' ' || k === 'r')) raket(); }
+    tangent: function (m, k, ner) { if (ner && (k === 'r' || k === 'Enter')) raket(); }
   };
   var sc = Mo.scen(def, opt);
   if (Mo.TEST && Mo._test) { Mo._test.S = function () { return S; }; Mo._test.skjut = skjut; Mo._test.raket = raket; Mo._test.DEL = DEL; Mo._test.VY = VY; Mo._test.kam = function () { return { sk: sk, vx0: vx0, vy0: vy0, vb: vb }; }; Mo._test.tyst = function (v) { def.rita = v ? function () {} : rita; }; Mo._test.FART = FART; Mo._test.XC = XC; Mo._test.P = P; Mo._test.SS = SS; }

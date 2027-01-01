@@ -32,7 +32,7 @@ function morgon(M, tid) {
   M.dom('<div class="sg-ruta"><div class="sg-text"><p>Dawn. Drums from the north, and then they come: Caxias\'s corps in close ranks, with the colours in front.</p>' +
     '<p class="sg-rost">– Behind them, on the height, says Medina in a low voice. That is the people from the villages. They will not get here before the Brazilians.</p>' +
     '<p>The fuse burns ' + (S.stubin ? 'six seconds' : 'about ' + (tid === 4 ? 'four' : 'eight') + ' seconds') + ' from the moment you light it.</p></div>' +
-    '<div class="sg-val"><button class="mo-b gron" data-b="tand">Light the fuse</button><button class="mo-b" data-b="star">Tear out the fuse. Let the bridge stand</button></div></div>');
+    '<div class="sg-val"><button class="mo-b gron" data-b="tand">Light the fuse</button><button class="mo-b" data-b="star" data-tungt>Tear out the fuse. Let the bridge stand</button></div></div>');
 }
 // Vilken del av bron som rasar: mittbockarna bär, de yttre står på sten och landfästena är jord
 function ras(S) { var a = S.kaggar.indexOf(2) >= 0, b = S.kaggar.indexOf(3) >= 0; return a && b ? [0.33, 0.67] : a ? [0.33, 0.56] : b ? [0.44, 0.67] : null; }
@@ -257,7 +257,7 @@ var DEF = {
   ner: function (M, p) {
     var S = M.s, g = geo(M); if (S.fas !== 'natt' || S.kaggar.length >= 3) return;
     var b = -1, bd = 46 * g.s; PLATSER.forEach(function (pl, i) { var d = Math.hypot(p.x - M.B * pl.x, p.y - (g.by + (g.vy - g.by) * 0.55)); if (d < bd && S.kaggar.indexOf(i) < 0) { bd = d; b = i; } });
-    if (b < 0) return; S.kaggar.push(b); M.ljud.plask(0.5); M.toast('A keg at ' + PLATSER[b].namn + '.', 1.8); S.knappar();
+    if (b < 0) { if (PLATSER.some(function (pl, i) { return S.kaggar.indexOf(i) >= 0 && Math.hypot(p.x - M.B * pl.x, p.y - (g.by + (g.vy - g.by) * 0.55)) < 46 * g.s; })) M.toast('There is already a keg there. Choose another spot.', 1.8); return; } S.kaggar.push(b); M.ljud.plask(0.5); M.toast('A keg at ' + PLATSER[b].namn + '.', 1.8); S.knappar();
   },
   steg: function (M, dt) {
     var S = M.s; if (S.fas !== 'morgon') return;
