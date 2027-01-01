@@ -39,7 +39,7 @@ Texterna står i röstmanuset `js/falttag/ft_tal_data.js`, som rader med id som 
 | `ber_<nod>_alla` | när noden inte har något betyg (en scen eller ett samtal) |
 | `ber_<nod>_hist` | under rubriken "Så gick det i verkligheten" (på en vad om-gren: "I verkligheten") |
 
-En nod utan sådana rader får ingen berättare, och kriget går vidare som förut. Slagen som har ett eget efterord på resultatskärmen (Estero Bellaco, Tuyutí, Curupayty, Driv dem i floden, Fällan vid Villeta) har bara `_hist`, så att samma sak inte sägs två gånger.
+En nod utan sådana rader får ingen berättare, och kriget går vidare som förut. Slagen som har ett eget efterord på resultatskärmen (Estero Bellaco, Tuyutí, Curupayty, Driv dem i floden, Ytororó, Fällan vid Villeta) har bara `_hist`, så att samma sak inte sägs två gånger.
 
 **Rösten.** Berättaren är samma röst som i prologen: en saga vid elden, varm, långsam och lite vemodig. Verklighetsraden har en egen regi: lugn och saklig, som i en dokumentär. Ingen hjälte och ingen skurk, och López förhärligas inte.
 

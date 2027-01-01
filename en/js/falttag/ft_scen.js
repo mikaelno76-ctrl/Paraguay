@@ -310,6 +310,67 @@ FT.SCEN.h_patria = {
   nasta: {}
 };
 
+// ═══════════════ YTORORÓ, 6 december 1868 ═══════════════
+/* Bron togs, förlorades och togs igen. Spelaren försvarar den södra stranden med omkring 5 000 man och två batterier. Brigaden med 1º, 13º, 34º och 48º
+   stormar först, sedan Gurjãos division. Tur 6 rider Caxias själv mot bron (glod: hårdare anfall i två turer), och tur 9 kommer Osório från öster. I verkligheten
+   kom han för sent. Bron sprängd av elitstyrkan: se K.FORARBETE i ft_krig.js. Övriga förbandsnummer är ungefärliga. */
+FT.SCEN.ytororo = {
+  id: 'ytororo', kort: 'Caxias has gone round the Pikysyry line through the Chaco. Caballero tries to stop him at the bridge over the Ytororó stream.', namn: 'Ytororó', datum: '6 December 1868', plats: 'the Ytororó stream, north of Villeta', befal: null, befalNamn: 'General Bernardino Caballero',
+  hist: 'Caxias had landed behind López\'s line and came from the north. The road south crossed a single narrow bridge, and there stood General Caballero with about 5,000 men and twelve guns. The bridge was taken, lost and taken again for several hours. In the end Caxias drew his sabre and rode forward himself. General Osório was to have come round from the east, but the road was longer than on the map, and when he arrived it was over.',
+  uppdrag: 'Hold the bridgehead, the battery height and the road to Villeta for ten turns. All three give a victory. If you also have half your strength left, it is a brilliant victory.',
+  tips: 'Only one unit at a time fits on the bridge. If you lose the bridgehead, take it back while they are few. Save something for the east, for Osório is looking for the way round.',
+  turer: 10, forst: 'py', borja: [10, 7], prestige: { py: 70, al: 120 },
+  karta: [
+    'mmm..p..mm..m..p.mmm',
+    'mm..p...m...m....pmm',
+    'mmm....p.....p..mmmm',
+    'mmmm..m.......m.mmmm',
+    'mm.mm...p...m..mm.mm',
+    'aaaaaaaaaabaaaaaaaaa',
+    'mm.p..m..tttmm..p..m',
+    'm.....t..p...t....p.',
+    '..p.....l...l.......',
+    '...p........p....p..',
+    '.p....c.....p......p',
+    '....p....p.....p....',
+    '..p.....p....p....p.'],
+  vagar: [rad(10, 0, 12)],
+  etiketter: [[15, 5, 'ARROYO YTORORÓ', 1], [10, 5, 'The bridge']],
+  mal: [
+    { id: 'bron', q: 10, r: 6, namn: 'The bridgehead', agare: 'py', v: 40 },
+    { id: 'hojd', q: 12, r: 8, namn: 'The battery height', agare: 'py', v: 30 },
+    { id: 'vag', q: 10, r: 11, namn: 'The road to Villeta', agare: 'py', v: 30 }],
+  enheter: [
+    ['inf_py', 'Batallón 40', 10, 6, { exp: 250, karna: 'bat40', str: 10, grav: 1 }], ['inf_py', 'Batallón 12', 9, 6, { str: 10, grav: 1 }], ['inf_py', 'Batallón 13', 11, 6, { str: 10, grav: 1 }],
+    ['art_py', 'Batería Caballero', 12, 8, { str: 10, grav: 1 }], ['art_py', 'Batería 2', 8, 8, { str: 10, grav: 1 }], ['inf_py', 'Batallón 20', 10, 8, { str: 10 }],
+    // överste Serranos fotfolk
+    ['inf_py', 'Batallón 24', 11, 9, { str: 9, res: true }], ['inf_py', 'Batallón 9', 9, 10, { str: 9, res: true }],
+    ['cav_py', 'Acá Carayá', 13, 9, { exp: 250, karna: 'carayá', str: 9, res: true }], ['cav_py', 'Regimiento 13', 7, 9, { str: 9, res: true }], ['cav_py', 'Regimiento 8', 12, 11, { str: 9, res: true }],
+    // överste Fernando Machados brigad och Niederauers ryttare
+    ['inf_br', '1º de Linha', 10, 4, { str: 8 }], ['inf_br', '13º de Linha', 10, 3, { str: 8 }], ['inf_br', '34º Voluntários', 9, 3, { str: 8 }], ['inf_br', '48º Voluntários', 11, 3, { str: 8 }],
+    ['cav_br', '6º Cavalaria', 10, 1, { str: 8 }], ['art_br', 'Battery 1', 9, 2, { str: 8 }]],
+  forst_trupper: [
+    { tur: 2, sida: 'al', text: 'Argolo is cutting paths through the forest. The guns are reaching the stream!', enheter: [['art_br', 'Battery 2', 12, 2, { str: 8 }]] },
+    { tur: 3, sida: 'al', text: 'General Gurjão\'s division is marching on the bridge!', enheter: [
+      ['inf_br', '2º de Linha', 10, 1, { str: 7 }], ['inf_br', '26º Voluntários', 9, 1, { str: 7 }], ['inf_br', '40º Voluntários', 11, 1, { str: 7 }]] },
+    { tur: 6, sida: 'al', text: 'Caxias draws his sabre and rides for the bridge himself. He is sixty-five years old. “Sigam-me os que forem brasileiros!” Follow me, those of you who are Brazilians!', visa: 'bron', tal: 'slag_pt_caxias', glod: { v: 2, turer: 2, namn: 'Caxias leads' }, enheter: [
+      ['cav_br', 'Caxias\'s escort', 10, 1, { str: 8, exp: 200 }], ['inf_br', '16º de Linha', 10, 0, { str: 8, exp: 100 }], ['inf_br', '23º Voluntários', 9, 0, { str: 8 }]] },
+    { tur: 9, sida: 'al', text: 'Osório has found the way round. His corps is in sight to the east!', enheter: [
+      ['cav_br', '3º Cavalaria', 19, 8, { str: 8 }], ['cav_br', '5º Cavalaria', 19, 9, { str: 8 }], ['inf_br', '9º de Linha', 19, 10, { str: 8 }]] }],
+  ai: { al: { stans: 'anfall', mod: 1.5 }, py: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'hall', slut: [[3, 'seger'], [2, 'taktisk']] },
+  dom: function (G, helTur, x) {
+    if (x.mina === 3 && ((helTur && G.tur >= G.scen.turer) || !x.levE) && FT.styrka(G, 'py') >= G.start.py * 0.5) return 'lysande';
+    return undefined;
+  },
+  efter: {
+    lysande: 'When the sun goes down the southern bank is yours, and your corps is still there. Caxias has no road south.',
+    seger: 'You hold the stream, but both sides have paid for every step. Caxias must look for another way.',
+    taktisk: 'The crossing was lost, but the corps withdraws in good order and is there to fight another day.',
+    nederlag: 'They got across, just as on 6 December 1868. Caballero gathers what is left and falls back south, towards the Avay stream.' },
+  nasta: {}
+};
+
 // ═══════════════ HYPOTETISKT: Fällan vid Villeta, 8 december 1868 ═══════════════
 /* Caxias har kommit söderut mellan bäckarna Ytororó och Avay, med floden i ryggen. Spelaren kommer från tre håll. Tre saker är slagets egna:
    färjorna (farja) sätter i land en bataljon varannan tur tills landningsplatsen tas eller ett eget fartyg ligger i vägen, utbrytningen mot Villeta
@@ -414,7 +475,7 @@ FT.KAMPANJ = [
     { id: 'acayuaza', namn: 'Acayuazá', datum: '18 Jul 1868', text: 'Paraguayan victory in the Chaco opposite Humaitá, while the garrison prepares the breakout.' },
     { id: 'humaitas_fall', namn: 'The fall of Humaitá', datum: 'Jul–Aug 1868', text: 'Osório\'s assault on 16 July is beaten back, but the fortress is evacuated and the remnants of the garrison surrender on Isla Poí on 5 August.' }] },
   { ar: 'December 1868', rubrik: 'The Pikysyry Campaign', noder: [
-    { id: 'ytororo', namn: 'Ytororó', datum: '6 Dec 1868', text: 'Caxias has gone round the Pikysyry line through the Chaco. Caballero tries to stop him at the bridge over the Ytororó stream.' },
+    { id: 'ytororo' },
     { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Victory at Ytororó', namn: 'The trap at Villeta' },
     { id: 'avay', namn: 'Avay', datum: '11 Dec 1868', text: 'Caballero\'s corps is surrounded in the open field in pouring rain and annihilated.' },
     { id: 'lomas', namn: 'Lomas Valentinas (Itá Ybaté)', datum: '21–27 Dec 1868', text: 'Seven days\' fighting over López\'s headquarters. The army is crushed, and López escapes with a handful of horsemen.' },

@@ -19,6 +19,7 @@ FT.TAL = {
     br_batsman: { namn: 'Brazilian boatswain', rost: 'Algenib', stil: 'in Brazilian Portuguese, a gruff old boatswain in 1865, bellowing at sleepy sailors, hoarse' },
     br_matros: { namn: 'Brazilian sailor', rost: 'Zubenelgenubi', stil: 'in Brazilian Portuguese, a sailor in 1865, shouting, out of breath' },
     br_officer: { namn: 'Brazilian naval officer', rost: 'Orus', stil: 'in Brazilian Portuguese, a sharp and disciplined naval officer in 1865, shouting orders over cannon noise' },
+    caxias: { namn: 'Marshal Caxias', rost: 'Algieba', stil: 'in Brazilian Portuguese, a sixty-five-year-old marshal in 1868, hoarse but commanding, shouting to his troops with his sword drawn' },
     barroso: { namn: 'Barroso, commander of the Brazilian squadron', rost: 'Charon', stil: 'in Portuguese, an old and calm naval commander in 1865, loud and steady, with gravity' },
     eldare: { namn: 'The stoker', rost: 'Umbriel', stil: 'defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent, Guaraní words pronounced the native Paraguayan way' },
     ask_rojas: { namn: 'Teniente Rojas (The Thunderstone)', rost: 'Orus', stil: 'in Swedish, dry and laconic officer, deadpan, a slight Spanish accent' },
@@ -86,6 +87,7 @@ FT.TAL = {
     { id: 'sjo_sjunker', scen: 'The naval battle', roll: 'matros', sprak: 'es', text: '¡Se hunde! ¡A los botes, pya\'e!', sv: 'She is sinking! To the boats, quick!' },
     { id: 'sjo_grund', scen: 'The naval battle', roll: 'matros', sprak: 'es', text: '¡Encallamos, comandante!', sv: 'We have run aground, Commodore!' },
     { id: 'sjo_slut', scen: 'The naval battle', roll: 'meza', sprak: 'es', text: 'Se acabó. Recojan a los heridos, de los dos lados.', sv: 'It is over. See to the wounded, on both sides.' },
+    { id: 'slag_pt_caxias', scen: 'Ytororó', roll: 'caxias', sprak: 'pt', text: 'Sigam-me os que forem brasileiros!', sv: 'Follow me, those of you who are Brazilians!' },
     // ── Sjöslaget, de andras skepp: brasilianska befäl och matroser ropar på portugisiska (ft_sjoslag_ui.js, portug). Texten syns som en bubbla också utan ljudfil.
     // sjo_pt_plikt och sjo_pt_barroso är Barrosos verkliga signaler vid Riachuelo. De hissades som flaggor, här ropas de. sjo_pt_forut är vad utkiken på Mearim ropade.
     { id: 'sjo_pt_vakt', scen: 'The naval battle', roll: 'br_vakt', sprak: 'pt', stil: 'in Brazilian Portuguese, a naval officer or sailor in 1865, first a wary question, then shouting at the top of his lungs', text: 'Quem vem lá? ... São paraguaios! Às armas! Às armas!', sv: 'Who goes there? ... They are Paraguayans! To arms! To arms!' },

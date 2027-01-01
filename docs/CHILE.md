@@ -60,7 +60,7 @@ Tabellen står i `ft_krig_ui.js` (`CHM`). Minnet spelas i fritt läge och räkna
 | Rådgivaren och ordern | Ordern till major Duarte eller överstelöjtnant Estigarribia, den som kommer först |
 | Ångslupen, bomullssäckarna | Riachuelo |
 | Torkställningen | Ilmarschen mot Paysandú |
-| Fältövningen | Det första slaget som spelas på kartan: Estero Bellaco, Tuyutí, Driv dem i floden, Curupayty eller Fällan vid Villeta |
+| Fältövningen | Det första slaget som spelas på kartan: Estero Bellaco, Tuyutí, Driv dem i floden, Curupayty, Ytororó eller Fällan vid Villeta |
 | Tre sängar | Koleran |
 | Källaren, Bloom mot Mardones | Uppdraget Åskstenen |
 | Rådgivarna som var tjuvar | Uppdraget Den skumma typen i hamnen |

@@ -211,6 +211,15 @@ console.log('\n== Det du har ändrat märks i de slag som kommer');
     while (W.tur < 6) { if (W.sida === 'al') FTT.AI.helTur(W); FTT.slutaTur(W); } koll('före tur 6 står de kvar', mot().every(function (u) { return u.r <= 10; })); while (W.tur < 11 && !FTT.tappat(W, 'py') && !W.over) { if (W.sida === 'al') FTT.AI.helTur(W); if (!FTT.tappat(W, 'py')) FTT.slutaTur(W); } koll('sedan bryter de sig ut mot Villeta', !!FTT.tappat(W, 'py'), 'tur ' + W.tur);
     W.mal.forEach(function (m) { m.agare = m.egen ? 'al' : 'py'; }); W.tur = 8; koll('är Villeta tappat blir segern inte lysande, men ammunitionen finns', FTT.dom(W, true) === 'seger' && !FTT.utanVagnar(W, 'py')); W.mal.forEach(function (m) { m.agare = 'py'; }); koll('annars lysande', FTT.dom(W, true) === 'lysande');
   })();
+  // Ytororó: bron, Caxias och det elitstyrkan gjorde natten före
+  (function () {
+    var U0 = K.nytt(), SP = K.nytt(), ST = K.nytt(); SP.flag.bron = true; ST.flag.bron_star = true; function s2(x) { var a = K.slagAndring(x, 'ytororo'); return FTT.nytt(FTT.SCEN.ytororo, { seed: 7, bort: a.bort, till: a.till, terr: a.terr }); }
+    koll('Ytororó går att spela', K.spelbar(K.nod('ytororo'))); var A = s2(U0), E = s2(SP); koll('bron står om ingen har rört den', FTT.terr(A, 10, 5).bro && FTT.kostnad(A, A.enh[0], 10, 5) === 1 && FTT.terr(s2(ST), 10, 5).bro);
+    koll('är den sprängd måste de vada, och kartan säger det', !FTT.terr(E, 10, 5).bro && FTT.kostnad(E, E.enh[0], 10, 5) >= 99 && E.etiketter.some(function (e) { return e[2] === 'Den sprängda bron'; }) && A.etiketter.some(function (e) { return e[2] === 'Bron'; }));
+    koll('förtruppen står avskuren på din sida', ['1º de Linha', '13º de Linha'].every(function (n) { var l = E.enh.filter(function (u) { return u.namn === n; }); return l.length === 1 && l[0].r > 5 && l[0].str <= 5; })); koll('uppdraget märks i orden', K.slagAndring(SP, 'ytororo').rader.length === 1 && K.slagAndring(ST, 'ytororo').rader.length === 1 && !K.slagAndring(U0, 'ytororo').rader.length);
+    var h = []; while (A.tur < 6) h = h.concat(FTT.slutaTur(A)); h = h.concat(FTT.slutaTur(A)); koll('tur 6 rider Caxias själv', h.some(function (e) { return e.lang && /Sigam-me/.test(e.text); }) && A.glod && A.glod.sida === 'al');
+    function kraft(tur) { A.tur = tur; var a1 = A.enh.filter(function (u) { return u.namn === '1º de Linha'; })[0], d1 = finns(A, 'Batallón 40'), n = 0; d1.ent = d1.exp = 0; for (var i = 0; i < 600; i++) n += FTT.strid_sim(A, a1, d1, A.prnd, { aq: 10, ar: 5 }).dF; return n / 600; } var med = kraft(6), utan = kraft(8); koll('och då slår anfallen hårdare, i två turer', med > utan * 1.1, med.toFixed(2) + ' mot ' + utan.toFixed(2));
+  })();
   koll('utan ändringar fattas ingen', K.slagAndring(K.nytt(), 'bellaco').bort.length === 0); var b = K.slagAndring(S, 'bellaco'); koll('ändringarna läggs ihop i samma slag', b.bort.length === 3 && b.rader.length === 2, b.bort.join(', '));
 })();
 

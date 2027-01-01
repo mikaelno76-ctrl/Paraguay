@@ -323,8 +323,8 @@ var N = [
     },
     till: function () { return 'ytororo'; } },
   // ── Akt IV: Dezembrada ──
-  { id: 'ytororo', akt: 3, typ: 'slag', hist: 'nederlag', namn: 'Ytororó', datum: '6 december 1868', ym: [1868, 12],
-    efter: function (S, g, x, not) { if (sg(g)) not.push('Bron håller. Caxias armé står med ryggen mot floden.'); },
+  { id: 'ytororo', akt: 3, typ: 'slag', hist: 'nederlag', spel: 'slag', namn: 'Ytororó', datum: '6 december 1868', ym: [1868, 12],
+    efter: function (S, g, x, not) { if (sg(g)) not.push((S.flag.bron ? 'Linjen vid bäcken håller.' : 'Bron håller.') + ' Caxias armé står med ryggen mot floden.'); },
     till: function (S, g) { return sg(g) ? 'h_villeta' : 'avay'; } },
   { id: 'h_villeta', akt: 3, typ: 'slag', hyp: true, spel: 'slag', namn: 'Fällan vid Villeta', datum: 'december 1868', ym: [1868, 12],
     krav: { slag: 'teknik', n: T.svard1868, text: 'En seger här avslutar kriget om du har sparat Teknik' },
@@ -663,10 +663,17 @@ K.nyAndring = function (S, nodId, grad) {
   if (a.krav(S)) return { typ: 'plus', namn: ut(a.namn, S), text: ut(a.text, S), framat: a.framat.slice() };
   var u = ut(a.uteblev, S); return { typ: 'minus', namn: u.namn, text: ut(u.text, S), framat: [] };
 };
+// Det elitstyrkan gjorde natten före märks i slaget efter: bron vid Ytororó, sprängd eller lämnad åt folket på höjden
+K.FORARBETE = [
+  { slag: 'ytororo', krav: function (S) { return !!S.flag.bron; }, text: 'Bron är sprängd. Caxias förtrupp står avskuren på din sida av bäcken, och resten av kåren måste vada.', terr: [[10, 5, 'a', 'Den sprängda bron']],
+    bort: ['1º de Linha', '13º de Linha'], till: [['inf_br', '1º de Linha', 10, 7, { str: 5 }], ['inf_br', '13º de Linha', 9, 7, { str: 5 }]] },
+  { slag: 'ytororo', krav: function (S) { return !!S.flag.bron_star; }, text: 'Bron står kvar. På höjden bakom Caxias väntar folket från byarna på att få komma över.' }
+];
 // Vad ändringarna gör med ett slag: förband som fattas, egna som kommer till, och raderna som säger varför
 K.slagAndring = function (S, scen) {
-  var r = { bort: [], till: [], senare: [], strand: false, rader: [] };
+  var r = { bort: [], till: [], senare: [], strand: false, terr: [], rader: [] };
   K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; var m = s.mer ? s.mer(S) : {}; s.bort.concat(m.bort || []).forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.till = r.till.concat(s.till || [], m.till || []); r.senare = r.senare.concat(m.senare || []); if (m.strand) r.strand = true; r.rader.push(s.text); if (m.rad) r.rader.push(m.rad); });
+  K.FORARBETE.forEach(function (f) { if (f.slag !== scen || !f.krav(S)) return; r.bort = r.bort.concat(f.bort || []); r.till = r.till.concat(f.till || []); r.terr = r.terr.concat(f.terr || []); r.rader.push(f.text); });
   return r;
 };
 K.valj = function (S, valId, ext) {

@@ -6,7 +6,7 @@ Förebilden är Panzer General: man väljer inte fritt var man slåss, utan spel
 
 ## Läget just nu (december 2026)
 
-Spelbart: **Estero Bellaco** (2 maj 1866), **Första Tuyutí** (24 maj 1866), **Curupayty** (22 september 1866) och de hypotetiska **Driv dem i floden** (Paso de la Patria, öppnas av lysande seger vid Tuyutí) och **Fällan vid Villeta** (december 1868, öppnas av seger vid Ytororó).
+Spelbart: **Estero Bellaco** (2 maj 1866), **Första Tuyutí** (24 maj 1866), **Curupayty** (22 september 1866), **Ytororó** (6 december 1868) och de hypotetiska **Driv dem i floden** (Paso de la Patria, öppnas av lysande seger vid Tuyutí) och **Fällan vid Villeta** (december 1868, öppnas av seger vid Ytororó).
 
 Dessutom spelbart: **Ilmarschen mot Paysandú** (logistikmarschen) och **Riachuelo** i tre delar.
 
@@ -260,6 +260,27 @@ Tvåhundra slag per rad, datorn på båda sidor, med segrarna vid Riachuelo och 
 **Pansarskeppet** tas från kanoterna i mars 1868 och kan inte vara med här. Det får sin dag i Fällan vid Villeta, se nedan.
 
 **Ingen vapenhandel med Europa.** Segrarna på floden räcker inte för att öppna vägen till havet: ön Martín García vid mynningen var argentinsk. Det står i rutan efter Riachuelo. Ett uppdrag förbi ön valdes bort, så att kanoterna och Lima Barros står kvar som de är.
+
+## Ytororó
+
+`FT.SCEN.ytororo`, 6 december 1868. Caballero håller den södra stranden med omkring 5 000 man och två batterier, och Caxias kommer norrifrån över en enda smal bro. Spelaren försvarar tre mål i tio turer: brofästet, batterihöjden och vägen mot Villeta. Alla tre ger seger, och med halva styrkan kvar blir den lysande. Två mål ger taktisk seger: övergången är förlorad, men kåren finns kvar.
+
+- **Vågorna:** brigaden med 1º, 13º, 34º och 48º stormar först, Argolos andra batteri kommer fram tur 2 och Gurjãos division tur 3.
+- **Caxias själv** (`glod`): tur 6 drar han sabeln och rider mot bron. De allierades anfall slår hårdare i två turer, och skärmen visar *Caxias leder*. Orden ”Sigam-me os que forem brasileiros!” är belagda. De har id `slag_pt_caxias` och är inte inspelade än.
+- **Osório** kommer runt från öster tur 9. I verkligheten kom han fram när det var över.
+- **Natten före** (`K.FORARBETE` i `ft_krig.js`): sprängde elitstyrkan bron är den borta på kartan, två bataljoner står avskurna på spelarens sida och resten måste vada. Lät man bron stå säger uppdraget att folket väntar på höjden bakom Caxias.
+
+Tvåhundra slag per rad, datorn på båda sidor (lysande/seger/taktisk/nederlag). Datorn försvarar sig stillastående och tar sällan tillbaka brofästet, så det är en nedre gräns:
+
+| | Bron står | Bron är sprängd |
+|---|---|---|
+| Lätt | 41/70/81/8 | 96/72/31/1 |
+| Normal | 3/24/136/37 | 30/101/61/8 |
+| Svår | 0/3/120/77 | 21/98/64/17 |
+
+På normal nivå faller brofästet oftast tur 7, när Caxias leder.
+
+**Verkligheten bakom:** omkring 5 000 man och 12 kanoner mot mer än dubbelt så många. Bron växlade ägare flera gånger. Överste Fernando Machado stupade, general Gurjão fick ett sår som han dog av och Argolo sårades. Övriga förbandsnummer och exakta uppställningar är ungefärliga.
 
 ## Fällan vid Villeta
 

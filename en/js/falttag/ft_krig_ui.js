@@ -115,7 +115,7 @@ U.vantar = function () { return K.vantar(S); };
 U.bonus = function (id) { return U.arNu(id) ? K.PRESTIGE_PER_LAGE * S.lage + 4 * S.mot.egen + K.INSATS_PRESTIGE * K.insatsNu(S) + ((ext().allierade || {}).chile ? K.CHILE_PRESTIGE : 0) : 0; };
 U.ettForsok = function (id) { return U.arNu(id) && K.ettForsok(K.nod(id)); };
 U.evak = function () { return !!(S && S.flag && S.flag.evak); };      // evakueringen, lärd i lägret med febrarna
-U.slagAndring = function (id) { return S && U.arNu(id) ? K.slagAndring(S, id) : { bort: [], till: [], senare: [], strand: false, rader: [] }; };
+U.slagAndring = function (id) { return S && U.arNu(id) ? K.slagAndring(S, id) : { bort: [], till: [], senare: [], strand: false, terr: [], rader: [] }; };
 U.mot = function (id) { return id == null || U.arNu(id) ? { egen: S.mot.egen, fiende: S.mot.fiende, tunn: S.tunn } : { egen: 0, fiende: 0, tunn: 0 }; };
 U.data = function (id, data) { var ok = K.momData(S, id, data); if (ok) spara(); return ok; };
 U.lageRad = function (id) {
@@ -366,7 +366,7 @@ var CHM = [
   { id: 'maskin', namn: 'The steam launch Copihue', nod: ['riachuelo'] },
   { id: 'sjo', namn: 'The cotton sacks in the bay', nod: ['riachuelo'] },
   { id: 'tork', namn: 'The drying rack on the shore', nod: ['h_paysandu'] },
-  { id: 'slag', namn: 'The field exercise on Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'h_villeta'] },
+  { id: 'slag', namn: 'The field exercise on Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta'] },
   { id: 'lakare', namn: 'Three beds at San Juan de Dios', nod: ['koleran'] },
   { id: 'kallare', namn: 'The cellar under La Moneda', upp: ['templet'] },
   { id: 'vakten', namn: 'Bloom against Mardones', upp: ['templet'] },

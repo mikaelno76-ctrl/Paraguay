@@ -4,6 +4,8 @@ Femton rop på portugisiska till sjöslaget vid Riachuelo, och några av dem ock
 
 `sjo_pt_plikt` och `sjo_pt_barroso` är Barrosos verkliga signaler vid Riachuelo. De hissades som flaggor; här ropas de. `sjo_pt_forut` är vad utkiken på Mearim ropade. Barroso var född i Lissabon, så hans portugisiska får gärna låta europeisk. Resten är skrivet för spelet. Svordomarna är milda och hör till tiden.
 
+`slag_pt_caxias` är Caxias berömda ord vid bron över Ytororó den 6 december 1868. Det spelas när han själv rider fram, tur 6.
+
 ## Att klistra in i AI Voice Studio
 
 | filnamn | replik | regi | röst |
@@ -23,6 +25,7 @@ Femton rop på portugisiska till sjöslaget vid Riachuelo, och några av dem ock
 | sjo_pt_barroso | Sustentar o fogo, que a vitória é nossa! | in Portuguese, an old and calm naval commander in 1865, loud and steady, with gravity | Charon |
 | sjo_pt_ner | Rio abaixo! Salvem o navio! | in Brazilian Portuguese, a sharp and disciplined naval officer in 1865, shouting orders over cannon noise | Orus |
 | sjo_pt_slut | Basta, rapazes. Baixem as armas. | in Brazilian Portuguese, a sharp and disciplined naval officer in 1865. Emotion: tired and dignified, not shouting | Orus |
+| slag_pt_caxias | Sigam-me os que forem brasileiros! | in Brazilian Portuguese, a sixty-five-year-old marshal in 1868, hoarse but commanding, shouting to his troops with his sword drawn | Algieba |
 
 ## Vad de betyder och när de hörs
 
@@ -43,3 +46,4 @@ Femton rop på portugisiska till sjöslaget vid Riachuelo, och några av dem ock
 | sjo_pt_barroso | Barroso, chef för den brasilianska eskadern | Håll elden uppe, för segern är vår! | Barroso går till anfall |
 | sjo_pt_ner | Brasiliansk sjöofficer | Nedför floden! Rädda skeppet! | Det första skeppet flyr |
 | sjo_pt_slut | Brasiliansk sjöofficer | Det räcker, pojkar. Lägg ner vapnen. | Ett skepp är taget |
+| slag_pt_caxias | Marskalk Caxias | Följ mig, ni som är brasilianare! | Slaget vid Ytororó, tur 6 |
