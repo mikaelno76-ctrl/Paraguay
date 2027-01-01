@@ -6,7 +6,7 @@ Förebilden är Panzer General: man väljer inte fritt var man slåss, utan spel
 
 ## Läget just nu (december 2026)
 
-Spelbart: **Estero Bellaco** (2 maj 1866), **Första Tuyutí** (24 maj 1866), **Curupayty** (22 september 1866) och det hypotetiska **Driv dem i floden** (Paso de la Patria, öppnas av lysande seger vid Tuyutí).
+Spelbart: **Estero Bellaco** (2 maj 1866), **Första Tuyutí** (24 maj 1866), **Curupayty** (22 september 1866) och de hypotetiska **Driv dem i floden** (Paso de la Patria, öppnas av lysande seger vid Tuyutí) och **Fällan vid Villeta** (december 1868, öppnas av seger vid Ytororó).
 
 Dessutom spelbart: **Ilmarschen mot Paysandú** (logistikmarschen) och **Riachuelo** i tre delar.
 
@@ -233,7 +233,7 @@ Datorspelare (`test/sjo/sim.js` i arbetsmappen): med Äntra de ankrade blir det 
 | Riachuelo | Floden Paraná är er | De tagna skeppen är med vid Goya. Ett pansarskepp fattas vid Curupayty och en kanonbåt vid Paso de la Patria |
 | Goya | Floden är öppen mot Rosario | Osórios batteri fattas vid Estero Bellaco och Sampaios vid Tuyutí och Paso de la Patria. Där kommer också två egna skepp på floden tur 4 |
 | Kanoterna | Ett eget pansarskepp | Du för befäl över det i Andra Riachuelo, och det ligger på storkartan |
-| Andra Riachuelo | Kröken vid Humaitá är er | En tredje båt vågar gå när Humaitá utryms, och fler hinner över |
+| Andra Riachuelo | Kröken vid Humaitá är er | En tredje båt vågar gå när Humaitá utryms, och fler hinner över. Pansarskeppet är med i Fällan vid Villeta |
 
 **Skeppen vid Paso de la Patria.** `K.skeppVidPatria` väljer Tacuarí och ett skepp som är taget vid Riachuelo eller Goya, om det flöt när slaget vid Goya var slut (`S.mom.h_goya`, skrivet av `bytet()` i `ft_sjoslag_ui.js`). Finns inget taget kommer två egna. De har styrka 7 och når två rutor. Fotfolk och ryttare kan inte skjuta på dem, men kanoner kan. De kommer tur 4 och är bara två, för att tre skepp från början gav datorn 59 lysande segrar av 60.
 
@@ -255,9 +255,27 @@ Tvåhundra slag per rad, datorn på båda sidor, med segrarna vid Riachuelo och 
 | Svår, bara framåt | 3 | 33 | 95 | 69 |
 | Svår, vaktar vagnarna och jagar kanonerna | 9 | 23 | 76 | 92 |
 
-**Pansarskeppet hör till nästa flodslag på kartan.** Lima Barros tas från kanoterna i mars 1868, så hon kan inte vara med vid Paso de la Patria 1866. När Fällan vid Villeta (december 1868, vid Paraguayfloden) byggs ska den som har kvar henne få henne på floden. Fältkanoner studsar mot pansaret, och det är belöningen för kanoterna. Samma `strand` går att använda där.
+**Pansarskeppet** tas från kanoterna i mars 1868 och kan inte vara med här. Det får sin dag i Fällan vid Villeta, se nedan.
 
 **Ingen vapenhandel med Europa.** Segrarna på floden räcker inte för att öppna vägen till havet: ön Martín García vid mynningen var argentinsk. Det står i rutan efter Riachuelo. Ett uppdrag förbi ön valdes bort, så att kanoterna och Lima Barros står kvar som de är.
+
+## Fällan vid Villeta
+
+`FT.SCEN.h_villeta`, 8 december 1868. Ett slag som aldrig ägde rum: bron vid Ytororó höll, och Caxias står mellan bäckarna Ytororó och Avay med Paraguayfloden i ryggen. Spelaren kommer från tre håll: Caballero i norr vid bron, reserven från Pikysyry i söder och Rivarolas ryttare ur skogen i öster från tur 3. Tre mål ska tas: Puerto Ypané, Caxias högkvarter och batteriet på höjden. Det här är slagets egna regler:
+
+- **Färjorna** (`farja`): från tur 3 kommer en bataljon till över floden varannan tur, högst tre. De slutar när Puerto Ypané är taget, eller när ett av spelarens fartyg ligger på leden eller rutan intill (`FT.farjaStopp`). Leden är streckad på kartan och blir röd när den är stängd.
+- **Utbrytningen**: tur 6 går tre förband mot Villeta (`mot`, `motTur`). Byn är spelarens eget mål (`egen`). Tappas den blir segern inte lysande.
+- **Pansarskeppet** som togs från kanoterna är med om slaget Andra Riachuelo vanns (`K.ANDRAT`, `kroken`): Lima Barros (`enc_py`) eller monitorn (`mon_py`). En salva från ett fältbatteri tar i snitt mindre än en halv styrka. De allierade svarar med pansarskeppet Barroso, ett batteri och en bataljon till vid landningsplatsen.
+- Segern öppnar dörren Svärdet 1868 om Teknik är 5, annars går kriget vidare till Avay.
+
+Tvåhundra slag per rad, datorn på båda sidor (lysande/seger/taktisk/nederlag):
+
+| | Utan skepp | Lima Barros | Monitorn |
+|---|---|---|---|
+| Normal | 58/53/71/18 | 101/66/20/13 | 111/57/24/8 |
+| Svår | 9/20/57/114 | 41/33/49/77 | 25/44/54/77 |
+
+**Verkligheten bakom:** Caxias landsteg vid San Antonio i början av december med omkring 19 000 man, och rytteriet kom över vid Ypané. Brasiliens pansarskepp låg ovanför Angostura. 1º och 13º de Linha och 34º och 48º Voluntários stormade bron vid Ytororó den 6 december. Övriga förbandsnummer, exakta platser och styrkor är ungefärliga. Kartan är hopdragen.
 
 ## Kriget: trädet som knyter ihop allt
 

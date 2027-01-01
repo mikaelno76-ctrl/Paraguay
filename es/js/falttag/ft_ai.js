@@ -32,7 +32,7 @@ AI.falt = function (G, mt, mal) {
 };
 
 // Det egna uppdraget (u.mot): målet förbandet är på väg mot, så länge fienden håller det
-function uppdrag(G, u) { return u.mot ? G.mal.filter(function (m) { return m.id === u.mot; })[0] : null; }
+function uppdrag(G, u) { return u.mot && G.tur >= (u.motTur || 0) ? G.mal.filter(function (m) { return m.id === u.mot; })[0] : null; }
 function stansFor(G, K, u) {
   if (K.conf.order) { var eg = K.conf.order(G, u); if (eg) { if (eg.length === 1 && eg[0][0] === u.q && eg[0][1] === u.r) { u.post = eg[0]; return 'hall'; } return 'order'; } }
   var up = uppdrag(G, u); if (up) { if (up.agare !== u.sida) return 'anfall'; if (up.q === u.q && up.r === u.r) { u.post = [u.q, u.r]; return 'hall'; } return 'anfall'; }

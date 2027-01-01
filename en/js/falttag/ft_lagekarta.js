@@ -420,7 +420,7 @@ L.styrkor = function (fasId, andrat, pansar) {
     byt('uy_reg', T('uy_reg', 'uy', 'H', -56.19, -34.9, 'Blancos', 'The Blancos still govern in Montevideo. That is your doing: the column that reached Paysandú in time.'));
   }
   if (har('floden') && fran('f_uru') && !fran('f_hum2')) byt('py_flotta', fasId === 'f_uru' ? T('py_flotta', 'py', 'F', -59.3, har('goya') ? -29.35 : -28.2, 'The fleet', har('goya') ? 'Your fleet below Goya, with the captured ships in the line.' : 'Your fleet on the Paraná, with the captured ships in the line.') : T('py_flotta', 'py', 'F', -58.535, -27.045, 'The fleet', 'Your fleet at Humaitá, with the ships from Riachuelo in the line. It does not dare take on the Allies\' new ironclads.'));
-  if (har('pansar') && fran('f_hum2') && nr <= ORDN.indexOf('f_dez')) byt('py_pansar', fasId === 'f_dez' ? T('py_pansar', 'py', 'F', -57.63, -25.56, pansar === 'monitor' ? 'The monitor' : 'Lima Barros', 'The ironclad you took from canoes, now under the guns of Angostura.') : T('py_pansar', 'py', 'F', -58.53, -27.055, pansar === 'monitor' ? 'The monitor' : 'Lima Barros', 'The ironclad you took from canoes. She lies in the bend at Humaitá under your flag.'));
+  if (har(fasId === 'f_dez' ? 'kroken' : 'pansar') && fran('f_hum2') && nr <= ORDN.indexOf('f_dez')) byt('py_pansar', fasId === 'f_dez' ? T('py_pansar', 'py', 'F', -57.63, -25.56, pansar === 'monitor' ? 'The monitor' : 'Lima Barros', 'The ironclad you took from canoes, now under the guns of Angostura.') : T('py_pansar', 'py', 'F', -58.53, -27.055, pansar === 'monitor' ? 'The monitor' : 'Lima Barros', 'The ironclad you took from canoes. She lies in the bend at Humaitá under your flag.'));
   return l;
 };
 

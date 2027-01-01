@@ -26,8 +26,8 @@ Det här dokumentet skrivs av `node verktyg/krigets_trad.js` ur trädet i `js/fa
 
 ## Vad som är byggt
 
-- **Spelbart nu (22 slag och moment, 10 uppdrag):** Resan till Chile, Ilmarschen mot Paysandú, Riachuelo, Flodslaget vid Goya, Order till major Duarte, Order till överstelöjtnant Estigarribia, Estero Bellaco, Första Tuyutí, Driv dem i floden, Yataytí Corá: samtalet med Mitre, Curupayty, Resningen, Fred med Argentina, Koleran, Natten i tältet, Passagen vid Humaitá, Kanoterna mot pansarskeppen, Andra Riachuelo, Humaitás fall, Duellen i palatset, Kejsaren lyssnar, Acosta Ñu, Shamanen och templet, Urquiza i Entre Ríos, Natten i Chacoskogen, Ner till pampan, Papperslapparna, Krutförrådet i Tuyutí, Bron vid Ytororó, Den skumma typen i hamnen, Brevet till Caxias, Sjukhuset i Piribebuy.
-- **Skisser (21 slag, moment och samtal, och 0 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
+- **Spelbart nu (23 slag och moment, 10 uppdrag):** Resan till Chile, Ilmarschen mot Paysandú, Riachuelo, Flodslaget vid Goya, Order till major Duarte, Order till överstelöjtnant Estigarribia, Estero Bellaco, Första Tuyutí, Driv dem i floden, Yataytí Corá: samtalet med Mitre, Curupayty, Resningen, Fred med Argentina, Koleran, Natten i tältet, Passagen vid Humaitá, Kanoterna mot pansarskeppen, Andra Riachuelo, Humaitás fall, Fällan vid Villeta, Duellen i palatset, Kejsaren lyssnar, Acosta Ñu, Shamanen och templet, Urquiza i Entre Ríos, Natten i Chacoskogen, Ner till pampan, Papperslapparna, Krutförrådet i Tuyutí, Bron vid Ytororó, Den skumma typen i hamnen, Brevet till Caxias, Sjukhuset i Piribebuy.
+- **Skisser (20 slag, moment och samtal, och 0 uppdrag):** de finns i trädet och påverkar kriget, men spelas inte. Spelaren väljer själv hur det gick.
 - **Utkast (2 scener och vägval, och alla slut):** texten finns, men bild, ljud eller form saknas.
 - Märkningen syns i spelet som SKISS, UTKAST och VAD OM, och varje oklar punkt står under sin nod.
 
@@ -224,8 +224,8 @@ Uppdrag som kan knacka på i akten: Papperslapparna, Krutförrådet i Tuyutí.
   Caxias har gått runt Pikysyry-linjen genom Chaco. Caballero försöker stoppa honom vid bron över bäcken Ytororó.
     - lysande seger, seger → Fällan vid Villeta
     - taktisk seger, nederlag (som i historien) → Avay
-- **Fällan vid Villeta** (december 1868) · slag · SKISS · vad om  
-  Bron håller. Caxias armé står med ryggen mot floden, och bakom den ligger bara Chacos träskvägar. Kräver Teknik 5 för att dörren ska öppnas.
+- **Fällan vid Villeta** (december 1868) · slag · **SPELBART** · vad om  
+  Caxias står mellan två bäckar med floden i ryggen, och du kommer från tre håll. Stäng fällan innan han bryter sig ut. Kräver Teknik 5 för att dörren ska öppnas.
     - lysande seger, seger → Avay (eller Dörr: Svärdet 1868 när villkoret är uppfyllt)
     - taktisk seger, nederlag → Avay
 - **Dörr: Svärdet 1868** · dörr  

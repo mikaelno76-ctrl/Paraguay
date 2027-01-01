@@ -420,7 +420,7 @@ L.styrkor = function (fasId, andrat, pansar) {
     byt('uy_reg', T('uy_reg', 'uy', 'H', -56.19, -34.9, 'Blancos', 'Blancos styr kvar i Montevideo. Det är ditt verk: kolonnen som kom fram till Paysandú i tid.'));
   }
   if (har('floden') && fran('f_uru') && !fran('f_hum2')) byt('py_flotta', fasId === 'f_uru' ? T('py_flotta', 'py', 'F', -59.3, har('goya') ? -29.35 : -28.2, 'Flottan', har('goya') ? 'Din flotta nedanför Goya, med de erövrade skeppen i linjen.' : 'Din flotta på Paraná, med de erövrade skeppen i linjen.') : T('py_flotta', 'py', 'F', -58.535, -27.045, 'Flottan', 'Din flotta vid Humaitá, med skeppen från Riachuelo i linjen. De allierades nya pansarskepp vågar den sig inte på.'));
-  if (har('pansar') && fran('f_hum2') && nr <= ORDN.indexOf('f_dez')) byt('py_pansar', fasId === 'f_dez' ? T('py_pansar', 'py', 'F', -57.63, -25.56, pansar === 'monitor' ? 'Monitorn' : 'Lima Barros', 'Pansarskeppet ni tog från kanoter, nu under kanonerna vid Angostura.') : T('py_pansar', 'py', 'F', -58.53, -27.055, pansar === 'monitor' ? 'Monitorn' : 'Lima Barros', 'Pansarskeppet ni tog från kanoter. Hon ligger i kröken vid Humaitá under er flagga.'));
+  if (har(fasId === 'f_dez' ? 'kroken' : 'pansar') && fran('f_hum2') && nr <= ORDN.indexOf('f_dez')) byt('py_pansar', fasId === 'f_dez' ? T('py_pansar', 'py', 'F', -57.63, -25.56, pansar === 'monitor' ? 'Monitorn' : 'Lima Barros', 'Pansarskeppet ni tog från kanoter, nu under kanonerna vid Angostura.') : T('py_pansar', 'py', 'F', -58.53, -27.055, pansar === 'monitor' ? 'Monitorn' : 'Lima Barros', 'Pansarskeppet ni tog från kanoter. Hon ligger i kröken vid Humaitá under er flagga.'));
   return l;
 };
 

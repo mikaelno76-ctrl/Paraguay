@@ -326,7 +326,7 @@ var N = [
   { id: 'ytororo', akt: 3, typ: 'slag', hist: 'nederlag', namn: 'Ytororó', datum: '6 de diciembre de 1868', ym: [1868, 12],
     efter: function (S, g, x, not) { if (sg(g)) not.push('El puente aguanta. El ejército de Caxias queda de espaldas al río.'); },
     till: function (S, g) { return sg(g) ? 'h_villeta' : 'avay'; } },
-  { id: 'h_villeta', akt: 3, typ: 'slag', hyp: true, namn: 'La trampa de Villeta', datum: 'diciembre de 1868', ym: [1868, 12],
+  { id: 'h_villeta', akt: 3, typ: 'slag', hyp: true, spel: 'slag', namn: 'La trampa de Villeta', datum: 'diciembre de 1868', ym: [1868, 12],
     krav: { slag: 'teknik', n: T.svard1868, text: 'Una victoria aquí termina la guerra si has guardado Técnica' },
     till: function (S, g, x, not) {
       if (!sg(g)) return 'avay';
@@ -649,9 +649,10 @@ K.ANDRAT = [
     slag: {} },
   { id: 'kroken', nod: 'h_pansar', krav: function (S) { return sg(S.res.h_pansar); }, namn: 'El recodo de Humaitá es de ustedes',
     text: 'Blindaje contra blindaje, y fue el de ellos el que dio la vuelta. Ningún almirante brasileño volverá a entrar en el recodo por voluntad propia.',
-    framat: ['Cuando se evacúe Humaitá, tu acorazado estará entre las canoas y el enemigo. Una tercera barca se atreve a salir, y cruza más gente.'],
+    framat: ['Cuando se evacúe Humaitá, tu acorazado estará entre las canoas y el enemigo. Una tercera barca se atreve a salir, y cruza más gente.', 'Si el puente de Ytororó resiste, el barco participa en La trampa de Villeta. Las balas de los cañones de campaña rebotan en el blindaje.'],
     uteblev: { namn: 'El río volvió a cerrarse', text: function (S) { return S.flag.pansar === 'monitor' ? 'El monitor se perdió, y Humaitá está aislada. Una sola noche fue de ustedes.' : 'El Lima Barros se perdió, y Humaitá está aislada. Por poco tiempo fue de ustedes.'; } },
-    slag: {} }
+    slag: { h_villeta: { bort: [], text: 'La victoria en el recodo: tu acorazado está en el río. Las balas de cañón rebotan, y si el barco se pone en medio no cruza ninguna balsa. Los aliados enviaron al acorazado Barroso a enfrentarlo, y más tropas al desembarcadero.',
+      mer: function (S) { return { till: [S.flag.pansar === 'monitor' ? ['mon_py', 'El monitor', 2, 11, {}] : ['enc_py', 'Lima Barros', 2, 11, { exp: 100 }], ['enc_br', 'Barroso', 3, 8], ['art_br', 'Mallet III', 5, 7, { str: 8 }], ['inf_br', '4º Voluntários', 5, 5, { str: 8, grav: 1 }]] }; } } } }
 ];
 function ut(v, S) { return typeof v === 'function' ? v(S) : v; }
 // Allt som har gått annorlunda hittills
@@ -665,7 +666,7 @@ K.nyAndring = function (S, nodId, grad) {
 // Vad ändringarna gör med ett slag: förband som fattas, egna som kommer till, och raderna som säger varför
 K.slagAndring = function (S, scen) {
   var r = { bort: [], till: [], senare: [], strand: false, rader: [] };
-  K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; var m = s.mer ? s.mer(S) : {}; s.bort.concat(m.bort || []).forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.till = r.till.concat(s.till || []); r.senare = r.senare.concat(m.senare || []); if (m.strand) r.strand = true; r.rader.push(s.text); if (m.rad) r.rader.push(m.rad); });
+  K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; var m = s.mer ? s.mer(S) : {}; s.bort.concat(m.bort || []).forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.till = r.till.concat(s.till || [], m.till || []); r.senare = r.senare.concat(m.senare || []); if (m.strand) r.strand = true; r.rader.push(s.text); if (m.rad) r.rader.push(m.rad); });
   return r;
 };
 K.valj = function (S, valId, ext) {

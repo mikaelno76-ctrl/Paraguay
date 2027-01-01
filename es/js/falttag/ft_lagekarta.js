@@ -420,7 +420,7 @@ L.styrkor = function (fasId, andrat, pansar) {
     byt('uy_reg', T('uy_reg', 'uy', 'H', -56.19, -34.9, 'Blancos', 'Los blancos siguen gobernando en Montevideo. Es obra tuya: la columna que llegó a tiempo a Paysandú.'));
   }
   if (har('floden') && fran('f_uru') && !fran('f_hum2')) byt('py_flotta', fasId === 'f_uru' ? T('py_flotta', 'py', 'F', -59.3, har('goya') ? -29.35 : -28.2, 'La escuadra', har('goya') ? 'Tu flota aguas abajo de Goya, con los barcos capturados en la línea.' : 'Tu flota en el Paraná, con los barcos capturados en la línea.') : T('py_flotta', 'py', 'F', -58.535, -27.045, 'La escuadra', 'Tu flota en Humaitá, con los barcos de Riachuelo en la línea. No se atreve con los nuevos acorazados de los aliados.'));
-  if (har('pansar') && fran('f_hum2') && nr <= ORDN.indexOf('f_dez')) byt('py_pansar', fasId === 'f_dez' ? T('py_pansar', 'py', 'F', -57.63, -25.56, pansar === 'monitor' ? 'El monitor' : 'Lima Barros', 'El acorazado que tomaron desde canoas, ahora bajo los cañones de Angostura.') : T('py_pansar', 'py', 'F', -58.53, -27.055, pansar === 'monitor' ? 'El monitor' : 'Lima Barros', 'El acorazado que tomaron desde canoas. Está en el recodo de Humaitá bajo la bandera de ustedes.'));
+  if (har(fasId === 'f_dez' ? 'kroken' : 'pansar') && fran('f_hum2') && nr <= ORDN.indexOf('f_dez')) byt('py_pansar', fasId === 'f_dez' ? T('py_pansar', 'py', 'F', -57.63, -25.56, pansar === 'monitor' ? 'El monitor' : 'Lima Barros', 'El acorazado que tomaron desde canoas, ahora bajo los cañones de Angostura.') : T('py_pansar', 'py', 'F', -58.53, -27.055, pansar === 'monitor' ? 'El monitor' : 'Lima Barros', 'El acorazado que tomaron desde canoas. Está en el recodo de Humaitá bajo la bandera de ustedes.'));
   return l;
 };
 
