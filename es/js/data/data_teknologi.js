@@ -357,12 +357,12 @@ window.DataTeknologi = {
         },
         guarani_shadow_doctrine: {
             id: 'guarani_shadow_doctrine',
-            name: 'Ka\'aguy Póra (marcha guaraní por el monte y guerra acústica)',
+            name: 'Ka\'aguy Póra (marcha por el monte y señales sonoras)',
             era: 1865,
             category: 'hybrid',
-            origin: 'PAR (Guaraní)',
+            origin: 'PAR',
             researchCost: 160,
-            desc: 'El saber guaraní antiquísimo sobre los sonidos de la selva, las señales con cantos de pájaros y el movimiento invisible se combina con la exploración militar moderna.',
+            desc: 'Los soldados se ejercitan en leer los sonidos del monte, dar señales con cantos de pájaros y moverse sin ser vistos. Se combina con la exploración militar.',
             effects: { stealthInfiltration: true, unlocksBuildings: ['kaaguy_guerrilla_school'] }
         },
         // Märks i slagen i kolonnskala (js/falttag/ft_kolonn.js): förtruppen spanar före slaget, hinderritten tar rytteriet över gravar

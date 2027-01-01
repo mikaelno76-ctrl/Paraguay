@@ -357,12 +357,12 @@ window.DataTeknologi = {
         },
         guarani_shadow_doctrine: {
             id: 'guarani_shadow_doctrine',
-            name: 'Ka\'aguy Póra (Guaraní Skogsvandring & Akustisk Krigföring)',
+            name: 'Ka\'aguy Póra (skogsvandring och ljudsignaler)',
             era: 1865,
             category: 'hybrid',
-            origin: 'PAR (Guaraní)',
+            origin: 'PAR',
             researchCost: 160,
-            desc: 'Uråldrig Guaraní-kunskap om djungelns ljud, fågellätes-signaler och osynlig förflyttning kombineras med modern militär spaning.',
+            desc: 'Soldater övas i att läsa skogens ljud, ge signaler med fågelläten och röra sig utan att synas. Det förs samman med militär spaning.',
             effects: { stealthInfiltration: true, unlocksBuildings: ['kaaguy_guerrilla_school'] }
         },
         // Märks i slagen i kolonnskala (js/falttag/ft_kolonn.js): förtruppen spanar före slaget, hinderritten tar rytteriet över gravar
