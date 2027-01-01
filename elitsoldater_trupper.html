@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+<script src="js/sprak.js"></script>
+    <title>Paraguay 1864 - Elitförbandets Specialsoldater &amp; Arméinspektion</title>
+    <script>SKRIPT('js/state.js', 'js/data/data_teknologi.js', 'js/data/data_trupper.js', 'js/data/data_elitsoldater.js')</script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background: #14100d;
+            color: #e8dcc5;
+        }
+        header {
+            background: linear-gradient(90deg, #241710, #3d281a, #241710);
+            border-bottom: 2px solid #9c7a4c;
+            padding: 12px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .res-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 0.88rem;
+        }
+        .res-item {
+            background: rgba(0,0,0,0.5);
+            padding: 6px 12px;
+            border: 1px solid #755b38;
+            border-radius: 4px;
+        }
+        button, .btn-link, select {
+            background: #6b4c2b;
+            color: #fff3db;
+            border: 1px solid #c49a5c;
+            padding: 7px 13px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.84rem;
+            transition: 0.15s;
+        }
+        button:hover, .btn-link:hover { background: #8c653b; }
+        button:disabled {
+            background: #2e2721;
+            color: #6e6256;
+            border-color: #473d33;
+            cursor: not-allowed;
+        }
+        .btn-gold {
+            background: #8f6218;
+            border-color: #ffd54f;
+            color: #fff9e6;
+        }
+        .btn-gold:hover { background: #b07a20; }
+        .btn-purple {
+            background: #4a2159;
+            border-color: #ce93d8;
+            color: #f3e5f5;
+        }
+        .container {
+            max-width: 1360px;
+            margin: 16px auto;
+            padding: 0 18px 40px 18px;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #755b38;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            font-size: 1.02rem;
+            padding: 10px 20px;
+            background: #261c14;
+        }
+        .tab-btn.active {
+            background: #c98a2c;
+            color: #161009;
+            border-color: #ffe299;
+        }
+        .tab-section { display: none; }
+        .tab-section.active { display: block; }
+
+        /* ELITSOLDAT-KORT (RPG-STIL) */
+        .elite-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(610px, 1fr));
+            gap: 20px;
+        }
+        @media (max-width: 680px) {
+            .elite-grid { grid-template-columns: 1fr; }
+        }
+        .hero-card {
+            background: linear-gradient(145deg, #241a13, #1a120d);
+            border: 2px solid #8a683e;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .hero-top {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .hero-portrait-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+        .hero-portrait {
+            width: 148px;
+            height: 185px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid #d4a73b;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.9);
+            background: #0c0907;
+        }
+        .lvl-badge {
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #7a1c1c, #b71c1c);
+            border: 1.5px solid #ffd54f;
+            color: #ffeb99;
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+        }
+        .hero-info { flex: 1; }
+        .hero-name {
+            margin: 0;
+            font-size: 1.22rem;
+            color: #ffd584;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .role-pill {
+            font-size: 0.73rem;
+            background: #3b2818;
+            border: 1px solid #b58d58;
+            color: #ffe0b2;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .xp-bar-bg {
+            height: 10px;
+            background: #0e0a07;
+            border: 1px solid #574128;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+        .xp-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8e24aa, #e040fb);
+        }
+        .stats-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 14px;
+            background: rgba(0,0,0,0.38);
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #4a3723;
+        }
+        .stat-row {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+        .stat-val {
+            font-weight: bold;
+            color: #ffeb3b;
+        }
+        .stat-bar-bg {
+            height: 7px;
+            background: #120d0a;
+            border-radius: 3px;
+            overflow: hidden;
+            border: 1px solid #382a1c;
+        }
+        .stat-bar-fill {
+            height: 100%;
+        }
+        .btn-plus {
+            padding: 1px 6px;
+            font-size: 0.72rem;
+            background: #2e7d32;
+            border-color: #81c784;
+            margin-left: 5px;
+        }
+        .abilities-box {
+            background: rgba(28, 18, 34, 0.55);
+            border: 1px solid #6a3d7a;
+            border-radius: 6px;
+            padding: 9px 12px;
+            font-size: 0.81rem;
+        }
+        .inventory-box {
+            background: rgba(15, 22, 15, 0.6);
+            border: 1px solid #4e6b48;
+            border-radius: 6px;
+            padding: 10px 12px;
+        }
+        .inv-row {
+            display: grid;
+            grid-template-columns: 115px 1fr;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+        }
+        .inv-row:last-child { margin-bottom: 0; }
+        .inv-row select {
+            width: 100%;
+            background: #1c1610;
+            color: #ffd584;
+            border: 1px solid #755b38;
+            padding: 5px 8px;
+        }
+
+        /* ARMÉ & BEFÄLHAVAR-KORT */
+        .army-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+            gap: 18px;
+        }
+        .regiment-card {
+            background: linear-gradient(145deg, #231b14, #18120d);
+            border: 2px solid #755b38;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .cmd-portrait {
+            width: 78px;
+            height: 96px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 2px solid #c49a5c;
+            flex-shrink: 0;
+        }
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            font-size: 0.8rem;
+        }
+        .num-cell {
+            background: rgba(0,0,0,0.42);
+            border: 1px solid #453422;
+            padding: 5px 8px;
+            border-radius: 4px;
+        }
+    </style>
+    <style id="visual-upgrade-v2">
+/* Grafikuppgradering v2 - enbart kosmetisk */
+body{background:radial-gradient(ellipse at 50% -8%,#453725 0,#1a1713 43%,#0e100d 100%);color:#f1e4ca}
+header{background:linear-gradient(105deg,#191e18,#3e3220,#151d17);border-bottom:2px solid #bf9b61;box-shadow:0 8px 24px #000a}
+.container{max-width:1540px}.elite-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,580px),1fr));gap:22px}
+.hero-card,.regiment-card{background:linear-gradient(140deg,#2b3028,#171b16 54%,#21190f);border:1px solid #bd9d67;box-shadow:0 10px 30px #000b,inset 0 0 0 3px #23251e;position:relative;overflow:hidden;border-radius:3px}
+.hero-card:before,.regiment-card:before{content:'';display:block;position:absolute;left:12%;right:12%;top:0;height:3px;background:linear-gradient(90deg,transparent,#ddc184,transparent)}
+.hero-name{font-size:1.4rem;color:#f8dda3;text-shadow:1px 3px 5px #000}
+.hero-portrait{border:2px solid #c9a266;box-shadow:0 0 0 4px #2d281c,0 8px 18px #000;border-radius:2px}
+.cmd-portrait{border:2px solid #c9a266;box-shadow:0 3px 15px #000}
+.stats-table,.abilities-box,.inventory-box,.num-cell{background:linear-gradient(130deg,#101a15df,#161610ee);border-color:#65593c;border-radius:2px}
+.stat-bar-bg,.xp-bar-bg{background:#090b08;border:1px solid #72603d}.stat-bar-fill,.xp-bar-fill{box-shadow:inset 0 1px 3px #ffffff44;transition:width .22s}
+button,.btn-link,select{background:linear-gradient(135deg,#645134,#2e3427);border:1px solid #c5a46c;border-radius:2px;box-shadow:inset 0 0 0 1px #0008,0 3px 9px #0008;transition:filter .15s,transform .15s}
+button:hover:not(:disabled),.btn-link:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.tab-btn{background:linear-gradient(110deg,#2c2f27,#1c211b)}.tab-btn.active{background:linear-gradient(120deg,#a77933,#e2b765);color:#17140c}
+.lvl-badge{background:linear-gradient(120deg,#762721,#a34328);border:1px solid #eac27a;box-shadow:0 2px 10px #000}
+@media(max-width:700px){.hero-top{flex-wrap:wrap}.hero-portrait{width:120px;height:152px}.army-grid{grid-template-columns:1fr}.container{padding:0 10px 30px}}
+@media(prefers-reduced-motion:reduce){button,.btn-link,select,.stat-bar-fill,.xp-bar-fill{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+    <div>
+        <strong style="font-size:1.22rem; color:#ffd584;">🎖️ KRIGSMINISTERIET I ASUNCIÓN – SPECIALSOLDATER &amp; ARMÉRULLA</strong><br>
+        <small style="color:#cbb999;">Detaljerad RPG-statistik, övernaturliga förmågor, elitvapenkammare &amp; regementsbefälhavare</small>
+    </div>
+    <div class="res-bar">
+        <div class="res-item">💰 Guld: <strong id="hdr-gold">0</strong></div>
+        <div class="res-item">🔫 Moderna Vapen: <strong id="hdr-weap">0</strong></div>
+        <div class="res-item">🔬 Forskning: <strong id="hdr-rp">0</strong></div>
+        <div class="res-item">👨 Manskap: <strong id="hdr-man">0</strong></div>
+    </div>
+    <div style="display:flex; gap:8px;">
+        <a class="btn-link" href="arkad.html">⚔️ Närstriden</a>
+        <a class="btn-link" href="slag.html">⚔️ Fältslag (PG2)</a>
+        <a class="btn-link" href="falttag.html">🎖️ Kriget</a>
+        <a class="btn-link" href="storkarta.html">&laquo; Storkartan</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="tabs">
+        <button id="tbtn-elite" class="tab-btn active" onclick="switchView('elite')">🦅 1. Elitförbandet (6 Specialsoldater, Stats, Levels &amp; Exklusivt Inventory)</button>
+        <button id="tbtn-army" class="tab-btn" onclick="switchView('army')">💂 2. Arméns Regementen, Befälhavare &amp; Detaljerad Vapenstatistik</button>
+    </div>
+
+    <!-- VY 1: ELITSOLDATERNA -->
+    <div id="view-elite" class="tab-section active">
+        <div style="background:#261b12; border:1px solid #8a683e; padding:12px 16px; border-radius:6px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div style="font-size:0.9rem; color:#e6d5b8;">
+                💡 <strong>Endast det bästa är gott nog:</strong> Dina 6 elitsoldater samlar <strong>Erfarenhet (XP)</strong> i katakomberna och fältslagen. När de går upp i <strong>Level</strong> får de färdighetspoäng (<strong>+</strong>) att fördela på <em>Styrka, Smidighet, Prickskytte, Närstrid, Uthållighet</em> och <em>Övernaturlig Payé-kraft</em>!
+            </div>
+            <button class="btn-gold" onclick="trainAllEliteSoldiers()">🎯 Intensivträna Elitgruppen i Cerro León (+80 XP till alla, 100 Guld)</button>
+        </div>
+
+        <div id="elite-roster-grid" class="elite-grid"></div>
+    </div>
+
+    <!-- VY 2: ARMÉNS REGEMENTEN & BEFÄLHAVARE -->
+    <div id="view-army" class="tab-section">
+        <div style="background:#261b12; border:1px solid #8a683e; padding:12px 16px; border-radius:6px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div style="font-size:0.9rem; color:#e6d5b8;">
+                📜 <strong>Order of Battle (Armérullan):</strong> Här kan du granska varje regementes exakta siffror, byta <strong>Befälhavare</strong> (López, Díaz, Robles, Barrios), tilldela <strong>Moderna Vapen</strong> och drillträna förbanden till <em>Legendariska Veteraner</em>!
+            </div>
+            <button class="btn-gold" onclick="drillAllRegiments()">📯 Allmän Fältmanöver (+45 XP till alla regementen, 120 Guld)</button>
+        </div>
+
+        <div id="army-regiments-grid" class="army-grid"></div>
+    </div>
+</div>
+
+<script>SKRIPT('js/sidor/elitsoldater_trupper.js')</script>
+</body>
+</html>

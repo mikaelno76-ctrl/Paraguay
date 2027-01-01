@@ -1,0 +1,390 @@
+/* Fälttåget – slagen. FT.SCEN = spelbara slag, FT.KAMPANJ = hela trädet med alla
+   historiska slag och de hypotetiska grenarna.
+   Kartrader: en bokstav per hexruta, se FT.TERR i ft_regler.js.
+   Förband: [typ, namn, kolumn, rad, {exp, str, grav, res, karna}].
+   OBS: förbandsnummer och exakta uppställningar är ungefärliga, inte en fullständig slagordning. */
+(function (root) {
+'use strict';
+var FT = root.FT;
+FT.SCEN = {};
+function rad(kol, r0, r1) { var ut = []; for (var r = r0; r <= r1; r++) ut.push([kol, r]); return ut; }
+
+// ═══════════════ ESTERO BELLACO, 2 maj 1866 ═══════════════
+FT.SCEN.bellaco = {
+  id: 'bellaco', kort: 'Díaz sorprende a la vanguardia de Flores por los pasos del estero, toma cuatro cañones y después tiene que volver a casa.', namn: 'Estero Bellaco', datum: '2 de mayo de 1866', plats: 'Ñeembucú, sur del Paraguay', befal: 'diaz', befalNamn: 'Coronel José Eduvigis Díaz',
+  hist: 'Los aliados acaban de cruzar el Paraná, y la vanguardia del general Flores acampa en el borde sur del estero. Al mediodía, el coronel Díaz irrumpió por los pasos y la tomó por sorpresa. Se capturaron cuatro cañones y varios carros con armas modernas. Pero Díaz persiguió demasiado lejos, los brasileños de Osório alcanzaron a llegar, y los paraguayos fueron rechazados con graves pérdidas.',
+  uppdrag: 'Toma el campamento de Flores y la batería La Hitte, y lleva después la división de vuelta al norte del estero. La batalla termina cuando todos han vuelto con el botín, o cuando pasa el octavo turno. Las unidades que queden entonces al sur del estero se dan por perdidas.',
+  tips: 'La vanguardia duerme el primer turno. Los cohetes aplastan al enemigo contra el suelo, después asalta la infantería. En el turno 3 llega Osório, en el 5 los argentinos: no te quedes demasiado.',
+  turer: 8, forst: 'py', prestige: { py: 40, al: 60 },
+  karta: [
+    'mmmpp..pmmmpp.ppmm',
+    'mmpp...ppmm...p.mm',
+    'pp..p......p.....p',
+    'LeeebeeeebeeeeebeL',
+    'LLeebeeepbee.eebee',
+    '.p..c....c.l...c.p',
+    '..p....p....pp....',
+    'p....pp....p....pp',
+    '...p......p..m....',
+    '.mm...p.....mm..p.',
+    '.m..p....p....p...',
+    '....pp......p.....'],
+  vagar: [rad(9, 0, 11), rad(4, 2, 5), rad(15, 2, 5)],
+  mal: [
+    { id: 'lager', q: 9, r: 5, namn: 'Campamento de Flores', agare: 'al', v: 30 },
+    { id: 'batteri', q: 11, r: 5, namn: 'La batería La Hitte', agare: 'al', v: 30 }],
+  etiketter: [[4, 3, 'Paso Piris'], [9, 3, 'Paso Sidra'], [15, 3, 'Paso Carreta'], [12, 4, 'ESTERO BELLACO', 1], [5, 0, 'De vuelta a las líneas propias', 1]],
+  enheter: [
+    ['inf_py', 'Batallón 40', 9, 2, { exp: 150, karna: 'bat40' }], ['inf_py', 'Batallón 7', 8, 2], ['inf_py', 'Batallón 13', 10, 2],
+    ['inf_py', 'Batallón 6', 4, 2], ['inf_py', 'Batallón 12', 15, 2],
+    ['cav_py', 'Regimiento 13', 5, 2], ['cav_py', 'Regimiento 21', 14, 2], ['coh_py', 'Cohetes Congreve', 9, 1],
+    ['inf_uy', 'Florida', 9, 5, { exp: 150 }], ['inf_uy', '24 de Abril', 8, 6], ['inf_uy', 'Libertad', 10, 6],
+    ['art_br', 'La batería La Hitte', 11, 5], ['inf_br', '7º Voluntários', 4, 5], ['inf_br', '21º Voluntários', 15, 5],
+    ['cav_uy', 'La escolta de Flores', 9, 7]],
+  forst_trupper: [
+    { tur: 3, sida: 'al', text: '¡Los brasileños de Osório suben desde el sur!', enheter: [
+      ['inf_br', '1º de Linha', 8, 11], ['inf_br', '13º de Linha', 9, 11], ['inf_br', '26º Voluntários', 10, 11], ['cav_br', '2º Cavalaria', 7, 11], ['art_br', 'Batería Osório', 9, 10]] },
+    { tur: 5, sida: 'al', text: '¡Se ven columnas argentinas al sudeste!', enheter: [
+      ['inf_ar', '1º de Línea', 14, 11], ['inf_ar', 'Guardia Nacional', 15, 11], ['inf_ar', '4º de Línea', 16, 11], ['cav_ar', 'Regimiento 1', 13, 11]] }],
+  ai: { al: { stans: 'anfall', sover: 1 } },
+  seger: { sida: 'py', typ: 'hall', slut: [[2, 'seger']] },
+  dom: function (G, helTur, x) {
+    var tagna = 0, hemma = 0, borta = false;
+    G.mal.forEach(function (m) { if (m.tagen) tagna++; });
+    G.enh.forEach(function (u) { if (u.alive && u.sida === 'py') { if (u.r <= 2) hemma += u.str; else borta = true; } });
+    if (!x.levP) return 'nederlag';
+    if (!((helTur && G.tur >= G.scen.turer) || !x.levE || (helTur && tagna >= 1 && !borta))) return null;
+    var andel = hemma / G.start.py;
+    if (tagna === 2 && andel >= 0.7) return 'lysande';
+    if (tagna === 2 && andel >= 0.45) return 'seger';
+    if (tagna >= 1 && andel >= 0.45) return 'taktisk';
+    return 'nederlag';
+  },
+  malText: function (G) { var t = 0, h = 0; G.mal.forEach(function (m) { if (m.tagen) t++; }); G.enh.forEach(function (u) { if (u.alive && u.sida === 'py' && u.r <= 2) h += u.str; }); return 'Botín ' + t + '/2 · en casa ' + Math.round(100 * h / G.start.py) + ' %'; },
+  efter: {
+    lysande: 'Los cañones, los carros y las banderas ya cruzaron los pasos antes de que llegue Osório, y la división está casi intacta. Esta es la batalla que Díaz debió haber librado.',
+    seger: 'El campamento y la batería están saqueados y la división está en casa. El botín es el mismo que en la realidad, pero costó menos.',
+    taktisk: 'El botín llegó a casa, pero a un precio alto. Más o menos así ocurrió de verdad: un asalto audaz que costó más de lo que dio.',
+    nederlag: 'Demasiado de la división quedó al sur del estero. El botín no lo valía.' },
+  nasta: { lysande: 'tuyuti', seger: 'tuyuti', taktisk: 'tuyuti', nederlag: 'tuyuti' }
+};
+
+// ═══════════════ TUYUTÍ, 24 maj 1866 ═══════════════
+FT.SCEN.tuyuti = {
+  id: 'tuyuti', kort: 'López lanza casi todo el ejército contra el campamento aliado. La mayor batalla campal de Sudamérica, y la peor derrota del Paraguay.', namn: 'Primera batalla de Tuyutí', datum: '24 de mayo de 1866', plats: 'Tuyutí, sur del Paraguay', befal: 'lopez', befalNamn: 'Mariscal Francisco Solano López',
+  hist: 'López lanzó casi todo el ejército contra el campamento aliado de Tuyutí. Las columnas debían atacar al mismo tiempo desde varios lados, pero Barrios llegó agotado y con retraso a través del monte del Sauce, y el cohete de señal subió recién poco antes de las doce. Los ataques fueron triturados uno por uno, sobre todo frente a los cañones rayados de Mallet. Fue la mayor batalla campal de Sudamérica.',
+  uppdrag: 'Toma al menos tres de los cinco objetivos antes de que termine el turno doce. Los cinco a más tardar en el turno diez dan una victoria brillante. La columna de Barrios sale del monte al oeste recién en el turno 3: espéralo, o ataca de una vez.',
+  tips: 'No asaltes de frente la batería de Mallet. Aplástala con cohetes, o tómala por el costado. La caballería rinde más contra unidades en campo abierto.',
+  turer: 12, forst: 'py', prestige: { py: 80, al: 120 },
+  karta: [
+    'mmmmpp...pp....pp...pppp',
+    'mmmmp....p......p....ppp',
+    'mmmmeeeebeeeeebeeeeebeee',
+    'mmmeeeeebeeeeebeepeebeee',
+    'mmm.e.......p...pe....ep',
+    'mmm......p..........p..e',
+    'Lmm..t...fft.....p.....e',
+    'LLm.p..........l.....p.e',
+    'LLm........c.......c..pe',
+    'eLm..p.................e',
+    'eem...c....p....p....pee',
+    'eemm........c.........ee',
+    'eeemm.....p......p...eee',
+    'eeeem....LLc.........eee',
+    'eeeeeeepeLLLeeepeeebeeee',
+    'eeeeeeeeeeLeeeeeeeebeeee'],
+  vagar: [rad(8, 0, 4), rad(14, 0, 4), rad(20, 0, 4), rad(19, 13, 15), [[11, 13], [12, 13], [13, 13], [14, 13], [15, 13], [16, 13], [17, 13], [18, 13]], rad(11, 9, 12), [[6, 10], [7, 10], [8, 10], [9, 10], [10, 10]]],
+  etiketter: [[1, 3, 'MONTE DEL SAUCE', 1], [4, 8, 'Potrero Piris', 1], [8, 2, 'Paso Gómez'], [14, 2, 'Paso Fernández'], [20, 2, 'Paso Yataytí Corá'], [11, 3, 'ESTERO BELLACO DEL NORTE', 1], [10, 14, 'Laguna Tuyutí', 1], [16, 15, 'ESTERO BELLACO DEL SUR', 1]],
+  mal: [
+    { id: 'mallet', q: 10, r: 6, namn: 'La batería de Mallet', agare: 'al', v: 40 },
+    { id: 'flores', q: 11, r: 8, namn: 'Campamento de Flores', agare: 'al', v: 30 },
+    { id: 'osorio', q: 6, r: 10, namn: 'Campamento de Osório', agare: 'al', v: 30 },
+    { id: 'argentina', q: 19, r: 8, namn: 'Campamento argentino', agare: 'al', v: 30 },
+    { id: 'depan', q: 11, r: 13, namn: 'El depósito de la laguna', agare: 'al', v: 40 }],
+  enheter: [
+    // Díaz (mitten, Paso Gómez)
+    ['inf_py', 'Batallón 40', 8, 1, { exp: 150, karna: 'bat40', kol: 'Díaz' }], ['inf_py', 'Batallón 6', 7, 1, { kol: 'Díaz' }], ['inf_py', 'Batallón 7', 8, 0, { kol: 'Díaz' }], ['inf_py', 'Batallón 9', 7, 0, { kol: 'Díaz' }],
+    ['cav_py', 'Regimiento 13', 6, 1, { kol: 'Díaz' }], ['art_py', 'Batería Bruguez', 6, 0, { kol: 'Díaz' }],
+    // Marcó (mitten höger)
+    ['inf_py', 'Batallón 12', 14, 1, { kol: 'Marcó' }], ['inf_py', 'Batallón 13', 13, 1, { kol: 'Marcó' }], ['inf_py', 'Batallón 20', 14, 0, { kol: 'Marcó' }], ['inf_py', 'Batallón 36', 13, 0, { kol: 'Marcó' }],
+    ['coh_py', 'Cohetes Marcó', 15, 1, { kol: 'Marcó' }],
+    // Resquín (öster, rytteriet)
+    ['cav_py', 'Acá Carayá', 20, 1, { exp: 150, karna: 'carayá', kol: 'Resquín' }], ['cav_py', 'Regimiento 3', 19, 1, { kol: 'Resquín' }], ['cav_py', 'Regimiento 8', 20, 0, { kol: 'Resquín' }], ['cav_py', 'Regimiento 21', 19, 0, { kol: 'Resquín' }],
+    ['inf_py', 'Batallón 3', 18, 1, { kol: 'Resquín' }], ['inf_py', 'Batallón 38', 18, 0, { kol: 'Resquín' }], ['coh_py', 'Cohetes Resquín', 17, 1, { kol: 'Resquín' }],
+    // Flores förtrupp och Mallet
+    ['inf_uy', 'Florida', 8, 5, { exp: 200, grav: 1 }], ['inf_uy', '24 de Abril', 10, 5, { grav: 1 }], ['inf_br', '5º Voluntários', 12, 5, { grav: 1 }],
+    ['art_br', 'Mallet I', 9, 6, { exp: 200 }], ['art_br', 'Mallet II', 10, 6, { exp: 200 }], ['inf_br', '2º Voluntários', 11, 6], ['inf_br', '4º Voluntários', 5, 6],
+    // Osórios brasilianare (vänster)
+    ['inf_br', '6º Voluntários', 4, 7, { grav: 1 }], ['inf_br', '1º de Linha', 6, 7, { grav: 1 }], ['inf_br', '8º de Linha', 4, 9], ['art_br', 'Batería Sampaio', 7, 7],
+    ['inf_br', '13º de Linha', 6, 10], ['cav_br', '2º Cavalaria', 5, 11, { res: true }], ['cav_br', '3º Cavalaria', 8, 10, { res: true }],
+    // Mitten bakom
+    ['inf_br', '9º Voluntários', 11, 8], ['inf_br', '11º Voluntários', 9, 8, { res: true }], ['inf_br', '26º Voluntários', 10, 9, { res: true }], ['inf_br', '16º de Linha', 13, 9, { res: true }],
+    // Argentinarna (höger)
+    ['inf_ar', '1º de Línea', 14, 6, { grav: 1 }], ['inf_ar', '4º de Línea', 16, 6, { grav: 1 }], ['inf_ar', '6º de Línea', 18, 6, { grav: 1 }], ['art_ar', 'Batería Vedia', 15, 7], ['inf_ar', 'Legión Militar', 17, 7],
+    ['inf_ar', 'Guardia Nacional 1', 19, 8], ['inf_ar', 'Guardia Nacional 2', 16, 9, { res: true }], ['cav_ar', 'Regimiento 1', 20, 9, { res: true }], ['cav_ar', 'Regimiento 3', 18, 10, { res: true }],
+    ['inf_ar', 'Guardia Nacional 3', 12, 11], ['inf_br', '30º Voluntários', 11, 13]],
+  forst_trupper: [
+    { tur: 3, sida: 'py', text: '¡La columna de Barrios sale del monte del Sauce, al oeste!', enheter: [
+      ['inf_py', 'Batallón 4', 2, 4, { kol: 'Barrios' }], ['inf_py', 'Batallón 10', 2, 5, { kol: 'Barrios' }], ['inf_py', 'Batallón 27', 2, 6, { kol: 'Barrios' }], ['inf_py', 'Batallón 30', 2, 7, { kol: 'Barrios' }], ['inf_py', 'Batallón 37', 2, 8, { kol: 'Barrios' }],
+      ['cav_py', 'Regimiento 9', 2, 9, { kol: 'Barrios' }], ['coh_py', 'Cohetes Barrios', 1, 5, { kol: 'Barrios' }]] }],
+  ai: { al: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'ta', lysande: 10, seger: 12, slut: [[3, 'seger'], [2, 'taktisk']] },
+  efter: {
+    lysande: 'El ejército aliado está quebrado. Lo que en la realidad fue la catástrofe del Paraguay se ha vuelto su mayor victoria, y los restos huyen hacia el Paraná y los cañones de la escuadra.',
+    seger: 'El campamento está roto en varios puntos y los aliados deben retirarse para reorganizarse. El Paraguay ha comprado meses, y el ejército sigue existiendo.',
+    taktisk: 'Dos objetivos tomados, y el ejército sigue existiendo. Ya es mucho mejor que lo que pasó de verdad, cuando miles de paraguayos quedaron tendidos frente a los cañones.',
+    nederlag: 'Las columnas fueron trituradas una por una, igual que el veinticuatro de mayo de mil ochocientos sesenta y seis. El mejor ejército del Paraguay ya no existe.' },
+  nasta: { lysande: 'h_patria', seger: 'curupayty', taktisk: 'curupayty', nederlag: 'curupayty' }
+};
+
+// ═══════════════ TUYUTÍ I FYRA KOLONNER (prov) ═══════════════
+/* Samma slag i kolonnskala: färre och större förband, och varje anfall är ett minislag (ft_kolonn.js, som måste vara laddad).
+   delar: [typ, namn, styrka] i ordning. Den första delen går främst. gravar: fasta finns alltid, och med chansen chans
+   ligger det en till på en av rutorna i kanske. Mallets grav fanns på riktigt, den andra är spelets tillägg.
+   OBS: kolonnernas sammansättning är ungefärlig. Källorna är inte överens om hur många bataljoner var och en hade. */
+FT.SCEN.tuyuti_k = {
+  id: 'tuyuti_k', kolonner: true, prov: true, namn: 'Tuyutí en cuatro columnas', kort: 'La misma batalla a mayor escala: cuatro columnas contra el campamento, y cada ataque es una batalla en pequeño. Una prueba.',
+  datum: FT.SCEN.tuyuti.datum, plats: FT.SCEN.tuyuti.plats, befal: 'lopez', befalNamn: FT.SCEN.tuyuti.befalNamn, hist: FT.SCEN.tuyuti.hist,
+  uppdrag: 'Toma al menos tres de los cinco objetivos antes de que termine el octavo turno. Los cinco a más tardar en el turno seis dan una victoria brillante. La columna de Barrios sale del monte por el oeste recién en el turno 2, y ese turno su gente está cansada.',
+  tips: 'Una columna es infantería en dos líneas, caballería y cohetes. Antes de cada ataque decides qué hace cada una. Guarda algo en reserva: salva un ataque que vacila. La caballería no puede con fosos ni trincheras.',
+  turer: 8, forst: 'py', prestige: { py: 60, al: 80 },
+  karta: [
+    'mm..p....p....',
+    'mmeebeeebeeebe',
+    'mm...p......p.',
+    'mm..t....p.t..',
+    'Lm....l.......',
+    'LL.c..c....c.e',
+    'eL...p....p..e',
+    'ee....c......e',
+    'eeeepLLeepeeee'],
+  vagar: [rad(4, 0, 2), rad(8, 0, 2), rad(12, 0, 2), rad(6, 5, 7)],
+  etiketter: [[0, 1, 'MONTE DEL SAUCE', 1], [4, 1, 'Paso Gómez'], [8, 1, 'Paso Fernández'], [12, 1, 'Paso Yataytí Corá'], [5, 8, 'Laguna Tuyutí', 1]],
+  gravar: { fasta: [[6, 3]], kanske: [[5, 4], [2, 4]], chans: 0.6 },
+  mal: [
+    { id: 'mallet', q: 6, r: 3, namn: 'La batería de Mallet', agare: 'al', v: 40 },
+    { id: 'flores', q: 6, r: 5, namn: 'Campamento de Flores', agare: 'al', v: 30 },
+    { id: 'osorio', q: 3, r: 5, namn: 'Campamento de Osório', agare: 'al', v: 30 },
+    { id: 'argentina', q: 11, r: 5, namn: 'Campamento argentino', agare: 'al', v: 30 },
+    { id: 'depan', q: 6, r: 7, namn: 'El depósito de la laguna', agare: 'al', v: 40 }],
+  enheter: [
+    ['kol_py', 'Columna de Díaz', 4, 0, { exp: 100, karna: 'kol_diaz', delar: [['inf_py', 'Primera línea', 10], ['inf_py', 'Segunda línea', 9], ['cav_py', 'Caballería', 5], ['art_py', 'Artillería', 5]] }],
+    ['kol_py', 'Columna de Marcó', 8, 0, { karna: 'kol_marco', delar: [['inf_py', 'Primera línea', 10], ['inf_py', 'Segunda línea', 8], ['cav_py', 'Caballería', 5], ['coh_py', 'Cohetes', 6]] }],
+    ['ryt_py', 'Columna de Resquín', 12, 0, { exp: 100, karna: 'kol_resquin', delar: [['cav_py', 'Primera línea', 10], ['cav_py', 'Segunda línea', 10], ['inf_py', 'Infantería', 6], ['coh_py', 'Cohetes', 5]] }],
+    ['div_uy', 'Vanguardia de Flores', 4, 3, { exp: 200, grav: 1, delar: [['inf_uy', 'Línea', 10], ['inf_br', 'Reserva', 5]] }],
+    ['bat_br', 'Artillería de Mallet', 6, 3, { exp: 200, grav: 2, delar: [['art_br', 'Artillería', 10], ['inf_br', 'Escolta', 6]] }],
+    ['div_br', 'División de Sampaio', 5, 4, { exp: 100, grav: 2, delar: [['inf_br', 'Línea', 10], ['inf_br', 'Reserva', 7]] }],
+    ['div_br', 'Izquierda brasileña', 2, 4, { grav: 2, delar: [['inf_br', 'Línea', 10], ['art_br', 'Batería', 5]] }],
+    ['div_br', 'Reserva de Osório', 4, 6, { res: true, grav: 1, delar: [['inf_br', 'Línea', 10], ['inf_br', 'Reserva', 6], ['art_br', 'Batería', 5]] }],
+    ['ryt_br', 'Caballería brasileña', 2, 6, { res: true, delar: [['cav_br', 'Caballería', 8]] }],
+    ['div_ar', 'Cuerpo de Paunero', 11, 3, { grav: 1, delar: [['inf_ar', 'Línea', 10], ['art_ar', 'Batería', 6], ['inf_ar', 'Reserva', 6]] }],
+    ['div_ar', 'Cuerpo de Emilio Mitre', 10, 5, { res: true, grav: 1, delar: [['inf_ar', 'Línea', 10], ['cav_ar', 'Caballería', 5]] }],
+    ['ryt_ar', 'Caballería de Cáceres', 13, 3, { delar: [['cav_ar', 'Caballería', 8]] }],
+    ['div_br', 'Guardia del depósito', 6, 7, { grav: 1, delar: [['inf_br', 'Línea', 8], ['inf_br', 'Reserva', 4]] }]],
+  forst_trupper: [
+    { tur: 2, sida: 'py', text: FT.SCEN.tuyuti.forst_trupper[0].text, enheter: [
+      ['kol_py', 'Columna de Barrios', 1, 3, { karna: 'kol_barrios', trott: 1, delar: [['inf_py', 'Primera línea', 10], ['inf_py', 'Segunda línea', 10], ['cav_py', 'Caballería', 5], ['coh_py', 'Cohetes', 8]] }]] }],
+  ai: { al: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'ta', lysande: 6, seger: 8, slut: [[3, 'seger'], [2, 'taktisk']] },
+  efter: FT.SCEN.tuyuti.efter,
+  nasta: {}
+};
+
+// ═══════════════ CURUPAYTY, 22 september 1866 ═══════════════
+FT.SCEN.curupayty = {
+  id: 'curupayty', kort: 'Las trincheras de Díaz contra 20 000 atacantes y los acorazados de la escuadra. La mayor victoria del Paraguay.', namn: 'Curupayty', datum: '22 de septiembre de 1866', plats: 'Curupayty, sobre el río Paraguay', befal: 'diaz', befalNamn: 'General José Eduvigis Díaz',
+  hist: 'Unos veinte mil brasileños y argentinos asaltaron las trincheras del general Díaz, después de que los acorazados de la escuadra las bombardearan toda la mañana. Detrás de los parapetos había cinco mil hombres y cuarenta y nueve cañones. El ataque se deshizo en el barro frente al foso: los aliados perdieron más de cuatro mil hombres, el Paraguay noventa y dos. Fue la mayor victoria del Paraguay en la guerra.',
+  uppdrag: 'Resiste la línea durante nueve turnos. Las cinco banderas en pie dan la victoria. Si además conservas tres cuartos de la fuerza, es una victoria brillante.',
+  tips: 'Las baterías apoyan al vecino atacado, así que mantenlas vivas y reabastécelas en los ratos tranquilos. La reserva tapa los huecos donde la línea flaquea.',
+  turer: 9, forst: 'py', lera: true, prestige: { py: 60, al: 150 },
+  karta: [
+    '~~.p....c.....p..mmm',
+    '~~p.......p.......mm',
+    '~~....p.......p..LLm',
+    '~~f............pLLLL',
+    '~~ttttftttttftttLLLL',
+    '~~....e.......e..LLL',
+    '~~e......e.......eeL',
+    '~~............e...ee',
+    '~~.....p....p.....pe',
+    '~~p.........p...p..e',
+    '~~...p..p.......p...',
+    '~~.c......p....c....',
+    '~~....p......p....p.'],
+  vagar: [rad(8, 0, 3)],
+  etiketter: [[0, 10, 'RÍO PARAGUAY', 2], [17, 4, 'Laguna Méndez', 1], [3, 11, 'Curuzú'], [8, 6, 'barriales', 1]],
+  mal: [
+    { id: 'flod', q: 2, r: 3, namn: 'La batería del río', agare: 'py', v: 30 },
+    { id: 'vast', q: 6, r: 4, namn: 'La trinchera oeste', agare: 'py', v: 30 },
+    { id: 'ost', q: 12, r: 4, namn: 'La trinchera este', agare: 'py', v: 30 },
+    { id: 'laguna', q: 15, r: 4, namn: 'El flanco de la laguna', agare: 'py', v: 30 },
+    { id: 'hk', q: 8, r: 0, namn: 'Cuartel general de Díaz', agare: 'py', v: 40 }],
+  enheter: [
+    ['hart_py', 'La batería del río', 2, 3, { exp: 100 }], ['inf_py', 'Batallón 4', 2, 4, { grav: 2 }], ['inf_py', 'Batallón 6', 3, 4, { grav: 2 }], ['art_py', 'Batería 3', 4, 4, { grav: 1 }],
+    ['inf_py', 'Batallón 7', 5, 4, { grav: 2 }], ['hart_py', 'La trinchera oeste', 6, 4, { exp: 100 }], ['inf_py', 'Batallón 9', 7, 4, { grav: 2 }], ['inf_py', 'Batallón 12', 8, 4, { grav: 2 }],
+    ['art_py', 'Batería 4', 9, 4, { grav: 1 }], ['inf_py', 'Batallón 13', 10, 4, { grav: 2 }], ['inf_py', 'Batallón 20', 11, 4, { grav: 2 }], ['hart_py', 'La trinchera este', 12, 4, { exp: 100 }],
+    ['inf_py', 'Batallón 27', 13, 4, { grav: 2 }], ['art_py', 'Batería 5', 14, 4, { grav: 1 }], ['inf_py', 'Batallón 36', 15, 4, { grav: 2 }],
+    ['coh_py', 'Cohetes Congreve', 9, 3], ['inf_py', 'Batallón 40', 8, 2, { exp: 200, karna: 'bat40' }], ['cav_py', 'Regimiento 13', 11, 1], ['cha_py', 'Chata', 1, 2],
+    // Brasilien (väster, Porto Alegre)
+    ['inf_br', '1º de Linha', 3, 8], ['inf_br', '11º Voluntários', 4, 9], ['inf_br', '5º Voluntários', 5, 8], ['inf_br', '29º Voluntários', 6, 9], ['inf_br', '34º Voluntários', 7, 8],
+    ['inf_br', '47º Voluntários', 8, 9], ['inf_br', '8º de Linha', 4, 10], ['inf_br', '16º de Linha', 7, 10], ['art_br', 'Batería 1', 6, 10], ['art_br', 'Batería 2', 9, 10], ['cav_br', '2º Cavalaria', 3, 11],
+    // Argentina (öster, Paunero och Emilio Mitre)
+    ['inf_ar', '1º de Línea', 10, 8], ['inf_ar', '3º de Línea', 11, 9], ['inf_ar', '4º de Línea', 12, 8], ['inf_ar', '6º de Línea', 13, 9], ['inf_ar', 'Santafesino', 14, 8],
+    ['inf_ar', 'Guardia Nacional 1', 15, 9], ['inf_ar', 'Guardia Nacional 2', 16, 8], ['art_ar', 'Batería Vedia', 13, 10], ['cav_ar', 'Regimiento 1', 15, 11],
+    // Flottan
+    ['art_br', 'Batería 3', 4, 11], ['art_ar', 'Batería Nelson', 11, 11],
+    ['enc_br', 'Brasil', 0, 6], ['enc_br', 'Barroso', 1, 7], ['enc_br', 'Tamandaré', 0, 8]],
+  forst_trupper: [
+    { tur: 4, sida: 'al', text: '¡La segunda oleada sale del campamento de Curuzú!', enheter: [
+      ['inf_br', '2º de Linha', 4, 12], ['inf_br', '36º Voluntários', 6, 12], ['inf_br', '41º Voluntários', 8, 12],
+      ['inf_ar', '2º de Línea', 11, 12], ['inf_ar', 'Guardia Nacional 3', 13, 12], ['inf_ar', 'Guardia Nacional 4', 15, 12]] }],
+  ai: { al: { stans: 'anfall', mod: 1.6 } },
+  seger: { sida: 'py', typ: 'hall', slut: [[5, 'seger'], [4, 'taktisk']] },
+  dom: function (G, helTur, x) {
+    if (x.mina === 5 && ((helTur && G.tur >= G.scen.turer) || !x.levE) && FT.styrka(G, 'py') >= G.start.py * 0.75) return 'lysande';
+    return undefined;
+  },
+  efter: {
+    lysande: 'Ni una bandera perdida. Las columnas aliadas quedaron en el barro frente al foso, igual que el veintidós de septiembre de mil ochocientos sesenta y seis.',
+    seger: 'La línea cedió en un punto, pero aguantó. Los aliados se retiran hacia Curuzú.',
+    taktisk: 'Curupayty resiste, pero apenas, y a un precio que la victoria verdadera nunca costó.',
+    nederlag: 'La línea está rota y el camino a Humaitá queda abierto. En la realidad, Díaz la sostuvo perdiendo noventa y dos hombres.' },
+  nasta: { lysande: 'h_curuzu' }
+};
+
+// ═══════════════ HYPOTETISKT: Paso de la Patria, slutet av maj 1866 ═══════════════
+FT.SCEN.h_patria = {
+  id: 'h_patria', kort: 'El ejército aliado, batido, queda apretado contra el Paraná en el lugar de desembarco, con los cañones de la escuadra como única protección.', namn: 'Empújalos al río', datum: 'fines de mayo de 1866 (hipotético)', plats: 'Paso de la Patria, sobre el Paraná', befal: 'lopez', befalNamn: 'Mariscal Francisco Solano López', hyp: true,
+  hist: 'En la realidad, Tuyutí terminó en catástrofe para el Paraguay. Pero ¿y si las columnas hubieran golpeado al mismo tiempo y el ejército aliado se hubiera quebrado? Entonces los restos habrían quedado apretados contra el Paraná, en el lugar del desembarco, con los cañones de la escuadra como único amparo.',
+  uppdrag: 'Toma el fuerte Itapirú, el hospital de campaña y el pueblo de Paso de la Patria antes de que el ejército alcance a atrincherarse o a cruzar. A más tardar en el turno ocho es victoria brillante, en el diez victoria.',
+  tips: 'La escuadra alcanza dos o tres casillas desde la orilla. Al acorazado no puedes dañarlo, pero las cañoneras de madera no aguantan la batería de campaña.',
+  turer: 11, forst: 'py', prestige: { py: 60, al: 60 },
+  karta: [
+    'pp...p....pp....p..m',
+    'p......p.......p..mm',
+    'eeeeebeeeebeeeebeeee',
+    'eeeeebeeeebeeeebeeee',
+    '..p.......p.....p...',
+    '.....p........p.....',
+    '...tt....ttt....tt..',
+    '.p......p.....p....L',
+    '.....l...c......LLLe',
+    '..p.........pc..LLee',
+    '....f.......v.....ee',
+    '~~~~~~~~~~~~~~~~~~~~',
+    '~~~~~~~~~~~~~~~~~~~~'],
+  vagar: [rad(5, 0, 5), rad(10, 0, 5), rad(15, 0, 5), [[10, 6], [10, 7], [9, 8], [10, 8], [11, 9], [12, 10]]],
+  etiketter: [[9, 12, 'RÍO PARANÁ', 1], [9, 3, 'ESTERO BELLACO DEL SUR', 1], [17, 8, 'laguna', 1]],
+  mal: [
+    { id: 'itapiru', q: 4, r: 10, namn: 'El fuerte Itapirú', agare: 'al', v: 40 },
+    { id: 'sjukhus', q: 9, r: 8, namn: 'El hospital de campaña', agare: 'al', v: 20 },
+    { id: 'patria', q: 12, r: 10, namn: 'Paso de la Patria', agare: 'al', v: 40 }],
+  enheter: [
+    ['inf_py', 'Batallón 40', 5, 1, { exp: 250, karna: 'bat40', str: 8 }], ['inf_py', 'Batallón 6', 4, 1, { str: 8 }], ['inf_py', 'Batallón 7', 6, 1, { str: 8 }],
+    ['inf_py', 'Batallón 12', 10, 1, { str: 8 }], ['inf_py', 'Batallón 13', 9, 1, { str: 8 }], ['inf_py', 'Batallón 20', 11, 1, { str: 8 }],
+    ['inf_py', 'Batallón 4', 15, 1, { str: 8 }], ['inf_py', 'Batallón 27', 14, 1, { str: 8 }], ['inf_py', 'Batallón 37', 16, 1, { str: 8 }],
+    ['cav_py', 'Acá Carayá', 5, 0, { exp: 250, karna: 'carayá', str: 8 }], ['cav_py', 'Regimiento 13', 10, 0, { str: 8 }], ['cav_py', 'Regimiento 3', 15, 0, { str: 8 }], ['cav_py', 'Regimiento 9', 12, 0, { str: 8 }],
+    ['coh_py', 'Cohetes Marcó', 8, 0], ['coh_py', 'Cohetes Barrios', 13, 0], ['art_py', 'Batería Bruguez', 7, 0],
+    ['inf_br', '4º Voluntários', 3, 6, { str: 7 }], ['inf_br', '6º Voluntários', 4, 6, { str: 8 }], ['inf_br', '2º Voluntários', 9, 6, { str: 7 }], ['inf_br', '9º Voluntários', 10, 6, { str: 8 }], ['inf_br', '1º de Linha', 11, 6, { str: 7 }],
+    ['inf_ar', '1º de Línea', 16, 6, { str: 7 }], ['inf_ar', '6º de Línea', 17, 6, { str: 7 }], ['inf_ar', 'Guardia Nacional 1', 14, 7, { str: 8 }],
+    ['inf_uy', 'Florida', 9, 8, { str: 6, exp: 250 }], ['art_br', 'Mallet I', 5, 8, { str: 8, exp: 200 }], ['art_br', 'Batería Sampaio', 12, 9, { str: 7 }], ['art_ar', 'Batería Vedia', 13, 9, { str: 7 }],
+    ['inf_br', '13º de Linha', 4, 10, { str: 9 }], ['inf_ar', 'Legión Militar', 12, 10, { str: 9 }], ['cav_br', '2º Cavalaria', 7, 8, { str: 7, res: true }],
+    ['enc_br', 'Tamandaré', 6, 11], ['can_br', 'Araguari', 11, 11], ['can_br', 'Ivaí', 15, 11]],
+  ai: { al: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'ta', lysande: 8, seger: 10, slut: [[2, 'taktisk']] },
+  efter: {
+    lysande: 'El ejército aliado ya no está en suelo paraguayo. La escuadra sigue en el río, pero no tiene ejército que llevar.',
+    seger: 'El lugar del desembarco está tomado. Lo que queda del ejército se salvó cruzando a Corrientes bajo los cañones de la escuadra.',
+    taktisk: 'La cabeza de puente se ha encogido hasta ser una franja bajo los cañones de la escuadra. Los aliados siguen ahí, pero no pueden moverse.',
+    nederlag: 'La cabeza de puente aguantó. Los cañones de la escuadra y los parapetos cavados a toda prisa alcanzaron, y los aliados tienen tiempo para reponerse.' },
+  nasta: {}
+};
+
+// ═══════════════ FÄLTTÅGSTRÄDET ═══════════════
+// hyp = hypotetiskt slag, efter = vilket slag det grenar ut från, krav = vad som låser upp det
+FT.KAMPANJ = [
+  { ar: '1864–1865', rubrik: 'La ofensiva', noder: [
+    { id: 'coimbra', namn: 'El fuerte Coimbra', datum: '27–28 dic 1864', text: 'La flotilla de Barrios remonta el río Paraguay y ataca el fuerte brasileño de Mato Grosso. La guarnición lo abandona a los dos días.' },
+    { id: 'h_cuiaba', hyp: true, efter: 'coimbra', krav: 'Victoria brillante en Coimbra', namn: 'La marcha a Cuiabá', text: 'En la realidad los paraguayos se detuvieron en Corumbá. Aquí siguen río arriba hacia la capital de Mato Grosso.' },
+    { id: 'h_paysandu', hyp: true, efter: null, namn: 'La marcha forzada a Paysandú', text: 'Si López hubiera ido directo al sur en vez de a Mato Grosso: una marcha de 620 km por los esteros de Corrientes para salvar a los blancos sitiados del Uruguay antes de que la ciudad caiga el 2 de enero de 1865. Logística, campamentos y enfermedades.' },
+    { id: 'corrientes', namn: 'Corrientes', datum: '13–14 abr 1865', text: 'Vapores paraguayos toman dos buques de guerra argentinos en el puerto, y al día siguiente el general Robles entra en la ciudad. La Argentina entra en la guerra.' },
+    { id: 'riachuelo', namn: 'Riachuelo', datum: '11 jun 1865', text: 'La batalla naval decisiva de la guerra. La escuadra de Meza debe sorprender a la flota brasileña abajo de Corrientes, pero pierde. El bloqueo se cierra alrededor del Paraguay.' },
+    { id: 'h_goya', hyp: true, efter: 'riachuelo', krav: 'Victoria en el Riachuelo', namn: 'La batalla naval de Goya', text: 'Con la escuadra brasileña batida, el Paraná queda abierto. El ejército de Robles y la escuadra van juntos al sur.' },
+    { id: 'cuevas', namn: 'Paso de Cuevas', datum: '12 ago 1865', text: 'Las baterías costeras de Bruguez cañonean a la flota brasileña cuando baja por el Paraná.' },
+    { id: 'yatay', namn: 'Yatay', datum: '17 ago 1865', text: 'La columna del mayor Duarte, unos 3 000 hombres, se topa junto al río Uruguay con el ejército de Flores, muchas veces más fuerte, y es aplastada.' },
+    { id: 'h_concordia', hyp: true, efter: 'yatay', krav: 'Victoria en Yatay o en Goya', namn: 'Concordia', text: 'El ataque al campamento de reunión de Mitre en Entre Ríos. Los jinetes de Urquiza ya se negaron una vez a marchar contra el Paraguay. La pregunta es qué lado eligen ahora.' },
+    { id: 'uruguaiana', namn: 'Uruguayana', datum: 'ago–18 sep 1865', text: 'La columna de Estigarribia queda encerrada en la ciudad brasileña y capitula ante el emperador Pedro II, Mitre y Flores.' },
+    { id: 'h_alegrete', hyp: true, efter: 'uruguaiana', krav: 'Victoria en Uruguayana', namn: 'El camino a Porto Alegre', text: 'Estigarribia rompe el sitio y se interna en Rio Grande do Sul.' },
+    { id: 'h_montevideo', hyp: true, efter: 'h_concordia', krav: 'Victoria en Concordia y también en Rio Grande', namn: 'Montevideo', text: 'Las columnas se encuentran junto al río Uruguay y van hacia Montevideo para reponer a los blancos. Ese era el objetivo original de la guerra.' }] },
+  { ar: '1866', rubrik: 'La invasión', noder: [
+    { id: 'corrales', namn: 'Corrales (Pehuajó)', datum: '31 ene 1866', text: 'Incursión paraguaya a través del Paraná contra la Guardia Nacional de Buenos Aires.' },
+    { id: 'patria', namn: 'Paso de la Patria', datum: '16–23 abr 1866', text: 'Los aliados cruzan el Paraná en Itapirú. López retira el ejército detrás del Estero Bellaco.' },
+    { id: 'bellaco' }, { id: 'tuyuti' },
+    { id: 'h_patria', efter: 'tuyuti', krav: 'Victoria brillante en Tuyutí', kravGrad: 'lysande' },
+    { id: 'h_corrientes2', hyp: true, efter: 'h_patria', krav: 'Victoria en Paso de la Patria', namn: 'Segunda batalla de Corrientes', text: 'Con el ejército aliado batido, el Paraguay vuelve a cruzar el Paraná.' },
+    { id: 'yatayti', namn: 'Yataytí Corá', datum: '10–11 jul 1866', text: 'Dos días de combate por un palmar en el ala derecha aliada.' },
+    { id: 'boqueron', namn: 'Boquerón del Sauce', datum: '16–18 jul 1866', text: 'Los aliados asaltan las trincheras del monte del Sauce y son rechazados con grandes pérdidas.' },
+    { id: 'curuzu', namn: 'Curuzú', datum: '1–3 sep 1866', text: 'El cuerpo de Porto Alegre toma la batería del río con ayuda de la escuadra. El acorazado Rio de Janeiro choca con minas y se hunde.' },
+    { id: 'curupayty' },
+    { id: 'h_curuzu', hyp: true, efter: 'curupayty', krav: 'Victoria brillante en Curupayty', namn: 'El contraataque a Curuzú', text: 'En la realidad López dejó que la victoria se perdiera en la arena. Aquí Díaz contraataca al cuerpo sacudido de Porto Alegre antes de que alcance a recuperarse.' },
+    { id: 'h_fred', hyp: true, efter: 'h_curuzu', krav: 'Victoria en Curuzú, y diplomacia', namn: 'Paz con la Argentina', text: 'Mitre tiene rebeliones en las provincias y un ejército batido. Una segunda conferencia en Yataytí Corá puede sacar a la Argentina de la guerra. Después el Brasil queda solo.' }] },
+  { ar: '1867–1868', rubrik: 'Humaitá', noder: [
+    { id: 'laguna', namn: 'La retirada de Laguna', datum: 'may–jun 1867', text: 'Una columna brasileña de Mato Grosso entra en el norte del Paraguay y vuelve perseguida por la caballería paraguaya, el hambre y el cólera.' },
+    { id: 'h_bolivia', hyp: true, efter: 'laguna', krav: 'Alianza con Bolivia (diplomacia)', namn: 'El ejército de Bolivia', text: 'Si se cierra la alianza, un cuerpo boliviano baja por el Chaco y abre un nuevo frente en Mato Grosso.' },
+    { id: 'tatayiba', namn: 'Tatayibá', datum: '21 oct 1867', text: 'La caballería de Caballero cae en una emboscada de la caballería brasileña en las afueras de Humaitá.' },
+    { id: 'tuyuti2', namn: 'Segunda batalla de Tuyutí', datum: '3 nov 1867', text: 'Barrios cae sobre el campamento aliado al amanecer. Lo saquean y lo queman, pero el contraataque lo expulsa con graves pérdidas.' },
+    { id: 'humaita', namn: 'El paso de Humaitá', datum: '19 feb 1868', text: 'Acorazados brasileños fuerzan el paso frente a la cadena y los cañones de la fortaleza.' },
+    { id: 'h_kedjan', hyp: true, efter: 'humaita', krav: 'Victoria en el paso', namn: 'La cadena aguanta', text: 'Los acorazados no pasan. Caxias tiene que tomar Humaitá por tierra.' },
+    { id: 'kanoterna', namn: 'Las canoas contra los acorazados', datum: '2 mar 1868', text: 'Paraguayos en canoas abordan los acorazados Lima Barros y Cabral en la oscuridad y son rechazados.' },
+    { id: 'h_pansar', hyp: true, efter: 'kanoterna', krav: 'Victoria en el ataque de las canoas', namn: 'Segundo Riachuelo', text: 'El abordaje sale bien, y de pronto el Paraguay tiene acorazados propios.' },
+    { id: 'acayuaza', namn: 'Acayuazá', datum: '18 jul 1868', text: 'Victoria paraguaya en el Chaco, frente a Humaitá, mientras la guarnición prepara la salida.' },
+    { id: 'humaitas_fall', namn: 'La caída de Humaitá', datum: 'jul–ago 1868', text: 'El asalto de Osório del 16 de julio es rechazado, pero la fortaleza se evacua y los restos de la guarnición se rinden en Isla Poí el 5 de agosto.' }] },
+  { ar: 'Diciembre de 1868', rubrik: 'Dezembrada', noder: [
+    { id: 'ytororo', namn: 'Ytororó', datum: '6 dic 1868', text: 'Caxias ha rodeado la línea del Pikysyry por el Chaco. Caballero intenta detenerlo en el puente sobre el arroyo Ytororó.' },
+    { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Victoria en Ytororó', namn: 'La trampa de Villeta', text: 'El puente aguanta. El ejército de Caxias queda de espaldas al río, y detrás solo están los caminos pantanosos del Chaco.' },
+    { id: 'avay', namn: 'Avay', datum: '11 dic 1868', text: 'El cuerpo de Caballero queda rodeado en campo abierto, bajo una lluvia torrencial, y es aniquilado.' },
+    { id: 'lomas', namn: 'Lomas Valentinas (Itá Ybaté)', datum: '21–27 dic 1868', text: 'Siete días de combate por el cuartel general de López. El ejército es aplastado, y López escapa con un puñado de jinetes.' },
+    { id: 'h_asuncion', hyp: true, efter: 'lomas', krav: 'Victoria en Lomas Valentinas', namn: 'La defensa de Asunción', text: 'En la realidad la capital cayó sin combate. Aquí el ejército aliado tiene que tomarla calle por calle.' }] },
+  { ar: '1869–1870', rubrik: 'La cordillera', noder: [
+    { id: 'piribebuy', namn: 'Piribebuy', datum: '12 ago 1869', text: 'El conde de Eu asalta la capital provisoria.' },
+    { id: 'acosta', namn: 'Acosta Ñu', datum: '16 ago 1869', text: 'La retaguardia de Caballero, en gran parte muchachos y ancianos, resiste al ejército aliado un día entero. En el Paraguay, el dieciséis de agosto es el Día del Niño. Es en memoria de ellos.' },
+    { id: 'cerro', namn: 'Cerro Corá', datum: '1 mar 1870', text: 'El último combate de la guerra. López cae junto al arroyo Aquidabán-Nigüí.' },
+    { id: 'h_cerro', hyp: true, efter: 'cerro', krav: 'Victoria en Cerro Corá', namn: 'La ruptura', text: 'Los restos del ejército se abren paso al norte, hacia Bolivia y un gobierno en el exilio.' }] }
+];
+
+// ═══════════════ FÄLTÖVNINGEN PÅ PLAYA ANCHA, april 1864 (resan till Chile) ═══════════════
+// Ett litet övningsslag med lösa skott. Två chilenska sidor, blå och röd. Spelaren för blå sidan och ska ta flaggan på kullen.
+// Startas av FT.UI.ovning('ovning', …) från ft_chile.js, syns inte bland slagen och räknas inte i kriget.
+FT.SCEN.ovning = {
+  id: 'ovning', ovning: true, namn: 'Maniobra en Playa Ancha', datum: 'abril de 1864', plats: 'los cerros sobre Valparaíso', befal: 'lopez', befalNamn: '',
+  kort: 'Una maniobra con tiros de fogueo. El lado azul tiene que tomar la bandera del cerro antes de que termine el sexto turno.',
+  uppdrag: 'Toma la bandera del cerro antes de que termine el sexto turno.',
+  turer: 6, forst: 'py', prestige: { py: 0, al: 0 },
+  sidor: { py: 'El lado azul', al: 'El lado rojo' }, flaggor: { py: 'cl', al: 'cr' },
+  karta: [
+    '..p.......m.',
+    '.....p...mm.',
+    '...p....l...',
+    '.......ll.c.',
+    '..p.....l...',
+    '.....p......',
+    '.m.......p..',
+    'mm...p......'],
+  mal: [{ id: 'kulle', q: 8, r: 3, namn: 'La bandera del cerro', agare: 'al', v: 0 }],
+  etiketter: [[8, 2, 'El cerro'], [2, 7, 'El lado azul empieza aquí', 1]],
+  enheter: [
+    ['inf_cl', 'Buin 1º de Línea', 1, 3, { exp: 100 }], ['inf_cl', '2º de Línea', 1, 2], ['inf_cl', '3º de Línea', 1, 5],
+    ['cav_cl', 'Cazadores a Caballo', 0, 6], ['art_cl', 'La batería azul', 0, 4],
+    ['inf_cr', '4º de Línea', 8, 3, { grav: 1 }], ['inf_cr', 'Cívicos de Valparaíso', 7, 4, { str: 8 }], ['art_cr', 'La batería roja', 9, 3, { str: 6 }], ['cav_cr', 'Granaderos a Caballo', 10, 5, { str: 7 }]],
+  ai: { al: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'ta', lysande: 4, seger: 5, slut: [[1, 'taktisk']] },
+  malText: function (G) { return G.mal[0].agare === 'py' ? '⚑ El cerro es suyo' : '⚑ Tomen el cerro'; },
+  efter: {
+    lysande: 'La bandera azul está en el cerro antes de que el lado rojo alcance a recargar. El coronel del lado rojo se quita la gorra y hace una reverencia, y los árbitros anotan sin levantar la vista.',
+    seger: 'El cerro cayó con tiempo de sobra. Los cañones aplastaron a los que estaban arriba, y después avanzó la infantería. Ese es todo el arte.',
+    taktisk: 'El cerro cayó, en el último momento. En un campo de verdad habría costado más que una tarde.',
+    nederlag: 'La bandera roja sigue en el cerro cuando la trompeta toca el final. Los árbitros dicen con amabilidad que los cañones debieron disparar primero, y que al que está en una altura es difícil moverlo.' }
+};
+
+if (typeof module !== 'undefined' && module.exports) module.exports = FT;
+})(typeof window !== 'undefined' ? window : globalThis);

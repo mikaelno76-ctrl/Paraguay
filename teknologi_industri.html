@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+<script src="js/sprak.js"></script>
+    <title>Paraguay 1864 - Teknologi, Krigsindustri &amp; Jordbruk</title>
+    <script>SKRIPT('js/state.js', 'js/data/data_teknologi.js', 'js/data/data_trupper.js', 'js/data/data_industri_jordbruk.js')</script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background-color: #171310;
+            color: #e8dcc5;
+        }
+        header {
+            background: linear-gradient(90deg, #2c1e14, #422d1d, #2c1e14);
+            border-bottom: 2px solid #8c6d46;
+            padding: 12px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .res-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 0.88rem;
+        }
+        .res-item {
+            background: rgba(0,0,0,0.45);
+            padding: 6px 11px;
+            border: 1px solid #6e5536;
+            border-radius: 4px;
+        }
+        button, .btn-link {
+            background: #6b4c2b;
+            color: #fff3db;
+            border: 1px solid #b58d58;
+            padding: 7px 13px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            transition: 0.15s;
+        }
+        button:hover, .btn-link:hover {
+            background: #8c653b;
+        }
+        button:disabled {
+            background: #362f28;
+            color: #776b5d;
+            border-color: #4f4439;
+            cursor: not-allowed;
+        }
+        .container {
+            max-width: 1220px;
+            margin: 18px auto;
+            padding: 0 18px;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            border-bottom: 2px solid #6e5536;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            font-size: 0.98rem;
+            padding: 9px 18px;
+            background: #2b2017;
+        }
+        .tab-btn.active {
+            background: #c98a2c;
+            color: #1a1209;
+            border-color: #ffe299;
+        }
+        .tab-section { display: none; }
+        .tab-section.active { display: block; }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+        .card {
+            background: #281e16;
+            border: 1px solid #6e5536;
+            border-radius: 6px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-unlocked {
+            border-color: #4caf50;
+            background: #1c291e;
+        }
+        .card h3 {
+            margin: 0 0 6px 0;
+            color: #f3cf8a;
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+        .badge {
+            font-size: 0.74rem;
+            padding: 2px 7px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        .b-ok { background: #2e7d32; color: #e8f5e9; }
+        .b-ally { background: #1565c0; color: #e3f2fd; }
+        .b-steal { background: #6a1b9a; color: #f3e5f5; }
+        .b-era { background: #4e342e; color: #ffe0b2; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <strong style="font-size:1.18rem; color:#f3cf8a;">⚙️ TEKNOLOGI, FABRIKER, JORDBRUK &amp; TRUPPDATABLAD</strong>
+    </div>
+    <div class="res-bar">
+        <div class="res-item">💰 Guld: <strong id="r-gold">0</strong></div>
+        <div class="res-item">🧉 Yerba/Varor: <strong id="r-yerba">0</strong></div>
+        <div class="res-item">🌽 Mat/Boskap: <strong id="r-food">350</strong></div>
+        <div class="res-item">🔬 Forskningspoäng: <strong id="r-rp">120</strong></div>
+        <div class="res-item">🔫 Moderna Vapen: <strong id="r-weap">0</strong></div>
+    </div>
+    <div style="display:flex; gap:8px;">
+        <a class="btn-link" href="falttag.html">🎖️ Kriget</a>
+        <a class="btn-link" href="storkarta.html">🗺️ Storkartan</a>
+        <a class="btn-link" href="diplomati.html">🏛️ Diplomati</a>
+        <a class="btn-link" href="slag.html">⚔️ Slagfältet</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="tabs">
+        <button id="tbtn-tech" class="tab-btn active" onclick="showTab('tech')">🔬 1. Teknologiträd &amp; Utländsk Teknik (1864–1870+)</button>
+        <button id="tbtn-ind" class="tab-btn" onclick="showTab('ind')">🏭 2. Fabriker &amp; Krigsindustri (Ybycuí &amp; Varv)</button>
+        <button id="tbtn-agri" class="tab-btn" onclick="showTab('agri')">🌾 3. Jordbruk &amp; Boskap (Estancias &amp; Las Destinadas)</button>
+        <button id="tbtn-units" class="tab-btn" onclick="showTab('units')">💂 4. Komplett Truppdatablad (Existerande &amp; Låsta)</button>
+    </div>
+
+    <div id="tab-tech" class="tab-section active">
+        <p style="color:#d8c39e; margin-top:0;">Utveckla egen teknologi snabbare än historiskt med Forskningspoäng &amp; Guld, byt till dig <strong>Chiles</strong> och <strong>Bolivias</strong> specialteknologier via allianser, eller stjäl <strong>Brasiliens</strong> teknik under räder!</p>
+        <div id="tech-grid" class="grid-cards"></div>
+    </div>
+
+    <div id="tab-ind" class="tab-section">
+        <p style="color:#d8c39e; margin-top:0;">Paraguays statsägda krigsindustri. Bygg ut befintliga verkstäder från 1864 eller uppför helt nya avancerade fabriker när du låst upp rätt teknologi.</p>
+        <div id="factory-grid" class="grid-cards"></div>
+    </div>
+
+    <div id="tab-agri" class="tab-section">
+        <p style="color:#d8c39e; margin-top:0;">Utan mat svälter armén! Bygg ut statliga boskapsgods (Estancias de la Patria), maniokodlingar och kvinnokooperativ för att försörja fronten.</p>
+        <div id="agri-grid" class="grid-cards"></div>
+    </div>
+
+    <div id="tab-units" class="tab-section">
+        <p style="color:#d8c39e; margin-top:0;">Alla truppslag i spelet – både de som finns i fält november 1864 och de elit- eller specialförband som låses upp när du forskar och bygger fabriker.</p>
+        <div id="units-grid" class="grid-cards"></div>
+    </div>
+</div>
+
+<script>SKRIPT('js/sidor/teknologi_industri.js', 'js/pulsen.js', 'js/pulsen_besok.js', 'js/pulsen_ui.js', 'js/sidor/teknologi_industri_2.js')</script>
+</body>
+</html>

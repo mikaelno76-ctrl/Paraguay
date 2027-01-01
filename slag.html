@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+<script src="js/sprak.js"></script>
+    <title>Paraguay 1864 - Slagfältet (Panzer General Hex-Strategi v2)</title>
+    <!-- 1. Kampanjdata & Datablad -->
+    <script>SKRIPT('js/state.js', 'js/data/data_teknologi.js', 'js/data/data_trupper.js', 'js/data/data_industri_jordbruk.js')</script>
+    <!-- 2. Slagfältets 3 separata moduler -->
+    <script>SKRIPT('js/ljudbas.js', 'js/slag/slag_data.js', 'js/slag/slag_geografi.js', 'js/slag/slag_grafik.js')</script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background-color: #14110e;
+            color: #e8dcc5;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(90deg, #2c1e14, #422d1d, #2c1e14);
+            border-bottom: 2px solid #8c6d46;
+            padding: 8px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        button, .btn-link, select {
+            background: #6b4c2b;
+            color: #fff3db;
+            border: 1px solid #b58d58;
+            padding: 6px 11px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            transition: 0.15s;
+        }
+        button:hover, .btn-link:hover {
+            background: #8c653b;
+        }
+        .btn-theater {
+            background: #2b3d4f;
+            border-color: #789bb8;
+        }
+        .btn-turn {
+            background: #2e6b34;
+            border-color: #81c784;
+            font-size: 0.9rem;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            flex: 1;
+            overflow: hidden;
+        }
+        .board-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #262019 10%, #120e0b 95%);
+            padding: 10px;
+            overflow: auto;
+        }
+        canvas#hex-canvas {
+            border: 2px solid #8c6d46;
+            border-radius: 6px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.85);
+            cursor: pointer;
+        }
+        .sidebar {
+            background: #211912;
+            border-left: 2px solid #8c6d46;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+        }
+        .panel {
+            background: #2c2118;
+            border: 1px solid #634b30;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .panel h3 {
+            margin: 0 0 6px 0;
+            color: #f3cf8a;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #574128;
+            padding-bottom: 4px;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            font-size: 0.81rem;
+            margin-top: 6px;
+        }
+        .stat-box {
+            background: rgba(0,0,0,0.35);
+            padding: 4px 7px;
+            border: 1px solid #4a3723;
+            border-radius: 4px;
+        }
+        .forecast-panel {
+            background: #3d1b1b;
+            border: 2px solid #ef5350;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        .log-box {
+            max-height: 150px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            padding-bottom: 4px;
+            border-bottom: 1px dashed #4a3723;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <strong style="color:#f3cf8a; font-size:1rem; margin-right:4px;">⚔️ TEATER:</strong>
+        <button class="btn-theater" onclick="BattleController.loadTheater('corrientes')">🐊 1. Corrientes</button>
+        <button class="btn-theater" onclick="BattleController.loadTheater('brazil_jungle')">🌴 2. Brasilien</button>
+        <button class="btn-theater" onclick="BattleController.loadTheater('andes_bolivia')">🏔️ 3. Anderna</button>
+    </div>
+    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <span id="turn-indicator" style="font-weight:bold; color:#ffe082;">Runda 1 – Paraguays Tur</span>
+        <button class="btn-turn" onclick="BattleController.endPlayerTurn()">⏭️ Avsluta Runda</button>
+        <a class="btn-link" href="teknologi_industri.html">⚙️ Teknologi &amp; Trupper</a>
+        <a class="btn-link" href="falttag.html">🎖️ Kriget</a>
+        <a class="btn-link" href="storkarta.html">🗺️ Storkartan</a>
+    </div>
+</header>
+
+<div class="main-layout">
+    <div class="board-container">
+        <div id="theater-banner" style="margin-bottom:6px; text-align:center;">
+            <strong id="th-title" style="font-size:1.08rem; color:#f3cf8a;"></strong><br>
+            <small id="th-sub" style="color:#cbb999;"></small>
+        </div>
+        <canvas id="hex-canvas" width="840" height="635"></canvas>
+    </div>
+
+    <div class="sidebar">
+        <!-- Stridsprognos -->
+        <div id="forecast-box" class="forecast-panel">
+            <h3 style="color:#ffebee; border-color:#c62828;">🎯 Stridsprognos (Klicka på fienden för eldgivning!)</h3>
+            <div id="forecast-text" style="font-size:0.84rem; line-height:1.45;"></div>
+        </div>
+
+        <!-- Enhetsinspektion -->
+        <div class="panel">
+            <h3 id="unit-title">Inspektera Enhet / Ruta</h3>
+            <div id="terrain-info" style="font-size:0.81rem; color:#b8cca4; margin-bottom:6px;">Klicka på en enhet eller en tom ruta för att kalla in upplåsta förstärkningar.</div>
+            <div id="unit-details" style="display:none;">
+                <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+                    <span>PG-Styrka: <strong id="u-pg" style="color:#ffeb3b;">10</strong>/10</span>
+                    <span>Moral: <strong id="u-morale">100%</strong></span>
+                    <span>Skyttegrav: <strong id="u-entrench">⛏0</strong></span>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-box">👨 Män i ledet: <strong id="u-men">0</strong></div>
+                    <div class="stat-box">👩 Kvinnor (Residentas): <strong id="u-women">0</strong></div>
+                    <div class="stat-box">🔫 Musköter: <strong id="u-muskets">0</strong></div>
+                    <div class="stat-box">🎯 Räfflade Gevär: <strong id="u-rifles">0</strong></div>
+                    <div class="stat-box">🏹 Compoundbågar: <strong id="u-bows">0</strong></div>
+                    <div class="stat-box">🎓 Skicklighet: <strong id="u-skill">0</strong></div>
+                    <div class="stat-box">💥 Repetergevär: <strong id="u-repeaters">0</strong></div>
+                    <div class="stat-box">🗡️ Machetes/Lansar: <strong id="u-machetes">0</strong></div>
+                    <div class="stat-box">💣 Kanoner/Whitworth: <strong id="u-cannons">0</strong></div>
+                    <div class="stat-box">⚙️ Gatling-kulsprutor: <strong id="u-gatlings">0</strong></div>
+                    <div class="stat-box">👟 Förflyttning: <strong id="u-move">0</strong></div>
+                    <div class="stat-box">📦 Ammunition: <strong id="u-ammo">0</strong></div>
+                </div>
+                <div id="unit-actions" style="margin-top:8px; display:flex; gap:6px;"></div>
+            </div>
+        </div>
+
+        <!-- Sätt in upplåsta förband från data_trupper.js! -->
+        <div class="panel">
+            <h3>📯 Kalla in Förstärkning (Från Upplåsta Trupper)</h3>
+            <div style="font-size:0.79rem; color:#cbb999; margin-bottom:6px;">Välj en tom ruta på din sida av kartan och sätt in ett upplåst förband från <code>data_trupper.js</code>:</div>
+            <div style="display:flex; gap:6px;">
+                <select id="deploy-select" style="flex:1;"></select>
+                <button onclick="BattleController.deployReinforcement()">➕ Sätt in på vald ruta</button>
+            </div>
+        </div>
+
+        <div class="panel" style="flex:1;">
+            <h3>📜 Slagfältsrapport</h3>
+            <div class="log-box" id="battle-log"></div>
+        </div>
+    </div>
+</div>
+
+<script>SKRIPT('js/sidor/slag.js', 'js/pulsen.js', 'js/pulsen_besok.js', 'js/pulsen_ui.js', 'js/sidor/slag_2.js')</script>
+</body>
+</html>

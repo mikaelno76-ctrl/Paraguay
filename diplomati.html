@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+<script src="js/sprak.js"></script>
+    <title>Paraguay 1864 - Diplomati, Handel &amp; Svarta Kabinettet v2</title>
+    <script>SKRIPT('js/state.js')</script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background-color: #1a1512;
+            color: #e8dcc5;
+        }
+        header {
+            background: linear-gradient(90deg, #2c1e14, #422d1d, #2c1e14);
+            border-bottom: 2px solid #8c6d46;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .res-bar {
+            display: flex;
+            gap: 16px;
+        }
+        .res-item {
+            background: rgba(0,0,0,0.45);
+            padding: 6px 12px;
+            border: 1px solid #6e5536;
+            border-radius: 4px;
+        }
+        button, .btn-link {
+            background: #6b4c2b;
+            color: #fff3db;
+            border: 1px solid #b58d58;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: 0.15s;
+        }
+        button:hover, .btn-link:hover {
+            background: #8c653b;
+        }
+        button:disabled {
+            background: #3a322b;
+            color: #776b5d;
+            border-color: #52473b;
+            cursor: not-allowed;
+        }
+        .btn-elite {
+            background: #5b286b;
+            border-color: #c578db;
+            color: #f9e6ff;
+        }
+        .btn-elite:hover {
+            background: #78358c;
+        }
+        .container {
+            max-width: 1150px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #6e5536;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            font-size: 1.05rem;
+            padding: 10px 20px;
+            background: #2b2017;
+        }
+        .tab-btn.active {
+            background: #c98a2c;
+            color: #1a1209;
+            border-color: #ffe299;
+        }
+        .tab-section {
+            display: none;
+        }
+        .tab-section.active {
+            display: block;
+        }
+        .route-banner {
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 22px;
+            border: 2px solid;
+        }
+        .banner-closed { background: #3b1818; border-color: #a84242; }
+        .banner-open { background: #193821; border-color: #469c5b; }
+        .grid-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+        .card {
+            background: #2b2017;
+            border: 1px solid #6e5536;
+            border-radius: 6px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card h3 {
+            margin: 0 0 6px 0;
+            color: #f3cf8a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .rel-bar-bg {
+            background: #140f0a;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 8px 0 12px 0;
+            border: 1px solid #4d3a24;
+        }
+        .rel-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #b84b28, #d4a73b, #47a855);
+        }
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .treaty-badge {
+            font-size: 0.78rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: #2b6936;
+            color: #d2ffd9;
+        }
+        .elite-tag {
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: #5b286b;
+            color: #f3c4ff;
+        }
+        .leader-portrait {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 2px solid #8c6d46;
+            float: right;
+            margin-left: 12px;
+            margin-bottom: 8px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: #2b2017;
+            border: 2px solid #8c6d46;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 700px;
+            width: 90%;
+            color: #e8dcc5;
+            display: flex;
+            gap: 20px;
+        }
+        .modal-portraits {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+        .modal-portraits img {
+            width: 140px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid #b58d58;
+        }
+        .modal-body { flex: 1; }
+        .dialogue-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .dialogue-options button {
+            text-align: left;
+            padding: 10px 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <strong style="font-size:1.25rem; color:#f3cf8a;">ASUNCIÓN – UTRIKES, HANDEL &amp; SVARTA KABINETTET</strong>
+    </div>
+    <div class="res-bar">
+        <div class="res-item">Guld: <strong id="res-gold">0</strong></div>
+        <div class="res-item">Yerba Mate/Varor: <strong id="res-yerba">0</strong></div>
+        <div class="res-item">Manskap: <strong id="res-man">0</strong></div>
+        <div class="res-item">Moderna Vapen: <strong id="res-weap">0</strong></div>
+    </div>
+    <div>
+        <a class="btn-link" href="falttag.html">🎖️ Kriget</a>
+        <a class="btn-link" href="storkarta.html">&laquo; Storkartan</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="tabs">
+        <button id="tabbtn-diplomacy" class="tab-btn active" onclick="switchTab('diplomacy')">🏛️ 1. Statsdiplomati (Allianser)</button>
+        <button id="tabbtn-trade" class="tab-btn" onclick="switchTab('trade')">⚓ 2. Utrikeshandel &amp; Vapenimport</button>
+        <button id="tabbtn-covert" class="tab-btn" onclick="switchTab('covert')">🕵️ 3. Covert Operations (Urquiza &amp; Stammar)</button>
+    </div>
+
+    <!-- FLIK 1: STATSDIPLOMATI -->
+    <div id="tab-diplomacy" class="tab-section active">
+        <p style="color:#d8c39e; margin-top:0;">Förhandla med våra grannländer i Anderna för att säkra ryggen och öppna landvägen till Stilla havets hamnar.</p>
+        <div class="grid-section" id="neighbors-grid"></div>
+    </div>
+
+    <!-- FLIK 2: HANDEL -->
+    <div id="tab-trade" class="tab-section">
+        <div id="route-banner" class="route-banner banner-closed">
+            <h2 id="route-title" style="margin:0 0 6px 0;">⚓ Blockad vid Río de la Plata</h2>
+            <p id="route-desc" style="margin:0;"></p>
+        </div>
+        <div class="grid-section" id="western-grid"></div>
+    </div>
+
+    <!-- FLIK 3: COVERT OPERATIONS -->
+    <div id="tab-covert" class="tab-section">
+        <p style="color:#d8c39e; margin-top:0;">Hemliga operationer bakom fiendens linjer. Vissa operationer kan skötas med mutor och agenter, medan djungel- och vapenleveranser kräver att du skickar in din <strong>Elitstyrka (<code>elituppdrag.html</code>)</strong>!</p>
+        <div class="grid-section" id="covert-grid"></div>
+    </div>
+</div>
+
+<!-- Förhandlingsmodal -->
+<div id="negotiation-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-portraits">
+            <div style="text-align:center;">
+                <img id="modal-par-portrait" src="portraits/commanders/lopez.jpg" alt="Solano López">
+                <div style="font-size:0.85rem; margin-top:4px; color:#f3cf8a;">Francisco Solano López<br><small>Paraguay</small></div>
+            </div>
+            <div style="font-size:1.4rem;">⇄</div>
+            <div style="text-align:center;">
+                <img id="modal-other-portrait" src="" alt="">
+                <div id="modal-other-name" style="font-size:0.85rem; margin-top:4px; color:#f3cf8a;"></div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <h2 id="modal-title" style="margin-top:0; color:#f3cf8a;">Förhandling</h2>
+            <p id="modal-desc" style="color:#d8c39e;"></p>
+            <div class="dialogue-options" id="modal-options"></div>
+            <button onclick="closeNegotiation()" style="margin-top:15px; background:#5a2222;">Stäng</button>
+        </div>
+    </div>
+</div>
+
+<script>SKRIPT('js/sidor/diplomati.js', 'js/pulsen.js', 'js/pulsen_besok.js', 'js/pulsen_ui.js', 'js/sidor/diplomati_2.js')</script>
+</body>
+</html>
