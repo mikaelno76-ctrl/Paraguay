@@ -316,7 +316,7 @@ function larm(B) {
   B.larmT = B.t; if (B.overr < 2) return; if (B.kanon) B.kanon.nasta = Math.max(B.kanon.nasta, B.kanon.spelT + 9);      // hinn se och höra larmet före stunden vid kanonen
   var vilar = B.skepp.filter(function (s) { return s.sida === 'br' && s.ankrad && !s.erovrad && aktiv(s); }); if (!vilar.length) return;
   var forr = Math.min.apply(null, vilar.map(function (s) { return s.angaTid; }));
-  vilar.forEach(function (s, i) { s.angaTid = Math.min(s.angaTid, B.t + S.LARM[B.overr] + i * 12); });
+  vilar.forEach(function (s, i) { s.angaTid = Math.min(s.angaTid, B.t + S.LARM[B.overr] + i * 12); s.laddB = Math.max(s.laddB, 18 + i * 4); s.laddS = Math.max(s.laddS, 18 + i * 4); });      // och kanonjärerna måste upp ur kojerna
   if (forr > B.t + S.LARM[B.overr]) B.hand.push({ typ: 'larm', t: B.t });
 }
 S.larm = larm;

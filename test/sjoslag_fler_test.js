@@ -24,6 +24,7 @@ ok(forst(A) > forst(C) + 200, 'kommer ni i mörkret ligger fienden kvar för ank
   h = kor(N3, 420); ok(!S.tyst(N3) && N3.larmT > 60 && h.some(function (e) { return e.typ === 'larm'; }), 'larmet går när flottan når dem (efter ' + Math.round(N3.larmT) + ' s)');
   var N4 = ny(3); kor(N4, 20); var t4 = S.spelare(N4); t4.laddB = t4.laddS = 0; S.eld(N4, t4, 'bab'); var kv = Math.min.apply(null, N4.skepp.filter(function (s) { return s.sida === 'br'; }).map(function (s) { return s.angaTid; })) - N4.t; ok(!S.tyst(N4) && kv <= S.LARM[3] + 1, 'ett skott för tidigt väcker dem, och då har de ånga om ' + Math.round(kv) + ' s');
   var N5 = ny(3); N5.doktrin = 'avstand'; h = kor(N5, 200); ok(!S.tyst(N5) && h.some(function (e) { return e.typ === 'bredsida'; }), 'med order att skjuta på avstånd börjar flottan skjuta, och då går larmet');
+  var N6 = ny(3); while (S.tyst(N6)) { N6.hand = []; S.steg(N6, 0.25); } h = N6.hand.concat(kor(N6, N6.larmT + 12)); ok(!h.some(function (e) { var s = e.typ === 'bredsida' && S.hitta(N6, e.a); return s && s.sida === 'br'; }), 'de som nyss sov skjuter inte i samma stund som larmet går');
   ok(!S.tyst(ny(1)) && !S.tyst(ny(0)), 'i gryningen och i dagsljus är ingen tyst'); var GG = S.nyttSlag('goya', { seed: 5 }); S.starta(GG); ok(!S.tyst(GG), 'Goya börjar med strid');
 })();
 

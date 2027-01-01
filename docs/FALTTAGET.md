@@ -165,8 +165,8 @@ Datorspelare (`test/resa/sim2.js` i arbetsmappen):
 
 | Överraskning | Flaggskeppet skjuter | Flaggskeppet skjuter aldrig |
 |---|---|---|
-| 3 | 16/11/2/1 | 14/11/4/1 |
-| 2 | 9/9/7/5 | 0/3/20/7 |
+| 3 | 16/12/2/0 | 13/13/3/1 |
+| 2 | 11/6/9/4 | 1/2/18/9 |
 
 I gryningen (1) vann datorn lysande 6 av 24, och i dagsljus (0) 2 av 24. De två är oförändrade.
 
