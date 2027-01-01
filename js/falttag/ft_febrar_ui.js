@@ -267,7 +267,7 @@ Mo.spel.febrar = function (opt) {
     hjalp: ['Tryck på ett kompani och låt Gómez undersöka det. Då får du veta symtomen och hur de lever. Hon hinner med ' + (tek.hygien ? 'fyra' : 'tre') + ' kompanier om dagen.', 'Slå upp symtomen i läkarboken. Leta sedan efter det som de sjuka har gemensamt: vattnet, marken eller filtarna.', 'Du har två arbetslag om dagen: sätt vakt vid ett vatten, flytta tält eller koka kläder. Åtgärda också dem som lever likadant men inte har hunnit bli sjuka.', 'Se efter var tälten står, och vart vattenbärarna går.'],
     init: function (m) {
       M = m;
-      if (!panel) { panel = document.createElement('div'); panel.className = 'fe-panel'; panel.innerHTML = '<div class="fe-rull"></div><div class="fe-fot"></div>'; M.el.appendChild(panel); rull = panel.firstChild; fot = panel.lastChild;
+      if (!panel) { panel = document.createElement('div'); panel.className = 'fe-panel'; panel.setAttribute('data-pilar', ''); panel.innerHTML = '<div class="fe-rull"></div><div class="fe-fot"></div>'; M.el.appendChild(panel); rull = panel.firstChild; fot = panel.lastChild;
         panel.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-a]'); if (!b || b.disabled) return; M.ljud.start(); gor(b.getAttribute('data-a'), b.getAttribute('data-m')); }); }
       nyttSpel(); plats(M); panelen();
     },

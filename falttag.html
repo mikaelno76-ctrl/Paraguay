@@ -66,7 +66,7 @@
   .lank { color: #d9b45a; font-size: 14px; background: none; border: 0; padding: 0; text-decoration: underline; }
   .knapp { background: linear-gradient(180deg, #6a5230, #4a3820); color: #f6e7bf; border: 1px solid #a8884e; border-radius: 8px; padding: 11px 18px; font-size: 16px; margin: 6px 6px 0 0; }
   .knapp.gron { background: linear-gradient(180deg, #3d6b3a, #27482a); border-color: #8fbf7c; }
-  .knapp.liten { padding: 6px 12px; font-size: 14px; }
+  .knapp.liten { padding: 6px 12px; font-size: 14px; min-height: 42px; }
   #k-snabb .knapp { border-left-width: 1px; background: linear-gradient(180deg, #3d6b3a, #27482a); border-color: #8fbf7c; margin: 4px 6px 4px 0; }
   .brief { display: flex; gap: 16px; align-items: flex-start; }
   #br-bild { width: 120px; height: 150px; object-fit: cover; border: 2px solid #b8975a; border-radius: 6px; flex: none; background: #2a2012; }
@@ -212,7 +212,7 @@
   .m-takttext { margin: 4px 0 6px; font-style: italic; }
   .m-val { display: block; width: 100%; text-align: left; background: rgba(46,36,20,.8); color: #e3d6b4; border: 1px solid #54421f; border-radius: 7px; padding: 8px 10px; margin: 5px 0; font-size: 13.5px; }
   .m-val.pa { border-color: #d9b45a; background: rgba(107,83,48,.6); color: #fff2cf; }
-  #m-ga, #l-klar { width: 100%; margin-top: 8px; }
+  #m-ga, #l-klar { width: 100%; margin-top: 8px; } #m-ga { position: sticky; bottom: 0; min-height: 52px; box-shadow: 0 -8px 14px rgba(23,19,13,.9); }
   .m-kort { display: block; width: 100%; text-align: left; background: linear-gradient(180deg, rgba(92,68,30,.8), rgba(60,46,26,.8)); border: 1px solid #b8975a; border-radius: 9px; padding: 9px 12px; margin: 7px 0; color: #f6e7bf; }
   .m-kort b { display: block; font-size: 15.5px; color: #f6e7bf; } .m-kort span { display: block; font-size: 13px; color: #dccfae; line-height: 1.38; margin-top: 2px; }
   .m-kort:disabled { opacity: .45; }
@@ -225,8 +225,8 @@
   .mh-siffror span { font-size: 12px; color: #cfc2a0; } .mh-siffror i { display: block; font-size: 10.5px; color: #bfb08a; font-style: normal; }
   .mh-siffror b.rm { color: #ff9a84; } .mh-siffror b.rp { color: #a8e08a; }
   #l-kartbox { flex: 0 0 60%; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 4px; }
-  #l-duk { display: block; touch-action: manipulation; border: 1px solid #6b5330; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
-  #l-palett { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  #l-duk { display: block; touch-action: none; border: 1px solid #6b5330; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+  #l-palett { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .l-sak { background: #2e2414; color: #d9cba8; border: 1px solid #6b5330; border-radius: 7px; padding: 2px 2px 4px; text-align: center; }
   .l-sak canvas { width: 34px; height: 34px; display: block; margin: 0 auto; } .l-sak b { display: block; font-size: 11.5px; } .l-sak span { font-size: 11px; color: #bfb08a; }
   .l-sak.vald { background: #6b5330; border-color: #f0d48a; color: #fff2cf; } .l-sak.krav span { color: #ffb08a; }
@@ -244,8 +244,8 @@
   #t-kropp { flex: 1; display: flex; min-height: 0; }
   #t-kartbox { flex: 1 1 62%; min-width: 0; touch-action: none; } #t-duk { display: block; touch-action: none; }
   #t-sida { flex: 0 0 38%; overflow-y: auto; padding: 8px 10px 20px; }
-  #t-palett { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-  .t-verktyg { background: #2e2414; color: #d9cba8; border: 1px solid #6b5330; border-radius: 7px; padding: 7px 2px; font-size: 12.5px; }
+  #t-palett { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .t-verktyg { min-height: 48px; background: #2e2414; color: #d9cba8; border: 1px solid #6b5330; border-radius: 7px; padding: 7px 2px; font-size: 12.5px; }
   .t-verktyg.vald { background: #6b5330; border-color: #f0d48a; color: #fff2cf; } .t-verktyg:disabled { opacity: .5; }
   #t-info { font-size: 12.5px; color: #dccfae; font-style: italic; margin: 6px 0; line-height: 1.35; min-height: 2.6em; }
   #t-knappar { display: flex; flex-wrap: wrap; gap: 4px; } #t-knappar .knapp { margin: 4px 0 0; } #t-knappar .gron, #t-bygg { width: 100%; } #t-knappar .liten { flex: 1; } #t-knappar button:disabled { opacity: .5; }
@@ -259,7 +259,7 @@
   #s-maskin { position: fixed; inset: 0; display: flex; flex-direction: column; background: #120c06; }
   #mk-topp { display: flex; align-items: center; gap: 10px; padding: 5px 10px; padding-top: max(5px, env(safe-area-inset-top)); background: rgba(28,20,10,.96); border-bottom: 1px solid #6b5330; font-size: 14px; white-space: nowrap; overflow: hidden; flex: none; }
   #mk-topp b { color: #f0d48a; } #mk-klocka { color: #fff2cf; font-weight: bold; font-family: Arial, sans-serif; }
-  #mk-ut { background: none; border: 1px solid #6b5330; color: #f0d48a; border-radius: 6px; font-size: 18px; padding: 1px 10px; }
+  #mk-ut { min-width: 44px; min-height: 40px; background: none; border: 1px solid #6b5330; color: #f0d48a; border-radius: 6px; font-size: 18px; padding: 1px 10px; }
   #mk-eta.gron, .gron { color: #a8e08a; } #mk-eta.gul { color: #f0d060; } #mk-eta.rod, #mk-forsen.rod { color: #ff9a84; }
   .mk-bar { flex: 1; min-width: 50px; height: 8px; background: rgba(0,0,0,.5); border-radius: 4px; overflow: hidden; } .mk-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #d52b1e, #ffffff, #0038a8); }
   #mk-lt { margin: 0 !important; padding: 3px 8px !important; font-size: 12px !important; }
@@ -291,9 +291,14 @@
   #rs-box { flex: 1 1 66%; position: relative; min-width: 0; touch-action: none; overflow: hidden; } #rs-duk { display: block; touch-action: none; }
   #rs-panel { flex: 0 0 34%; max-width: 380px; overflow-y: auto; padding: 6px 8px 16px; border-left: 1px solid #2e3620; background: #13160d; }
   .rs-hjalp { font-size: 12.5px; color: #d6caa6; line-height: 1.4; margin: 2px 0 6px; }
-  #rs-kasta { display: block; width: 100%; margin: 2px 0 8px; padding: 10px; }
-  .rs-rad { position: relative; border: 1px solid #3a3420; border-radius: 8px; padding: 5px 6px 6px; margin-bottom: 5px; background: rgba(40,34,20,.5); }
-  .rs-rad.vald { border-color: #e8c870; background: rgba(72,60,30,.65); } .rs-rad.ute { opacity: .5; }
+  #rs-kasta, #rs-vidare { display: block; width: 100%; margin: 10px 0 0; padding: 10px; min-height: 52px; }
+  /* ett fartyg i taget: ‹ namnet ›, fem fartknappar och en bricka för varje fartyg */
+  .rs-valt { display: flex; align-items: stretch; gap: 8px; margin-bottom: 8px; } .rs-byt { flex: none; width: 56px; min-height: 52px; font-size: 26px; line-height: 1; background: linear-gradient(180deg, #4a3c22, #33291a); color: #f0d48a; border: 1px solid #8a7444; border-radius: 8px; }
+  .rs-valt .rs-namn { flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 2px; margin: 0; } #rs-vnamn { font-size: 17px; border-bottom: 3px solid transparent; } #rs-vst { margin: 0; font-size: 12.5px; max-width: 100%; }
+  #rs-rader .rs-tel { gap: 6px; margin-bottom: 8px; } #rs-rader .rs-tel button { min-height: 48px; font-size: 14px; }
+  .rs-brickor { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .rs-bricka { min-width: 0; min-height: 46px; padding: 4px 3px; border-radius: 7px; border: 1px solid #4a4028; background: rgba(40,34,20,.6); color: #d8ccaa; font-size: 12px; line-height: 1.25; } .rs-bricka b { display: block; color: #f3e6c4; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rs-bricka i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+  .rs-bricka.vald { border-color: #e8c870; background: rgba(92,76,36,.8); } .rs-bricka.ute { opacity: .5; } .rs-bricka.fara { border-color: #e07a62; color: #ff9a84; font-weight: bold; }
+  #rs-topp .rs-k { min-height: 40px; min-width: 46px; } #rs-ut { min-height: 40px; min-width: 44px; }
   .rs-namn { font-size: 13px; color: #f3e6c4; display: flex; align-items: center; gap: 5px; margin-bottom: 4px; white-space: nowrap; overflow: hidden; }
   .rs-namn i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
   .rs-pram { font-size: 11px; color: #c9b98e; } .rs-st { margin-left: auto; font-size: 11px; color: #c9b98e; overflow: hidden; text-overflow: ellipsis; } .rs-st.fara { color: #ff9a84; font-weight: bold; }
@@ -309,7 +314,7 @@
   .rs-tbtn, .tal-knapp { background: #3a2c18; color: #e8dcc0; border: 1px solid #7a6440; border-radius: 14px; padding: 5px 11px; font: inherit; font-size: 13px; cursor: pointer; }
   .rs-tbtn.vald, .tal-knapp.pa { background: #6a5226; border-color: #d8b56a; } .rs-lyssna { margin-left: auto; } .tal-knapp { margin: 2px 0 8px; }
   .rs-ord { font-size: 13px; color: #d9cba6; margin: 8px 0; } .rs-ord p { margin: 5px 0; } .rs-ord summary { cursor: pointer; color: #f3cf8a; } .rs-ordrubrik { color: #f3cf8a; font-weight: bold; margin-top: 10px !important; }
-  .rs-valtext { color: #ffe2a0; } #rs-vidare { display: block; width: 100%; margin: 2px 0 8px; padding: 10px; }
+  .rs-valtext { color: #ffe2a0; }
   .rs-tel button.pa { background: linear-gradient(180deg, #d0a850, #8a6a2a); color: #1a1206; border-color: #f0d080; font-weight: bold; } .rs-tel button:disabled { opacity: .5; }
   .rs-nal { position: absolute; bottom: 0; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 7px solid #8fe0ff; transform: translateX(-6px); transition: left .1s linear; }
   #rs-toast { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); max-width: 92%; background: rgba(16,18,10,.94); border: 1px solid #b8975a; color: #ffe9b0; padding: 6px 12px; border-radius: 8px; font-size: 13.5px; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; }
@@ -318,7 +323,8 @@
   .rs-tab { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8px 0; } .rs-tab td, .rs-tab th { padding: 3px 4px; text-align: left; white-space: nowrap; } .rs-tab th { color: #c9b98e; font-weight: normal; font-size: 11.5px; }
   .rs-bar { display: inline-block; width: 54px; height: 7px; background: #6a2a20; border-radius: 3px; overflow: hidden; vertical-align: middle; } .rs-bar i { display: block; height: 100%; background: #8fd06a; }
   .rs-prick { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
-  @media (orientation: portrait) { #rs-kropp { flex-direction: column; } #rs-box { flex: 1 1 auto; } #rs-panel { flex: 0 0 auto; max-width: none; max-height: 44vh; border-left: 0; border-top: 1px solid #2e3620; } #rs-titel { font-size: 13px; } .rs-rad { display: flex; align-items: center; gap: 6px; padding: 4px 6px; margin-bottom: 4px; } .rs-namn { width: 27%; flex: none; flex-direction: column; align-items: flex-start; gap: 0; margin: 0; font-size: 12.5px; } .rs-namn i { position: absolute; margin: 4px 0 0 -2px; width: 7px; height: 7px; } .rs-namn b { padding-left: 8px; } .rs-pram, .rs-st { margin: 0; padding-left: 8px; font-size: 10.5px; max-width: 100%; } .rs-tel { flex: 1; } .rs-tel button { padding: 8px 0; font-size: 11px; } #rs-pan-topp .rs-hjalp { font-size: 12px; } #rs-kasta { padding: 8px; font-size: 15px; } }
+  @media (orientation: portrait) { #rs-kropp { flex-direction: column; } #rs-box { flex: 1 1 auto; } #rs-panel { flex: 0 0 auto; max-width: none; max-height: 56vh; border-left: 0; border-top: 1px solid #2e3620; } #rs-titel { font-size: 13px; } .rs-tel { flex: 1; } .rs-tel button { padding: 8px 0; font-size: 12px; } #rs-pan-topp .rs-hjalp { font-size: 12.5px; } }
+  @media (orientation: landscape) and (max-height: 500px) { #rs-panel { flex-basis: 42%; padding-bottom: 6px; } .rs-valt { margin-bottom: 6px; } .rs-byt { min-height: 46px; } #rs-rader .rs-tel button { min-height: 44px; } .rs-bricka { min-height: 40px; } #rs-kasta, #rs-vidare { margin-top: 6px; min-height: 46px; padding: 6px; } }
   /* sjöslaget */
   #s-sjo { position: fixed; inset: 0; display: flex; flex-direction: column; background: #0d1208; }
   #sj-topp { display: flex; align-items: center; gap: 8px; padding: 5px 10px; padding-top: max(5px, env(safe-area-inset-top)); background: rgba(16,20,12,.97); border-bottom: 1px solid #4d5a36; font-size: 14px; white-space: nowrap; overflow: hidden; flex: none; }
@@ -444,18 +450,18 @@
 
 <div id="s-marsch" style="display:none">
   <div id="m-topp"><button id="m-meny-b" aria-label="Meny">☰</button><b>Ilmarschen mot Paysandú</b><span id="m-datum"></span><span id="m-frist"></span></div>
-  <div id="m-kropp"><div id="m-kartbox"><canvas id="m-rutt"></canvas></div><div id="m-sida"><div id="m-status"></div><div id="m-panel"></div></div></div>
+  <div id="m-kropp"><div id="m-kartbox"><canvas id="m-rutt"></canvas></div><div id="m-sida"><div id="m-status"></div><div id="m-panel" data-pilar></div></div></div>
 </div>
 
 <div id="s-lager" style="display:none">
   <div id="l-topp"><b id="l-plats"></b><span id="l-info"></span></div>
   <div id="l-kropp">
     <div id="l-kartbox"><canvas id="l-duk"></canvas></div>
-    <div id="l-sida">
+    <div id="l-sida" data-pilar>
       <div id="l-palett"></div>
       <div id="l-hjalp"></div>
       <div id="l-prognos"></div>
-      <div id="l-knappar"><button id="l-klar" class="knapp gron"></button><button id="l-verkstad" class="knapp liten">Verkstaden</button><button id="l-igar" class="knapp liten">Gårdagens ordning</button><button id="l-rensa" class="knapp liten">Rensa</button><button id="l-tillbaka" class="knapp liten">Tillbaka</button></div>
+      <div id="l-knappar"><button id="l-klar" class="knapp gron"></button><button id="l-verkstad" class="knapp liten">Verkstaden</button><button id="l-igar" class="knapp liten">Gårdagens ordning</button><button id="l-rensa" class="knapp liten" data-tungt>Rensa</button><button id="l-tillbaka" class="knapp liten">Tillbaka</button></div>
     </div>
   </div>
 </div>
@@ -464,12 +470,12 @@
   <div id="t-topp"><b>Verkstaden: torkställning</b><span id="t-stat"></span></div>
   <div id="t-kropp">
     <div id="t-kartbox"><canvas id="t-duk"></canvas></div>
-    <div id="t-sida">
+    <div id="t-sida" data-pilar>
       <div id="t-palett"></div>
       <div id="t-info"></div>
       <div id="t-res"></div>
       <div id="t-knappar"><button id="t-prova" class="knapp gron">Prova med blöt tvätt</button><button id="t-bygg" class="knapp">Bygg om</button><button id="t-anv" class="knapp gron"></button>
-      <button id="t-angra" class="knapp liten">Ångra</button><button id="t-rensa" class="knapp liten">Rensa</button><button id="t-tillbaka" class="knapp liten">Tillbaka</button></div>
+      <button id="t-angra" class="knapp liten">Ångra</button><button id="t-rensa" class="knapp liten" data-tungt>Rensa</button><button id="t-tillbaka" class="knapp liten">Tillbaka</button></div>
     </div>
   </div>
 </div>
@@ -485,22 +491,22 @@
   <div id="mk-topp"><button id="mk-ut" aria-label="Lämna">‹</button><b>Yberás maskinrum</b><span id="mk-klocka">02.00</span><span id="mk-eta"></span><span id="mk-forsen"></span><span class="mk-bar"><i id="mk-farg"></i></span><button id="mk-lt" class="knapp liten"></button></div>
   <div id="mk-kropp">
     <div id="mk-box"><canvas id="mk-duk"></canvas><div id="mk-ljudtext"></div><div id="mk-toast"></div></div>
-    <div id="mk-panel"></div>
+    <div id="mk-panel" data-pilar></div>
   </div>
   <div id="mk-res" class="ruta" style="display:none"></div>
 </div>
 
 <div id="s-resa" style="display:none">
-  <div id="rs-topp"><button id="rs-ut" aria-label="Lämna">‹</button><b id="rs-titel">Resan nerför floden</b><span id="rs-fors"></span><span class="rs-fyll"></span><button id="rs-paus" class="rs-k">❚❚</button><button id="rs-snabb" class="rs-k">×2</button><button id="rs-ljud" class="rs-k">Ljud på</button></div>
+  <div id="rs-topp"><button id="rs-ut" aria-label="Lämna">‹</button><b id="rs-titel">Resan nerför floden</b><span id="rs-fors"></span><span class="rs-fyll"></span><button id="rs-paus" class="rs-k">❚❚</button><button id="rs-snabb" class="rs-k">×2</button><button id="rs-ljud" class="rs-k">🔊</button></div>
   <div id="rs-kropp">
     <div id="rs-box"><canvas id="rs-duk"></canvas><div id="rs-toast"></div></div>
-    <div id="rs-panel"><div id="rs-pan-topp"></div><div id="rs-rader"></div></div>
+    <div id="rs-panel"><div id="rs-pan-topp"></div><div id="rs-rader"></div><div id="rs-pan-bott"></div></div>
   </div>
   <div id="rs-ruta" class="ruta" style="display:none"></div>
 </div>
 
 <div id="s-sjo" style="display:none">
-  <div id="sj-topp"><button id="sj-ut" aria-label="Lämna">‹</button><b id="sj-titel">Sjöslaget vid Riachuelo</b><span id="sj-klocka"></span><span id="sj-lage"></span><span class="rs-fyll"></span><button id="sj-paus" class="rs-k">❚❚</button><button id="sj-snabb" class="rs-k">×2</button><button id="sj-ljud" class="rs-k">Ljud på</button></div>
+  <div id="sj-topp"><button id="sj-ut" aria-label="Lämna">‹</button><b id="sj-titel">Sjöslaget vid Riachuelo</b><span id="sj-klocka"></span><span id="sj-lage"></span><span class="rs-fyll"></span><button id="sj-paus" class="rs-k">❚❚</button><button id="sj-snabb" class="rs-k">×2</button><button id="sj-ljud" class="rs-k">🔊</button></div>
   <div id="sj-kropp">
     <div id="sj-box"><canvas id="sj-duk"></canvas><div id="sj-toast"></div><div id="sj-stund"><button id="sj-aentra" class="knapp gron" style="display:none">Äntra!</button><button id="sj-loss" class="knapp" style="display:none">Backa loss från grundet</button></div><div id="sj-tips" class="ov-tips" style="display:none" aria-live="polite"></div></div>
     <div id="sj-panel">

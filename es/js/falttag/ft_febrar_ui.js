@@ -267,7 +267,7 @@ Mo.spel.febrar = function (opt) {
     hjalp: ['Toca una compañía y deja que Gómez la examine. Así conoces los síntomas y cómo viven. Alcanza a ver ' + (tek.hygien ? 'cuatro' : 'tres') + ' compañías por día.', 'Busca los síntomas en el libro del médico. Después busca lo que los enfermos tienen en común: el agua, el terreno o las mantas.', 'Tienes dos cuadrillas por día: pon guardia en un agua, muda carpas o hierve la ropa. Ocúpate también de los que viven igual pero todavía no se enfermaron.', 'Fíjate dónde están las carpas, y adónde van los aguateros.'],
     init: function (m) {
       M = m;
-      if (!panel) { panel = document.createElement('div'); panel.className = 'fe-panel'; panel.innerHTML = '<div class="fe-rull"></div><div class="fe-fot"></div>'; M.el.appendChild(panel); rull = panel.firstChild; fot = panel.lastChild;
+      if (!panel) { panel = document.createElement('div'); panel.className = 'fe-panel'; panel.setAttribute('data-pilar', ''); panel.innerHTML = '<div class="fe-rull"></div><div class="fe-fot"></div>'; M.el.appendChild(panel); rull = panel.firstChild; fot = panel.lastChild;
         panel.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-a]'); if (!b || b.disabled) return; M.ljud.start(); gor(b.getAttribute('data-a'), b.getAttribute('data-m')); }); }
       nyttSpel(); plats(M); panelen();
     },

@@ -7,7 +7,7 @@ var FT = window.FT, MK = FT.Maskin, RT = FT.MaskinRit, MU = FT.MaskinUI = {};
 function $(id) { return document.getElementById(id); }
 var TEST = /[?&]test=1/.test(location.search), SEK_PER_MIN = 1.5;
 var S = null, lage = 'lara', zon = null, cam = { x: 0, y: 0, z: 1 }, camMal = null, dpr = 1, cw = 0, ch = 0, senast = 0, fas = 0, varv = 0, tid = 0;
-var ljudtext = false, rad = [], toastT = 0, klarCb = null, lyssnar = null;
+var vila = false, ljudtext = true, rad = [], toastT = 0, klarCb = null, lyssnar = null;
 var stad = null, senastKlar = null, smuts = 1, glans = 0;   // städningen före avgång
 // Övningen (resan till Chile): ov = { halsning, stadRubrik, stadText, startKnapp, startText, rubrik, tips: { fel: text }, tips2: { fel: text }, slut(b, x) → { titel, text: [] } }
 var ov = null, ovSagt = {}, OVSAKER = ['nyckel', 'trasor', 'spill'];
@@ -88,7 +88,7 @@ function ljudTyst() { if (A) ljudUppdatera({ fart: 0, pysPack: 0, pysFlans: 0, v
 // ═════════ Start ═════════
 MU.starta = function (klar, opt) {
   klarCb = klar || null; ov = opt && opt.ovning ? opt.ovning : null; ovSagt = {};
-  S = MK.nytt({ niva: ov ? 0 : FT.UI.niva(), seed: TEST ? 4242 : undefined, ovning: !!ov }); zon = null; rad = []; ljudtext = TEST || !!ov;
+  vila = false; S = MK.nytt({ niva: ov ? 0 : FT.UI.niva(), seed: TEST ? 4242 : undefined, ovning: !!ov }); zon = null; rad = []; ljudtext = true;
   stad = { klar: {}, lektion: null, gjort: [], vald: null, anim: {}, sand: 0, drag: null };
   if (ov) { for (var oid in MK.STAD) if (OVSAKER.indexOf(oid) < 0) stad.klar[oid] = true; lage = 'stad'; }
   else if (senastKlar) { for (var id in senastKlar) stad.klar[id] = true; stad.gjort = Object.keys(stad.klar); lage = 'lara'; } else lage = 'stad';
@@ -116,7 +116,7 @@ function loop() {
 MU.steg = function (dt) {
   tid += dt;
   var L;
-  if (lage === 'spel' && !S.over) {
+  if (lage === 'spel' && !S.over && !vila) {
     var n0 = S.logg.length;
     MK.steg(S, dt / SEK_PER_MIN);
     for (var i = n0; i < S.logg.length; i++) toast(S.logg[i].text, S.logg[i].typ);
@@ -125,7 +125,7 @@ MU.steg = function (dt) {
     L = MK.ljud(S);
   } else if (lage === 'stad') { L = { fart: 0, pysPack: 0, pysFlans: 0, ventil: false, knaster: 0.12, koka: 0, gnisselGlid: 0, gnisselVev: 0, knack: 0, pump: false, knarr: 0 }; stadSteg(dt); }
   else if (lage === 'lara' && lyssnar) { L = lyssnar.L; if (tid > lyssnar.till) lyssnar = null; }
-  else L = { fart: lage === 'lara' ? 0.8 : 0, pysPack: 0, pysFlans: 0, ventil: false, knaster: 0.12, koka: 0, gnisselGlid: 0, gnisselVev: 0, knack: 0, pump: lage === 'lara', knarr: 0 };
+  else L = { fart: lage === 'lara' ? 0.8 : 0, pysPack: 0, pysFlans: 0, ventil: false, knaster: vila ? 0 : 0.12, koka: 0, gnisselGlid: 0, gnisselVev: 0, knack: 0, pump: lage === 'lara', knarr: 0 };
   var rpm = 26 * (L.fart || 0);
   varv += dt * rpm / 60; fas = (varv % 1) * Math.PI * 2;
   ljudUppdatera(L, rpm);
@@ -259,13 +259,14 @@ function forsok(id, m, p) {
   toast(m === 'tavla' ? 'The board is for the tools. Rags belong somewhere else.' : 'The drum is for rags. The tools have their place on the wall.', 'onodig'); if (FT.Ljud) FT.Ljud.fel();
 }
 function stadNed(e) {
+  if (e.pointerType === 'mouse' && e.button > 0) { if (e.button === 2) { stad.vald = null; stad.drag = null; } return; }      // höger knapp släpper det man håller i
   var p = varld(e), id = sakVid(p); stad.drag = null; if (!id) return;
   stad.drag = { id: id, x: p.x, y: p.y, px: p.px, py: p.py, ror: false, har: MK.STAD[id].mal === 'har' };
   try { $('mk-duk').setPointerCapture(e.pointerId); } catch (x) {}
 }
 function stadRor(e) {
   var d = stad.drag; if (!d || d.har) return; var p = varld(e);
-  if (Math.hypot(p.px - d.px, p.py - d.py) > 8) d.ror = true; d.x = p.x; d.y = p.y;
+  if (window.STYR.arDrag(p.px - d.px, p.py - d.py, e)) d.ror = true; d.x = p.x; d.y = p.y;
 }
 function stadUpp(e) {
   var p = varld(e), d = stad.drag, m; stad.drag = null;
@@ -320,6 +321,7 @@ MU.init = function () {
   d.addEventListener('pointermove', function (e) { if (lage === 'stad') stadRor(e); });
   d.addEventListener('pointercancel', function () { if (stad) stad.drag = null; });
   d.addEventListener('pointerup', function (e) {
+    if (e.pointerType === 'mouse' && e.button > 0) { if (e.button === 2 && lage !== 'stad' && zon) tittaPa(null); return; }
     ljudStart();
     if (lage === 'stad') { if ($('mk-res').style.display === 'none') stadUpp(e); return; }
     if ($('mk-res').style.display !== 'none') return;
@@ -342,6 +344,14 @@ MU.init = function () {
   $('mk-res').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; $('mk-res').style.display = 'none'; if (b.dataset.mk === 'ovklar') lamnaOvning(MU._ovres); else if (b.dataset.mk === 'igen' && ov) MU.starta(klarCb, { ovning: ov }); else if (b.dataset.mk === 'igen') MU.starta(klarCb); else if (b.dataset.mk === 'del2') { ljudTyst(); S = null; FT.ResaUI.starta(); } else { ljudTyst(); S = null; FT.UI.tillKampanj(); } });
   $('mk-lt').onclick = function () { ljudtext = !ljudtext; panel(); hud(); };
   $('mk-ut').onclick = function () { if (ov) { lamnaOvning(null); return; } ljudTyst(); S = null; $('mk-res').style.display = 'none'; FT.UI.tillKampanj(); };
+  // Vänster och höger pil går mellan maskinens delar, upp och ner mellan åtgärderna i panelen
+  window.addEventListener('keydown', function (e) {
+    var ST = window.STYR, r = ST.riktning(e), Z = ['eld', 'panna', 'pump', 'cyl', 'glid', 'vev']; if ($('s-maskin').style.display === 'none' || $('mk-res').style.display !== 'none' || lage === 'stad' || ST.pausad() || ST.skriver(e)) return;
+    if (r === 'vanster' || r === 'hoger') { var i = Z.indexOf(zon); tittaPa(Z[i < 0 ? (r === 'hoger' ? 0 : 5) : (i + (r === 'hoger' ? 1 : 5)) % 6]); if (FT.Ljud) FT.Ljud.klick(); e.preventDefault(); }
+    else if (e.key === 'Escape' && zon) { tittaPa(null); e.preventDefault(); }
+  });
+  window.STYR.skarm('s-maskin', { titel: 'The engine room', aktiv: function () { return $('mk-res').style.display === 'none'; }, stanna: function () { vila = true; ljudTyst(); }, fortsatt: function () { vila = false; senast = performance.now(); ljudStart(); }, lamna: function () { vila = false; $('mk-ut').click(); },
+    rader: function () { return window.STYR.finger() ? ['Tap a part of the engine to take a closer look.', 'Then choose what to do in the panel.'] : ['Click a part of the engine, or move between the parts with the left and right arrows.', 'Up and down choose what to do, and Enter does it. The right mouse button shows the whole engine.']; } });
   window.addEventListener('resize', function () { if ($('s-maskin').style.display !== 'none') { storlek(); camMal = zon ? zonCam(ZON[zon]) : helCam(); } });
 };
 MU._test = { S: function () { return S; }, titta: tittaPa, rita: rita, steg: function (n, dt) { for (var i = 0; i < n; i++) MU.steg(dt); }, start: function () { if (lage === 'stad') $('mk-panel').querySelector('[data-mk=lara]').click(); $('mk-panel').querySelector('[data-mk=start]').click(); }, stad: function () { return stad; }, stada: function (ids) { (ids || Object.keys(MK.STAD)).forEach(function (id) { if (!stad.klar[id]) { stad.klar[id] = true; stad.gjort.push(id); stad.lektion = id; } }); panel(); hud(); }, glom: function () { senastKlar = null; }, lage: function () { return lage; }, kamera: function () { if (camMal) { cam.x = camMal.x; cam.y = camMal.y; cam.z = camMal.z; camMal = null; } } };

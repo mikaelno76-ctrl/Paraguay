@@ -194,7 +194,7 @@ function lugnt() { return TEST || !!(FT.Mo && FT.Mo.lugnt && FT.Mo.lugnt()); }
 function bred() { var e = $('s-kampanj'); return !!e && (e.clientWidth >= 820 || e.clientWidth >= e.clientHeight); }      // samma gräns som i stilmallen: liggande eller bred skärm
 function kartan() {
   if (karta || !FT.Lagekarta || !$('kr-karta')) return karta;
-  karta = FT.Lagekarta.skapa($('kr-karta'), { lugn: lugnt(), valt: ritaLage, rord: vyKnapp });
+  karta = FT.Lagekarta.skapa($('kr-karta'), { lugn: lugnt(), valt: ritaLage, rord: vyKnapp, pilar: kartFri });
   window.addEventListener('resize', function () { if (pakampanj()) { karta.storlek(); synka(0); karta.start(); } });
   return karta;
 }
@@ -409,7 +409,7 @@ function ritaNu2() {
     return;
   }
   if (n.typ === 'val') {
-    h = huvud(n, 'Encrucijada') + stycken(K.text(n)) + '<div class="kr-val">';
+    h = huvud(n, 'Encrucijada') + stycken(K.text(n)) + '<div class="kr-val styr-lista">';
     K.alternativ(S, ext()).forEach(function (a) {
       h += '<button class="knapp' + (a.oppen ? '' : ' last') + '" data-kr="val" data-v="' + a.id + '"' + (a.oppen ? '' : ' disabled') + '><b>' + esc(a.text) + '</b><small>' + esc(a.oppen ? a.hjalp : a.krav) + '</small></button>';
     });
@@ -438,7 +438,7 @@ function ritaSamtal(n) {
   if (samtal.i < 0) h += stycken(d.intro) + '<button class="knapp gron" data-kr="samtal-start">Cabalgar hasta el palmar ›</button>' + hoppaRad(n, 'Saltar: elige el resultado') + oklartRad(n.oklart);
   else if (samtal.i < d.rundor.length) {
     var r = d.rundor[samtal.i];
-    h += (samtal.svar ? '<p class="kr-svar">' + esc(samtal.svar) + '</p>' : '') + '<p>' + esc(r.lage) + '</p><div class="kr-val">' +
+    h += (samtal.svar ? '<p class="kr-svar">' + esc(samtal.svar) + '</p>' : '') + '<p>' + esc(r.lage) + '</p><div class="kr-val styr-lista">' +
       r.val.map(function (v, k) { return '<button class="knapp" data-kr="samtal-val" data-k="' + k + '"><b>' + esc(v.t) + '</b></button>'; }).join('') + '</div>';
   } else {
     var bra = samtal.p >= d.bra;
@@ -594,6 +594,14 @@ function slaLager(n) {
 
 // ═════════ Uppdragen knackar på ═════════
 function modalOppen() { return (window.PulsenUI && PulsenUI.oppen()) || !!document.querySelector('.pls-bak, #kr-minne, #krita:not(.ut)'); }
+// Pilarna hör till kartan så länge inget annat ligger ovanpå
+function kartFri() { var h = $('kr-hk'); return pakampanj() && !(h && h.style.display !== 'none') && !document.querySelector('#mo,#krita,#styr-lager,[aria-modal=true]'); }
+document.addEventListener('keydown', function (e) {
+  var ST = window.STYR, h = $('kr-hk'); if (!ST || e.defaultPrevented || !pakampanj() || ST.pausad() || ST.skriver(e) || document.querySelector('#mo,#krita,[aria-modal=true]')) return;
+  if (h && h.style.display !== 'none') { var r = ST.riktning(e); if (e.key === 'Escape') stangHk(); else if (r === 'upp' || r === 'ner') h.scrollBy(0, r === 'ner' ? 90 : -90); else return; e.preventDefault(); return; }
+  if (ST.riktning(e)) { var a = document.activeElement; if (a && /^(SUMMARY|A|BUTTON)$/.test(a.tagName)) a.blur(); if (karta) karta.start(); e.preventDefault(); return; }
+  var L = document.querySelector('#kr-ruta .kr-val'); if (L && /^[1-9]$/.test(e.key) && ST.valj(e, L)) e.preventDefault();
+});
 function pakampanj() { var s = $('s-kampanj'); return s && s.style.display !== 'none'; }
 function knacka(besok) {
   if (frilage || S.slut || modalOppen() || !pakampanj() || !window.PulsenUI) return;

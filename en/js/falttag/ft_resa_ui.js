@@ -4,6 +4,7 @@
 (function () {
 'use strict';
 var FT = window.FT, R = FT.Resa, RU = FT.ResaUI = {};
+var ST = window.STYR, rorVila = false;
 function $(id) { return document.getElementById(id); }
 function klamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 var TEST = /[?&]test=1/.test(location.search);
@@ -144,7 +145,7 @@ function rop(id, vanta) { if (FT.Tal) FT.Tal.spela(id, { vanta: vanta || 15, int
 function nyKrok(forsokSamma) {
   if (!forsokSamma) ogonblick = JSON.stringify({ skador: resa.skador, chator: resa.chator, krockar: resa.krockar });
   K = R.nyKrok(resa, resa.krok, resa.forsokK || 0);
-  vald = 0; paus = false; manuell = -100; spar = {}; rok = []; fx = []; prog = null; overTimer = 0;
+  vald = 0; planT = 0; paus = false; manuell = -100; spar = {}; rok = []; fx = []; prog = null; overTimer = 0;
   K.skepp.forEach(function (sk) { spar[sk.id] = []; });
   terr = byggTerrang(K); helCam(); byggStrommar(); kors = R.korsningar(K);
   byggRader(); storlek(); helCam(); prognos(true);
@@ -160,20 +161,20 @@ function korVidare() { if (!K || K.fas !== 'val') return; R.valKlar(K); klocklju
 function kastaLoss() { if (!K || K.fas !== 'plan') return; R.kasta(K); ljudStart(); klockljud(2, 0); toast('Cast off! The telegraph rings on every ship.'); panelTopp(); }
 
 // ═════════ Panelen: en maskintelegraf per fartyg ═════════
+// Ett fartyg i taget: bläddra med ‹ ›, tryck på en bricka eller på fartyget i floden. Brickorna visar alla fartygs fart och läge.
 function byggRader() {
-  var h = '';
-  K.skepp.forEach(function (sk, i) {
-    h += '<div class="rs-rad" data-i="' + i + '"><div class="rs-namn"><i style="background:' + sk.f.farg + '"></i><b>' + (sk.f.kort || sk.f.namn) + '</b>' + (sk.chataMed ? '<span class="rs-pram">+ barge</span>' : '') + '<span class="rs-st" id="rs-st' + i + '"></span></div>' +
-      '<div class="rs-tel">' + R.ORD.map(function (o, k) { return '<button data-i="' + i + '" data-o="' + k + '"' + (k < R.MINORD ? ' class="las"' : '') + '>' + o + '</button>'; }).join('') + '<span class="rs-nal" id="rs-nal' + i + '"></span></div></div>';
-  });
-  $('rs-rader').innerHTML = h; panelTopp(); panelRam(true);
+  $('rs-rader').innerHTML = '<div class="rs-valt"><button class="rs-byt" data-byt="-1" aria-label="Previous ship">‹</button><div class="rs-namn"><b id="rs-vnamn"></b><span class="rs-st" id="rs-vst"></span></div><button class="rs-byt" data-byt="1" aria-label="Next ship">›</button></div>' +
+    '<div class="rs-tel">' + R.ORD.map(function (o, k) { return '<button data-o="' + k + '"' + (k < R.MINORD ? ' class="las"' : '') + '>' + o + '</button>'; }).join('') + '<span class="rs-nal" id="rs-nal"></span></div>' +
+    '<div class="rs-brickor">' + K.skepp.map(function (sk, i) { return '<button class="rs-bricka" data-i="' + i + '"><b><i style="background:' + sk.f.farg + '"></i>' + (sk.f.kort || sk.f.namn) + '</b><span></span></button>'; }).join('') + '</div>';
+  panelTopp(); panelRam(true);
 }
+function valjSkepp(i, lugn) { if (!K || !K.skepp.length) return; vald = (i + K.skepp.length) % K.skepp.length; prognos(true); panelRam(true); if (!lugn) { planT = tid; manuell = -100; } }
 function panelTopp() {
-  var h = '';
-  if (K.fas === 'val') { var vs2 = K.skepp[K.valSk]; h = '<div class="rs-hjalp rs-valtext"><b>' + vs2.f.namn + '</b> is nearing the turning point. Drag the two rings to lay the next line. The continuation of the other ships is not yet decided.</div><button class="knapp gron" id="rs-vidare">Carry on ▶</button>'; }
-  else if (K.fas === 'plan') h = '<div class="rs-hjalp">Drag the rings to move the lines. Choose a speed for each ship. ' + (resa.niva < 2 ? 'The shadows show where the ships will be in 30, 60 and 90 seconds.' : 'Tap a ship to see where it will be in 30, 60 and 90 seconds.') + '</div><button class="knapp gron" id="rs-kasta">Cast off ▶</button>';
+  var h = '', n = '';
+  if (K.fas === 'val') { var vs2 = K.skepp[K.valSk]; h = '<div class="rs-hjalp rs-valtext"><b>' + vs2.f.namn + '</b> is nearing the turning point. Drag the two rings to lay the next line. The continuation of the other ships is not yet decided.</div>'; n = '<button class="knapp gron" id="rs-vidare">Carry on ▶</button>'; }
+  else if (K.fas === 'plan') { h = '<div class="rs-hjalp">' + ST.text({ finger: 'One ship at a time: drag its ring to set the line and choose the speed.', mus: 'One ship at a time: the left and right arrows switch ship, up and down change the speed. Drag the ring with the mouse to set the line.' }) + ' ' + (resa.niva < 2 ? 'The shadows show where the ships will be in 30, 60 and 90 seconds.' : 'The shadow shows where it will be in 30, 60 and 90 seconds.') + '</div>'; n = '<button class="knapp gron" id="rs-kasta">Cast off ▶</button>'; }
   else h = '<div class="rs-hjalp" id="rs-lots"></div>';
-  $('rs-pan-topp').innerHTML = h;
+  $('rs-pan-topp').innerHTML = h; $('rs-pan-bott').innerHTML = n;
   var b = $('rs-kasta'); if (b) b.onclick = function () { kastaLoss(); };
   var v = $('rs-vidare'); if (v) v.onclick = function () { korVidare(); };
 }
@@ -181,22 +182,25 @@ var ORDPOS = [10, 30, 50, 70, 90];
 function nalPos(sk) { var v = sk.vw / (sk.f.vmax * (1 - 0.45 * sk.dmg.fart)), O = R.ORD_V; if (v <= O[0]) return ORDPOS[0]; for (var k = 0; k < 4; k++) if (v <= O[k + 1]) return ORDPOS[k] + (ORDPOS[k + 1] - ORDPOS[k]) * (v - O[k]) / (O[k + 1] - O[k]); return ORDPOS[4]; }
 function panelRam(alla) {
   if (!K) return;
+  var brickor = $('rs-rader').querySelectorAll('.rs-bricka');
   K.skepp.forEach(function (sk, i) {
-    var rad = $('rs-rader').children[i]; if (!rad) return;
-    rad.classList.toggle('vald', i === vald); rad.classList.toggle('ute', sk.ute);
-    var bs = rad.querySelectorAll('button'); for (var k = 0; k < bs.length; k++) { bs[k].classList.toggle('pa', k === sk.ord); bs[k].disabled = sk.ute; }
-    $('rs-nal' + i).style.left = nalPos(sk) + '%';
+    var br = brickor[i]; if (!br) return;
     var skjuts = K.kanoner && K.kanoner.some(function (kn) { return kn.mal === i; });
     var st = sk.ute ? 'through' : sk.fast > 0 ? 'aground!' : skjuts ? 'under fire!' : (K.fas === 'kor' && sk.st < 0.4 && Math.abs(sk.bana.kap[R.bIdx(sk.bana, sk.lam)]) > 1 / 900) ? 'not steering!' : sk.st < 0.4 && K.fas === 'kor' ? 'no steerage way' : '';
+    var fara = st === 'aground!' || st === 'not steering!' || st === 'under fire!', x = br.lastChild, txt = st || R.ORD[sk.ord];
+    br.classList.toggle('vald', i === vald); br.classList.toggle('ute', sk.ute); br.classList.toggle('fara', fara); if (x.textContent !== txt) x.textContent = txt;
+    if (i !== vald) return;
     var d = sk.dmg, skd = []; if (d.fart > 0.04) skd.push('wheel −' + Math.round(d.fart * 45) + '%'); if (d.man > 0.04) skd.push('rudder'); if (d.eld > 0.04) skd.push('guns'); if (sk.chata && sk.chata.sjunken) skd.push('the barge sank');
-    var txt = st + (skd.length ? (st ? ' · ' : '') + skd.join(', ') : ''), el = $('rs-st' + i);
-    if (el.textContent !== txt) { el.textContent = txt; el.className = 'rs-st' + (st === 'aground!' || st === 'not steering!' || st === 'under fire!' ? ' fara' : ''); }
+    var nm = (sk.f.kort || sk.f.namn) + (sk.chataMed ? ' + barge' : ''), t2 = st + (skd.length ? (st ? ' · ' : '') + skd.join(', ') : ''); if ($('rs-vnamn').textContent !== nm) $('rs-vnamn').textContent = nm; $('rs-vnamn').style.borderColor = sk.f.farg;
+    var el = $('rs-vst'); if (el.textContent !== t2) el.textContent = t2; el.classList.toggle('fara', fara);
+    var bs = $('rs-rader').querySelectorAll('.rs-tel button'); for (var k = 0; k < bs.length; k++) { bs[k].classList.toggle('pa', k === sk.ord); bs[k].disabled = sk.ute; }
+    $('rs-nal').style.left = nalPos(sk) + '%';
   });
   var l = $('rs-lots'); if (l) l.textContent = 'The pilot: ' + mmss(K.lotsTid) + ' · you: ' + mmss(K.t) + (K.skepp.some(function (s) { return s.ute; }) ? ' · through: ' + K.skepp.filter(function (s) { return s.ute; }).length + ' of ' + K.skepp.length : '');
   var fors = resa.forsening, el2 = $('rs-fors'); el2.textContent = (fors >= 0 ? 'Delay +' : 'Time gained ') + Math.abs(Math.round(fors)) + ' min'; el2.className = fors > 8 ? 'rod' : fors > 2 ? 'gul' : 'gron';
   $('rs-titel').textContent = 'Bend ' + Math.min(resa.krokar.length, resa.krok + 1) + '/' + resa.krokar.length + ': ' + K.def.namn;
   $('rs-paus').textContent = paus ? '▶' : '❚❚'; $('rs-snabb').textContent = snabb ? '×2 on' : '×2'; $('rs-snabb').classList.toggle('pa', snabb);
-  $('rs-ljud').textContent = ljudPa ? 'Sound on' : 'Sound off';
+  $('rs-ljud').textContent = ljudPa ? '🔊' : '🔇'; $('rs-ljud').setAttribute('aria-label', ljudPa ? 'Sound on' : 'Sound off');
 }
 function order(i, o) {
   if (!K || !K.skepp[i] || K.skepp[i].ute) return;
@@ -246,17 +250,29 @@ function foljCam(dtv) {
 function klampCam() { if (!K) return; var b = K.G.box; cam.z = klamp(cam.z, fit, fit * 3.2); var hw = cw / 2 / cam.z, hh = ch / 2 / cam.z; cam.x = (b.x1 - b.x0) / 2 < hw ? (b.x0 + b.x1) / 2 : klamp(cam.x, b.x0 + hw, b.x1 - hw); cam.y = (b.y1 - b.y0) / 2 < hh ? (b.y0 + b.y1) / 2 : klamp(cam.y, b.y0 + hh, b.y1 - hh); }
 function W(x, y) { return [(x - cam.x) * cam.z + cw / 2, (y - cam.y) * cam.z + ch / 2]; }
 function V(sx, sy) { return [(sx - cw / 2) / cam.z + cam.x, (sy - ch / 2) / cam.z + cam.y]; }
+// Under planeringen visar kameran det valda fartygets linje. Dubbeltryck på vattnet visar hela kröken.
+var planT = 0;
+function planCam(dtv) {
+  var sk = K.skepp[vald], B = sk && sk.bana, G = K.G; if (!B) return; var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, kb = R.kropp(sk);
+  var liten = cw < 560, hh = R.handtag(K, vald, 1);      // på en smal skärm räcker fartyget och ringarna: då blir de stora nog för fingret
+  if (liten && hh.length) hh.forEach(function (h) { x0 = Math.min(x0, h.x); y0 = Math.min(y0, h.y); x1 = Math.max(x1, h.x); y1 = Math.max(y1, h.y); });
+  else for (var k = Math.max(0, R.bIdx(B, sk.lam)); k <= G.i1; k += 6) { x0 = Math.min(x0, B.x[k]); y0 = Math.min(y0, B.y[k]); x1 = Math.max(x1, B.x[k]); y1 = Math.max(y1, B.y[k]); }
+  x0 = Math.min(x0, kb.x); x1 = Math.max(x1, kb.x); y0 = Math.min(y0, kb.y); y1 = Math.max(y1, kb.y);
+  var z = klamp(Math.min(cw / (x1 - x0 + (liten ? 120 : 170)), ch / (y1 - y0 + 150)), fit, fit * 2.2), f = Math.min(1, dtv * 5);
+  cam.z += (z - cam.z) * f; cam.x += ((x0 + x1) / 2 - cam.x) * f; cam.y += ((y0 + y1) / 2 - cam.y) * f; klampCam();
+}
 var pek = {}, drag = null, nyp = null, tryck = null, sistTryck = 0;
 function pekNer(e) {
-  if (!K) return; ljudStart(); duk.setPointerCapture && duk.setPointerCapture(e.pointerId);
+  if (!K) return; ljudStart(); var mus = e.pointerType === 'mouse'; if (mus && e.button > 0) { if (e.button === 2) { cam.z = fit; helCam(); manuell = K.fas === 'kor' ? tid : 1e9; } return; }      // höger knapp: hela kröken
+  duk.setPointerCapture && duk.setPointerCapture(e.pointerId);
   var r = duk.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top; pek[e.pointerId] = { x: sx, y: sy };
   var ids = Object.keys(pek);
   if (ids.length === 2) { drag = null; tryck = null; var p1 = pek[ids[0]], p2 = pek[ids[1]]; nyp = { d: Math.hypot(p1.x - p2.x, p1.y - p2.y), z: cam.z, mx: (p1.x + p2.x) / 2, my: (p1.y + p2.y) / 2, cx: cam.x, cy: cam.y }; return; }
   tryck = { x: sx, y: sy, t: performance.now(), cx: cam.x, cy: cam.y, rorde: false };
   if (K.fas === 'plan' || K.fas === 'val') {
-    var bast = null, bd = 30;
-    K.skepp.forEach(function (sk, i) { if (K.fas === 'val' && i !== K.valSk) return; R.handtag(K, i, K.fas === 'val' ? 2 : 1).forEach(function (hd) { var p = W(hd.x, hd.y), d = Math.hypot(p[0] - sx, p[1] - sy) - (i === vald ? 6 : 0); if (d < bd) { bd = d; bast = { i: i, j: hd.j, ben: K.fas === 'val' ? 2 : 1 }; } }); });
-    if (bast) { drag = bast; vald = bast.i; panelRam(true); }
+    var bast = null, bd = 32, i0 = K.fas === 'val' ? K.valSk : vald;
+    R.handtag(K, i0, K.fas === 'val' ? 2 : 1).forEach(function (hd) { var p = W(hd.x, hd.y), d = Math.hypot(p[0] - sx, p[1] - sy), G = K.G; if (d < bd) { bd = d; bast = { i: i0, j: hd.j, ben: K.fas === 'val' ? 2 : 1, sx: sx, sy: sy, v0: (hd.x - G.x[hd.k]) * G.nx[hd.k] + (hd.y - G.y[hd.k]) * G.ny[hd.k], damp: mus ? 1 : 0.7, lupp: !mus }; } });
+    if (bast) { drag = bast; vald = bast.i; manuell = 1e9; panelRam(true); }
   }
 }
 function pekFlytt(e) {
@@ -264,23 +280,23 @@ function pekFlytt(e) {
   var ids = Object.keys(pek);
   if (nyp && ids.length === 2) { var p1 = pek[ids[0]], p2 = pek[ids[1]], d = Math.hypot(p1.x - p2.x, p1.y - p2.y), mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2; var w0 = [(nyp.mx - cw / 2) / nyp.z + nyp.cx, (nyp.my - ch / 2) / nyp.z + nyp.cy]; manuell = tid; cam.z = klamp(nyp.z * d / nyp.d, fit, fit * 3.2); cam.x = w0[0] - (mx - cw / 2) / cam.z; cam.y = w0[1] - (my - ch / 2) / cam.z; klampCam(); return; }
   if (drag) {
-    var w = V(sx, sy), hd = R.handtag(K, drag.i, drag.ben).filter(function (h2) { return h2.j === drag.j; })[0], G = K.G, k = hd.k, val = (w[0] - G.x[k]) * G.nx[k] + (w[1] - G.y[k]) * G.ny[k];
+    var hd = R.handtag(K, drag.i, drag.ben).filter(function (h2) { return h2.j === drag.j; })[0], G = K.G, k = hd.k, val = drag.v0 + ((sx - drag.sx) * G.nx[k] + (sy - drag.sy) * G.ny[k]) / cam.z * drag.damp * ST.val.sikta;      // fingret rör sig lite längre än ringen: då går det att lägga linjen noga
     var res = R.satt(K, drag.i, drag.j, val);
     if (res.begr && performance.now() - toastT > 1400) { var nm = K.skepp[drag.i].f.namn; toast(res.varfor === 'sving' ? 'Too tight: ' + nm + ' cannot turn that sharply' + (K.skepp[drag.i].chataMed ? ' with the barge in tow.' : '.') : res.varfor === 'sand' ? 'That is where the sandbank lies.' : 'Too close to the bank.', 'ont'); }
     drag.begr = res.begr ? tid : drag.begr; kors = R.korsningar(K); prognos(true); return;
   }
-  if (tryck && Math.hypot(sx - tryck.x, sy - tryck.y) > 7) { tryck.rorde = true; manuell = tid; cam.x = tryck.cx - (sx - tryck.x) / cam.z; cam.y = tryck.cy - (sy - tryck.y) / cam.z; klampCam(); }
+  if (tryck && (tryck.rorde || ST.arDrag(sx - tryck.x, sy - tryck.y, e))) { tryck.rorde = true; manuell = K.fas === 'kor' || K.fas === 'val' ? tid : 1e9; cam.x = tryck.cx - (sx - tryck.x) / cam.z; cam.y = tryck.cy - (sy - tryck.y) / cam.z; klampCam(); }
 }
 function pekUpp(e) {
-  var var2 = pek[e.pointerId]; delete pek[e.pointerId];
+  if (e.pointerType === 'mouse' && e.button > 0) return; var var2 = pek[e.pointerId]; delete pek[e.pointerId];
   if (nyp) { if (Object.keys(pek).length < 2) nyp = null; tryck = null; return; }
   if (drag) { drag = null; return; }
   if (tryck && !tryck.rorde && var2) {
     var w = V(var2.x, var2.y), bast = -1, bd = 34 / cam.z;
     K.skepp.forEach(function (sk, i) { if (sk.borta) return; var kb = R.kropp(sk), q = R.segDist(kb.ax, kb.ay, kb.bx, kb.by, w[0], w[1], w[0], w[1]); if (q.d - kb.r < bd) { bd = q.d - kb.r; bast = i; } });
     var nu = performance.now();
-    if (bast >= 0) { vald = bast; prognos(true); panelRam(true); }
-    else if (nu - sistTryck < 330) { cam.z = fit; helCam(); manuell = K.fas === 'kor' ? tid : -100; }
+    if (bast >= 0) valjSkepp(bast);
+    else if (nu - sistTryck < 330) { cam.z = fit; helCam(); manuell = K.fas === 'kor' ? tid : 1e9; }
     sistTryck = nu;
   }
   tryck = null;
@@ -493,11 +509,11 @@ function rita() {
   if (K.fas === 'plan' || K.fas === 'val') {
     if (K.fas === 'plan') kors.forEach(function (k) { var s = W(k.x, k.y); g.strokeStyle = 'rgba(255,240,200,0.8)'; g.lineWidth = 1.3; g.beginPath(); g.arc(s[0], s[1], 6, 0, 7); g.stroke(); g.beginPath(); g.moveTo(s[0] - 3, s[1] - 3); g.lineTo(s[0] + 3, s[1] + 3); g.moveTo(s[0] + 3, s[1] - 3); g.lineTo(s[0] - 3, s[1] + 3); g.stroke(); });
     K.skepp.forEach(function (sk, i) { if (K.fas === 'val' && i !== K.valSk) return; R.handtag(K, i, K.fas === 'val' ? 2 : 1).forEach(function (hd) {
-      var s = W(hd.x, hd.y), rot = (drag && drag.i === i && drag.j === hd.j && drag.begr && tid - drag.begr < 0.4), rr = i === vald ? 11 : 8;
+      var s = W(hd.x, hd.y), rot = (drag && drag.i === i && drag.j === hd.j && drag.begr && tid - drag.begr < 0.4), rr = i === vald ? 19 : 5; if (i !== vald) { g.globalAlpha = 0.6; g.strokeStyle = sk.f.farg; g.lineWidth = 2; g.beginPath(); g.arc(s[0], s[1], rr, 0, 7); g.stroke(); g.globalAlpha = 1; return; }
       g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.arc(s[0], s[1], rr + 3, 0, 7); g.fill();
       g.strokeStyle = rot ? '#ff6a50' : sk.f.farg; g.lineWidth = 3; g.beginPath(); g.arc(s[0], s[1], rr, 0, 7); g.stroke();
       g.fillStyle = '#fff6e0'; g.beginPath(); g.arc(s[0], s[1], 3, 0, 7); g.fill();
-      if (i === vald) { var ax = hd.nx * 17, ay = hd.ny * 17; g.strokeStyle = 'rgba(255,246,224,0.8)'; g.lineWidth = 1.5; [-1, 1].forEach(function (sd) { var tx = s[0] + ax * sd, ty = s[1] + ay * sd; g.beginPath(); g.moveTo(tx - hd.ny * 4 * sd + hd.nx * -4 * sd, ty + hd.nx * 4 * sd + hd.ny * -4 * sd); g.lineTo(tx, ty); g.lineTo(tx + hd.ny * 4 * sd + hd.nx * -4 * sd, ty - hd.nx * 4 * sd + hd.ny * -4 * sd); g.stroke(); }); }
+      if (i === vald) { var ax = hd.nx * 28, ay = hd.ny * 28; g.strokeStyle = 'rgba(255,246,224,0.8)'; g.lineWidth = 1.5; [-1, 1].forEach(function (sd) { var tx = s[0] + ax * sd, ty = s[1] + ay * sd; g.beginPath(); g.moveTo(tx - hd.ny * 4 * sd + hd.nx * -4 * sd, ty + hd.nx * 4 * sd + hd.ny * -4 * sd); g.lineTo(tx, ty); g.lineTo(tx + hd.ny * 4 * sd + hd.nx * -4 * sd, ty - hd.nx * 4 * sd + hd.ny * -4 * sd); g.stroke(); }); }
     }); });
   }
   // skuggorna framåt i tiden
@@ -548,6 +564,11 @@ function rita() {
     g.save(); g.translate(x, y); g.rotate(ang); g.fillStyle = sk.f.farg; g.beginPath(); g.moveTo(9, 0); g.lineTo(-5, -6); g.lineTo(-5, 6); g.fill(); g.restore();
     etikett((sk.f.kort || sk.f.namn) + ' ' + Math.round(Math.hypot(s[0] - x, s[1] - y) / z) + ' m', klamp(x, 50, cw - 50), y + (y < ch / 2 ? 18 : -14), sk.f.farg, i === vald);
   });
+  // luppen: fingret skymmer ringen, så den visas i en rund ruta ovanför
+  if (drag && drag.lupp) { var lh = R.handtag(K, drag.i, drag.ben).filter(function (h2) { return h2.j === drag.j; })[0]; if (lh) {
+    var ls = W(lh.x, lh.y), lr = 58, lx = klamp(ls[0], lr + 6, cw - lr - 6), ly = ls[1] - 76 - lr > 4 ? ls[1] - 76 : ls[1] + 84, br = lr / 1.7;
+    g.save(); g.beginPath(); g.arc(lx, ly, lr, 0, 7); g.fillStyle = '#0d1208'; g.fill(); g.clip(); g.drawImage(duk, (ls[0] - br) * DPR, (ls[1] - br) * DPR, br * 2 * DPR, br * 2 * DPR, lx - lr, ly - lr, lr * 2, lr * 2); g.restore(); g.strokeStyle = '#f0d48a'; g.lineWidth = 3; g.beginPath(); g.arc(lx, ly, lr, 0, 7); g.stroke();
+  } }
   g.setTransform(1, 0, 0, 1, 0, 0);
 }
 var upptagna = [];
@@ -580,6 +601,7 @@ function ramSteg(dtv) {
   var rorlig = K.fas === 'kor' && !paus;
   if (K.fas === 'kor' && tid - manuell > 6) foljCam(dtv);
   if (K.fas === 'val' && tid - manuell > 6) valCam(dtv);
+  if (K.fas === 'plan' && !drag && manuell < 0 && $('rs-ruta').style.display === 'none') planCam(dtv);
   // spår, rök, ström, effekter
   K.skepp.forEach(function (sk) {
     if (sk.borta) return; var kb = R.kropp(sk), sp = spar[sk.id];
@@ -708,12 +730,21 @@ function init() {
   duk = $('rs-duk');
   duk.addEventListener('pointerdown', pekNer); duk.addEventListener('pointermove', pekFlytt); duk.addEventListener('pointerup', pekUpp); duk.addEventListener('pointercancel', pekUpp);
   duk.addEventListener('wheel', function (e) { if (!K) return; e.preventDefault(); manuell = tid; var r = duk.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top, w = V(sx, sy); cam.z = klamp(cam.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), fit, fit * 3.2); cam.x = w[0] - (sx - cw / 2) / cam.z; cam.y = w[1] - (sy - ch / 2) / cam.z; klampCam(); }, { passive: false });
-  $('rs-rader').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { order(+b.dataset.i, +b.dataset.o); return; } var rad = e.target.closest('.rs-rad'); if (rad) { vald = +rad.dataset.i; prognos(true); panelRam(true); } });
+  $('rs-rader').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.byt) valjSkepp(vald + +b.dataset.byt); else if (b.dataset.i) valjSkepp(+b.dataset.i); else order(vald, +b.dataset.o); });
   $('rs-ruta').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && b.dataset.rs) klick(b.dataset.rs); });
   $('rs-paus').onclick = function () { if (!K) return; if (K.fas === 'plan') { kastaLoss(); return; } paus = !paus; panelRam(true); };
   $('rs-snabb').onclick = function () { snabb = !snabb; panelRam(true); };
   $('rs-ljud').onclick = function () { ljudPa = !ljudPa; try { localStorage.setItem('falttag_resa_ljud', ljudPa ? 'pa' : 'av'); } catch (e) {} if (!ljudPa && A) { A.ac.close(); A = null; } else ljudStart(); panelRam(true); };
   $('rs-ut').onclick = function () { klick('ut'); };
+  function pagar() { return K && $('s-resa').style.display !== 'none' && $('rs-ruta').style.display === 'none'; }
+  document.addEventListener('keydown', function (e) {
+    if (!pagar() || ST.pausad() || ST.skriver(e)) return; var r = ST.riktning(e);
+    if (r === 'vanster' || r === 'hoger') valjSkepp(vald + (r === 'hoger' ? 1 : -1)); else if (r) { if (!e.repeat) order(vald, klamp(K.skepp[vald].ord + (r === 'upp' ? 1 : -1), R.MINORD, 4)); }
+    else if (e.key === 'Enter') { if (K.fas === 'plan') kastaLoss(); else if (K.fas === 'val') korVidare(); else return; } else return;
+    e.preventDefault();
+  });
+  ST.skarm('s-resa', { titel: 'The journey downriver', aktiv: pagar, stanna: function () { rorVila = paus; paus = true; panelRam(true); }, fortsatt: function () { paus = rorVila; panelRam(true); }, lamna: function () { klick('ut'); }, lamnaText: 'Leave the voyage', egenVila: true,
+    rader: function () { return ST.finger() ? ['Go through the ships with ‹ and ›, or tap them.', 'Drag the ring to set the line. Drag the water to look around, pinch to zoom, double-tap for the whole bend.'] : ['The left and right arrows switch ship, up and down change the speed.', 'Drag the ring with the left mouse button. The wheel zooms and the right button shows the whole bend.', 'Enter casts off.']; } });
   window.addEventListener('resize', function () { if ($('s-resa').style.display !== 'none') storlek(); });
   if (window.ResizeObserver) new ResizeObserver(function () { if ($('s-resa').style.display !== 'none' && ($('rs-box').clientWidth !== cw || $('rs-box').clientHeight !== ch)) storlek(); }).observe($('rs-box'));
   document.addEventListener('visibilitychange', function () { if (document.hidden && K && K.fas === 'kor') { paus = true; panelRam(true); } });

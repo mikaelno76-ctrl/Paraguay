@@ -497,7 +497,7 @@ Mo.spel.kanoter = function (opt) {
     init: function (m) {
       M = m;
       if (!panel) {
-        panel = document.createElement('div'); panel.className = 'ka-panel'; m.el.appendChild(panel); flytEl = document.createElement('div'); flytEl.className = 'ka-flyt'; flytEl.style.display = 'none'; m.el.appendChild(flytEl);
+        panel = document.createElement('div'); panel.className = 'ka-panel'; panel.setAttribute('data-pilar', ''); m.el.appendChild(panel); flytEl = document.createElement('div'); flytEl.className = 'ka-flyt'; flytEl.style.display = 'none'; m.el.appendChild(flytEl);
         [panel, flytEl].forEach(function (el) { el.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-a]'); if (!b || b.disabled) return; m.ljud.start(); tryck(b.getAttribute('data-a'), b.getAttribute('data-p'), b); }); });
       }
       if (rost) { try { rost.stopp(); } catch (e2) {} rost = null; }

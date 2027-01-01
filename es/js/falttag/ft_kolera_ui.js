@@ -256,7 +256,7 @@ Mo.spel.kolera = function (opt) {
     hjalp: ['Toca una compañía para ver cómo está. Gómez alcanza a interrogar a ' + (tek.hygien ? 'tres' : 'dos') + ' compañías por día.', 'Toca un lugar de agua, una letrina o el hospital para poner a trabajar a las cuadrillas. Tienes dos cuadrillas por día.', 'El número de color junto al de la compañía es cuántos enfermos hay ahora.', 'Fíjate adónde van los aguateros y hacia dónde corre el arroyo.'],
     init: function (m) {
       M = m;
-      if (!panel) { panel = document.createElement('div'); panel.className = 'ko-panel'; panel.innerHTML = '<div class="ko-rull"></div><div class="ko-fot"></div>'; M.el.appendChild(panel); rull = panel.firstChild; fot = panel.lastChild;
+      if (!panel) { panel = document.createElement('div'); panel.className = 'ko-panel'; panel.setAttribute('data-pilar', ''); panel.innerHTML = '<div class="ko-rull"></div><div class="ko-fot"></div>'; M.el.appendChild(panel); rull = panel.firstChild; fot = panel.lastChild;
         panel.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-a]'); if (!b || b.disabled) return; M.ljud.start(); gor(b.getAttribute('data-a'), b.getAttribute('data-m')); }); }
       nyttSpel(); plats(M); panelen();
     },

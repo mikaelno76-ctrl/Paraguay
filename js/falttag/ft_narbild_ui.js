@@ -10,6 +10,7 @@
    Ropen i bilden (¡Fuego!, Fogo!) står på det språk som talades i leden och översätts inte. */
 (function () {
 'use strict';
+var STY = window.STYR;
 var FT = window.FT, Dr = FT.Drabb, NB = FT.Narbild, E = FT.Enh, Kol = FT.Kol, NU = FT.NarUI = {};
 var TEST = /[?&]test=1/.test(location.search);
 var el = null, N = null, raf = 0, sist = 0, haller = false, fort = false, oppen = false, auto = false, fartFn = null, sagt = {}, valOk = null, stannat = false;
@@ -111,7 +112,7 @@ function bygg() {
   function kort(k) { return '<div class="nb-kort nb-' + k + '" id="nb-k' + k + '"><canvas width="48" height="32"></canvas><div><b></b><div class="nb-pip"></div><div class="nb-moral"><i></i></div><small></small><div class="nb-med"></div></div></div>'; }
   el.innerHTML = '<canvas id="nb-duk"></canvas>' + kort('a') + kort('d') + '<div id="nb-avst"></div>' +
     '<div id="nb-nere"><div id="nb-rad"><div id="nb-fakta"></div><div id="nb-hoger"><button id="nb-fort">Fortare ››</button><button id="nb-over">Hoppa över ›</button></div></div>' +
-    '<div id="nb-panel"><p id="nb-text" aria-live="polite"></p><div id="nb-val"></div><div id="nb-logg"></div></div></div>';
+    '<div id="nb-panel"><p id="nb-text" aria-live="polite"></p><div id="nb-val" class="styr-lista"></div><div id="nb-logg"></div></div></div>';
   document.body.appendChild(el);
   var duk = $('nb-duk');
   duk.addEventListener('pointerdown', function () { haller = true; });      // håll fingret på bilden: fyra gånger farten
@@ -121,7 +122,9 @@ function bygg() {
   $('nb-val').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && valOk) { var f = valOk; valOk = null; if (FT.Ljud) FT.Ljud.klick(); f(b.dataset.id); } });
   window.addEventListener('resize', storlek);
   if (window.ResizeObserver) new ResizeObserver(botten).observe($('nb-nere'));
-  window.addEventListener('keydown', function (e) { if (!oppen) return; if (e.key === 'Escape') spola(); else if (/^[1-4]$/.test(e.key)) { var b = $('nb-val').querySelectorAll('button')[+e.key - 1]; if (b) b.click(); } else return; e.preventDefault(); e.stopPropagation(); }, true);
+  window.addEventListener('keydown', function (e) { if (!oppen || STY.pausad()) return; var val = $('nb-val').querySelector('button');
+    if (e.key === 'Escape') spola(); else if (e.key === ' ' && !val) haller = true; else if (!(val && STY.valj(e, $('nb-val')))) return; e.preventDefault(); e.stopPropagation(); }, true);
+  window.addEventListener('keyup', function (e) { if (e.key === ' ') haller = false; });
 }
 // Så mycket av bilden som texten, frågan och faktaraden täcker längst ner. Måttet tas med en fråga på plats redan från början
 // (matt), så att kameran står still när frågan sedan kommer. Blir något högre än så följer kameran efter.

@@ -791,6 +791,9 @@ L.skapa = function (cv, opt) {
     if (!igang) return;
     if (!cv.getClientRects().length) { igang = false; return; }      // krigsskärmen är gömd: vila
     var dt = Math.min(0.1, (nu - t0) / 1000); t0 = nu; tid += dt;
+    // pilarna flyttar kartan
+    var pil = root.STYR && root.STYR.ner, pilar = !!pil && (pil.x || pil.y) && !!opt.pilar && opt.pilar();
+    if (pilar) { fran = till = null; M._vantar = null; ror = true; kam.x += pil.x * 620 * dt / kam.s; kam.y += pil.y * 620 * dt / kam.s; tam(kam); smutsig = true; if (opt.rord) opt.rord(); }
     if (M._vantar && tid >= M._vantar.nar) { var v = M._vantar; M._vantar = null; if (!ror) glid(malFor(vy), v.sek); }
     if (till) {
       var u = mjuk((tid - glidT) / glidLangd), ls = Math.log(fran.s) + (Math.log(till.s) - Math.log(fran.s)) * u;
@@ -800,7 +803,7 @@ L.skapa = function (cv, opt) {
     }
     // Står kameran still räcker trettio bilder i sekunden till fanorna och ringen: det sparar batteri
     if (smutsig || (ror2() && nu - senastRitad >= 32)) { smutsig = false; senastRitad = nu; rita(); }
-    if (ror2() || smutsig) root.requestAnimationFrame(bild); else igang = false;
+    if (ror2() || smutsig || pilar) root.requestAnimationFrame(bild); else igang = false;
   }
   function start() { if (igang || typeof root.requestAnimationFrame !== 'function') return; igang = true; t0 = root.performance ? performance.now() : Date.now(); root.requestAnimationFrame(bild); }
   M.start = start;
@@ -811,6 +814,7 @@ L.skapa = function (cv, opt) {
   var pek = {}, drag = null;
   function lage(ev) { var r = cv.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; }
   function ner(ev) {
+    if (ev.pointerType === 'mouse' && ev.button > 0) { if (ev.button === 2) { vald = null; smuts(); if (opt.valt) opt.valt(null); } return; }      // höger knapp avmarkerar
     var p = lage(ev); pek[ev.pointerId] = p; try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
     var ids = Object.keys(pek);
     if (ids.length === 1) drag = { x: p[0], y: p[1], kx: kam.x, ky: kam.y, flytt: 0 };
@@ -825,18 +829,19 @@ L.skapa = function (cv, opt) {
       zooma(drag.s * d / drag.nyp, mx, my); ror = true;
     } else if (drag.kx != null) {
       var dx = p[0] - drag.x, dy = p[1] - drag.y; drag.flytt = Math.max(drag.flytt, Math.abs(dx) + Math.abs(dy));
-      if (drag.flytt > 6) { kam.x = drag.kx - dx / kam.s; kam.y = drag.ky - dy / kam.s; tam(kam); ror = true; smuts(); if (opt.rord) opt.rord(); }
+      if (drag.flytt > grans(ev)) { kam.x = drag.kx - dx / kam.s; kam.y = drag.ky - dy / kam.s; tam(kam); ror = true; smuts(); if (opt.rord) opt.rord(); }
     }
   }
   function upp(ev) {
     var p = pek[ev.pointerId]; delete pek[ev.pointerId];
-    if (drag && drag.flytt <= 6 && p) {      // ett tryck: en styrka, eller ingenting
+    if (drag && drag.flytt <= grans(ev) && p) {      // ett tryck: en styrka, eller ingenting
       var bast = null, bd = 26, i;
       for (i = 0; i < traffar.length; i++) { var d = Math.hypot(traffar[i].x - p[0], traffar[i].y - p[1]); if (d < bd) { bd = d; bast = traffar[i].u; } }
       vald = bast; smuts(); if (opt.valt) opt.valt(vald);
     }
     if (!Object.keys(pek).length) drag = null; else { var q = pek[Object.keys(pek)[0]]; drag = { x: q[0], y: q[1], kx: kam.x, ky: kam.y, flytt: 99 }; }
   }
+  function grans(ev) { return root.STYR ? root.STYR.dragGrans(ev) : 6; }
   function zooma(s, mx, my) {
     var cx = (syn.x0 + syn.x1) / 2, cy = (syn.y0 + syn.y1) / 2, wx = kam.x + (mx - cx) / kam.s, wy = kam.y + (my - cy) / kam.s;
     kam.s = klam(s, skalaMin(), 30); kam.x = wx - (mx - cx) / kam.s; kam.y = wy - (my - cy) / kam.s; tam(kam); smuts(); if (opt.rord) opt.rord();

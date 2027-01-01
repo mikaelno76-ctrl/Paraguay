@@ -256,7 +256,7 @@ Mo.spel.kolera = function (opt) {
     hjalp: ['Tryck på ett kompani för att se hur det mår. Gómez hinner fråga ut ' + (tek.hygien ? 'tre' : 'två') + ' kompanier om dagen.', 'Tryck på en vattenplats, en latrin eller sjukhuset för att sätta arbetslagen i arbete. Du har två arbetslag om dagen.', 'Siffran i färg bredvid kompaniets nummer är hur många som är sjuka just nu.', 'Se efter vart vattenbärarna går, och åt vilket håll bäcken rinner.'],
     init: function (m) {
       M = m;
-      if (!panel) { panel = document.createElement('div'); panel.className = 'ko-panel'; panel.innerHTML = '<div class="ko-rull"></div><div class="ko-fot"></div>'; M.el.appendChild(panel); rull = panel.firstChild; fot = panel.lastChild;
+      if (!panel) { panel = document.createElement('div'); panel.className = 'ko-panel'; panel.setAttribute('data-pilar', ''); panel.innerHTML = '<div class="ko-rull"></div><div class="ko-fot"></div>'; M.el.appendChild(panel); rull = panel.firstChild; fot = panel.lastChild;
         panel.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-a]'); if (!b || b.disabled) return; M.ljud.start(); gor(b.getAttribute('data-a'), b.getAttribute('data-m')); }); }
       nyttSpel(); plats(M); panelen();
     },
