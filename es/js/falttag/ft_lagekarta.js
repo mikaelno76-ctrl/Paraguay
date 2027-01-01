@@ -221,7 +221,7 @@ L.FAS = {
     styrkor: [
       T('br_flotta', 'br', 'F', -58.905, -27.555, 'Barroso', 'La escuadra de Barroso: nueve vapores fondeados frente a la boca del Riachuelo.'),
       T('py_flotta', 'py', 'F', -58.6, -27.16, 'Meza', 'El comandante Meza baja el río esta noche con los vapores y las chatas.'),
-      T('py_bat', 'py', 'B', -58.85, -27.6, 'Bruguez', 'El mayor Bruguez ha llevado cañones hasta la barranca del Riachuelo.'),
+      T('py_bat', 'py', 'B', -58.85, -27.6, 'Bruguez', 'Bruguez ha llevado cañones hasta la barranca del Riachuelo.'),
       T('py_arme', 'py', 'A', -59.2, -29.0, 'Robles', 'Robles está muy al sur con el ejército del sur, en Goya.'),
       T('py_hum', 'py', 'B', -58.515, -27.07, 'Humaitá', 'La fortaleza de Humaitá, base del ejército y de la escuadra.'),
       T('py_ost', 'py', 'A', -56.0, -28.6, 'Estigarribia', 'Estigarribia cruza el río Uruguay en São Borja.'),
