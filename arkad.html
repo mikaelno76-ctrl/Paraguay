@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="js/sprak.js"></script>
+<script>SKRIPT('js/styr.js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#0b0606">
 <meta name="mobile-web-app-capable" content="yes">
@@ -28,7 +29,10 @@
   .hjalte.vald { outline: 3px solid #ffd54f; background: linear-gradient(180deg,#5a2a18,#2a120a); }
   .banor button.vald { outline: 3px solid #ffd54f; }
   label { color: #d6c2a0; font-size: 14px; }
-  .liten { font-size: 12px; color: #8d7a66; }
+  .liten { font-size: 13px; color: #a8937c; }
+  /* startknappen syns alltid, också när telefonen ligger ner */
+  #b-kor { position: sticky; bottom: 10px; z-index: 2; box-shadow: 0 0 0 8px rgba(8,4,4,.75), 0 6px 20px #000; }
+  @media (orientation: landscape) and (max-height: 500px) { #b-kor { align-self: flex-end; } }
 </style>
 <!-- three.js för 3D-läget, lokal kopia (r128) så det funkar även med svajig mobiltäckning -->
 <script>SKRIPT('js/lib/three.min.js')</script>
@@ -66,8 +70,8 @@
     <button id="b-pampas" onclick="valjBana('pampas')" style="background:linear-gradient(180deg,#0d47a1,#082a5e)">🌾 Pampas<br><span class="liten" style="color:#cfe0ff">Gauchos · El Lobizón</span></button>
   </div>
   <label><input type="checkbox" id="use3d" checked> 3D-figurer (stäng av om telefonen hackar)</label>
-  <button onclick="kor()" style="font-size:20px;padding:16px 34px">⚔️ ¡A PELEAR!</button>
-  <p class="liten">Håll ◀ ▶ för att gå · 👊 🦵 🦴 anfall · 🛡️ håll för att blockera · 💀 när den lyser.<br>På dator: piltangenter, A S D, Q, X, R och mellanslag.</p>
+  <button id="b-kor" onclick="kor()" style="font-size:20px;padding:16px 34px">⚔️ ¡A PELEAR!</button>
+  <p class="liten">På telefon: håll ◀ ▶ för att gå · 👊 🦵 🦴 anfall · 🛡️ håll för att blockera · 💀 när den lyser.<br>På dator: pilarna går, pil ner blockerar och pil upp greppar. Vänster musknapp slår, höger sparkar.</p>
 </div>
 
 <!-- 3. Seger -->

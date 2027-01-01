@@ -116,6 +116,7 @@ window.EliteMelee = window.EliteMelee || {};
                     this.skipAcademicFreeze();
                     return;
                 }
+                if (window.Arkad && window.Arkad.playing) return;      // under striden hör musknapparna till slagen, och bilden står stilla
                 this.webglIsDragging = true;
                 this.webglDragStartX = e.clientX;
                 this.webglDragStartY = e.clientY;

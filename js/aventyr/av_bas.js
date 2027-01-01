@@ -79,7 +79,7 @@ var CSS = [
   '#av-sikte u:nth-child(1){width:2px;height:9px;left:-1px;top:calc(-13px - var(--s,0px))}#av-sikte u:nth-child(2){width:2px;height:9px;left:-1px;top:calc(4px + var(--s,0px))}#av-sikte u:nth-child(3){width:9px;height:2px;top:-1px;left:calc(-13px - var(--s,0px))}#av-sikte u:nth-child(4){width:9px;height:2px;top:-1px;left:calc(4px + var(--s,0px))}',
   '#av-sikte.traff u{background:#ff6a4a}',
   '#av-hot{position:absolute;inset:0}',
-  '.av-pil{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0}.av-pil::before{content:"";position:absolute;left:-46px;top:calc(-1*min(30vh,30vw));width:92px;height:22px;background:radial-gradient(ellipse at 50% 100%,rgba(255,60,30,.85),transparent 70%)}',
+  '.av-pil{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0}.av-pil::before{content:"";position:absolute;left:-70px;top:calc(-1*min(32vh,34vw));width:140px;height:34px;background:radial-gradient(ellipse at 50% 100%,rgba(255,60,30,.95),transparent 70%)}.av-pil::after{content:"";position:absolute;left:-13px;top:calc(-1*min(32vh,34vw) - 4px);border:13px solid transparent;border-bottom:20px solid #ff6a4a;border-top:0;filter:drop-shadow(0 0 3px #000)}',
   '#av-replik{position:absolute;left:50%;transform:translateX(-50%);bottom:max(20px,calc(env(safe-area-inset-bottom) + 14px));width:min(620px,64vw);display:flex;gap:12px;align-items:center;background:rgba(18,13,7,.82);border:1px solid rgba(216,181,106,.5);border-radius:10px;padding:8px 14px 8px 8px;font-size:clamp(15px,1.45vw,20px);line-height:1.35;text-shadow:none;opacity:0;transition:opacity .2s}',
   '#av-replik.syns{opacity:1}#av-replik img{width:clamp(44px,5vw,70px);height:clamp(52px,6vw,84px);object-fit:cover;object-position:50% 20%;border-radius:6px;flex:none}#av-replik b{display:block;font-size:.8em;color:#f0cf84}',
   '#av-rot.pek #av-replik{bottom:max(8px,env(safe-area-inset-bottom));width:min(430px,46vw);font-size:14px;padding:6px 10px 6px 6px}',
@@ -94,11 +94,11 @@ var CSS = [
   '#av-rot button.ja{background:#4a6a2e;border-color:#93b45d}#av-rot button:hover{filter:brightness(1.15)}#av-rot button:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}',
   '#av-kort .kamp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}#av-kort .kamp button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px;font-size:15px;line-height:1.2}#av-kort .kamp img{width:46px;height:56px;object-fit:cover;object-position:50% 20%;border-radius:6px}#av-kort .kamp small{display:block;font-weight:400;color:#cdbb94;font-size:13px}',
   '#av-kort table{border-collapse:collapse;width:100%;margin:6px 0 10px}#av-kort td{padding:4px 10px 4px 0;vertical-align:top}#av-kort td:first-child{white-space:nowrap;color:#f0cf84}',
-  '#av-prat{position:absolute;left:0;right:0;bottom:0;display:none;justify-content:center;padding:0 max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));cursor:pointer;background:linear-gradient(transparent,rgba(0,0,0,.72) 45%)}',
+  '#av-prat{position:absolute;inset:0;display:none;justify-content:center;align-items:flex-end;padding:0 max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));cursor:pointer;background:linear-gradient(transparent 55%,rgba(0,0,0,.72) 82%)}',
   '#av-prat.syns{display:flex}#av-prat>div{display:flex;gap:18px;align-items:flex-end;width:min(980px,100%);padding-top:60px}',
   '#av-prat img{width:clamp(76px,11vw,168px);height:clamp(94px,14vw,212px);object-fit:cover;object-position:50% 18%;border-radius:10px;border:1px solid #b8955a;flex:none;background:#2a1f12}',
   '#av-prat .t{flex:1;padding-bottom:6px}#av-prat b{color:#f0cf84;font-size:clamp(15px,1.4vw,20px)}#av-prat p{margin:4px 0 8px;font-size:clamp(17px,2vw,29px);line-height:1.35;text-shadow:0 1px 4px #000}#av-prat small{color:#cdbb94;font-size:14px}',
-  '#av-prat .hoppa{position:absolute;right:max(16px,env(safe-area-inset-right));top:0;font-size:14px;padding:8px 12px;min-height:40px;background:rgba(40,30,18,.8)}',
+  '#av-prat .hoppa{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));font-size:14px;padding:8px 14px;min-height:44px;background:rgba(40,30,18,.8)}',
   '#av-paus{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:44px;padding:0!important;background:rgba(30,22,12,.6)!important;pointer-events:auto;z-index:3}',
   // Pekskärm
   '#av-pek{position:absolute;inset:0;display:none}#av-rot.pek #av-pek.pa{display:block}',
@@ -107,7 +107,7 @@ var CSS = [
   '#av-knappar{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:236px;height:216px;pointer-events:none}',
   '#av-knappar button{position:absolute;pointer-events:auto;border-radius:50%!important;padding:0!important;min-height:0!important;font-size:13px!important;line-height:1.1;background:rgba(58,38,18,.55)!important;border:2px solid rgba(255,236,190,.5)!important;touch-action:none}#av-knappar button.pa{background:rgba(230,170,80,.65)!important}',
   '#av-tips{position:absolute;left:50%;top:max(60px,env(safe-area-inset-top));transform:translateX(-50%);background:rgba(14,10,5,.9);border:1px solid #b8955a;border-radius:10px;padding:10px 14px;font-size:15px;display:none;pointer-events:none;text-align:center;max-width:86vw}',
-  '@media (orientation:portrait){#av-rot.pek #av-tips.vand{display:block;top:30%;animation:avut 6s forwards}@keyframes avut{0%,80%{opacity:1}100%{opacity:0;visibility:hidden}}#av-mal{max-width:70vw}#av-rot.pek #av-replik{width:92vw;bottom:44%}#av-stor{top:18%}}',
+  '@media (orientation:portrait){#av-rot.pek #av-tips.vand{display:block;top:30%;animation:avut 6s forwards}@keyframes avut{0%,80%{opacity:1}100%{opacity:0;visibility:hidden}}#av-mal{max-width:70vw}#av-rot.pek #av-replik{width:92vw;bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 118px)}#av-stor{top:18%}}',
   'body.av-pa{overflow:hidden}body.av-pa #melee-ui{position:fixed;inset:0;z-index:9500}#av-rot:not(.pek)~#ark-pad button:not(#ark-skip):not(#ark-again):not(#ark-back){display:none}'
 ].join('\n');
 var rot = null;
@@ -249,13 +249,13 @@ AV.stadaScen = function (scen) {
 // ═════════ Inmatning ═════════
 // AV.in: fram/sid −1..1, dx/dy = blickens rörelse sedan sist, ner{} = nedtryckta knappar, tryck{} = nya tryck
 var I = AV.in = { fram: 0, sid: 0, dx: 0, dy: 0, ner: {}, tryck: {}, spak: null };
-var tang = {}, KARTA = {};
-AV.TANG = { spring: ['ShiftLeft', 'ShiftRight'], skjut: ['ControlRight'], ladda: ['KeyR'], bruk: ['KeyE'], dyk: ['Space'], kniv: ['KeyF', 'KeyE'], spurt: ['ShiftLeft', 'ShiftRight'], v1: ['Digit1'], v2: ['Digit2'], v3: ['Digit3'], v4: ['Digit4'], nasta: ['KeyQ'] };
+var tang = {}, KARTA = {}, ST = window.STYR, upptryck = 0;
+AV.TANG = { spring: ['ShiftLeft', 'ShiftRight'], skjut: ['Space'], ladda: ['KeyR'], bruk: ['KeyE'], dyk: ['Space'], kniv: ['KeyF', 'KeyE', 'Enter'], spurt: ['ShiftLeft', 'ShiftRight'], v1: ['Digit1'], v2: ['Digit2'], v3: ['Digit3'], v4: ['Digit4'], nasta: ['KeyQ'] };
 Object.keys(AV.TANG).forEach(function (k) { AV.TANG[k].forEach(function (c) { (KARTA[c] = KARTA[c] || []).push(k); }); });
 function ner(k) { if (!I.ner[k]) I.tryck[k] = true; I.ner[k] = true; }
 function upp(k) { I.ner[k] = false; }
 AV.tryckt = function (k) { if (I.tryck[k]) { I.tryck[k] = false; return true; } return false; };
-AV.nollaIn = function () { tang = {}; I.ner = {}; I.tryck = {}; I.dx = I.dy = 0; I.spak = null; I.fram = I.sid = 0; };
+AV.nollaIn = function () { tang = {}; I.ner = {}; I.tryck = {}; I.dx = I.dy = 0; I.spak = null; I.fram = I.sid = 0; I.dubbel = false; };
 function spelas() { return AV.nu && !AV.iFinal && !AV.nu.egenBild && !AV.pausad && !pratar && !kortSyns(); }
 function kopplaDuk() {
   var duk = $('av-duk'), drar = false, sx = 0, sy = 0;
@@ -264,8 +264,10 @@ function kopplaDuk() {
     duk.focus();
     if (AV.nu.pekarlas && document.pointerLockElement !== duk && duk.requestPointerLock) { try { var p = duk.requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (x) {} }
     drar = true; sx = e.clientX; sy = e.clientY;
+    if (AV.nu.pekarlas && document.pointerLockElement !== duk && !AV._utanLas && !AV.PEK) return;      // klicket som fångar musen skjuter inte
     if (e.button === 0) ner(AV.nu.vanster || 'skjut'); if (e.button === 2) ner(AV.nu.hoger || 'sikta');
   });
+  document.addEventListener('pointerlockerror', function () { AV._utanLas = true; });      // webbläsaren låser inte musen: då räcker det att den rör sig över bilden
   duk.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   window.addEventListener('mouseup', function (e) { drar = false; if (!AV.nu) return; if (e.button === 0) upp(AV.nu.vanster || 'skjut'); if (e.button === 2) upp(AV.nu.hoger || 'sikta'); });
   window.addEventListener('mousemove', function (e) {
@@ -281,14 +283,18 @@ function kopplaInmatning() {
   document.addEventListener('pointerlockchange', function () { if (document.pointerLockElement && (pratar || kortSyns()) && document.exitPointerLock) { document.exitPointerLock(); return; } if (!document.pointerLockElement && spelas() && AV.nu.pekarlas && !AV.TEST) AV.paus(); });
   window.addEventListener('keydown', function (e) {
     if (!AV.aktiv || AV.iFinal) return;
-    if (pratar) { if (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowRight') { e.preventDefault(); nastaReplik(); } else if (e.code === 'Escape') { e.preventDefault(); slutaPrata(); } return; }
-    if (kortSyns()) { if (e.code === 'Escape' && AV.pausad) { e.preventDefault(); AV.fortsatt(); } return; }
+    if (ST.pausad()) return;      // sidan Kontroller ligger överst
+    if (pratar) { if (e.repeat) { e.preventDefault(); return; } if (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowRight') { e.preventDefault(); nastaReplik(); } else if (e.code === 'Escape') { e.preventDefault(); slutaPrata(); } return; }
+    if (kortSyns()) { if (e.code === 'Escape' && AV.pausad) { e.preventDefault(); AV.fortsatt(); } else if (ST.riktning(e) && ST.vandra(e, $('av-kort'))) { e.preventDefault(); e.stopPropagation(); } return; }
     if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); AV.paus(); return; }
     if (/^(Space|Arrow|Tab)/.test(e.code)) e.preventDefault();
-    if (!e.repeat) (KARTA[e.code] || []).forEach(ner);
+    if (!e.repeat) {
+      if (e.code === 'Space' && ST.val.plan) ner(AV.nu && AV.nu.hoger || 'sikta'); else (KARTA[e.code] || []).forEach(ner);
+      if (ST.riktning(e) === 'upp') { var nu = e.timeStamp; if (nu - upptryck < 330) I.dubbel = true; upptryck = nu; }      // tryck två gånger på pil upp och håll kvar: spring
+    }
     tang[e.code] = true;
   }, true);
-  window.addEventListener('keyup', function (e) { tang[e.code] = false; (KARTA[e.code] || []).forEach(upp); }, true);
+  window.addEventListener('keyup', function (e) { tang[e.code] = false; if (e.code === 'Space' && ST.val.plan) upp(AV.nu && AV.nu.hoger || 'sikta'); (KARTA[e.code] || []).forEach(upp); if (ST.riktning(e) === 'upp') I.dubbel = false; }, true);
   window.addEventListener('blur', function () { AV.nollaIn(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden && spelas() && !AV.TEST) AV.paus(); });
   window.addEventListener('resize', function () { AV.storlek(); });
@@ -303,23 +309,26 @@ function kopplaInmatning() {
 }
 AV._blick = function (el) {   // dra för att titta. Används också av skjutknappen, så att man kan sikta och skjuta med samma tumme
   var m = {};
-  el.addEventListener('pointerdown', function (e) { e.preventDefault(); m[e.pointerId] = [e.clientX, e.clientY]; try { el.setPointerCapture(e.pointerId); } catch (x) {} });
-  el.addEventListener('pointermove', function (e) { var p = m[e.pointerId]; if (!p) return; I.dx += (e.clientX - p[0]) * 2.1; I.dy += (e.clientY - p[1]) * 1.7; p[0] = e.clientX; p[1] = e.clientY; });
+  el.addEventListener('pointerdown', function (e) { e.preventDefault(); m[e.pointerId] = [e.clientX, e.clientY, performance.now(), 0]; try { el.setPointerCapture(e.pointerId); } catch (x) {} });
+  el.addEventListener('pointermove', function (e) { var p = m[e.pointerId]; if (!p) return; var nu = performance.now(), dx = e.clientX - p[0], dy = e.clientY - p[1], ms = Math.max(4, nu - p[2]), v = Math.hypot(dx, dy) / ms * 1000; p[3] += (v - p[3]) * Math.min(1, ms / 40); var snabb = 1 + 0.8 * AV.klamp((p[3] - 450) / 450, 0, 1);      // ett snabbt svep vänder mer än ett långsamt
+    I.dx += dx * 3.15 * snabb; I.dy += dy * 1.9; p[0] = e.clientX; p[1] = e.clientY; p[2] = nu; });
   ['pointerup', 'pointercancel'].forEach(function (n) { el.addEventListener(n, function (e) { delete m[e.pointerId]; }); });
 };
 // Pekknappar för momentet: [{ k:'skjut', t:'Skjut', x, y, d(iameter), blick:true }]
 AV.knappar = function (lista) {
   var b = $('av-knappar'); b.innerHTML = '';
   (lista || []).forEach(function (l) {
-    var e = document.createElement('button'); e.innerHTML = l.t; e.style.cssText = 'right:' + l.x + 'px;bottom:' + l.y + 'px;width:' + l.d + 'px;height:' + l.d + 'px';
-    e.addEventListener('pointerdown', function (ev) { ev.preventDefault(); e.classList.add('pa'); ner(l.k); try { e.setPointerCapture(ev.pointerId); } catch (x) {} });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { e.addEventListener(n, function () { e.classList.remove('pa'); upp(l.k); }); });
+    var e = document.createElement('button'); e.innerHTML = l.t; e.setAttribute('data-kn', l.k); e.setAttribute('data-snabb', ''); e.style.cssText = 'right:' + l.x + 'px;bottom:' + l.y + 'px;width:' + l.d + 'px;height:' + l.d + 'px';
+    e.addEventListener('pointerdown', function (ev) { ev.preventDefault(); if (l.vaxel) { if (I.ner[l.k]) { upp(l.k); e.classList.remove('pa'); } else { ner(l.k); e.classList.add('pa'); } return; } e.classList.add('pa'); ner(l.k); try { e.setPointerCapture(ev.pointerId); } catch (x) {} });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { e.addEventListener(n, function () { if (l.vaxel) return; e.classList.remove('pa'); upp(l.k); }); });
     e.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
     if (l.blick) AV._blick(e);
     b.appendChild(e);
   });
   $('av-pek').classList.toggle('pa', !!(lista && lista.length));
 };
+// Byter texten på en knapp (Skjut blir Hugg med macheten, och vapenknappen visar nästa vapen)
+AV.knapptext = function (k, t) { var e = $('av-knappar').querySelector('[data-kn=' + k + ']'); if (e && e.textContent !== t) e.textContent = t; };
 function lasIn() {
   if (AV._bot) { AV._bot(I); return; }
   var f = (tang.KeyW || tang.ArrowUp ? 1 : 0) - (tang.KeyS || tang.ArrowDown ? 1 : 0), s = (tang.KeyD || tang.ArrowRight ? 1 : 0) - (tang.KeyA || tang.ArrowLeft ? 1 : 0);
@@ -355,7 +364,7 @@ function repliker(dt) {
   e.classList.add('syns'); replikT = r.t; tala(r.text, true);
 }
 // Skadepil: varifrån kom det? vinkel relativt blicken (0 = framifrån)
-AV.pil = function (v) { var h = $('av-hot'), p = document.createElement('div'); p.className = 'av-pil'; p.style.transform = 'rotate(' + v + 'rad)'; h.appendChild(p); if (p.animate) p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900 }).onfinish = function () { p.remove(); }; else setTimeout(function () { p.remove(); }, 900); };
+AV.pil = function (v) { var h = $('av-hot'), p = document.createElement('div'); p.className = 'av-pil'; p.style.transform = 'rotate(' + v + 'rad)'; h.appendChild(p); if (p.animate) p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1500 }).onfinish = function () { p.remove(); }; else setTimeout(function () { p.remove(); }, 1500); };
 
 // Samtal mellan momenten. lista: [[vem, text], …]
 var pratar = null;
@@ -373,13 +382,13 @@ AV.prat = function (lista, klar) {
 };
 AV.iPrat = function () { return !!pratar; };
 function nastaReplik() {
-  if (!pratar) return;
+  if (!pratar) return; var nu = performance.now(); if (!AV.TEST && pratar.t && nu - pratar.t < 250) return; pratar.t = nu;      // ett dubbeltryck hoppar inte över en replik
   pratar.i++;
   if (pratar.i >= pratar.l.length) { slutaPrata(); return; }
   var r = pratar.l[pratar.i], v = AV.VEM[r[0]] || {}, p = $('av-prat'), im = p.querySelector('img');
   im.style.display = v.bild ? '' : 'none'; if (v.bild) im.src = ROT + v.bild;
   p.querySelector('b').textContent = v.namn || ''; p.querySelector('p').textContent = r[1];
-  p.querySelector('small').textContent = (AV.PEK ? 'Tryck för att fortsätta' : 'Mellanslag eller klick för att fortsätta') + ' (' + (pratar.i + 1) + ' av ' + pratar.l.length + ')';
+  p.querySelector('small').textContent = (AV.PEK ? 'Tryck var som helst för att fortsätta' : 'Klicka eller tryck på mellanslag för att fortsätta') + ' (' + (pratar.i + 1) + ' av ' + pratar.l.length + ')';
   if (AV.Ljud) AV.Ljud.blad();
   tala(r[1], true);
   if (AV.nu && AV.nu.replik) AV.nu.replik(r[0], pratar.i);
@@ -407,13 +416,14 @@ AV.paus = function () {
   AV.pausad = true; if (AV.Ljud) AV.Ljud.dampa(true);
   AV.kort('<h2>Paus</h2>' + AV.styrning(AV.momentId), [
     { t: 'Fortsätt', ja: 1, f: AV.fortsatt },
+    { t: 'Kontroller', f: function () { AV.pausad = false; ST.sida(function () { var e = document.getElementById('styr-lager'); if (e) e.remove(); AV.paus(); }); AV.pausad = true; } },
     { t: 'Börja om momentet', f: function () { AV.pausad = false; if (AV.Ljud) AV.Ljud.dampa(false); AV.starteMoment(AV.momentId); } },
     { t: 'Grafik: ' + KVALNAMN[R.kval], f: function () { AV.pausad = false; AV.sattKval((R.kval + 1) % 4, true); AV.paus(); } },
     { t: 'Ljud: ' + (AV.Ljud && AV.Ljud.pa ? 'på' : 'av'), f: function () { AV.pausad = false; if (AV.Ljud) AV.Ljud.vaxla(); AV.paus(); } },
     { t: 'Avbryt uppdraget', f: function () { AV.pausad = false; AV.avbryt(); } }
   ]);
 };
-AV.fortsatt = function () { AV.stangKort(); AV.pausad = false; sist = 0; if (AV.Ljud) AV.Ljud.dampa(false); if (AV.nu && AV.nu.pekarlas && !AV.PEK) { try { var p = $('av-duk').requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } };
+AV.fortsatt = function () { AV.stangKort(); AV.pausad = false; sist = 0; nedrakning = AV.TEST ? 0 : 1.35; if (AV.Ljud) AV.Ljud.dampa(false); if (AV.nu && AV.nu.pekarlas && !AV.PEK) { try { var p = $('av-duk').requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } };
 AV.sattKval = function (k, spara) {
   R.kval = k; R.skala = 1; if (spara) try { localStorage.setItem('falttag_askstenen_kval', String(k)); } catch (e) {}
   if (R.r) R.r.shadowMap.enabled = AV.spec().skugga > 0;
@@ -423,10 +433,10 @@ AV.sattKval = function (k, spara) {
 AV.styrning = function (id) {
   var t = AV.PEK ? {
     flod: [['Vänster tumme', 'simma'], ['Dyk', 'håll in, släpp för att gå upp'], ['Kniv', 'hugg, tryck snabbt när du är gripen'], ['Spurt', 'fortare, men det plaskar']],
-    skytte: [['Vänster tumme', 'gå, dra långt för att springa'], ['Höger tumme', 'titta runt'], ['Skjut', 'dra på knappen för att sikta samtidigt'], ['Vapen', 'byt vapen'], ['Ladda', 'ladda om']]
+    skytte: [['Vänster tumme', 'gå, dra långt för att springa'], ['Höger tumme', 'titta runt'], ['Skjut', 'ett tryck är ett skott. Håll kvar och dra för att sikta: då skjuter Rojas när någon är framför siktet'], ['Vänd', 'snurra ett halvt varv'], ['Sikta', 'sikta noga, tryck igen för att sluta'], ['Vapen', 'byt vapen, knappen visar nästa']]
   } : {
-    flod: [['W A S D eller pilar', 'simma'], ['Mellanslag', 'håll in för att dyka'], ['F eller vänsterklick', 'hugg med kniven, tryck snabbt när du är gripen'], ['Skift', 'spurta, men det plaskar']],
-    skytte: [['W A S D', 'gå'], ['Skift', 'spring'], ['Musen', 'titta och skjut, högerknapp för att sikta'], ['1 till 4 eller hjulet', 'byt vapen'], ['R', 'ladda om']]
+    flod: [['Pilarna', 'simma'], [ST.ikon('v') + ' Vänster musknapp', 'hugg med kniven, snabbt när du är gripen'], [ST.ikon('h') + ' Höger musknapp', 'håll in för att dyka'], ['Pil upp två gånger', 'håll kvar för att spurta, men det plaskar']],
+    skytte: [['Pilarna', 'gå, pil upp två gånger för att springa'], ['Musen', 'titta och vänd dig om'], [ST.ikon('v') + ' Vänster musknapp', 'skjut med vapnet i handen'], [ST.ikon('h') + ' Höger musknapp', 'håll in för att sikta noga'], [ST.ikon('r') + ' Hjulet', 'byt vapen']]
   };
   var l = t[id === 'flod' ? 'flod' : 'skytte'];
   return '<table>' + l.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>';
@@ -522,14 +532,15 @@ AV.stat = function () { return stat; };
 AV.lage = function () { return opt || {}; };
 
 // ═════════ Klockan ═════════
-var igang = false, sist = 0, medel = 16, langsamt = 0;
+var nedrakning = 0, igang = false, sist = 0, medel = 16, langsamt = 0;
 function steg(dt) {
   if (!AV.nu) return;
   AV.tid += dt;
   if (AV.pausad) return;
+  if (nedrakning > 0) { nedrakning -= dt; I.dx = I.dy = 0; I.tryck = {}; var e3 = $('av-stor'), n3 = String(Math.ceil(nedrakning / 0.45)); if (nedrakning <= 0) { e3.classList.remove('syns'); storT = 0; } else { if (e3.textContent !== n3) e3.textContent = n3; e3.classList.add('syns'); } return; }      // 3, 2, 1 efter en paus
   repliker(dt);
   if (kortSyns()) { if (AV.nu.stilla) AV.nu.stilla(dt); return; }
-  if (!pratar) { lasIn(); stat.tid += dt; } else { I.fram = I.sid = I.dx = I.dy = 0; }
+  if (!pratar) { lasIn(); stat.tid += dt; I.dx *= ST.val.titta; I.dy *= ST.val.titta * (ST.val.omvand ? -1 : 1); } else { I.fram = I.sid = I.dx = I.dy = 0; }
   AV.nu.steg(dt, !!pratar);
   I.dx = I.dy = 0; I.tryck = {}; I.hjul = 0;
 }
