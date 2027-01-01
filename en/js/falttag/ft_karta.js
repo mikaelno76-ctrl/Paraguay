@@ -180,6 +180,7 @@ K.mala = function (G, skala) {
     if (t2.id === 'pueblo') { for (k = 0; k < 5; k++) { a = k * 1.26 + 0.4; d = R * (0.36 + rnd() * 0.2); sak.push({ y: y2 + Math.sin(a) * d * 0.8, f: 'hus', x: x2 + Math.cos(a) * d, v: rnd() }); } sak.push({ y: y2 - 2, f: 'kapell', x: x2 }); }
   });
   G.mal.forEach(function (m) { if (m.egen) [[-11, -5], [8, -8], [0, 4]].forEach(function (p) { sak.push({ y: K.cy(m.q, m.r) + p[1], f: 'vagn', x: K.cx(m.q) + p[0] }); }); });      // ammunitionsvagnarna
+  (G.ras || []).forEach(function (p) { sak.push({ y: K.cy(p[0], p[1]), f: 'broras', x: K.cx(p[0]) }); });
   // skyttegravar och skansar före träden
   varje(function (q2, r2, t2, x2, y2) {
     if (!t2.works) return;
@@ -218,6 +219,11 @@ K.mala = function (G, skala) {
       c.fillStyle = '#f1e8d0'; c.beginPath(); c.moveTo(x2 - 5, y2 + 1); c.lineTo(x2 - 0.5, y2 - 6); c.lineTo(x2 + 1, y2 + 1); c.fill();
       c.fillStyle = '#c4b792'; c.beginPath(); c.moveTo(x2 + 1, y2 + 1); c.lineTo(x2 - 0.5, y2 - 6); c.lineTo(x2 + 5.5, y2 + 0.4); c.fill();
       c.strokeStyle = 'rgba(60,48,28,0.7)'; c.lineWidth = 0.5; c.beginPath(); c.moveTo(x2 - 5, y2 + 1); c.lineTo(x2 - 0.5, y2 - 6); c.lineTo(x2 + 5.5, y2 + 0.4); c.stroke();
+    } else if (s.f === 'broras') {      // en sprängd bro: landfästena står, mittspannet ligger i vattnet
+      c.fillStyle = 'rgba(30,22,12,0.35)'; ellips(x2 + 2, y2 - R * 0.55, 8, 3); ellips(x2 + 2, y2 + R * 0.72, 8, 3);
+      [[-R * 0.95, -R * 0.42], [R * 0.45, R * 0.95]].forEach(function (d) { c.fillStyle = '#8a6a42'; c.fillRect(x2 - 5.5, y2 + d[0], 11, d[1] - d[0]); c.strokeStyle = '#4a3420'; c.lineWidth = 0.7; for (k = d[0] + 2; k < d[1]; k += 3.2) linje(x2 - 5.5, y2 + k, x2 + 5.5, y2 + k); });
+      c.strokeStyle = '#2a1e12'; c.lineWidth = 1.8; [[-5, -R * 0.42, -7, -R * 0.28], [0, -R * 0.42, 1, -R * 0.22], [5, -R * 0.42, 6, -R * 0.3], [-5, R * 0.45, -6, R * 0.3], [1, R * 0.45, 0, R * 0.26], [5, R * 0.45, 7, R * 0.32]].forEach(function (d) { linje(x2 + d[0], y2 + d[1], x2 + d[2], y2 + d[3]); });
+      c.strokeStyle = '#6b4f2e'; c.lineWidth = 2.2; linje(x2 - 9, y2 + 2, x2 + 1, y2 - 3); linje(x2 + 2, y2 + 4, x2 + 11, y2 + 1); linje(x2 - 3, y2 + 6, x2 + 4, y2 + 7); c.strokeStyle = 'rgba(236,246,248,0.7)'; c.lineWidth = 0.7; linje(x2 - 12, y2 + 4, x2 - 6, y2 + 4.6); linje(x2 + 8, y2 + 5, x2 + 14, y2 + 4.4);
     } else if (s.f === 'vagn') {      // en carreta: två höga hjul och ett tak av hudar
       c.fillStyle = 'rgba(30,24,12,0.35)'; ellips(x2 + 2, y2 + 4, 9, 2.6);
       c.strokeStyle = '#5a4126'; c.lineWidth = 1.2; linje(x2 - 13, y2 + 2.4, x2 - 5, y2); c.fillStyle = '#7a5a34'; c.fillRect(x2 - 6, y2 - 2, 12, 3);
@@ -239,7 +245,7 @@ K.mala = function (G, skala) {
   varje(function (q2, r2, t2, x2, y2) { K.hex(c, x2, y2, R); }); c.stroke();
   // 11. ortnamn
   c.textAlign = 'center'; c.textBaseline = 'middle';
-  var etik = (G.scen.etiketter || []).slice();
+  var etik = (G.etiketter || G.scen.etiketter || []).slice();
   G.mal.forEach(function (m) { if (!etik.some(function (e) { return e[0] === m.q && e[1] === m.r; })) etik.push([m.q, m.r, m.namn]); });
   etik.forEach(function (e) {
     var x2 = K.cx(e[0]), y2 = K.cy(e[0], e[1]), stil = e[3] || 0, txt = e[2];

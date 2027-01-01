@@ -99,7 +99,7 @@ UI.starta = function (id) {
   var dk = puls();
   var kb = FT.KrigUI ? FT.KrigUI.bonus(id) : 0;   // läget i kriget ger fler eller färre prestige
   var an = !ov && FT.KrigUI && FT.KrigUI.slagAndring ? FT.KrigUI.slagAndring(id) : {};      // det du har ändrat i kriget: fiender som fattas och egna som kommer till
-  G = FT.nytt(sc, { niva: ov ? 0 : spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, evak: !ov && !!(FT.KrigUI && FT.KrigUI.evak && FT.KrigUI.evak()), bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null, bort: an.bort, till: an.till, senare: an.senare, strand: an.strand });
+  G = FT.nytt(sc, { niva: ov ? 0 : spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, evak: !ov && !!(FT.KrigUI && FT.KrigUI.evak && FT.KrigUI.evak()), bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null, bort: an.bort, till: an.till, senare: an.senare, strand: an.strand, terr: an.terr });
   if (sc.kolonner && FT.Kol) FT.Kol.borja(G, { forsk: FT.KolUI ? FT.KolUI.forsk() : {}, traning: spar.traning || {} });      // slag i kolonnskala (ft_kolonn.js): forskning, träning, gravar och förtruppens rapport
   if (!ov && window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal(spar.res[id] ? 'slag_omspel' : 'slag_start'); if (spar.niva === 2) Pulsen.signal('niva_svar'); }
   sel = null; rv = null; mal = []; sikte = null; info = null; fx = []; las = false; slutTryck = 0;
@@ -247,13 +247,13 @@ var HAND = {
   forst: async function (e) {
     if (e.evak) baner('');      // motståndarens drag är över, och skylten skulle täcka texten
     var ft = (G.scen.forst_trupper || []).filter(function (f) { return f.text === e.text; })[0];
-    toast(e.text, ft ? 3600 : 4200); L.signal();      // utan röst som läser får texten stå längre
-    if (FT.Tal) { if (ft) FT.Tal.spela('forst_' + G.scen.id + '_' + ft.tur, { avbryt: true }); }
+    toast(e.text, e.lang ? 6500 : ft ? 3600 : 4200); L.signal();      // utan röst som läser får texten stå längre
+    if (FT.Tal) { if (e.tal) FT.Tal.spela(e.tal, { avbryt: true }); else if (ft) FT.Tal.spela('forst_' + G.scen.id + '_' + ft.tur, { avbryt: true }); }
     var forsta = FT.enhet(G, e.ids[0]), egenM = e.visa && G.mal.filter(function (m) { return m.id === e.visa; })[0]; e.ids.forEach(function (id) { var u = FT.enhet(G, id); synka(u); u.va = 0; });
     if (egenM) { await kameraTill(K.cx(egenM.q), K.cy(egenM.q, egenM.r)); fx.push({ t: 'ring', x: K.cx(egenM.q), y: K.cy(egenM.q, egenM.r), t0: tid, dur: 1400 }); }      // det gäller ett mål: visa var det ligger
     else if (forsta && (forsta.sida === G.spelare || forsta.synlig)) await kameraTill(forsta.vx, forsta.vy);
     await tween(600, function (k) { e.ids.forEach(function (id) { FT.enhet(G, id).va = k; }); });
-    await vanta(ft ? 500 : 3200);
+    await vanta(e.lang ? 5200 : ft ? 500 : 3200);
   },
   fyll: async function (e) { var u = FT.enhet(G, e.id); if (u.sida === G.spelare) { tal(u, 'ammunition +' + e.n, '#bfe8ff'); L.klick(); await vanta(160); } },
   forstark: async function (e) { var u = FT.enhet(G, e.id); u.vs = u.str; if (u.sida === G.spelare || u.synlig) { tal(u, 'reinforced +' + e.n, '#b6ffb0'); L.klick(); await vanta(160); } },
@@ -372,7 +372,7 @@ function skotthall(q, r) { return G.enh.filter(function (e) { return e.alive && 
 function hud() {
   if (!G) return;
   var sc = G.scen, P = G.spelare, minTur = G.sida === P && !G.over, egetMal = G.mal.filter(function (m) { return m.egen; })[0];
-  $('t-namn').textContent = sc.namn; $('t-tur').textContent = 'Turn ' + G.tur + '/' + sc.turer + (G.vader === 'regn' ? ' · rain' : G.lera ? ' · mud' : '');
+  $('t-namn').textContent = sc.namn; $('t-tur').textContent = 'Turn ' + G.tur + '/' + sc.turer + (G.vader === 'regn' ? ' · rain' : G.lera ? ' · mud' : '') + (G.glod && G.glod.namn && G.tur <= G.glod.till ? ' · ' + G.glod.namn : '');
   $('t-mal').textContent = sc.malText ? sc.malText(G) : '⚑ ' + G.mal.filter(function (m) { return !m.egen && m.agare === P; }).length + '/' + G.mal.filter(function (m) { return !m.egen; }).length + (egetMal ? ' · ' + (egetMal.agare === P ? egetMal.egen.hall : egetMal.egen.taget) : '');
   $('t-pre').textContent = '★ ' + G.prestige[P];
   var u = sel || (info && info.u), pc = $('p-bild').getContext('2d'); pc.clearRect(0, 0, 112, 96);

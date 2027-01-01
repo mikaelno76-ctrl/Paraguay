@@ -109,6 +109,10 @@ FT.nytt = function (scen, opt) {
     for (q = 0; q < W; q++) { var ch = scen.karta[r][q]; if (!FT.TERR[ch]) throw new Error(scen.id + ': signo de terreno desconocido "' + ch + '" en ' + q + ',' + r); G.terr.push(ch); G.vag.push(0); G.at.push(null); }
   }
   (scen.vagar || []).forEach(function (v) { v.forEach(function (p) { G.vag[p[1] * W + p[0]] = 1; }); });
+  // Terräng som kriget har ändrat (bron vid Ytororó som sprängdes): [kolumn, rad, tecken, nytt namn på kartan]
+  G.etiketter = (scen.etiketter || []).slice();
+  G.ras = [];      // broar som inte finns längre: kartan ritar resterna
+  (opt.terr || []).forEach(function (p) { var i = p[1] * W + p[0]; if (FT.TERR[G.terr[i]].bro && !FT.TERR[p[2]].bro) G.ras.push([p[0], p[1]]); G.terr[i] = p[2]; if (!FT.TERR[p[2]].bro) G.vag[i] = 0; if (p[3]) G.etiketter = G.etiketter.map(function (e) { return e[0] === p[0] && e[1] === p[1] ? [e[0], e[1], p[3]] : e; }); });
   // Ett eget mål (egen: { ammo, hall, taget, kort, slut }) är spelarens från början och räknas inte bland dem som ska tas. Tappas det kan segern inte
   // bli lysande, och med ammo går det inte att fylla på ammunition. Orden till skärmen står i målet.
   (scen.mal || []).forEach(function (m, i) { G.mal.push({ id: m.id || ('m' + i), q: m.q, r: m.r, namn: m.namn, agare: m.agare, v: m.v || 20, tagen: false, forst: m.agare, egen: m.egen || null }); });
@@ -287,6 +291,7 @@ function anfall(G, X, Y, k) {   // X skjuter på Y
   }
   if (k.d > 1) { v -= (k.tY.cover || 0); if (!land(X) && k.tY.works) v -= 2; }
   if (k.bakhall) v += 3;
+  if (G.glod && G.glod.sida === X.sida && G.tur <= G.glod.till && !k.svar && !k.stod) v += G.glod.v;
   if (G.mot && X.sida !== G.spelare && G.mot.fiende) v += Math.round(G.mot.fiende * 0.4);   // fiendens motivation (budet om vattnet): −5 ger −2
   return v;
 }
@@ -491,7 +496,8 @@ FT.slutaTur = function (G) {
     if (f.tur !== G.tur || f.sida !== nasta || G.forstKlar[i]) return;
     G.forstKlar[i] = true;
     var ids = f.enheter.filter(function (s2) { return (G.senare || []).indexOf(f) >= 0 || G.bort.indexOf(s2[1]) < 0; }).map(function (s2) { return FT.nyEnhet(G, s2).id; });
-    ev.push({ t: 'forst', sida: nasta, text: f.text, ids: ids, visa: f.visa });
+    if (f.glod) G.glod = { sida: nasta, till: G.tur + f.glod.turer - 1, v: f.glod.v, namn: f.glod.namn };      // någon leder anfallet själv: hårdare stötar i några turer
+    ev.push({ t: 'forst', sida: nasta, text: f.text, ids: ids, visa: f.visa, lang: !!f.glod, tal: f.tal });
   });
   var fa = G.scen.farja;      // färjorna: varannan tur kommer en bataljon till, så länge landningsplatsen hålls och inget av spelarens fartyg ligger i vägen
   if (fa && nasta === fa.sida && G.tur >= fa.fran && (G.tur - fa.fran) % 2 === 0 && fa.enheter[(G.tur - fa.fran) / 2] && G.mal.some(function (m) { return m.id === fa.mal && m.agare === fa.sida; })) {
