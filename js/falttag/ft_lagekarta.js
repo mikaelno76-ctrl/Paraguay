@@ -221,7 +221,7 @@ L.FAS = {
     styrkor: [
       T('br_flotta', 'br', 'F', -58.905, -27.555, 'Barroso', 'Barrosos eskader: nio ångare för ankar vid Riachuelos mynning.'),
       T('py_flotta', 'py', 'F', -58.6, -27.16, 'Meza', 'Kommendör Meza går nerför floden i natt med ångarna och kanonpråmarna.'),
-      T('py_bat', 'py', 'B', -58.85, -27.6, 'Bruguez', 'Major Bruguez har dragit fram kanoner till strandbrinken vid Riachuelo.'),
+      T('py_bat', 'py', 'B', -58.85, -27.6, 'Bruguez', 'Bruguez har dragit fram kanoner till strandbrinken vid Riachuelo.'),
       T('py_arme', 'py', 'A', -59.2, -29.0, 'Robles', 'Robles står långt söderut med sydarmén, vid Goya.'),
       T('py_hum', 'py', 'B', -58.515, -27.07, 'Humaitá', 'Fästningen Humaitá, där armén och flottan har sin bas.'),
       T('py_ost', 'py', 'A', -56.0, -28.6, 'Estigarribia', 'Estigarribia går över floden Uruguay vid São Borja.'),

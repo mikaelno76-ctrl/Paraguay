@@ -104,7 +104,8 @@ function avgor(grad, spelad) {
   mellanEfter(nod, grad);
   rita(); upp();
   if (S.slut) setTimeout(function () { U.visaSlut(); }, TEST ? 0 : 500);
-  else if (!mellan) setTimeout(knacka, TEST ? 0 : 500, true);
+  else if (mellan) setTimeout(mellanTal, 500);      // berättaren läser, om raderna är inspelade
+  else setTimeout(knacka, TEST ? 0 : 500, true);
 }
 // Ett spelat moment rapporterar sitt betyg (anropas från ft_ui.js, marschen och sjöslaget)
 U.rapport = function (id, grad) { var ok = K.rapport(S, id, grad); if (ok) spara(); return ok; };
