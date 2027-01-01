@@ -337,11 +337,12 @@ function hud() {
   $('t-mal').textContent = sc.malText ? sc.malText(G) : '⚑ ' + G.mal.filter(function (m) { return m.agare === P; }).length + '/' + G.mal.length;
   $('t-pre').textContent = '★ ' + G.prestige[P];
   var u = sel || (info && info.u), pc = $('p-bild').getContext('2d'); pc.clearRect(0, 0, 112, 96);
+  $('p-rad').classList.remove('kol');
   if (u) {
     pc.drawImage(E.bild(u.T.bild, u.nat, u.T), 0, 0, 112, 96);
     $('p-namn').textContent = u.namn + ' · ' + (window.SPRAK === 'es' ? u.T.namn + ' · ' + FT.NAT[u.nat].namn : FT.NAT[u.nat].namn + 's ' + u.T.namn.toLowerCase());
     $('p-rad').textContent = 'Styrka ' + u.str + ' · Ammunition ' + u.ammo + '/' + u.T.ammo + ' · Skans ' + u.ent + ' · Erfarenhet ' + (FT.stj(u) ? '★★★★★'.slice(0, FT.stj(u)) : '–');
-    if (u.delar && FT.KolUI) $('p-rad').textContent = FT.KolUI.rad(G, u);
+    if (u.delar && FT.KolUI) { $('p-rad').textContent = FT.KolUI.rad(G, u); $('p-rad').classList.add('kol'); }      // kolonnens rad får gå över två rader
     var st = u.T.text;
     if (u.sida === P && minTur) {
       if (sikte) { var a = Math.round(sikte.est.aF), d = Math.round(sikte.est.dF); st = 'Anfall mot ' + sikte.e.namn + ': du förlorar ungefär ' + a + ', fienden ' + d + (sikte.est.dS >= 1 ? ' (och ' + Math.round(sikte.est.dS) + ' trycks ner)' : '') + (minislag(u, sikte.e) ? '. Tryck igen för anfallsplanen.' : narbildPa() && FT.Drabb.galler(G, u, sikte.e) ? '. Tryck igen: striden visas i närbild.' : '. Tryck igen för att anfalla.'); }
@@ -351,6 +352,7 @@ function hud() {
       else if (!u.moved && u.T.mov) st = (u.T.stilla ? 'Kan flytta eller skjuta, inte båda. ' : '') + 'Ljusa rutor: dit du kan gå.';
       else if (!u.T.mov) st = u.T.text;
       else st = 'Har flyttat. Ingen fiende inom räckhåll.';
+      if (!sikte && u.delar && FT.KolUI) st = FT.KolUI.status(G, u) || st;      // kolonnen: ammunitionen är slut
     }
     $('p-status').textContent = st;
   } else if (info) {

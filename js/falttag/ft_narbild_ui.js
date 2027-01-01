@@ -310,7 +310,7 @@ async function visa(S, h) {
     var ids = allaAnf(S).filter(function (id) { var p = delI(S, id); return p && !p.utanfor && !ute(p); });
     ids.forEach(function (id) { var g = N.grupper[id]; if (g && g.x < NARA - 4 && !S.motchock) N.flytta(id, NARA + (g.kl === 'cav' ? -4 : 0), 380, g.kl === 'cav' ? 'galopp' : 'sprang'); });
     await N.vanta(400); N.strid(ids.concat([D.id]), true);
-    sag(kav || D.T.kl === 'cav' ? 'Sabel mot bajonett. Hästar och folk om varandra.' : 'Handgemäng med bajonett och kolv.');
+    sag(kav && D.T.kl === 'cav' ? 'Sabel mot sabel. Ryttare och hästar om varandra.' : kav || D.T.kl === 'cav' ? 'Sabel mot bajonett. Hästar och folk om varandra.' : 'Handgemäng med bajonett och kolv.');
     await N.vanta(h.hart ? 1900 : 1100);
     S.an.forEach(function (p) { var s = strI(h, p.id); if (s != null) N.styrka(p.id, s); }); foStyrka(S, h);
     if (h.fa) N.siffra(A.id, h.fa, '#ff8a7a'); if (h.fd) N.siffra(D.id, h.fd);

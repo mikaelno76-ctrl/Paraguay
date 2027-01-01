@@ -2,6 +2,7 @@
 
    FT.KolUI.plan(G, A, D)   anfallsplanen: vad varje del av kolonnen ska göra. Löfte om planen, eller null om spelaren ångrar sig.
    FT.KolUI.rad(G, u)       raden i panelen: kolonnens delar, eller det som är känt om en fiende
+   FT.KolUI.status(G, u)    en rad om den egna kolonnen när något hindrar den (ammunitionen är slut), annars null
    FT.KolUI.brief(sc)       genomgången före slaget: forskningen som märks här, med knappar för att prova med och utan
    FT.KolUI.rapport(G)      förtruppens rapport när slaget börjar
    FT.KolUI.karta(c, G, t)  det som ritas på slagkartan: kända gravar och förband som förtruppen har sett
@@ -72,8 +73,13 @@ function pip(p, okand) {
 function delText(p) { return p.namn + ' ' + p.str + (p.T.kl === 'art' ? ' (' + p.ammo + ' skott)' : ''); }
 KU.rad = function (G, u) {
   var d = Kol.delar(u).filter(function (p) { return p.str > 0; });
-  if (u.sida === G.spelare || u.kand) return d.map(delText).join(' · ') + ' · Skans ' + u.ent + (Kol.steg(u.tr) ? ' · Tränad: ' + tranText(u.tr) : '');
+  if (u.sida === G.spelare || u.kand) return d.map(delText).join(' · ') + ' · Ammunition ' + u.ammo + '/' + u.T.ammo + ' · Skans ' + u.ent + (Kol.steg(u.tr) ? ' · Tränad: ' + tranText(u.tr) : '');
   var f = Kol.fram(u); return (f ? f.namn + ' ungefär ' + f.str : '') + ' · Bakom linjen: okänt · Skans ' + u.ent;
+};
+// Det spelaren behöver veta om sin egen kolonn just nu, om det inte redan syns. null = inget att tillägga.
+KU.status = function (G, u) {
+  if (!u.delar || u.sida !== G.spelare || u.fired || u.ammo > 0) return null;
+  return FT.kanFyllaPa(G, u) ? 'Ammunitionen är slut. Fyll på innan kolonnen kan anfalla.' : 'Ammunitionen är slut. Kolonnen kan fylla på nästa tur, om den står still.';
 };
 function tranText(tr) { return Kol.OMRADEN.filter(function (k) { return tr && tr[k]; }).map(function (k) { return OMRADE[k][0].toLowerCase() + (tr[k] > 1 ? ' ×2' : ''); }).join(', '); }
 
@@ -93,6 +99,7 @@ KU.plan = function (G, A, D) {
   var el = $('kp'); if (!el) { el = document.createElement('div'); el.id = 'kp'; document.body.appendChild(el); }
   var plan = Kol.plan0(G, A, D, false), roller = Kol.roller(G, A, D), huvud = Kol.huvud(A), grannar = Kol.grannar(G, A, D), tD = FT.terr(G, D.q, D.r), gv = gravVet(G, D), hopp = !!(G.kolForsk && G.kolForsk.hinderritt);
   if (gv === 'trolig' && !hopp) roller.forEach(function (r) { if (plan.roller[r.del.id] === 'flank') plan.roller[r.del.id] = 'jakt'; });      // förtruppen tror att det ligger en grav där: förslaget är att hålla rytteriet
+  var fro = ((G.tur * 7919) ^ (A.id * 104729) ^ (D.id * 1299709) ^ (A.str * 31 + D.str * 17)) >>> 0;      // samma frö så länge kortet är öppet: samma plan visar samma tal, och två planer jämförs på lika villkor
   return new Promise(function (klar) {
     function fiende() {
       var d = Kol.delar(D).filter(function (p) { return p.str > 0; }), f = Kol.fram(D), t = tD.namn + ' · Skans ' + D.ent;
@@ -108,15 +115,16 @@ KU.plan = function (G, A, D) {
           r.val.map(function (x) { return '<button data-d="' + p.id + '" data-v="' + x + '"' + (x === v ? ' class="pa"' : '') + '>' + esc(x === 'eld' && p.T.raket ? 'Förbered med raketer' : ROLL[x || 'av'][0]) + '</button>'; }).join('') + '</div></div>';
       });
       grannar.forEach(function (n, i) {
-        var pa = plan.med.indexOf(n) >= 0, nh = Kol.huvud(n);
-        h += '<div class="del"><div class="n">' + esc(n.namn) + ' står intill<small>' + (pa ? 'Går med: ' + esc(nh.namn) + ' som ' + (nh.T.kl === 'cav' && huvud.T.kl !== 'cav' ? 'flankstyrka' : 'andra våg') + '. Har sedan gjort sitt för turen' : 'Kan gå med i ett gemensamt anfall') + '</small></div><div class="val"><button data-g="' + i + '"' + (pa ? ' class="pa"' : '') + '>' + (pa ? '✓ Går med' : '+ Gå med') + '</button></div></div>';
+        var pa = plan.med.indexOf(n) >= 0, nh = Kol.huvud(n), nart = Kol.delar(n).some(function (p) { return p.T.kl === 'art' && p.str > 0 && p.ammo > 0; });
+        h += '<div class="del"><div class="n">' + esc(n.namn) + ' står intill<small>' + (pa ? 'Går med: ' + esc(nh.namn) + ' som ' + (nh.T.kl === 'cav' && huvud.T.kl !== 'cav' ? 'flankstyrka' : 'andra våg') + (nart ? '. Dess artilleri förbereder anfallet' : '') + '. Har sedan gjort sitt för turen' : 'Kan gå med i ett gemensamt anfall') + '</small></div><div class="val"><button data-g="' + i + '"' + (pa ? ' class="pa"' : '') + '>' + (pa ? '✓ Går med' : '+ Gå med') + '</button></div></div>';
       });
       h += '</div>';
       var flank = roller.some(function (r) { return plan.roller[r.del.id] === 'flank'; }) || huvud.T.kl === 'cav';
       if (gv === 'kand') h += '<div class="vet' + (flank && !hopp ? ' varn' : '') + '">En grav ligger framför dem. ' + (hopp ? 'Rytteriet har lärt sig hinderritt och tar den i språnget.' : 'Rytteri kommer inte över den, och fotfolk tappar farten.') + '</div>';
       else if (gv === 'trolig') h += '<div class="vet' + (flank && !hopp ? ' varn' : '') + '">Förtruppen såg uppkastad jord här. Kanske en grav. ' + (hopp ? 'Rytteriet har lärt sig hinderritt.' : 'I så fall stannar rytteriet vid kanten.') + '</div>';
       if (!roller.some(function (r) { return r.val.indexOf('flank') >= 0; }) && huvud.T.kl !== 'cav' && roller.some(function (r) { return r.del.T.kl === 'cav'; })) h += '<div class="vet">Rytteriet kommer inte åt dem här: ' + (tD.works ? 'de står bakom en vall' : tD.bog ? 'marken är sank' : 'terrängen är för sluten') + '.</div>';
-      var u = Kol.utsikt(G, A, D, plan, 50);
+      if (huvud.T.kl === 'cav' && Kol.fram(D).T.kl !== 'cav' && (tD.works || tD.bog || tD.close || D.ent >= 2)) h += '<div class="vet varn">Rytteriet går främst, men chocken går förlorad här: ' + (tD.works ? 'de står bakom en vall' : tD.bog ? 'marken är sank' : tD.close ? 'terrängen är för sluten' : 'de har grävt ner sig') + '.</div>';
+      var u = Kol.utsikt(G, A, D, plan, 50, { fro: fro });
       h += '<div class="utsikt">Väntat: vi ' + tal(u.aF) + ' · de ' + tal(u.dF) + ' · ' + Math.round(u.viker * 100) + ' % att de viker<small>' + (D.kand ? 'Räknat på det vi vet om dem.' : 'Räknat utan det som kan stå bakom linjen.') + '</small></div>';
       h += '<div class="knappar"><button data-k="av">Avbryt</button><button data-k="ga" class="ga">Till anfall ›</button></div></div>';
       el.innerHTML = h;
@@ -171,9 +179,9 @@ KU.brief = function (sc) {
 // ═════════ Förtruppens rapport ═════════
 function vidRuta(G, q, r) { var u = G.at[r * G.W + q]; return u ? u.namn : FT.terr(G, q, r).namn; }
 KU.rapportRader = function (G) {
-  var R = G.rapport, ut = []; if (!R) return ut;
+  var R = G.rapport, ut = [], hopp = !!(G.kolForsk && G.kolForsk.hinderritt); if (!R) return ut;
   ut.push(R.tagna ? 'Två av karlarna kom inte tillbaka, och rapporten är tunnare än den borde vara.' : 'Alla kom tillbaka före gryningen.');
-  R.gravar.forEach(function (g) { ut.push(g.saker ? 'En grav i det höga gräset framför ' + vidRuta(G, g.q, g.r) + '. Den är för bred för en häst.' : 'Uppkastad jord framför ' + vidRuta(G, g.q, g.r) + '. Kanske en grav. De kom inte nära nog för att se.'); });
+  R.gravar.forEach(function (g) { ut.push(g.saker ? 'En grav i det höga gräset framför ' + vidRuta(G, g.q, g.r) + (hopp ? '. Den är bred, men våra hästar har lärt sig att ta en sådan i språnget.' : '. Den är för bred för en häst.') : 'Uppkastad jord framför ' + vidRuta(G, g.q, g.r) + '. Kanske en grav. De kom inte nära nog för att se.'); });
   if (!R.gravar.length) ut.push('De såg ingen grav någonstans.');
   ut.push('De räknade till ' + R.sedda.length + ' förband, och de står inritade på kartan där de stod i natt.' + (R.kanda ? ' För ' + R.kanda + ' av dem vet vi vad som står bakom linjen.' : ''));
   return ut;

@@ -89,6 +89,8 @@ var ALLT = { inf: 'vag', cav: 'flank', art: 'eld' }, FORS = { inf: 'reserv', cav
   koll('en okänd grav och en okänd täcktrupp finns inte i utsikten, men i verkligheten', vet.viker > sant.viker + 0.25 && sant.aF > vet.aF + 1, 'tror ' + Math.round(vet.viker * 100) + ' %, blir ' + Math.round(sant.viker * 100) + ' %');
   D.kand = true; G.gravar['6,3'].kand = true; var vet2 = Kol.utsikt(G, A, D, plan(G, A, D, ALLT), 200);
   koll('när graven och täcktruppen är kända stämmer utsikten', Math.abs(vet2.viker - sant.viker) < 0.15, Math.round(vet2.viker * 100) + ' % mot ' + Math.round(sant.viker * 100) + ' %');
+  var pl = plan(G, A, D, ALLT), fore2 = bild(), f1 = Kol.utsikt(G, A, D, pl, 50, { fro: 4711 }), mellan = Kol.utsikt(G, A, D, plan(G, A, D, FORS), 50, { fro: 4711 }), f2 = Kol.utsikt(G, A, D, pl, 50, { fro: 4711 });
+  koll('samma plan visar samma utsikt varje gång, och en annan plan visar en annan', JSON.stringify(f1) === JSON.stringify(f2) && JSON.stringify(f1) !== JSON.stringify(mellan) && bild() === fore2, 'vi ' + f1.aF.toFixed(1) + ' de ' + f1.dF.toFixed(1));
 })();
 
 // ── 6. Graven och hinderritten ──
@@ -174,6 +176,20 @@ var ALLT = { inf: 'vag', cav: 'flank', art: 'eld' }, FORS = { inf: 'reserv', cav
   koll('en reserv som har satts in står inte till buds en gång till samma tur', okBunden);
 })();
 
+// ── 8b. Reserven har gått upp i linjen och håller den, fast linjens egen del är förbrukad: förbandet står kvar ──
+// (Fallet är sällsynt i spel, ungefär ett minislag på femhundra, så det ställs upp för hand: eld tar fyra av linjens fem, reserven på fem går in,
+//  och handgemänget tar fyra till. Linjens del är slut, reserven har två kvar, och anfallet är avslaget.)
+(function () {
+  var G = nytt(5, { kand: true }), A = u(G, 'Marcó'), D = u(G, 'Sampaio'); stall(G, A, 5, 3);
+  D.delar[0].str = 5; D.delar[1].str = 5; Kol.synk(D);
+  var S = Kol.ny(G, A, D, plan(G, A, D, FORS), {}); Kol.oppna(S);
+  var ratt = S.fo && S.fres && S.kol.fd.fram === D.delar[0] && S.fres.u === D.delar[1] && S.fo.str === 5 && S.fres.str === 5;
+  S.fo.F0 = 4; S.fo.F = 8; S.fo.str = 2; S.fres.ihop = true; S.fres.fore = 1; S.an[0].F = 2; S.an[0].str -= 2; S.lage = 'slut';
+  S.slut = { retratt: false, kontakt: true, avbrot: false, hart: true, vinner: 'd', utplanad: false, instangd: false, gerSig: false };
+  var ev = Kol.verkstall(S)[0];
+  koll('den sammanslagna linjen höll: försvararen står kvar, med reserven som ny linje', ratt && !ev.retratt && D.alive && D.q === 5 && D.r === 4 && D.delar[0].str === 0 && D.delar[1].str === 2 && Kol.fram(D) === D.delar[1], 'delar ' + D.delar.map(function (p) { return p.str; }).join(','));
+})();
+
 // ── 9. Förföljelsen ──
 (function () {
   var erbjuds = 0, mer = 0, lika = 0, kan = 0, N = 120;
@@ -221,13 +237,16 @@ var ALLT = { inf: 'vag', cav: 'flank', art: 'eld' }, FORS = { inf: 'reserv', cav
 
 // ── 12. Hela slaget, datorn mot datorn ──
 (function () {
-  var ok = true, slut = 0, strider = 0, fjarr = 0, grad = {}, N = 14, evak = 0;
+  var ok = true, slut = 0, strider = 0, fjarr = 0, grad = {}, N = 14, evak = 0, okHoll = true, mini = 0;
   for (var seed = 1; seed <= N; seed++) {
     var G = FT.nytt(SC, { seed: seed * 31, spelare: 'py', niva: seed % 3, evak: true }); Kol.borja(G, { forsk: { hinderritt: seed % 2 === 0, fortrupp: seed % 4 === 0 } });
     var varv = 0;
     while (!G.over && varv++ < 300) {
       var n = 0, ev;
-      while (!G.over && (ev = FT.AI.nasta(G)) && n++ < 300) ev.forEach(function (e) { if (e.t === 'strid') { strider++; if (e.res.fjarr) fjarr++; } });
+      while (!G.over && (ev = FT.AI.nasta(G)) && n++ < 300) ev.forEach(function (e) {
+        if (e.t !== 'strid') return; strider++; if (e.res.fjarr) fjarr++;
+        var S = e.narbild && Kol._senast; if (S && S.slut && !S.slut.tom) { mini++; if (e.retratt && !S.slut.retratt && !S.slut.utplanad) okHoll = false; }      // bilden säger att ställningen höll: då står försvararen kvar
+      });
       FT.slutaTur(G).forEach(function (e) { if (e.evak) evak++; });
       G.enh.forEach(function (x) { if (!x.delar) { ok = false; return; } if (x.alive) Kol.delar(x); if (x.alive !== (x.str > 0) || (x.alive && x.str !== x._agg) || x.delar.some(function (p) { return !(p.str >= 0) || p.str > p.str0; })) ok = false; });
     }
@@ -236,6 +255,7 @@ var ALLT = { inf: 'vag', cav: 'flank', art: 'eld' }, FORS = { inf: 'reserv', cav
   koll('slaget går att spela till slut, och kolonnerna håller ihop hela vägen', slut === N && ok, JSON.stringify(grad));
   koll('det blir färre och större strider än i det vanliga slaget', strider / N > 12 && strider / N < 60, (strider / N).toFixed(1) + ' per slag');
   koll('den som bärs till fältsjukhuset kommer tillbaka som en kolonn med delar', evak > 0, evak + ' gånger');
+  koll('säger närbilden att ställningen höll, står försvararen kvar på kartan', okHoll && mini > 100, mini + ' minislag');
 })();
 
 // ── 13. Skärmen har en text för varje ny händelse och varje roll ──

@@ -230,7 +230,7 @@ Kol.verkstall = function (S) {
   var over = Math.max(0, linje - fd.fram.str); fd.fram.str = Math.max(0, fd.fram.str - linje); if (over && r && r.u.str > 0) r.u.str = Math.max(0, r.u.str - over);
   if (S.batt) { var bf = S.batt.F + (S.slut.retratt && S.slut.kontakt && !S.batt.F ? Math.ceil(S.batt.str * KONST.overKanon) : 0); S.batt.u.str = Math.max(0, S.batt.u.str - bf); S.batt.u.supp = 0; S.tagnaKanoner = bf; }
   var a1 = strider(A) ? Math.max(1, Math.round(10 * summa(A) / summa0(A))) : 0, d1 = strider(D) ? Math.max(1, Math.round(10 * summa(D) / summa0(D))) : 0;
-  var borta = fd.fram.str <= 0 && d1 > 0;      // linjen är slagen men något står kvar: resten drar sig undan
+  var borta = fd.fram.str <= 0 && d1 > 0 && !(r && r.ihop && fo.str > 0);      // linjen är slagen men något står kvar: resten drar sig undan. Har reserven gått upp i linjen och håller den, står förbandet kvar
   if (a1 > A.str) A.str = a1; if (d1 > D.str) D.str = d1;
   var res = { fjarr: false, stod: S.fstod ? [S.fstod] : [], aF: A.str - a1, dF: D.str - d1, dS: 0, forst: 'S', seg: !!S.seg, svar: !!fo.skjutit, retratt: !!S.slut.retratt || borta, knip: !!h.knip,
     sparad: h.kl === 'inf' && !h.skjutit, narbild: true, kolonn: true };
@@ -282,8 +282,9 @@ Kol.strid = function (G, A, D, o) {
 // Vad väntar om kolonnen anfaller? Räknar på kopior, och för spelaren bara med det som är känt om fienden.
 Kol.utsikt = function (G, A, D, plan, n, o) {
   n = n || 30; o = o || {}; var s = { aF: 0, dF: 0, viker: 0, avslag: 0, dS: 0, dod: 0, adod: 0 }, egen = A.sida === G.spelare;
+  var rnd = o.fro == null ? G.prnd : FT.rng(o.fro);      // fro: eget frö, så att samma plan ger samma tal varje gång den visas
   for (var i = 0; i < n; i++) {
-    var S = Kol.ny(G, A, D, plan, { sim: true, vet: egen && !o.sant, rnd: G.prnd, aq: o.aq, ar: o.ar }); if (!S) return s;
+    var S = Kol.ny(G, A, D, plan, { sim: true, vet: egen && !o.sant, rnd: rnd, aq: o.aq, ar: o.ar }); if (!S) return s;
     var pre = Kol.forbered(S), pf = 0; pre.forEach(function (h) { pf += h.f; });
     Kol.oppna(S); Dr.auto(S, 'standard');
     var a = 0; if (S.an) S.an.forEach(function (p) { a += p.F; });
