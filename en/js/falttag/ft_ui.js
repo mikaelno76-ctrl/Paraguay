@@ -59,7 +59,7 @@ function nivaKnappar() {
 }
 function brief(id) {
   var sc = scenFor(id), nod = hittaNod(id), l = last(nod), ms = mscen(id); aktuell = id;
-  var pb = sc.befal || 'lopez'; $('br-bild').src = (window.FT_PORTRATT && window.FT_PORTRATT[pb]) || ('portraits/commanders/' + pb + '.jpg');
+  var pb = sc.befal || 'lopez'; $('br-bild').style.display = sc.befal === null ? 'none' : ''; $('br-bild').src = (window.FT_PORTRATT && window.FT_PORTRATT[pb]) || ('portraits/commanders/' + pb + '.jpg');
   $('br-namn').textContent = sc.namn; $('br-datum').textContent = sc.datum + ' · ' + sc.plats; $('br-befal').textContent = sc.befalNamn || '';
   $('br-hist').textContent = sc.hist; $('br-uppdrag').textContent = sc.uppdrag; $('br-tips').textContent = sc.tips || '';
   $('br-hyp').style.display = sc.hyp ? '' : 'none';
@@ -110,7 +110,8 @@ UI.starta = function (id) {
   visa('spel');
   cam.z = Math.max(0.7, Math.min(1.3, vh / 430));
   var mx = 0, my = 0, n = 0; FT.levande(G, G.spelare).forEach(function (u) { mx += u.vx; my += u.vy; n++; });
-  centrera(mx / n, my / n); byggDimma(); hud();
+  if (sc.borja) centrera(K.cx(sc.borja[0]), K.cy(sc.borja[0], sc.borja[1])); else centrera(mx / n, my / n);      // står du på flera håll hamnar mitten där ingen står
+  byggDimma(); hud();
   toast(sc.namn + ' · ' + sc.datum, 2800); L.trumma();
   var gNu = G; if (!ov && !TEST && sc.uppdrag) setTimeout(function () { if (G === gNu && !overlagg() && G.tur === 1) toast(sc.uppdrag.replace(/^([^.]+\.) .*$/, '$1'), 7000, true); }, 3000);      // bara första meningen: hela uppdraget står under målet högst upp
   if (G.rapport && FT.KolUI && !TEST) FT.KolUI.rapport(G);
@@ -207,7 +208,7 @@ var HAND = {
   },
   mal: async function (e) {
     var m = G.mal.filter(function (x) { return x.id === e.mal; })[0], u = G.at[m.r * G.W + m.q]; if (u) m.nat = u.nat;
-    if (e.sida === G.spelare) { toast('Taken: ' + m.namn + '  (+' + e.v + ' prestige)', 2600); L.flagga(); } else { toast('Lost: ' + m.namn + (m.egen ? '. No one can resupply ammunition.' : ''), m.egen ? 4200 : 2600); L.fel(); if (m.egen) await vanta(1600); }
+    if (e.sida === G.spelare) { toast('Taken: ' + m.namn + '  (+' + e.v + ' prestige)', 2600); L.flagga(); } else { toast('Lost: ' + m.namn + (m.egen ? '. ' + m.egen.forlust : ''), m.egen ? 4200 : 2600); L.fel(); if (m.egen) await vanta(1600); }
     fx.push({ t: 'ring', x: K.cx(m.q), y: K.cy(m.q, m.r), t0: tid, dur: 700 }); await vanta(450);
   },
   strid: async function (e, ai) {
@@ -246,10 +247,10 @@ var HAND = {
   forst: async function (e) {
     if (e.evak) baner('');      // motståndarens drag är över, och skylten skulle täcka texten
     var ft = (G.scen.forst_trupper || []).filter(function (f) { return f.text === e.text; })[0];
-    toast(e.text, ft ? 3600 : 4800); L.signal();      // utan röst som läser får texten stå längre
+    toast(e.text, ft ? 3600 : 4200); L.signal();      // utan röst som läser får texten stå längre
     if (FT.Tal) { if (ft) FT.Tal.spela('forst_' + G.scen.id + '_' + ft.tur, { avbryt: true }); }
-    var forsta = FT.enhet(G, e.ids[0]), egenM = !ft && e.ids.some(function (id) { return FT.enhet(G, id).mot; }) && G.mal.filter(function (m) { return m.egen; })[0]; e.ids.forEach(function (id) { var u = FT.enhet(G, id); synka(u); u.va = 0; });
-    if (egenM) { await kameraTill(K.cx(egenM.q), K.cy(egenM.q, egenM.r)); fx.push({ t: 'ring', x: K.cx(egenM.q), y: K.cy(egenM.q, egenM.r), t0: tid, dur: 1400 }); }      // ryttarna är på väg mot vagnarna: visa var de står
+    var forsta = FT.enhet(G, e.ids[0]), egenM = e.visa && G.mal.filter(function (m) { return m.id === e.visa; })[0]; e.ids.forEach(function (id) { var u = FT.enhet(G, id); synka(u); u.va = 0; });
+    if (egenM) { await kameraTill(K.cx(egenM.q), K.cy(egenM.q, egenM.r)); fx.push({ t: 'ring', x: K.cx(egenM.q), y: K.cy(egenM.q, egenM.r), t0: tid, dur: 1400 }); }      // det gäller ett mål: visa var det ligger
     else if (forsta && (forsta.sida === G.spelare || forsta.synlig)) await kameraTill(forsta.vx, forsta.vy);
     await tween(600, function (k) { e.ids.forEach(function (id) { FT.enhet(G, id).va = k; }); });
     await vanta(ft ? 500 : 3200);
@@ -351,13 +352,28 @@ function nastaEnhet() {
 }
 
 // ═════════ Panel ═════════
+// Färjorna över floden (scen.farja): går de fortfarande?
+function farjaGar() { var f = G.scen.farja; return !!f && G.tur <= f.fran + 2 * (f.enheter.length - 1) && G.mal.some(function (m) { return m.id === f.mal && m.agare === f.sida; }); }
+// Leden är streckad mellan stränderna, med två roddfärjor på väg. Ligger ett av dina skepp i vägen vänder de och leden blir röd.
+function ritaFarja() {
+  if (!farjaGar()) return;
+  var f = G.scen.farja, m = G.mal.filter(function (x) { return x.id === f.mal; })[0], a = f.led[0], x0 = K.cx(a[0]) - K.R * 0.8, y0 = K.cy(a[0], a[1]), x1 = K.cx(m.q) - K.R * 0.75, y1 = K.cy(m.q, m.r), st = FT.farjaStopp(G);
+  c.save(); c.setLineDash([5, 5]); c.lineWidth = 1.6; c.strokeStyle = st ? 'rgba(230,80,60,0.9)' : 'rgba(250,240,205,0.8)'; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.setLineDash([]);
+  for (var i = 0; i < 2; i++) {
+    var k = st ? 0.04 + i * 0.09 : (tid / 14000 + i * 0.5) % 1, x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k + Math.sin(tid / 500 + i * 2) * 0.7;
+    c.fillStyle = 'rgba(10,26,34,0.4)'; c.beginPath(); c.ellipse(x + 1, y + 3, 9, 2.6, 0, 0, 7); c.fill();
+    c.fillStyle = '#6b4a2a'; c.beginPath(); c.moveTo(x - 9, y - 1); c.lineTo(x + 9, y - 1); c.lineTo(x + 6.5, y + 3); c.lineTo(x - 6.5, y + 3); c.closePath(); c.fill();
+    if (!st || i) { c.fillStyle = '#26406f'; for (var n = 0; n < 5; n++) c.fillRect(x - 6 + n * 2.7, y - 4.6, 1.7, 3.8); c.fillStyle = '#b08a62'; for (n = 0; n < 5; n++) c.fillRect(x - 6 + n * 2.7, y - 6, 1.7, 1.5); }
+  }
+  c.restore();
+}
 // Fiendens kanoner och fartyg som syns och når rutan (för dina skepp på floden)
 function skotthall(q, r) { return G.enh.filter(function (e) { return e.alive && e.sida !== G.spelare && e.synlig && e.ammo > 0 && (e.T.kl === 'art' || e.T.kl === 'nav') && FT.dist(q, r, e.q, e.r) <= e.T.rng; }); }
 function hud() {
   if (!G) return;
-  var sc = G.scen, P = G.spelare, minTur = G.sida === P && !G.over;
+  var sc = G.scen, P = G.spelare, minTur = G.sida === P && !G.over, egetMal = G.mal.filter(function (m) { return m.egen; })[0];
   $('t-namn').textContent = sc.namn; $('t-tur').textContent = 'Turn ' + G.tur + '/' + sc.turer + (G.vader === 'regn' ? ' · rain' : G.lera ? ' · mud' : '');
-  $('t-mal').textContent = sc.malText ? sc.malText(G) : '⚑ ' + G.mal.filter(function (m) { return !m.egen && m.agare === P; }).length + '/' + G.mal.filter(function (m) { return !m.egen; }).length + (G.strand ? ' · ' + (FT.utanVagnar(G, P) ? 'Wagons lost' : 'Wagons held') : '');
+  $('t-mal').textContent = sc.malText ? sc.malText(G) : '⚑ ' + G.mal.filter(function (m) { return !m.egen && m.agare === P; }).length + '/' + G.mal.filter(function (m) { return !m.egen; }).length + (egetMal ? ' · ' + (egetMal.agare === P ? egetMal.egen.hall : egetMal.egen.taget) : '');
   $('t-pre').textContent = '★ ' + G.prestige[P];
   var u = sel || (info && info.u), pc = $('p-bild').getContext('2d'); pc.clearRect(0, 0, 112, 96);
   $('p-rad').classList.remove('kol');
@@ -376,6 +392,7 @@ function hud() {
       else if (!u.T.mov) st = u.T.text;
       else st = 'Has moved. No enemy within range.';
       if (!sikte && G.strand && u.T.mt === 3) { var far = skotthall(u.q, u.r); st = (far.length ? 'Guns can reach here: ' + far.map(function (e) { return e.namn; }).join(', ') + '. ' : '') + (u.moved ? far.length ? '' : st : 'Red hexes: within range of guns.'); }
+      else if (!sikte && G.scen.farja && u.T.mt === 3) st = (farjaGar() ? FT.farjaStopp(G) ? 'The ship is stopping the ferries. ' : 'Go to the dashed route to stop the ferries. ' : '') + u.T.text;
       else if (!sikte && !u.moved && !u.fired && u.ammo < u.T.ammo && FT.utanVagnar(G, P)) st = 'The wagons are taken: ammunition cannot be resupplied.';
       if (!sikte && u.delar && FT.KolUI) st = FT.KolUI.status(G, u) || st;      // kolonnen: ammunitionen är slut
     }
@@ -384,7 +401,7 @@ function hud() {
   } else if (info) {
     var t = FT.terr(G, info.q, info.r), m = G.mal.filter(function (x) { return x.q === info.q && x.r === info.r; })[0];
     $('p-namn').textContent = (m ? m.namn + ' · ' : '') + t.namn; $('p-rad').textContent = t.info + (G.vag[info.r * G.W + info.q] && !t.bro ? ' Road.' : '');
-    $('p-status').textContent = m ? m.egen ? (m.agare === P ? 'Hold them. If the enemy takes the wagons, no one can resupply ammunition.' : 'The enemy has taken the wagons. Take them back.') : 'Objective. Held by ' + sidn(m.agare) + '.' : '';
+    $('p-status').textContent = m ? m.egen ? (m.agare === P ? m.egen.kort : m.egen.tillbaka) : 'Objective. Held by ' + sidn(m.agare) + '.' : '';
   } else {
     $('p-rad').classList.add('kol');      // hela raden ska gå att läsa
     $('p-namn').textContent = minTur ? 'Your move' : (G.over ? (ov ? 'The exercise is over' : 'The battle is over') : sidn(G.sida) + ' to move');
@@ -425,7 +442,7 @@ function resultat() {
   $('r-namn').textContent = sc.namn + ' · ' + sc.datum;
   $('r-text').textContent = sc.efter[g];
   $('r-stat').textContent = 'Paraguay lost ' + G.forlust.py + ' strength points of ' + G.start.py + ', the alliance ' + G.forlust.al + ' of ' + G.start.al + '. The battle took ' + G.over.tur + (G.over.tur === 1 ? ' turn' : ' turns') + ' at difficulty ' + NIVA[G.niva].toLowerCase() + '.';
-  if (FT.utanVagnar(G, 'py')) $('r-stat').textContent += ' The ammunition wagons were lost' + (g === 'seger' && G.over.tur <= sc.seger.lysande ? ', and so the victory was not brilliant.' : '.');
+  var tappat = FT.tappat(G, 'py'); if (tappat) $('r-stat').textContent += ' ' + tappat.egen.slut + (g === 'seger' && G.over.tur <= sc.seger.lysande ? ', and so the victory was not brilliant.' : '.');
   var nid = sc.nasta && sc.nasta[g], ns = nid && FT.SCEN[nid], nn = nid && hittaNod(nid);
   $('r-nasta').style.display = ns && g !== 'nederlag' && !FT.KrigUI ? '' : 'none'; if (ns) { $('r-nasta').textContent = 'Next battle: ' + ns.namn + ' ›'; $('r-nasta').dataset.id = nid; }
   $('r-kommer').textContent = FT.KrigUI ? (ikrig ? (ett ? 'In the war the battle gets a single attempt. This result stands.' : 'The war goes on with the best result you have reached here.') : ett ? 'The battle has already been fought in the war. This does not count.' : 'Free play: the result does not count in the war.') : nid && !ns && nn && g !== 'nederlag' ? 'This opens ' + nn.namn + ', which is not built yet.' : (ns && ns.hyp && g !== 'nederlag' ? 'You have opened a hypothetical battle that never took place.' : '');
@@ -456,6 +473,7 @@ function rita() {
     }
   }
   if (dimma) { c.fillStyle = 'rgba(8,12,22,0.4)'; c.fill(dimma); }
+  ritaFarja();
   G.mal.forEach(function (m) { hexKant(m.q, m.r, K.R - 3); c.setLineDash([5, 4]); c.strokeStyle = m.agare === P ? 'rgba(255,214,90,0.95)' : 'rgba(255,236,170,0.7)'; c.lineWidth = 1.6; c.stroke(); c.setLineDash([]); });
   if (sel && sel.alive) { hexKant(sel.q, sel.r, K.R - 1); c.strokeStyle = 'rgba(255,221,110,' + (0.6 + 0.4 * puls) + ')'; c.lineWidth = 2.4; c.stroke(); }
   var lista = G.enh.filter(function (u) { return u.vx != null && (u.alive || u._dor) && u.va > 0.01 && (u.sida === P || u.synlig || u._visa || u._dor); });

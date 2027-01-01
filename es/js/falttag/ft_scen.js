@@ -293,20 +293,84 @@ FT.SCEN.h_patria = {
   ai: { al: { stans: 'forsvar' } },
   // Gäller bara när dina egna skepp kommer (segern vid Goya): de allierade förstår vad skeppen betyder och svarar på två håll
   strand: {
-    mal: [{ id: 'vagnar', q: 10, r: 1, namn: 'Las carretas de munición', agare: 'py', v: 30 }],
+    mal: [{ id: 'vagnar', q: 10, r: 1, namn: 'Las carretas de munición', agare: 'py', v: 30, egen: { ammo: true, hall: 'Carretas a salvo', taget: 'Carretas perdidas', kort: 'Defiéndelas. Si el enemigo toma las carretas, nadie podrá reponer munición.', tillbaka: 'El enemigo tomó las carretas. Recupéralas.', forlust: 'Nadie puede reponer munición.', slut: 'Las carretas de munición se perdieron' } }],
     rubrik: '¿Los barcos o la batalla?',
     text: ['Los aliados bajan todos los cañones que tienen hacia la orilla. Los vapores son de madera, y si se quedan quietos a tiro, en un par de turnos ya no estarán.',
       '¿Vas a la orilla a tomar los cañones, o sacrificas los barcos y sigues adelante? Quien vaya allí faltará en otra parte.',
       'No dejes sin guardia las carretas de munición al norte del estero. Si el enemigo las toma, nadie podrá reponer munición, y la victoria no será brillante.'],
     senare: [
       { tur: 4, sida: 'al', text: 'Han visto tus barcos. ¡Bajan cañones hacia la orilla!', enheter: [['art_br', 'Mallet II', 9, 9, { str: 8, exp: 100 }], ['art_br', 'Mallet III', 12, 8, { str: 8, exp: 100 }]] },
-      { tur: 6, sida: 'al', text: 'Unos jinetes rodearon el estero por el este. ¡Van hacia tus carretas de munición!', enheter: [['cav_ar', 'Regimiento 1', 19, 1, { str: 6, mot: 'vagnar' }], ['cav_ar', 'Regimiento 4', 18, 0, { str: 6, mot: 'vagnar' }]] }] },
+      { tur: 6, sida: 'al', text: 'Unos jinetes rodearon el estero por el este. ¡Van hacia tus carretas de munición!', visa: 'vagnar', enheter: [['cav_ar', 'Regimiento 1', 19, 1, { str: 6, mot: 'vagnar' }], ['cav_ar', 'Regimiento 4', 18, 0, { str: 6, mot: 'vagnar' }]] }] },
   seger: { sida: 'py', typ: 'ta', lysande: 8, seger: 10, slut: [[2, 'taktisk']] },
   efter: {
     lysande: 'El ejército aliado ya no está en suelo paraguayo. La escuadra sigue en el río, pero no tiene ejército que llevar.',
     seger: 'El lugar del desembarco está tomado. Lo que queda del ejército se salvó cruzando a Corrientes bajo los cañones de la escuadra.',
     taktisk: 'La cabeza de puente se ha encogido hasta ser una franja bajo los cañones de la escuadra. Los aliados siguen ahí, pero no pueden moverse.',
     nederlag: 'La cabeza de puente aguantó. Los cañones de la escuadra y los parapetos cavados a toda prisa alcanzaron, y los aliados tienen tiempo para reponerse.' },
+  nasta: {}
+};
+
+// ═══════════════ HYPOTETISKT: Fällan vid Villeta, 8 december 1868 ═══════════════
+/* Caxias har kommit söderut mellan bäckarna Ytororó och Avay, med floden i ryggen. Spelaren kommer från tre håll. Tre saker är slagets egna:
+   färjorna (farja) sätter i land en bataljon varannan tur tills landningsplatsen tas eller ett eget fartyg ligger i vägen, utbrytningen mot Villeta
+   börjar tur 6 (mot, motTur), och pansarskeppet som togs från kanoterna är med om det finns kvar (K.ANDRAT, kroken, i ft_krig.js).
+   Förbandsnumren är ungefärliga. 1º och 13º de Linha och 34º och 48º Voluntários var med vid Ytororó. */
+FT.SCEN.h_villeta = {
+  id: 'h_villeta', kort: 'Caxias está entre dos arroyos con el río a la espalda, y tú llegas por tres lados. Cierra la trampa antes de que se abra paso.', namn: 'La trampa de Villeta', datum: '8 december 1868 (hypotetiskt)', plats: 'entre Ytororó y Villeta', befal: null, befalNamn: 'General Bernardino Caballero', hyp: true,
+  hist: 'Esta batalla nunca ocurrió. En la realidad Caxias tomó el puente sobre el Ytororó el 6 de diciembre de 1868, hizo cruzar el río a su caballería en Ypané y siguió hacia el sur. Pero ¿y si el puente hubiera resistido? Entonces habría tenido que buscar un camino por la orilla, estrecho y sin contacto con su propia línea, con el río a la espalda y los esteros del Chaco del otro lado.',
+  uppdrag: 'Toma Puerto Ypané, el cuartel general de Caxias y la batería de la altura. Hasta el turno nueve es victoria brillante, hasta el once victoria. Defiende Villeta: si pasa por allí, la trampa queda abierta.',
+  tips: 'Cada dos turnos las balsas desembarcan otro batallón en Puerto Ypané. Se detienen cuando has tomado el lugar, o cuando un barco tuyo está en medio.',
+  turer: 12, forst: 'py', borja: [9, 13], prestige: { py: 70, al: 60 },
+  karta: [
+    'm~~~..p..mm..p...p.mmm',
+    'm~~~.p....m...p...p.mm',
+    'm~~~aaaaaaabaaaaaaaaaa',
+    'm~~~..p......p....mmmm',
+    'm~~~p...t......p...mmm',
+    'm~~~..t..p.c..l.....p.',
+    'm~~~c...........t..p..',
+    'm~~~..t..p..l...t.....',
+    'm~~~.p........p......p',
+    'm~~~...p.tt.....p..m..',
+    'm~~~p........p....mmm.',
+    'm~~~aaaaaabaaaaaaaaaaa',
+    'm~~~..vv....p...p...mm',
+    'm~~~.pv....p......p..m'],
+  vagar: [rad(11, 0, 7), [[10, 8], [10, 9], [10, 10], [10, 11], [10, 12], [9, 12], [8, 12], [7, 12]], [[10, 6], [9, 6], [8, 6], [7, 6], [6, 6], [5, 6], [4, 6]]],
+  etiketter: [[2, 7, 'RÍO PARAGUAY', 2], [15, 2, 'ARROYO YTORORÓ', 1], [15, 11, 'ARROYO AVAY', 1], [11, 2, 'El puente'], [10, 11, 'El vado']],
+  mal: [
+    { id: 'ypane', q: 4, r: 6, namn: 'Puerto Ypané', agare: 'al', v: 40 },
+    { id: 'caxias', q: 11, r: 5, namn: 'Cuartel general de Caxias', agare: 'al', v: 40 },
+    { id: 'hojden', q: 12, r: 7, namn: 'La batería de la altura', agare: 'al', v: 30 },
+    { id: 'villeta', q: 7, r: 12, namn: 'Villeta', agare: 'py', v: 30, egen: { hall: 'Villeta a salvo', taget: 'Villeta perdida', kort: 'Defiende el pueblo. Si Caxias pasa por aquí la trampa queda abierta, y la victoria no será brillante.', tillbaka: 'Caxias se abrió paso por aquí. Recupera el pueblo y cierra la trampa.', forlust: 'La trampa está abierta.', slut: 'Caxias se abrió paso en Villeta' } }],
+  farja: { sida: 'al', mal: 'ypane', fran: 3, led: [[1, 6], [2, 6], [3, 6]], text: 'Las balsas desembarcaron otro batallón en Puerto Ypané.', stopp: 'Las balsas del Chaco se vuelven. Tu acorazado está en medio.',
+    enheter: [['inf_br', '26º Voluntários', 5, 6, { str: 5 }], ['inf_br', '11º de Linha', 5, 6, { str: 5 }], ['inf_br', '40º Voluntários', 5, 6, { str: 5 }]] },
+  enheter: [
+    // Caballero i norr, vid bron som höll
+    ['inf_py', 'Batallón 40', 11, 1, { exp: 250, karna: 'bat40', str: 7 }], ['inf_py', 'Batallón 12', 10, 1, { str: 6 }], ['inf_py', 'Batallón 13', 12, 1, { str: 6 }], ['inf_py', 'Batallón 20', 11, 0, { str: 6 }],
+    ['cav_py', 'Regimiento 13', 8, 1, { str: 6 }], ['art_py', 'Batería Caballero', 12, 0, { str: 6 }],
+    // Reserven från Pikysyry i söder
+    ['inf_py', 'Batallón de Rifleros', 10, 12, { exp: 150, str: 7 }], ['inf_py', 'Batallón 3', 9, 12, { str: 7 }], ['inf_py', 'Batallón 6', 11, 12, { str: 7 }], ['inf_py', 'Batallón 23', 8, 12, { str: 6 }], ['inf_py', 'Batallón 38', 7, 12, { str: 6 }],
+    ['cav_py', 'Acá Verá', 13, 12, { exp: 150, str: 7 }], ['coh_py', 'Cohetes Congreve', 10, 13, { str: 7 }], ['art_py', 'Batería Pikysyry', 9, 13, { str: 7 }],
+    // Caxias: bron har kostat honom många
+    ['inf_br', '1º de Linha', 11, 4, { str: 6, grav: 1 }], ['inf_br', '13º de Linha', 9, 4, { str: 6, grav: 1 }], ['inf_br', '34º Voluntários', 13, 4, { str: 7 }],
+    ['inf_br', '2º de Linha', 11, 5, { str: 9, exp: 100 }], ['art_br', 'Mallet I', 12, 7, { str: 8, exp: 100 }], ['art_br', 'Mallet II', 8, 7, { str: 8 }],
+    ['inf_br', '48º Voluntários', 10, 9, { str: 7, mot: 'villeta', motTur: 6 }], ['inf_br', '9º de Linha', 9, 9, { str: 8, mot: 'villeta', motTur: 6 }], ['inf_br', '16º de Linha', 12, 8, { str: 8 }],
+    ['inf_br', '27º Voluntários', 16, 6, { str: 7, grav: 1 }], ['inf_br', '36º Voluntários', 16, 7, { str: 7 }],
+    ['inf_br', '10º de Linha', 4, 6, { str: 5 }], ['inf_br', '24º Voluntários', 6, 7, { str: 5 }],
+    ['cav_br', '6º Cavalaria', 13, 6, { str: 7, res: true }], ['cav_br', '2º Cavalaria', 8, 8, { str: 7, mot: 'villeta', motTur: 6 }],
+    ['enc_br', 'Bahia', 2, 4]],
+  forst_trupper: [
+    { tur: 3, sida: 'py', text: '¡Los jinetes de Rivarola irrumpen del monte por el este!', enheter: [
+      ['cav_py', 'Acá Carayá', 20, 6, { exp: 250, karna: 'carayá', str: 7 }], ['cav_py', 'Regimiento 8', 20, 7, { str: 6 }], ['cav_py', 'Regimiento 21', 20, 5, { str: 6 }]] },
+    { tur: 6, sida: 'al', text: '¡Caxias intenta abrirse paso hacia el sur, hacia Villeta!', visa: 'villeta', enheter: [] }],
+  ai: { al: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'ta', lysande: 9, seger: 11, slut: [[2, 'taktisk']] },
+  efter: {
+    lysande: 'El desembarcadero es tuyo, la altura es tuya, y el camino al sur está cerrado. Hacia la tarde se hace el silencio entre los arroyos.',
+    seger: 'El cerco está cerrado, pero costó tiempo. El cuerpo de Caxias quedó atrapado entre los arroyos con el río a la espalda.',
+    taktisk: 'Caxias perdió mucho, pero no todo. Conserva una franja de la orilla, y detrás de ella van y vienen las balsas.',
+    nederlag: 'El cerco nunca se cerró. Cruzaron el río más batallones de los que tenías para enfrentarlos.' },
   nasta: {}
 };
 
@@ -351,7 +415,7 @@ FT.KAMPANJ = [
     { id: 'humaitas_fall', namn: 'La caída de Humaitá', datum: 'jul–ago 1868', text: 'El asalto de Osório del 16 de julio es rechazado, pero la fortaleza se evacua y los restos de la guarnición se rinden en Isla Poí el 5 de agosto.' }] },
   { ar: 'Diciembre de 1868', rubrik: 'Campaña de Pikysyry', noder: [
     { id: 'ytororo', namn: 'Ytororó', datum: '6 dic 1868', text: 'Caxias ha rodeado la línea del Pikysyry por el Chaco. Caballero intenta detenerlo en el puente sobre el arroyo Ytororó.' },
-    { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Victoria en Ytororó', namn: 'La trampa de Villeta', text: 'El puente aguanta. El ejército de Caxias queda de espaldas al río, y detrás solo están los caminos pantanosos del Chaco.' },
+    { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Victoria en Ytororó', namn: 'La trampa de Villeta' },
     { id: 'avay', namn: 'Avay', datum: '11 dic 1868', text: 'El cuerpo de Caballero queda rodeado en campo abierto, bajo una lluvia torrencial, y es aniquilado.' },
     { id: 'lomas', namn: 'Lomas Valentinas (Itá Ybaté)', datum: '21–27 dic 1868', text: 'Siete días de combate por el cuartel general de López. El ejército es aplastado, y López escapa con un puñado de jinetes.' },
     { id: 'h_asuncion', hyp: true, efter: 'lomas', krav: 'Victoria en Lomas Valentinas', namn: 'La defensa de Asunción', text: 'En la realidad la capital cayó sin combate. Aquí el ejército aliado tiene que tomarla calle por calle.' }] },

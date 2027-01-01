@@ -293,20 +293,84 @@ FT.SCEN.h_patria = {
   ai: { al: { stans: 'forsvar' } },
   // Gäller bara när dina egna skepp kommer (segern vid Goya): de allierade förstår vad skeppen betyder och svarar på två håll
   strand: {
-    mal: [{ id: 'vagnar', q: 10, r: 1, namn: 'Ammunitionsvagnarna', agare: 'py', v: 30 }],
+    mal: [{ id: 'vagnar', q: 10, r: 1, namn: 'Ammunitionsvagnarna', agare: 'py', v: 30, egen: { ammo: true, hall: 'Vagnarna hålls', taget: 'Vagnarna är tagna', kort: 'Håll dem. Tar fienden vagnarna kan ingen fylla på ammunition.', tillbaka: 'Fienden har tagit vagnarna. Ta tillbaka dem.', forlust: 'Ingen kan fylla på ammunition.', slut: 'Ammunitionsvagnarna gick förlorade' } }],
     rubrik: 'Skeppen eller slaget?',
     text: ['De allierade rullar ner varje kanon de har mot stranden. Ångarna är av trä, och ligger de stilla inom skotthåll är de borta om ett par turer.',
       'Ska du gå till stranden och ta kanonerna, eller offra skeppen och fortsätta framåt? Den som går dit fattas någon annanstans.',
       'Lämna inte ammunitionsvagnarna norr om träsket obevakade. Tar fienden dem kan ingen fylla på ammunition, och segern blir inte lysande.'],
     senare: [
       { tur: 4, sida: 'al', text: 'De har sett dina skepp. Kanoner rullas ner mot stranden!', enheter: [['art_br', 'Mallet II', 9, 9, { str: 8, exp: 100 }], ['art_br', 'Mallet III', 12, 8, { str: 8, exp: 100 }]] },
-      { tur: 6, sida: 'al', text: 'Ryttare har tagit sig runt träsket i öster. De är på väg mot dina ammunitionsvagnar!', enheter: [['cav_ar', 'Regimiento 1', 19, 1, { str: 6, mot: 'vagnar' }], ['cav_ar', 'Regimiento 4', 18, 0, { str: 6, mot: 'vagnar' }]] }] },
+      { tur: 6, sida: 'al', text: 'Ryttare har tagit sig runt träsket i öster. De är på väg mot dina ammunitionsvagnar!', visa: 'vagnar', enheter: [['cav_ar', 'Regimiento 1', 19, 1, { str: 6, mot: 'vagnar' }], ['cav_ar', 'Regimiento 4', 18, 0, { str: 6, mot: 'vagnar' }]] }] },
   seger: { sida: 'py', typ: 'ta', lysande: 8, seger: 10, slut: [[2, 'taktisk']] },
   efter: {
     lysande: 'Den allierade armén finns inte längre på paraguayansk mark. Flottan ligger kvar på floden, men den har ingen armé att bära.',
     seger: 'Landstigningsplatsen är tagen. Det som finns kvar av armén har räddats över till Corrientes under flottans kanoner.',
     taktisk: 'Brohuvudet har krympt till en remsa under flottans kanoner. De allierade sitter kvar, men de kan inte röra sig.',
     nederlag: 'Brohuvudet höll. Flottans kanoner och de hastigt grävda vallarna räckte, och de allierade får tid att hämta sig.' },
+  nasta: {}
+};
+
+// ═══════════════ HYPOTETISKT: Fällan vid Villeta, 8 december 1868 ═══════════════
+/* Caxias har kommit söderut mellan bäckarna Ytororó och Avay, med floden i ryggen. Spelaren kommer från tre håll. Tre saker är slagets egna:
+   färjorna (farja) sätter i land en bataljon varannan tur tills landningsplatsen tas eller ett eget fartyg ligger i vägen, utbrytningen mot Villeta
+   börjar tur 6 (mot, motTur), och pansarskeppet som togs från kanoterna är med om det finns kvar (K.ANDRAT, kroken, i ft_krig.js).
+   Förbandsnumren är ungefärliga. 1º och 13º de Linha och 34º och 48º Voluntários var med vid Ytororó. */
+FT.SCEN.h_villeta = {
+  id: 'h_villeta', kort: 'Caxias står mellan två bäckar med floden i ryggen, och du kommer från tre håll. Stäng fällan innan han bryter sig ut.', namn: 'Fällan vid Villeta', datum: '8 december 1868 (hypotetiskt)', plats: 'mellan Ytororó och Villeta', befal: null, befalNamn: 'General Bernardino Caballero', hyp: true,
+  hist: 'Det här slaget ägde aldrig rum. I verkligheten tog Caxias bron över Ytororó den 6 december 1868, fick sitt rytteri över floden vid Ypané och fortsatte söderut. Men om bron hade hållit? Då hade han fått söka sig en väg längs stranden, trång och utan kontakt med sin egen linje, med floden i ryggen och Chacos träsk på andra sidan.',
+  uppdrag: 'Ta Puerto Ypané, Caxias högkvarter och batteriet på höjden. Senast tur nio ger lysande seger, tur elva seger. Håll Villeta: kommer han igenom där är fällan öppen.',
+  tips: 'Varannan tur sätter färjorna i land en bataljon till vid Puerto Ypané. De slutar när du har tagit platsen, eller när ett eget fartyg ligger i vägen.',
+  turer: 12, forst: 'py', borja: [9, 13], prestige: { py: 70, al: 60 },
+  karta: [
+    'm~~~..p..mm..p...p.mmm',
+    'm~~~.p....m...p...p.mm',
+    'm~~~aaaaaaabaaaaaaaaaa',
+    'm~~~..p......p....mmmm',
+    'm~~~p...t......p...mmm',
+    'm~~~..t..p.c..l.....p.',
+    'm~~~c...........t..p..',
+    'm~~~..t..p..l...t.....',
+    'm~~~.p........p......p',
+    'm~~~...p.tt.....p..m..',
+    'm~~~p........p....mmm.',
+    'm~~~aaaaaabaaaaaaaaaaa',
+    'm~~~..vv....p...p...mm',
+    'm~~~.pv....p......p..m'],
+  vagar: [rad(11, 0, 7), [[10, 8], [10, 9], [10, 10], [10, 11], [10, 12], [9, 12], [8, 12], [7, 12]], [[10, 6], [9, 6], [8, 6], [7, 6], [6, 6], [5, 6], [4, 6]]],
+  etiketter: [[2, 7, 'RÍO PARAGUAY', 2], [15, 2, 'ARROYO YTORORÓ', 1], [15, 11, 'ARROYO AVAY', 1], [11, 2, 'Bron'], [10, 11, 'Vadet']],
+  mal: [
+    { id: 'ypane', q: 4, r: 6, namn: 'Puerto Ypané', agare: 'al', v: 40 },
+    { id: 'caxias', q: 11, r: 5, namn: 'Caxias högkvarter', agare: 'al', v: 40 },
+    { id: 'hojden', q: 12, r: 7, namn: 'Batteriet på höjden', agare: 'al', v: 30 },
+    { id: 'villeta', q: 7, r: 12, namn: 'Villeta', agare: 'py', v: 30, egen: { hall: 'Villeta hålls', taget: 'Villeta är taget', kort: 'Håll byn. Kommer Caxias igenom här är fällan öppen, och segern blir inte lysande.', tillbaka: 'Caxias har brutit sig igenom här. Ta tillbaka byn och stäng fällan.', forlust: 'Fällan är öppen.', slut: 'Caxias bröt sig igenom vid Villeta' } }],
+  farja: { sida: 'al', mal: 'ypane', fran: 3, led: [[1, 6], [2, 6], [3, 6]], text: 'Färjorna har satt i land en bataljon till vid Puerto Ypané.', stopp: 'Färjorna från Chaco vänder. Ditt pansarskepp ligger i vägen.',
+    enheter: [['inf_br', '26º Voluntários', 5, 6, { str: 5 }], ['inf_br', '11º de Linha', 5, 6, { str: 5 }], ['inf_br', '40º Voluntários', 5, 6, { str: 5 }]] },
+  enheter: [
+    // Caballero i norr, vid bron som höll
+    ['inf_py', 'Batallón 40', 11, 1, { exp: 250, karna: 'bat40', str: 7 }], ['inf_py', 'Batallón 12', 10, 1, { str: 6 }], ['inf_py', 'Batallón 13', 12, 1, { str: 6 }], ['inf_py', 'Batallón 20', 11, 0, { str: 6 }],
+    ['cav_py', 'Regimiento 13', 8, 1, { str: 6 }], ['art_py', 'Batería Caballero', 12, 0, { str: 6 }],
+    // Reserven från Pikysyry i söder
+    ['inf_py', 'Batallón de Rifleros', 10, 12, { exp: 150, str: 7 }], ['inf_py', 'Batallón 3', 9, 12, { str: 7 }], ['inf_py', 'Batallón 6', 11, 12, { str: 7 }], ['inf_py', 'Batallón 23', 8, 12, { str: 6 }], ['inf_py', 'Batallón 38', 7, 12, { str: 6 }],
+    ['cav_py', 'Acá Verá', 13, 12, { exp: 150, str: 7 }], ['coh_py', 'Cohetes Congreve', 10, 13, { str: 7 }], ['art_py', 'Batería Pikysyry', 9, 13, { str: 7 }],
+    // Caxias: bron har kostat honom många
+    ['inf_br', '1º de Linha', 11, 4, { str: 6, grav: 1 }], ['inf_br', '13º de Linha', 9, 4, { str: 6, grav: 1 }], ['inf_br', '34º Voluntários', 13, 4, { str: 7 }],
+    ['inf_br', '2º de Linha', 11, 5, { str: 9, exp: 100 }], ['art_br', 'Mallet I', 12, 7, { str: 8, exp: 100 }], ['art_br', 'Mallet II', 8, 7, { str: 8 }],
+    ['inf_br', '48º Voluntários', 10, 9, { str: 7, mot: 'villeta', motTur: 6 }], ['inf_br', '9º de Linha', 9, 9, { str: 8, mot: 'villeta', motTur: 6 }], ['inf_br', '16º de Linha', 12, 8, { str: 8 }],
+    ['inf_br', '27º Voluntários', 16, 6, { str: 7, grav: 1 }], ['inf_br', '36º Voluntários', 16, 7, { str: 7 }],
+    ['inf_br', '10º de Linha', 4, 6, { str: 5 }], ['inf_br', '24º Voluntários', 6, 7, { str: 5 }],
+    ['cav_br', '6º Cavalaria', 13, 6, { str: 7, res: true }], ['cav_br', '2º Cavalaria', 8, 8, { str: 7, mot: 'villeta', motTur: 6 }],
+    ['enc_br', 'Bahia', 2, 4]],
+  forst_trupper: [
+    { tur: 3, sida: 'py', text: 'Rivarolas ryttare bryter fram ur skogen i öster!', enheter: [
+      ['cav_py', 'Acá Carayá', 20, 6, { exp: 250, karna: 'carayá', str: 7 }], ['cav_py', 'Regimiento 8', 20, 7, { str: 6 }], ['cav_py', 'Regimiento 21', 20, 5, { str: 6 }]] },
+    { tur: 6, sida: 'al', text: 'Caxias försöker bryta sig ut söderut, mot Villeta!', visa: 'villeta', enheter: [] }],
+  ai: { al: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'ta', lysande: 9, seger: 11, slut: [[2, 'taktisk']] },
+  efter: {
+    lysande: 'Landningsplatsen är din, höjden är din, och vägen söderut är stängd. Mot kvällen blir det tyst mellan bäckarna.',
+    seger: 'Ringen är sluten, men den kostade tid. Caxias kår sitter fast mellan bäckarna med floden i ryggen.',
+    taktisk: 'Caxias har förlorat mycket, men inte allt. Han håller en remsa av stranden, och bakom den går färjorna.',
+    nederlag: 'Ringen slöts aldrig. Fler bataljoner kom över floden än du hade förband att möta dem med.' },
   nasta: {}
 };
 
@@ -351,7 +415,7 @@ FT.KAMPANJ = [
     { id: 'humaitas_fall', namn: 'Humaitás fall', datum: 'jul–aug 1868', text: 'Osórios stormning den 16 juli slås tillbaka, men fästningen utryms och resterna av garnisonen ger sig på Isla Poí den 5 augusti.' }] },
   { ar: 'December 1868', rubrik: 'Pikysyry-fälttåget', noder: [
     { id: 'ytororo', namn: 'Ytororó', datum: '6 dec 1868', text: 'Caxias har gått runt Pikysyry-linjen genom Chaco. Caballero försöker stoppa honom vid bron över bäcken Ytororó.' },
-    { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Seger vid Ytororó', namn: 'Fällan vid Villeta', text: 'Bron håller. Caxias armé står med ryggen mot floden, och bakom den ligger bara Chacos träskvägar.' },
+    { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Seger vid Ytororó', namn: 'Fällan vid Villeta' },
     { id: 'avay', namn: 'Avay', datum: '11 dec 1868', text: 'Caballeros kår omringas på öppet fält i hällregn och förintas.' },
     { id: 'lomas', namn: 'Lomas Valentinas (Itá Ybaté)', datum: '21–27 dec 1868', text: 'Sju dagars strid om López högkvarter. Armén krossas, och López undkommer med en handfull ryttare.' },
     { id: 'h_asuncion', hyp: true, efter: 'lomas', krav: 'Seger vid Lomas Valentinas', namn: 'Försvaret av Asunción', text: 'I verkligheten föll huvudstaden utan strid. Här får den allierade armén ta den gata för gata.' }] },

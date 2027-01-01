@@ -326,7 +326,7 @@ var N = [
   { id: 'ytororo', akt: 3, typ: 'slag', hist: 'nederlag', namn: 'Ytororó', datum: '6 december 1868', ym: [1868, 12],
     efter: function (S, g, x, not) { if (sg(g)) not.push('Bron håller. Caxias armé står med ryggen mot floden.'); },
     till: function (S, g) { return sg(g) ? 'h_villeta' : 'avay'; } },
-  { id: 'h_villeta', akt: 3, typ: 'slag', hyp: true, namn: 'Fällan vid Villeta', datum: 'december 1868', ym: [1868, 12],
+  { id: 'h_villeta', akt: 3, typ: 'slag', hyp: true, spel: 'slag', namn: 'Fällan vid Villeta', datum: 'december 1868', ym: [1868, 12],
     krav: { slag: 'teknik', n: T.svard1868, text: 'En seger här avslutar kriget om du har sparat Teknik' },
     till: function (S, g, x, not) {
       if (!sg(g)) return 'avay';
@@ -649,9 +649,10 @@ K.ANDRAT = [
     slag: {} },
   { id: 'kroken', nod: 'h_pansar', krav: function (S) { return sg(S.res.h_pansar); }, namn: 'Kröken vid Humaitá är er',
     text: 'Pansar mot pansar, och det var deras som vände. Ingen brasiliansk amiral går frivilligt in i kröken igen.',
-    framat: ['När Humaitá utryms ligger ditt pansarskepp mellan kanoterna och fienden. En tredje båt vågar gå, och fler hinner över.'],
+    framat: ['När Humaitá utryms ligger ditt pansarskepp mellan kanoterna och fienden. En tredje båt vågar gå, och fler hinner över.', 'Håller bron vid Ytororó går skeppet med i Fällan vid Villeta. Fältkanonernas kulor studsar mot pansaret.'],
     uteblev: { namn: 'Floden slöt sig igen', text: function (S) { return S.flag.pansar === 'monitor' ? 'Monitorn är förlorad, och Humaitá är avskuret. En enda natt var hon er.' : 'Lima Barros är förlorad, och Humaitá är avskuret. En kort tid var hon er.'; } },
-    slag: {} }
+    slag: { h_villeta: { bort: [], text: 'Segern i kröken: ditt pansarskepp ligger på floden. Kanonkulorna studsar, och ligger skeppet i vägen kommer inga färjor över. De allierade har skickat pansarskeppet Barroso för att möta det, och fler trupper till landningsplatsen.',
+      mer: function (S) { return { till: [S.flag.pansar === 'monitor' ? ['mon_py', 'Monitorn', 2, 11, {}] : ['enc_py', 'Lima Barros', 2, 11, { exp: 100 }], ['enc_br', 'Barroso', 3, 8], ['art_br', 'Mallet III', 5, 7, { str: 8 }], ['inf_br', '4º Voluntários', 5, 5, { str: 8, grav: 1 }]] }; } } } }
 ];
 function ut(v, S) { return typeof v === 'function' ? v(S) : v; }
 // Allt som har gått annorlunda hittills
@@ -665,7 +666,7 @@ K.nyAndring = function (S, nodId, grad) {
 // Vad ändringarna gör med ett slag: förband som fattas, egna som kommer till, och raderna som säger varför
 K.slagAndring = function (S, scen) {
   var r = { bort: [], till: [], senare: [], strand: false, rader: [] };
-  K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; var m = s.mer ? s.mer(S) : {}; s.bort.concat(m.bort || []).forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.till = r.till.concat(s.till || []); r.senare = r.senare.concat(m.senare || []); if (m.strand) r.strand = true; r.rader.push(s.text); if (m.rad) r.rader.push(m.rad); });
+  K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; var m = s.mer ? s.mer(S) : {}; s.bort.concat(m.bort || []).forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.till = r.till.concat(s.till || [], m.till || []); r.senare = r.senare.concat(m.senare || []); if (m.strand) r.strand = true; r.rader.push(s.text); if (m.rad) r.rader.push(m.rad); });
   return r;
 };
 K.valj = function (S, valId, ext) {

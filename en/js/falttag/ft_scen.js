@@ -293,20 +293,84 @@ FT.SCEN.h_patria = {
   ai: { al: { stans: 'forsvar' } },
   // Gäller bara när dina egna skepp kommer (segern vid Goya): de allierade förstår vad skeppen betyder och svarar på två håll
   strand: {
-    mal: [{ id: 'vagnar', q: 10, r: 1, namn: 'The ammunition wagons', agare: 'py', v: 30 }],
+    mal: [{ id: 'vagnar', q: 10, r: 1, namn: 'The ammunition wagons', agare: 'py', v: 30, egen: { ammo: true, hall: 'Wagons held', taget: 'Wagons lost', kort: 'Hold them. If the enemy takes the wagons, no one can resupply ammunition.', tillbaka: 'The enemy has taken the wagons. Take them back.', forlust: 'No one can resupply ammunition.', slut: 'The ammunition wagons were lost' } }],
     rubrik: 'The ships or the battle?',
     text: ['The Allies are rolling every gun they have down towards the shore. The steamers are made of wood, and if they lie still within range they will be gone in a couple of turns.',
       'Will you go to the shore and take the guns, or sacrifice the ships and press on? Whoever goes there is missing somewhere else.',
       'Do not leave the ammunition wagons north of the marsh unguarded. If the enemy takes them, no one can resupply, and the victory will not be brilliant.'],
     senare: [
       { tur: 4, sida: 'al', text: 'They have seen your ships. Guns are being rolled down to the shore!', enheter: [['art_br', 'Mallet II', 9, 9, { str: 8, exp: 100 }], ['art_br', 'Mallet III', 12, 8, { str: 8, exp: 100 }]] },
-      { tur: 6, sida: 'al', text: 'Horsemen have got round the marsh in the east. They are heading for your ammunition wagons!', enheter: [['cav_ar', 'Regimiento 1', 19, 1, { str: 6, mot: 'vagnar' }], ['cav_ar', 'Regimiento 4', 18, 0, { str: 6, mot: 'vagnar' }]] }] },
+      { tur: 6, sida: 'al', text: 'Horsemen have got round the marsh in the east. They are heading for your ammunition wagons!', visa: 'vagnar', enheter: [['cav_ar', 'Regimiento 1', 19, 1, { str: 6, mot: 'vagnar' }], ['cav_ar', 'Regimiento 4', 18, 0, { str: 6, mot: 'vagnar' }]] }] },
   seger: { sida: 'py', typ: 'ta', lysande: 8, seger: 10, slut: [[2, 'taktisk']] },
   efter: {
     lysande: 'The allied army no longer exists on Paraguayan soil. The fleet is still on the river, but it has no army to carry.',
     seger: 'The landing place is taken. What is left of the army has been rescued across to Corrientes under the guns of the fleet.',
     taktisk: 'The bridgehead has shrunk to a strip under the guns of the fleet. The allies are still there, but they cannot move.',
     nederlag: 'The bridgehead held. The guns of the fleet and the hastily dug ramparts were enough, and the allies get time to recover.' },
+  nasta: {}
+};
+
+// ═══════════════ HYPOTETISKT: Fällan vid Villeta, 8 december 1868 ═══════════════
+/* Caxias har kommit söderut mellan bäckarna Ytororó och Avay, med floden i ryggen. Spelaren kommer från tre håll. Tre saker är slagets egna:
+   färjorna (farja) sätter i land en bataljon varannan tur tills landningsplatsen tas eller ett eget fartyg ligger i vägen, utbrytningen mot Villeta
+   börjar tur 6 (mot, motTur), och pansarskeppet som togs från kanoterna är med om det finns kvar (K.ANDRAT, kroken, i ft_krig.js).
+   Förbandsnumren är ungefärliga. 1º och 13º de Linha och 34º och 48º Voluntários var med vid Ytororó. */
+FT.SCEN.h_villeta = {
+  id: 'h_villeta', kort: 'Caxias stands between two streams with the river at his back, and you come from three sides. Close the trap before he breaks out.', namn: 'The trap at Villeta', datum: '8 december 1868 (hypotetiskt)', plats: 'between Ytororó and Villeta', befal: null, befalNamn: 'General Bernardino Caballero', hyp: true,
+  hist: 'This battle never took place. In reality Caxias took the bridge over the Ytororó on 6 December 1868, got his cavalry across the river at Ypané and went on south. But what if the bridge had held? Then he would have had to find a way along the bank, narrow and out of touch with his own line, with the river at his back and the marshes of the Chaco on the other side.',
+  uppdrag: 'Take Puerto Ypané, Caxias\'s headquarters and the battery on the height. By turn nine gives a brilliant victory, by turn eleven a victory. Hold Villeta: if he gets through there, the trap is open.',
+  tips: 'Every other turn the ferries land another battalion at Puerto Ypané. They stop when you have taken the place, or when a ship of yours is in the way.',
+  turer: 12, forst: 'py', borja: [9, 13], prestige: { py: 70, al: 60 },
+  karta: [
+    'm~~~..p..mm..p...p.mmm',
+    'm~~~.p....m...p...p.mm',
+    'm~~~aaaaaaabaaaaaaaaaa',
+    'm~~~..p......p....mmmm',
+    'm~~~p...t......p...mmm',
+    'm~~~..t..p.c..l.....p.',
+    'm~~~c...........t..p..',
+    'm~~~..t..p..l...t.....',
+    'm~~~.p........p......p',
+    'm~~~...p.tt.....p..m..',
+    'm~~~p........p....mmm.',
+    'm~~~aaaaaabaaaaaaaaaaa',
+    'm~~~..vv....p...p...mm',
+    'm~~~.pv....p......p..m'],
+  vagar: [rad(11, 0, 7), [[10, 8], [10, 9], [10, 10], [10, 11], [10, 12], [9, 12], [8, 12], [7, 12]], [[10, 6], [9, 6], [8, 6], [7, 6], [6, 6], [5, 6], [4, 6]]],
+  etiketter: [[2, 7, 'RÍO PARAGUAY', 2], [15, 2, 'ARROYO YTORORÓ', 1], [15, 11, 'ARROYO AVAY', 1], [11, 2, 'The bridge'], [10, 11, 'The ford']],
+  mal: [
+    { id: 'ypane', q: 4, r: 6, namn: 'Puerto Ypané', agare: 'al', v: 40 },
+    { id: 'caxias', q: 11, r: 5, namn: 'Caxias\'s headquarters', agare: 'al', v: 40 },
+    { id: 'hojden', q: 12, r: 7, namn: 'The battery on the height', agare: 'al', v: 30 },
+    { id: 'villeta', q: 7, r: 12, namn: 'Villeta', agare: 'py', v: 30, egen: { hall: 'Villeta held', taget: 'Villeta lost', kort: 'Hold the village. If Caxias gets through here the trap is open, and the victory will not be brilliant.', tillbaka: 'Caxias has broken through here. Take the village back and close the trap.', forlust: 'The trap is open.', slut: 'Caxias broke through at Villeta' } }],
+  farja: { sida: 'al', mal: 'ypane', fran: 3, led: [[1, 6], [2, 6], [3, 6]], text: 'The ferries have landed another battalion at Puerto Ypané.', stopp: 'The ferries from the Chaco turn back. Your ironclad is in the way.',
+    enheter: [['inf_br', '26º Voluntários', 5, 6, { str: 5 }], ['inf_br', '11º de Linha', 5, 6, { str: 5 }], ['inf_br', '40º Voluntários', 5, 6, { str: 5 }]] },
+  enheter: [
+    // Caballero i norr, vid bron som höll
+    ['inf_py', 'Batallón 40', 11, 1, { exp: 250, karna: 'bat40', str: 7 }], ['inf_py', 'Batallón 12', 10, 1, { str: 6 }], ['inf_py', 'Batallón 13', 12, 1, { str: 6 }], ['inf_py', 'Batallón 20', 11, 0, { str: 6 }],
+    ['cav_py', 'Regimiento 13', 8, 1, { str: 6 }], ['art_py', 'Batería Caballero', 12, 0, { str: 6 }],
+    // Reserven från Pikysyry i söder
+    ['inf_py', 'Batallón de Rifleros', 10, 12, { exp: 150, str: 7 }], ['inf_py', 'Batallón 3', 9, 12, { str: 7 }], ['inf_py', 'Batallón 6', 11, 12, { str: 7 }], ['inf_py', 'Batallón 23', 8, 12, { str: 6 }], ['inf_py', 'Batallón 38', 7, 12, { str: 6 }],
+    ['cav_py', 'Acá Verá', 13, 12, { exp: 150, str: 7 }], ['coh_py', 'Cohetes Congreve', 10, 13, { str: 7 }], ['art_py', 'Batería Pikysyry', 9, 13, { str: 7 }],
+    // Caxias: bron har kostat honom många
+    ['inf_br', '1º de Linha', 11, 4, { str: 6, grav: 1 }], ['inf_br', '13º de Linha', 9, 4, { str: 6, grav: 1 }], ['inf_br', '34º Voluntários', 13, 4, { str: 7 }],
+    ['inf_br', '2º de Linha', 11, 5, { str: 9, exp: 100 }], ['art_br', 'Mallet I', 12, 7, { str: 8, exp: 100 }], ['art_br', 'Mallet II', 8, 7, { str: 8 }],
+    ['inf_br', '48º Voluntários', 10, 9, { str: 7, mot: 'villeta', motTur: 6 }], ['inf_br', '9º de Linha', 9, 9, { str: 8, mot: 'villeta', motTur: 6 }], ['inf_br', '16º de Linha', 12, 8, { str: 8 }],
+    ['inf_br', '27º Voluntários', 16, 6, { str: 7, grav: 1 }], ['inf_br', '36º Voluntários', 16, 7, { str: 7 }],
+    ['inf_br', '10º de Linha', 4, 6, { str: 5 }], ['inf_br', '24º Voluntários', 6, 7, { str: 5 }],
+    ['cav_br', '6º Cavalaria', 13, 6, { str: 7, res: true }], ['cav_br', '2º Cavalaria', 8, 8, { str: 7, mot: 'villeta', motTur: 6 }],
+    ['enc_br', 'Bahia', 2, 4]],
+  forst_trupper: [
+    { tur: 3, sida: 'py', text: 'Rivarola\'s horsemen break out of the forest in the east!', enheter: [
+      ['cav_py', 'Acá Carayá', 20, 6, { exp: 250, karna: 'carayá', str: 7 }], ['cav_py', 'Regimiento 8', 20, 7, { str: 6 }], ['cav_py', 'Regimiento 21', 20, 5, { str: 6 }]] },
+    { tur: 6, sida: 'al', text: 'Caxias is trying to break out to the south, towards Villeta!', visa: 'villeta', enheter: [] }],
+  ai: { al: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'ta', lysande: 9, seger: 11, slut: [[2, 'taktisk']] },
+  efter: {
+    lysande: 'The landing place is yours, the height is yours, and the road south is closed. Towards evening it falls silent between the streams.',
+    seger: 'The ring is closed, but it cost time. Caxias\'s corps is stuck between the streams with the river at its back.',
+    taktisk: 'Caxias has lost much, but not everything. He holds a strip of the bank, and behind it the ferries are running.',
+    nederlag: 'The ring was never closed. More battalions came across the river than you had units to meet them with.' },
   nasta: {}
 };
 
@@ -351,7 +415,7 @@ FT.KAMPANJ = [
     { id: 'humaitas_fall', namn: 'The fall of Humaitá', datum: 'Jul–Aug 1868', text: 'Osório\'s assault on 16 July is beaten back, but the fortress is evacuated and the remnants of the garrison surrender on Isla Poí on 5 August.' }] },
   { ar: 'December 1868', rubrik: 'The Pikysyry Campaign', noder: [
     { id: 'ytororo', namn: 'Ytororó', datum: '6 Dec 1868', text: 'Caxias has gone round the Pikysyry line through the Chaco. Caballero tries to stop him at the bridge over the Ytororó stream.' },
-    { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Victory at Ytororó', namn: 'The trap at Villeta', text: 'The bridge holds. Caxias\'s army stands with its back to the river, and behind it lie only the marsh tracks of the Chaco.' },
+    { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Victory at Ytororó', namn: 'The trap at Villeta' },
     { id: 'avay', namn: 'Avay', datum: '11 Dec 1868', text: 'Caballero\'s corps is surrounded in the open field in pouring rain and annihilated.' },
     { id: 'lomas', namn: 'Lomas Valentinas (Itá Ybaté)', datum: '21–27 Dec 1868', text: 'Seven days\' fighting over López\'s headquarters. The army is crushed, and López escapes with a handful of horsemen.' },
     { id: 'h_asuncion', hyp: true, efter: 'lomas', krav: 'Victory at Lomas Valentinas', namn: 'The defence of Asunción', text: 'In reality the capital fell without a fight. Here the allied army has to take it street by street.' }] },

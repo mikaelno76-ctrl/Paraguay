@@ -48,6 +48,8 @@ typ('coh_py', 'py', 'Congreveraketer',         'art', 'raket',  0, 3,  3,  2,  2
 typ('cha_py', 'py', 'Chata (kanonpråm)',       'nav', 'chata',  3, 1,  2,  3,  3,   7, 11,  9,  4,  6, 14, { hard: true, tenaz: true, text: 'Låg pråm med en enda grov kanon. Svår att träffa.' });
 typ('vap_py', 'py', 'Hjulångare',              'nav', 'vapor',  3, 5,  4,  2,  3,   6,  6,  6,  4,  6, 16, { hard: true, tenaz: true, text: 'Beväpnad flodångare av trä.' });
 typ('tag_py', 'py', 'Kanonbåt',                'nav', 'vapor',  3, 5,  4,  2,  3,   7,  7,  7,  4,  8, 18, { hard: true, tenaz: true, text: 'Kanonbåt av trä, tagen från brasilianarna på Paraná.' });
+typ('enc_py', 'py', 'Pansarskepp',             'nav', 'pansar', 3, 4,  3,  3,  3,   7,  9, 13,  8,  8, 28, { hard: true, tenaz: true, text: 'Taget från kanoter. Fältkanonernas kulor studsar mot pansaret.' });
+typ('mon_py', 'py', 'Monitor',                 'nav', 'pansar', 3, 3,  3,  2,  3,   6,  8, 13,  8,  6, 24, { hard: true, tenaz: true, text: 'Ett lågt skrov med ett enda torn, taget från kanoter. Fältkanonernas kulor studsar.' });
 typ('inf_br', 'br', 'Infanteri',               'inf', 'inf',    0, 3,  4,  1,  2,   7,  2,  6,  6,  7, 12, { text: 'Voluntários da Pátria med räfflade Minié-gevär.' });
 typ('cav_br', 'br', 'Kavalleri',               'cav', 'cav',    1, 6,  6,  1,  3,   7,  1,  5,  5,  6, 13, { text: 'Ryttare från Rio Grande do Sul.' });
 typ('art_br', 'br', 'Räfflat batteri',         'art', 'art',    2, 2,  3,  3,  2,  8,  6,  3,  3,  7, 18, { stilla: true, text: 'La Hitte-kanoner. Skjuter tre rutor.' });
@@ -107,11 +109,12 @@ FT.nytt = function (scen, opt) {
     for (q = 0; q < W; q++) { var ch = scen.karta[r][q]; if (!FT.TERR[ch]) throw new Error(scen.id + ': okänt terrängtecken "' + ch + '" på ' + q + ',' + r); G.terr.push(ch); G.vag.push(0); G.at.push(null); }
   }
   (scen.vagar || []).forEach(function (v) { v.forEach(function (p) { G.vag[p[1] * W + p[0]] = 1; }); });
-  (scen.mal || []).forEach(function (m, i) { G.mal.push({ id: m.id || ('m' + i), q: m.q, r: m.r, namn: m.namn, agare: m.agare, v: m.v || 20, tagen: false, forst: m.agare }); });
+  // Ett eget mål (egen: { ammo, hall, taget, kort, slut }) är spelarens från början och räknas inte bland dem som ska tas. Tappas det kan segern inte
+  // bli lysande, och med ammo går det inte att fylla på ammunition. Orden till skärmen står i målet.
+  (scen.mal || []).forEach(function (m, i) { G.mal.push({ id: m.id || ('m' + i), q: m.q, r: m.r, namn: m.namn, agare: m.agare, v: m.v || 20, tagen: false, forst: m.agare, egen: m.egen || null }); });
   // Skeppen på floden (scen.strand, när opt.strand är satt): fienden jagar dem med alla kanoner, och du har något eget att förlora.
-  // Ett eget mål (egen) räknas inte bland dem som ska tas. Tappas det går det inte att fylla på ammunition, och segern kan inte bli lysande.
   G.strand = opt.strand ? scen.strand || null : null;
-  if (G.strand) G.strand.mal.forEach(function (m) { G.mal.push({ id: m.id, q: m.q, r: m.r, namn: m.namn, agare: m.agare, v: m.v, tagen: false, forst: m.agare, egen: true }); });
+  if (G.strand) G.strand.mal.forEach(function (m) { G.mal.push({ id: m.id, q: m.q, r: m.r, namn: m.namn, agare: m.agare, v: m.v, tagen: false, forst: m.agare, egen: m.egen }); });
   G.bort = opt.bort || [];      // fiendeförband som fattas för att kriget har gått en annan väg (K.slagAndring i ft_krig.js)
   (scen.enheter || []).forEach(function (s) { if (G.bort.indexOf(s[1]) < 0) FT.nyEnhet(G, s); });
   (opt.till || []).forEach(function (s) { FT.nyEnhet(G, s); });      // egna förband som kommer till av samma skäl
@@ -137,7 +140,7 @@ FT.nyEnhet = function (G, s) {
   if (!T) throw new Error('Okänd förbandstyp ' + s[0]);
   var u = { id: G.nid++, typ: s[0], T: T, nat: T.nat, sida: FT.NAT[T.nat].sida, namn: s[1], q: s[2], r: s[3], str: o.str || 10, exp: o.exp || 0, ent: 0,
     str0: o.str || 10, ammo: T.ammo, moved: false, fired: false, supp: 0, alive: true, face: FT.NAT[T.nat].sida === 'py' ? 1 : -1, res: !!o.res, kol: o.kol || '', karna: o.karna || null, synlig: false };
-  if (o.mot) u.mot = o.mot;      // datorns förband med ett eget uppdrag: id för det mål det är på väg mot
+  if (o.mot) { u.mot = o.mot; u.motTur = o.motTur || 0; }      // datorns förband med ett eget uppdrag: id för det mål det är på väg mot, och från vilken tur
   if (u.sida !== G.spelare) { if (G.niva === 0) u.str = Math.max(3, u.str - 2); if (G.niva === 2) u.exp += 100; }
   var p = narmastFri(G, u, u.q, u.r); u.q = p[0]; u.r = p[1]; u.post = [u.q, u.r];
   u.ent = Math.min(FT.maxEnt(G, u), (FT.terr(G, u.q, u.r).ent || 0) + (o.grav || 0));
@@ -165,7 +168,7 @@ FT.synfalt = function (G) {
       for (var q = Math.max(0, u.q - sp); q <= Math.min(W - 1, u.q + sp); q++)
         if (FT.dist(u.q, u.r, q, r) <= sp) a[r * W + q] = 1;
   });
-  if (G.strand) G.mal.forEach(function (m) { if (m.egen && m.agare === G.spelare) for (var i = 0; i < n; i++) if (FT.dist(m.q, m.r, i % W, (i / W) | 0) <= 3) G.synHex[G.spelare][i] = 1; });
+  G.mal.forEach(function (m) { if (m.egen && m.agare === G.spelare) for (var i = 0; i < n; i++) if (FT.dist(m.q, m.r, i % W, (i / W) | 0) <= 3) G.synHex[G.spelare][i] = 1; });
   lev.forEach(function (e) {
     var gomd = !!FT.terr(G, e.q, e.r).hide; e.synlig = false;
     for (var i = 0; i < lev.length; i++) {
@@ -173,7 +176,7 @@ FT.synfalt = function (G) {
       var d = FT.dist(u.q, u.r, e.q, e.r);
       if (d <= FT.sikt(G, u) && (!gomd || d <= 1)) { e.synlig = true; break; }
     }
-    if (G.strand && !e.synlig) e.synlig = e.sida === G.spelare ? !land(e) : G.mal.some(function (m) { return m.egen && m.agare === G.spelare && FT.dist(m.q, m.r, e.q, e.r) <= 3; });      // röken från ångarna syns långt, och vakten vid vagnarna ser tre rutor
+    if (!e.synlig) e.synlig = e.sida === G.spelare ? !!G.strand && !land(e) : G.mal.some(function (m) { return m.egen && m.agare === G.spelare && FT.dist(m.q, m.r, e.q, e.r) <= 3; });      // röken från ångarna syns långt, och vakten vid ett eget mål ser tre rutor
   });
 };
 
@@ -435,8 +438,9 @@ FT.verkstall = function (G, A, D, res, o) {
 };
 
 // ── Underhåll ──
-// Har sidan tappat sina ammunitionsvagnar?
-FT.utanVagnar = function (G, sida) { return G.mal.some(function (m) { return m.egen && m.forst === sida && m.agare !== sida; }); };
+// Har sidan tappat ett eget mål, och är det i så fall ammunitionen?
+FT.tappat = function (G, sida) { return G.mal.filter(function (m) { return m.egen && m.forst === sida && m.agare !== sida; })[0] || null; };
+FT.utanVagnar = function (G, sida) { var m = FT.tappat(G, sida); return !!m && !!m.egen.ammo; };
 FT.kanFyllaPa = function (G, u) { return u.alive && !FT.utanVagnar(G, u.sida) && !u.moved && !u.fired && u.ammo < u.T.ammo; };
 FT.fyllPa = function (G, u) {
   var n = u.T.ammo - u.ammo; if (FT.fiendeIntill(G, u)) n = Math.ceil(n / 2);
@@ -460,7 +464,7 @@ FT.dom = function (G, helTur) {
   var sc = G.scen, S = sc.seger, P = S.sida || 'py', E = andra(P);
   var att = G.mal.filter(function (m) { return !m.egen; }), mina = att.filter(function (m) { return m.agare === P; }).length, alla = att.length;
   var levP = FT.levande(G, P).length, levE = FT.levande(G, E).length;
-  function tidig() { return G.tur <= S.lysande && !FT.utanVagnar(G, P) ? 'lysande' : G.tur <= S.seger ? 'seger' : 'taktisk'; }
+  function tidig() { return G.tur <= S.lysande && !FT.tappat(G, P) ? 'lysande' : G.tur <= S.seger ? 'seger' : 'taktisk'; }
   function slut(n) { for (var k = 0; k < S.slut.length; k++) if (n >= S.slut[k][0]) return S.slut[k][1]; return 'nederlag'; }
   if (sc.dom) { var g = sc.dom(G, helTur, { mina: mina, alla: alla, levP: levP, levE: levE, P: P }); if (g !== undefined) return g; }
   if (!levP) return 'nederlag';
@@ -487,12 +491,19 @@ FT.slutaTur = function (G) {
     if (f.tur !== G.tur || f.sida !== nasta || G.forstKlar[i]) return;
     G.forstKlar[i] = true;
     var ids = f.enheter.filter(function (s2) { return (G.senare || []).indexOf(f) >= 0 || G.bort.indexOf(s2[1]) < 0; }).map(function (s2) { return FT.nyEnhet(G, s2).id; });
-    ev.push({ t: 'forst', sida: nasta, text: f.text, ids: ids });
+    ev.push({ t: 'forst', sida: nasta, text: f.text, ids: ids, visa: f.visa });
   });
+  var fa = G.scen.farja;      // färjorna: varannan tur kommer en bataljon till, så länge landningsplatsen hålls och inget av spelarens fartyg ligger i vägen
+  if (fa && nasta === fa.sida && G.tur >= fa.fran && (G.tur - fa.fran) % 2 === 0 && fa.enheter[(G.tur - fa.fran) / 2] && G.mal.some(function (m) { return m.id === fa.mal && m.agare === fa.sida; })) {
+    var stopp = FT.farjaStopp(G); ev.push({ t: 'forst', sida: nasta, text: stopp ? fa.stopp : fa.text, ids: stopp ? [] : [FT.nyEnhet(G, fa.enheter[(G.tur - fa.fran) / 2]).id], visa: fa.mal });
+  }
   FT.synfalt(G);
   ev.push({ t: 'tur', sida: nasta, tur: G.tur });
   return ev;
 };
+
+// Ligger ett av motståndarens fartyg i färjornas väg (på leden eller rutan intill)?
+FT.farjaStopp = function (G) { var fa = G.scen.farja; return !!fa && G.enh.some(function (u) { return u.alive && u.sida !== fa.sida && !land(u) && fa.led.some(function (p) { return FT.dist(u.q, u.r, p[0], p[1]) <= 1; }); }); };
 
 FT.styrka = function (G, sida) { var n = 0; G.enh.forEach(function (u) { if (u.alive && u.sida === sida) n += u.str; }); return n; };
 
