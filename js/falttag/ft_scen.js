@@ -291,6 +291,16 @@ FT.SCEN.h_patria = {
     ['inf_br', '13º de Linha', 4, 10, { str: 9 }], ['inf_ar', 'Legión Militar', 12, 10, { str: 9 }], ['cav_br', '2º Cavalaria', 7, 8, { str: 7, res: true }],
     ['enc_br', 'Tamandaré', 6, 11], ['can_br', 'Araguari', 11, 11], ['can_br', 'Ivaí', 15, 11]],
   ai: { al: { stans: 'forsvar' } },
+  // Gäller bara när dina egna skepp kommer (segern vid Goya): de allierade förstår vad skeppen betyder och svarar på två håll
+  strand: {
+    mal: [{ id: 'vagnar', q: 10, r: 1, namn: 'Ammunitionsvagnarna', agare: 'py', v: 30 }],
+    rubrik: 'Skeppen eller slaget?',
+    text: ['De allierade rullar ner varje kanon de har mot stranden. Ångarna är av trä, och ligger de stilla inom skotthåll är de borta om ett par turer.',
+      'Ska du gå till stranden och ta kanonerna, eller offra skeppen och fortsätta framåt? Den som går dit fattas någon annanstans.',
+      'Lämna inte ammunitionsvagnarna norr om träsket obevakade. Tar fienden dem kan ingen fylla på ammunition, och segern blir inte lysande.'],
+    senare: [
+      { tur: 4, sida: 'al', text: 'De har sett dina skepp. Kanoner rullas ner mot stranden!', enheter: [['art_br', 'Mallet II', 9, 9, { str: 8, exp: 100 }], ['art_br', 'Mallet III', 12, 8, { str: 8, exp: 100 }]] },
+      { tur: 6, sida: 'al', text: 'Ryttare har tagit sig runt träsket i öster. De är på väg mot dina ammunitionsvagnar!', enheter: [['cav_ar', 'Regimiento 1', 19, 1, { str: 6, mot: 'vagnar' }], ['cav_ar', 'Regimiento 4', 18, 0, { str: 6, mot: 'vagnar' }]] }] },
   seger: { sida: 'py', typ: 'ta', lysande: 8, seger: 10, slut: [[2, 'taktisk']] },
   efter: {
     lysande: 'Den allierade armén finns inte längre på paraguayansk mark. Flottan ligger kvar på floden, men den har ingen armé att bära.',

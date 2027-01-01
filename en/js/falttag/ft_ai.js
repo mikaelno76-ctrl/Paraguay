@@ -31,7 +31,11 @@ AI.falt = function (G, mt, mal) {
   return d;
 };
 
+// Det egna uppdraget (u.mot): målet förbandet är på väg mot, så länge fienden håller det
+function uppdrag(G, u) { return u.mot ? G.mal.filter(function (m) { return m.id === u.mot; })[0] : null; }
 function stansFor(G, K, u) {
+  if (K.conf.order) { var eg = K.conf.order(G, u); if (eg) { if (eg.length === 1 && eg[0][0] === u.q && eg[0][1] === u.r) { u.post = eg[0]; return 'hall'; } return 'order'; } }
+  var up = uppdrag(G, u); if (up) { if (up.agare !== u.sida) return 'anfall'; if (up.q === u.q && up.r === u.r) { u.post = [u.q, u.r]; return 'hall'; } return 'anfall'; }
   var st = K.conf.stans || 'anfall';
   if (K.conf.plan) K.conf.plan.forEach(function (p) { if (G.tur >= p.fran) st = p.stans; });
   if (st === 'forsvar') return (u.res && K.hot) ? 'anfall' : 'hall';
@@ -40,7 +44,10 @@ function stansFor(G, K, u) {
 
 function faltFor(G, K, u, st) {
   var s = u.sida, mal = [], W = G.W;
+  var up = uppdrag(G, u);
   if (st === 'post') mal.push(u.post);
+  else if (st === 'order') mal = K.conf.order(G, u);      // för provspelarna: conf.order(G, u) ger rutor som förbandet ska till, eller null
+  else if (up && up.agare !== s) mal.push([up.q, up.r]);
   else if (st === 'hem') G.mal.forEach(function (m) { if (m.agare === s) mal.push([m.q, m.r]); });
   else {
     var forsv = (K.conf.stans || 'anfall') === 'forsvar';
@@ -106,7 +113,29 @@ function agera(G, K, u) {
   return u.T.rng >= 2 ? fjarr(G, K, u, fi, st) : narstrid(G, K, u, fi, st);
 }
 
+// Skeppsjakt (G.strand): kanonerna söker sig till en ruta där de når ett av spelarens skepp, helst på längre håll än skeppen når,
+// och skjuter på det skepp som är närmast att sjunka. Står en fiende intill försvarar de sig i stället.
+function skeppsjakt(G, K, u, fi) {
+  var sk = G.enh.filter(function (e) { return e.alive && e.sida !== u.sida && !land(e); });
+  if (!sk.length || fi.some(function (e) { return land(e) && FT.dist(u.q, u.r, e.q, e.r) <= 1; })) return null;
+  var bast = null;
+  sk.forEach(function (e) { if (!FT.kanAnfalla(G, u, e)) return; var x = FT.uppskatta(G, u, e, 6), po = x.dF + x.dS * 0.3 + x.dod * 4 + (10 - e.str) * 0.3; if (!bast || po > bast.po) bast = { e: e, po: po }; });
+  if (bast) return [FT.strid(G, u, bast.e)];
+  if (u.moved || u.fired || !u.T.mov) return null;
+  var rv = FT.rackvidd(G, u), W = G.W, cur = u.r * W + u.q, basti = cur, bp = -1e9;
+  for (var key in rv) {
+    var i = +key; if (!rv[i].stopp) continue;
+    var q = i % W, r = (i / W) | 0, t = FT.terr(G, q, r), d = 99, po2, nara = 0;
+    sk.forEach(function (e) { d = Math.min(d, FT.dist(q, r, e.q, e.r)); });
+    fi.forEach(function (e) { if (!land(e)) return; var a = FT.dist(q, r, e.q, e.r); if (a <= 1) nara += 2; else if (a === 2) nara += 0.5; });
+    po2 = (d <= u.T.rng ? 6 + d * 0.8 : -2 * (d - u.T.rng)) - nara * 2 + (t.cover || 0) * 0.5 - (t.bog ? 3 : 0) + (i === cur ? 0.1 : 0);
+    if (po2 > bp) { bp = po2; basti = i; }
+  }
+  return basti !== cur ? FT.flytta(G, u, basti % W, (basti / W) | 0, rv) : null;
+}
+
 function fjarr(G, K, u, fi, st) {
+  if (G.strand && u.T.kl === 'art' && u.sida !== G.spelare) { var j = skeppsjakt(G, K, u, fi); if (j && j.length) return j; }
   var W = G.W, bast = null;
   if (!u.fired && u.ammo > 0) fi.forEach(function (e) {
     if (!FT.kanAnfalla(G, u, e)) return;
@@ -137,8 +166,8 @@ function fjarr(G, K, u, fi, st) {
 
 function narstrid(G, K, u, fi, st) {
   var W = G.W, cur = u.r * W + u.q, rv = FT.rackvidd(G, u), bast = null, key, i, q, r, t;
-  var fritt = st === 'anfall', trosk = 0.6;
-  if (st === 'anfall') trosk = 0.15 - 2 * K.mod * Math.max(0, G.tur / G.scen.turer - 0.45);   // ju mindre tid kvar, desto djärvare
+  var fritt = st === 'anfall' || st === 'order', trosk = 0.6;
+  if (fritt) trosk = 0.15 - 2 * K.mod * Math.max(0, G.tur / G.scen.turer - 0.45);   // ju mindre tid kvar, desto djärvare
   if (!u.fired && u.ammo > 0) for (key in rv) {
     i = +key; if (!rv[i].stopp || (!fritt && i !== cur)) continue;
     q = i % W; r = (i / W) | 0; t = FT.terr(G, q, r);

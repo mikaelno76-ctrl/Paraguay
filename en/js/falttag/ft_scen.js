@@ -291,6 +291,16 @@ FT.SCEN.h_patria = {
     ['inf_br', '13º de Linha', 4, 10, { str: 9 }], ['inf_ar', 'Legión Militar', 12, 10, { str: 9 }], ['cav_br', '2º Cavalaria', 7, 8, { str: 7, res: true }],
     ['enc_br', 'Tamandaré', 6, 11], ['can_br', 'Araguari', 11, 11], ['can_br', 'Ivaí', 15, 11]],
   ai: { al: { stans: 'forsvar' } },
+  // Gäller bara när dina egna skepp kommer (segern vid Goya): de allierade förstår vad skeppen betyder och svarar på två håll
+  strand: {
+    mal: [{ id: 'vagnar', q: 10, r: 1, namn: 'The ammunition wagons', agare: 'py', v: 30 }],
+    rubrik: 'The ships or the battle?',
+    text: ['The Allies are rolling every gun they have down towards the shore. The steamers are made of wood, and if they lie still within range they will be gone in a couple of turns.',
+      'Will you go to the shore and take the guns, or sacrifice the ships and press on? Whoever goes there is missing somewhere else.',
+      'Do not leave the ammunition wagons north of the marsh unguarded. If the enemy takes them, no one can resupply, and the victory will not be brilliant.'],
+    senare: [
+      { tur: 4, sida: 'al', text: 'They have seen your ships. Guns are being rolled down to the shore!', enheter: [['art_br', 'Mallet II', 9, 9, { str: 8, exp: 100 }], ['art_br', 'Mallet III', 12, 8, { str: 8, exp: 100 }]] },
+      { tur: 6, sida: 'al', text: 'Horsemen have got round the marsh in the east. They are heading for your ammunition wagons!', enheter: [['cav_ar', 'Regimiento 1', 19, 1, { str: 6, mot: 'vagnar' }], ['cav_ar', 'Regimiento 4', 18, 0, { str: 6, mot: 'vagnar' }]] }] },
   seger: { sida: 'py', typ: 'ta', lysande: 8, seger: 10, slut: [[2, 'taktisk']] },
   efter: {
     lysande: 'The allied army no longer exists on Paraguayan soil. The fleet is still on the river, but it has no army to carry.',

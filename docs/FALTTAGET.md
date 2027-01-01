@@ -226,14 +226,27 @@ Datorspelare (`test/sjo/sim.js` i arbetsmappen): med Äntra de ankrade blir det 
 | Kanoterna | Ett eget pansarskepp | Du för befäl över det i Andra Riachuelo, och det ligger på storkartan |
 | Andra Riachuelo | Kröken vid Humaitá är er | En tredje båt vågar gå när Humaitá utryms, och fler hinner över |
 
-**Skeppen vid Paso de la Patria.** `K.skeppVidPatria` väljer Tacuarí och ett skepp som är taget vid Riachuelo eller Goya, om det flöt när slaget vid Goya var slut (`S.mom.h_goya`, skrivet av `bytet()` i `ft_sjoslag_ui.js`). Finns inget taget kommer två egna. De har styrka 7 och når två rutor. Fotfolk och ryttare kan inte skjuta på dem, men kanoner kan. De kommer tur 4 och är bara två, för att tre skepp från början gav datorn 59 lysande segrar av 60. Sextio slag per rad, datorn på båda sidor, med segrarna vid Riachuelo och Goya:
+**Skeppen vid Paso de la Patria.** `K.skeppVidPatria` väljer Tacuarí och ett skepp som är taget vid Riachuelo eller Goya, om det flöt när slaget vid Goya var slut (`S.mom.h_goya`, skrivet av `bytet()` i `ft_sjoslag_ui.js`). Finns inget taget kommer två egna. De har styrka 7 och når två rutor. Fotfolk och ryttare kan inte skjuta på dem, men kanoner kan. De kommer tur 4 och är bara två, för att tre skepp från början gav datorn 59 lysande segrar av 60.
+
+**Fiendens svar** (`strand` i slagets data, `G.strand` i reglerna, slås på av `K.slagAndring`). Det gäller bara när skeppen kommer:
+
+- **Kanonerna.** Två batterier till kommer tur 4, och alla fiendens kanoner söker sig till en ruta där de når ett skepp (`skeppsjakt` i `ft_ai.js`). Skepp som ligger stilla är borta efter ungefär tre turer. Väljer man ett skepp visas rutorna inom skotthåll i rött.
+- **Ammunitionsvagnarna** norr om träsket är ett eget mål (`egen`) som spelaren har från början. Två regementen ryttare kommer tur 6 och går mot dem (`mot`). Tappas vagnarna kan ingen fylla på ammunition, och segern blir högst Seger. De går att ta tillbaka.
+- Valet visas en gång i ett kort när tur 5 börjar: *Skeppen eller slaget?*
+
+Tvåhundra slag per rad, datorn på båda sidor, med segrarna vid Riachuelo och Goya:
 
 | | Lysande | Seger | Taktisk | Nederlag |
 |---|---|---|---|---|
-| Normal, utan skeppen | 14 | 29 | 16 | 1 |
-| Normal, med skeppen | 47 | 11 | 2 | 0 |
-| Svår, utan skeppen | 0 | 2 | 39 | 19 |
-| Svår, med skeppen | 5 | 27 | 24 | 4 |
+| Normal, utan skeppen | 45 | 95 | 58 | 2 |
+| Normal, skeppen utan fiendens svar | 170 | 22 | 8 | 0 |
+| Normal, bara framåt | 63 | 112 | 21 | 4 |
+| Normal, vaktar vagnarna och jagar kanonerna | 91 | 72 | 32 | 5 |
+| Svår, utan skeppen | 0 | 7 | 122 | 71 |
+| Svår, bara framåt | 3 | 33 | 95 | 69 |
+| Svår, vaktar vagnarna och jagar kanonerna | 9 | 23 | 76 | 92 |
+
+**Pansarskeppet hör till nästa flodslag på kartan.** Lima Barros tas från kanoterna i mars 1868, så hon kan inte vara med vid Paso de la Patria 1866. När Fällan vid Villeta (december 1868, vid Paraguayfloden) byggs ska den som har kvar henne få henne på floden. Fältkanoner studsar mot pansaret, och det är belöningen för kanoterna. Samma `strand` går att använda där.
 
 **Ingen vapenhandel med Europa.** Segrarna på floden räcker inte för att öppna vägen till havet: ön Martín García vid mynningen var argentinsk. Det står i rutan efter Riachuelo. Ett uppdrag förbi ön valdes bort, så att kanoterna och Lima Barros står kvar som de är.
 

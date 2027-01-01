@@ -291,6 +291,16 @@ FT.SCEN.h_patria = {
     ['inf_br', '13º de Linha', 4, 10, { str: 9 }], ['inf_ar', 'Legión Militar', 12, 10, { str: 9 }], ['cav_br', '2º Cavalaria', 7, 8, { str: 7, res: true }],
     ['enc_br', 'Tamandaré', 6, 11], ['can_br', 'Araguari', 11, 11], ['can_br', 'Ivaí', 15, 11]],
   ai: { al: { stans: 'forsvar' } },
+  // Gäller bara när dina egna skepp kommer (segern vid Goya): de allierade förstår vad skeppen betyder och svarar på två håll
+  strand: {
+    mal: [{ id: 'vagnar', q: 10, r: 1, namn: 'Las carretas de munición', agare: 'py', v: 30 }],
+    rubrik: '¿Los barcos o la batalla?',
+    text: ['Los aliados bajan todos los cañones que tienen hacia la orilla. Los vapores son de madera, y si se quedan quietos a tiro, en un par de turnos ya no estarán.',
+      '¿Vas a la orilla a tomar los cañones, o sacrificas los barcos y sigues adelante? Quien vaya allí faltará en otra parte.',
+      'No dejes sin guardia las carretas de munición al norte del estero. Si el enemigo las toma, nadie podrá reponer munición, y la victoria no será brillante.'],
+    senare: [
+      { tur: 4, sida: 'al', text: 'Han visto tus barcos. ¡Bajan cañones hacia la orilla!', enheter: [['art_br', 'Mallet II', 9, 9, { str: 8, exp: 100 }], ['art_br', 'Mallet III', 12, 8, { str: 8, exp: 100 }]] },
+      { tur: 6, sida: 'al', text: 'Unos jinetes rodearon el estero por el este. ¡Van hacia tus carretas de munición!', enheter: [['cav_ar', 'Regimiento 1', 19, 1, { str: 6, mot: 'vagnar' }], ['cav_ar', 'Regimiento 4', 18, 0, { str: 6, mot: 'vagnar' }]] }] },
   seger: { sida: 'py', typ: 'ta', lysande: 8, seger: 10, slut: [[2, 'taktisk']] },
   efter: {
     lysande: 'El ejército aliado ya no está en suelo paraguayo. La escuadra sigue en el río, pero no tiene ejército que llevar.',
