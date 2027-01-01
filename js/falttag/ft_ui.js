@@ -215,7 +215,7 @@ var HAND = {
       if (e.ord && !TEST) { toast(e.ord.fore, 6000, true); await vanta(1500); }      // slaget i kolonner, fiendens drag: först vem som anfaller vem
       for (i = 0; i < res.stod.length; i++) { var S = FT.enhet(G, res.stod[i].id); stodF += res.stod[i].f; tal(S, 'understöd', '#c8e6ff', 8); await skjut(S, A, res.stod[i].f); }
       var aF = res.aF - stodF, vA = e.real ? Math.max(0, e.real.a - stodF) : null, vD = e.real ? e.real.d : null;      // e.real: kolonnernas verkliga förluster, samma tal som orden och närbilden ger
-      if (res.seg) { tal(D, 'Seg försvar!', '#ffffff', 12); await vanta(200); }
+      if (res.seg) { tal(D, 'Segt försvar!', '#ffffff', 12); await vanta(200); }
       if (res.fjarr) { await skjut(A, D, res.dF, vD); if (res.dS) tal(D, '▼ ' + res.dS + ' nedtryckta', '#ffb347', 13); }
       else if (res.forst === 'D') { if (res.svar) await skjut(D, A, aF, vA); if (A.vs > 0) await skjut(A, D, res.dF, vD); }
       else if (res.forst === 'A') { await skjut(A, D, res.dF, vD); if (res.svar && D.vs > 0) await skjut(D, A, aF, vA); }

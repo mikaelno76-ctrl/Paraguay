@@ -147,7 +147,7 @@ Dr.oppna = function (S) {
   var fo = S.fo, h = S.an[0];
   var us = FT.understod(G, S.kolA || A, S.kolD || D, A.q, A.r, S.rnd, h.str);      // fiendens batteri intill försvararen
   if (us) { S.fstod = us; h.str -= us.f; h.F += us.f; h.moral -= K.forlust * us.f; logga(S, ut, { k: 'stodeld', u: us.id, f: us.f, raket: !!FT.enhet(G, us.id).T.raket }); }
-  if (fo.kl === 'inf' && D.ent >= 3 && D.ammo > 0 && S.rnd() < (D.ent - stj(A)) * 0.1) {      // seg försvar, som i de vanliga reglerna
+  if (fo.kl === 'inf' && D.ent >= 3 && D.ammo > 0 && S.rnd() < (D.ent - stj(A)) * 0.1) {      // segt försvar, som i de vanliga reglerna
     S.seg = true; fo.moral = klam(fo.moral + K.seg, 0, 100); S.an.forEach(function (p) { p.vD += 2; p.vE -= 1; }); logga(S, ut, { k: 'seg' });
   }
   if (klar(S, ut)) return ut;
