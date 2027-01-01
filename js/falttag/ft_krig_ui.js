@@ -366,7 +366,7 @@ var CHM = [
   { id: 'maskin', namn: 'Ångslupen Copihue', nod: ['riachuelo'] },
   { id: 'sjo', namn: 'Bomullssäckarna i bukten', nod: ['riachuelo'] },
   { id: 'tork', namn: 'Torkställningen på stranden', nod: ['h_paysandu'] },
-  { id: 'slag', namn: 'Fältövningen på Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta'] },
+  { id: 'slag', namn: 'Fältövningen på Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta', 'avay'] },
   { id: 'lakare', namn: 'Tre sängar på San Juan de Dios', nod: ['koleran'] },
   { id: 'kallare', namn: 'Källaren under La Moneda', upp: ['templet'] },
   { id: 'vakten', namn: 'Bloom mot Mardones', upp: ['templet'] },
@@ -534,7 +534,7 @@ function ritaFritt() {
   var k = $('k-snabb'); if (!k || !FT.Mo || $('kr-mofritt')) return;
   var d = document.createElement('div'); d.id = 'kr-mofritt';
   var L = [['kolera', 'Koleran'], ['febrar', 'Febrarna (den svåra banan)'], ['passagen', 'Passagen vid Humaitá'], ['kanoter', 'Kanoterna'], ['festen', 'Festen som inte finns'], ['sjukhuset', 'Sjukhuset i Piribebuy'], ['mitre', 'Samtalet med Mitre'], ['fred', 'Freden med Argentina'], ['talt', 'Natten i tältet'], ['officer', 'Order till Duarte', 'duarte'], ['officer', 'Order till Estigarribia', 'estigarribia'],
-    ['urquiza', 'Urquiza i Entre Ríos'], ['natten', 'Natten i Chacoskogen'], ['pampan', 'Ner till pampan'], ['lappar', 'Papperslapparna'], ['krut', 'Krutförrådet i Tuyutí'], ['bron', 'Bron vid Ytororó'], ['typen', 'Typen i hamnen'], ['brevet', 'Brevet till Caxias'],
+    ['urquiza', 'Urquiza i Entre Ríos'], ['natten', 'Natten i Chacoskogen'], ['pampan', 'Ner till pampan'], ['lappar', 'Papperslapparna'], ['krut', 'Krutförrådet i Tuyutí'], ['cerrito', 'Räden på Cerrito'], ['bron', 'Bron vid Ytororó'], ['typen', 'Typen i hamnen'], ['brevet', 'Brevet till Caxias'],
     ['duellen', 'Duellen i palatset'], ['kejsaren', 'Kejsaren lyssnar'], ['acosta', 'Acosta Ñu'], ['chile', 'Resan till Chile (övningen)'],
     ['sandebud', 'Sändebudet från Peru', 'peru'], ['sandebud', 'Sändebudet från Bolivia', 'bolivia'], ['sandebud', 'Sändebudet från Chile', 'chile'], ['sandebud', 'Sändebudet från Ecuador', 'ecuador']].filter(function (x) { return FT.Mo.finns(x[0]); });
   d.innerHTML = '<div class="under" style="margin-top:10px">Moment och samtal. I fritt spel räknas resultatet inte i kriget.</div>' + L.map(function (x) { return '<button class="knapp liten" data-kr="mofritt" data-s="' + x[0] + '"' + (x[2] ? ' data-m="' + x[2] + '"' : '') + '>' + esc(x[1]) + ' ›</button>'; }).join('') +

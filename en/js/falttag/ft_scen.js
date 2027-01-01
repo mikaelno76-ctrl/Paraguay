@@ -435,6 +435,82 @@ FT.SCEN.h_villeta = {
   nasta: {}
 };
 
+// ═══════════════ AVAY, 11 december 1868 ═══════════════
+/* Spelaren ska inte vinna fältet utan få ut så många som möjligt (utgang i ft_regler.js), och varje tur som höjden hålls ger López tid (rakna).
+   Regnet kommer tur 3. Utan gevären från Cerrito är det bäst att gå tidigt. Med dem (spe_py, K.FORARBETE i ft_krig.js) går det att stanna och
+   hålla anfallet nere med eld medan kärrorna kommer undan. Ryttarna från båda sidor är på väg mot vägen ut (mot: 'vag').
+   Terrängen är förenklad och förbandsnumren är ungefärliga. */
+FT.SCEN.avay = {
+  id: 'avay', kort: 'Caballero\'s corps stands alone on a hill by the Avay stream, and rain is gathering. Get as many out as possible before the ring closes.', namn: 'Avay', datum: '11 December 1868', plats: 'the Avay stream, east of Villeta', befal: null, befalNamn: 'General Bernardino Caballero',
+  hist: 'Five days after Ytororó, General Caballero stood on a hill south of the Avay stream with just over 5,000 men and eighteen guns. Caxias came with almost 19,000. A downpour made the flintlocks useless, and the fight was fought with bayonet and lance. General Osório attacked in the centre and was hit in the jaw by a rifle bullet, but fought on. Meanwhile Andrade Neves and João Manuel Mena Barreto each rode round a flank and met behind the hill. After about five hours the corps had been destroyed. Only a small group got away, and Caballero was one of them.',
+  uppdrag: 'Get as many as possible out to the south, towards Lomas Valentinas. Those standing on the way out when the turn ends have got away. At the same time, hold the hill as long as you dare: every turn gives López time.',
+  tips: 'Start with the carts, because they are slow. The rain comes on turn 3, and horsemen come round from the west on turn 3 and from the east on turn 4. They are after the road south.',
+  turer: 9, forst: 'py', borja: [9, 8], prestige: { py: 40, al: 120 }, vader: { 1: 'klart', 3: 'regn', 9: 'klart' }, lerigt: true, skyfall: 4,
+  karta: [
+    '..p....m....p..m...',
+    '.m...p......m...p..',
+    '...p...l.....p....m',
+    'm....p...p.......p.',
+    '..m.......p...m....',
+    'aaaaaaaaabaaaaaaaaa',
+    '.p..m...p...p..m...',
+    '....p..l....l...p..',
+    'p.....lll.lll....p.',
+    '...p...l...l....p..',
+    '.p...p.......p.....',
+    '...m....p...m....p.',
+    'p.....p.......p....',
+    '.m..p.......p...m..',
+    '...p...p...p......p'],
+  vagar: [rad(9, 0, 14)],
+  etiketter: [[15, 5, 'ARROYO AVAY', 1], [9, 5, 'The ford'], [9, 14, 'To Lomas Valentinas']],
+  mal: [
+    { id: 'hojd', q: 9, r: 8, namn: 'The high ground', agare: 'py', v: 20 },
+    { id: 'vag', q: 9, r: 12, namn: 'The way out', agare: 'py', v: 20 }],
+  utgang: { sida: 'py', rutor: [[8, 14], [9, 14], [10, 14]] }, rakna: 'hojd',
+  enheter: [
+    ['inf_py', 'Batallón 40', 9, 6, { exp: 250, karna: 'bat40', str: 9, grav: 1 }], ['inf_py', 'Batallón 12', 8, 6, { str: 9, grav: 1 }], ['inf_py', 'Batallón 13', 10, 6, { str: 9, grav: 1 }],
+    ['inf_py', 'Batallón 20', 7, 7, { str: 8 }], ['inf_py', 'Batallón 9', 11, 7, { str: 8 }], ['inf_py', 'Batallón 24', 9, 8, { str: 8 }], ['inf_py', 'Batallón 3', 8, 9, { str: 8, res: true }], ['inf_py', 'Batallón 38', 10, 9, { str: 8, res: true }],
+    ['art_py', 'Batería Caballero', 8, 7, { str: 8 }], ['art_py', 'Batería 2', 10, 7, { str: 8 }],
+    ['cav_py', 'Acá Carayá', 9, 10, { exp: 250, karna: 'carayá', str: 8, res: true }], ['cav_py', 'Regimiento 13', 6, 9, { str: 8 }], ['cav_py', 'Regimiento 8', 12, 9, { str: 8 }],
+    ['tro_py', 'The first carts', 9, 9, {}], ['tro_py', 'The last carts', 9, 7, {}],
+    // Osórios kår längst fram, med Mallets kanoner och Câmaras ryttare
+    ['inf_br', '9º de Linha', 9, 4, { str: 10 }], ['inf_br', '36º Voluntários', 8, 4, { str: 10 }], ['inf_br', '27º Voluntários', 10, 4, { str: 10 }], ['inf_br', '11º de Linha', 7, 4, { str: 10 }], ['inf_br', '4º Voluntários', 11, 4, { str: 10 }], ['inf_br', '8º de Linha', 9, 2, { str: 10 }],
+    ['cav_br', 'Câmara\'s horsemen', 5, 4, { str: 9, exp: 100 }], ['cav_br', '5º Cavalaria', 13, 4, { str: 9 }], ['art_br', 'Osório Battery', 8, 3, { str: 9 }], ['art_br', 'Battery 2', 10, 3, { str: 9 }]],
+  forst_trupper: [
+    { tur: 2, sida: 'py', text: 'Scouts: horsemen are crossing the stream far to the west. In one turn they will be here, and they are making for the way out!', visa: 'vag', enheter: [] },
+    { tur: 2, sida: 'al', text: 'José Luís Mena Barreto\'s corps reaches the stream behind Osório.', enheter: [
+      ['inf_br', '10º de Linha', 8, 1, { str: 9 }], ['inf_br', '16º de Linha', 10, 1, { str: 9 }], ['inf_br', '40º Voluntários', 9, 1, { str: 9 }], ['inf_br', '48º Voluntários', 7, 1, { str: 9 }]] },
+    { tur: 3, sida: 'al', text: 'Andrade Neves\'s horsemen are coming round from the west!', visa: 'vag', enheter: [
+      ['cav_br', '3º Cavalaria', 0, 10, { str: 9, mot: 'vag' }], ['cav_br', '9º Cavalaria', 0, 11, { str: 9, mot: 'vag' }], ['cav_br', '20º Cavalaria', 0, 9, { str: 9, mot: 'vag' }]] },
+    { tur: 4, sida: 'al', text: 'João Manuel Mena Barreto\'s horsemen are coming round from the east!', visa: 'vag', enheter: [
+      ['cav_br', '1º Cavalaria', 18, 10, { str: 9, mot: 'vag' }], ['cav_br', '6º Cavalaria', 18, 11, { str: 9, mot: 'vag' }], ['cav_br', '10º Cavalaria', 18, 9, { str: 9, mot: 'vag' }]] },
+    { tur: 5, sida: 'al', text: 'General Osório has been hit in the jaw, but he stays with his horsemen. Bittencourt\'s corps comes in from the reserve.', enheter: [
+      ['inf_br', '1º de Linha', 9, 2, { str: 9 }], ['inf_br', '13º de Linha', 8, 2, { str: 9 }], ['inf_br', '34º Voluntários', 10, 2, { str: 9 }]] }],
+  ai: { al: { stans: 'anfall', mod: 1.5 }, py: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'hall', slut: [[2, 'seger']] },
+  // De tre bataljonerna som får gevären från Cerrito (K.FORARBETE i ft_krig.js). n: hur många, skott: omgångar
+  gevar: function (n, skott) { var l = [['Batallón 12', 8, 6, 9], ['Batallón 13', 10, 6, 9], ['Batallón 24', 9, 8, 8]].slice(0, n); return { bort: l.map(function (x) { return x[0]; }), till: l.map(function (x) { return ['spe_py', x[0], x[1], x[2], { str: x[3], ammo: skott, grav: 1 }]; }) }; },
+  prova: { av: 'Try it with the rifles from Cerrito', pa: '✓ Three battalions have the rifles from Cerrito', med: function () { return FT.SCEN.avay.gevar(3, 4); } },
+  undan: function (G) { var n = 0; G.ute.forEach(function (u) { n += u.str; }); return n / G.start.py; },
+  dom: function (G, helTur, x) {
+    if (x.levP && !(helTur && G.tur >= G.scen.turer) && x.levE) return null;
+    var a = G.scen.undan(G), t = G.hallt; if (!x.levE) { a += FT.styrka(G, 'py') / G.start.py; t = G.scen.turer; }
+    // två sätt att lyckas: få ut många, eller hålla höjden länge och ändå få ut en del
+    if ((a >= 0.45 && t >= 4) || (a >= 0.33 && t >= 7)) return 'lysande';
+    if (a >= 0.5 || (a >= 0.4 && t >= 4) || (a >= 0.25 && t >= 7)) return 'seger';
+    if (a >= 0.25) return 'taktisk';
+    return 'nederlag';
+  },
+  malText: function (G) { return 'Away ' + Math.round(100 * G.scen.undan(G)) + ' % · hill ' + G.hallt + (G.hallt === 1 ? ' turn' : ' turns'); },
+  efter: {
+    lysande: 'A large part of the corps is out on the road south, and behind them the rearguard is still standing in the rain, firing. When the ring closes there is almost nobody left to shut in. At Lomas Valentinas they have had time to dig.',
+    seger: 'The rain falls on a long line of people heading south: battalions, horsemen, carts. Not everyone is there. But it is a corps that walks there, not a handful of survivors.',
+    taktisk: 'A few battalions got out before the road was closed. The rest stayed on the hill in the rain. It is more than in reality, and it does not feel like a victory.',
+    nederlag: 'The horsemen met behind the hill, just as on 11 December 1868. When the rain stops it is quiet by the stream. A small group follows Caballero south.' },
+  nasta: {}
+};
+
 // ═══════════════ FÄLTTÅGSTRÄDET ═══════════════
 // hyp = hypotetiskt slag, efter = vilket slag det grenar ut från, krav = vad som låser upp det
 FT.KAMPANJ = [
@@ -477,7 +553,7 @@ FT.KAMPANJ = [
   { ar: 'December 1868', rubrik: 'The Pikysyry Campaign', noder: [
     { id: 'ytororo' },
     { id: 'h_villeta', hyp: true, efter: 'ytororo', krav: 'Victory at Ytororó', namn: 'The trap at Villeta' },
-    { id: 'avay', namn: 'Avay', datum: '11 Dec 1868', text: 'Caballero\'s corps is surrounded in the open field in pouring rain and annihilated.' },
+    { id: 'avay' },
     { id: 'lomas', namn: 'Lomas Valentinas (Itá Ybaté)', datum: '21–27 Dec 1868', text: 'Seven days\' fighting over López\'s headquarters. The army is crushed, and López escapes with a handful of horsemen.' },
     { id: 'h_asuncion', hyp: true, efter: 'lomas', krav: 'Victory at Lomas Valentinas', namn: 'The defence of Asunción', text: 'In reality the capital fell without a fight. Here the allied army has to take it street by street.' }] },
   { ar: '1869–1870', rubrik: 'The Cordillera', noder: [

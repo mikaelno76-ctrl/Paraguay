@@ -366,7 +366,7 @@ var CHM = [
   { id: 'maskin', namn: 'La lancha a vapor Copihue', nod: ['riachuelo'] },
   { id: 'sjo', namn: 'Los fardos de algodón en la bahía', nod: ['riachuelo'] },
   { id: 'tork', namn: 'El tendedero en la playa', nod: ['h_paysandu'] },
-  { id: 'slag', namn: 'La maniobra en Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta'] },
+  { id: 'slag', namn: 'La maniobra en Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta', 'avay'] },
   { id: 'lakare', namn: 'Tres camas en San Juan de Dios', nod: ['koleran'] },
   { id: 'kallare', namn: 'El sótano de La Moneda', upp: ['templet'] },
   { id: 'vakten', namn: 'Bloom contra Mardones', upp: ['templet'] },
@@ -534,7 +534,7 @@ function ritaFritt() {
   var k = $('k-snabb'); if (!k || !FT.Mo || $('kr-mofritt')) return;
   var d = document.createElement('div'); d.id = 'kr-mofritt';
   var L = [['kolera', 'El cólera'], ['febrar', 'Las fiebres (el nivel difícil)'], ['passagen', 'El paso de Humaitá'], ['kanoter', 'Las canoas'], ['festen', 'La fiesta que no existe'], ['sjukhuset', 'El hospital de Piribebuy'], ['mitre', 'La conversación con Mitre'], ['fred', 'La paz con la Argentina'], ['talt', 'La noche en la carpa'], ['officer', 'Orden para Duarte', 'duarte'], ['officer', 'Orden para Estigarribia', 'estigarribia'],
-    ['urquiza', 'Urquiza en Entre Ríos'], ['natten', 'La noche en el monte del Chaco'], ['pampan', 'Bajar a la pampa'], ['lappar', 'Los papelitos'], ['krut', 'El polvorín de Tuyutí'], ['bron', 'El puente de Ytororó'], ['typen', 'El tipo del puerto'], ['brevet', 'La carta a Caxias'],
+    ['urquiza', 'Urquiza en Entre Ríos'], ['natten', 'La noche en el monte del Chaco'], ['pampan', 'Bajar a la pampa'], ['lappar', 'Los papelitos'], ['krut', 'El polvorín de Tuyutí'], ['cerrito', 'La incursión en Cerrito'], ['bron', 'El puente de Ytororó'], ['typen', 'El tipo del puerto'], ['brevet', 'La carta a Caxias'],
     ['duellen', 'El duelo en el palacio'], ['kejsaren', 'El emperador escucha'], ['acosta', 'Acosta Ñu'], ['chile', 'El viaje a Chile (el entrenamiento)'],
     ['sandebud', 'El enviado del Perú', 'peru'], ['sandebud', 'La enviada de Bolivia', 'bolivia'], ['sandebud', 'El enviado de Chile', 'chile'], ['sandebud', 'El enviado del Ecuador', 'ecuador']].filter(function (x) { return FT.Mo.finns(x[0]); });
   d.innerHTML = '<div class="under" style="margin-top:10px">Episodios y conversaciones. En el juego libre el resultado no cuenta en la guerra.</div>' + L.map(function (x) { return '<button class="knapp liten" data-kr="mofritt" data-s="' + x[0] + '"' + (x[2] ? ' data-m="' + x[2] + '"' : '') + '>' + esc(x[1]) + ' ›</button>'; }).join('') +

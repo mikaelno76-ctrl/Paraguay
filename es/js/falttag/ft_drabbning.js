@@ -67,7 +67,7 @@ function logga(S, ut, h) {
 Dr.gevar = function (u) { if (kl(u) === 'art') return 'pjas'; if (kl(u) !== 'inf') return 'karbin'; return u.T.flinta ? 'flinta' : (u.nat === 'br' || u.nat === 'cl') ? 'minie' : 'slag'; };
 // Kan anfallet spelas i närbild? Landförband på en rutas håll, fotfolk eller rytteri som anfaller.
 Dr.galler = function (G, A, D) {
-  return A.T.mt !== 3 && D.T.mt !== 3 && (kl(A) === 'inf' || kl(A) === 'cav') && (kl(D) === 'inf' || kl(D) === 'cav' || kl(D) === 'art') && FT.dist(A.q, A.r, D.q, D.r) === 1;
+  return A.T.mt !== 3 && D.T.mt !== 3 && (kl(A) === 'inf' || kl(A) === 'cav') && (kl(D) === 'inf' || kl(D) === 'cav' || kl(D) === 'art') && !A.T.rep && !D.T.rep && FT.dist(A.q, A.r, D.q, D.r) === 1;
 };
 // Vilka egna förband kan gå med i ett samordnat anfall mot D? roll: eld (batteri inom skotthåll), vag (infanteri intill), flank (kavalleri intill)
 Dr.stodMojliga = function (G, A, D) {
