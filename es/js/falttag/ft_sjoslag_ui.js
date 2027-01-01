@@ -1,6 +1,7 @@
 /* Fälttåget – Riachuelo, del 3: Sjöslaget på skärmen. Floden vid Riachuelo ovanifrån, Tacuarí som spelaren
    styr med roder, telegraf och bredsidor, resten av flottan via doktriner, kaptenstyper eller AI-amiralen.
-   Reglerna ligger i ft_sjoslag.js och AI-amiralen i ft_sjoslag_ai.js. */
+   Före slaget, och när man trycker på Flottan, visas planen: hela floden med fartygen, och orderna bredvid.
+   Reglerna ligger i ft_sjoslag.js, AI-amiralen i ft_sjoslag_ai.js och stunden vid kanonen i ft_sjoslag_kanon.js. */
 (function () {
 'use strict';
 var FT = window.FT, S = FT.Sjo, SU = FT.SjoUI = {};
@@ -11,6 +12,7 @@ var TEST = /[?&]test=1/.test(location.search);
 var B = null, duk, c, DPR = 1, cw = 0, ch = 0, cam = { x: 0, y: 0, z: 0.5 }, fit = 0.2, folj = true, manuell = -100;
 var tid = 0, sistT = 0, loop = 0, paus = false, snabb = false, terr = null, spar = {}, rok = [], fx = [], strom = [], skak = 0, toastT = 0, prat = [];
 var aiText = '', aiTimer = 0, aiFlyg = false, aiPaus = 0, aiForra = '', aiLogg = [], aiSamtycke = false, rostObj = null, panelTick = 0;
+var planOppen = false, valt = null, planen = [];
 var ljudPa = (function () { try { return localStorage.getItem('falttag_resa_ljud') !== 'av'; } catch (e) { return true; } })();
 var VIND = { x: 0.9, y: 0.35 };
 var ZON = { eld: 'los cañones', fart: 'la rueda de paletas', man: 'el timón' };
@@ -52,7 +54,7 @@ SU.ovning = function (o) {
   spar = {}; rok = []; fx = []; prat = []; aiLogg = []; aiForra = ''; aiTimer = 0; folj = true; manuell = -100; paus = false; snabb = false; resultatVisat = false;
   B.skepp.forEach(function (s) { spar[s.id] = []; });
   if (FT.UI && FT.UI.visa) FT.UI.visa('s-sjo'); else $('s-sjo').style.display = '';
-  storlek(); terr = byggTerrang(); byggStrom(); kameraTac(true); namnskylt();
+  planLage(false); storlek(); terr = byggTerrang(); byggStrom(); kameraTac(true); namnskylt();
   if (!loop) { loop = 1; requestAnimationFrame(ram); }
   ruta('<div class="mh-dag">' + esc(ov.dag) + '</div><h2 style="border:0;margin:6px 0">' + esc(ov.rubrik) + '</h2>' + ov.text.map(function (t) { return '<p class="mh-text">' + esc(t) + '</p>'; }).join('') +
     '<ul>' + ov.punkter.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><button class="knapp gron" data-sj="ovstart">Izar la señal ›</button><button class="knapp" data-sj="ut">Dejar el ejercicio</button>');
@@ -112,10 +114,11 @@ SU.starta = function (opt) {
   spar = {}; rok = []; fx = []; prat = []; aiLogg = []; aiForra = ''; aiTimer = 0; folj = true; manuell = -100; paus = false;
   B.skepp.forEach(function (s) { spar[s.id] = []; });
   if (FT.UI && FT.UI.visa) FT.UI.visa('s-sjo'); else $('s-sjo').style.display = '';
-  storlek(); terr = byggTerrang(); byggStrom(); kameraTac(true);
+  if (FT.SjoKanon) FT.SjoKanon.avbryt(); valt = null;
+  planLage(true); storlek(); terr = byggTerrang(); byggStrom(); kameraPlan();
   if (!loop) { loop = 1; requestAnimationFrame(ram); }
   namnskylt();
-  visaGenomgang();
+  visaFlottan();
 };
 function overrText(o) {
   return ['Es pleno día, igual que en 1865. La escuadra brasileña está lista, con gente en los cañones y vapor en las calderas.',
@@ -123,27 +126,46 @@ function overrText(o) {
     'El amanecer todavía no llegó. Las tripulaciones acaban de despertarse y subir a bordo, pero las calderas están frías. Pasarán varios minutos antes de que los buques puedan moverse.',
     'Todavía está oscuro. La mayoría de los marineros brasileños duerme en el campamento junto al Riachuelo, los buques están fondeados con solo guardias a bordo, y las calderas están frías. Tardarán mucho en poder levar anclas.'][B.overr];
 }
-function visaGenomgang() {
+// Läget i ord, under kartan
+function lagetText() {
   var skadade = B.skepp.filter(function (s) { return s.sida === 'py' && (s.dmg.fart + s.dmg.eld + s.dmg.man) > 0.05; }).map(function (s) { return s.namn; });
-  var m = Math.round(B.klocka0), kl = Math.floor(m / 60) + '.' + ('0' + (m % 60)).slice(-2);
   var kalla = B.kalla === 'resa' ? 'La situación viene del viaje río abajo.' : B.kalla === 'del1' ? 'No jugaste el viaje, así que la situación se basa en la sala de máquinas.' : 'No jugaste las partes 1 y 2, así que la batalla empieza al amanecer con poca sorpresa.';
-  ruta('<div class="mh-dag">' + S.MOMENT.namn + ' · hora ' + kl + '</div><h2 style="border:0;margin:6px 0">En Riachuelo</h2>' +
-    '<p class="mh-text">' + overrText() + '</p>' +
-    '<ul><li><b>Su escuadra:</b> ' + B.skepp.filter(function (s) { return s.sida === 'py'; }).length + ' vapores' + (skadade.length ? ', dañados entre ellos: ' + skadade.join(', ') : ', todos enteros') + '. ' + B.chator.length + ' chatas cañoneras fondeadas como baterías flotantes' + (B.pramarFran2 ? ' (' + B.pramarFran2 + ' perdidas en el camino)' : '') + '. Hay tropas de costa con cañones en la punta, más abajo del fondeadero.</li>' +
+  return '<ul><li><b>Su escuadra:</b> ' + B.skepp.filter(function (s) { return s.sida === 'py'; }).length + ' vapores' + (skadade.length ? ', dañados entre ellos: ' + skadade.join(', ') : ', todos enteros') + '. ' + B.chator.length + ' chatas cañoneras fondeadas como baterías flotantes' + (B.pramarFran2 ? ' (' + B.pramarFran2 + ' perdidas en el camino)' : '') + '. Hay tropas de costa con cañones en la punta, más abajo del fondeadero.</li>' +
     '<li><b>El enemigo:</b> nueve buques brasileños al mando de Barroso, con la fragata Amazonas como buque insignia, fondeados a lo largo de la orilla oriental.</li>' +
     '<li><b>Tú gobiernas el Tacuarí</b> con timón y telégrafo, y disparas las andanadas cuando el enemigo está dentro del arco verde. Si te acercas a un buque brasileño a velocidad moderada aparece el botón Abordar, y tus soldados lanzan los garfios.</li>' +
-    '<li><b>El resto de la escuadra</b> recibe una doctrina y un tipo de capitán por buque, u órdenes en español libre al almirante IA.</li></ul>' +
-    '<p class="m-liten">' + kalla + ' En la realidad la escuadra llegó a plena luz del día. El Amazonas embistió al Paraguarí, al Marqués de Olinda, al Salto Oriental y a una chata, y el Paraguay perdió cuatro vapores. El Brasil perdió el Jequitinhonha, que encalló.</p>' +
-    '<button class="knapp gron" data-sj="strategi">Preparar la estrategia ›</button><button class="knapp" data-sj="ut">A la guerra</button>');
+    '<li><b>El cañón:</b> más o menos cada tres minutos apuntas tú mismo un cañón. Cuanto mejor aciertes, más juntas caerán las andanadas del Tacuarí y las balas de toda la escuadra hasta la próxima vez.</li></ul>' +
+    '<p class="m-liten">' + kalla + ' En la realidad la escuadra llegó a plena luz del día. El Amazonas embistió al Paraguarí, al Marqués de Olinda, al Salto Oriental y a una chata, y el Paraguay perdió cuatro vapores. El Brasil perdió el Jequitinhonha, que encalló.</p>';
 }
 function ruta(h) { $('sj-ruta').innerHTML = h; $('sj-ruta').style.display = ''; }
-function stangRuta() { $('sj-ruta').style.display = 'none'; }
+function stangRuta() { $('sj-ruta').style.display = 'none'; if (planOppen) { planLage(false); storlek(); folj = true; manuell = -100; kameraTac(true); } }
+function planLage(pa) { planOppen = pa; $('s-sjo').classList.toggle('plan', pa); $('sj-plan').style.display = pa ? '' : 'none'; if (!pa) valt = null; }
+function klockan() { var m = Math.round(B.klocka0 + B.t / 60); return Math.floor(m / 60) + '.' + ('0' + (m % 60)).slice(-2); }
 
 // ═════════ Flottan: doktrin, kaptener och AI-amiralen ═════════
+// Vad ett eget fartyg tänker göra, i ord
+function ordText(p) {
+  var n = p.mal ? '<b>' + esc(namn(p.mal)) + '</b>' : '';
+  return p.beteende === 'aentra' && n ? 'Se pone al costado del ' + n + ' y lo aborda.' : p.beteende === 'ramma' && n ? 'Va derecho contra el ' + n + ' para embestirlo.' : p.beteende === 'avstand' && n ? 'Guarda distancia con el ' + n + ' y tira.' : p.beteende === 'folj' && n ? 'Sigue la estela del ' + n + ' en la línea.' : p.beteende === 'skydda' ? 'Se queda junto a las chatas cañoneras y tira contra lo que se acerque.' : p.beteende === 'retirera' ? 'Va río arriba y deja la batalla.' : n ? 'Va contra el ' + n + ' y tira andanadas.' : 'Lucha por su cuenta.';
+}
+function kaptenVal(s) { return '<select data-kap="' + s.id + '" class="sj-val liten" aria-label="Capitán del ' + esc(s.namn) + '">' + S.KAPTEN.map(function (k) { return '<option value="' + k.id + '"' + (B.kaptener[s.id] === k.id ? ' selected' : '') + '>' + k.namn + '</option>'; }).join('') + '</select>'; }
+function infoText() {
+  var s = valt ? S.hitta(B, valt) : null;
+  if (!s || !s.f) return '<p>Toca un buque en el mapa para ver cuál es. Toca uno de los tuyos y después uno brasileño, e irá justo contra ese.</p>';
+  var skrov = ' Casco ' + Math.round(s.hp * 100) + ' %.', kan = s.f.kan.length + (s.f.kan.length === 1 ? ' cañón.' : ' cañones.');
+  if (s.spelare) return '<p><b>' + esc(s.namn) + ', buque insignia.</b> ' + kan + skrov + ' Este lo gobiernas tú. Los demás ven lo que haces: si apuntas bien en el cañón, toda la escuadra tira mejor.</p>';
+  if (s.sida === 'br') {
+    var mi = Math.max(1, Math.round(((s.angaTid || 0) - B.t) / 60));
+    return '<p><b>' + esc(s.namn) + ', ' + s.f.typ + '.</b> ' + kan + skrov + (s.erovrad ? ' Capturado.' : s.ankrad ? ' Está fondeado con el ' + Math.round(s.besattning * 100) + ' % de la tripulación a bordo.' + ((s.angaTid || 0) > B.t + 30 ? ' Tendrá vapor en unos ' + mi + (mi === 1 ? ' minuto.' : ' minutos.') : ' Ya tiene vapor.') : ' En marcha.') + '</p>';
+  }
+  var p = planen.filter(function (x) { return x.id === s.id; })[0];
+  return '<p><b>' + esc(s.namn) + '.</b> ' + kan + skrov + ' ' + (p ? ordText(p) : '') + '</p>' + (p ? '<div class="sj-inforad">' + kaptenVal(s) + (p.egen ? '<button class="knapp liten" data-sj="fritt">Quitar tu orden</button>' : '') + '</div><p class="m-liten">Toca un buque brasileño en el mapa y el ' + esc(s.namn) + ' irá contra él.</p>' : '');
+}
 function visaFlottan() {
-  var AI = FT.SjoAI, kalla = AI ? AI.kalla() : null, arAI = B.doktrin === 'ai';
-  var h = '<div class="mh-dag">' + (B.fas === 'plan' ? 'Antes del ataque' : 'La batalla sigue (en pausa)') + '</div><h2 style="border:0;margin:6px 0">La escuadra y las órdenes</h2>';
-  h += '<div class="etikett">Doctrina de la escuadra</div><select id="sj-doktrin" class="sj-val">' + S.DOKTRIN.map(function (d) { return '<option value="' + d.id + '"' + (d.id === B.doktrin ? ' selected' : '') + '>' + d.namn + '</option>'; }).join('') + '</select>';
+  var AI = FT.SjoAI, kalla = AI ? AI.kalla() : null, arAI = B.doktrin === 'ai', plan = B.fas === 'plan', pl = $('sj-plan'), sc = planOppen && $('sj-pin') ? $('sj-pin').scrollTop : 0, kapOppen = $('sj-kapt') && $('sj-kapt').open, lagOppen = $('sj-laget') && $('sj-laget').open;
+  if (!planOppen || $('sj-ruta').style.display !== 'none') { $('sj-ruta').style.display = 'none'; planLage(true); storlek(); kameraPlan(); }
+  planen = S.planen(B);
+  var h = '<div id="sj-pin"><div class="mh-dag">' + (plan ? 'Antes del ataque, hora ' + klockan() : 'La batalla sigue (en pausa)') + '</div><h2>' + (plan ? 'Dale su plan a la escuadra' : 'La escuadra y las órdenes') + '</h2>';
+  h += '<div class="sj-dok">' + S.DOKTRIN.map(function (d) { return '<button data-dok="' + d.id + '"' + (d.id === B.doktrin ? ' class="vald" aria-pressed="true"' : '') + '>' + d.namn + '</button>'; }).join('') + '</div>';
   h += '<p class="m-liten" id="sj-dtext">' + esc(S.DOKTRIN.filter(function (d) { return d.id === B.doktrin; })[0].text) + '</p>';
   if (arAI) {
     h += '<div class="sj-ai"><div class="etikett">Orden al almirante IA</div><textarea id="sj-aitext" rows="3" placeholder="Por ejemplo: El Ygureí y el Paraguarí toman al Amazonas por dos lados. Los pequeños se quedan junto a las chatas y tiran.">' + esc(aiText) + '</textarea>' +
@@ -160,14 +182,17 @@ function visaFlottan() {
     }
     if (aiLogg.length) h += '<div class="sj-logg">' + aiLogg.slice(-6).map(function (l) { return '<div' + (l.fel ? ' class="fel"' : '') + '><b>' + esc(l.vem) + ':</b> ' + esc(l.text) + '</div>'; }).join('') + '</div>';
   }
-  h += '<div class="etikett" style="margin-top:8px">Los capitanes</div><table class="sj-kap">' + B.skepp.filter(function (s) { return s.sida === 'py'; }).map(function (s) {
+  h += '<div id="sj-info">' + infoText() + '</div>';
+  if (plan) h += '<p class="sj-lagerad">' + overrText() + '</p>';
+  h += '<details id="sj-kapt"' + (kapOppen ? ' open' : '') + '><summary>Los capitanes</summary><table class="sj-kap">' + B.skepp.filter(function (s) { return s.sida === 'py'; }).map(function (s) {
     var st = s.spelare ? 'lo gobiernas tú' : S.aktiv(s) ? Math.round(s.hp * 100) + ' %' : s.status === 'flytt' ? 'dejó la batalla' : 'perdido';
-    return '<tr><td>' + esc(s.namn) + '</td><td class="m-liten">' + st + '</td><td>' + (s.spelare ? '' : '<select data-kap="' + s.id + '" class="sj-val liten">' + S.KAPTEN.map(function (k) { return '<option value="' + k.id + '"' + (B.kaptener[s.id] === k.id ? ' selected' : '') + '>' + k.namn + '</option>'; }).join('') + '</select>') + '</td></tr>';
-  }).join('') + '</table><p class="m-liten">El cobarde se queda muy lejos y se retira temprano. El temerario embiste y aborda y nunca se rinde. El tipo de capitán vale también para las órdenes del almirante IA.</p>';
-  h += '<button class="knapp gron" data-sj="' + (B.fas === 'plan' ? 'anfall' : 'tillbaka') + '">' + (B.fas === 'plan' ? '¡Al ataque! ▶' : 'Volver a la batalla ▶') + '</button>';
-  ruta(h);
-  $('sj-doktrin').onchange = function () { B.doktrin = this.value; visaFlottan(); };
-  Array.prototype.forEach.call(document.querySelectorAll('[data-kap]'), function (el) { el.onchange = function () { B.kaptener[el.dataset.kap] = el.value; }; });
+    return '<tr><td>' + esc(s.namn) + '</td><td class="m-liten">' + st + '</td><td>' + (s.spelare ? 'buque insignia' : kaptenVal(s)) + '</td></tr>';
+  }).join('') + '</table><p class="m-liten">El cobarde se queda muy lejos y se retira temprano. El temerario embiste y aborda y nunca se rinde. El tipo de capitán vale también para las órdenes del almirante IA.</p></details>';
+  if (plan) h += '<details id="sj-laget"' + (lagOppen ? ' open' : '') + '><summary>La situación y cómo se lucha</summary>' + lagetText() + '</details>';
+  h += '</div><div class="sj-pfot"><button class="knapp gron" data-sj="' + (plan ? 'anfall' : 'tillbaka') + '">' + (plan ? '¡Al ataque! ▶' : 'Volver a la batalla ▶') + '</button>' + (plan ? '<button class="knapp" data-sj="ut">A la guerra</button>' : '') + '</div>';
+  pl.innerHTML = h; $('sj-pin').scrollTop = sc;
+  Array.prototype.forEach.call(pl.querySelectorAll('[data-dok]'), function (el) { el.onclick = function () { B.doktrin = el.dataset.dok; visaFlottan(); }; });
+  Array.prototype.forEach.call(pl.querySelectorAll('[data-kap]'), function (el) { el.onchange = function () { B.kaptener[el.dataset.kap] = el.value; visaFlottan(); }; });
   var ta = $('sj-aitext'); if (ta) ta.oninput = function () { aiText = ta.value; };
   var sk = $('sj-skicka'); if (sk) sk.onclick = function () { aiText = $('sj-aitext').value; aiSamtycke = true; anropaAI(true); };
   var mk = $('sj-mik'); if (mk) mk.onclick = function () { rostStart(mk); };
@@ -189,12 +214,12 @@ function anropaAI(manuellt) {
     r.svar.forEach(function (s) { prat.push({ id: s.skepp, text: s.text, t: tid }); aiLogg.push({ vem: s.namn, text: s.text }); });
     if (r.kommentar) aiLogg.push({ vem: 'El jefe de Estado Mayor', text: r.kommentar });
     setAIStatus(r.kommentar || (Object.keys(r.order).length + ' buques recibieron órdenes nuevas.'));
-    if ($('sj-ruta').style.display !== 'none' && $('sj-doktrin')) visaFlottan();
+    if (planOppen) visaFlottan();
   }).catch(function (e) {
     var kod = e && e.code, msg = kod === 'rate_limited' ? 'Demasiadas preguntas por ahora. El almirante IA espera un minuto.' : kod === 'not_granted' ? 'El almirante IA no recibió permiso para preguntarle a Claude. La escuadra pelea por su cuenta.' : 'El almirante IA no respondió: ' + ((e && (e.message || e.code)) || 'error desconocido');
     if (kod === 'rate_limited') aiPaus = 60; if (kod === 'not_granted') B.doktrin = 'fritt'; else if (!kod) aiPaus = 20;
     aiLogg.push({ vem: 'El almirante IA', text: msg, fel: true }); setAIStatus(msg);
-    if ($('sj-ruta').style.display !== 'none' && $('sj-doktrin')) visaFlottan();
+    if (planOppen) visaFlottan();
   }).then(function () { aiFlyg = false; });
 }
 function setAIStatus(t) { var el = $('sj-ailogg'); if (el) el.textContent = t; }
@@ -203,13 +228,21 @@ function setAIStatus(t) { var el = $('sj-ailogg'); if (el) el.textContent = t; }
 function storlek() { duk = $('sj-duk'); var box = $('sj-box'); DPR = Math.min(2, window.devicePixelRatio || 1); cw = box.clientWidth; ch = box.clientHeight; duk.width = Math.round(cw * DPR); duk.height = Math.round(ch * DPR); duk.style.width = cw + 'px'; duk.style.height = ch + 'px'; c = duk.getContext('2d'); var b = S.KARTA.box; fit = Math.min(cw / (b.x1 - b.x0), ch / (b.y1 - b.y0)); }
 function zoomTac() { return klamp(Math.min(cw, ch * 1.6) / 760, fit, fit * 6); }
 function kameraTac(direkt) { var t = S.spelare(B); if (!t) return; var z = zoomTac(); if (direkt) { cam.z = z; cam.x = t.x + Math.cos(t.h) * 120; cam.y = t.y; } klampCam(); }
+// Planens utsnitt: båda flottorna i bild. Dubbeltryck växlar till hela floden.
+function kameraPlan() { var b = S.KARTA.box, t = S.spelare(B); cam.z = klamp(cw / 1750, fit, Math.max(fit, ch / (b.y1 - b.y0))); cam.x = B.fas === 'plan' || !t ? 1085 : t.x + 250; cam.y = (b.y0 + b.y1) / 2; klampCam(); }
+function pekaFartyg(sx, sy) {
+  var bast = null, bd = 30; B.skepp.forEach(function (s) { if (!S.aktiv(s)) return; var p = W(s.x, s.y), d = Math.hypot(p[0] - sx, p[1] - sy); if (d < bd) { bd = d; bast = s; } });
+  if (!bast) return false; var f = valt ? S.hitta(B, valt) : null;
+  if (f && f.sida === 'py' && !f.spelare && S.aktiv(f) && bast.sida === 'br' && !bast.erovrad) { S.egenOrder(B, f.id, bast.id); toast(f.namn + ' va contra el ' + bast.namn + '.'); } else valt = bast.id;
+  visaFlottan(); return true;
+}
 function klampCam() { var b = S.KARTA.box; cam.z = klamp(cam.z, fit, fit * 8); var hw = cw / 2 / cam.z, hh = ch / 2 / cam.z; cam.x = (b.x1 - b.x0) / 2 < hw ? (b.x0 + b.x1) / 2 : klamp(cam.x, b.x0 + hw, b.x1 - hw); cam.y = (b.y1 - b.y0) / 2 < hh ? (b.y0 + b.y1) / 2 : klamp(cam.y, b.y0 + hh, b.y1 - hh); }
 function W(x, y) { return [(x - cam.x) * cam.z + cw / 2, (y - cam.y) * cam.z + ch / 2]; }
 function V(sx, sy) { return [(sx - cw / 2) / cam.z + cam.x, (sy - ch / 2) / cam.z + cam.y]; }
 var pek = {}, nyp = null, tryck = null, sistTryck = 0;
 function pekNer(e) { ljudStart(); duk.setPointerCapture && duk.setPointerCapture(e.pointerId); var r = duk.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top; pek[e.pointerId] = { x: sx, y: sy }; var ids = Object.keys(pek); if (ids.length === 2) { tryck = null; var p1 = pek[ids[0]], p2 = pek[ids[1]]; nyp = { d: Math.hypot(p1.x - p2.x, p1.y - p2.y), z: cam.z, mx: (p1.x + p2.x) / 2, my: (p1.y + p2.y) / 2, cx: cam.x, cy: cam.y }; return; } tryck = { x: sx, y: sy, cx: cam.x, cy: cam.y, rorde: false }; }
 function pekFlytt(e) { if (!pek[e.pointerId]) return; var r = duk.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top; pek[e.pointerId] = { x: sx, y: sy }; var ids = Object.keys(pek); if (nyp && ids.length === 2) { var p1 = pek[ids[0]], p2 = pek[ids[1]], d = Math.hypot(p1.x - p2.x, p1.y - p2.y), mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, w0 = [(nyp.mx - cw / 2) / nyp.z + nyp.cx, (nyp.my - ch / 2) / nyp.z + nyp.cy]; cam.z = klamp(nyp.z * d / nyp.d, fit, fit * 8); cam.x = w0[0] - (mx - cw / 2) / cam.z; cam.y = w0[1] - (my - ch / 2) / cam.z; klampCam(); manuell = tid; return; } if (tryck && Math.hypot(sx - tryck.x, sy - tryck.y) > 7) { tryck.rorde = true; manuell = tid; cam.x = tryck.cx - (sx - tryck.x) / cam.z; cam.y = tryck.cy - (sy - tryck.y) / cam.z; klampCam(); } }
-function pekUpp(e) { delete pek[e.pointerId]; if (nyp) { if (Object.keys(pek).length < 2) nyp = null; tryck = null; return; } if (tryck && !tryck.rorde) { var nu = performance.now(); if (nu - sistTryck < 330) { if (folj && cam.z > fit * 1.05) { folj = false; cam.z = fit; klampCam(); } else { folj = true; manuell = -100; } } sistTryck = nu; } tryck = null; }
+function pekUpp(e) { delete pek[e.pointerId]; if (nyp) { if (Object.keys(pek).length < 2) nyp = null; tryck = null; return; } if (tryck && !tryck.rorde) { var nu = performance.now(); if (planOppen) { if (pekaFartyg(tryck.x, tryck.y)) sistTryck = 0; else if (nu - sistTryck < 330) { if (cam.z > fit * 1.05) { cam.z = fit; klampCam(); } else kameraPlan(); sistTryck = 0; } else sistTryck = nu; tryck = null; return; } if (nu - sistTryck < 330) { if (folj && cam.z > fit * 1.05) { folj = false; cam.z = fit; klampCam(); } else { folj = true; manuell = -100; } } sistTryck = nu; } tryck = null; }
 
 // ═════════ Terrängen ═════════
 function byggTerrang() {
@@ -284,7 +317,7 @@ function ritaPram(p, z) {
   g.restore(); g.globalAlpha = 1;
 }
 var upptagna = [];
-function etikett(txt, x, y, farg, fet) { var g = c; g.font = (fet ? 'bold ' : '') + '11px Arial'; g.textAlign = 'center'; var w = g.measureText(txt).width + 10; var kol = upptagna.some(function (u) { return Math.abs(u[0] - x) < (u[2] + w) / 2 && Math.abs(u[1] - y) < 15; }); if (kol) { y += 15; kol = upptagna.some(function (u) { return Math.abs(u[0] - x) < (u[2] + w) / 2 && Math.abs(u[1] - y) < 15; }); } if (kol && !fet) return; upptagna.push([x, y, w]); g.fillStyle = 'rgba(12,10,6,0.75)'; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - 8, w, 15, 4); else g.rect(x - w / 2, y - 8, w, 15); g.fill(); g.strokeStyle = farg; g.lineWidth = fet ? 1.5 : 0.8; g.stroke(); g.fillStyle = '#fff2d8'; g.fillText(txt, x, y + 3.5); }
+function etikett(txt, x, y, farg, fet, hp) { var g = c; g.font = (fet ? 'bold ' : '') + '11px Arial'; g.textAlign = 'center'; var w = g.measureText(txt).width + 10; var kol = upptagna.some(function (u) { return Math.abs(u[0] - x) < (u[2] + w) / 2 && Math.abs(u[1] - y) < 15; }); if (kol) { y += 15; kol = upptagna.some(function (u) { return Math.abs(u[0] - x) < (u[2] + w) / 2 && Math.abs(u[1] - y) < 15; }); } if (kol && !fet) return; upptagna.push([x, y, w]); g.fillStyle = 'rgba(12,10,6,0.75)'; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - 8, w, 15, 4); else g.rect(x - w / 2, y - 8, w, 15); g.fill(); g.strokeStyle = farg; g.lineWidth = fet ? 1.5 : 0.8; g.stroke(); if (hp != null && hp < 0.995) { g.fillStyle = 'rgba(0,0,0,.75)'; g.fillRect(x - w / 2, y + 8, w, 5); g.fillStyle = hp > 0.6 ? '#8fd06a' : hp > 0.3 ? '#f0c040' : '#ff6a4a'; g.fillRect(x - w / 2 + 1, y + 9, Math.max(1, (w - 2) * hp), 3); } g.fillStyle = '#fff2d8'; g.fillText(txt, x, y + 3.5); }
 var sprites = {};
 function sprite(col) { if (sprites[col]) return sprites[col]; var cv = document.createElement('canvas'); cv.width = cv.height = 64; var g = cv.getContext('2d'), rad = g.createRadialGradient(32, 32, 0, 32, 32, 32); rad.addColorStop(0, 'rgba(' + col + ',1)'); rad.addColorStop(0.45, 'rgba(' + col + ',0.45)'); rad.addColorStop(1, 'rgba(' + col + ',0)'); g.fillStyle = rad; g.fillRect(0, 0, 64, 64); return (sprites[col] = cv); }
 function glod(x, y, r, col, a) { var s = W(x, y), rr = r * cam.z; if (a <= 0.005 || s[0] < -rr || s[0] > cw + rr || s[1] < -rr || s[1] > ch + rr) return; c.globalAlpha = Math.min(1, a); c.drawImage(sprite(col), s[0] - rr, s[1] - rr, rr * 2, rr * 2); c.globalAlpha = 1; }
@@ -294,7 +327,7 @@ function rita() {
   var g = c, z = cam.z, b = S.KARTA.box;
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (skak > 0) g.translate((Math.random() - 0.5) * skak * 8, (Math.random() - 0.5) * skak * 8);
-  g.fillStyle = '#0d1208'; g.fillRect(-10, -10, cw + 20, ch + 20);
+  g.fillStyle = planOppen ? '#2b351d' : '#0d1208'; g.fillRect(-10, -10, cw + 20, ch + 20);
   var o = W(b.x0, b.y0); g.drawImage(terr.cv, o[0], o[1], (b.x1 - b.x0) * z, (b.y1 - b.y0) * z);
   // strömmen
   g.lineCap = 'round';
@@ -302,7 +335,7 @@ function rita() {
   // kölvatten
   B.skepp.forEach(function (sk) { var sp = spar[sk.id]; if (!sp || sp.length < 2) return; for (var j = 0; j < sp.length; j++) { var q = sp[j], ag = tid - q.t, s2 = W(q.x, q.y); if (q.v < 0.3) continue; g.fillStyle = 'rgba(225,238,242,' + (0.12 * (1 - ag / 16) * Math.min(1, q.v / 3)) + ')'; g.beginPath(); g.arc(s2[0], s2[1], (sk.f.B * 0.3 + ag * 0.7) * z, 0, 7); g.fill(); } });
   // natten
-  var lj = B.ljus, mr = 112 + lj * 143 | 0, mg = 126 + lj * 129 | 0, mb = 172 + lj * 83 | 0;
+  var lj = planOppen ? Math.max(0.8, B.ljus) : B.ljus, mr = 112 + lj * 143 | 0, mg = 126 + lj * 129 | 0, mb = 172 + lj * 83 | 0;
   g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(' + Math.min(255, mr) + ',' + Math.min(255, mg) + ',' + Math.min(255, mb) + ')'; g.fillRect(-10, -10, cw + 20, ch + 20); g.globalCompositeOperation = 'source-over';
   // ljus
   g.globalCompositeOperation = 'lighter'; var natt = 1 - lj;
@@ -312,16 +345,16 @@ function rita() {
   g.globalCompositeOperation = 'source-over';
   // bredsidornas bågar för Tacuarí
   var tac = S.spelare(B);
-  if (tac && S.aktiv(tac) && B.fas !== 'slut') ['bab', 'sty'].forEach(function (sida) {
+  if (tac && S.aktiv(tac) && B.fas !== 'slut' && !planOppen) ['bab', 'sty'].forEach(function (sida) {
     var dir = tac.h + (sida === 'sty' ? Math.PI / 2 : -Math.PI / 2), redo = (sida === 'sty' ? tac.laddS : tac.laddB) <= 0, mal = S.ibagen(B, tac, sida), s = W(tac.x, tac.y), r = S.RACKVIDD * z;
     g.fillStyle = redo ? (mal.length ? 'rgba(120,230,120,0.16)' : 'rgba(200,220,200,0.07)') : 'rgba(160,160,160,0.05)';
     g.beginPath(); g.moveTo(s[0], s[1]); g.arc(s[0], s[1], r, dir - S.BAG, dir + S.BAG); g.closePath(); g.fill();
     g.strokeStyle = redo ? (mal.length ? 'rgba(140,240,140,0.6)' : 'rgba(220,230,220,0.25)') : 'rgba(180,180,180,0.15)'; g.lineWidth = 1; g.stroke();
-    if (redo) mal.slice(0, 3).forEach(function (m) { var ms = W(m.m.x, m.m.y); g.strokeStyle = 'rgba(140,240,140,0.9)'; g.lineWidth = 2; g.beginPath(); g.arc(ms[0], ms[1], Math.max(10, (m.m.f ? m.m.f.L : 20) * 0.6 * z), 0, 7); g.stroke(); });
+    if (redo) mal.slice(0, 3).forEach(function (m, n) { var ms = W(m.m.x, m.m.y), forst = n === 0 && !B.ovning; if (n && !B.ovning) return; g.strokeStyle = 'rgba(140,240,140,0.95)'; g.lineWidth = forst ? 2.6 : 2; g.beginPath(); g.arc(ms[0], ms[1], Math.max(10, (m.m.f ? m.m.f.L : 20) * 0.6 * z), 0, 7); g.stroke(); });
   });
   // pråmar och fartyg
   B.chator.forEach(function (p) { ritaPram(p, z); });
-  B.skepp.forEach(function (sk) { if (sk.status !== 'flytt') ritaSkepp(sk, z); });
+  B.skepp.forEach(function (sk) { if (sk.status !== 'flytt') ritaSkepp(sk, planOppen ? Math.max(z, Math.min(0.32, z * 1.35)) : z); });
   // äntring: linor mellan fartygen
   B.skepp.forEach(function (sk) { if (!sk.aentring) return; var m = S.hitta(B, sk.aentring.mal); if (!m) return; var a = W(sk.x, sk.y), bb = W(m.x, m.y); g.strokeStyle = 'rgba(255,230,170,0.8)'; g.lineWidth = 1.2; for (var i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(a[0] + i * 6 * Math.cos(sk.h), a[1] + i * 6 * Math.sin(sk.h)); g.lineTo(bb[0] + i * 6 * Math.cos(m.h), bb[1] + i * 6 * Math.sin(m.h)); g.stroke(); } var mid = [(a[0] + bb[0]) / 2, (a[1] + bb[1]) / 2], p = klamp(sk.aentring.p, 0, 1); g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(mid[0] - 20, mid[1] - 18, 40, 5); g.fillStyle = '#f0c040'; g.fillRect(mid[0] - 20, mid[1] - 18, 40 * p, 5); });
   // kulor i luften
@@ -338,19 +371,54 @@ function rita() {
     else if (f.typ === 'vrak') { g.fillStyle = 'rgba(90,70,45,' + a + ')'; g.fillRect(s[0], s[1], 2.5 * z, 0.8 * z); }
   });
   // dimma
-  if (B.dimma > 0) { var dsp = sprite('205,210,215'); g.globalAlpha = 0.5 * B.dimma; for (var di = 0; di < 30; di++) { var fx0 = b.x0 + ((di * 233.3 + tid * (5 + di % 3)) % (b.x1 - b.x0 + 400)) - 200, fy0 = b.y0 + (di * 137.7 % (b.y1 - b.y0)), rr2 = (160 + (di * 37 % 120)) * z, s3 = W(fx0, fy0); g.drawImage(dsp, s3[0] - rr2, s3[1] - rr2, rr2 * 2, rr2 * 2); } g.globalAlpha = 1; g.fillStyle = 'rgba(190,195,200,' + (0.15 * B.dimma) + ')'; g.fillRect(-10, -10, cw + 20, ch + 20); }
+  if (B.dimma > 0 && !planOppen) { var dsp = sprite('205,210,215'); g.globalAlpha = 0.5 * B.dimma; for (var di = 0; di < 30; di++) { var fx0 = b.x0 + ((di * 233.3 + tid * (5 + di % 3)) % (b.x1 - b.x0 + 400)) - 200, fy0 = b.y0 + (di * 137.7 % (b.y1 - b.y0)), rr2 = (160 + (di * 37 % 120)) * z, s3 = W(fx0, fy0); g.drawImage(dsp, s3[0] - rr2, s3[1] - rr2, rr2 * 2, rr2 * 2); } g.globalAlpha = 1; g.fillStyle = 'rgba(190,195,200,' + (0.15 * B.dimma) + ')'; g.fillRect(-10, -10, cw + 20, ch + 20); }
   // namn och kaptenernas svar
+  if (planOppen) { ritaPlan(); g.setTransform(1, 0, 0, 1, 0, 0); return; }
   upptagna = [];
-  if (tac && S.aktiv(tac)) { var ts = W(tac.x, tac.y); etikett(tac.namn + ' · ' + S.ORD[tac.ord], ts[0], ts[1] + tac.f.B * 0.7 * z + 12, '#f2c94c', true); }
-  B.skepp.forEach(function (sk) { if (sk.spelare || sk.status === 'flytt' || sk.status === 'sjunken') return; var s = W(sk.x, sk.y); if (s[0] < -30 || s[0] > cw + 30 || s[1] < -30 || s[1] > ch + 30) return; var br = sk.sida === 'br'; var txt = sk.kort + (sk.erovrad ? ' (tomado)' : sk.status === 'sjunker' ? ' (se hunde)' : sk.status === 'grund' ? ' (varado)' : sk.ankrad ? ' ⚓' : ''); etikett(txt, s[0], s[1] + sk.f.B * 0.7 * z + 12, br && !sk.erovrad ? '#7fd08a' : '#e8c070', false); });
+  if (tac && S.aktiv(tac)) { var ts = W(tac.x, tac.y); etikett((B.ovning ? '' : '★ ') + tac.namn + ' · ' + S.ORD[tac.ord], ts[0], ts[1] + tac.f.B * 0.7 * z + 12, '#f2c94c', true, B.ovning ? null : tac.hp); }
+  B.skepp.forEach(function (sk) { if (sk.spelare || sk.status === 'flytt' || sk.status === 'sjunken') return; var s = W(sk.x, sk.y); if (s[0] < -30 || s[0] > cw + 30 || s[1] < -30 || s[1] > ch + 30) return; var br = sk.sida === 'br'; var txt = sk.kort + (sk.erovrad ? ' (tomado)' : sk.status === 'sjunker' ? ' (se hunde)' : sk.status === 'grund' ? ' (varado)' : sk.ankrad ? ' ⚓' : ''); etikett(txt, s[0], s[1] + sk.f.B * 0.7 * z + 12, br && !sk.erovrad ? '#7fd08a' : '#e8c070', false, B.ovning || !S.aktiv(sk) ? null : sk.hp); });
   prat = prat.filter(function (p) { return tid - p.t < 7; });
   prat.forEach(function (p, i) { var sk = S.hitta(B, p.id); if (!sk) return; var s = W(sk.x, sk.y); bubbla(p.text, s[0], s[1] - sk.f.B * 0.6 * z - 18 - i * 4); });
   minikarta();
   g.setTransform(1, 0, 0, 1, 0, 0);
 }
+// ═════════ Planen på kartan ═════════
+function skrift(t, x, y, stl, farg, vinkel, just) { var g = c; g.save(); g.translate(x, y); if (vinkel) g.rotate(vinkel); g.font = stl; g.textAlign = just || 'center'; g.lineJoin = 'round'; g.lineWidth = 3.4; g.strokeStyle = 'rgba(8,12,8,.8)'; g.strokeText(t, 0, 0); g.fillStyle = farg; g.fillText(t, 0, 0); g.restore(); }
+function pil(x0, y0, x1, y1, boj, farg, tjock, spets) {
+  var g = c, mx = (x0 + x1) / 2, my = (y0 + y1) / 2, L = Math.hypot(x1 - x0, y1 - y0) || 1; mx += -(y1 - y0) / L * boj; my += (x1 - x0) / L * boj; var a = Math.atan2(y1 - my, x1 - mx);
+  function drag(f, w) { g.strokeStyle = f; g.lineWidth = w; g.setLineDash(spets ? [9, 6] : [3, 5]); g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(mx, my, x1, y1); g.stroke(); g.setLineDash([]); if (spets) { g.beginPath(); g.moveTo(x1 - Math.cos(a - 0.5) * 10, y1 - Math.sin(a - 0.5) * 10); g.lineTo(x1, y1); g.lineTo(x1 - Math.cos(a + 0.5) * 10, y1 - Math.sin(a + 0.5) * 10); g.stroke(); } }
+  g.lineCap = 'round'; drag('rgba(10,8,4,.6)', tjock + 2.5); drag(farg, tjock);
+}
+function ritaPlan() {
+  var g = c, z = cam.z, K = S.KARTA, b = K.box, liten = z < 0.5, kl = 'italic ' + (liten ? 12 : 15) + 'px Georgia, serif', lf = 'rgba(240,230,196,.95)', p, i;
+  // platserna
+  if (!liten) { var ra = S.stranden(K.riachuelo.x, -1, 190); p = W(ra.x + 75, ra.y); skrift('Riachuelo', p[0], p[1], kl, '#bfe0e6'); }
+  p = W(1130, b.y0 + 60); if (!liten) skrift('Campamento brasileño', p[0], p[1], kl, lf);
+  K.oar.forEach(function (o) { p = W(o.x, o.y); skrift(o.namn, p[0], p[1] + 4, kl, lf); });
+  K.sand.forEach(function (o) { p = W(o.x, o.y); skrift('Banco de arena', p[0], p[1] + (liten ? 16 : 30), kl, '#f2dca0'); });
+  p = W(K.batteri.x, S.stranden(K.batteri.x, -1, 22).y); skrift('Tropas de costa', p[0], p[1] - 12, kl, '#ffcf8a');
+  p = W(620, 790); skrift('Paraná', p[0], p[1], 'italic ' + (liten ? 15 : 22) + 'px Georgia, serif', '#a9ccd6'); var q = W(900, 790); pil(p[0] + (liten ? 32 : 46), p[1] - 5, Math.max(q[0], p[0] + 84), p[1] - 5, 0, 'rgba(169,204,214,.9)', 1.6, true);
+  var lev = B.chator.filter(function (x) { return x.status === 'ok'; }); if (lev.length) { var cx = 0, cy = 1e9; lev.forEach(function (x) { cx += x.x; cy = Math.min(cy, x.y); }); p = W(cx / lev.length, cy); skrift('Chatas cañoneras', p[0], p[1] - 10, kl, '#ffcf8a'); }
+  // vart de egna fartygen är på väg
+  planen = S.planen(B); planen.forEach(function (o, n) {
+    if (!o.till) return; var s = S.hitta(B, o.id), a = W(s.x, s.y), t = W(o.till.x, o.till.y), v = valt === o.id, i2 = n - (planen.length - 1) / 2;
+    pil(a[0], a[1], t[0], t[1], o.beteende === 'folj' ? 0 : i2 * (liten ? 7 : 16), v ? '#fff3b0' : o.egen ? '#8fe0ff' : 'rgba(255,206,120,.85)', v || o.egen ? 2.8 : 1.8, o.beteende !== 'folj');
+  });
+  // fartygen: namnen på snedden så att alla ryms
+  B.skepp.forEach(function (sk, n) {
+    if (!S.aktiv(sk)) return; var s = W(sk.x, sk.y); if (s[0] < -40 || s[0] > cw + 40) return; var br = sk.sida === 'br' && !sk.erovrad, farg = sk.spelare ? '#ffe070' : br ? '#9fe8a8' : '#ffc890', r = Math.max(8, sk.f.L * 0.62 * z), t = (sk.spelare ? '★ ' : '') + sk.kort, upp = br || z >= 0.85 ? -1 : n % 2 ? 1 : -1;
+    g.strokeStyle = farg; g.globalAlpha = valt === sk.id ? 1 : 0.75; g.lineWidth = valt === sk.id ? 3 : 1.2; g.beginPath(); g.arc(s[0], s[1], r, 0, 7); g.stroke(); g.globalAlpha = 1;
+    if (z >= 0.85) skrift(t, s[0], s[1] + r + 13, 'bold 13px Arial', farg); else skrift(t, s[0] + 4, s[1] + upp * (r + 3) + (upp > 0 ? 6 : 0), (sk.spelare ? 'bold ' : '') + (liten ? 11 : 13) + 'px Arial', farg, upp < 0 ? -0.9 : 0.7, 'left');
+    if (sk.hp < 0.995) { g.fillStyle = 'rgba(0,0,0,.7)'; g.fillRect(s[0] - 12, s[1] + r, 24, 4); g.fillStyle = sk.hp > 0.6 ? '#8fd06a' : sk.hp > 0.3 ? '#f0c040' : '#ff6a4a'; g.fillRect(s[0] - 11, s[1] + r + 1, 22 * sk.hp, 2); }
+  });
+  // väderstreck (norr är uppströms, åt vänster) och skala
+  var nx = cw - 34, ny = ch - 30; g.fillStyle = 'rgba(14,16,10,.7)'; g.beginPath(); g.arc(nx, ny, 20, 0, 7); g.fill(); g.strokeStyle = 'rgba(240,212,138,.7)'; g.lineWidth = 1; g.stroke(); g.fillStyle = '#f0d48a'; g.beginPath(); g.moveTo(nx - 15, ny); g.lineTo(nx + 3, ny - 5); g.lineTo(nx, ny); g.lineTo(nx + 3, ny + 5); g.closePath(); g.fill(); g.font = 'bold 10px Arial'; g.textAlign = 'center'; g.fillText('N', nx + 9, ny + 3.5);
+  var m = z > 0.5 ? 200 : 500, sx = cw - 66 - m * z, sy = ch - 18; g.strokeStyle = '#f0e6c4'; g.lineWidth = 2; g.beginPath(); g.moveTo(sx, sy - 4); g.lineTo(sx, sy); g.lineTo(sx + m * z, sy); g.lineTo(sx + m * z, sy - 4); g.stroke(); skrift(m + ' m', sx + m * z / 2, sy - 6, '11px Arial', '#f0e6c4');
+  if (cam.z > fit * 1.1) minikarta(ch - 8);
+}
 function bubbla(t, x, y) { var g = c; g.font = '11px Arial'; var ord = t.split(' '), rader = [], rad = ''; ord.forEach(function (w) { if ((rad + ' ' + w).length > 28) { rader.push(rad); rad = w; } else rad = rad ? rad + ' ' + w : w; }); if (rad) rader.push(rad); var w2 = Math.max.apply(null, rader.map(function (r) { return g.measureText(r).width; })) + 12, h = rader.length * 13 + 6; x = klamp(x, w2 / 2 + 4, cw - w2 / 2 - 4); y = klamp(y, h + 4, ch - 4); g.fillStyle = 'rgba(250,244,226,0.93)'; g.beginPath(); if (g.roundRect) g.roundRect(x - w2 / 2, y - h, w2, h, 6); else g.rect(x - w2 / 2, y - h, w2, h); g.fill(); g.fillStyle = '#2a1f10'; g.textAlign = 'center'; rader.forEach(function (r, i) { g.fillText(r, x, y - h + 15 + i * 13); }); }
-function minikarta() {
-  var g = c, b = S.KARTA.box, mw = Math.min(170, cw * 0.32), mh = mw * (b.y1 - b.y0) / (b.x1 - b.x0), x0 = 8, y0 = 8, sx = mw / (b.x1 - b.x0);
+function minikarta(nere) {
+  var g = c, b = S.KARTA.box, mw = Math.min(170, cw * 0.32), mh = mw * (b.y1 - b.y0) / (b.x1 - b.x0), x0 = 8, y0 = nere ? nere - mh : 8, sx = mw / (b.x1 - b.x0);
   g.fillStyle = 'rgba(10,12,8,0.7)'; g.fillRect(x0 - 2, y0 - 2, mw + 4, mh + 4);
   g.drawImage(terr.cv, x0, y0, mw, mh);
   g.fillStyle = 'rgba(10,20,40,0.35)'; g.fillRect(x0, y0, mw, mh);
@@ -364,6 +432,8 @@ var ORDPOS = [10, 30, 50, 70, 90];
 function nalPos(sk) { var v = sk.v / S.vmaxE(sk), O = S.ORD_V; if (v <= O[0]) return ORDPOS[0]; for (var k = 0; k < 4; k++) if (v <= O[k + 1]) return ORDPOS[k] + (ORDPOS[k + 1] - ORDPOS[k]) * (v - O[k]) / (O[k + 1] - O[k]); return ORDPOS[4]; }
 function panelRam() {
   if (!B) return; var tac = S.spelare(B); if (!tac) return;
+  var ss = $('sj-sikte'), sv = S.siktVinst(B), kv = B.ovning ? 0 : Math.max(0, Math.ceil(B.kanon.nasta - B.kanon.spelT)), st2 = B.ovning ? '' : '★ Buque insignia. ' + (B.sikte == null ? 'La escuadra tira como tiras tú. ' : 'Puntería ' + Math.round(B.sikte * 100) + ' %: tus balas ' + tatare(sv.egen) + ', las de la escuadra ' + tatare(sv.flottan) + '. ') + (kv ? 'El cañón en ' + Math.floor(kv / 60) + ':' + ('0' + kv % 60).slice(-2) + '.' : 'El cañón espera un buque a menos de ' + S.KANON.hall + ' m.');
+  if (ss.textContent !== st2) ss.textContent = st2;
   var bs = $('sj-tel').querySelectorAll('button'); for (var k = 0; k < bs.length; k++) bs[k].classList.toggle('pa', k === tac.ord);
   $('sj-nal').style.left = nalPos(tac) + '%';
   var d = tac.dmg, st = !S.aktiv(tac) ? 'El Tacuarí se perdió' : tac.aentring ? 'Abordando ' + (S.hitta(B, tac.aentring.mal) || {}).namn + ' …' : tac.status === 'grund' ? '¡Varado!' : 'Casco ' + Math.round(tac.hp * 100) + ' %' + (d.fart > 0.04 ? ' · ruedas −' + Math.round(d.fart * 45) + ' %' : '') + (d.man > 0.04 ? ' · timón dañado' : '') + (d.eld > 0.04 ? ' · cañones dañados' : '') + ' · ' + tac.v.toFixed(1).replace('.', ',') + ' m/s';
@@ -388,6 +458,20 @@ function panelRam() {
   ovTips(tac);
 }
 
+function tatare(p) { return p > 0 ? p + ' % más juntas' : p < 0 ? -p + ' % más dispersas' : 'como antes'; }
+
+// ═════════ Stunden vid kanonen ═════════
+function tillKanonen(m) {
+  var t = S.spelare(B), Kn = FT.SjoKanon; if (!Kn || !t || !m) return; var dx = m.x - t.x, dy = m.y - t.y, d = Math.hypot(dx, dy) || 1, hx = -dy / d, hy = dx / d;      // h: åt höger i bilden
+  var k = Math.cos(m.h) * hx + Math.sin(m.h) * hy, v = ((m.vx || 0) - (t.vx || 0)) * hx + ((m.vy || 0) - (t.vy || 0)) * hy; if (Math.abs(v) < 0.5) v = v < 0 ? -0.5 : 0.5;
+  klocka(2, 0);
+  Kn.oppna({ avst: d, L: m.f.L * Math.max(0.74, Math.abs(k)), v: v, stav: k < 0 ? -1 : 1, skada: t.dmg.eld, seed: TEST ? 7 : undefined, namn: m.namn, f: m.f, hp: m.hp, hpNu: function () { return m.hp; }, ankrad: m.ankrad, ljus: B.ljus, dimma: B.dimma, ost: dy < 0, lager: dy < 0 && m.x > 1000 && m.x < 1950,
+    kanon: function () { kanonljud(t.x, t.y, 1, true); }, plask: function () { plaskljud(t.x, t.y); }, krasch: function () { kraschljud(t.x, t.y, 0.8); },
+    traff: function (b) { S.kanonTraff(B, m, b.s, b.q); return !S.aktiv(m); },
+    vinst: function (s) { var gm = B.sikte; S.sattSikte(B, s); var r = S.siktVinst(B); B.sikte = gm; return r; },
+    klar: function (r) { S.kanonKlar(B, r ? r.sikte : null); panelRam(); if (r) toast('Señal del buque insignia: la puntería es del ' + Math.round(r.sikte * 100) + ' %.', r.sikte < 0.3 ? 'ont' : ''); } });
+}
+
 // ═════════ Huvudslingan ═════════
 function ram(ts) {
   requestAnimationFrame(ram);
@@ -397,16 +481,17 @@ function ram(ts) {
 }
 function ramSteg(dtv) {
   tid += dtv;
-  var kor = B.fas === 'strid' && !paus && $('sj-ruta').style.display === 'none';
+  var kor = B.fas === 'strid' && !paus && !planOppen && $('sj-ruta').style.display === 'none' && !(FT.SjoKanon && FT.SjoKanon.oppen());
   if (kor) {
     var spel = dtv * S.TIDSSKALA * (snabb ? 2 : 1), n = Math.ceil(spel / 0.1);
     for (var i = 0; i < n && B.fas === 'strid'; i++) S.steg(B, spel / n);
     hantera();
+    if (B.kanon) { B.kanon.spelT += dtv; var km = S.kanonDags(B); if (km) tillKanonen(km); }
     if (B.doktrin === 'ai' && aiSamtycke) { if (aiPaus > 0) aiPaus -= dtv; else { aiTimer += dtv; if (aiTimer >= 15) anropaAI(false); } }
     if (B.fas === 'slut') setTimeout(visaResultat, 1500);
   }
   var tac = S.spelare(B);
-  if (tac && folj && tid - manuell > 5) { var z = zoomTac(), tx = tac.x + Math.cos(tac.h) * 140 * Math.min(1, Math.abs(tac.v) / 3), ty = tac.y + Math.sin(tac.h) * 140 * Math.min(1, Math.abs(tac.v) / 3), f = Math.min(1, dtv * 1.5); cam.z += (z - cam.z) * f; cam.x += (tx - cam.x) * f; cam.y += (ty - cam.y) * f; klampCam(); }
+  if (tac && folj && !planOppen && tid - manuell > 5) { var z = zoomTac(), tx = tac.x + Math.cos(tac.h) * 140 * Math.min(1, Math.abs(tac.v) / 3), ty = tac.y + Math.sin(tac.h) * 140 * Math.min(1, Math.abs(tac.v) / 3), f = Math.min(1, dtv * 1.5); cam.z += (z - cam.z) * f; cam.x += (tx - cam.x) * f; cam.y += (ty - cam.y) * f; klampCam(); }
   var sp2 = kor ? S.TIDSSKALA * (snabb ? 2 : 1) : 0.4;
   B.skepp.forEach(function (sk) {
     var spr = spar[sk.id]; if (kor && S.aktiv(sk) && !sk.ankrad && (!spr.length || tid - spr[spr.length - 1].t > 0.3)) spr.push({ x: sk.x - Math.cos(sk.h) * sk.f.L * 0.45, y: sk.y - Math.sin(sk.h) * sk.f.L * 0.45, t: tid, v: Math.abs(sk.v) });
@@ -460,6 +545,7 @@ function hantera() {
     else if (t === 'stot') { if (ov) toast(ov.stot, 'ont'); kraschljud(e.x, e.y, 0.4); }
     else if (t === 'grans') { if (ov) toast(ov.grans); }
     else if (t === 'traff') { for (var q = 0; q < 10; q++) fx.push({ typ: 'flisa', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 20, vy: (Math.random() - 0.5) * 20, age: 0, liv: 1 + Math.random(), rv: (Math.random() - 0.5) * 12 }); rok.push({ x: e.x, y: e.y, vx: VIND.x, vy: VIND.y, r: 3, age: 0, liv: 6, a: 0.35, col: '60,55,50', vaxt: 1 }); if (synlig(e.x, e.y)) kraschljud(e.x, e.y, 0.3); if (e.a === 'tacuari') { skak = Math.max(skak, 0.4); toast('¡Impacto en el Tacuarí: ' + ZON[e.zon] + '!', 'ont'); } }
+    else if (t === 'salva') { if (!e.borta) toast(e.traff ? 'La andanada le da al ' + namn(e.mal) + ': ' + e.traff + '/' + e.antal + '. Skrov ' + Math.max(1, Math.round(e.hp * 100)) + ' %.' : 'La andanada cae al agua junto al ' + namn(e.mal) + '.', e.traff ? '' : 'ont'); }
     else if (t === 'panna') { fx.push({ typ: 'blixt', x: e.x, y: e.y, age: 0, liv: 0.6, r: 70 }); for (var p2 = 0; p2 < 20; p2++) rok.push({ x: e.x, y: e.y, vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, r: 4, age: 0, liv: 8, a: 0.5, col: '230,235,240', vaxt: 2 }); toast('Una bala atraviesa la caldera de este buque: ' + namn(e.a) + '. El vapor sale a borbotones.', 'ont'); if (A) kraschljud(e.x, e.y, 1); }
     else if (t === 'ramning') { for (var r = 0; r < 24; r++) fx.push({ typ: 'flisa', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 28, vy: (Math.random() - 0.5) * 28, age: 0, liv: 1.4 + Math.random(), rv: (Math.random() - 0.5) * 14 }); fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 1.5, str: 20 }); kraschljud(e.x, e.y, Math.min(1, e.kraft / 3)); var A2 = S.hitta(B, e.a), B2 = S.hitta(B, e.b); if (A2 && B2 && A2.sida !== B2.sida && e.kraft > 1) toast(namn(e.a) + ' y ' + namn(e.b) + ' chocan con estrépito.', 'ont'); if (e.a === 'tacuari' || e.b === 'tacuari') skak = Math.max(skak, Math.min(1.2, e.kraft / 2)); }
     else if (t === 'aentring') { toast(namn(e.a) + ' se pone al costado de este buque: ' + namn(e.b) + '. ¡Los soldados abordan!'); hurra(e.x, e.y); }
@@ -500,8 +586,9 @@ function klick(akt) {
   if (akt === 'strategi') visaFlottan();
   else if (akt === 'anfall') { stangRuta(); S.starta(B); resultatVisat = false; klocka(3, 0); toast('¡Al ataque! El comandante Meza iza la señal.'); if (FT.Tal) FT.Tal.spela('sjo_anfall', { avbryt: true }); if (B.doktrin === 'ai' && aiSamtycke) anropaAI(false); }
   else if (akt === 'tillbaka') { stangRuta(); if (B.doktrin === 'ai' && aiSamtycke && !aiFlyg) aiTimer = 14; }
-  else if (akt === 'igen') { stangRuta(); var dok = B.doktrin, kap = B.kaptener; SU.starta({}); B.doktrin = dok; B.kaptener = kap; }
-  else if (akt === 'ut') { stangRuta(); B = null; if (FT.UI && FT.UI.tillKampanj) FT.UI.tillKampanj(); }
+  else if (akt === 'fritt') { S.egenOrder(B, valt, null); visaFlottan(); }
+  else if (akt === 'igen') { stangRuta(); var dok = B.doktrin, kap = B.kaptener; SU.starta({}); B.doktrin = dok; B.kaptener = kap; visaFlottan(); }
+  else if (akt === 'ut') { if (FT.SjoKanon) FT.SjoKanon.avbryt(); stangRuta(); B = null; if (FT.UI && FT.UI.tillKampanj) FT.UI.tillKampanj(); }
 }
 function telegraf(o) { var t = S.spelare(B); if (!t || !B || B.fas === 'slut') return; if (t.ord !== o) klocka(o === 0 ? 2 : o === 1 ? 1 : o - 1, 0); t.ord = o; panelRam(); }
 function roder(v) { var t = S.spelare(B); if (!t) return; t.rodMal = klamp(v, -1, 1); }
@@ -525,18 +612,18 @@ function init() {
   $('sj-loss').onclick = function () { S.backaLoss(B, S.spelare(B)); };
   $('sj-aentra').onclick = function () { if (B && B.fas === 'strid') { S.aentra(B, S.spelare(B)); panelRam(); } };
   $('sj-flottan').onclick = function () { if (B && B.fas !== 'slut') visaFlottan(); };
-  $('sj-ruta').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && b.dataset.sj) klick(b.dataset.sj); });
+  ['sj-ruta', 'sj-plan'].forEach(function (id) { $(id).addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && b.dataset.sj) klick(b.dataset.sj); }); });
   $('sj-paus').onclick = function () { if (!B) return; paus = !paus; panelRam(); };
   $('sj-snabb').onclick = function () { snabb = !snabb; panelRam(); };
   $('sj-ljud').onclick = function () { ljudPa = !ljudPa; try { localStorage.setItem('falttag_resa_ljud', ljudPa ? 'pa' : 'av'); } catch (e) {} if (!ljudPa && A) { A.ac.close(); A = null; } else ljudStart(); panelRam(); };
   $('sj-ut').onclick = function () { klick('ut'); };
-  document.addEventListener('keydown', function (e) { if (!B || $('s-sjo').style.display === 'none' || $('sj-ruta').style.display !== 'none') return; var t = S.spelare(B); if (!t) return; if (e.key === 'ArrowLeft') roder(t.rodMal - 0.25); else if (e.key === 'ArrowRight') roder(t.rodMal + 0.25); else if (e.key === 'ArrowUp') telegraf(Math.min(4, t.ord + 1)); else if (e.key === 'ArrowDown') telegraf(Math.max(0, t.ord - 1)); else if (e.key === 'q') S.eld(B, t, 'bab'); else if (e.key === 'e') S.eld(B, t, 'sty'); });
+  document.addEventListener('keydown', function (e) { if (!B || planOppen || $('s-sjo').style.display === 'none' || $('sj-ruta').style.display !== 'none' || (FT.SjoKanon && FT.SjoKanon.oppen())) return; var t = S.spelare(B); if (!t) return; if (e.key === 'ArrowLeft') roder(t.rodMal - 0.25); else if (e.key === 'ArrowRight') roder(t.rodMal + 0.25); else if (e.key === 'ArrowUp') telegraf(Math.min(4, t.ord + 1)); else if (e.key === 'ArrowDown') telegraf(Math.max(0, t.ord - 1)); else if (e.key === 'q') S.eld(B, t, 'bab'); else if (e.key === 'e') S.eld(B, t, 'sty'); });
   window.addEventListener('resize', function () { if ($('s-sjo').style.display !== 'none') { storlek(); klampCam(); } });
   if (window.ResizeObserver) new ResizeObserver(function () { if ($('s-sjo').style.display !== 'none' && ($('sj-box').clientWidth !== cw || $('sj-box').clientHeight !== ch)) { storlek(); klampCam(); } }).observe($('sj-box'));
   document.addEventListener('visibilitychange', function () { if (document.hidden && B && B.fas === 'strid') { paus = true; panelRam(); } });
-  if (FT.SjoAI) FT.SjoAI.onFormaga = function () { if ($('sj-ruta').style.display !== 'none' && $('sj-doktrin')) visaFlottan(); };
+  if (FT.SjoAI) FT.SjoAI.onFormaga = function () { if (planOppen) visaFlottan(); };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-SU._test = { B: function () { return B; }, steg: function (n, dt) { for (var i = 0; i < n; i++) ramSteg(dt || 0.05); rita(); }, rita: rita, klick: klick, telegraf: telegraf, roder: roder, cam: cam, folj: function (v) { folj = v; }, ai: function (o) { B.aiOrder = o; }, prat: function (id, t) { prat.push({ id: id, text: t, t: tid }); }, resultat: function () { return B.slut; } };
+SU._test = { B: function () { return B; }, steg: function (n, dt) { for (var i = 0; i < n; i++) ramSteg(dt || 0.05); rita(); }, rita: rita, klick: klick, telegraf: telegraf, roder: roder, cam: cam, folj: function (v) { folj = v; }, ai: function (o) { B.aiOrder = o; }, prat: function (id, t) { prat.push({ id: id, text: t, t: tid }); }, resultat: function () { return B.slut; }, kanon: function (id) { tillKanonen(id ? S.hitta(B, id) : S.narmasteFiende(B, S.spelare(B), function (x) { return !!x.f; })); }, plan: function () { return { oppen: planOppen, valt: valt, planen: planen }; }, peka: pekaFartyg, W: W };
 })();
