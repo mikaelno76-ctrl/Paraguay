@@ -556,7 +556,7 @@ function ritaFritt() {
   var d = document.createElement('div'); d.id = 'kr-mofritt';
   var L = [['kolera', 'The cholera'], ['febrar', 'The fevers (the hard level)'], ['passagen', 'The passage of Humaitá'], ['kanoter', 'The canoes'], ['festen', 'The party that is not there'], ['sjukhuset', 'The hospital at Piribebuy'], ['mitre', 'The talk with Mitre'], ['fred', 'The peace with Argentina'], ['talt', 'The night in the tent'], ['officer', 'Orders for Duarte', 'duarte'], ['officer', 'Orders for Estigarribia', 'estigarribia'],
     ['urquiza', 'Urquiza in Entre Ríos'], ['natten', 'The night in the Chaco forest'], ['pampan', 'Down to the pampa'], ['lappar', 'The slips of paper'], ['krut', 'The powder store at Tuyutí'], ['cerrito', 'The raid on Cerrito'], ['bron', 'The bridge at Ytororó'], ['typen', 'The character in the harbour'], ['brevet', 'The letter to Caxias'],
-    ['duellen', 'The duel in the palace'], ['kejsaren', 'The Emperor listens'], ['acosta', 'Acosta Ñu'], ['chile', 'The journey to Chile (the exercise)'],
+    ['duellen', 'The duel in the palace'], ['kejsaren', 'The Emperor listens'], ['acosta', 'Acosta Ñu'], ['washington', 'Washington 1878'], ['chile', 'The journey to Chile (the exercise)'],
     ['sandebud', 'The envoy from Peru', 'peru'], ['sandebud', 'The envoy from Bolivia', 'bolivia'], ['sandebud', 'The envoy from Chile', 'chile'], ['sandebud', 'The envoy from Ecuador', 'ecuador']].filter(function (x) { return FT.Mo.finns(x[0]); });
   d.innerHTML = '<div class="under" style="margin-top:10px">Episodes and conversations. In free play the result does not count in the war.</div>' + L.map(function (x) { return '<button class="knapp liten" data-kr="mofritt" data-s="' + x[0] + '"' + (x[2] ? ' data-m="' + x[2] + '"' : '') + '>' + esc(x[1]) + ' ›</button>'; }).join('') +
     (window.AV ? '<button class="knapp liten" data-kr="strid">Close combat: soldiers, undead and El Pombero ›</button>' : '');
@@ -760,7 +760,8 @@ function slutSkarm(typ, s) {
   if (eft) {
     var bast = Math.max(sett.kvarBast || 0, eft.kvar.summa); if (bast !== sett.kvarBast) { sett.kvarBast = bast; skriv(SETTNYCKEL, sett); }
     h += '<h2 style="margin-top:22px">What is left</h2><div id="sl-kvar">' + FT.Kvar.ruta(eft.kvar) + '</div><p class="kr-ej">That is how it went in your war. The gauge stopped at ' + eft.kvar.summa + (bast > eft.kvar.summa ? ', and your best so far is ' + bast : '') + '.</p>' +
-      eft.rader.map(function (r) { return '<p class="kr-slutp"><b>' + esc(r.namn) + '.</b> ' + esc(r.text) + '</p>'; }).join('') + '<p class="kv-sist">' + esc(eft.sist) + '</p>';
+      eft.rader.map(function (r) { return '<p class="kr-slutp"><b>' + esc(r.namn) + '.</b> ' + esc(r.text) + '</p>'; }).join('') + '<p class="kv-sist">' + esc(eft.sist) + '</p>' +
+      '<p class="kr-slutp">Eight years later one fight remains, and it is fought with paper.</p><button class="knapp gron" data-kr="washington">Washington 1878 ›</button>';
   }
   // Hur det gick i verkligheten: efter det historiska slutet, och efter ett mildare, står det öppet. Efter de andra sluten får den som vill fälla ut det.
   if (typ !== 'dolt' && s) {
@@ -868,6 +869,7 @@ function tryck(ev) {
   else if (a === 'mo2' && n.svarBana) startaMoment(n, n.svarBana.spel);
   else if (a === 'mo-forbi') avgor(null);
   else if (a === 'strid') { if (FT.Tal) FT.Tal.tyst(); AV.starta({ fritt: true, strid: true, klar: function () { rita(); } }); }
+  else if (a === 'washington') FT.Mo.starta('washington', { fritt: true, kvar: K.kvar(S), krig: krigInfo(null, false), klar: function () {} });
   else if (a === 'mofritt') U.spelaFritt(b.getAttribute('data-s'), b.getAttribute('data-m'));
   else if (a === 'chm') spelaChm(b.getAttribute('data-m'), function () { rita(); });
   else if (a === 'las') { if (FT.Tal) FT.Tal.foljd(K.tal(n)); }
