@@ -99,6 +99,13 @@ function vagor(c) {
 }
 function rok(c, x, y) { c.fillStyle = 'rgba(58,54,50,0.5)'; cirkel(c, x, y, 2.8); cirkel(c, x - 4, y - 2.6, 3.5); cirkel(c, x - 9, y - 4, 4.2); }
 
+// Oxarna, draget och flaket är gemensamma för alla kärror, liksom hjulet, som målas sist
+function oxar(c) {
+  c.fillStyle = '#4a3a28'; [[41, 35], [47, 37]].forEach(function (p) { c.beginPath(); c.ellipse(p[0], p[1] - 3, 6, 3.4, 0, 0, 7); c.fill(); c.fillRect(p[0] - 4.6, p[1] - 1, 1.5, 5); c.fillRect(p[0] + 3, p[1] - 1, 1.5, 5); cirkel(c, p[0] + 6.6, p[1] - 4.6, 2.1); c.strokeStyle = '#d8ccb0'; c.lineWidth = 0.7; linje(c, p[0] + 6.4, p[1] - 6.4, p[0] + 8.4, p[1] - 7.8); c.fillStyle = '#7a6448'; });
+  c.strokeStyle = '#5a4126'; c.lineWidth = 1.6; linje(c, 28, 35.4, 40, 33.6);
+  c.fillStyle = '#7a5a34'; c.fillRect(7, 31.6, 24, 4); c.strokeStyle = '#4a3420'; c.lineWidth = 0.6; c.strokeRect(7, 31.6, 24, 4);
+}
+function hjul(c) { c.strokeStyle = '#3a2a1a'; c.lineWidth = 1.5; c.beginPath(); c.arc(19, 36, 6, 0, 7); c.stroke(); c.lineWidth = 0.7; for (var i = 0; i < 4; i++) linje(c, 19 - Math.cos(i * 0.785) * 6, 36 - Math.sin(i * 0.785) * 6, 19 + Math.cos(i * 0.785) * 6, 36 + Math.sin(i * 0.785) * 6); }
 var RITA = {
   inf: function (c, f, nat) {
     [13, 23, 33].forEach(function (x) { gubbe(c, x, 37.5, f, { musket: true }); });
@@ -138,12 +145,22 @@ var RITA = {
     c.strokeStyle = '#b3202a'; c.lineWidth = 2; linje(c, 27, 40.4, 31, 39.6);
   },
   tross: function (c) {      // en oxkärra med sårade: två höga hjul, ett tak av hudar och två som sitter längst bak
-    c.fillStyle = '#4a3a28'; [[41, 35], [47, 37]].forEach(function (p) { c.beginPath(); c.ellipse(p[0], p[1] - 3, 6, 3.4, 0, 0, 7); c.fill(); c.fillRect(p[0] - 4.6, p[1] - 1, 1.5, 5); c.fillRect(p[0] + 3, p[1] - 1, 1.5, 5); cirkel(c, p[0] + 6.6, p[1] - 4.6, 2.1); c.strokeStyle = '#d8ccb0'; c.lineWidth = 0.7; linje(c, p[0] + 6.4, p[1] - 6.4, p[0] + 8.4, p[1] - 7.8); c.fillStyle = '#7a6448'; });
-    c.strokeStyle = '#5a4126'; c.lineWidth = 1.6; linje(c, 28, 35.4, 40, 33.6);
-    c.fillStyle = '#7a5a34'; c.fillRect(7, 31.6, 24, 4); c.strokeStyle = '#4a3420'; c.lineWidth = 0.6; c.strokeRect(7, 31.6, 24, 4);
+    oxar(c);
     c.fillStyle = '#d9c79c'; c.beginPath(); c.moveTo(14, 31.6); c.quadraticCurveTo(14, 19, 22.5, 19); c.quadraticCurveTo(31, 19, 31, 31.6); c.closePath(); c.fill(); c.strokeStyle = '#8a7448'; c.lineWidth = 0.7; c.stroke(); linje(c, 19, 20, 19, 31.4); linje(c, 26, 20, 26, 31.4);
     [[10, 29.4], [13.6, 28.6]].forEach(function (p) { c.fillStyle = '#e4dcc4'; rr(c, p[0] - 2.2, p[1] - 1.4, 4.4, 5, 1.2); c.fill(); c.fillStyle = '#a07550'; cirkel(c, p[0], p[1] - 3, 2); c.strokeStyle = '#f4f0e4'; c.lineWidth = 1; linje(c, p[0] - 1.8, p[1] - 3.8, p[0] + 1.8, p[1] - 3.4); });
-    c.strokeStyle = '#3a2a1a'; c.lineWidth = 1.5; c.beginPath(); c.arc(19, 36, 6, 0, 7); c.stroke(); c.lineWidth = 0.7; for (var i = 0; i < 4; i++) linje(c, 19 - Math.cos(i * 0.785) * 6, 36 - Math.sin(i * 0.785) * 6, 19 + Math.cos(i * 0.785) * 6, 36 + Math.sin(i * 0.785) * 6);
+    hjul(c);
+  },
+  trossark: function (c) {      // samma kärra utan tak, lastad med järnbeslagna kistor
+    oxar(c);
+    [[8, 25.4, 10, 6.2], [18.6, 24.6, 11.4, 7], [12.6, 18.2, 11, 6.6]].forEach(function (k) { c.fillStyle = '#8c5a2e'; c.fillRect(k[0], k[1], k[2], k[3]); c.fillStyle = '#a8713c'; c.fillRect(k[0], k[1], k[2], 1.8); c.strokeStyle = '#3c2614'; c.lineWidth = 0.7; c.strokeRect(k[0], k[1], k[2], k[3]); c.strokeStyle = '#2a2a2c'; c.lineWidth = 0.9; linje(c, k[0] + k[2] * 0.25, k[1], k[0] + k[2] * 0.25, k[1] + k[3]); linje(c, k[0] + k[2] * 0.75, k[1], k[0] + k[2] * 0.75, k[1] + k[3]); c.fillStyle = '#e8d9a8'; c.fillRect(k[0] + k[2] / 2 - 1.3, k[1] + 2.4, 2.6, 2.2); });
+    hjul(c);
+  },
+  trosspress: function (c) {      // och med en handpress av järn: två stolpar, en båge, skruven i mitten och hävstången
+    oxar(c);
+    c.fillStyle = '#26272b'; c.fillRect(11, 16, 2.6, 15.8); c.fillRect(25.4, 16, 2.6, 15.8); c.beginPath(); c.moveTo(10, 17.4); c.quadraticCurveTo(19.5, 7.6, 29, 17.4); c.lineTo(26, 17.8); c.quadraticCurveTo(19.5, 11.8, 13, 17.8); c.closePath(); c.fill();
+    c.fillStyle = '#4c4e56'; c.fillRect(18.3, 13.6, 2.4, 9); c.fillRect(13.8, 22.2, 11.4, 2.2); c.fillStyle = '#26272b'; c.fillRect(8.4, 27, 22, 2.4); c.fillStyle = '#f2ead2'; c.fillRect(14.4, 25.2, 10.2, 1.7); c.strokeStyle = '#6a6c74'; c.lineWidth = 1.3; linje(c, 20, 18.4, 31.4, 15.8); c.fillStyle = '#8c5a2e'; cirkel(c, 31.8, 15.7, 1.3);
+    c.strokeStyle = '#c8a24a'; c.lineWidth = 0.7; c.beginPath(); c.arc(19.5, 14.8, 2.4, Math.PI, 0); c.stroke();
+    hjul(c);
   },
   vapor: function (c, f, nat) {
     rok(c, 25, 11);

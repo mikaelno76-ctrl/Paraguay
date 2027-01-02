@@ -384,7 +384,7 @@ L.VY = {
   taltet: V('f_1867b', -58.49, -27.125, 30, 'o_pasopucu'), medlarna: V('f_1867b', -62.5, -25.5, 2300, null), d_bord_1867: V('f_1867b', -62.5, -25.5, 2300, null), tuyuti2: V('f_1867b', -58.47, -27.16, 34, 'o_tuyuti'),
   humaita: V('f_hum', -58.53, -27.07, 22, 'o_humaita'), h_kedjan: V('f_hum', -58.53, -27.07, 22, 'o_humaita'), kanoterna: V('f_hum', -58.535, -27.045, 22, [-58.53, -27.04]), h_pansar: V('f_hum', -58.5, -27.0, 34, 'o_tayi'),
   humaitas_fall: V('f_hum2', -58.45, -27.0, 70, 'o_humaita'),
-  ytororo: V('f_dez', -57.55, -25.5, 52, 'o_ytororo'), h_villeta: V('f_dez', -57.55, -25.5, 52, 'o_villeta'), d_svard_1868: V('f_dez', -57.55, -25.5, 70, null), avay: V('f_dez', -57.53, -25.52, 46, 'o_avay'),
+  ytororo: V('f_dez', -57.55, -25.5, 52, 'o_ytororo'), h_villeta: V('f_dez', -57.55, -25.5, 52, 'o_villeta'), d_svard_1868: V('f_dez', -57.55, -25.5, 70, null), vandpunkten: V('f_dez', -57.27, -25.4, 80, 'o_piribebuy'), avay: V('f_dez', -57.53, -25.52, 46, 'o_avay'),
   lomas: V('f_dez', -57.5, -25.57, 42, 'o_lomas'), h_asuncion: V('f_dez2', -57.55, -25.33, 60, 'o_asuncion'), val_lopez: V('f_dez2', -57.4, -25.38, 90, null), h_stanna: V('f_dez2', -57.58, -25.3, 50, 'o_asuncion'),
   duellen: V('f_dez2', -57.58, -25.3, 50, 'o_asuncion'), d_folket: V('f_dez2', -57.58, -25.3, 50, 'o_asuncion'),
   caxias: V('f_cord', -57.3, -25.38, 90, 'o_asuncion'), h_brevet: V('f_cord', -51.0, -25.0, 1750, 'o_rio'), piribebuy: V('f_cord2', -57.03, -25.47, 44, 'o_piribebuy'), d_mildare: V('f_cord2', -57.1, -25.42, 70, null),

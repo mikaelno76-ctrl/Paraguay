@@ -6,7 +6,7 @@ Förebilden är Panzer General: man väljer inte fritt var man slåss, utan spel
 
 ## Läget just nu (december 2026)
 
-Spelbart: **Estero Bellaco** (2 maj 1866), **Första Tuyutí** (24 maj 1866), **Curupayty** (22 september 1866), **Ytororó** (6 december 1868), **Avay** (11 december 1868), **Lomas Valentinas** (21–27 december 1868) och de hypotetiska **Driv dem i floden** (Paso de la Patria, öppnas av lysande seger vid Tuyutí) och **Fällan vid Villeta** (december 1868, öppnas av seger vid Ytororó).
+Spelbart: **Estero Bellaco** (2 maj 1866), **Första Tuyutí** (24 maj 1866), **Curupayty** (22 september 1866), **Ytororó** (6 december 1868), **Avay** (11 december 1868), **Lomas Valentinas** (21–27 december 1868), **Piribebuy** (12 augusti 1869) och de hypotetiska **Driv dem i floden** (Paso de la Patria, öppnas av lysande seger vid Tuyutí) och **Fällan vid Villeta** (december 1868, öppnas av seger vid Ytororó).
 
 Dessutom spelbart: **Ilmarschen mot Paysandú** (logistikmarschen) och **Riachuelo** i tre delar.
 
@@ -350,6 +350,43 @@ Hundra slag per ruta på normal nivå, datorn på båda sidor, med reserver som 
 Lysande seger kräver att vägen i öster hålls också. Där måste spelaren oftast själv sätta in reserver, och det gör datorn sällan.
 
 **Verkligheten bakom:** Caxias kom från Villeta med omkring 25 000 man och stormade klockan tre den 21 december. Caballero och Valois Rivarola återställde linjen med livvakten. Brevet på julafton gav tolv timmar, och López sade nej. Den 25 sköt 46 kanoner, och den 27 gick argentinarna över Pikysyry och ledde sista anfallet. López red iväg och blev inte förföljd. Angostura gav sig den 30. Samma dag som den första stormningen sköts Benigno López, Vicente Barrios och biskop Palacios på order av López. Att de allierade står kvar norr om kullen under uppehållet, att kanonerna går att hämta och att pojkarna går att skicka iväg är spelets påhitt. Förbandsnummer och terräng är förenklade.
+
+## Det som finns kvar
+
+Ägaren spelade aldrig de slag i Panzer General som bara ledde närmare nederlaget. Därför byter spelet uppdrag när kriget inte går att vinna längre.
+
+- **Vändpunkten** (noden `vandpunkten`, 8 december 1868) kommer efter Ytororó eller Villeta, när ingen dörr till seger är kvar. Spelet säger det rakt ut. Tre kolonner är på väg till den nya huvudstaden Piribebuy, och spelaren ger sin enda eskort till familjerna, sättarna eller arkivet.
+- **Mätaren** (`K.KVAR`, `K.kvar(S)` i `ft_krig.js`) har tre rader: Människorna, Rösterna och Arkivet. Den räknas ur det som redan är sparat, så äldre krig får med sitt, och den kan aldrig sjunka. Den står i högkvarteret från början, och efter det första nederlaget berättar spelet om den.
+- **Vagntåget** (`ft_kvar.js`) är mätaren som bild: varje sak som kommit undan är ett sällskap eller en kärra.
+- **Efterordet** (`K.EFTERORD`, `K.efterord(S)`) kommer i det historiska och det mildare slutet. Varje rad har tre texter: ingenting, 1–2 och 3 eller mer. Har alla tre raderna minst 3 är slutorden "Du förlorade kriget och räddade landet."
+
+| Rad | Det som ger |
+|---|---|
+| Människorna | Koleran klarad, Humaitás fall med minst hälften över, byarna över bron vid Ytororó, eskorten, varje kärra från Avay, pojkarna och de sårade från Lomas, sjukhuset (2), varje vagn ur Piribebuy |
+| Rösterna | Papperslapparna, tre eller fler argument, typen i hamnen, eskorten, tryckpressen (2) |
+| Arkivet | Eskorten, brevet till Caxias (listorna i avskrift), varje lass ur Piribebuy |
+
+**Verkligheten bakom:** den 8 december 1868 blev Piribebuy landets tredje huvudstad, med arkivet, statskassan och tryckpressen. Den nya tidningen La Regeneración kom ut i Asunción från den 1 oktober 1869, gjord av hemvända motståndare till López. En församling valdes i juli 1870 och började i augusti, och grundlagen från november gällde i sjuttio år. Brasilien tog delar av arkivet, som länge låg i Rio de Janeiro. Den 12 november 1878 dömde president Hayes till Paraguays fördel om Villa Occidental. Benjamín Aceval lade fram saken, med papper som José Falcón hade letat fram. Att spelarens kistor gör skillnad är spelets påhitt: i verkligheten vann Paraguay ändå. Att en lapp läses upp i församlingen och att två tidningar kommer ut 1869 är också påhitt.
+
+## Piribebuy
+
+`FT.SCEN.piribebuy`, 12 augusti 1869, det första räddningsslaget. Staden går inte att hålla, och spelet säger det.
+
+- **Vagnarna** (`vagnar`, `FT.lasta`, `FT.raddat`): så länge kyrkan hålls står en ny vagn förspänd varje tur, sex sammanlagt. Spelaren väljer lasten: människor (3 lass), arkivet (3), tryckpressen (1) eller marskalkens silver (1, ger 25 prestige men räknas inte). Vagnen behöver tre turer till vägen ut i norr.
+- **Har elitstyrkan tömt sjukhuset** natten före finns bara ett lass människor kvar, och fler vagnar kan ta något annat.
+- **Anfallet** kommer i tre vågor: från bäcken i söder, sedan också från öster tur 3 och från väster tur 5. Ryttare går mot vägen från öster tur 4 och från väster tur 6.
+- **Slaget är över** när sista vagnen är ute eller tagen. Ingen behöver hålla ut för sakens skull.
+- **Betyget** räknar lassen ute, pressen dubbelt, och ett till om 30 % av försvararna lever: 7 är lysande, 6 seger, 3 taktisk. På skärmen står "Nästan allt kom ut", "Det viktigaste kom ut", "Något kom ut" och "Nästan ingenting kom ut".
+
+Fyrtio slag per ruta, datorn på båda sidor (lysande/seger/taktisk/nederlag). I "flyttar själv" går några trupper upp till åsen och jagar ryttarna på vägen:
+
+| Nivå | Bara vagnarna kör | Flyttar själv |
+|---|---|---|
+| Lätt | 3/37/0/0 | 21/19/0/0 |
+| Normal | 0/0/40/0 | 4/25/11/0 |
+| Svår | 0/0/40/0 | 0/16/24/0 |
+
+**Verkligheten bakom:** omkring 20 000 man och 47 kanoner mot ungefär 1 600. Två stormningar slogs tillbaka. Kommendanten hade bett familjerna gå till skogen, och de flesta stannade. Efteråt dödades fångar, och sjukhuset brann med sårade kvar inne; om det var med avsikt är omtvistat. Det står i berättarens text efter slaget. Arkivet och tryckpressen fanns i staden. Vägen ut norrut är spelets påhitt, för staden var omringad. Försvararnas förbandsnamn är inte kända, och därför heter de efter sin del av vallen.
 
 ## Kriget: trädet som knyter ihop allt
 

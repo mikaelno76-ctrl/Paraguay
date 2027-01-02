@@ -325,16 +325,27 @@ var N = [
   // ── Akt IV: Dezembrada ──
   { id: 'ytororo', akt: 3, typ: 'slag', hist: 'nederlag', spel: 'slag', namn: 'Ytororó', datum: '6 de diciembre de 1868', ym: [1868, 12],
     efter: function (S, g, x, not) { if (sg(g)) not.push((S.flag.bron ? 'La línea del arroyo resiste.' : 'El puente resiste.') + ' El ejército de Caxias queda de espaldas al río.'); },
-    till: function (S, g) { return sg(g) ? 'h_villeta' : 'avay'; } },
+    till: function (S, g) { return sg(g) ? 'h_villeta' : 'vandpunkten'; } },
   { id: 'h_villeta', akt: 3, typ: 'slag', hyp: true, spel: 'slag', namn: 'La trampa de Villeta', datum: 'diciembre de 1868', ym: [1868, 12],
     krav: { slag: 'teknik', n: T.svard1868, text: 'Una victoria aquí termina la guerra si has guardado Técnica' },
     till: function (S, g, x, not) {
-      if (!sg(g)) return 'avay';
+      if (!sg(g)) return 'vandpunkten';
       if (x.sp.teknik >= T.svard1868) return 'd_svard_1868';
       not.push('El cuerpo de Caxias está cercado, pero sin artillería suficiente para forzar una capitulación se abre paso por el Chaco (Técnica ' + x.sp.teknik + ' de ' + T.svard1868 + '). La guerra continúa.');
-      return 'avay';
+      return 'vandpunkten';
     } },
   { id: 'd_svard_1868', akt: 3, typ: 'dorr', slut: 'svard', ar: 1868, namn: 'Puerta: la Espada, 1868', kort: 'El cuerpo de Caxias queda atrapado en Villeta.' },
+  // Vändpunkten: efter Ytororó och Villeta finns ingen dörr kvar som leder till seger. Spelet säger det, och uppdraget byts: nu räknas det som finns kvar (K.KVAR).
+  // Den 8 december 1868 flyttades huvudstaden till Piribebuy, och med den arkivet, statskassan och tryckpressen.
+  { id: 'vandpunkten', akt: 3, typ: 'val', kvar: true, namn: 'El punto de inflexión', datum: '8 de diciembre de 1868', ym: [1868, 12],
+    kort: 'La guerra ya no se puede ganar. Entonces la pregunta es otra: ¿qué va a quedar cuando termine?',
+    text: ['Contaste los batallones, y después los volviste a contar. La guerra ya no se puede ganar.', 'Entonces la pregunta es otra: ¿qué va a quedar cuando termine? Cuenta todo lo que pongas a salvo. Puede crecer, pero nunca disminuir, salgan como salgan las batallas.',
+      'Esta noche la capital se muda a Piribebuy. Tres columnas van hacia allá en la oscuridad, y tienes una sola escolta para dar.'],
+    svar: 'Ägaren spelade aldrig de slag i Panzer General som bara ledde till nederlag. Därför byter spelet uppdrag när kriget är förlorat: en mätare som bara kan stiga, i tre rader, och ett slut som beror på den. Den syns i högkvarteret från början. Byggt.',
+    val: [
+      { id: 'folk', text: 'La escolta para las familias', hjalp: 'Mujeres, viejos y heridos que caminan desde esta mañana.', till: 'avay', puls: ['folket', 0.8] },
+      { id: 'press', text: 'La escolta para los tipógrafos', hjalp: 'Una imprenta es solo hierro. Estos seis hombres saben hacerla hablar.', till: 'avay', puls: ['folket', 0.8] },
+      { id: 'arkiv', text: 'La escolta para el archivo', hjalp: 'Las carretas más pesadas. Llevan fronteras, tratados y nombres.', till: 'avay', puls: ['bordet', 0.8] }] },
   { id: 'avay', akt: 3, typ: 'slag', hist: 'nederlag', spel: 'slag', namn: 'Avay', datum: '11 de diciembre de 1868', ym: [1868, 12],
     svar: 'Slaget går inte att vinna i vanlig mening. Målet är att få ut så många som möjligt söderut, och varje tur som höjden hålls räknas också. Det kan se ut på två sätt: utan gevären från Cerrito slår flintlåsen klick i regnet, och då är det bäst att gå tidigt. Med dem går det att stanna och hålla anfallet nere med eld, så länge patronerna räcker. Byggt.',
     efter: function (S, g, x, not) { var d = S.mom && S.mom.avay; if (d && d.ute) not.push(d.ute.length ? 'Se salvaron de Avay: ' + d.ute.join(', ') + '.' : 'Casi nadie se salvó de Avay.'); delete S.flag.spencer; },
@@ -373,7 +384,9 @@ var N = [
     text: ['¿Y si…? La carta llegó. Adentro estaban las listas: caídos, enfermos, muchachos con uniformes demasiado grandes, anotados por oficiales paraguayos que ya no creían en la guerra. Caxias las dejó sobre la mesa del emperador antes de retirarse.', 'El emperador cede en un punto. Cuando López esté preso, el ejército se irá a casa. No habrá cacería por las sierras de lo que queda de un pueblo.'],
     svar: 'Ett skrivbord, inte ett hov: bordet uppifrån i lampljus och av kejsaren bara händerna. Spelaren bläddrar i listorna, som handlar om det egna kriget, och sist kommer en pojkes namn, ålder och en för stor mössa. Pennan stryker en rad i ordern: jakten genom bergen. Omkring en minut, inga val. Byggt.',
     till: function () { return 'piribebuy'; } },
-  { id: 'piribebuy', akt: 4, typ: 'slag', hist: 'nederlag', namn: 'Piribebuy', datum: '12 de agosto de 1869', ym: [1869, 8],
+  { id: 'piribebuy', akt: 4, typ: 'slag', hist: 'nederlag', spel: 'slag', namn: 'Piribebuy', datum: '12 de agosto de 1869', ym: [1869, 8],
+    svar: 'Ett räddningsslag. Staden går inte att hålla. Så länge kyrkan hålls står en ny vagn förspänd varje tur, sex sammanlagt, och spelaren bestämmer vad den ska lasta: människor, arkivet, tryckpressen eller marskalkens silver. Det som kommer ut räknas i det som finns kvar. Byggt.',
+    efter: function (S, g, x, not) { var r = K.urPiribebuy(S), t = []; if (r.folk) t.push(r.folk === 1 ? 'una carreta con gente' : r.folk + ' carretas con gente'); if (r.arkiv) t.push(r.arkiv === 1 ? 'una carga del archivo' : r.arkiv + ' cargas del archivo'); if (r.press) t.push('la imprenta'); if (r.silver) t.push('la plata del mariscal'); not.push(t.length ? 'Salió de Piribebuy: ' + t.join(', ') + '.' : 'Nada salió de Piribebuy.'); },
     till: function (S, g, x, not) { if (S.flag.brevet) { not.push('Piribebuy ha caído, y a López lo apresan camino al este. El ejército no sigue hacia las sierras.'); return 'd_mildare'; } return 'acosta'; } },
   { id: 'd_mildare', akt: 4, typ: 'dorr', slut: 'mildare', ar: 1869, namn: 'Puerta: un final más benigno', kort: 'La guerra se pierde, pero termina en 1869. La batalla de Acosta Ñu nunca ocurre.' },
   { id: 'acosta', akt: 4, typ: 'scen', minne: true, spel: 'acosta', namn: 'Acosta Ñu', datum: '16 de agosto de 1869', ym: [1869, 8],
@@ -591,6 +604,7 @@ function ga(S, id) {
 K.avgor = function (S, grad, ext) {
   var n = K.nu(S), not = [];
   if (!n || S.slut) return not;
+  var kvar0 = S.kvar0 || K.kvar(S); delete S.kvar0;      // S.kvar0: hur det stod innan momentet rapporterade det som kom undan
   if (n.typ === 'val' || n.typ === 'dorr') throw new Error('El nodo ' + n.id + ' no se decide con una nota');
   if (n.typ === 'scen') grad = null;
   else if (!(grad in RANG)) throw new Error('Nota desconocida: ' + grad);
@@ -607,6 +621,7 @@ K.avgor = function (S, grad, ext) {
     }
   }
   if (n.efter) n.efter(S, grad, xav(S, ext), not);
+  nyttKvar(S, kvar0, not);
   S.andring = K.nyAndring(S, n.id, grad);
   var till = n.till(S, grad, xav(S, ext), not);
   S.logg.push({ id: n.id, grad: grad, not: not.slice() });
@@ -686,8 +701,55 @@ K.FORARBETE = [
   { slag: 'avay', krav: function (S) { return !S.flag.spencer; }, text: 'Solo tienen fusiles de chispa y lanzas. Cuando llegue la lluvia las llaves no van a dar fuego, y entonces será tarde para pensar en la retirada. Váyanse a tiempo.' },
   { slag: 'lomas', krav: function () { return true; }, mer: function (S) { return { till: FT.SCEN.lomas.veteraner(K.franAvay(S)) }; },
     text: function (S) { var l = K.franAvay(S, true); return !l.length ? 'De Avay llegaron Caballero y un puñado de jinetes. No hay nadie más, y los otros puestos de la trinchera están vacíos.' : 'De Avay: ' + l.map(function (v) { return v[0]; }).join(', ') + '. Están en la línea.' + (l.some(function (v) { return v[1] === 'spe_py'; }) ? ' Todavía quedan cartuchos para los fusiles de Cerrito.' : ''); } },
-  { slag: 'lomas', krav: function (S) { return K.karror(S) > 0; }, text: 'Los heridos que se salvaron en las carretas tuvieron diez días. Algunos están aquí de nuevo, de pie.' }
+  { slag: 'lomas', krav: function (S) { return K.karror(S) > 0; }, text: 'Los heridos que se salvaron en las carretas tuvieron diez días. Algunos están aquí de nuevo, de pie.' },
+  { slag: 'piribebuy', krav: function (S) { return !!S.flag.sjukhus; }, lager: { folk: 1 }, text: 'El hospital ya está vacío. Solo faltan las familias, así que más carretas pueden llevar otra cosa.' }
 ];
+// ═════════ Det som finns kvar ═════════
+// Mätaren som bara kan stiga: tre rader, och varje post är något spelaren har fått undan. Allt räknas ur det som redan är sparat, så äldre krig får med sitt.
+// n(S): hur mycket posten ger. bild: hur den ser ut i vagntåget (ft_kvar.js).
+K.KVARRAD = { folk: 'La gente', press: 'Las voces', arkiv: 'El archivo' };
+function eskort(id) { return function (S) { return S.val.vandpunkten === id ? 1 : 0; }; }
+K.urPiribebuy = function (S) {      // det som kom ut. Den som hoppade över slaget får det som betyget brukar betyda.
+  var d = S.mom && S.mom.piribebuy; if (d && d.ut) return { folk: d.ut.folk || 0, arkiv: d.ut.arkiv || 0, press: d.ut.press || 0, silver: d.ut.silver || 0 };
+  return { lysande: { folk: 2, arkiv: 2, press: 1, silver: 0 }, seger: { folk: 1, arkiv: 2, press: 1, silver: 0 }, taktisk: { folk: 1, arkiv: 1, press: 0, silver: 0 } }[S.res.piribebuy] || { folk: 0, arkiv: 0, press: 0, silver: 0 };
+};
+K.KVAR = [
+  { id: 'koleran', rad: 'folk', bild: 'grupp', text: 'El campamento que superó el cólera', n: function (S) { return S.res.koleran && sg(S.res.koleran) ? 1 : 0; } },
+  { id: 'humaita', rad: 'folk', bild: 'grupp', text: 'Los que cruzaron el río en Humaitá', n: function (S) { var d = S.mom && S.mom.humaitas_fall; return d && d.over != null && d.alla ? (2 * d.over >= d.alla ? 1 : 0) : sg(S.res.humaitas_fall) ? 1 : 0; } },
+  { id: 'byarna', rad: 'folk', bild: 'grupp', text: 'Los pueblos que cruzaron el puente de Ytororó', n: function (S) { return S.flag.bron_star ? 1 : 0; } },
+  { id: 'luque', rad: 'folk', bild: 'grupp', text: 'Las familias en el camino nocturno a Piribebuy', n: eskort('folk') },
+  { id: 'avay', rad: 'folk', bild: 'karra', text: 'Las carretas de heridos de Avay', n: function (S) { return K.karror(S); } },
+  { id: 'lomas', rad: 'folk', bild: 'grupp', text: 'Los muchachos y los heridos de Itá Ybaté', n: function (S) { var d = S.mom && S.mom.lomas; return d && d.val && d.val.indexOf('pojkar') >= 0 ? 1 : 0; } },
+  { id: 'sjukhuset', rad: 'folk', bild: 'karra', text: 'El hospital de Piribebuy', n: function (S) { return S.flag.sjukhus ? 2 : 0; } },
+  { id: 'vagnar', rad: 'folk', bild: 'karra', text: 'Las carretas que salieron de Piribebuy', n: function (S) { return K.urPiribebuy(S).folk; } },
+  { id: 'lappar', rad: 'press', bild: 'rost', text: 'La red detrás de la imprenta de Asunción', n: function (S) { return S.flag.lappar ? 1 : 0; } },
+  { id: 'argumenten', rad: 'press', bild: 'rost', text: 'Los argumentos que reuniste, por escrito', n: function (S) { return (S.arg || []).length >= 3 ? 1 : 0; } },
+  { id: 'typen', rad: 'press', bild: 'rost', text: 'Tres guardias del palacio que dejaron de callar', n: function (S) { return S.flag.typen ? 1 : 0; } },
+  { id: 'sattarna', rad: 'press', bild: 'rost', text: 'Los tipógrafos que llegaron a Piribebuy', n: eskort('press') },
+  { id: 'pressen', rad: 'press', bild: 'press', text: 'La imprenta del Estado', n: function (S) { return K.urPiribebuy(S).press ? 2 : 0; } },
+  { id: 'forsta', rad: 'arkiv', bild: 'kistor', text: 'Las carretas del archivo en el camino nocturno', n: eskort('arkiv') },
+  { id: 'listorna', rad: 'arkiv', bild: 'rost', text: 'Las listas de los caídos, copiadas a mano', n: function (S) { return S.flag.brevet ? 1 : 0; } },
+  { id: 'kistorna', rad: 'arkiv', bild: 'kistor', text: 'Los arcones que salieron de Piribebuy', n: function (S) { return K.urPiribebuy(S).arkiv; } }
+];
+K.kvar = function (S) { var r = { folk: 0, press: 0, arkiv: 0, summa: 0, lista: [] }; K.KVAR.forEach(function (k) { var n = k.n(S); if (!n) return; r[k.rad] += n; r.summa += n; r.lista.push({ id: k.id, rad: k.rad, n: n, text: k.text, bild: k.bild }); }); return r; };
+// Det som har kommit till sedan fore (K.kvar innan något avgjordes), som en rad till spelaren
+function nyttKvar(S, fore, not) { var nu = K.kvar(S), t = []; Object.keys(K.KVARRAD).forEach(function (r) { if (nu[r] > fore[r]) t.push(K.KVARRAD[r].toLowerCase() + ' +' + (nu[r] - fore[r])); }); if (t.length) not.push('Lo que queda: ' + t.join(', ') + '.'); }
+K.vant = function (S) { return !!S.val.vandpunkten || (!!NOD[S.pos] && NOD[S.pos].ord > NOD.vandpunkten.ord); };
+// Vad som går att rädda i slaget som står på tur. Det sägs i genomgången efter vändpunkten.
+K.RADDA = { avay: 'Cada carreta de heridos que se salve cuenta en lo que queda.', lomas: 'En Nochebuena puedes sacar de allí a los muchachos y a los heridos. Cuenta en lo que queda.', piribebuy: 'Lo que salga hacia el norte cuenta en lo que queda.' };
+// Så blev det i ditt krig: en text per rad, och vilken beror på hur mycket som kom undan (ingenting, något, mycket)
+K.EFTERORD = {
+  folk: ['Nadie a quien pudiste poner a salvo se salvó. Los que viven lo hacen sin tu ayuda. En octubre las mujeres salen a sembrar de todos modos, porque es cuando se siembra.',
+    'En algunos pueblos hay luz en las ventanas. Allí hay alguien que recuerda cómo se cavó el pozo, y alguien a quien contárselo.',
+    'Hay luz en los pueblos del camino al norte. En la plaza de Caraguatay las mujeres venden maíz que nadie creyó que alcanzarían a sembrar. Un hombre con una sola pierna enseña el abecedario.'],
+  press: ['En octubre de 1869 empieza a salir un periódico nuevo en Asunción. Lo hacen los que volvieron del exilio, en una ciudad llena de soldados extranjeros. De tu lado no hay nadie que pueda responder.',
+    'Cuando el nuevo periódico sale en Asunción en octubre de 1869, hay lectores que ya saben cómo pasar un papel por debajo de una puerta. En julio del año siguiente el país elige una asamblea para escribir una constitución.',
+    'A fines de 1869 salen dos periódicos en Asunción, y uno se imprime en la imprenta de ustedes. Cuando en agosto de 1870 se reúne la asamblea que escribirá la constitución, alguien lee desde la tribuna uno de sus papelitos. La constitución rige setenta años.'],
+  arkiv: ['Los papeles se van a Río de Janeiro. Cuando en 1878 hay que resolver la frontera con la Argentina, el archivero José Falcón tiene que rescatar lo que quedó y recordar el resto. Alcanza para Villa Occidental, pero apenas.',
+    'Cuando termina la guerra, unos cuantos arcones están bajo techo en Asunción. En 1878 Benjamín Aceval viaja a Washington con mapas de uno de ellos. El 12 de noviembre Paraguay gana el pleito con la Argentina por Villa Occidental.',
+    'Los arcones vuelven a casa en carreta, casi todos. En Washington, en 1878, Benjamín Aceval no tiene que pedirle a nadie que confíe en su palabra. Presenta papel tras papel, y el 12 de noviembre Paraguay gana el pleito con la Argentina por Villa Occidental. Nadie disparó un tiro.']
+};
+K.efterord = function (S) { var k = K.kvar(S); return { kvar: k, rader: Object.keys(K.KVARRAD).map(function (r) { var niva = k[r] >= 3 ? 2 : k[r] >= 1 ? 1 : 0; return { rad: r, namn: K.KVARRAD[r], n: k[r], niva: niva, text: K.EFTERORD[r][niva] }; }), sist: k.folk >= 3 && k.press >= 3 && k.arkiv >= 3 ? 'Perdiste la guerra y salvaste el país.' : k.summa >= 5 ? 'Perdiste la guerra. Esto es lo que queda, y no es poco.' : k.summa ? 'Perdiste la guerra. Esto es lo que queda.' : 'Perdiste la guerra, y nada se salvó.' }; };
 // De som kom undan vid Avay, som [[namn, typ, styrka, omgångar]]. De har fått tio dagar på sig att samla folk. Utan dem: den lilla skara som följde Caballero.
 function kvarAvay(S) { var d = S.mom && S.mom.avay; return (d && (d.kvar || (d.ute || []).map(function (n) { var e = FT.SCEN.avay.enheter.filter(function (x) { return x[1] === n; })[0]; return [n, e ? e[0] : 'inf_py', 5, 0]; }))) || []; }
 function tross(v) { return !FT.TYP[v[1]] || !!FT.TYP[v[1]].tross; }
@@ -701,9 +763,10 @@ K.franAvay = function (S, bara) {
 };
 // Vad ändringarna gör med ett slag: förband som fattas, egna som kommer till, och raderna som säger varför
 K.slagAndring = function (S, scen) {
-  var r = { bort: [], till: [], senare: [], strand: false, terr: [], rader: [] };
+  var r = { bort: [], till: [], senare: [], strand: false, terr: [], rader: [], lager: null };
   K.ANDRAT.forEach(function (a) { var s = a.slag[scen]; if (!s || !a.krav(S)) return; var m = s.mer ? s.mer(S) : {}; s.bort.concat(m.bort || []).forEach(function (n) { if (r.bort.indexOf(n) < 0) r.bort.push(n); }); r.till = r.till.concat(s.till || [], m.till || []); r.senare = r.senare.concat(m.senare || []); if (m.strand) r.strand = true; r.rader.push(s.text); if (m.rad) r.rader.push(m.rad); });
-  K.FORARBETE.forEach(function (f) { if (f.slag !== scen || !f.krav(S)) return; var m = f.mer ? f.mer(S) : f; r.bort = r.bort.concat(m.bort || []); r.till = r.till.concat(m.till || []); r.terr = r.terr.concat(m.terr || []); r.rader.push(ut(f.text, S)); });
+  K.FORARBETE.forEach(function (f) { if (f.slag !== scen || !f.krav(S)) return; var m = f.mer ? f.mer(S) : f; r.bort = r.bort.concat(m.bort || []); r.till = r.till.concat(m.till || []); r.terr = r.terr.concat(m.terr || []); if (m.lager) r.lager = m.lager; r.rader.push(ut(f.text, S)); });
+  if (K.RADDA[scen] && K.vant(S)) r.rader.push(K.RADDA[scen]);
   return r;
 };
 K.valj = function (S, valId, ext) {
@@ -712,8 +775,10 @@ K.valj = function (S, valId, ext) {
   var v = n.val.filter(function (a) { return a.id === valId; })[0];
   if (!v) throw new Error('Opción desconocida: ' + valId);
   if (v.krav && !v.krav(S, x)) throw new Error('La opción no está abierta: ' + valId);
+  var kvar0 = K.kvar(S);
   S.val[n.id] = valId;
   if (v.gor) v.gor(S, x, not);
+  nyttKvar(S, kvar0, not);
   var till = typeof v.till === 'function' ? v.till(S, x, not) : v.till;
   S.logg.push({ id: n.id, val: valId, valText: v.text, not: not.slice() });
   S.steg++;
@@ -791,7 +856,7 @@ K.satsa = function (S, slag, ext) {
   return true;
 };
 K.vantar = function (S) { return S.rapp[S.pos] || null; };
-K.momData = function (S, id, data) { K.laga(S); if (S.slut || S.pos !== id) return false; S.mom[id] = data; return true; };
+K.momData = function (S, id, data) { K.laga(S); if (S.slut || S.pos !== id) return false; if (!S.kvar0) S.kvar0 = K.kvar(S); S.mom[id] = data; return true; };
 K.motiv = motiv;
 // Vart leder ett visst betyg? (ändrar inget, används för att visa följden i förväg)
 K.titta = function (S, grad, ext) {
@@ -823,7 +888,9 @@ K.uppdragUtfall = function (S, id, utfall, data) {
   t.svar = 'ja'; t.utfall = utfall; delete t.aktiv;
   S.spar = { typ: 'uppdrag', steg: S.steg, vad: u.namn };                 // ett avslutat elituppdrag ger rätt att spara
   var lakt = E.skadad; E.skadad = null;                      // den som var skadad har hunnit läka till nästa gång
+  var kvar0 = K.kvar(S);
   if (utfall !== 'misslyckat' && u.lyckat.fn) u.lyckat.fn(S, not, data);
+  nyttKvar(S, kvar0, not);
   if (utfall !== 'misslyckat') (u.med || ['rojas']).forEach(function (v) { E.xp[v] = (E.xp[v] || 0) + (utfall === 'lyckat' ? 2 : 1) + ((data && data.xp) || 0); });
   if (utfall === 'dyrt') { var v = (data && data.skadad) || (u.med || ['rojas'])[0]; E.skadad = v; not.push(K.ELIT[v] + ' está herido y no será el mismo hasta después de la próxima misión.'); }
   else if (lakt) not.push(K.ELIT[lakt] + ' ya está en pie.');
