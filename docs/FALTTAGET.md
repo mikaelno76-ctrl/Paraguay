@@ -430,6 +430,16 @@ Allt tal i fälttåget utom närstriden (Elite Melee har egna röster i `ljud/ro
 - **GitHub Actions:** arbetsflödet *Röster med Gemini TTS* (`.github/workflows/roster.yml`) kör båda stegen och sparar ljudet i repot. Det behöver en Actions-secret som heter `GEMINI_API_KEY`.
 - **I spelet** spelar `ft_tal.js` upp en replik bara om den står i manifestet, så allt fungerar som förut tills ljudet finns. Genomgångar och efterord läses upp automatiskt och har en knapp för att tysta eller spela igen. Samtalet på bryggan har textval (svenska, spanska, båda) och markerar den som talar. Rop hörs vid kanoneld, grundstötning, krock och vändpunkt i del 2 och vid eld, träff, äntring, erövring, grundstötning och Barrosos ramning i del 3.
 
+## Washington 1878
+
+Efterspelet till ett förlorat krig (`ft_washington.js`). Det öppnas med en knapp på slutskärmen efter det historiska och det mildare slutet, från listan med moment, eller med `?moment=washington`.
+
+Spelaren är löjtnant Rojas, sändebudet Acevals sekreterare. Hotellrummet, Murder Bay, mottagningen, språngmarschen, domen och hem till skolan. Det som räddades i kriget avgör vad man har med sig: med arkivet räddat ligger papperen i kistorna, annars får man leta i staden. Alla kan vinna.
+
+**Sant:** president Hayes skiljedom den 12 november 1878, tidsgränsen och att översättningen inte var klar dagen före, vittnesmålen från 1782, dekretet om Nueva Burdeos, du Gratys bok, Varelas ord 1869, Porter Bliss (bok om Chaco, fängslad av López, översättare vid utrikesdepartementet), Murder Bay, Colegio Nacional 1877 och universitetet 1889.
+
+**Påhittat:** att Rojas var med, att Bliss bodde i Washington just då, mötet i Murder Bay, alla repliker (även García), språngmarschen och att kistorna hamnade på skolan. García ritas och skrivs som en skicklig motståndare, ingen skurk.
+
 ## Filerna (`js/falttag/`)
 
 | Fil | Innehåll |

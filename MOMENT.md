@@ -83,6 +83,7 @@ Delarna i ordning (`steg=`): 1 elitstyrkan, 2 samtalet med presidenten, 3 rådgi
 | **Festen som inte finns** | `falttag.html?moment=festen` | Humaitá uppifrån i natten. Håll eldar, musik, kanonskott och vaktposter igång medan folket smyger över floden, och belägrarnas kikare sveper över vallen. | `ft_festen.js` |
 | **Duellen i palatset** | `falttag.html?moment=duellen` | Värjor och ord. Svara López med ett argument som passar och parera hans hugg. | `ft_duellen.js` *(regler i samma fil)* |
 | **Kejsaren lyssnar** | `falttag.html?moment=kejsaren` | Ett skrivbord uppifrån i lampljus, och av kejsaren syns bara händerna. Bläddra i listorna. Omkring en minut, inga val. | `ft_stilla.js` |
+| **Washington 1878** | `falttag.html?moment=washington` (`&m=tomt` eller `&m=rikt`) | Efterspelet till ett förlorat krig, som ett litet äventyr: öppna kistorna, leta upp Porter Bliss i Murder Bay, möt Argentinas sändebud med rätt papper och spring till utrikesdepartementet. Omkring tio minuter. | `ft_washington.js` *(regler i samma fil)* |
 | **Acosta Ñu** | `falttag.html?moment=acosta` | Ingenting. En stilla bild: slätten i gryningen. Efteråt tre stycken om barn i krig på ett eget mörkt blad, aldrig på bilden. **Minnesplats, se AGENTS.md.** | `ft_stilla.js` |
 
 ## 6. Elitstyrkans uppdrag
