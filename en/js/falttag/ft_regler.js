@@ -42,7 +42,11 @@ function typ(id, nat, namn, kl, bild, mt, mov, ini, rng, spot, sa, ha, gd, cd, a
 //   id        nat   namn                       kl     bild     mt mov ini rng spot sa  ha  gd  cd  amm kost
 typ('inf_py', 'py', 'Infantry',               'inf', 'inf',    0, 3,  3,  1,  2,   7,  2,  6,  8,  5, 10, { flinta: true, blank: true, tenaz: true, text: 'Flintlock muskets and bayonet. Tough in close combat, weak in rain.' });
 typ('spe_py', 'py', 'Infantry with Spencer carbines', 'inf', 'inf',  0, 3,  6,  2,  2,   8,  2,  6,  8,  8, 14, { rep: true, blank: true, tenaz: true, text: 'Seven rounds in the magazine and metal cartridges that withstand rain. They can fire at two targets per turn. Anyone they fire at, and anyone who storms them, stays pinned down next turn. Each turn they fire uses one round, and the cartridges cannot be replaced.' });
-typ('tro_py', 'py', 'Carts with wounded',      'tross', 'tross', 2, 2,  0,  1,  1,   0,  0,  3,  2,  0, 10, { tross: true, text: 'Ox carts with those who cannot walk. They cannot fight. Nobody fires at them, but if the enemy reaches them they are taken.' });
+typ('tro_py', 'py', 'Carts with wounded',      'tross', 'tross', 2, 2,  0,  1,  1,   0,  0,  3,  2,  0, 10, { tross: true, last: 'folk', text: 'Ox carts with those who cannot walk. They cannot fight. Nobody fires at them, but if the enemy reaches them they are taken.' });
+// Vagnarna i Piribebuy (scen.vagnar): samma regler som kärrorna, men med annan last
+typ('ark_py', 'py', 'Wagon with the national archive',   'tross', 'trossark', 2, 2, 0, 1, 1,  0,  0,  3,  2,  0, 10, { tross: true, last: 'arkiv', text: 'Chests of papers: borders, treaties, judgments and names. The wagon cannot fight. Nobody shoots at it, but if the enemy reaches it, it is taken.' });
+typ('pre_py', 'py', 'Wagon with the printing press',  'tross', 'trosspress', 2, 2, 0, 1, 1, 0, 0,  3,  2,  0, 10, { tross: true, last: 'press', text: 'The state printing press, and the typesetters who know it. The wagon cannot fight. Nobody shoots at it, but if the enemy reaches it, it is taken.' });
+typ('sil_py', 'py', 'Wagon with the silver',       'tross', 'trossark', 2, 2, 0, 1, 1,  0,  0,  3,  2,  0, 10, { tross: true, last: 'silver', text: 'The marshal\'s chests. They are heavy, and nobody is allowed to look inside.' });
 typ('cav_py', 'py', 'Cavalry',               'cav', 'cav',    1, 6,  6,  1,  3,   7,  1,  4,  5,  5, 12, { tenaz: true, text: 'Lancers. They crush unprotected infantry in the open field, useless against trenches.' });
 typ('art_py', 'py', 'Field battery',             'art', 'art',    2, 2,  2,  2,  2,   7,  5,  3,  2,  6, 15, { stilla: true, tenaz: true, text: 'Smoothbore guns. Fire two hexes, support neighbours under attack.' });
 typ('hart_py', 'py', 'Heavy battery',          'art', 'tung',   2, 0,  2,  3,  3,  9, 10,  5,  3,  9, 20, { stilla: true, tung: true, tenaz: true, text: 'Fortress guns. Cannot be moved. Dangerous to ships as well.' });
@@ -131,6 +135,7 @@ FT.nytt = function (scen, opt) {
   G.mot = opt.mot || null;   // motivation ur kriget: { egen, fiende, tunn }
   if (G.mot && G.mot.tunn) G.enh.forEach(function (u) { if (u.sida !== G.spelare && u.str > 4) u.str -= 2; });   // koleran har tunnat ut fienden
   if (G.niva === 0) G.prestige[G.spelare] = Math.round(G.prestige[G.spelare] * 1.5);
+  if (scen.vagnar) { G.lager = {}; for (var lk in scen.vagnar.lager) G.lager[lk] = opt.lager && opt.lager[lk] != null ? opt.lager[lk] : scen.vagnar.lager[lk]; nyVagn(G); }
   FT.synfalt(G);
   return G;
 };
@@ -524,10 +529,22 @@ FT.slutaTur = function (G) {
   if (fa && nasta === fa.sida && G.tur >= fa.fran && (G.tur - fa.fran) % 2 === 0 && fa.enheter[(G.tur - fa.fran) / 2] && G.mal.some(function (m) { return m.id === fa.mal && m.agare === fa.sida; })) {
     var stopp = FT.farjaStopp(G); ev.push({ t: 'forst', sida: nasta, text: stopp ? fa.stopp : fa.text, ids: stopp ? [] : [FT.nyEnhet(G, fa.enheter[(G.tur - fa.fran) / 2]).id], visa: fa.mal });
   }
+  if (G.scen.vagnar && nasta === G.spelare && helTur && nyVagn(G)) ev.push({ t: 'vagn', nr: G.vagn.nr });
   FT.synfalt(G);
   ev.push({ t: 'tur', sida: nasta, tur: G.tur });
   return ev;
 };
+
+// Vagnarna (scen.vagnar): så länge platsen hålls står en ny vagn förspänd vid varje ny tur, och spelaren bestämmer vad den ska lasta. G.lager är det som är kvar att rädda.
+function nyVagn(G) { var v = G.scen.vagnar, m = v && G.mal.filter(function (x) { return x.id === v.mal; })[0]; G.vagn = v && G.tur <= v.antal && m.agare === G.spelare && FT.laster(G).length ? { nr: G.tur } : null; return !!G.vagn; }
+FT.laster = function (G) { return G.scen.vagnar.laster.filter(function (l) { return G.lager[l.id] > 0; }); };
+FT.lasta = function (G, id) {
+  var l = G.vagn && FT.laster(G).filter(function (x) { return x.id === id; })[0]; if (!l) return null;
+  var v = G.scen.vagnar, nr = v.lager[id] - G.lager[id] + 1, u = FT.nyEnhet(G, [l.typ, l.namn.length > 1 ? l.namn[Math.min(nr, l.namn.length) - 1] : l.namn[0], v.plats[0], v.plats[1], {}]);
+  G.start[u.sida] -= u.str; G.lager[id]--; G.vagn = null; G.angra = null; if (l.prestige) G.prestige[G.spelare] += l.prestige; FT.synfalt(G); return u;
+};
+// Lasterna som är ute, räknade: { folk: 2, arkiv: 1 … }
+FT.raddat = function (G) { var n = { folk: 0, arkiv: 0, press: 0, silver: 0 }; G.ute.forEach(function (u) { var l = FT.TYP[u.typ].last; if (l) n[l]++; }); return n; };
 
 // Uppehållet (scen.uppehall): det spelaren valde att göra av dagarna. gor ändrar läget på kartan, och sedan går slaget vidare.
 FT.uppehall = function (G, valda) { if (!G.paus) return false; G.paus = false; G.uppehallVal = valda.slice(); G.scen.uppehall.gor(G, valda); G.angra = null; FT.synfalt(G); return true; };

@@ -109,7 +109,7 @@ UI.starta = function (id) {
   var kb = FT.KrigUI ? FT.KrigUI.bonus(id) : 0;   // läget i kriget ger fler eller färre prestige
   var an = !ov && FT.KrigUI && FT.KrigUI.slagAndring ? FT.KrigUI.slagAndring(id) : {};      // det du har ändrat i kriget: fiender som fattas och egna som kommer till
   if (!ov && sc.prova && (UI.prova || sc.prova.annars) && !(FT.KrigUI && FT.KrigUI.arNu(id))) an = UI.prova ? sc.prova.med() : sc.prova.annars();
-  G = FT.nytt(sc, { niva: ov ? 0 : spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, evak: !ov && !!(FT.KrigUI && FT.KrigUI.evak && FT.KrigUI.evak()), bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null, bort: an.bort, till: an.till, senare: an.senare, strand: an.strand, terr: an.terr });
+  G = FT.nytt(sc, { niva: ov ? 0 : spar.niva, karna: spar.karna, seed: TEST ? 4242 : undefined, dokt: dk, evak: !ov && !!(FT.KrigUI && FT.KrigUI.evak && FT.KrigUI.evak()), bonus: Math.max(-sc.prestige.py, Math.min(40, 8 * (dk.folk || 0)) + kb), mot: FT.KrigUI && FT.KrigUI.mot ? FT.KrigUI.mot(id) : null, bort: an.bort, till: an.till, senare: an.senare, strand: an.strand, terr: an.terr, lager: an.lager });
   if (sc.kolonner && FT.Kol) FT.Kol.borja(G, { forsk: FT.KolUI ? FT.KolUI.forsk() : {}, traning: spar.traning || {} });      // slag i kolonnskala (ft_kolonn.js): forskning, träning, gravar och förtruppens rapport
   if (!ov && window.Pulsen && window.PulsenUI && PulsenUI.pa) { Pulsen.signal(spar.res[id] ? 'slag_omspel' : 'slag_start'); if (spar.niva === 2) Pulsen.signal('niva_svar'); }
   sel = null; rv = null; mal = []; sikte = null; info = null; fx = []; las = false; slutTryck = 0;
@@ -126,6 +126,7 @@ UI.starta = function (id) {
   var gNu = G; if (!ov && !TEST && sc.uppdrag) setTimeout(function () { if (G === gNu && !overlagg() && G.tur === 1) toast(sc.uppdrag.replace(/^([^.]+\.) .*$/, '$1'), 7000, true); }, 3000);      // bara första meningen: hela uppdraget står under målet högst upp
   if (G.rapport && FT.KolUI && !TEST) FT.KolUI.rapport(G);
   if (G.sida !== G.spelare) { las = true; motdrag().then(efterMotdrag); }
+  else if (G.vagn) setTimeout(function () { if (G === gNu && G.vagn) vagnKort(); }, TEST ? 0 : 1500);
 };
 // Ett värde i den sparade filen (för ft_kolonn_ui.js: träningen och det som provas). Med två argument sparas det.
 UI.minne = function (k, v) { if (arguments.length > 1) { spar[k] = v; spara(); } return spar[k]; };
@@ -272,6 +273,7 @@ var HAND = {
     var l = e.ids.map(function (id) { var u = FT.enhet(G, id); u._dor = true; return u; }); await kameraTill(l[0].vx, l[0].vy); toast(l.map(function (u) { return u.namn; }).join(', ') + (l.length > 1 ? ' är undan.' : l[0].T.tross ? ' är framme vid vägen ut.' : ' är undan.'), 2400); L.klick();
     await tween(520, function (k) { l.forEach(function (u) { u.va = 1 - k; u.vy = K.cy(u.q, u.r) + 26 * k; }); }); l.forEach(function (u) { u._dor = false; }); hud();
   },
+  vagn: async function () {},
   bomb: async function (e) {      // bombardemanget: salva efter salva från kullarna, och sedan vad det kostade
     baner(''); toast(e.text, 9000); await kameraTill(K.cx(G.scen.bomb.runt[0]), K.cy(G.scen.bomb.runt[0], G.scen.bomb.runt[1])); var n = e.traff.length, i;
     for (i = 0; i < Math.max(n, 8); i++) { var t = e.traff[i], u = t && FT.enhet(G, t.id), x = u ? u.vx : K.cx(G.scen.bomb.runt[0]) + (Math.random() - 0.5) * 300, y = u ? u.vy : K.cy(G.scen.bomb.runt[0], G.scen.bomb.runt[1]) + (Math.random() - 0.5) * 200; if (i % 2 === 0) L.kanon(); rokMoln(x, y, 6, 30); if (u) { u.vs = Math.max(1, u.vs - t.f); if (u.sida === G.spelare || u.synlig) tal(u, '−' + t.f, '#ff9a7a'); } await vanta(190); }
@@ -358,7 +360,20 @@ function efterMotdrag() {
   if (G.over) { resultat(); return; }
   if (G.paus) { uppehall(); return; }
   toast('Tur ' + G.tur + ' av ' + G.scen.turer + ' · ditt drag', 2000); L.trumma();
+  if (G.vagn) vagnKort();
   if (G.strand && !G.strandKort && G.tur > G.strand.senare[0].tur) { G.strandKort = true; if (!TEST) UI.kort(G.strand.rubrik, G.strand.text); }      // valet, en gång, när kanonerna är på väg
+}
+// En ny vagn står vid kyrkan (scen.vagnar): spelaren bestämmer vad den ska lasta. Den går att köra samma tur.
+function vagnKort() {
+  var v = G.scen.vagnar, lista = FT.laster(G), d;
+  function lasta(id) { var u = FT.lasta(G, id); if (d) d.remove(); las = false; if (!u) return; synka(u); u.va = 1; byggDimma(); L.klick(); toast(u.namn + '. Vagnen är lastad: kör den norrut.', 2600); valj(u); }
+  if (!lista.length) return; if (TEST) { lasta(lista[0].id); return; }
+  if ($('vagnkort')) $('vagnkort').remove();
+  las = true; valj(null); d = document.createElement('div'); d.classList.add('skarm', 'lager'); d.id = 'vagnkort'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+  d.innerHTML = '<div class="ruta"><h2></h2><p></p><div class="up-val"></div></div>'; d.querySelector('h2').textContent = 'Vagn ' + G.vagn.nr + ' av ' + v.antal;
+  d.querySelector('p').textContent = G.vagn.nr === 1 ? 'Den står vid norra porten, och oxarna är förspända. Håller ni kyrkan kommer det en till nästa tur. Vad ska den lasta?' : G.vagn.nr === v.antal ? 'Det är den sista. Vad ska den lasta?' : 'Vad ska den lasta?';
+  lista.forEach(function (l) { var k = document.createElement('button'), n = G.lager[l.id]; k.type = 'button'; k.className = 'up-v'; k.dataset.id = l.id; k.innerHTML = '<em></em><b></b><span></span>'; k.children[0].textContent = n === 1 ? 'ett lass kvar' : n + ' lass kvar'; k.children[1].textContent = l.rubrik; k.children[2].textContent = n === 1 && l.sist ? l.sist : l.text; k.onclick = function () { lasta(l.id); }; d.querySelector('.up-val').appendChild(k); });
+  document.body.appendChild(d);
 }
 // Uppehållet mitt i slaget (scen.uppehall): kortet berättar vad som händer, och spelaren väljer vad dagarna ska användas till
 function uppehall() {
@@ -483,21 +498,28 @@ function resultat() {
   if ($('r-om')) $('r-om').style.display = ett ? 'none' : '';
   if (g !== 'nederlag') G.enh.forEach(function (u) { if ((u.alive || u.ute) && u.karna) spar.karna[u.karna] = Math.max(spar.karna[u.karna] || 0, u.exp); });
   spara();
-  $('r-grad').textContent = FT.GRAD[g]; $('r-grad').className = 'm-' + g;
+  $('r-grad').textContent = sc.gradNamn ? sc.gradNamn[g] : FT.GRAD[g]; $('r-grad').className = 'm-' + g;
   $('r-namn').textContent = sc.namn + ' · ' + sc.datum;
   $('r-text').textContent = sc.efter[g];
   $('r-stat').textContent = 'Paraguay förlorade ' + G.forlust.py + ' styrkepoäng av ' + G.start.py + ', alliansen ' + G.forlust.al + ' av ' + G.start.al + '. Slaget tog ' + G.over.tur + (G.over.tur === 1 ? ' tur' : ' turer') + ' på nivån ' + NIVA[G.niva].toLowerCase() + '.';
-  if (sc.utgang) {      // ett slag där det gäller att komma undan: säg vilka som gjorde det
+  if ($('r-kvar')) $('r-kvar').remove();
+  if (sc.vagnar) {      // ett räddningsslag: det som kom ut är resultatet
+    var ut = FT.raddat(G), vag = G.ute.filter(function (u) { return FT.TYP[u.typ].last; });
+    $('r-stat').textContent = (vag.length ? 'Ut kom: ' + vag.map(function (u) { return u.namn; }).join(', ') + '. ' : 'Ingen vagn kom ut. ') + 'Kyrkan hölls i ' + G.hallt + (G.hallt === 1 ? ' tur' : ' turer') + '. ' + Math.round(100 * sc.vallen(G)) + ' % av dem som stod på vallen levde när det var över. Nivå: ' + NIVA[G.niva].toLowerCase() + '.';
+    if (ikrig && FT.KrigUI.data) FT.KrigUI.data(sc.id, { ut: ut, vallen: Math.round(100 * sc.vallen(G)) });
+  }
+  if (sc.utgang && !sc.vagnar) {      // ett slag där det gäller att komma undan: säg vilka som gjorde det
     $('r-stat').textContent = (G.ute.length ? 'Undan: ' + G.ute.map(function (u) { return u.namn; }).join(', ') + '. Det är ' : 'Ingen kom undan: ') + Math.round(100 * sc.undan(G)) + ' % av kåren. Höjden hölls i ' + G.hallt + (G.hallt === 1 ? ' tur' : ' turer') + '. Alliansen förlorade ' + G.forlust.al + ' av ' + G.start.al + ' styrkepoäng. Nivå: ' + NIVA[G.niva].toLowerCase() + '.';
     if (ikrig && FT.KrigUI.data) FT.KrigUI.data(sc.id, { ute: G.ute.map(function (u) { return u.namn; }), kvar: G.ute.map(function (u) { return [u.namn, u.typ, u.str, u.ammo]; }), andel: Math.round(100 * sc.undan(G)), hallt: G.hallt });
   }
   if (ikrig && G.uppehallVal && FT.KrigUI.data) FT.KrigUI.data(sc.id, { val: G.uppehallVal });      // vad dagarna mellan stormningarna användes till
   var tappat = FT.tappat(G, 'py'); if (tappat) $('r-stat').textContent += ' ' + tappat.egen.slut + (g === 'seger' && G.over.tur <= sc.seger.lysande ? ', och därför blev segern inte lysande.' : '.');
+  if (FT.Kvar && FT.KrigUI && FT.KrigUI.kvarResultat) FT.KrigUI.kvarResultat(sc, G, ikrig);      // det som finns kvar: vagntåget, med det nya sist i ledet
   var nid = sc.nasta && sc.nasta[g], ns = nid && FT.SCEN[nid], nn = nid && hittaNod(nid);
   $('r-nasta').style.display = ns && g !== 'nederlag' && !FT.KrigUI ? '' : 'none'; if (ns) { $('r-nasta').textContent = 'Nästa slag: ' + ns.namn + ' ›'; $('r-nasta').dataset.id = nid; }
   $('r-kommer').textContent = FT.KrigUI ? (ikrig ? (ett ? 'I kriget får slaget ett enda försök. Det här resultatet gäller.' : 'Kriget går vidare med det bästa resultatet du har nått här.') : ett ? 'Slaget är redan utkämpat i kriget. Det här räknas inte.' : 'Fritt spel: resultatet räknas inte i kriget.') : nid && !ns && nn && g !== 'nederlag' ? 'Det här öppnar ' + nn.namn + ', som inte är byggt än.' : (ns && ns.hyp && g !== 'nederlag' ? 'Du har öppnat ett hypotetiskt slag som aldrig ägde rum.' : '');
   if (FT.KrigUI) { $('r-kampanj').textContent = ikrig ? 'Vidare i kriget ›' : 'Till kriget'; $('r-kampanj').className = ikrig ? 'knapp gron' : 'knapp'; }
-  if (g === 'nederlag') L.sorg(); else L.fanfar();
+  if (g === 'nederlag') L.sorg(); else if (sc.vagnar) L.flagga(); else L.fanfar();      // ingen fanfar för en stad som föll
   setTimeout(function () {
     visa('s-resultat');
     if (FT.Tal && $('r-tal')) { $('r-tal').setAttribute('data-tal', 'efter_' + sc.id + '_' + g); FT.Tal.visaKnappar($('s-resultat')); setTimeout(function () { FT.Tal.spela('efter_' + sc.id + '_' + g); }, 1400); }

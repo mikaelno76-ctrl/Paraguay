@@ -98,7 +98,7 @@ function minns(nod, grad) {
   if (!klarat[k] || K.RANG[grad] > K.RANG[klarat[k]]) { klarat[k] = grad; skriv(KLARATNYCKEL, klarat); }
 }
 function avgor(grad, spelad) {
-  var nod = K.nu(S);
+  var nod = K.nu(S); kvarFore = S.kvar0 || K.kvar(S);
   K.avgor(S, grad, ext());
   efterSteg(nod, spelad);
   mellanEfter(nod, grad);
@@ -131,13 +131,29 @@ U.lageRad = function (id) {
   return t.join(' ');
 };
 
+// ═════════ Det som finns kvar ═════════
+// Mätaren (K.kvar) med vagntåget (ft_kvar.js). Den står i högkvarteret från början, på kortet för vändpunkten, efter slag där något räddades och i slutet.
+function bredd() { var e = $('s-kampanj'); return e ? e.clientWidth : 0; }
+function kvarRemsa() { var k = K.kvar(S); return '<div class="kv-remsa">What is left: ' + Object.keys(K.KVARRAD).map(function (r) { return K.KVARRAD[r].toLowerCase() + ' <b>' + k[r] + '</b>'; }).join(' · ') + '</div>'; }
+function kvarBlock() {
+  var k = K.kvar(S); if (!FT.Kvar) return '';
+  return '<div class="kr-kvar"><div class="kr-etik" style="margin-top:12px">What is left</div>' + FT.Kvar.ruta(k) + '<p class="kr-ej">' + (K.vant(S) ? 'The war can no longer be won. This is what counts now.' : 'If the war goes badly, this is what counts in the end. It can grow, but never shrink.') + '</p>' + (k.lista.length ? '<details class="kr-forkl"><summary>This is what you have got away</summary>' + FT.Kvar.lista(k) + '</details>' : '') + '</div>';
+}
+function kvarNytt(fore) { var g = {}, ny = {}, n = 0; fore.lista.forEach(function (x) { g[x.id] = x.n; }); K.kvar(S).lista.forEach(function (x) { var d = x.n - (g[x.id] || 0); if (d > 0) { ny[x.id] = d; n += d; } }); return n ? ny : null; }
+U.kvarResultat = function (sc, G, ikrig) {
+  var e = document.getElementById('r-stat'), kv, ny = null; if (!e) return;
+  if (ikrig) { if (!S.kvar0) return; ny = kvarNytt(S.kvar0); if (!ny && !sc.vagnar) return; kv = K.kvar(S); }
+  else if (sc.vagnar) { var S1 = K.nytt(); S1.mom[sc.id] = { ut: FT.raddat(G) }; kv = K.kvar(S1); ny = {}; kv.lista.forEach(function (x) { ny[x.id] = x.n; }); } else return;
+  var d = document.createElement('div'); d.id = 'r-kvar'; d.innerHTML = '<div class="kr-etik">What is left</div>' + FT.Kvar.ruta(kv); e.parentNode.insertBefore(d, e); FT.Kvar.borja(d, kv, { nya: ny });
+};
+
 // ═════════ Krigsskärmen ═════════
 U.visa = function (besok) {
   if (!$('kr-nu')) return;
   var g = K.vantar(S);
   if (g && !S.slut) {            // ett spelat moment är klart: gå vidare åt det håll betyget pekar
     var nod = K.nu(S);
-    minns(nod, g);
+    minns(nod, g); kvarFore = S.kvar0 || K.kvar(S);
     K.avgor(S, g, ext());
     efterSteg(nod, true);
     mellanEfter(nod, g);
@@ -170,7 +186,8 @@ function mellanEfter(nod, grad) {
   mellan = null;
   if (TEST || !nod || S.slut) return;
   var b = berFor(nod.id, grad);
-  if (b) mellan = { nod: nod.id, grad: grad || null, b: b, not: (S.senast || []).slice(), andring: S.andring || null };
+  if (b) mellan = { nod: nod.id, grad: grad || null, b: b, not: (S.senast || []).slice(), andring: S.andring || null, nya: kvarFore ? kvarNytt(kvarFore) : null };
+  if (mellan && grad === 'nederlag' && !K.vant(S) && !S.flag.kvarTips) { S.flag.kvarTips = 1; mellan.tips = true; spara(); }      // första nederlaget: säg att det finns något annat att kämpa för
 }
 function mellanIds() { return mellan ? [mellan.b.ber, mellan.b.hist, mellan.b.mer].filter(Boolean).map(function (r) { return r.id; }) : []; }
 function mellanTal() { if (mellan && FT.Tal && !TEST) FT.Tal.foljd(mellanIds().filter(FT.Tal.finnsNu)); }
@@ -181,16 +198,18 @@ function andringRuta(a) {
     (a.framat.length ? '<ul>' + a.framat.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
 }
 function histRuta(r, hyp) { return r ? '<div class="kr-hist"><div class="kr-etik">' + esc(r.rubrik || (hyp ? 'In reality' : 'How it went in reality')) + '</div><p>' + esc(r.text) + '</p></div>' : ''; }
+function gradNamn(id, g) { var sc = FT.SCEN && FT.SCEN[id]; return sc && sc.gradNamn ? sc.gradNamn[g] : K.GRAD[g]; }      // ett räddningsslag har egna ord för hur det gick
 function ritaMellan() {
   var e = $('kr-nu'), inf = K.info(mellan.nod), n = K.nod(mellan.nod), b = mellan.b, h;
-  h = '<div class="kr-etik">The narrator' + (inf.datum ? ' · ' + esc(inf.datum) : '') + '</div><h2>' + esc(inf.namn) + (mellan.grad ? ' <span class="medalj m-' + mellan.grad + '">' + K.GRAD[mellan.grad] + '</span>' : '') + '</h2>';
+  h = '<div class="kr-etik">The narrator' + (inf.datum ? ' · ' + esc(inf.datum) : '') + '</div><h2>' + esc(inf.namn) + (mellan.grad ? ' <span class="medalj m-' + mellan.grad + '">' + gradNamn(mellan.nod, mellan.grad) + '</span>' : '') + '</h2>';
   if (b.ber) h += '<p class="kr-ber">' + esc(b.ber.text) + '</p>';
   h += andringRuta(mellan.andring);
+  if ((mellan.nya || mellan.tips) && FT.Kvar) h += '<div class="kr-etik" style="margin-top:10px">What is left</div>' + FT.Kvar.ruta(K.kvar(S)) + (mellan.tips ? '<p class="kr-ber">A battle can be lost, and so can a war. But what you get away along the way, people, voices and papers, counts when it is all over. The gauge is in the headquarters.</p>' : '');
   mellan.not.forEach(function (r) { h += '<div class="kr-notis">' + esc(r) + '</div>'; });
   if (b.hist) h += histRuta(b.hist, n && n.hyp);
   if (b.mer) h += histRuta(b.mer);
   h += '<button class="tal-knapp" data-kr="ber-las" style="display:none">🔊 Read aloud</button><button class="knapp gron" data-kr="ber-vidare">On ›</button>';
-  e.innerHTML = h;
+  e.innerHTML = h; if ((mellan.nya || mellan.tips) && FT.Kvar) FT.Kvar.borja(e, K.kvar(S), { nya: mellan.nya });
   var ids = mellanIds();
   if (FT.Tal && ids.length) FT.Tal.finns(ids[0]).then(function (f) { var k = e.querySelector('[data-kr=ber-las]'); if (f && k) k.style.display = ''; });
 }
@@ -198,7 +217,7 @@ function ritaMellan() {
 // ═════════ Kartan, rutan och högkvarteret ═════════
 // Kartan är det första spelaren ser. Rutan med uppdraget kommer upp ovanpå efter en stund, och går att fälla ner
 // för att se kartan. Allt annat (det sparade, vägen hit, fritt spel, trädet) ligger i högkvarteret.
-var karta = null, kartNod = null, forstaKarta = true, rutaTid = null;
+var kvarFore = null, karta = null, kartNod = null, forstaKarta = true, rutaTid = null;
 function lugnt() { return TEST || !!(FT.Mo && FT.Mo.lugnt && FT.Mo.lugnt()); }
 function bred() { var e = $('s-kampanj'); return !!e && (e.clientWidth >= 820 || e.clientWidth >= e.clientHeight); }      // samma gräns som i stilmallen: liggande eller bred skärm
 function kartan() {
@@ -275,7 +294,7 @@ function ritaSenast() {
   var h = '';
   if (sist) {
     var inf = K.info(sist.id);
-    h += '<b>' + esc(inf.namn) + '</b>' + (sist.grad ? ' <span class="medalj m-' + sist.grad + '">' + K.GRAD[sist.grad] + '</span>' : sist.valText ? ': ' + esc(sist.valText) : '');
+    h += '<b>' + esc(inf.namn) + '</b>' + (sist.grad ? ' <span class="medalj m-' + sist.grad + '">' + gradNamn(sist.id, sist.grad) + '</span>' : sist.valText ? ': ' + esc(sist.valText) : '');
   }
   rader.forEach(function (r) { h += '<div>' + esc(r) + '</div>'; });
   fore.forEach(function (id) { var f = K.info(id); h += '<div class="kr-notis">Meanwhile: ' + esc(f.namn) + (f.datum ? ' (' + esc(f.datum) + ')' : '') + '. ' + esc(f.kort) + '</div>'; });
@@ -353,6 +372,7 @@ function startaMoment(n, spel) {
 function ritaNu() {
   if (mellan && !S.slut) { ritaMellan(); return; }
   ritaNu2(); var e = $('kr-nu'), k = sparKnapp(); if (k && e && !S.slut) e.insertAdjacentHTML('beforeend', k);
+  if (e && !S.slut && K.vant(S) && e.querySelector('h2')) e.querySelector('h2').insertAdjacentHTML('afterend', kvarRemsa());
   if (e && !S.slut) { var n = K.nu(S), m = n ? chmRad(chmFor('nod', n.id), 'kr') : ''; if (m) e.insertAdjacentHTML('beforeend', m); }
 }
 
@@ -366,7 +386,7 @@ var CHM = [
   { id: 'maskin', namn: 'The steam launch Copihue', nod: ['riachuelo'] },
   { id: 'sjo', namn: 'The cotton sacks in the bay', nod: ['riachuelo'] },
   { id: 'tork', namn: 'The drying rack on the shore', nod: ['h_paysandu'] },
-  { id: 'slag', namn: 'The field exercise on Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta', 'avay', 'lomas'] },
+  { id: 'slag', namn: 'The field exercise on Playa Ancha', nod: ['bellaco', 'tuyuti', 'h_patria', 'curupayty', 'ytororo', 'h_villeta', 'avay', 'lomas', 'piribebuy'] },
   { id: 'lakare', namn: 'Three beds at San Juan de Dios', nod: ['koleran'] },
   { id: 'kallare', namn: 'The cellar under La Moneda', upp: ['templet'] },
   { id: 'vakten', namn: 'Bloom against Mardones', upp: ['templet'] },
@@ -421,11 +441,11 @@ function ritaNu2() {
     return;
   }
   if (n.typ === 'val') {
-    h = huvud(n, 'Crossroads') + stycken(K.text(n)) + '<div class="kr-val styr-lista">';
+    h = huvud(n, 'Crossroads') + (n.kvar && FT.Kvar ? FT.Kvar.ruta(K.kvar(S), { utanRader: bredd() < 820 || window.innerHeight < 520 }) : '') + stycken(K.text(n)) + '<div class="kr-val styr-lista">';
     K.alternativ(S, ext()).forEach(function (a) {
       h += '<button class="knapp' + (a.oppen ? '' : ' last') + '" data-kr="val" data-v="' + a.id + '"' + (a.oppen ? '' : ' disabled') + '><b>' + esc(a.text) + '</b><small>' + esc(a.oppen ? a.hjalp : a.krav) + '</small></button>';
     });
-    e.innerHTML = h + '</div>' + oklartRad(n.oklart);
+    e.innerHTML = h + '</div>' + oklartRad(n.oklart); if (n.kvar && FT.Kvar) FT.Kvar.borja(e, K.kvar(S));
     return;
   }
   if (n.typ === 'samtal' && n.samtal && !hoppar) { ritaSamtal(n); return; }
@@ -466,6 +486,7 @@ function ritaSparat() {
     '<p><b>Diplomacy</b> you get from envoys whom you receive, from the talk with Mitre, from missions behind the lines' + (HELA ? ' and from treaties' : '') + '. It opens the doors of the Table: ' + T.bord1866 + ' are needed in 1866 and ' + T.bord1867 + ' are needed in 1867.</p>' +
     '<p><b>People\'s support</b> you get from students, farmers and printers whom you listen to, and from missions among the people' + (HELA ? ' and from field medicine' : '') + '. ' + T.folket + ' are needed to stay in Asunción in 1868.</p>' +
     '<p><b>The situation</b> shifts when things go better or worse than in history. Each step gives ' + K.PRESTIGE_PER_LAGE + ' prestige more or less in the next battle.</p></details>';
+  h += kvarBlock();
   if (S.mot.egen || S.mot.fiende || S.arg.length || S.tunn) {
     h += '<div class="kr-sp">' + (S.mot.egen || S.mot.fiende ? '<span>Motivation:</span><span>our own <b>' + (S.mot.egen > 0 ? '+' : '') + S.mot.egen + '</b></span><span>the enemy <b>' + (S.mot.fiende > 0 ? '+' : '') + String(S.mot.fiende).replace('-', '−') + '</b></span>' : '') +
       (S.tunn ? '<span>The enemy is thinned out in the next battle</span>' : '') + (S.arg.length ? '<span>Arguments for the palace: <b>' + S.arg.length + '</b></span>' : '') + '</div>';
@@ -484,14 +505,14 @@ function ritaSparat() {
     h += '<div class="kr-mellan"><span>Between the battles:</span><a class="knapp liten" href="teknologi_industri.html">Technology and industry' + (d ? ' (' + Math.round(d.resources.researchPoints || 0) + ' research points)' : '') + '</a>' +
       '<a class="knapp liten" href="storkarta.html">The big map</a><a class="knapp liten" href="diplomati.html">Diplomacy</a><a class="knapp liten" href="elitsoldater_trupper.html">The elite squad</a></div>';
   }
-  $('kr-sparat').innerHTML = h;
+  $('kr-sparat').innerHTML = h; if (FT.Kvar) FT.Kvar.borja($('kr-sparat'), K.kvar(S));
 }
 function ritaVagen() {
   var h = '';
   S.logg.forEach(function (l) {
     if (l.upp) { var u = K.uppdrag(l.upp); h += '<div class="kr-lrad upp">Mission: ' + esc(u.namn) + ' <span class="medalj m-' + (l.lyckat ? 'seger' : 'nederlag') + '">' + (l.lyckat ? 'succeeded' : 'failed') + '</span></div>'; return; }
     var n = K.nod(l.id), inf = K.info(l.id);
-    h += '<div class="kr-lrad' + (n.hyp ? ' hyp' : '') + '"><b>' + esc(inf.namn) + '</b>' + (l.grad ? ' <span class="medalj m-' + l.grad + '">' + K.GRAD[l.grad] + '</span>' : l.valText ? ': ' + esc(l.valText) : '') +
+    h += '<div class="kr-lrad' + (n.hyp ? ' hyp' : '') + '"><b>' + esc(inf.namn) + '</b>' + (l.grad ? ' <span class="medalj m-' + l.grad + '">' + gradNamn(l.id, l.grad) + '</span>' : l.valText ? ': ' + esc(l.valText) : '') +
       (l.not && l.not.length ? '<small>' + l.not.map(esc).join(' ') + '</small>' : '') + '</div>';
   });
   $('kr-logg').innerHTML = h || '<div class="kr-notis">The war has not begun yet.</div>';
@@ -734,6 +755,13 @@ function slutSkarm(typ, s) {
   if (tidigt) h += ['What if. In February 1867 the allies enter Asunción. The war ended three years earlier than in history, and it ended in a defeat.', 'More were allowed to live. The boys who in history stood on the plain at Acosta Ñu never went there. But the debt, the borders and the foreign soldiers in the streets came all the same, only sooner.', 'Nobody knows what the country would have become if somebody had asked the people in time.'].map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join('');
   ids.forEach(function (id) { h += styckaUpp(talText(id)).map(function (t) { return '<p class="kr-slutp">' + esc(t) + '</p>'; }).join(''); });
   h += pris;
+  // Det som finns kvar: efter ett förlorat krig är det här svaret på vad det var till för (K.efterord)
+  var eft = s && !tidigt && (typ === 'historia' || typ === 'mildare') && FT.Kvar ? K.efterord(S) : null;
+  if (eft) {
+    var bast = Math.max(sett.kvarBast || 0, eft.kvar.summa); if (bast !== sett.kvarBast) { sett.kvarBast = bast; skriv(SETTNYCKEL, sett); }
+    h += '<h2 style="margin-top:22px">What is left</h2><div id="sl-kvar">' + FT.Kvar.ruta(eft.kvar) + '</div><p class="kr-ej">That is how it went in your war. The gauge stopped at ' + eft.kvar.summa + (bast > eft.kvar.summa ? ', and your best so far is ' + bast : '') + '.</p>' +
+      eft.rader.map(function (r) { return '<p class="kr-slutp"><b>' + esc(r.namn) + '.</b> ' + esc(r.text) + '</p>'; }).join('') + '<p class="kv-sist">' + esc(eft.sist) + '</p>';
+  }
   // Hur det gick i verkligheten: efter det historiska slutet, och efter ett mildare, står det öppet. Efter de andra sluten får den som vill fälla ut det.
   if (typ !== 'dolt' && s) {
     var sist = S.logg.filter(function (l) { return l.id; }).pop(), sf = sist ? berFor(sist.id, sist.grad) : null, sn = sist && K.nod(sist.id), facit = (sf && sf.hist && !tidigt ? histRuta(sf.hist, sn && sn.hyp) : '') + ((!sf || !sf.hist || sist.id.indexOf('cerro') < 0) ? histRuta(berRad('ber_cerro_hist')) : '') + histRuta(berRad('slut_efterat')) + histRuta(berRad('slut_brasilien'));
@@ -762,6 +790,7 @@ function slutSkarm(typ, s) {
   $('sl-inne').innerHTML = h;
   FT.UI.visa('s-slut'); visarSlut = true;
   $('s-slut').scrollTop = 0;
+  if (eft) FT.Kvar.borja($('sl-kvar'), eft.kvar, { gryning: true, by: true });
   if ($('sl-station')) stationNar($('sl-station'), stn, flicka);
   if (window.PulsenUI && $('sl-brev')) PulsenUI.brev($('sl-brev'));
   if (FT.Tal) FT.Tal.finns(ids[0]).then(function (f) { var b = $('sl-inne').querySelector('[data-kr=slutlas]'); if (f && b) { b.style.display = ''; FT.Tal.foljd(ids); } });

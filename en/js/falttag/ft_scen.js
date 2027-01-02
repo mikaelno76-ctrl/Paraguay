@@ -626,6 +626,84 @@ FT.SCEN.lomas = {
   nasta: {}
 };
 
+// ═══════════════ PIRIBEBUY, 12 augusti 1869 ═══════════════
+/* Det första räddningsslaget. Staden går inte att hålla, och spelet säger det. I stället står en ny vagn vid kyrkan varje morgon (vagnar), sex i rad så länge
+   kyrkan hålls, och spelaren bestämmer vad var och en ska lasta: människor, riksarkivet, statens tryckpress eller marskalkens silver. Det som kommer ut
+   norrut räknas i "Det som finns kvar" (K.kvar i ft_krig.js). Slaget är över när sista vagnen är ute eller tagen: ingen behöver hålla ut för sakens skull.
+   Arkivet, statskassan och tryckpressen fanns i staden på riktigt. Vägen ut norrut är spelets påhitt: staden var omringad. Försvararnas förband är inte
+   kända, och därför heter de efter den del av vallen de står på. Kvinnor och pojkar stod också där. Det sägs i texten, aldrig i ett förbandsnamn. */
+FT.SCEN.piribebuy = {
+  id: 'piribebuy', kort: 'The country\'s third capital is a village with an earth rampart. It cannot be held. The question is what gets out before it falls.', namn: 'Piribebuy', datum: '12 August 1869', plats: 'in the Cordillera, east of Asunción', befal: null, befalNamn: 'Lieutenant Colonel Pedro Pablo Caballero',
+  hist: 'When the army was beaten the government moved here, and with it the national archive, the treasury and the state printing press. As late as July the press was putting out a newspaper. Hundreds of wounded lay in a long barn. Lieutenant Colonel Caballero asked the families to go to the forest, but most of them stayed. On 12 August 1869 the Count of Eu placed about 20,000 men and 47 guns around the town. On the rampart stood roughly 1,600: soldiers, old men, women and boys. They beat back two assaults. The third got in. The archive was burned or taken to Rio de Janeiro.',
+  uppdrag: 'Get as much as possible out to the north. As long as the church is held, a new wagon stands there every turn, six in all, and you decide what it loads.',
+  tips: 'The guns begin at dawn. Cavalry comes for the road in the north, from the east on turn 4 and from the west on turn 6, so put someone there in time. The battle is over when the last wagon is out.',
+  turer: 10, forst: 'py', borja: [8, 6], prestige: { py: 50, al: 80 }, rakna: 'kyrka',
+  karta: [
+    'mm..p.......p..mm',
+    '....l.......l....',
+    'mmml.........lmmm',
+    'mmmml.......lmmmm',
+    'mmmmm.......mmmmm',
+    'mmmmmttt.tttmmmmm',
+    'mmm..t.v.v.t..mmm',
+    '.....tvvfvvt..p..',
+    '.l...t.v.v.t...l.',
+    '.....t.....t.....',
+    '..p..ttttttt..p..',
+    'aaaaaaaaaaaaaaaaa',
+    '..e...p....e...p.',
+    '.l...l.....l...l.',
+    '..p.....p.....p..'],
+  vagar: [[[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 6], [8, 7]]],
+  etiketter: [[3, 11, 'ARROYO MBOREVÍ', 1], [8, 0, 'To Caraguatay', 1], [3, 2, 'The ridge', 1]],
+  mal: [{ id: 'kyrka', q: 8, r: 7, namn: 'The church', agare: 'py', v: 40 }, { id: 'vag', q: 8, r: 3, namn: 'The road north', agare: 'py', v: 20 }],
+  utgang: { sida: 'py', rutor: [[7, 0], [8, 0], [9, 0]] },
+  vagnar: {
+    antal: 6, mal: 'kyrka', plats: [8, 5], lager: { folk: 3, arkiv: 3, press: 1, silver: 1 },
+    laster: [
+      { id: 'folk', typ: 'tro_py', namn: ['The wounded', 'The last from the hospital', 'The families'], rubrik: 'The people', text: 'The wounded lying in the barn.', sist: 'The families who would not go to the forest.' },
+      { id: 'arkiv', typ: 'ark_py', namn: ['The archive chests', 'Archive chests, second load', 'Archive chests, last load'], rubrik: 'The archive', text: 'Three hundred years of papers. Borders, treaties and names.' },
+      { id: 'press', typ: 'pre_py', namn: ['The printing press'], rubrik: 'The printing press', text: 'Whoever has a press can say what happened.' },
+      { id: 'silver', typ: 'sil_py', namn: ['The marshal\'s silver'], prestige: 25, rubrik: 'The marshal\'s silver', text: 'The order says it goes first. Obey and you get 25 prestige, but it does not count when the war is over.' }] },
+  bomb: { tur: 1, sida: 'al', runt: [8, 7, 4], text: 'Dawn. Forty-seven guns fire on the town from the heights.' },
+  enheter: [
+    ['inf_py', 'North gate, west side', 7, 5, { str: 7, grav: 1 }], ['inf_py', 'North gate, east side', 9, 5, { str: 7, grav: 1 }],
+    ['inf_py', 'West rampart', 5, 7, { str: 7, grav: 1 }], ['inf_py', 'South-west corner', 5, 9, { str: 7, grav: 1 }],
+    ['inf_py', 'East rampart', 11, 7, { str: 7, grav: 1 }], ['inf_py', 'South-east corner', 11, 9, { str: 7, grav: 1 }],
+    ['inf_py', 'Stream rampart, west side', 6, 10, { str: 8, grav: 1 }], ['inf_py', 'Stream rampart', 8, 10, { str: 8, grav: 1 }], ['inf_py', 'Stream rampart, east side', 10, 10, { str: 8, grav: 1 }],
+    ['inf_py', 'The church guard', 8, 7, { str: 7, exp: 100, grav: 1 }],
+    ['art_py', 'The guns in the south', 8, 9, { str: 7, grav: 1 }], ['art_py', 'The guns in the west', 6, 8, { str: 6, grav: 1 }], ['art_py', 'The guns in the east', 10, 8, { str: 6, grav: 1 }],
+    ['cav_py', 'The riders at the gate', 9, 3, { str: 7, exp: 100, res: true }],
+    // Osório i söder, nere vid bäcken. Vitorino i öster och João Manuel Mena Barreto i väster går in senare
+    ['inf_br', '1º de Linha', 7, 13, { str: 10, mot: 'kyrka' }], ['inf_br', '8º de Linha', 9, 13, { str: 10, mot: 'kyrka' }], ['inf_br', '16º de Linha', 6, 14, { str: 10, mot: 'kyrka' }], ['inf_br', '36º Voluntários', 10, 14, { str: 10, mot: 'kyrka' }], ['inf_br', '3º de Linha', 8, 14, { str: 10, mot: 'kyrka' }],
+    ['art_br', 'Mallet I', 5, 13, { str: 10, exp: 100 }], ['art_br', 'Mallet II', 11, 13, { str: 10, exp: 100 }], ['art_br', 'Battery in the east', 15, 8, { str: 9 }], ['art_br', 'Battery in the west', 1, 8, { str: 9 }]],
+  forst_trupper: [
+    { tur: 3, sida: 'al', text: 'The second assault. This time they come from the east as well.', enheter: [['inf_br', '4º Voluntários', 16, 8, { str: 10, mot: 'kyrka' }], ['inf_br', '11º de Linha', 16, 9, { str: 10, mot: 'kyrka' }], ['inf_br', '34º Voluntários', 16, 7, { str: 9, mot: 'kyrka' }], ['inf_br', '40º Voluntários', 8, 14, { str: 9, mot: 'kyrka' }]] },
+    { tur: 3, sida: 'py', text: 'Scouts: cavalry is going round the ridge in the east. In one turn they will be at the road!', visa: 'vag', enheter: [] },
+    { tur: 4, sida: 'al', text: 'Câmara\'s cavalry comes from the east, towards the road north!', visa: 'vag', enheter: [['cav_br', 'Câmara\'s horsemen', 16, 1, { str: 6, exp: 100, mot: 'vag' }]] },
+    { tur: 5, sida: 'al', text: 'The third assault. General Mena Barreto rides at the head himself in the west.', enheter: [
+      ['inf_br', '2º de Linha', 0, 8, { str: 10, mot: 'kyrka' }], ['inf_br', '27º Voluntários', 0, 9, { str: 10, mot: 'kyrka' }], ['inf_br', '13º de Linha', 0, 7, { str: 10, mot: 'kyrka' }], ['cav_br', 'Mena Barreto\'s cavalry', 1, 9, { str: 8, exp: 100, mot: 'kyrka' }]] },
+    { tur: 6, sida: 'al', text: 'Cavalry from the west too. The ring is closing!', visa: 'vag', enheter: [['cav_br', '1º Cavalaria', 0, 1, { str: 6, mot: 'vag' }]] }],
+  ai: { al: { stans: 'anfall', mod: 1.8 }, py: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'hall', slut: [[1, 'seger']] },
+  prova: { av: 'Try it with the hospital already emptied', pa: '✓ The hospital is already emptied', med: function () { return { lager: { folk: 1 } }; } },
+  poang: function (G) { var r = FT.raddat(G); return r.folk + r.arkiv + 2 * r.press + (G.scen.vallen(G) >= 0.3 ? 1 : 0); },
+  vallen: function (G) { var n = 0, n0 = 0; G.enh.forEach(function (u) { if (u.sida !== 'py' || u.T.tross) return; n0 += u.str0; if (u.alive || u.ute) n += u.str; }); return n / n0; },      // hur stor del av försvararna som lever när sista vagnen är ute
+  dom: function (G, helTur) {
+    var v = G.enh.some(function (u) { return u.alive && u.sida === 'py' && u.T.tross; }), fler = G.tur < G.scen.vagnar.antal && G.mal[0].agare === 'py' && FT.laster(G).length > 0, slag = G.enh.some(function (u) { return u.alive && u.sida === 'py'; });
+    if (slag && (!helTur || (G.tur < G.scen.turer && (v || fler)))) return null;
+    var p = G.scen.poang(G); return p >= 7 ? 'lysande' : p >= 6 ? 'seger' : p >= 3 ? 'taktisk' : 'nederlag';
+  },
+  malText: function (G) { var n = 0, r = FT.raddat(G); for (var k in r) n += r[k]; return 'Wagons out: ' + n + (G.mal[0].agare === 'py' ? '' : ' · the church is taken'); },
+  gradNamn: { lysande: 'Almost everything got out', seger: 'What mattered most got out', taktisk: 'Something got out', nederlag: 'Almost nothing got out' },
+  efter: {
+    lysande: 'The town falls in the afternoon. There is nothing in the church, nothing in the barn and nothing in the low house where the newspaper was printed. Far to the north a line of ox wagons crosses the ridge, and no one on them looks back.',
+    seger: 'The town falls. In an empty room in what was the government house a Brazilian lieutenant finds shelves with dust in straight lines. Someone got there first.',
+    taktisk: 'The town falls. A few wagons got over the ridge before the road was closed. Those riding on them do not count wagons. They count each other.',
+    nederlag: 'It went as it did on 12 August 1869. The archive burns in the square, and what does not burn is packed up by someone else.' },
+  nasta: {}
+};
+
 // ═══════════════ FÄLTTÅGSTRÄDET ═══════════════
 // hyp = hypotetiskt slag, efter = vilket slag det grenar ut från, krav = vad som låser upp det
 FT.KAMPANJ = [
@@ -672,7 +750,7 @@ FT.KAMPANJ = [
     { id: 'lomas' },
     { id: 'h_asuncion', hyp: true, efter: 'lomas', krav: 'Victory at Lomas Valentinas', namn: 'The defence of Asunción', text: 'In reality the capital fell without a fight. Here the allied army has to take it street by street.' }] },
   { ar: '1869–1870', rubrik: 'The Cordillera', noder: [
-    { id: 'piribebuy', namn: 'Piribebuy', datum: '12 Aug 1869', text: 'The provisional capital is stormed by the Count of Eu.' },
+    { id: 'piribebuy' },
     { id: 'acosta', namn: 'Acosta Ñu', datum: '16 Aug 1869', text: 'Caballero\'s rearguard, largely boys and old men, holds off the allied army for a whole day. In Paraguay 16 August is Children\'s Day in their memory.' },
     { id: 'cerro', namn: 'Cerro Corá', datum: '1 Mar 1870', text: 'The last fight of the war. López falls by the Aquidabán-Nigüí stream.' },
     { id: 'h_cerro', hyp: true, efter: 'cerro', krav: 'Victory at Cerro Corá', namn: 'The breakout', text: 'The remnants of the army break out to the north, towards Bolivia and a government in exile.' }] }

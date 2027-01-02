@@ -626,6 +626,84 @@ FT.SCEN.lomas = {
   nasta: {}
 };
 
+// ═══════════════ PIRIBEBUY, 12 augusti 1869 ═══════════════
+/* Det första räddningsslaget. Staden går inte att hålla, och spelet säger det. I stället står en ny vagn vid kyrkan varje morgon (vagnar), sex i rad så länge
+   kyrkan hålls, och spelaren bestämmer vad var och en ska lasta: människor, riksarkivet, statens tryckpress eller marskalkens silver. Det som kommer ut
+   norrut räknas i "Det som finns kvar" (K.kvar i ft_krig.js). Slaget är över när sista vagnen är ute eller tagen: ingen behöver hålla ut för sakens skull.
+   Arkivet, statskassan och tryckpressen fanns i staden på riktigt. Vägen ut norrut är spelets påhitt: staden var omringad. Försvararnas förband är inte
+   kända, och därför heter de efter den del av vallen de står på. Kvinnor och pojkar stod också där. Det sägs i texten, aldrig i ett förbandsnamn. */
+FT.SCEN.piribebuy = {
+  id: 'piribebuy', kort: 'Landets tredje huvudstad är en by med en jordvall. Den går inte att hålla. Frågan är vad som hinner ut innan den faller.', namn: 'Piribebuy', datum: '12 augusti 1869', plats: 'i Cordilleran, öster om Asunción', befal: null, befalNamn: 'Överstelöjtnant Pedro Pablo Caballero',
+  hist: 'När armén var slagen flyttade regeringen hit, och med den riksarkivet, statskassan och statens tryckpress. Än i juli gav pressen ut en tidning. I en lång lada låg hundratals sårade. Överstelöjtnant Caballero bad familjerna gå till skogen, men de flesta stannade. Den 12 augusti 1869 ställde greven av Eu upp omkring 20 000 man och 47 kanoner runt staden. På vallen stod ungefär 1 600: soldater, gamla män, kvinnor och pojkar. De slog tillbaka två stormningar. Den tredje kom in. Arkivet brändes eller fördes till Rio de Janeiro.',
+  uppdrag: 'Få ut så mycket som möjligt norrut. Så länge kyrkan hålls står en ny vagn där varje tur, sex sammanlagt, och du bestämmer vad den ska lasta.',
+  tips: 'Kanonerna börjar i gryningen. Ryttare kommer mot vägen i norr från öster tur 4 och från väster tur 6, så ställ någon där i tid. Slaget är över när sista vagnen är ute.',
+  turer: 10, forst: 'py', borja: [8, 6], prestige: { py: 50, al: 80 }, rakna: 'kyrka',
+  karta: [
+    'mm..p.......p..mm',
+    '....l.......l....',
+    'mmml.........lmmm',
+    'mmmml.......lmmmm',
+    'mmmmm.......mmmmm',
+    'mmmmmttt.tttmmmmm',
+    'mmm..t.v.v.t..mmm',
+    '.....tvvfvvt..p..',
+    '.l...t.v.v.t...l.',
+    '.....t.....t.....',
+    '..p..ttttttt..p..',
+    'aaaaaaaaaaaaaaaaa',
+    '..e...p....e...p.',
+    '.l...l.....l...l.',
+    '..p.....p.....p..'],
+  vagar: [[[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 6], [8, 7]]],
+  etiketter: [[3, 11, 'ARROYO MBOREVÍ', 1], [8, 0, 'Mot Caraguatay', 1], [3, 2, 'Åsen', 1]],
+  mal: [{ id: 'kyrka', q: 8, r: 7, namn: 'Kyrkan', agare: 'py', v: 40 }, { id: 'vag', q: 8, r: 3, namn: 'Vägen norrut', agare: 'py', v: 20 }],
+  utgang: { sida: 'py', rutor: [[7, 0], [8, 0], [9, 0]] },
+  vagnar: {
+    antal: 6, mal: 'kyrka', plats: [8, 5], lager: { folk: 3, arkiv: 3, press: 1, silver: 1 },
+    laster: [
+      { id: 'folk', typ: 'tro_py', namn: ['De sårade', 'De sista från sjukhuset', 'Familjerna'], rubrik: 'Människorna', text: 'De sårade som ligger i ladan.', sist: 'Familjerna som inte ville gå till skogen.' },
+      { id: 'arkiv', typ: 'ark_py', namn: ['Arkivkistorna', 'Arkivkistor, andra lasset', 'Arkivkistor, sista lasset'], rubrik: 'Arkivet', text: 'Trehundra år av papper. Gränser, fördrag och namn.' },
+      { id: 'press', typ: 'pre_py', namn: ['Tryckpressen'], rubrik: 'Tryckpressen', text: 'Den som har en press kan säga vad som hände.' },
+      { id: 'silver', typ: 'sil_py', namn: ['Marskalkens silver'], prestige: 25, rubrik: 'Marskalkens silver', text: 'Ordern säger att det ska gå först. Lyder du får du 25 prestige, men det räknas inte när kriget är slut.' }] },
+  bomb: { tur: 1, sida: 'al', runt: [8, 7, 4], text: 'Gryning. Fyrtiosju kanoner skjuter mot staden från höjderna.' },
+  enheter: [
+    ['inf_py', 'Norra porten, väster', 7, 5, { str: 7, grav: 1 }], ['inf_py', 'Norra porten, öster', 9, 5, { str: 7, grav: 1 }],
+    ['inf_py', 'Västra vallen', 5, 7, { str: 7, grav: 1 }], ['inf_py', 'Sydvästra hörnet', 5, 9, { str: 7, grav: 1 }],
+    ['inf_py', 'Östra vallen', 11, 7, { str: 7, grav: 1 }], ['inf_py', 'Sydöstra hörnet', 11, 9, { str: 7, grav: 1 }],
+    ['inf_py', 'Bäckvallen, väster', 6, 10, { str: 8, grav: 1 }], ['inf_py', 'Bäckvallen', 8, 10, { str: 8, grav: 1 }], ['inf_py', 'Bäckvallen, öster', 10, 10, { str: 8, grav: 1 }],
+    ['inf_py', 'Kyrkvakten', 8, 7, { str: 7, exp: 100, grav: 1 }],
+    ['art_py', 'Kanonerna i söder', 8, 9, { str: 7, grav: 1 }], ['art_py', 'Kanonerna i väster', 6, 8, { str: 6, grav: 1 }], ['art_py', 'Kanonerna i öster', 10, 8, { str: 6, grav: 1 }],
+    ['cav_py', 'Ryttarna vid porten', 9, 3, { str: 7, exp: 100, res: true }],
+    // Osório i söder, nere vid bäcken. Vitorino i öster och João Manuel Mena Barreto i väster går in senare
+    ['inf_br', '1º de Linha', 7, 13, { str: 10, mot: 'kyrka' }], ['inf_br', '8º de Linha', 9, 13, { str: 10, mot: 'kyrka' }], ['inf_br', '16º de Linha', 6, 14, { str: 10, mot: 'kyrka' }], ['inf_br', '36º Voluntários', 10, 14, { str: 10, mot: 'kyrka' }], ['inf_br', '3º de Linha', 8, 14, { str: 10, mot: 'kyrka' }],
+    ['art_br', 'Mallet I', 5, 13, { str: 10, exp: 100 }], ['art_br', 'Mallet II', 11, 13, { str: 10, exp: 100 }], ['art_br', 'Batteri i öster', 15, 8, { str: 9 }], ['art_br', 'Batteri i väster', 1, 8, { str: 9 }]],
+  forst_trupper: [
+    { tur: 3, sida: 'al', text: 'Den andra stormningen. Den här gången kommer de också från öster.', enheter: [['inf_br', '4º Voluntários', 16, 8, { str: 10, mot: 'kyrka' }], ['inf_br', '11º de Linha', 16, 9, { str: 10, mot: 'kyrka' }], ['inf_br', '34º Voluntários', 16, 7, { str: 9, mot: 'kyrka' }], ['inf_br', '40º Voluntários', 8, 14, { str: 9, mot: 'kyrka' }]] },
+    { tur: 3, sida: 'py', text: 'Spejare: ryttare går runt åsen i öster. Om en tur är de vid vägen!', visa: 'vag', enheter: [] },
+    { tur: 4, sida: 'al', text: 'Câmaras ryttare kommer från öster, mot vägen norrut!', visa: 'vag', enheter: [['cav_br', 'Câmaras ryttare', 16, 1, { str: 6, exp: 100, mot: 'vag' }]] },
+    { tur: 5, sida: 'al', text: 'Den tredje stormningen. General Mena Barreto rider själv i täten i väster.', enheter: [
+      ['inf_br', '2º de Linha', 0, 8, { str: 10, mot: 'kyrka' }], ['inf_br', '27º Voluntários', 0, 9, { str: 10, mot: 'kyrka' }], ['inf_br', '13º de Linha', 0, 7, { str: 10, mot: 'kyrka' }], ['cav_br', 'Mena Barretos ryttare', 1, 9, { str: 8, exp: 100, mot: 'kyrka' }]] },
+    { tur: 6, sida: 'al', text: 'Ryttare från väster också. Ringen sluts!', visa: 'vag', enheter: [['cav_br', '1º Cavalaria', 0, 1, { str: 6, mot: 'vag' }]] }],
+  ai: { al: { stans: 'anfall', mod: 1.8 }, py: { stans: 'forsvar' } },
+  seger: { sida: 'py', typ: 'hall', slut: [[1, 'seger']] },
+  prova: { av: 'Prova med sjukhuset redan tömt', pa: '✓ Sjukhuset är redan tömt', med: function () { return { lager: { folk: 1 } }; } },
+  poang: function (G) { var r = FT.raddat(G); return r.folk + r.arkiv + 2 * r.press + (G.scen.vallen(G) >= 0.3 ? 1 : 0); },
+  vallen: function (G) { var n = 0, n0 = 0; G.enh.forEach(function (u) { if (u.sida !== 'py' || u.T.tross) return; n0 += u.str0; if (u.alive || u.ute) n += u.str; }); return n / n0; },      // hur stor del av försvararna som lever när sista vagnen är ute
+  dom: function (G, helTur) {
+    var v = G.enh.some(function (u) { return u.alive && u.sida === 'py' && u.T.tross; }), fler = G.tur < G.scen.vagnar.antal && G.mal[0].agare === 'py' && FT.laster(G).length > 0, slag = G.enh.some(function (u) { return u.alive && u.sida === 'py'; });
+    if (slag && (!helTur || (G.tur < G.scen.turer && (v || fler)))) return null;
+    var p = G.scen.poang(G); return p >= 7 ? 'lysande' : p >= 6 ? 'seger' : p >= 3 ? 'taktisk' : 'nederlag';
+  },
+  malText: function (G) { var n = 0, r = FT.raddat(G); for (var k in r) n += r[k]; return 'Vagnar ute: ' + n + (G.mal[0].agare === 'py' ? '' : ' · kyrkan är tagen'); },
+  gradNamn: { lysande: 'Nästan allt kom ut', seger: 'Det viktigaste kom ut', taktisk: 'Något kom ut', nederlag: 'Nästan ingenting kom ut' },
+  efter: {
+    lysande: 'Staden faller på eftermiddagen. Det är ingenting i kyrkan, ingenting i ladan och ingenting i det låga huset där tidningen trycktes. Långt norrut går en rad oxvagnar över åsen, och ingen av dem vänder sig om.',
+    seger: 'Staden faller. I ett tomt rum i det som var regeringens hus hittar en brasiliansk löjtnant hyllor med damm i raka rader. Någon har hunnit före.',
+    taktisk: 'Staden faller. Några vagnar kom över åsen innan vägen stängdes. De som åker på dem räknar inte vagnar. De räknar varandra.',
+    nederlag: 'Det gick som den 12 augusti 1869. Arkivet brinner på torget, och det som inte brinner packas ner av någon annan.' },
+  nasta: {}
+};
+
 // ═══════════════ FÄLTTÅGSTRÄDET ═══════════════
 // hyp = hypotetiskt slag, efter = vilket slag det grenar ut från, krav = vad som låser upp det
 FT.KAMPANJ = [
@@ -672,7 +750,7 @@ FT.KAMPANJ = [
     { id: 'lomas' },
     { id: 'h_asuncion', hyp: true, efter: 'lomas', krav: 'Seger vid Lomas Valentinas', namn: 'Försvaret av Asunción', text: 'I verkligheten föll huvudstaden utan strid. Här får den allierade armén ta den gata för gata.' }] },
   { ar: '1869–1870', rubrik: 'Cordilleran', noder: [
-    { id: 'piribebuy', namn: 'Piribebuy', datum: '12 aug 1869', text: 'Den provisoriska huvudstaden stormas av greven av Eu.' },
+    { id: 'piribebuy' },
     { id: 'acosta', namn: 'Acosta Ñu', datum: '16 aug 1869', text: 'Caballeros eftertrupp, till stor del pojkar och gamla män, håller emot den allierade armén en hel dag. I Paraguay är den 16 augusti barnens dag till minne av dem.' },
     { id: 'cerro', namn: 'Cerro Corá', datum: '1 mar 1870', text: 'Krigets sista strid. López stupar vid bäcken Aquidabán-Nigüí.' },
     { id: 'h_cerro', hyp: true, efter: 'cerro', krav: 'Seger vid Cerro Corá', namn: 'Genombrottet', text: 'Resterna av armén bryter sig ut norrut, mot Bolivia och en exilregering.' }] }
